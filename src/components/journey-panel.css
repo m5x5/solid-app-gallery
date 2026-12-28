@@ -1,0 +1,73 @@
+/* The journey viewer in the gallery's look: its tokens point at the gallery's,
+   so light, dark and any later change to the theme carry over by themselves. */
+.journey-panel[data-jv-theme] {
+  --jv-color-background: hsl(var(--background));
+  --jv-color-surface: hsl(var(--card));
+  --jv-color-muted-surface: hsl(var(--secondary));
+  --jv-color-hover: hsl(var(--accent));
+  --jv-color-pressed: hsl(var(--background));
+  --jv-color-foreground: hsl(var(--foreground));
+  --jv-color-muted: hsl(var(--muted-foreground));
+  --jv-color-subtle: hsl(var(--muted-foreground));
+  --jv-color-border: hsl(var(--border));
+  --jv-color-border-strong: hsl(var(--ring) / 0.5);
+  --jv-color-connector: hsl(var(--ring) / 0.7);
+  --jv-color-accent: hsl(var(--brand));
+  --jv-color-accent-soft: hsl(var(--brand) / 0.14);
+  --jv-color-on-accent: hsl(var(--brand-foreground));
+  --jv-radius-lg: var(--radius);
+  --jv-font-sans: var(--font-sans);
+}
+
+/* The page has its own margins and a sticky header (h-16): no second inset, and
+   what sticks stops below the header. The viewer has no option for either, so
+   this goes by its class names (@journey-viewer 0.1.0). */
+.journey-panel [class*="_content_13lcp_"] {
+  padding: 1.25rem 0 0;
+  max-inline-size: none;
+}
+.journey-panel [class*="_bar_"] {
+  padding-inline: 0;
+  background: hsl(var(--background));
+}
+.journey-panel [data-same-name] {
+  display: none;
+}
+@media (min-width: 53.75rem) {
+  .journey-panel [class*="_bar_"] {
+    inset-block-start: 4rem;
+  }
+  .journey-panel [class*="_inspector_"] {
+    inset-block-start: calc(4rem + var(--jv-explorer-offset) + 1rem);
+    max-block-size: calc(100dvh - 4rem - var(--jv-explorer-offset) - 2rem);
+  }
+}
+
+/* Labels like "exit" keep their width next to a long title. */
+.journey-panel [class*="_groupHead_"] > [class*="_badge_"] {
+  flex-shrink: 0;
+  white-space: nowrap;
+}
+
+/* The picture in close-up is the gallery's own (StepScreen.tsx), inside the
+   dialog that the viewer opens: hide the viewer's and give it the whole window. */
+.journey-panel dialog[aria-label="Screenshot viewer"] {
+  inset: 0;
+  inline-size: 100vw;
+  block-size: 100dvh;
+  max-inline-size: none;
+  max-block-size: none;
+  margin: 0;
+  padding: 0;
+  border: 0;
+  border-radius: 0;
+  background: hsl(var(--background) / 0.92);
+  backdrop-filter: blur(16px);
+  overflow: hidden;
+}
+.journey-panel dialog[aria-label="Screenshot viewer"] > figure {
+  display: none;
+}
+.journey-panel dialog[aria-label="Screenshot viewer"]::backdrop {
+  background: none;
+}

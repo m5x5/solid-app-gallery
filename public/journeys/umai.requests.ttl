@@ -1,0 +1,550 @@
+@prefix acl: <http://www.w3.org/ns/auth/acl#>.
+@prefix crdt: <https://vocab.noeldemartin.com/crdt/>.
+@prefix dcterms: <http://purl.org/dc/terms/>.
+@prefix foaf: <http://xmlns.com/foaf/0.1/>.
+@prefix ldp: <http://www.w3.org/ns/ldp#>.
+@prefix oa: <http://www.w3.org/ns/oa#>.
+@prefix pim: <http://www.w3.org/ns/pim/space#>.
+@prefix rdfs: <http://www.w3.org/2000/01/rdf-schema#>.
+@prefix schema: <https://schema.org/>.
+@prefix sdo: <http://schema.org/>.
+@prefix sh: <http://www.w3.org/ns/shacl#>.
+@prefix solid: <http://www.w3.org/ns/solid/terms#>.
+@prefix vcard: <http://www.w3.org/2006/vcard/ns#>.
+@prefix xsd: <http://www.w3.org/2001/XMLSchema#>.
+
+# What Umai asks the pod for at each step of its journey. A step or transition has actions
+# (sdo:potentialAction); each names method, address and the shape of the data. Web annotations on a step
+# (oa:Annotation) say which terms its screen shows or lets you change.
+<> dcterms:title "Umai: requests to the pod"@en;
+  dcterms:source <https://github.com/NoelDeMartin/umai/tree/27541b2f3bbad5e49f467f90e77fd69bd6ebee14>;
+  dcterms:requires <umai.ujg.jsonld>.
+
+<#app-home-shown> a oa:Annotation; oa:motivatedBy oa:describing; oa:hasTarget <urn:ujg:umai:app-home>;
+  oa:hasBody schema:name, schema:image.
+<#signin-create-shown> a oa:Annotation; oa:motivatedBy oa:describing; oa:hasTarget <urn:ujg:umai:signin-create>;
+  oa:hasBody pim:storage.
+<#signin-create-edited> a oa:Annotation; oa:motivatedBy oa:editing; oa:hasTarget <urn:ujg:umai:signin-create>;
+  oa:hasBody rdfs:label.
+<#write-form-edited> a oa:Annotation; oa:motivatedBy oa:editing; oa:hasTarget <urn:ujg:umai:write-form>;
+  oa:hasBody schema:name, schema:description, schema:image, schema:recipeYield, schema:prepTime, schema:cookTime, schema:recipeIngredient, schema:recipeInstructions, schema:text, schema:position, schema:sameAs.
+<#write-missing-edited> a oa:Annotation; oa:motivatedBy oa:editing; oa:hasTarget <urn:ujg:umai:write-missing>;
+  oa:hasBody schema:name, schema:description, schema:image, schema:recipeYield, schema:prepTime, schema:cookTime, schema:recipeIngredient, schema:recipeInstructions, schema:text, schema:position, schema:sameAs.
+<#write-image-edited> a oa:Annotation; oa:motivatedBy oa:editing; oa:hasTarget <urn:ujg:umai:write-image>;
+  oa:hasBody schema:image.
+<#write-delete-shown> a oa:Annotation; oa:motivatedBy oa:describing; oa:hasTarget <urn:ujg:umai:write-delete>;
+  oa:hasBody schema:name, schema:description, schema:image, schema:recipeYield, schema:prepTime, schema:cookTime, schema:recipeIngredient, schema:recipeInstructions, schema:text, schema:position, schema:sameAs.
+<#recipe-details-shown> a oa:Annotation; oa:motivatedBy oa:describing; oa:hasTarget <urn:ujg:umai:recipe-details>;
+  oa:hasBody schema:name, schema:description, schema:image, schema:recipeYield, schema:prepTime, schema:cookTime, schema:recipeIngredient, schema:recipeInstructions, schema:text, schema:position, schema:sameAs.
+<#share-umai-shown> a oa:Annotation; oa:motivatedBy oa:describing; oa:hasTarget <urn:ujg:umai:share-umai>;
+  oa:hasBody schema:name.
+<#share-solid-shown> a oa:Annotation; oa:motivatedBy oa:describing; oa:hasTarget <urn:ujg:umai:share-solid>;
+  oa:hasBody schema:name.
+<#share-access-shown> a oa:Annotation; oa:motivatedBy oa:describing; oa:hasTarget <urn:ujg:umai:share-access>;
+  oa:hasBody schema:name.
+<#share-access-edited> a oa:Annotation; oa:motivatedBy oa:editing; oa:hasTarget <urn:ujg:umai:share-access>;
+  oa:hasBody acl:agentClass, acl:mode.
+<#share-public-shown> a oa:Annotation; oa:motivatedBy oa:describing; oa:hasTarget <urn:ujg:umai:share-public>;
+  oa:hasBody schema:name, acl:agentClass.
+<#share-jsonld-shown> a oa:Annotation; oa:motivatedBy oa:describing; oa:hasTarget <urn:ujg:umai:share-jsonld>;
+  oa:hasBody schema:name, schema:description, schema:image, schema:recipeYield, schema:prepTime, schema:cookTime, schema:recipeIngredient, schema:recipeInstructions, schema:text, schema:position, schema:sameAs, dcterms:isReferencedBy.
+<#kitchen-dishes-shown> a oa:Annotation; oa:motivatedBy oa:describing; oa:hasTarget <urn:ujg:umai:kitchen-dishes>;
+  oa:hasBody schema:name, schema:image.
+<#kitchen-ingredients-shown> a oa:Annotation; oa:motivatedBy oa:describing; oa:hasTarget <urn:ujg:umai:kitchen-ingredients>;
+  oa:hasBody schema:name, schema:recipeIngredient.
+<#kitchen-step-shown> a oa:Annotation; oa:motivatedBy oa:describing; oa:hasTarget <urn:ujg:umai:kitchen-step>;
+  oa:hasBody schema:name, schema:text, schema:position.
+<#kitchen-completed-shown> a oa:Annotation; oa:motivatedBy oa:describing; oa:hasTarget <urn:ujg:umai:kitchen-completed>;
+  oa:hasBody schema:name.
+<#cloud-online-shown> a oa:Annotation; oa:motivatedBy oa:describing; oa:hasTarget <urn:ujg:umai:cloud-online>;
+  oa:hasBody vcard:fn, foaf:name.
+<#viewer-recipe-shown> a oa:Annotation; oa:motivatedBy oa:describing; oa:hasTarget <urn:ujg:umai:viewer-recipe>;
+  oa:hasBody schema:name, schema:description, schema:image, schema:recipeYield, schema:prepTime, schema:cookTime, schema:recipeIngredient, schema:recipeInstructions, schema:text, schema:position, schema:sameAs, dcterms:creator, vcard:fn, foaf:name.
+<#viewer-own-shown> a oa:Annotation; oa:motivatedBy oa:describing; oa:hasTarget <urn:ujg:umai:viewer-own>;
+  oa:hasBody schema:name, schema:description, schema:image, schema:recipeYield, schema:prepTime, schema:cookTime, schema:recipeIngredient, schema:recipeInstructions, schema:text, schema:position, schema:sameAs, dcterms:creator, vcard:fn, foaf:name.
+<#viewer-collection-shown> a oa:Annotation; oa:motivatedBy oa:describing; oa:hasTarget <urn:ujg:umai:viewer-collection>;
+  oa:hasBody schema:name, schema:image, dcterms:creator, vcard:fn, foaf:name.
+
+<urn:ujg:umai:app-t2> sdo:potentialAction <#app-t2-1>, <#app-t2-2>, <#app-t2-3>.
+<#app-t2-1> a sdo:ReadAction; sdo:position 1; sdo:description "Only when signed in, at every start: finds the folder with your recipes."@en;
+  sdo:target [ a sdo:EntryPoint; sdo:httpMethod "GET"; sdo:urlTemplate "{pod}settings/privateTypeIndex" ];
+  dcterms:conformsTo <#TypeRegistrationShape>;
+  dcterms:source <https://github.com/NoelDeMartin/umai/blob/27541b2f3bbad5e49f467f90e77fd69bd6ebee14/src/services/CookbookService.ts#L362>.
+<#app-t2-2> a sdo:ReadAction; sdo:position 2; sdo:description "Which recipes there are. Pictures are left out, and folders inside are searched too."@en;
+  sdo:target [ a sdo:EntryPoint; sdo:httpMethod "GET"; sdo:urlTemplate "{pod}cookbook/" ];
+  dcterms:conformsTo <#CookbookShape>;
+  dcterms:source <https://github.com/NoelDeMartin/umai/blob/27541b2f3bbad5e49f467f90e77fd69bd6ebee14/src/framework/core/services/CloudService.ts#L531>.
+<#app-t2-3> a sdo:ReadAction; sdo:position 3; sdo:description "Every recipe, one file each."@en;
+  sdo:target [ a sdo:EntryPoint; sdo:httpMethod "GET"; sdo:urlTemplate "{pod}cookbook/{recipe}" ];
+  dcterms:conformsTo <#RecipeFileShape>;
+  dcterms:source <https://github.com/NoelDeMartin/umai/blob/27541b2f3bbad5e49f467f90e77fd69bd6ebee14/src/framework/core/services/CloudService.ts#L554>.
+
+<urn:ujg:umai:app-home> sdo:potentialAction <#app-home-1>, <#app-home-2>.
+<#app-home-1> a sdo:ReadAction; sdo:position 1; sdo:description "Every 10 minutes while signed in: which recipes there are."@en;
+  sdo:target [ a sdo:EntryPoint; sdo:httpMethod "GET"; sdo:urlTemplate "{pod}cookbook/" ];
+  dcterms:conformsTo <#CookbookShape>;
+  dcterms:source <https://github.com/NoelDeMartin/umai/blob/27541b2f3bbad5e49f467f90e77fd69bd6ebee14/src/framework/core/services/CloudService.ts#L260>.
+<#app-home-2> a sdo:ReadAction; sdo:position 2; sdo:description "Then every recipe again, to take over changes from other devices."@en;
+  sdo:target [ a sdo:EntryPoint; sdo:httpMethod "GET"; sdo:urlTemplate "{pod}cookbook/{recipe}" ];
+  dcterms:conformsTo <#RecipeFileShape>;
+  dcterms:source <https://github.com/NoelDeMartin/umai/blob/27541b2f3bbad5e49f467f90e77fd69bd6ebee14/src/framework/core/services/CloudService.ts#L554>.
+
+<urn:ujg:umai:app-t18> sdo:potentialAction <#app-t18-1>, <#app-t18-2>.
+<#app-t18-1> a sdo:ReadAction; sdo:position 1; sdo:description "Only when signed in. Looks if the address is still free; the pod answers “not found”."@en;
+  sdo:target [ a sdo:EntryPoint; sdo:httpMethod "GET"; sdo:urlTemplate "{pod}cookbook/{recipe}" ];
+  dcterms:source <https://github.com/NoelDeMartin/umai/blob/27541b2f3bbad5e49f467f90e77fd69bd6ebee14/src/components/recipe/RecipeCreateOptions.vue#L71>.
+<#app-t18-2> a sdo:UpdateAction; sdo:position 2; sdo:description "The recipe from your file, as a new file in the cookbook."@en;
+  sdo:target [ a sdo:EntryPoint; sdo:httpMethod "PATCH"; sdo:urlTemplate "{pod}cookbook/{recipe}" ];
+  dcterms:conformsTo <#RecipeFileShape>;
+  dcterms:source <https://github.com/NoelDeMartin/umai/blob/27541b2f3bbad5e49f467f90e77fd69bd6ebee14/cypress/fixtures/sparql/create-ramen.sparql#L1>.
+
+<urn:ujg:umai:app-t23> sdo:potentialAction <#app-t23-1>, <#app-t23-2>.
+<#app-t23-1> a sdo:ReadAction; sdo:position 1; sdo:description "Only when signed in. Looks if the address is still free; the pod answers “not found”."@en;
+  sdo:target [ a sdo:EntryPoint; sdo:httpMethod "GET"; sdo:urlTemplate "{pod}cookbook/{recipe}" ];
+  dcterms:source <https://github.com/NoelDeMartin/umai/blob/27541b2f3bbad5e49f467f90e77fd69bd6ebee14/src/components/recipe/RecipeCreateOptions.vue#L71>.
+<#app-t23-2> a sdo:UpdateAction; sdo:position 2; sdo:description "The recipe from your file, as a new file in the cookbook."@en;
+  sdo:target [ a sdo:EntryPoint; sdo:httpMethod "PATCH"; sdo:urlTemplate "{pod}cookbook/{recipe}" ];
+  dcterms:conformsTo <#RecipeFileShape>;
+  dcterms:source <https://github.com/NoelDeMartin/umai/blob/27541b2f3bbad5e49f467f90e77fd69bd6ebee14/cypress/fixtures/sparql/create-ramen.sparql#L1>.
+
+<urn:ujg:umai:signin-t1> sdo:potentialAction <#signin-t1-1>.
+<#signin-t1-1> a sdo:ReadAction; sdo:position 1; sdo:description "Which provider you use. If you typed another address, the app also looks for profile/card below it."@en;
+  sdo:target [ a sdo:EntryPoint; sdo:httpMethod "GET"; sdo:urlTemplate "{webid}" ];
+  dcterms:conformsTo <#ProfileShape>;
+  dcterms:source <https://github.com/NoelDeMartin/umai/blob/27541b2f3bbad5e49f467f90e77fd69bd6ebee14/src/framework/core/services/AuthService.ts#L119>.
+
+<urn:ujg:umai:signin-t4> sdo:potentialAction <#signin-t4-1>.
+<#signin-t4-1> a sdo:ReadAction; sdo:position 1; sdo:description "Which provider you use. If you typed another address, the app also looks for profile/card below it."@en;
+  sdo:target [ a sdo:EntryPoint; sdo:httpMethod "GET"; sdo:urlTemplate "{webid}" ];
+  dcterms:conformsTo <#ProfileShape>;
+  dcterms:source <https://github.com/NoelDeMartin/umai/blob/27541b2f3bbad5e49f467f90e77fd69bd6ebee14/src/framework/core/services/AuthService.ts#L119>.
+
+<urn:ujg:umai:signin-t10> sdo:potentialAction <#signin-t10-1>, <#signin-t10-2>.
+<#signin-t10-1> a sdo:ReadAction; sdo:position 1; sdo:description "Read again, now signed in: your name, where the pod is and where the type indexes are."@en;
+  sdo:target [ a sdo:EntryPoint; sdo:httpMethod "GET"; sdo:urlTemplate "{webid}" ];
+  dcterms:conformsTo <#ProfileShape>;
+  dcterms:source <https://github.com/NoelDeMartin/umai/blob/27541b2f3bbad5e49f467f90e77fd69bd6ebee14/src/framework/core/services/AuthService.ts#L119>.
+<#signin-t10-2> a sdo:ReadAction; sdo:position 2; sdo:description "Only if your profile links one: looks for a cookbook. If it names none, the public type index is searched too."@en;
+  sdo:target [ a sdo:EntryPoint; sdo:httpMethod "GET"; sdo:urlTemplate "{pod}settings/privateTypeIndex" ];
+  dcterms:conformsTo <#TypeRegistrationShape>;
+  dcterms:source <https://github.com/NoelDeMartin/umai/blob/27541b2f3bbad5e49f467f90e77fd69bd6ebee14/src/services/CookbookService.ts#L362>.
+
+<urn:ujg:umai:signin-t11> sdo:potentialAction <#signin-t11-1>, <#signin-t11-2>, <#signin-t11-3>, <#signin-t11-4>, <#signin-t11-5>.
+<#signin-t11-1> a sdo:ReadAction; sdo:position 1; sdo:description "Read again, now signed in: your name, where the pod is and where the type indexes are."@en;
+  sdo:target [ a sdo:EntryPoint; sdo:httpMethod "GET"; sdo:urlTemplate "{webid}" ];
+  dcterms:conformsTo <#ProfileShape>;
+  dcterms:source <https://github.com/NoelDeMartin/umai/blob/27541b2f3bbad5e49f467f90e77fd69bd6ebee14/src/framework/core/services/AuthService.ts#L119>.
+<#signin-t11-2> a sdo:ReadAction; sdo:position 2; sdo:description "Only if your profile links one: looks for a cookbook. If it names none, the public type index is searched too."@en;
+  sdo:target [ a sdo:EntryPoint; sdo:httpMethod "GET"; sdo:urlTemplate "{pod}settings/privateTypeIndex" ];
+  dcterms:conformsTo <#TypeRegistrationShape>;
+  dcterms:source <https://github.com/NoelDeMartin/umai/blob/27541b2f3bbad5e49f467f90e77fd69bd6ebee14/src/services/CookbookService.ts#L362>.
+<#signin-t11-3> a sdo:ReadAction; sdo:position 3; sdo:description "Which recipes there are. Pictures are left out, and folders inside are searched too."@en;
+  sdo:target [ a sdo:EntryPoint; sdo:httpMethod "GET"; sdo:urlTemplate "{pod}cookbook/" ];
+  dcterms:conformsTo <#CookbookShape>;
+  dcterms:source <https://github.com/NoelDeMartin/umai/blob/27541b2f3bbad5e49f467f90e77fd69bd6ebee14/src/framework/core/services/CloudService.ts#L531>.
+<#signin-t11-4> a sdo:ReadAction; sdo:position 4; sdo:description "Every recipe, one file each."@en;
+  sdo:target [ a sdo:EntryPoint; sdo:httpMethod "GET"; sdo:urlTemplate "{pod}cookbook/{recipe}" ];
+  dcterms:conformsTo <#RecipeFileShape>;
+  dcterms:source <https://github.com/NoelDeMartin/umai/blob/27541b2f3bbad5e49f467f90e77fd69bd6ebee14/src/framework/core/services/CloudService.ts#L554>.
+<#signin-t11-5> a sdo:UpdateAction; sdo:position 5; sdo:description "Recipes that so far were only in this browser are added without a question."@en;
+  sdo:target [ a sdo:EntryPoint; sdo:httpMethod "PATCH"; sdo:urlTemplate "{pod}cookbook/{recipe}" ];
+  dcterms:conformsTo <#RecipeFileShape>;
+  dcterms:source <https://github.com/NoelDeMartin/umai/blob/27541b2f3bbad5e49f467f90e77fd69bd6ebee14/src/framework/core/services/CloudService.ts#L322>.
+
+<urn:ujg:umai:signin-t14> sdo:potentialAction <#signin-t14-1>, <#signin-t14-2>, <#signin-t14-3>, <#signin-t14-4>, <#signin-t14-5>, <#signin-t14-6>, <#signin-t14-7>.
+<#signin-t14-1> a sdo:ReadAction; sdo:position 1; sdo:description "Looks if the folder is there already. “cookbook” comes from the name you give."@en;
+  sdo:target [ a sdo:EntryPoint; sdo:httpMethod "GET"; sdo:urlTemplate "{pod}cookbook/" ];
+  dcterms:source <https://github.com/NoelDeMartin/umai/blob/27541b2f3bbad5e49f467f90e77fd69bd6ebee14/src/services/CookbookService.ts#L75>.
+<#signin-t14-2> a sdo:ReadAction; sdo:position 2; sdo:description "Only without a private type index in your profile: looks if the address is still free."@en;
+  sdo:target [ a sdo:EntryPoint; sdo:httpMethod "GET"; sdo:urlTemplate "{pod}settings/privateTypeIndex" ];
+  dcterms:source <https://github.com/NoelDeMartin/umai/blob/27541b2f3bbad5e49f467f90e77fd69bd6ebee14/src/services/CookbookService.ts#L92>.
+<#signin-t14-3> a sdo:UpdateAction; sdo:position 3; sdo:description "Only without a private type index: creates an empty one."@en;
+  sdo:target [ a sdo:EntryPoint; sdo:httpMethod "PUT"; sdo:urlTemplate "{pod}settings/privateTypeIndex" ];
+  dcterms:source <https://github.com/NoelDeMartin/umai/blob/27541b2f3bbad5e49f467f90e77fd69bd6ebee14/src/services/CookbookService.ts#L92>.
+<#signin-t14-4> a sdo:UpdateAction; sdo:position 4; sdo:description "Only without a private type index: links the new one in your profile."@en;
+  sdo:target [ a sdo:EntryPoint; sdo:httpMethod "PATCH"; sdo:urlTemplate "{webid}" ];
+  dcterms:conformsTo <#ProfileShape>;
+  dcterms:source <https://github.com/NoelDeMartin/umai/blob/27541b2f3bbad5e49f467f90e77fd69bd6ebee14/cypress/fixtures/sparql/add-private-type-index.sparql#L1>.
+<#signin-t14-5> a sdo:UpdateAction; sdo:position 5; sdo:description "The folder for the recipes."@en;
+  sdo:target [ a sdo:EntryPoint; sdo:httpMethod "PUT"; sdo:urlTemplate "{pod}cookbook/" ];
+  dcterms:source <https://github.com/NoelDeMartin/umai/blob/27541b2f3bbad5e49f467f90e77fd69bd6ebee14/src/services/CookbookService.ts#L94>.
+<#signin-t14-6> a sdo:UpdateAction; sdo:position 6; sdo:description "The name of the cookbook."@en;
+  sdo:target [ a sdo:EntryPoint; sdo:httpMethod "PATCH"; sdo:urlTemplate "{pod}cookbook/.meta" ];
+  dcterms:conformsTo <#CookbookShape>;
+  dcterms:source <https://github.com/NoelDeMartin/umai/blob/27541b2f3bbad5e49f467f90e77fd69bd6ebee14/src/services/CookbookService.ts#L94>.
+<#signin-t14-7> a sdo:UpdateAction; sdo:position 7; sdo:description "Adds the folder, so other devices and apps find your recipes."@en;
+  sdo:target [ a sdo:EntryPoint; sdo:httpMethod "PATCH"; sdo:urlTemplate "{pod}settings/privateTypeIndex" ];
+  dcterms:conformsTo <#TypeRegistrationShape>;
+  dcterms:source <https://github.com/NoelDeMartin/umai/blob/27541b2f3bbad5e49f467f90e77fd69bd6ebee14/cypress/fixtures/sparql/register-cookbook.sparql#L1>.
+
+<urn:ujg:umai:signin-t15> sdo:potentialAction <#signin-t15-1>.
+<#signin-t15-1> a sdo:ReadAction; sdo:position 1; sdo:description "The folder is there already, so the app asks before using it."@en;
+  sdo:target [ a sdo:EntryPoint; sdo:httpMethod "GET"; sdo:urlTemplate "{pod}cookbook/" ];
+  dcterms:conformsTo <#CookbookShape>;
+  dcterms:source <https://github.com/NoelDeMartin/umai/blob/27541b2f3bbad5e49f467f90e77fd69bd6ebee14/src/services/CookbookService.ts#L75>.
+
+<urn:ujg:umai:signin-t16> sdo:potentialAction <#signin-t16-1>, <#signin-t16-2>, <#signin-t16-3>, <#signin-t16-4>.
+<#signin-t16-1> a sdo:ReadAction; sdo:position 1; sdo:description "Only without a private type index in your profile: looks if the address is still free."@en;
+  sdo:target [ a sdo:EntryPoint; sdo:httpMethod "GET"; sdo:urlTemplate "{pod}settings/privateTypeIndex" ];
+  dcterms:source <https://github.com/NoelDeMartin/umai/blob/27541b2f3bbad5e49f467f90e77fd69bd6ebee14/src/services/CookbookService.ts#L92>.
+<#signin-t16-2> a sdo:UpdateAction; sdo:position 2; sdo:description "Only without a private type index: creates an empty one."@en;
+  sdo:target [ a sdo:EntryPoint; sdo:httpMethod "PUT"; sdo:urlTemplate "{pod}settings/privateTypeIndex" ];
+  dcterms:source <https://github.com/NoelDeMartin/umai/blob/27541b2f3bbad5e49f467f90e77fd69bd6ebee14/src/services/CookbookService.ts#L92>.
+<#signin-t16-3> a sdo:UpdateAction; sdo:position 3; sdo:description "Only without a private type index: links the new one in your profile."@en;
+  sdo:target [ a sdo:EntryPoint; sdo:httpMethod "PATCH"; sdo:urlTemplate "{webid}" ];
+  dcterms:conformsTo <#ProfileShape>;
+  dcterms:source <https://github.com/NoelDeMartin/umai/blob/27541b2f3bbad5e49f467f90e77fd69bd6ebee14/cypress/fixtures/sparql/add-private-type-index.sparql#L1>.
+<#signin-t16-4> a sdo:UpdateAction; sdo:position 4; sdo:description "Adds the folder, so other devices and apps find your recipes."@en;
+  sdo:target [ a sdo:EntryPoint; sdo:httpMethod "PATCH"; sdo:urlTemplate "{pod}settings/privateTypeIndex" ];
+  dcterms:conformsTo <#TypeRegistrationShape>;
+  dcterms:source <https://github.com/NoelDeMartin/umai/blob/27541b2f3bbad5e49f467f90e77fd69bd6ebee14/cypress/fixtures/sparql/register-cookbook.sparql#L1>.
+
+<urn:ujg:umai:signin-creating> sdo:potentialAction <#signin-creating-1>, <#signin-creating-2>, <#signin-creating-3>.
+<#signin-creating-1> a sdo:ReadAction; sdo:position 1; sdo:description "Looks once more what is in the folder."@en;
+  sdo:target [ a sdo:EntryPoint; sdo:httpMethod "GET"; sdo:urlTemplate "{pod}cookbook/" ];
+  dcterms:conformsTo <#CookbookShape>;
+  dcterms:source <https://github.com/NoelDeMartin/umai/blob/27541b2f3bbad5e49f467f90e77fd69bd6ebee14/src/routing/pages/home/components/HomeCreateCookbook.vue#L98>.
+<#signin-creating-2> a sdo:UpdateAction; sdo:position 2; sdo:description "Every recipe from this browser, one new file each, named after the recipe."@en;
+  sdo:target [ a sdo:EntryPoint; sdo:httpMethod "PATCH"; sdo:urlTemplate "{pod}cookbook/{recipe}" ];
+  dcterms:conformsTo <#RecipeFileShape>;
+  dcterms:source <https://github.com/NoelDeMartin/umai/blob/27541b2f3bbad5e49f467f90e77fd69bd6ebee14/cypress/fixtures/sparql/create-ramen.sparql#L1>.
+<#signin-creating-3> a sdo:UpdateAction; sdo:position 3; sdo:description "Pictures you uploaded, as files next to the recipes."@en;
+  sdo:target [ a sdo:EntryPoint; sdo:httpMethod "PUT"; sdo:urlTemplate "{pod}cookbook/{recipe}.png" ];
+  dcterms:source <https://github.com/NoelDeMartin/umai/blob/27541b2f3bbad5e49f467f90e77fd69bd6ebee14/src/framework/core/services/CloudService.ts#L354>.
+
+<urn:ujg:umai:write-t8> sdo:potentialAction <#write-t8-1>, <#write-t8-2>, <#write-t8-3>, <#write-t8-4>, <#write-t8-5>, <#write-t8-6>.
+<#write-t8-1> a sdo:ReadAction; sdo:position 1; sdo:description "Reads the file first, to take over changes from other devices. For a new recipe the pod answers “not found”."@en;
+  sdo:target [ a sdo:EntryPoint; sdo:httpMethod "GET"; sdo:urlTemplate "{pod}cookbook/{recipe}" ];
+  dcterms:conformsTo <#RecipeFileShape>;
+  dcterms:source <https://github.com/NoelDeMartin/umai/blob/27541b2f3bbad5e49f467f90e77fd69bd6ebee14/src/routing/pages/recipes/RecipesCreate.vue#L39>.
+<#write-t8-2> a sdo:UpdateAction; sdo:position 2; sdo:description "New recipe: a file named after the recipe, with all steps inside."@en;
+  sdo:target [ a sdo:EntryPoint; sdo:httpMethod "PATCH"; sdo:urlTemplate "{pod}cookbook/{recipe}" ];
+  dcterms:conformsTo <#RecipeFileShape>;
+  dcterms:source <https://github.com/NoelDeMartin/umai/blob/27541b2f3bbad5e49f467f90e77fd69bd6ebee14/cypress/fixtures/sparql/create-ramen.sparql#L1>.
+<#write-t8-3> a sdo:UpdateAction; sdo:position 3; sdo:description "Changed recipe: only what you changed, plus a note of each change with its time. The old values are kept in these notes. The file keeps its name, even if the recipe gets a new one."@en;
+  sdo:target [ a sdo:EntryPoint; sdo:httpMethod "PATCH"; sdo:urlTemplate "{pod}cookbook/{recipe}" ];
+  dcterms:conformsTo <#ChangeShape>;
+  dcterms:source <https://github.com/NoelDeMartin/umai/blob/27541b2f3bbad5e49f467f90e77fd69bd6ebee14/src/routing/pages/recipes/RecipesEdit.vue#L27>.
+<#write-t8-4> a sdo:UpdateAction; sdo:position 4; sdo:description "Only for a picture you uploaded, at most 1024 pixels wide or high. A picture from another website stays there; only its address is saved."@en;
+  sdo:target [ a sdo:EntryPoint; sdo:httpMethod "PUT"; sdo:urlTemplate "{pod}cookbook/{recipe}.png" ];
+  dcterms:source <https://github.com/NoelDeMartin/umai/blob/27541b2f3bbad5e49f467f90e77fd69bd6ebee14/src/framework/core/services/CloudService.ts#L354>.
+<#write-t8-5> a sdo:ReadAction; sdo:position 5; sdo:description "Only with an uploaded picture: may everybody see the recipe?"@en;
+  sdo:target [ a sdo:EntryPoint; sdo:httpMethod "HEAD"; sdo:urlTemplate "{pod}cookbook/{recipe}" ];
+  dcterms:source <https://github.com/NoelDeMartin/umai/blob/27541b2f3bbad5e49f467f90e77fd69bd6ebee14/src/framework/core/services/CloudService.ts#L365>.
+<#write-t8-6> a sdo:UpdateAction; sdo:position 6; sdo:description "Only if the picture’s access differs from the recipe’s: gives it the same."@en;
+  sdo:target [ a sdo:EntryPoint; sdo:httpMethod "PATCH"; sdo:urlTemplate "{pod}cookbook/{recipe}.png.acl" ];
+  dcterms:conformsTo <#AuthorizationShape>;
+  dcterms:source <https://github.com/NoelDeMartin/umai/blob/27541b2f3bbad5e49f467f90e77fd69bd6ebee14/src/framework/core/services/CloudService.ts#L471>.
+
+<urn:ujg:umai:write-t12> sdo:potentialAction <#write-t12-1>, <#write-t12-2>, <#write-t12-3>, <#write-t12-4>, <#write-t12-5>, <#write-t12-6>.
+<#write-t12-1> a sdo:ReadAction; sdo:position 1; sdo:description "Reads the recipe first."@en;
+  sdo:target [ a sdo:EntryPoint; sdo:httpMethod "GET"; sdo:urlTemplate "{pod}cookbook/{recipe}" ];
+  dcterms:conformsTo <#RecipeFileShape>;
+  dcterms:source <https://github.com/NoelDeMartin/umai/blob/27541b2f3bbad5e49f467f90e77fd69bd6ebee14/src/services/CookbookService.ts#L113>.
+<#write-t12-2> a sdo:DeleteAction; sdo:position 2; sdo:description "Only if the picture is in the cookbook. It is gone for good."@en;
+  sdo:target [ a sdo:EntryPoint; sdo:httpMethod "DELETE"; sdo:urlTemplate "{pod}cookbook/{recipe}.png" ];
+  dcterms:source <https://github.com/NoelDeMartin/umai/blob/27541b2f3bbad5e49f467f90e77fd69bd6ebee14/src/framework/core/services/CloudService.ts#L305>.
+<#write-t12-3> a sdo:ReadAction; sdo:position 3; sdo:description "Only with a public type index: finds the list of your public recipes."@en;
+  sdo:target [ a sdo:EntryPoint; sdo:httpMethod "GET"; sdo:urlTemplate "{pod}settings/publicTypeIndex" ];
+  dcterms:conformsTo <#TypeRegistrationShape>;
+  dcterms:source <https://github.com/NoelDeMartin/umai/blob/27541b2f3bbad5e49f467f90e77fd69bd6ebee14/src/services/CookbookService.ts#L160>.
+<#write-t12-4> a sdo:ReadAction; sdo:position 4; sdo:description "Looks if the recipe is in the public list."@en;
+  sdo:target [ a sdo:EntryPoint; sdo:httpMethod "GET"; sdo:urlTemplate "{pod}cookbook/public" ];
+  dcterms:conformsTo <#PublicListShape>;
+  dcterms:source <https://github.com/NoelDeMartin/umai/blob/27541b2f3bbad5e49f467f90e77fd69bd6ebee14/src/services/CookbookService.ts#L160>.
+<#write-t12-5> a sdo:UpdateAction; sdo:position 5; sdo:description "Only if it is listed: takes the recipe out of the list."@en;
+  sdo:target [ a sdo:EntryPoint; sdo:httpMethod "PATCH"; sdo:urlTemplate "{pod}cookbook/public" ];
+  dcterms:conformsTo <#PublicListShape>;
+  dcterms:source <https://github.com/NoelDeMartin/umai/blob/27541b2f3bbad5e49f467f90e77fd69bd6ebee14/src/services/CookbookService.ts#L172>.
+<#write-t12-6> a sdo:UpdateAction; sdo:position 6; sdo:description "The file is not deleted: all its content is replaced by a small note with the time of deletion, so other devices delete the recipe too."@en;
+  sdo:target [ a sdo:EntryPoint; sdo:httpMethod "PATCH"; sdo:urlTemplate "{pod}cookbook/{recipe}" ];
+  dcterms:conformsTo <#TombstoneShape>;
+  dcterms:source <https://github.com/NoelDeMartin/umai/blob/27541b2f3bbad5e49f467f90e77fd69bd6ebee14/src/framework/core/services/CloudService.ts#L315>.
+
+<urn:ujg:umai:share-umai> sdo:potentialAction <#share-umai-1>.
+<#share-umai-1> a sdo:ReadAction; sdo:position 1; sdo:description "Who may see the recipe now. The answer is in the headers."@en;
+  sdo:target [ a sdo:EntryPoint; sdo:httpMethod "HEAD"; sdo:urlTemplate "{pod}cookbook/{recipe}" ];
+  dcterms:source <https://github.com/NoelDeMartin/umai/blob/27541b2f3bbad5e49f467f90e77fd69bd6ebee14/src/components/recipe/RecipeAccessControl.vue#L191>.
+
+<urn:ujg:umai:share-t9> sdo:potentialAction <#share-t9-1>, <#share-t9-2>, <#share-t9-3>, <#share-t9-4>, <#share-t9-5>, <#share-t9-6>, <#share-t9-7>, <#share-t9-8>, <#share-t9-9>, <#share-t9-10>, <#share-t9-11>, <#share-t9-12>, <#share-t9-13>.
+<#share-t9-1> a sdo:ReadAction; sdo:position 1; sdo:description "The permissions of this recipe. If it has none of its own yet, those of the folders above are read."@en;
+  sdo:target [ a sdo:EntryPoint; sdo:httpMethod "GET"; sdo:urlTemplate "{pod}cookbook/{recipe}.acl" ];
+  dcterms:conformsTo <#AuthorizationShape>;
+  dcterms:source <https://github.com/NoelDeMartin/umai/blob/27541b2f3bbad5e49f467f90e77fd69bd6ebee14/src/components/recipe/RecipeAccessControl.vue#L172>.
+<#share-t9-2> a sdo:ReadAction; sdo:position 2; sdo:description "Only then: the permissions of the folder. If there are none either, the app goes up to the pod’s own."@en;
+  sdo:target [ a sdo:EntryPoint; sdo:httpMethod "GET"; sdo:urlTemplate "{pod}cookbook/.acl" ];
+  dcterms:conformsTo <#AuthorizationShape>;
+  dcterms:source <https://github.com/NoelDeMartin/umai/blob/27541b2f3bbad5e49f467f90e77fd69bd6ebee14/src/components/recipe/RecipeAccessControl.vue#L172>.
+<#share-t9-3> a sdo:UpdateAction; sdo:position 3; sdo:description "Only then: gives the recipe its own permissions. Only the owner’s rights are copied, so access other people had through the folder ends for this recipe."@en;
+  sdo:target [ a sdo:EntryPoint; sdo:httpMethod "PATCH"; sdo:urlTemplate "{pod}cookbook/{recipe}.acl" ];
+  dcterms:conformsTo <#AuthorizationShape>;
+  dcterms:source <https://github.com/NoelDeMartin/umai/blob/27541b2f3bbad5e49f467f90e77fd69bd6ebee14/src/components/recipe/RecipeAccessControl.vue#L172>.
+<#share-t9-4> a sdo:UpdateAction; sdo:position 4; sdo:description "Lets everybody read the recipe."@en;
+  sdo:target [ a sdo:EntryPoint; sdo:httpMethod "PATCH"; sdo:urlTemplate "{pod}cookbook/{recipe}.acl" ];
+  dcterms:conformsTo <#AuthorizationShape>;
+  dcterms:source <https://github.com/NoelDeMartin/umai/blob/27541b2f3bbad5e49f467f90e77fd69bd6ebee14/src/components/recipe/RecipeAccessControl.vue#L172>.
+<#share-t9-5> a sdo:UpdateAction; sdo:position 5; sdo:description "The same for the picture, if it is in the cookbook."@en;
+  sdo:target [ a sdo:EntryPoint; sdo:httpMethod "PATCH"; sdo:urlTemplate "{pod}cookbook/{recipe}.png.acl" ];
+  dcterms:conformsTo <#AuthorizationShape>;
+  dcterms:source <https://github.com/NoelDeMartin/umai/blob/27541b2f3bbad5e49f467f90e77fd69bd6ebee14/src/models/Recipe.ts#L177>.
+<#share-t9-6> a sdo:ReadAction; sdo:position 6; sdo:description "Only with a public type index: finds the list of your public recipes."@en;
+  sdo:target [ a sdo:EntryPoint; sdo:httpMethod "GET"; sdo:urlTemplate "{pod}settings/publicTypeIndex" ];
+  dcterms:conformsTo <#TypeRegistrationShape>;
+  dcterms:source <https://github.com/NoelDeMartin/umai/blob/27541b2f3bbad5e49f467f90e77fd69bd6ebee14/src/services/CookbookService.ts#L348>.
+<#share-t9-7> a sdo:UpdateAction; sdo:position 7; sdo:description "Adds the recipe to the list. The first time the list is created, with your name and WebID."@en;
+  sdo:target [ a sdo:EntryPoint; sdo:httpMethod "PATCH"; sdo:urlTemplate "{pod}cookbook/public" ];
+  dcterms:conformsTo <#PublicListShape>;
+  dcterms:source <https://github.com/NoelDeMartin/umai/blob/27541b2f3bbad5e49f467f90e77fd69bd6ebee14/cypress/fixtures/sparql/create-recipes-list.sparql#L1>.
+<#share-t9-8> a sdo:UpdateAction; sdo:position 8; sdo:description "Only without a public type index: creates one."@en;
+  sdo:target [ a sdo:EntryPoint; sdo:httpMethod "PUT"; sdo:urlTemplate "{pod}settings/publicTypeIndex" ];
+  dcterms:source <https://github.com/NoelDeMartin/umai/blob/27541b2f3bbad5e49f467f90e77fd69bd6ebee14/src/services/CookbookService.ts#L516>.
+<#share-t9-9> a sdo:UpdateAction; sdo:position 9; sdo:description "Only without a public type index: links the new one in your profile."@en;
+  sdo:target [ a sdo:EntryPoint; sdo:httpMethod "PATCH"; sdo:urlTemplate "{webid}" ];
+  dcterms:conformsTo <#ProfileShape>;
+  dcterms:source <https://github.com/NoelDeMartin/umai/blob/27541b2f3bbad5e49f467f90e77fd69bd6ebee14/cypress/fixtures/sparql/add-public-type-index.sparql#L1>.
+<#share-t9-10> a sdo:UpdateAction; sdo:position 10; sdo:description "Lets everybody read the new public type index."@en;
+  sdo:target [ a sdo:EntryPoint; sdo:httpMethod "PATCH"; sdo:urlTemplate "{pod}settings/publicTypeIndex.acl" ];
+  dcterms:conformsTo <#AuthorizationShape>;
+  dcterms:source <https://github.com/NoelDeMartin/umai/blob/27541b2f3bbad5e49f467f90e77fd69bd6ebee14/src/framework/core/services/AuthService.ts#L263>.
+<#share-t9-11> a sdo:UpdateAction; sdo:position 11; sdo:description "Only for a new list: adds its address, so other apps find it."@en;
+  sdo:target [ a sdo:EntryPoint; sdo:httpMethod "PATCH"; sdo:urlTemplate "{pod}settings/publicTypeIndex" ];
+  dcterms:conformsTo <#TypeRegistrationShape>;
+  dcterms:source <https://github.com/NoelDeMartin/umai/blob/27541b2f3bbad5e49f467f90e77fd69bd6ebee14/src/services/CookbookService.ts#L513>.
+<#share-t9-12> a sdo:UpdateAction; sdo:position 12; sdo:description "Only for a new list: lets everybody read it."@en;
+  sdo:target [ a sdo:EntryPoint; sdo:httpMethod "PATCH"; sdo:urlTemplate "{pod}cookbook/public.acl" ];
+  dcterms:conformsTo <#AuthorizationShape>;
+  dcterms:source <https://github.com/NoelDeMartin/umai/blob/27541b2f3bbad5e49f467f90e77fd69bd6ebee14/src/services/CookbookService.ts#L534>.
+<#share-t9-13> a sdo:UpdateAction; sdo:position 13; sdo:description "Notes in the recipe that it is in the list."@en;
+  sdo:target [ a sdo:EntryPoint; sdo:httpMethod "PATCH"; sdo:urlTemplate "{pod}cookbook/{recipe}" ];
+  dcterms:conformsTo <#ChangeShape>;
+  dcterms:source <https://github.com/NoelDeMartin/umai/blob/27541b2f3bbad5e49f467f90e77fd69bd6ebee14/cypress/fixtures/sparql/publish-ramen.sparql#L7>.
+
+<urn:ujg:umai:share-t10> sdo:potentialAction <#share-t10-1>, <#share-t10-2>, <#share-t10-3>, <#share-t10-4>, <#share-t10-5>, <#share-t10-6>, <#share-t10-7>, <#share-t10-8>.
+<#share-t10-1> a sdo:ReadAction; sdo:position 1; sdo:description "The permissions of this recipe. If it has none of its own yet, those of the folders above are read."@en;
+  sdo:target [ a sdo:EntryPoint; sdo:httpMethod "GET"; sdo:urlTemplate "{pod}cookbook/{recipe}.acl" ];
+  dcterms:conformsTo <#AuthorizationShape>;
+  dcterms:source <https://github.com/NoelDeMartin/umai/blob/27541b2f3bbad5e49f467f90e77fd69bd6ebee14/src/components/recipe/RecipeAccessControl.vue#L172>.
+<#share-t10-2> a sdo:ReadAction; sdo:position 2; sdo:description "Only then: the permissions of the folder. If there are none either, the app goes up to the pod’s own."@en;
+  sdo:target [ a sdo:EntryPoint; sdo:httpMethod "GET"; sdo:urlTemplate "{pod}cookbook/.acl" ];
+  dcterms:conformsTo <#AuthorizationShape>;
+  dcterms:source <https://github.com/NoelDeMartin/umai/blob/27541b2f3bbad5e49f467f90e77fd69bd6ebee14/src/components/recipe/RecipeAccessControl.vue#L172>.
+<#share-t10-3> a sdo:UpdateAction; sdo:position 3; sdo:description "Only then: gives the recipe its own permissions. Only the owner’s rights are copied, so access other people had through the folder ends for this recipe."@en;
+  sdo:target [ a sdo:EntryPoint; sdo:httpMethod "PATCH"; sdo:urlTemplate "{pod}cookbook/{recipe}.acl" ];
+  dcterms:conformsTo <#AuthorizationShape>;
+  dcterms:source <https://github.com/NoelDeMartin/umai/blob/27541b2f3bbad5e49f467f90e77fd69bd6ebee14/src/components/recipe/RecipeAccessControl.vue#L172>.
+<#share-t10-4> a sdo:UpdateAction; sdo:position 4; sdo:description "Lets everybody read the recipe."@en;
+  sdo:target [ a sdo:EntryPoint; sdo:httpMethod "PATCH"; sdo:urlTemplate "{pod}cookbook/{recipe}.acl" ];
+  dcterms:conformsTo <#AuthorizationShape>;
+  dcterms:source <https://github.com/NoelDeMartin/umai/blob/27541b2f3bbad5e49f467f90e77fd69bd6ebee14/src/components/recipe/RecipeAccessControl.vue#L172>.
+<#share-t10-5> a sdo:UpdateAction; sdo:position 5; sdo:description "The same for the picture, if it is in the cookbook."@en;
+  sdo:target [ a sdo:EntryPoint; sdo:httpMethod "PATCH"; sdo:urlTemplate "{pod}cookbook/{recipe}.png.acl" ];
+  dcterms:conformsTo <#AuthorizationShape>;
+  dcterms:source <https://github.com/NoelDeMartin/umai/blob/27541b2f3bbad5e49f467f90e77fd69bd6ebee14/src/models/Recipe.ts#L177>.
+<#share-t10-6> a sdo:ReadAction; sdo:position 6; sdo:description "Only with a public type index: finds the list of your public recipes."@en;
+  sdo:target [ a sdo:EntryPoint; sdo:httpMethod "GET"; sdo:urlTemplate "{pod}settings/publicTypeIndex" ];
+  dcterms:conformsTo <#TypeRegistrationShape>;
+  dcterms:source <https://github.com/NoelDeMartin/umai/blob/27541b2f3bbad5e49f467f90e77fd69bd6ebee14/src/components/recipe/RecipeAccessControl.vue#L173>.
+<#share-t10-7> a sdo:UpdateAction; sdo:position 7; sdo:description "Only if the recipe was public: takes it out of the list. The list itself stays."@en;
+  sdo:target [ a sdo:EntryPoint; sdo:httpMethod "PATCH"; sdo:urlTemplate "{pod}cookbook/public" ];
+  dcterms:conformsTo <#PublicListShape>;
+  dcterms:source <https://github.com/NoelDeMartin/umai/blob/27541b2f3bbad5e49f467f90e77fd69bd6ebee14/src/components/recipe/RecipeAccessControl.vue#L173>.
+<#share-t10-8> a sdo:UpdateAction; sdo:position 8; sdo:description "Only if the recipe was public: removes the link to the list from the recipe."@en;
+  sdo:target [ a sdo:EntryPoint; sdo:httpMethod "PATCH"; sdo:urlTemplate "{pod}cookbook/{recipe}" ];
+  dcterms:conformsTo <#ChangeShape>;
+  dcterms:source <https://github.com/NoelDeMartin/umai/blob/27541b2f3bbad5e49f467f90e77fd69bd6ebee14/cypress/fixtures/sparql/unpublish-ramen.sparql#L10>.
+
+<urn:ujg:umai:share-t11> sdo:potentialAction <#share-t11-1>, <#share-t11-2>, <#share-t11-3>, <#share-t11-4>, <#share-t11-5>, <#share-t11-6>.
+<#share-t11-1> a sdo:ReadAction; sdo:position 1; sdo:description "The permissions of this recipe."@en;
+  sdo:target [ a sdo:EntryPoint; sdo:httpMethod "GET"; sdo:urlTemplate "{pod}cookbook/{recipe}.acl" ];
+  dcterms:conformsTo <#AuthorizationShape>;
+  dcterms:source <https://github.com/NoelDeMartin/umai/blob/27541b2f3bbad5e49f467f90e77fd69bd6ebee14/src/components/recipe/RecipeAccessControl.vue#L172>.
+<#share-t11-2> a sdo:UpdateAction; sdo:position 2; sdo:description "Removes the entry for everybody. The file with the permissions stays, with the owner in it."@en;
+  sdo:target [ a sdo:EntryPoint; sdo:httpMethod "PATCH"; sdo:urlTemplate "{pod}cookbook/{recipe}.acl" ];
+  dcterms:conformsTo <#AuthorizationShape>;
+  dcterms:source <https://github.com/NoelDeMartin/umai/blob/27541b2f3bbad5e49f467f90e77fd69bd6ebee14/src/components/recipe/RecipeAccessControl.vue#L172>.
+<#share-t11-3> a sdo:UpdateAction; sdo:position 3; sdo:description "The same for the picture, if it is in the cookbook."@en;
+  sdo:target [ a sdo:EntryPoint; sdo:httpMethod "PATCH"; sdo:urlTemplate "{pod}cookbook/{recipe}.png.acl" ];
+  dcterms:conformsTo <#AuthorizationShape>;
+  dcterms:source <https://github.com/NoelDeMartin/umai/blob/27541b2f3bbad5e49f467f90e77fd69bd6ebee14/src/models/Recipe.ts#L177>.
+<#share-t11-4> a sdo:ReadAction; sdo:position 4; sdo:description "Only with a public type index: finds the list of your public recipes."@en;
+  sdo:target [ a sdo:EntryPoint; sdo:httpMethod "GET"; sdo:urlTemplate "{pod}settings/publicTypeIndex" ];
+  dcterms:conformsTo <#TypeRegistrationShape>;
+  dcterms:source <https://github.com/NoelDeMartin/umai/blob/27541b2f3bbad5e49f467f90e77fd69bd6ebee14/src/components/recipe/RecipeAccessControl.vue#L173>.
+<#share-t11-5> a sdo:UpdateAction; sdo:position 5; sdo:description "Only if the recipe was public: takes it out of the list. The list itself stays."@en;
+  sdo:target [ a sdo:EntryPoint; sdo:httpMethod "PATCH"; sdo:urlTemplate "{pod}cookbook/public" ];
+  dcterms:conformsTo <#PublicListShape>;
+  dcterms:source <https://github.com/NoelDeMartin/umai/blob/27541b2f3bbad5e49f467f90e77fd69bd6ebee14/src/components/recipe/RecipeAccessControl.vue#L173>.
+<#share-t11-6> a sdo:UpdateAction; sdo:position 6; sdo:description "Only if the recipe was public: removes the link to the list from the recipe."@en;
+  sdo:target [ a sdo:EntryPoint; sdo:httpMethod "PATCH"; sdo:urlTemplate "{pod}cookbook/{recipe}" ];
+  dcterms:conformsTo <#ChangeShape>;
+  dcterms:source <https://github.com/NoelDeMartin/umai/blob/27541b2f3bbad5e49f467f90e77fd69bd6ebee14/cypress/fixtures/sparql/unpublish-ramen.sparql#L10>.
+
+<urn:ujg:umai:share-t14> sdo:potentialAction <#share-t14-1>.
+<#share-t14-1> a sdo:ReadAction; sdo:position 1; sdo:description "The answer says that this server manages access in another way (ACP). Nothing is changed."@en;
+  sdo:target [ a sdo:EntryPoint; sdo:httpMethod "HEAD"; sdo:urlTemplate "{pod}cookbook/{recipe}" ];
+  dcterms:source <https://github.com/NoelDeMartin/umai/blob/27541b2f3bbad5e49f467f90e77fd69bd6ebee14/src/components/recipe/RecipeAccessControl.vue#L177>.
+
+<urn:ujg:umai:cloud-t1> sdo:potentialAction <#cloud-t1-1>, <#cloud-t1-2>, <#cloud-t1-3>, <#cloud-t1-4>.
+<#cloud-t1-1> a sdo:ReadAction; sdo:position 1; sdo:description "Which recipes there are. Pictures are left out, and folders inside are searched too."@en;
+  sdo:target [ a sdo:EntryPoint; sdo:httpMethod "GET"; sdo:urlTemplate "{pod}cookbook/" ];
+  dcterms:conformsTo <#CookbookShape>;
+  dcterms:source <https://github.com/NoelDeMartin/umai/blob/27541b2f3bbad5e49f467f90e77fd69bd6ebee14/src/framework/core/services/CloudService.ts#L531>.
+<#cloud-t1-2> a sdo:ReadAction; sdo:position 2; sdo:description "Every recipe, one file each."@en;
+  sdo:target [ a sdo:EntryPoint; sdo:httpMethod "GET"; sdo:urlTemplate "{pod}cookbook/{recipe}" ];
+  dcterms:conformsTo <#RecipeFileShape>;
+  dcterms:source <https://github.com/NoelDeMartin/umai/blob/27541b2f3bbad5e49f467f90e77fd69bd6ebee14/src/framework/core/services/CloudService.ts#L554>.
+<#cloud-t1-3> a sdo:UpdateAction; sdo:position 3; sdo:description "Only for recipes with changes that were not sent yet."@en;
+  sdo:target [ a sdo:EntryPoint; sdo:httpMethod "PATCH"; sdo:urlTemplate "{pod}cookbook/{recipe}" ];
+  dcterms:conformsTo <#RecipeFileShape>;
+  dcterms:source <https://github.com/NoelDeMartin/umai/blob/27541b2f3bbad5e49f467f90e77fd69bd6ebee14/src/framework/core/services/CloudService.ts#L322>.
+<#cloud-t1-4> a sdo:UpdateAction; sdo:position 4; sdo:description "Only for uploaded pictures that were not sent yet."@en;
+  sdo:target [ a sdo:EntryPoint; sdo:httpMethod "PUT"; sdo:urlTemplate "{pod}cookbook/{recipe}.png" ];
+  dcterms:source <https://github.com/NoelDeMartin/umai/blob/27541b2f3bbad5e49f467f90e77fd69bd6ebee14/src/framework/core/services/CloudService.ts#L354>.
+
+<urn:ujg:umai:cloud-t4> sdo:potentialAction <#cloud-t4-1>, <#cloud-t4-2>, <#cloud-t4-3>, <#cloud-t4-4>.
+<#cloud-t4-1> a sdo:ReadAction; sdo:position 1; sdo:description "Which recipes there are. Pictures are left out, and folders inside are searched too."@en;
+  sdo:target [ a sdo:EntryPoint; sdo:httpMethod "GET"; sdo:urlTemplate "{pod}cookbook/" ];
+  dcterms:conformsTo <#CookbookShape>;
+  dcterms:source <https://github.com/NoelDeMartin/umai/blob/27541b2f3bbad5e49f467f90e77fd69bd6ebee14/src/framework/core/services/CloudService.ts#L531>.
+<#cloud-t4-2> a sdo:ReadAction; sdo:position 2; sdo:description "Every recipe, one file each."@en;
+  sdo:target [ a sdo:EntryPoint; sdo:httpMethod "GET"; sdo:urlTemplate "{pod}cookbook/{recipe}" ];
+  dcterms:conformsTo <#RecipeFileShape>;
+  dcterms:source <https://github.com/NoelDeMartin/umai/blob/27541b2f3bbad5e49f467f90e77fd69bd6ebee14/src/framework/core/services/CloudService.ts#L554>.
+<#cloud-t4-3> a sdo:UpdateAction; sdo:position 3; sdo:description "Only for recipes with changes that were not sent yet."@en;
+  sdo:target [ a sdo:EntryPoint; sdo:httpMethod "PATCH"; sdo:urlTemplate "{pod}cookbook/{recipe}" ];
+  dcterms:conformsTo <#RecipeFileShape>;
+  dcterms:source <https://github.com/NoelDeMartin/umai/blob/27541b2f3bbad5e49f467f90e77fd69bd6ebee14/src/framework/core/services/CloudService.ts#L322>.
+<#cloud-t4-4> a sdo:UpdateAction; sdo:position 4; sdo:description "Only for uploaded pictures that were not sent yet."@en;
+  sdo:target [ a sdo:EntryPoint; sdo:httpMethod "PUT"; sdo:urlTemplate "{pod}cookbook/{recipe}.png" ];
+  dcterms:source <https://github.com/NoelDeMartin/umai/blob/27541b2f3bbad5e49f467f90e77fd69bd6ebee14/src/framework/core/services/CloudService.ts#L354>.
+
+<urn:ujg:umai:cloud-t3> sdo:potentialAction <#cloud-t3-1>.
+<#cloud-t3-1> a sdo:ReadAction; sdo:position 1; sdo:description "No answer from the pod. Nothing is sent, and the changes wait in this browser."@en;
+  sdo:target [ a sdo:EntryPoint; sdo:httpMethod "GET"; sdo:urlTemplate "{pod}cookbook/" ];
+  dcterms:conformsTo <#CookbookShape>;
+  dcterms:source <https://github.com/NoelDeMartin/umai/blob/27541b2f3bbad5e49f467f90e77fd69bd6ebee14/src/framework/core/services/CloudService.ts#L111>.
+
+<urn:ujg:umai:viewer-searching> sdo:potentialAction <#viewer-searching-1>.
+<#viewer-searching-1> a sdo:ReadAction; sdo:position 1; sdo:description "The address you gave. The app looks for a recipe in it, then for a list, then for a folder of recipes."@en;
+  sdo:target [ a sdo:EntryPoint; sdo:httpMethod "GET"; sdo:urlTemplate "{ownerPod}cookbook/{recipe}" ];
+  dcterms:conformsTo <#RecipeFileShape>;
+  dcterms:source <https://github.com/NoelDeMartin/umai/blob/27541b2f3bbad5e49f467f90e77fd69bd6ebee14/src/services/ViewerService.ts#L93>.
+
+<urn:ujg:umai:viewer-t5> sdo:potentialAction <#viewer-t5-1>.
+<#viewer-t5-1> a sdo:ReadAction; sdo:position 1; sdo:description "Refused by the owner’s pod if the recipe is private, or not found."@en;
+  sdo:target [ a sdo:EntryPoint; sdo:httpMethod "GET"; sdo:urlTemplate "{ownerPod}cookbook/{recipe}" ];
+  dcterms:source <https://github.com/NoelDeMartin/umai/blob/27541b2f3bbad5e49f467f90e77fd69bd6ebee14/src/routing/pages/viewer/components/ViewerForm.vue#L57>.
+
+<urn:ujg:umai:viewer-recipe> sdo:potentialAction <#viewer-recipe-1>, <#viewer-recipe-2>, <#viewer-recipe-3>, <#viewer-recipe-4>.
+<#viewer-recipe-1> a sdo:ReadAction; sdo:position 1; sdo:description "Only if the recipe names a list: the list, for “View more recipes”."@en;
+  sdo:target [ a sdo:EntryPoint; sdo:httpMethod "GET"; sdo:urlTemplate "{ownerPod}cookbook/public" ];
+  dcterms:conformsTo <#PublicListShape>;
+  dcterms:source <https://github.com/NoelDeMartin/umai/blob/27541b2f3bbad5e49f467f90e77fd69bd6ebee14/src/routing/pages/viewer/components/ViewerRecipe.vue#L144>.
+<#viewer-recipe-2> a sdo:ReadAction; sdo:position 2; sdo:description "Name and picture of the person who made the list."@en;
+  sdo:target [ a sdo:EntryPoint; sdo:httpMethod "GET"; sdo:urlTemplate "{theirWebid}" ];
+  dcterms:conformsTo <#ProfileShape>;
+  dcterms:source <https://github.com/NoelDeMartin/umai/blob/27541b2f3bbad5e49f467f90e77fd69bd6ebee14/src/routing/pages/viewer/components/ViewerRecipeCreator.vue#L37>.
+<#viewer-recipe-3> a sdo:ReadAction; sdo:position 3; sdo:description "The other recipes in the list, loaded in advance."@en;
+  sdo:target [ a sdo:EntryPoint; sdo:httpMethod "GET"; sdo:urlTemplate "{ownerPod}cookbook/{recipe}" ];
+  dcterms:conformsTo <#RecipeFileShape>;
+  dcterms:source <https://github.com/NoelDeMartin/umai/blob/27541b2f3bbad5e49f467f90e77fd69bd6ebee14/src/services/ViewerService.ts#L229>.
+<#viewer-recipe-4> a sdo:ReadAction; sdo:position 4; sdo:description "Only if the recipe names no list: tries to open its folder instead."@en;
+  sdo:target [ a sdo:EntryPoint; sdo:httpMethod "GET"; sdo:urlTemplate "{ownerPod}cookbook/" ];
+  dcterms:conformsTo <#CookbookShape>;
+  dcterms:source <https://github.com/NoelDeMartin/umai/blob/27541b2f3bbad5e49f467f90e77fd69bd6ebee14/src/routing/pages/viewer/components/ViewerRecipe.vue#L150>.
+
+<urn:ujg:umai:viewer-collection> sdo:potentialAction <#viewer-collection-1>, <#viewer-collection-2>.
+<#viewer-collection-1> a sdo:ReadAction; sdo:position 1; sdo:description "The list with its name and maker."@en;
+  sdo:target [ a sdo:EntryPoint; sdo:httpMethod "GET"; sdo:urlTemplate "{ownerPod}cookbook/public" ];
+  dcterms:conformsTo <#PublicListShape>;
+  dcterms:source <https://github.com/NoelDeMartin/umai/blob/27541b2f3bbad5e49f467f90e77fd69bd6ebee14/src/services/ViewerService.ts#L190>.
+<#viewer-collection-2> a sdo:ReadAction; sdo:position 2; sdo:description "Every recipe in the list."@en;
+  sdo:target [ a sdo:EntryPoint; sdo:httpMethod "GET"; sdo:urlTemplate "{ownerPod}cookbook/{recipe}" ];
+  dcterms:conformsTo <#RecipeFileShape>;
+  dcterms:source <https://github.com/NoelDeMartin/umai/blob/27541b2f3bbad5e49f467f90e77fd69bd6ebee14/src/services/ViewerService.ts#L229>.
+
+<urn:ujg:umai:viewer-t12> sdo:potentialAction <#viewer-t12-1>, <#viewer-t12-2>.
+<#viewer-t12-1> a sdo:ReadAction; sdo:position 1; sdo:description "Only when signed in. Looks if the address is still free; the pod answers “not found”."@en;
+  sdo:target [ a sdo:EntryPoint; sdo:httpMethod "GET"; sdo:urlTemplate "{pod}cookbook/{recipe}" ];
+  dcterms:source <https://github.com/NoelDeMartin/umai/blob/27541b2f3bbad5e49f467f90e77fd69bd6ebee14/src/routing/pages/viewer/components/ViewerRecipe.vue#L135>.
+<#viewer-t12-2> a sdo:UpdateAction; sdo:position 2; sdo:description "A copy in your own pod, with a link to the original. Later changes to the original don’t reach it."@en;
+  sdo:target [ a sdo:EntryPoint; sdo:httpMethod "PATCH"; sdo:urlTemplate "{pod}cookbook/{recipe}" ];
+  dcterms:conformsTo <#RecipeFileShape>;
+  dcterms:source <https://github.com/NoelDeMartin/umai/blob/27541b2f3bbad5e49f467f90e77fd69bd6ebee14/cypress/fixtures/sparql/create-ramen.sparql#L1>.
+
+<#ProfileShape> a sh:NodeShape; sh:name "Profile";
+  sh:property [ sh:path vcard:fn; sh:order 0; sh:datatype xsd:string; sh:maxCount 1 ];
+  sh:property [ sh:path foaf:name; sh:order 1; sh:datatype xsd:string; sh:maxCount 1; sh:description "Used if there is no vcard:fn."@en ];
+  sh:property [ sh:path vcard:hasPhoto; sh:order 2; sh:nodeKind sh:IRI; sh:maxCount 1 ];
+  sh:property [ sh:path foaf:img; sh:order 3; sh:nodeKind sh:IRI; sh:maxCount 1; sh:description "Used if there is no vcard:hasPhoto."@en ];
+  sh:property [ sh:path pim:storage; sh:order 4; sh:nodeKind sh:IRI; sh:description "The app takes the first one."@en ];
+  sh:property [ sh:path solid:oidcIssuer; sh:order 5; sh:nodeKind sh:IRI; sh:maxCount 1 ];
+  sh:property [ sh:path solid:privateTypeIndex; sh:order 6; sh:nodeKind sh:IRI; sh:maxCount 1 ];
+  sh:property [ sh:path solid:publicTypeIndex; sh:order 7; sh:nodeKind sh:IRI; sh:maxCount 1 ].
+
+<#TypeRegistrationShape> a sh:NodeShape; sh:name "TypeRegistration";
+  sh:targetClass solid:TypeRegistration;
+  sh:property [ sh:path solid:forClass; sh:order 0; sh:nodeKind sh:IRI; sh:minCount 1; sh:maxCount 1; sh:description "schema:Recipe for the cookbook, schema:ItemList for the public list."@en ];
+  sh:property [ sh:path solid:instanceContainer; sh:order 1; sh:nodeKind sh:IRI; sh:maxCount 1; sh:description "The folder of the cookbook."@en ];
+  sh:property [ sh:path solid:instance; sh:order 2; sh:nodeKind sh:IRI; sh:maxCount 1; sh:description "The public list."@en ].
+
+<#CookbookShape> a sh:NodeShape; sh:name "Cookbook";
+  sh:targetClass ldp:Container;
+  sh:property [ sh:path rdfs:label; sh:order 0; sh:datatype xsd:string; sh:maxCount 1 ];
+  sh:property [ sh:path ldp:contains; sh:order 1; sh:nodeKind sh:IRI; sh:description "Recipes, their pictures and the public list. Kept by the server."@en ].
+
+<#RecipeFileShape> a sh:NodeShape; sh:name "RecipeFile";
+  sh:targetClass crdt:Metadata;
+  sh:property [ sh:path crdt:resource; sh:order 0; sh:node <#RecipeShape>; sh:minCount 1; sh:maxCount 1; sh:description "The recipe itself, in the same file. Each step has such a record too."@en ];
+  sh:property [ sh:path crdt:createdAt; sh:order 1; sh:datatype xsd:dateTime; sh:minCount 1; sh:maxCount 1 ];
+  sh:property [ sh:path crdt:updatedAt; sh:order 2; sh:datatype xsd:dateTime; sh:minCount 1; sh:maxCount 1 ].
+
+<#RecipeShape> a sh:NodeShape; sh:name "Recipe";
+  sh:targetClass schema:Recipe;
+  sh:property [ sh:path schema:name; sh:order 0; sh:datatype xsd:string; sh:minCount 1; sh:maxCount 1 ];
+  sh:property [ sh:path schema:description; sh:order 1; sh:datatype xsd:string; sh:maxCount 1 ];
+  sh:property [ sh:path schema:image; sh:order 2; sh:nodeKind sh:IRI ];
+  sh:property [ sh:path schema:recipeYield; sh:order 3; sh:datatype xsd:string; sh:maxCount 1; sh:description "As typed, such as “4 persons”."@en ];
+  sh:property [ sh:path schema:prepTime; sh:order 4; sh:datatype xsd:string; sh:maxCount 1; sh:description "A duration such as PT45M."@en ];
+  sh:property [ sh:path schema:cookTime; sh:order 5; sh:datatype xsd:string; sh:maxCount 1; sh:description "A duration such as PT45M."@en ];
+  sh:property [ sh:path schema:recipeIngredient; sh:order 6; sh:datatype xsd:string; sh:description "One text each. Their order is not kept."@en ];
+  sh:property [ sh:path schema:recipeInstructions; sh:order 7; sh:node <#StepShape> ];
+  sh:property [ sh:path schema:sameAs; sh:order 8; sh:nodeKind sh:IRI; sh:description "Other addresses of the recipe, such as the page it comes from."@en ];
+  sh:property [ sh:path dcterms:isReferencedBy; sh:order 9; sh:nodeKind sh:IRI; sh:description "The public list, if the recipe is in it."@en ].
+
+<#StepShape> a sh:NodeShape; sh:name "Step";
+  sh:targetClass schema:HowToStep;
+  sh:property [ sh:path schema:text; sh:order 0; sh:datatype xsd:string; sh:minCount 1; sh:maxCount 1 ];
+  sh:property [ sh:path schema:position; sh:order 1; sh:datatype xsd:integer; sh:minCount 1; sh:maxCount 1 ].
+
+<#ChangeShape> a sh:NodeShape; sh:name "Change";
+  sh:targetClass crdt:SetPropertyOperation;
+  sh:property [ sh:path crdt:resource; sh:order 0; sh:nodeKind sh:IRI; sh:minCount 1; sh:maxCount 1; sh:description "The recipe or step that changed."@en ];
+  sh:property [ sh:path crdt:property; sh:order 1; sh:nodeKind sh:IRI; sh:minCount 1; sh:maxCount 1; sh:description "The term that changed, such as schema:name."@en ];
+  sh:property [ sh:path crdt:value; sh:order 2; sh:datatype xsd:string; sh:description "Written with its own type: text, number or address. Added and removed ingredients, steps and pictures are crdt:AddPropertyOperation and crdt:RemovePropertyOperation."@en ];
+  sh:property [ sh:path crdt:date; sh:order 3; sh:datatype xsd:dateTime; sh:minCount 1; sh:maxCount 1 ].
+
+<#TombstoneShape> a sh:NodeShape; sh:name "Tombstone";
+  sh:targetClass crdt:Tombstone;
+  sh:property [ sh:path crdt:resource; sh:order 0; sh:nodeKind sh:IRI; sh:minCount 1; sh:maxCount 1; sh:description "The recipe that was deleted."@en ];
+  sh:property [ sh:path crdt:deletedAt; sh:order 1; sh:datatype xsd:dateTime; sh:minCount 1; sh:maxCount 1 ].
+
+<#PublicListShape> a sh:NodeShape; sh:name "PublicList";
+  sh:targetClass schema:ItemList;
+  sh:property [ sh:path schema:name; sh:order 0; sh:datatype xsd:string; sh:maxCount 1; sh:description "Your name and “’s Public Recipes”, or just “Public Recipes”."@en ];
+  sh:property [ sh:path schema:description; sh:order 1; sh:datatype xsd:string; sh:maxCount 1; sh:description "Shown if there is one; Umai doesn’t write it."@en ];
+  sh:property [ sh:path dcterms:creator; sh:order 2; sh:nodeKind sh:IRI; sh:maxCount 1; sh:description "Your WebID."@en ];
+  sh:property [ sh:path schema:itemListElement; sh:order 3; sh:node <#ListItemShape> ].
+
+<#ListItemShape> a sh:NodeShape; sh:name "ListItem";
+  sh:targetClass schema:ListItem;
+  sh:property [ sh:path schema:item; sh:order 0; sh:nodeKind sh:IRI; sh:minCount 1; sh:maxCount 1; sh:description "The address of the recipe."@en ].
+
+<#AuthorizationShape> a sh:NodeShape; sh:name "Authorization";
+  sh:targetClass acl:Authorization;
+  sh:property [ sh:path acl:agent; sh:order 0; sh:nodeKind sh:IRI; sh:description "The owner."@en ];
+  sh:property [ sh:path acl:agentClass; sh:order 1; sh:nodeKind sh:IRI; sh:description "foaf:Agent, which means everybody."@en ];
+  sh:property [ sh:path acl:agentGroup; sh:order 2; sh:nodeKind sh:IRI ];
+  sh:property [ sh:path acl:accessTo; sh:order 3; sh:nodeKind sh:IRI ];
+  sh:property [ sh:path acl:default; sh:order 4; sh:nodeKind sh:IRI; sh:description "Only read, on folders."@en ];
+  sh:property [ sh:path acl:mode; sh:order 5; sh:nodeKind sh:IRI; sh:minCount 1 ].

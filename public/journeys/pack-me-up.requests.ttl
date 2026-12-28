@@ -1,0 +1,691 @@
+@prefix sdo: <http://schema.org/>.
+@prefix schema: <https://schema.org/>.
+@prefix dcterms: <http://purl.org/dc/terms/>.
+@prefix oa: <http://www.w3.org/ns/oa#>.
+@prefix sh: <http://www.w3.org/ns/shacl#>.
+@prefix xsd: <http://www.w3.org/2001/XMLSchema#>.
+@prefix foaf: <http://xmlns.com/foaf/0.1/>.
+@prefix vcard: <http://www.w3.org/2006/vcard/ns#>.
+@prefix pim: <http://www.w3.org/ns/pim/space#>.
+@prefix acl: <http://www.w3.org/ns/auth/acl#>.
+@prefix pmu: <https://pack-me-up.app/vocab#>.
+
+# What Pack Me Up asks the pod for at each step of its journey, read from its
+# source code (one link per request). A step or transition has actions
+# (sdo:potentialAction); each names method, address and the shape of the data.
+# Web annotations on a step (oa:Annotation) say which terms its screen shows or lets you change.
+<> dcterms:title "Pack Me Up: requests to the pod"@en;
+  dcterms:requires <pack-me-up.ujg.jsonld>;
+  dcterms:source <https://github.com/timgent/pack-me-up/tree/b06d6f3057a9d3354744ccbf6a6c1e285ccc5bba>.
+
+<#app-in-shown> a oa:Annotation; oa:motivatedBy oa:describing; oa:hasTarget <urn:ujg:pack-me-up:app-in>;
+  oa:hasBody pmu:PackingList, schema:name, dcterms:created, pmu:destination, pmu:packed, foaf:name.
+<#app-menu-shown> a oa:Annotation; oa:motivatedBy oa:describing; oa:hasTarget <urn:ujg:pack-me-up:app-menu>;
+  oa:hasBody foaf:name.
+<#wizard-form-shown> a oa:Annotation; oa:motivatedBy oa:describing; oa:hasTarget <urn:ujg:pack-me-up:wizard-form>;
+  oa:hasBody pmu:Person, pmu:hasPerson.
+<#wizard-form-edited> a oa:Annotation; oa:motivatedBy oa:editing; oa:hasTarget <urn:ujg:pack-me-up:wizard-form>;
+  oa:hasBody schema:name, schema:birthDate, pmu:ageRange, pmu:gender, pmu:species.
+<#wizard-done-shown> a oa:Annotation; oa:motivatedBy oa:describing; oa:hasTarget <urn:ujg:pack-me-up:wizard-done>;
+  oa:hasBody pmu:QuestionSet, pmu:hasQuestion, pmu:hasQuestionItem, pmu:hasPerson.
+<#questions-page-shown> a oa:Annotation; oa:motivatedBy oa:describing; oa:hasTarget <urn:ujg:pack-me-up:questions-page>;
+  oa:hasBody pmu:Person, schema:name, pmu:Question, pmu:text, pmu:QuestionOption, pmu:hasQuestionItem.
+<#questions-page-edited> a oa:Annotation; oa:motivatedBy oa:editing; oa:hasTarget <urn:ujg:pack-me-up:questions-page>;
+  oa:hasBody pmu:hasSectionOrderEntry, pmu:hasAlwaysNeededItem, pmu:hasOption.
+<#questions-people-shown> a oa:Annotation; oa:motivatedBy oa:describing; oa:hasTarget <urn:ujg:pack-me-up:questions-people>;
+  oa:hasBody pmu:Person.
+<#questions-people-edited> a oa:Annotation; oa:motivatedBy oa:editing; oa:hasTarget <urn:ujg:pack-me-up:questions-people>;
+  oa:hasBody schema:name, schema:birthDate, pmu:ageRange, pmu:personColor, pmu:personEmoji.
+<#questions-question-shown> a oa:Annotation; oa:motivatedBy oa:describing; oa:hasTarget <urn:ujg:pack-me-up:questions-question>;
+  oa:hasBody pmu:Question.
+<#questions-question-edited> a oa:Annotation; oa:motivatedBy oa:editing; oa:hasTarget <urn:ujg:pack-me-up:questions-question>;
+  oa:hasBody pmu:text, pmu:questionType.
+<#lists-page-shown> a oa:Annotation; oa:motivatedBy oa:describing; oa:hasTarget <urn:ujg:pack-me-up:lists-page>;
+  oa:hasBody pmu:PackingList, schema:name, dcterms:created, pmu:destination, pmu:packed.
+<#lists-guest-shown> a oa:Annotation; oa:motivatedBy oa:describing; oa:hasTarget <urn:ujg:pack-me-up:lists-guest>;
+  oa:hasBody pmu:PackingList, schema:name, dcterms:created, pmu:destination, pmu:packed.
+<#lists-offline-shown> a oa:Annotation; oa:motivatedBy oa:describing; oa:hasTarget <urn:ujg:pack-me-up:lists-offline>;
+  oa:hasBody pmu:PackingList, schema:name, dcterms:created, pmu:destination, pmu:packed.
+<#lists-menu-shown> a oa:Annotation; oa:motivatedBy oa:describing; oa:hasTarget <urn:ujg:pack-me-up:lists-menu>;
+  oa:hasBody pmu:PackingList, schema:name, dcterms:created, pmu:destination, pmu:packed.
+<#lists-offlinelist-shown> a oa:Annotation; oa:motivatedBy oa:describing; oa:hasTarget <urn:ujg:pack-me-up:lists-offlinelist>;
+  oa:hasBody pmu:PackingList, schema:name, pmu:destination, pmu:packed, pmu:category, pmu:personName.
+<#lists-offlinelist-edited> a oa:Annotation; oa:motivatedBy oa:editing; oa:hasTarget <urn:ujg:pack-me-up:lists-offlinelist>;
+  oa:hasBody pmu:hasGuest.
+<#lists-rename-shown> a oa:Annotation; oa:motivatedBy oa:describing; oa:hasTarget <urn:ujg:pack-me-up:lists-rename>;
+  oa:hasBody pmu:PackingList.
+<#lists-rename-edited> a oa:Annotation; oa:motivatedBy oa:editing; oa:hasTarget <urn:ujg:pack-me-up:lists-rename>;
+  oa:hasBody schema:name.
+<#lists-delete-shown> a oa:Annotation; oa:motivatedBy oa:describing; oa:hasTarget <urn:ujg:pack-me-up:lists-delete>;
+  oa:hasBody pmu:PackingList, schema:name.
+<#create-form-shown> a oa:Annotation; oa:motivatedBy oa:describing; oa:hasTarget <urn:ujg:pack-me-up:create-form>;
+  oa:hasBody pmu:PackingList, pmu:Person, pmu:ageRange.
+<#create-form-edited> a oa:Annotation; oa:motivatedBy oa:editing; oa:hasTarget <urn:ujg:pack-me-up:create-form>;
+  oa:hasBody schema:name, pmu:nights, pmu:destination, pmu:tripStartDate, pmu:tripEndDate, pmu:selectedPersonId, pmu:hasAnswer.
+<#list-view-shown> a oa:Annotation; oa:motivatedBy oa:describing; oa:hasTarget <urn:ujg:pack-me-up:list-view>;
+  oa:hasBody pmu:PackingList, schema:name, pmu:destination, pmu:packed, pmu:category, pmu:personName.
+<#list-view-edited> a oa:Annotation; oa:motivatedBy oa:editing; oa:hasTarget <urn:ujg:pack-me-up:list-view>;
+  oa:hasBody pmu:hasGuest.
+<#list-open-shown> a oa:Annotation; oa:motivatedBy oa:describing; oa:hasTarget <urn:ujg:pack-me-up:list-open>;
+  oa:hasBody pmu:PackingList, schema:name, pmu:destination, pmu:category, pmu:personName, pmu:PackingListItem, pmu:communal, pmu:personId.
+<#list-open-edited> a oa:Annotation; oa:motivatedBy oa:editing; oa:hasTarget <urn:ujg:pack-me-up:list-open>;
+  oa:hasBody pmu:itemText, pmu:packed, pmu:hasGuest.
+<#list-menu-shown> a oa:Annotation; oa:motivatedBy oa:describing; oa:hasTarget <urn:ujg:pack-me-up:list-menu>;
+  oa:hasBody pmu:PackingList, schema:name, pmu:destination, pmu:category, pmu:personName, pmu:PackingListItem, pmu:communal, pmu:personId.
+<#list-menu-edited> a oa:Annotation; oa:motivatedBy oa:editing; oa:hasTarget <urn:ujg:pack-me-up:list-menu>;
+  oa:hasBody pmu:itemText, pmu:packed, pmu:hasGuest.
+<#share-dialog-shown> a oa:Annotation; oa:motivatedBy oa:describing; oa:hasTarget <urn:ujg:pack-me-up:share-dialog>;
+  oa:hasBody acl:agent.
+<#share-found-shown> a oa:Annotation; oa:motivatedBy oa:describing; oa:hasTarget <urn:ujg:pack-me-up:share-found>;
+  oa:hasBody foaf:name.
+<#share-found-edited> a oa:Annotation; oa:motivatedBy oa:editing; oa:hasTarget <urn:ujg:pack-me-up:share-found>;
+  oa:hasBody acl:agent.
+<#share-granted-shown> a oa:Annotation; oa:motivatedBy oa:describing; oa:hasTarget <urn:ujg:pack-me-up:share-granted>;
+  oa:hasBody foaf:name.
+<#share-granted-edited> a oa:Annotation; oa:motivatedBy oa:editing; oa:hasTarget <urn:ujg:pack-me-up:share-granted>;
+  oa:hasBody acl:agent.
+<#share-coedited-shown> a oa:Annotation; oa:motivatedBy oa:describing; oa:hasTarget <urn:ujg:pack-me-up:share-coedited>;
+  oa:hasBody foaf:name, pmu:packed.
+<#share-coedited-edited> a oa:Annotation; oa:motivatedBy oa:editing; oa:hasTarget <urn:ujg:pack-me-up:share-coedited>;
+  oa:hasBody acl:agent.
+<#share-publicdone-edited> a oa:Annotation; oa:motivatedBy oa:editing; oa:hasTarget <urn:ujg:pack-me-up:share-publicdone>;
+  oa:hasBody acl:agentClass.
+<#received-list-shown> a oa:Annotation; oa:motivatedBy oa:describing; oa:hasTarget <urn:ujg:pack-me-up:received-list>;
+  oa:hasBody pmu:PackingList, schema:name, pmu:destination, pmu:category, pmu:personName, pmu:PackingListItem, pmu:communal, pmu:personId, foaf:name.
+<#received-list-edited> a oa:Annotation; oa:motivatedBy oa:editing; oa:hasTarget <urn:ujg:pack-me-up:received-list>;
+  oa:hasBody pmu:itemText, pmu:packed.
+<#received-inlists-shown> a oa:Annotation; oa:motivatedBy oa:describing; oa:hasTarget <urn:ujg:pack-me-up:received-inlists>;
+  oa:hasBody pmu:PackingList, schema:name, dcterms:created, pmu:destination, pmu:packed, foaf:name.
+<#received-public-shown> a oa:Annotation; oa:motivatedBy oa:describing; oa:hasTarget <urn:ujg:pack-me-up:received-public>;
+  oa:hasBody pmu:PackingList, schema:name, pmu:destination, pmu:packed, pmu:category, pmu:personName.
+<#received-revoked-shown> a oa:Annotation; oa:motivatedBy oa:describing; oa:hasTarget <urn:ujg:pack-me-up:received-revoked>;
+  oa:hasBody pmu:PackingList, schema:name, pmu:destination, pmu:category, pmu:personName, pmu:PackingListItem, pmu:communal, pmu:personId, foaf:name.
+<#received-revoked-edited> a oa:Annotation; oa:motivatedBy oa:editing; oa:hasTarget <urn:ujg:pack-me-up:received-revoked>;
+  oa:hasBody pmu:itemText, pmu:packed.
+<#sharing-overview-shown> a oa:Annotation; oa:motivatedBy oa:describing; oa:hasTarget <urn:ujg:pack-me-up:sharing-overview>;
+  oa:hasBody schema:name, acl:agent.
+<#sharing-invite-shown> a oa:Annotation; oa:motivatedBy oa:describing; oa:hasTarget <urn:ujg:pack-me-up:sharing-invite>;
+  oa:hasBody pmu:Invite, pmu:inviteKind, pmu:inviteCreatedAt, pmu:acceptedBy.
+<#sharing-redeemed-shown> a oa:Annotation; oa:motivatedBy oa:describing; oa:hasTarget <urn:ujg:pack-me-up:sharing-redeemed>;
+  oa:hasBody acl:agent, foaf:name.
+<#sharing-withme-shown> a oa:Annotation; oa:motivatedBy oa:describing; oa:hasTarget <urn:ujg:pack-me-up:sharing-withme>;
+  oa:hasBody pmu:SharedListContext, pmu:sharedListLabel, pmu:sharedWebId, foaf:name.
+<#invite-ready-shown> a oa:Annotation; oa:motivatedBy oa:describing; oa:hasTarget <urn:ujg:pack-me-up:invite-ready>;
+  oa:hasBody foaf:name.
+<#foreign-lists-shown> a oa:Annotation; oa:motivatedBy oa:describing; oa:hasTarget <urn:ujg:pack-me-up:foreign-lists>;
+  oa:hasBody pmu:PackingList, schema:name, dcterms:created, pmu:destination, pmu:packed, foaf:name.
+<#foreign-list-shown> a oa:Annotation; oa:motivatedBy oa:describing; oa:hasTarget <urn:ujg:pack-me-up:foreign-list>;
+  oa:hasBody pmu:PackingList, schema:name, pmu:destination, pmu:packed, pmu:category, pmu:personName, foaf:name.
+<#foreign-questions-shown> a oa:Annotation; oa:motivatedBy oa:describing; oa:hasTarget <urn:ujg:pack-me-up:foreign-questions>;
+  oa:hasBody pmu:Person, schema:name, pmu:Question, pmu:text, pmu:QuestionOption, pmu:hasQuestionItem, foaf:name.
+<#foreign-questions-edited> a oa:Annotation; oa:motivatedBy oa:editing; oa:hasTarget <urn:ujg:pack-me-up:foreign-questions>;
+  oa:hasBody pmu:hasSectionOrderEntry, pmu:hasAlwaysNeededItem, pmu:hasOption.
+
+<urn:ujg:pack-me-up:app-in> sdo:potentialAction <#app-in-1>, <#app-in-2>, <#app-in-3>, <#app-in-4>, <#app-in-5>, <#app-in-6>, <#app-in-7>, <#app-in-8>, <#app-in-9>, <#app-in-10>, <#app-in-11>.
+<#app-in-1> a sdo:ReadAction; sdo:position 1; sdo:description "Name, photo and where the pod is."@en;
+  sdo:target [ a sdo:EntryPoint; sdo:httpMethod "GET"; sdo:urlTemplate "{webid}" ];
+  dcterms:conformsTo <#ProfileShape>;
+  dcterms:source <https://github.com/timgent/pack-me-up/blob/b06d6f3057a9d3354744ccbf6a6c1e285ccc5bba/src/services/solidPod.ts#L283>.
+<#app-in-2> a sdo:ReadAction; sdo:position 2; sdo:description "Taken over if it is newer than the copy on this device."@en;
+  sdo:target [ a sdo:EntryPoint; sdo:httpMethod "GET"; sdo:urlTemplate "{pod}pack-me-up/packing-list-questions.ttl" ];
+  dcterms:conformsTo <#QuestionSetShape>;
+  dcterms:source <https://github.com/timgent/pack-me-up/blob/b06d6f3057a9d3354744ccbf6a6c1e285ccc5bba/src/services/solidPod.ts#L858>.
+<#app-in-3> a sdo:ReadAction; sdo:position 3; sdo:description "Which lists there are."@en;
+  sdo:target [ a sdo:EntryPoint; sdo:httpMethod "GET"; sdo:urlTemplate "{pod}pack-me-up/packing-lists/" ];
+  dcterms:source <https://github.com/timgent/pack-me-up/blob/b06d6f3057a9d3354744ccbf6a6c1e285ccc5bba/src/services/solidPod.ts#L1407>.
+<#app-in-4> a sdo:ReadAction; sdo:position 4; sdo:description "Every list, merged with the copy on this device."@en;
+  sdo:target [ a sdo:EntryPoint; sdo:httpMethod "GET"; sdo:urlTemplate "{pod}pack-me-up/packing-lists/{list}.ttl" ];
+  dcterms:conformsTo <#PackingListShape>;
+  dcterms:source <https://github.com/timgent/pack-me-up/blob/b06d6f3057a9d3354744ccbf6a6c1e285ccc5bba/src/services/solidPod.ts#L1417>.
+<#app-in-5> a sdo:ReadAction; sdo:position 5; sdo:description "Which lists were deleted on another device."@en;
+  sdo:target [ a sdo:EntryPoint; sdo:httpMethod "GET"; sdo:urlTemplate "{pod}pack-me-up/deleted-packing-lists.ttl" ];
+  dcterms:conformsTo <#DeletedPackingListsShape>;
+  dcterms:source <https://github.com/timgent/pack-me-up/blob/b06d6f3057a9d3354744ccbf6a6c1e285ccc5bba/src/services/solidPod.ts#L1422>.
+<#app-in-6> a sdo:DeleteAction; sdo:position 6; sdo:description "Only for a list that is marked as deleted but still in the pod, and wasn’t edited since."@en;
+  sdo:target [ a sdo:EntryPoint; sdo:httpMethod "DELETE"; sdo:urlTemplate "{pod}pack-me-up/packing-lists/{list}.ttl" ];
+  dcterms:conformsTo <#PackingListShape>;
+  dcterms:source <https://github.com/timgent/pack-me-up/blob/b06d6f3057a9d3354744ccbf6a6c1e285ccc5bba/src/services/solidPod.ts#L1514>.
+<#app-in-7> a sdo:UpdateAction; sdo:position 7; sdo:description "Only for lists that exist just on this device, or are newer here."@en;
+  sdo:target [ a sdo:EntryPoint; sdo:httpMethod "PUT"; sdo:urlTemplate "{pod}pack-me-up/packing-lists/{list}.ttl" ];
+  dcterms:conformsTo <#PackingListShape>;
+  dcterms:source <https://github.com/timgent/pack-me-up/blob/b06d6f3057a9d3354744ccbf6a6c1e285ccc5bba/src/services/solidPod.ts#L1591>.
+<#app-in-8> a sdo:UpdateAction; sdo:position 8; sdo:description "Only if the marks on this device and in the pod differ."@en;
+  sdo:target [ a sdo:EntryPoint; sdo:httpMethod "PUT"; sdo:urlTemplate "{pod}pack-me-up/deleted-packing-lists.ttl" ];
+  dcterms:conformsTo <#DeletedPackingListsShape>;
+  dcterms:source <https://github.com/timgent/pack-me-up/blob/b06d6f3057a9d3354744ccbf6a6c1e285ccc5bba/src/services/solidPod.ts#L1609>.
+<#app-in-9> a sdo:ReadAction; sdo:position 9; sdo:description "Setups other people share with you."@en;
+  sdo:target [ a sdo:EntryPoint; sdo:httpMethod "GET"; sdo:urlTemplate "{pod}pack-me-up/shared-with-me.ttl" ];
+  dcterms:conformsTo <#SharedWithMeListShape>;
+  dcterms:source <https://github.com/timgent/pack-me-up/blob/b06d6f3057a9d3354744ccbf6a6c1e285ccc5bba/src/services/solidPod.ts#L1621>.
+<#app-in-10> a sdo:ReadAction; sdo:position 10; sdo:description "Single lists other people share with you."@en;
+  sdo:target [ a sdo:EntryPoint; sdo:httpMethod "GET"; sdo:urlTemplate "{pod}pack-me-up/shared-lists-with-me.ttl" ];
+  dcterms:conformsTo <#SharedListsWithMeShape>;
+  dcterms:source <https://github.com/timgent/pack-me-up/blob/b06d6f3057a9d3354744ccbf6a6c1e285ccc5bba/src/services/solidPod.ts#L1643>.
+<#app-in-11> a sdo:ReadAction; sdo:position 11; sdo:description "Looks for invites somebody has accepted."@en;
+  sdo:target [ a sdo:EntryPoint; sdo:httpMethod "GET"; sdo:urlTemplate "{pod}pack-me-up/invites/" ];
+  dcterms:source <https://github.com/timgent/pack-me-up/blob/b06d6f3057a9d3354744ccbf6a6c1e285ccc5bba/src/services/invites.ts#L125>.
+
+<urn:ujg:pack-me-up:wizard-t3> sdo:potentialAction <#wizard-t3-1>.
+<#wizard-t3-1> a sdo:UpdateAction; sdo:position 1; sdo:description "The new people, questions and items."@en;
+  sdo:target [ a sdo:EntryPoint; sdo:httpMethod "PUT"; sdo:urlTemplate "{pod}pack-me-up/packing-list-questions.ttl" ];
+  dcterms:conformsTo <#QuestionSetShape>;
+  dcterms:source <https://github.com/timgent/pack-me-up/blob/b06d6f3057a9d3354744ccbf6a6c1e285ccc5bba/src/pages/useWizardGeneration.ts#L28>.
+
+<urn:ujg:pack-me-up:wizard-t5> sdo:potentialAction <#wizard-t5-1>.
+<#wizard-t5-1> a sdo:UpdateAction; sdo:position 1; sdo:description "Replaces the whole file, so the old questions are gone."@en;
+  sdo:target [ a sdo:EntryPoint; sdo:httpMethod "PUT"; sdo:urlTemplate "{pod}pack-me-up/packing-list-questions.ttl" ];
+  dcterms:conformsTo <#QuestionSetShape>;
+  dcterms:source <https://github.com/timgent/pack-me-up/blob/b06d6f3057a9d3354744ccbf6a6c1e285ccc5bba/src/pages/useWizardGeneration.ts#L28>.
+
+<urn:ujg:pack-me-up:questions-page> sdo:potentialAction <#questions-page-1>.
+<#questions-page-1> a sdo:ReadAction; sdo:position 1; sdo:description "Every 5 seconds, to pick up changes from other devices."@en;
+  sdo:target [ a sdo:EntryPoint; sdo:httpMethod "GET"; sdo:urlTemplate "{pod}pack-me-up/packing-list-questions.ttl" ];
+  dcterms:conformsTo <#QuestionSetShape>;
+  dcterms:source <https://github.com/timgent/pack-me-up/blob/b06d6f3057a9d3354744ccbf6a6c1e285ccc5bba/src/pages/questions-page.tsx#L1540>.
+
+<urn:ujg:pack-me-up:questions-t4> sdo:potentialAction <#questions-t4-1>.
+<#questions-t4-1> a sdo:UpdateAction; sdo:position 1; sdo:description "The whole file, with the changed people. A removed person stays in it with personDeletedAt."@en;
+  sdo:target [ a sdo:EntryPoint; sdo:httpMethod "PUT"; sdo:urlTemplate "{pod}pack-me-up/packing-list-questions.ttl" ];
+  dcterms:conformsTo <#QuestionSetShape>;
+  dcterms:source <https://github.com/timgent/pack-me-up/blob/b06d6f3057a9d3354744ccbf6a6c1e285ccc5bba/src/pages/questions-page.tsx#L1540>.
+
+<urn:ujg:pack-me-up:questions-t6> sdo:potentialAction <#questions-t6-1>.
+<#questions-t6-1> a sdo:UpdateAction; sdo:position 1; sdo:description "The whole file, with the new question."@en;
+  sdo:target [ a sdo:EntryPoint; sdo:httpMethod "PUT"; sdo:urlTemplate "{pod}pack-me-up/packing-list-questions.ttl" ];
+  dcterms:conformsTo <#QuestionSetShape>;
+  dcterms:source <https://github.com/timgent/pack-me-up/blob/b06d6f3057a9d3354744ccbf6a6c1e285ccc5bba/src/pages/questions-page.tsx#L1540>.
+
+<urn:ujg:pack-me-up:questions-t7> sdo:potentialAction <#questions-t7-1>.
+<#questions-t7-1> a sdo:UpdateAction; sdo:position 1; sdo:description "The whole file. A deleted question or always-needed item stays in it with its deletion time, so other devices remove it too. A deleted option, or an item inside one, is simply gone."@en;
+  sdo:target [ a sdo:EntryPoint; sdo:httpMethod "PUT"; sdo:urlTemplate "{pod}pack-me-up/packing-list-questions.ttl" ];
+  dcterms:conformsTo <#QuestionSetShape>;
+  dcterms:source <https://github.com/timgent/pack-me-up/blob/b06d6f3057a9d3354744ccbf6a6c1e285ccc5bba/src/pages/questions-page.tsx#L1540>.
+
+<urn:ujg:pack-me-up:lists-page> sdo:potentialAction <#lists-page-1>.
+<#lists-page-1> a sdo:ReadAction; sdo:position 1; sdo:description "For each list, to show whether it is private, shared or public."@en;
+  sdo:target [ a sdo:EntryPoint; sdo:httpMethod "GET"; sdo:urlTemplate "{pod}pack-me-up/packing-lists/{list}.ttl.acl" ];
+  dcterms:conformsTo <#AuthorizationShape>;
+  dcterms:source <https://github.com/timgent/pack-me-up/blob/b06d6f3057a9d3354744ccbf6a6c1e285ccc5bba/src/pages/packing-lists.tsx#L226>.
+
+<urn:ujg:pack-me-up:lists-t13> sdo:potentialAction <#lists-t13-1>.
+<#lists-t13-1> a sdo:UpdateAction; sdo:position 1; sdo:description "The list made offline, once the app syncs again."@en;
+  sdo:target [ a sdo:EntryPoint; sdo:httpMethod "PUT"; sdo:urlTemplate "{pod}pack-me-up/packing-lists/{list}.ttl" ];
+  dcterms:conformsTo <#PackingListShape>;
+  dcterms:source <https://github.com/timgent/pack-me-up/blob/b06d6f3057a9d3354744ccbf6a6c1e285ccc5bba/src/services/solidPod.ts#L1591>.
+
+<urn:ujg:pack-me-up:lists-t15> sdo:potentialAction <#lists-t15-1>.
+<#lists-t15-1> a sdo:UpdateAction; sdo:position 1; sdo:description "The copy, under a new id."@en;
+  sdo:target [ a sdo:EntryPoint; sdo:httpMethod "PUT"; sdo:urlTemplate "{pod}pack-me-up/packing-lists/{list}.ttl" ];
+  dcterms:conformsTo <#PackingListShape>;
+  dcterms:source <https://github.com/timgent/pack-me-up/blob/b06d6f3057a9d3354744ccbf6a6c1e285ccc5bba/src/pages/packing-lists.tsx#L141>.
+
+<urn:ujg:pack-me-up:lists-t17> sdo:potentialAction <#lists-t17-1>.
+<#lists-t17-1> a sdo:UpdateAction; sdo:position 1; sdo:description "The whole list with its new name."@en;
+  sdo:target [ a sdo:EntryPoint; sdo:httpMethod "PUT"; sdo:urlTemplate "{pod}pack-me-up/packing-lists/{list}.ttl" ];
+  dcterms:conformsTo <#PackingListShape>;
+  dcterms:source <https://github.com/timgent/pack-me-up/blob/b06d6f3057a9d3354744ccbf6a6c1e285ccc5bba/src/pages/packing-lists.tsx#L125>.
+
+<urn:ujg:pack-me-up:lists-t19> sdo:potentialAction <#lists-t19-1>, <#lists-t19-2>.
+<#lists-t19-1> a sdo:DeleteAction; sdo:position 1; sdo:description "The file is gone for good; there is no bin."@en;
+  sdo:target [ a sdo:EntryPoint; sdo:httpMethod "DELETE"; sdo:urlTemplate "{pod}pack-me-up/packing-lists/{list}.ttl" ];
+  dcterms:conformsTo <#PackingListShape>;
+  dcterms:source <https://github.com/timgent/pack-me-up/blob/b06d6f3057a9d3354744ccbf6a6c1e285ccc5bba/src/pages/packing-lists.tsx#L186>.
+<#lists-t19-2> a sdo:UpdateAction; sdo:position 2; sdo:description "Notes the list’s id and the time, so another device doesn’t upload its copy again. Not for a list somebody shared with you: that only leaves this device."@en;
+  sdo:target [ a sdo:EntryPoint; sdo:httpMethod "PUT"; sdo:urlTemplate "{pod}pack-me-up/deleted-packing-lists.ttl" ];
+  dcterms:conformsTo <#DeletedPackingListsShape>;
+  dcterms:source <https://github.com/timgent/pack-me-up/blob/b06d6f3057a9d3354744ccbf6a6c1e285ccc5bba/src/pages/packing-lists.tsx#L192>.
+
+<urn:ujg:pack-me-up:create-form> sdo:potentialAction <#create-form-1>.
+<#create-form-1> a sdo:ReadAction; sdo:position 1; sdo:description "The questions this form asks."@en;
+  sdo:target [ a sdo:EntryPoint; sdo:httpMethod "GET"; sdo:urlTemplate "{pod}pack-me-up/packing-list-questions.ttl" ];
+  dcterms:conformsTo <#QuestionSetShape>;
+  dcterms:source <https://github.com/timgent/pack-me-up/blob/b06d6f3057a9d3354744ccbf6a6c1e285ccc5bba/src/pages/create-packing-list.tsx#L368>.
+
+<urn:ujg:pack-me-up:create-t4> sdo:potentialAction <#create-t4-1>.
+<#create-t4-1> a sdo:UpdateAction; sdo:position 1; sdo:description "One new file per trip, with all its items. The id is random."@en;
+  sdo:target [ a sdo:EntryPoint; sdo:httpMethod "PUT"; sdo:urlTemplate "{pod}pack-me-up/packing-lists/{list}.ttl" ];
+  dcterms:conformsTo <#PackingListShape>;
+  dcterms:source <https://github.com/timgent/pack-me-up/blob/b06d6f3057a9d3354744ccbf6a6c1e285ccc5bba/src/pages/create-packing-list.tsx#L677>.
+
+<urn:ujg:pack-me-up:list-view> sdo:potentialAction <#list-view-1>.
+<#list-view-1> a sdo:ReadAction; sdo:position 1; sdo:description "Every 5 seconds, so ticks from other people appear."@en;
+  sdo:target [ a sdo:EntryPoint; sdo:httpMethod "GET"; sdo:urlTemplate "{pod}pack-me-up/packing-lists/{list}.ttl" ];
+  dcterms:conformsTo <#PackingListShape>;
+  dcterms:source <https://github.com/timgent/pack-me-up/blob/b06d6f3057a9d3354744ccbf6a6c1e285ccc5bba/src/pages/view-packing-list.tsx#L744>.
+
+<urn:ujg:pack-me-up:list-open> sdo:potentialAction <#list-open-1>.
+<#list-open-1> a sdo:ReadAction; sdo:position 1; sdo:description "Every 5 seconds, so ticks from other people appear."@en;
+  sdo:target [ a sdo:EntryPoint; sdo:httpMethod "GET"; sdo:urlTemplate "{pod}pack-me-up/packing-lists/{list}.ttl" ];
+  dcterms:conformsTo <#PackingListShape>;
+  dcterms:source <https://github.com/timgent/pack-me-up/blob/b06d6f3057a9d3354744ccbf6a6c1e285ccc5bba/src/pages/view-packing-list.tsx#L744>.
+
+<urn:ujg:pack-me-up:list-t2> sdo:potentialAction <#list-t2-1>.
+<#list-t2-1> a sdo:UpdateAction; sdo:position 1; sdo:description "The whole list, not just the changed item. A deleted item that came from the questions moves to hasDeletedItem; one added by hand is simply gone."@en;
+  sdo:target [ a sdo:EntryPoint; sdo:httpMethod "PUT"; sdo:urlTemplate "{pod}pack-me-up/packing-lists/{list}.ttl" ];
+  dcterms:conformsTo <#PackingListShape>;
+  dcterms:source <https://github.com/timgent/pack-me-up/blob/b06d6f3057a9d3354744ccbf6a6c1e285ccc5bba/src/pages/view-packing-list.tsx#L744>.
+
+<urn:ujg:pack-me-up:list-t3> sdo:potentialAction <#list-t3-1>.
+<#list-t3-1> a sdo:UpdateAction; sdo:position 1; sdo:description "Refused by the pod."@en;
+  sdo:target [ a sdo:EntryPoint; sdo:httpMethod "PUT"; sdo:urlTemplate "{pod}pack-me-up/packing-lists/{list}.ttl" ];
+  dcterms:conformsTo <#PackingListShape>;
+  dcterms:source <https://github.com/timgent/pack-me-up/blob/b06d6f3057a9d3354744ccbf6a6c1e285ccc5bba/src/pages/view-packing-list.tsx#L744>.
+
+<urn:ujg:pack-me-up:list-t6> sdo:potentialAction <#list-t6-1>.
+<#list-t6-1> a sdo:UpdateAction; sdo:position 1; sdo:description "The list with the changes from the questions."@en;
+  sdo:target [ a sdo:EntryPoint; sdo:httpMethod "PUT"; sdo:urlTemplate "{pod}pack-me-up/packing-lists/{list}.ttl" ];
+  dcterms:conformsTo <#PackingListShape>;
+  dcterms:source <https://github.com/timgent/pack-me-up/blob/b06d6f3057a9d3354744ccbf6a6c1e285ccc5bba/src/pages/view-packing-list.tsx#L744>.
+
+<urn:ujg:pack-me-up:connect-t3> sdo:potentialAction <#connect-t3-1>.
+<#connect-t3-1> a sdo:UpdateAction; sdo:position 1; sdo:description "Each of the guest’s lists."@en;
+  sdo:target [ a sdo:EntryPoint; sdo:httpMethod "PUT"; sdo:urlTemplate "{pod}pack-me-up/packing-lists/{list}.ttl" ];
+  dcterms:conformsTo <#PackingListShape>;
+  dcterms:source <https://github.com/timgent/pack-me-up/blob/b06d6f3057a9d3354744ccbf6a6c1e285ccc5bba/src/services/solidPod.ts#L1591>.
+
+<urn:ujg:pack-me-up:share-dialog> sdo:potentialAction <#share-dialog-1>.
+<#share-dialog-1> a sdo:ReadAction; sdo:position 1; sdo:description "Who has access now."@en;
+  sdo:target [ a sdo:EntryPoint; sdo:httpMethod "GET"; sdo:urlTemplate "{pod}pack-me-up/packing-lists/{list}.ttl.acl" ];
+  dcterms:conformsTo <#AuthorizationShape>;
+  dcterms:source <https://github.com/timgent/pack-me-up/blob/b06d6f3057a9d3354744ccbf6a6c1e285ccc5bba/src/services/solidPod.ts#L505>.
+
+<urn:ujg:pack-me-up:share-t1> sdo:potentialAction <#share-t1-1>.
+<#share-t1-1> a sdo:ReadAction; sdo:position 1; sdo:description "Their name and photo, to check it is the right person."@en;
+  sdo:target [ a sdo:EntryPoint; sdo:httpMethod "GET"; sdo:urlTemplate "{theirWebid}" ];
+  dcterms:conformsTo <#ProfileShape>;
+  dcterms:source <https://github.com/timgent/pack-me-up/blob/b06d6f3057a9d3354744ccbf6a6c1e285ccc5bba/src/services/solidPod.ts#L283>.
+
+<urn:ujg:pack-me-up:share-t5> sdo:potentialAction <#share-t5-1>, <#share-t5-2>.
+<#share-t5-1> a sdo:ReadAction; sdo:position 1; sdo:description "Reads the current permissions. Without a file of its own, it starts from the folder’s."@en;
+  sdo:target [ a sdo:EntryPoint; sdo:httpMethod "GET"; sdo:urlTemplate "{pod}pack-me-up/packing-lists/{list}.ttl.acl" ];
+  dcterms:conformsTo <#AuthorizationShape>;
+  dcterms:source <https://github.com/timgent/pack-me-up/blob/b06d6f3057a9d3354744ccbf6a6c1e285ccc5bba/src/services/solidPod.ts#L379>.
+<#share-t5-2> a sdo:UpdateAction; sdo:position 2; sdo:description "Lets this person read and change the list."@en;
+  sdo:target [ a sdo:EntryPoint; sdo:httpMethod "PUT"; sdo:urlTemplate "{pod}pack-me-up/packing-lists/{list}.ttl.acl" ];
+  dcterms:conformsTo <#AuthorizationShape>;
+  dcterms:source <https://github.com/timgent/pack-me-up/blob/b06d6f3057a9d3354744ccbf6a6c1e285ccc5bba/src/services/solidPod.ts#L379>.
+
+<urn:ujg:pack-me-up:share-t6> sdo:potentialAction <#share-t6-1>, <#share-t6-2>.
+<#share-t6-1> a sdo:ReadAction; sdo:position 1; sdo:description "Reads the current permissions. Without a file of its own, it starts from the folder’s."@en;
+  sdo:target [ a sdo:EntryPoint; sdo:httpMethod "GET"; sdo:urlTemplate "{pod}pack-me-up/packing-lists/{list}.ttl.acl" ];
+  dcterms:conformsTo <#AuthorizationShape>;
+  dcterms:source <https://github.com/timgent/pack-me-up/blob/b06d6f3057a9d3354744ccbf6a6c1e285ccc5bba/src/services/solidPod.ts#L379>.
+<#share-t6-2> a sdo:UpdateAction; sdo:position 2; sdo:description "Lets this person read and change the list."@en;
+  sdo:target [ a sdo:EntryPoint; sdo:httpMethod "PUT"; sdo:urlTemplate "{pod}pack-me-up/packing-lists/{list}.ttl.acl" ];
+  dcterms:conformsTo <#AuthorizationShape>;
+  dcterms:source <https://github.com/timgent/pack-me-up/blob/b06d6f3057a9d3354744ccbf6a6c1e285ccc5bba/src/services/solidPod.ts#L379>.
+
+<urn:ujg:pack-me-up:share-t7> sdo:potentialAction <#share-t7-1>, <#share-t7-2>.
+<#share-t7-1> a sdo:UpdateAction; sdo:position 1; sdo:description "The invite, under a secret address."@en;
+  sdo:target [ a sdo:EntryPoint; sdo:httpMethod "PUT"; sdo:urlTemplate "{pod}pack-me-up/invites/{token}" ];
+  dcterms:conformsTo <#InviteShape>;
+  dcterms:source <https://github.com/timgent/pack-me-up/blob/b06d6f3057a9d3354744ccbf6a6c1e285ccc5bba/src/services/invites.ts#L90>.
+<#share-t7-2> a sdo:UpdateAction; sdo:position 2; sdo:description "Anyone with the address may add to it, but not read it."@en;
+  sdo:target [ a sdo:EntryPoint; sdo:httpMethod "PUT"; sdo:urlTemplate "{pod}pack-me-up/invites/{token}.acl" ];
+  dcterms:conformsTo <#AuthorizationShape>;
+  dcterms:source <https://github.com/timgent/pack-me-up/blob/b06d6f3057a9d3354744ccbf6a6c1e285ccc5bba/src/services/invites.ts#L97>.
+
+<urn:ujg:pack-me-up:share-t10> sdo:potentialAction <#share-t10-1>.
+<#share-t10-1> a sdo:UpdateAction; sdo:position 1; sdo:description "Takes this person out again."@en;
+  sdo:target [ a sdo:EntryPoint; sdo:httpMethod "PUT"; sdo:urlTemplate "{pod}pack-me-up/packing-lists/{list}.ttl.acl" ];
+  dcterms:conformsTo <#AuthorizationShape>;
+  dcterms:source <https://github.com/timgent/pack-me-up/blob/b06d6f3057a9d3354744ccbf6a6c1e285ccc5bba/src/services/solidPod.ts#L470>.
+
+<urn:ujg:pack-me-up:share-t12> sdo:potentialAction <#share-t12-1>.
+<#share-t12-1> a sdo:UpdateAction; sdo:position 1; sdo:description "Anyone may read and change the list."@en;
+  sdo:target [ a sdo:EntryPoint; sdo:httpMethod "PUT"; sdo:urlTemplate "{pod}pack-me-up/packing-lists/{list}.ttl.acl" ];
+  dcterms:conformsTo <#AuthorizationShape>;
+  dcterms:source <https://github.com/timgent/pack-me-up/blob/b06d6f3057a9d3354744ccbf6a6c1e285ccc5bba/src/services/solidPod.ts#L419>.
+
+<urn:ujg:pack-me-up:share-t13> sdo:potentialAction <#share-t13-1>.
+<#share-t13-1> a sdo:UpdateAction; sdo:position 1; sdo:description "Takes public access away again."@en;
+  sdo:target [ a sdo:EntryPoint; sdo:httpMethod "PUT"; sdo:urlTemplate "{pod}pack-me-up/packing-lists/{list}.ttl.acl" ];
+  dcterms:conformsTo <#AuthorizationShape>;
+  dcterms:source <https://github.com/timgent/pack-me-up/blob/b06d6f3057a9d3354744ccbf6a6c1e285ccc5bba/src/services/solidPod.ts#L451>.
+
+<urn:ujg:pack-me-up:received-list> sdo:potentialAction <#received-list-1>.
+<#received-list-1> a sdo:ReadAction; sdo:position 1; sdo:description "Read from the owner’s pod every 5 seconds."@en;
+  sdo:target [ a sdo:EntryPoint; sdo:httpMethod "GET"; sdo:urlTemplate "{ownerPod}pack-me-up/packing-lists/{list}.ttl" ];
+  dcterms:conformsTo <#PackingListShape>;
+  dcterms:source <https://github.com/timgent/pack-me-up/blob/b06d6f3057a9d3354744ccbf6a6c1e285ccc5bba/src/pages/view-packing-list.tsx#L744>.
+
+<urn:ujg:pack-me-up:received-public> sdo:potentialAction <#received-public-1>.
+<#received-public-1> a sdo:ReadAction; sdo:position 1; sdo:description "Read from the owner’s pod every 5 seconds."@en;
+  sdo:target [ a sdo:EntryPoint; sdo:httpMethod "GET"; sdo:urlTemplate "{ownerPod}pack-me-up/packing-lists/{list}.ttl" ];
+  dcterms:conformsTo <#PackingListShape>;
+  dcterms:source <https://github.com/timgent/pack-me-up/blob/b06d6f3057a9d3354744ccbf6a6c1e285ccc5bba/src/pages/view-packing-list.tsx#L744>.
+
+<urn:ujg:pack-me-up:received-t3> sdo:potentialAction <#received-t3-1>.
+<#received-t3-1> a sdo:UpdateAction; sdo:position 1; sdo:description "Remembers the shared list in your own pod."@en;
+  sdo:target [ a sdo:EntryPoint; sdo:httpMethod "PUT"; sdo:urlTemplate "{pod}pack-me-up/shared-lists-with-me.ttl" ];
+  dcterms:conformsTo <#SharedListsWithMeShape>;
+  dcterms:source <https://github.com/timgent/pack-me-up/blob/b06d6f3057a9d3354744ccbf6a6c1e285ccc5bba/src/pages/view-packing-list.tsx#L448>.
+
+<urn:ujg:pack-me-up:received-t4> sdo:potentialAction <#received-t4-1>.
+<#received-t4-1> a sdo:UpdateAction; sdo:position 1; sdo:description "The whole list, written straight into the owner’s pod."@en;
+  sdo:target [ a sdo:EntryPoint; sdo:httpMethod "PUT"; sdo:urlTemplate "{ownerPod}pack-me-up/packing-lists/{list}.ttl" ];
+  dcterms:conformsTo <#PackingListShape>;
+  dcterms:source <https://github.com/timgent/pack-me-up/blob/b06d6f3057a9d3354744ccbf6a6c1e285ccc5bba/src/pages/view-packing-list.tsx#L744>.
+
+<urn:ujg:pack-me-up:received-t9> sdo:potentialAction <#received-t9-1>.
+<#received-t9-1> a sdo:UpdateAction; sdo:position 1; sdo:description "The whole list, written straight into the owner’s pod."@en;
+  sdo:target [ a sdo:EntryPoint; sdo:httpMethod "PUT"; sdo:urlTemplate "{ownerPod}pack-me-up/packing-lists/{list}.ttl" ];
+  dcterms:conformsTo <#PackingListShape>;
+  dcterms:source <https://github.com/timgent/pack-me-up/blob/b06d6f3057a9d3354744ccbf6a6c1e285ccc5bba/src/pages/view-packing-list.tsx#L744>.
+
+<urn:ujg:pack-me-up:received-t6> sdo:potentialAction <#received-t6-1>.
+<#received-t6-1> a sdo:ReadAction; sdo:position 1; sdo:description "Refused by the owner’s pod."@en;
+  sdo:target [ a sdo:EntryPoint; sdo:httpMethod "GET"; sdo:urlTemplate "{ownerPod}pack-me-up/packing-lists/{list}.ttl" ];
+  dcterms:conformsTo <#PackingListShape>;
+  dcterms:source <https://github.com/timgent/pack-me-up/blob/b06d6f3057a9d3354744ccbf6a6c1e285ccc5bba/src/pages/view-packing-list.tsx#L744>.
+
+<urn:ujg:pack-me-up:sharing-overview> sdo:potentialAction <#sharing-overview-1>, <#sharing-overview-2>, <#sharing-overview-3>.
+<#sharing-overview-1> a sdo:ReadAction; sdo:position 1; sdo:description "Which invite links are still open."@en;
+  sdo:target [ a sdo:EntryPoint; sdo:httpMethod "GET"; sdo:urlTemplate "{pod}pack-me-up/invites/" ];
+  dcterms:source <https://github.com/timgent/pack-me-up/blob/b06d6f3057a9d3354744ccbf6a6c1e285ccc5bba/src/services/invites.ts#L125>.
+<#sharing-overview-2> a sdo:ReadAction; sdo:position 2; sdo:description "Who may use the whole setup."@en;
+  sdo:target [ a sdo:EntryPoint; sdo:httpMethod "GET"; sdo:urlTemplate "{pod}pack-me-up/.acl" ];
+  dcterms:conformsTo <#AuthorizationShape>;
+  dcterms:source <https://github.com/timgent/pack-me-up/blob/b06d6f3057a9d3354744ccbf6a6c1e285ccc5bba/src/services/solidPod.ts#L555>.
+<#sharing-overview-3> a sdo:ReadAction; sdo:position 3; sdo:description "For each list, who may use it."@en;
+  sdo:target [ a sdo:EntryPoint; sdo:httpMethod "GET"; sdo:urlTemplate "{pod}pack-me-up/packing-lists/{list}.ttl.acl" ];
+  dcterms:conformsTo <#AuthorizationShape>;
+  dcterms:source <https://github.com/timgent/pack-me-up/blob/b06d6f3057a9d3354744ccbf6a6c1e285ccc5bba/src/pages/sharing-settings.tsx#L297>.
+
+<urn:ujg:pack-me-up:sharing-t3> sdo:potentialAction <#sharing-t3-1>, <#sharing-t3-2>.
+<#sharing-t3-1> a sdo:UpdateAction; sdo:position 1; sdo:description "The invite, under a secret address."@en;
+  sdo:target [ a sdo:EntryPoint; sdo:httpMethod "PUT"; sdo:urlTemplate "{pod}pack-me-up/invites/{token}" ];
+  dcterms:conformsTo <#InviteShape>;
+  dcterms:source <https://github.com/timgent/pack-me-up/blob/b06d6f3057a9d3354744ccbf6a6c1e285ccc5bba/src/services/invites.ts#L90>.
+<#sharing-t3-2> a sdo:UpdateAction; sdo:position 2; sdo:description "Anyone with the address may add to it, but not read it."@en;
+  sdo:target [ a sdo:EntryPoint; sdo:httpMethod "PUT"; sdo:urlTemplate "{pod}pack-me-up/invites/{token}.acl" ];
+  dcterms:conformsTo <#AuthorizationShape>;
+  dcterms:source <https://github.com/timgent/pack-me-up/blob/b06d6f3057a9d3354744ccbf6a6c1e285ccc5bba/src/services/invites.ts#L97>.
+
+<urn:ujg:pack-me-up:sharing-t5> sdo:potentialAction <#sharing-t5-1>, <#sharing-t5-2>, <#sharing-t5-3>.
+<#sharing-t5-1> a sdo:ReadAction; sdo:position 1; sdo:description "Who has accepted."@en;
+  sdo:target [ a sdo:EntryPoint; sdo:httpMethod "GET"; sdo:urlTemplate "{pod}pack-me-up/invites/{token}" ];
+  dcterms:conformsTo <#InviteShape>;
+  dcterms:source <https://github.com/timgent/pack-me-up/blob/b06d6f3057a9d3354744ccbf6a6c1e285ccc5bba/src/services/invites.ts#L125>.
+<#sharing-t5-2> a sdo:UpdateAction; sdo:position 2; sdo:description "Gives them the whole folder."@en;
+  sdo:target [ a sdo:EntryPoint; sdo:httpMethod "PUT"; sdo:urlTemplate "{pod}pack-me-up/.acl" ];
+  dcterms:conformsTo <#AuthorizationShape>;
+  dcterms:source <https://github.com/timgent/pack-me-up/blob/b06d6f3057a9d3354744ccbf6a6c1e285ccc5bba/src/hooks/useInviteRedemption.ts#L79>.
+<#sharing-t5-3> a sdo:DeleteAction; sdo:position 3; sdo:description "The invite is used up."@en;
+  sdo:target [ a sdo:EntryPoint; sdo:httpMethod "DELETE"; sdo:urlTemplate "{pod}pack-me-up/invites/{token}" ];
+  dcterms:conformsTo <#InviteShape>;
+  dcterms:source <https://github.com/timgent/pack-me-up/blob/b06d6f3057a9d3354744ccbf6a6c1e285ccc5bba/src/hooks/useInviteRedemption.ts#L88>.
+
+<urn:ujg:pack-me-up:sharing-t6> sdo:potentialAction <#sharing-t6-1>.
+<#sharing-t6-1> a sdo:DeleteAction; sdo:position 1; sdo:description "The link stops working at once."@en;
+  sdo:target [ a sdo:EntryPoint; sdo:httpMethod "DELETE"; sdo:urlTemplate "{pod}pack-me-up/invites/{token}" ];
+  dcterms:conformsTo <#InviteShape>;
+  dcterms:source <https://github.com/timgent/pack-me-up/blob/b06d6f3057a9d3354744ccbf6a6c1e285ccc5bba/src/pages/sharing-settings.tsx#L251>.
+
+<urn:ujg:pack-me-up:sharing-t8> sdo:potentialAction <#sharing-t8-1>.
+<#sharing-t8-1> a sdo:UpdateAction; sdo:position 1; sdo:description "Takes this person out of the whole folder."@en;
+  sdo:target [ a sdo:EntryPoint; sdo:httpMethod "PUT"; sdo:urlTemplate "{pod}pack-me-up/.acl" ];
+  dcterms:conformsTo <#AuthorizationShape>;
+  dcterms:source <https://github.com/timgent/pack-me-up/blob/b06d6f3057a9d3354744ccbf6a6c1e285ccc5bba/src/pages/sharing-settings.tsx#L360>.
+
+<urn:ujg:pack-me-up:sharing-t17> sdo:potentialAction <#sharing-t17-1>.
+<#sharing-t17-1> a sdo:UpdateAction; sdo:position 1; sdo:description "Removes the entry from your pod. The owner’s list stays."@en;
+  sdo:target [ a sdo:EntryPoint; sdo:httpMethod "PUT"; sdo:urlTemplate "{pod}pack-me-up/shared-lists-with-me.ttl" ];
+  dcterms:conformsTo <#SharedListsWithMeShape>;
+  dcterms:source <https://github.com/timgent/pack-me-up/blob/b06d6f3057a9d3354744ccbf6a6c1e285ccc5bba/src/pages/sharing-settings.tsx#L383>.
+
+<urn:ujg:pack-me-up:invite-t1> sdo:potentialAction <#invite-t1-1>, <#invite-t1-2>.
+<#invite-t1-1> a sdo:UpdateAction; sdo:position 1; sdo:description "Adds your WebID to the invite in the owner’s pod."@en;
+  sdo:target [ a sdo:EntryPoint; sdo:httpMethod "PATCH"; sdo:urlTemplate "{ownerPod}pack-me-up/invites/{token}" ];
+  dcterms:conformsTo <#InviteShape>;
+  dcterms:source <https://github.com/timgent/pack-me-up/blob/b06d6f3057a9d3354744ccbf6a6c1e285ccc5bba/src/services/invites.ts#L164>.
+<#invite-t1-2> a sdo:UpdateAction; sdo:position 2; sdo:description "Remembers the setup in your own pod, marked as waiting for access. An invite for one list goes to shared-lists-with-me.ttl instead."@en;
+  sdo:target [ a sdo:EntryPoint; sdo:httpMethod "PUT"; sdo:urlTemplate "{pod}pack-me-up/shared-with-me.ttl" ];
+  dcterms:conformsTo <#SharedWithMeListShape>;
+  dcterms:source <https://github.com/timgent/pack-me-up/blob/b06d6f3057a9d3354744ccbf6a6c1e285ccc5bba/src/pages/accept-invite.tsx#L94>.
+
+<urn:ujg:pack-me-up:foreign-lists> sdo:potentialAction <#foreign-lists-1>, <#foreign-lists-2>.
+<#foreign-lists-1> a sdo:ReadAction; sdo:position 1; sdo:description "Checks that you have access, and which lists there are."@en;
+  sdo:target [ a sdo:EntryPoint; sdo:httpMethod "GET"; sdo:urlTemplate "{ownerPod}pack-me-up/packing-lists/" ];
+  dcterms:source <https://github.com/timgent/pack-me-up/blob/b06d6f3057a9d3354744ccbf6a6c1e285ccc5bba/src/services/solidPod.ts#L620>.
+<#foreign-lists-2> a sdo:UpdateAction; sdo:position 2; sdo:description "Only the first time: remembers this setup in your own pod."@en;
+  sdo:target [ a sdo:EntryPoint; sdo:httpMethod "PUT"; sdo:urlTemplate "{pod}pack-me-up/shared-with-me.ttl" ];
+  dcterms:conformsTo <#SharedWithMeListShape>;
+  dcterms:source <https://github.com/timgent/pack-me-up/blob/b06d6f3057a9d3354744ccbf6a6c1e285ccc5bba/src/components/ForeignPodLayout.tsx#L87>.
+
+<urn:ujg:pack-me-up:foreign-list> sdo:potentialAction <#foreign-list-1>.
+<#foreign-list-1> a sdo:ReadAction; sdo:position 1; sdo:description "Every 5 seconds."@en;
+  sdo:target [ a sdo:EntryPoint; sdo:httpMethod "GET"; sdo:urlTemplate "{ownerPod}pack-me-up/packing-lists/{list}.ttl" ];
+  dcterms:conformsTo <#PackingListShape>;
+  dcterms:source <https://github.com/timgent/pack-me-up/blob/b06d6f3057a9d3354744ccbf6a6c1e285ccc5bba/src/pages/view-packing-list.tsx#L744>.
+
+<urn:ujg:pack-me-up:foreign-questions> sdo:potentialAction <#foreign-questions-1>.
+<#foreign-questions-1> a sdo:ReadAction; sdo:position 1; sdo:description "Every 5 seconds."@en;
+  sdo:target [ a sdo:EntryPoint; sdo:httpMethod "GET"; sdo:urlTemplate "{ownerPod}pack-me-up/packing-list-questions.ttl" ];
+  dcterms:conformsTo <#QuestionSetShape>;
+  dcterms:source <https://github.com/timgent/pack-me-up/blob/b06d6f3057a9d3354744ccbf6a6c1e285ccc5bba/src/pages/questions-page.tsx#L1540>.
+
+<urn:ujg:pack-me-up:foreign-t5> sdo:potentialAction <#foreign-t5-1>.
+<#foreign-t5-1> a sdo:UpdateAction; sdo:position 1; sdo:description "The new list, written into the owner’s pod."@en;
+  sdo:target [ a sdo:EntryPoint; sdo:httpMethod "PUT"; sdo:urlTemplate "{ownerPod}pack-me-up/packing-lists/{list}.ttl" ];
+  dcterms:conformsTo <#PackingListShape>;
+  dcterms:source <https://github.com/timgent/pack-me-up/blob/b06d6f3057a9d3354744ccbf6a6c1e285ccc5bba/src/pages/create-packing-list.tsx#L663>.
+
+<urn:ujg:pack-me-up:foreign-t9> sdo:potentialAction <#foreign-t9-1>.
+<#foreign-t9-1> a sdo:ReadAction; sdo:position 1; sdo:description "Refused by the owner’s pod."@en;
+  sdo:target [ a sdo:EntryPoint; sdo:httpMethod "GET"; sdo:urlTemplate "{ownerPod}pack-me-up/packing-lists/" ];
+  dcterms:source <https://github.com/timgent/pack-me-up/blob/b06d6f3057a9d3354744ccbf6a6c1e285ccc5bba/src/services/solidPod.ts#L620>.
+
+<urn:ujg:pack-me-up:backups-list> sdo:potentialAction <#backups-list-1>, <#backups-list-2>.
+<#backups-list-1> a sdo:ReadAction; sdo:position 1; sdo:description "Which backups there are."@en;
+  sdo:target [ a sdo:EntryPoint; sdo:httpMethod "GET"; sdo:urlTemplate "{pod}pack-me-up/backups/" ];
+  dcterms:source <https://github.com/timgent/pack-me-up/blob/b06d6f3057a9d3354744ccbf6a6c1e285ccc5bba/src/services/solidPodBackup.ts#L86>.
+<#backups-list-2> a sdo:ReadAction; sdo:position 2; sdo:description "Each one, to show what is in it. JSON, not RDF."@en;
+  sdo:target [ a sdo:EntryPoint; sdo:httpMethod "GET"; sdo:urlTemplate "{pod}pack-me-up/backups/backup-{time}.json" ];
+  dcterms:source <https://github.com/timgent/pack-me-up/blob/b06d6f3057a9d3354744ccbf6a6c1e285ccc5bba/src/services/solidPodBackup.ts#L111>.
+
+<urn:ujg:pack-me-up:backups-t3> sdo:potentialAction <#backups-t3-1>.
+<#backups-t3-1> a sdo:UpdateAction; sdo:position 1; sdo:description "All questions and lists in one JSON file."@en;
+  sdo:target [ a sdo:EntryPoint; sdo:httpMethod "PUT"; sdo:urlTemplate "{pod}pack-me-up/backups/backup-{time}.json" ];
+  dcterms:source <https://github.com/timgent/pack-me-up/blob/b06d6f3057a9d3354744ccbf6a6c1e285ccc5bba/src/services/solidPodBackup.ts#L70>.
+
+<urn:ujg:pack-me-up:backups-t4> sdo:potentialAction <#backups-t4-1>, <#backups-t4-2>, <#backups-t4-3>, <#backups-t4-4>.
+<#backups-t4-1> a sdo:ReadAction; sdo:position 1; sdo:description "The backup. JSON, not RDF."@en;
+  sdo:target [ a sdo:EntryPoint; sdo:httpMethod "GET"; sdo:urlTemplate "{pod}pack-me-up/backups/backup-{time}.json" ];
+  dcterms:source <https://github.com/timgent/pack-me-up/blob/b06d6f3057a9d3354744ccbf6a6c1e285ccc5bba/src/services/solidPodBackup.ts#L143>.
+<#backups-t4-2> a sdo:UpdateAction; sdo:position 2; sdo:description "Replaces the questions, if the backup has any."@en;
+  sdo:target [ a sdo:EntryPoint; sdo:httpMethod "PUT"; sdo:urlTemplate "{pod}pack-me-up/packing-list-questions.ttl" ];
+  dcterms:conformsTo <#QuestionSetShape>;
+  dcterms:source <https://github.com/timgent/pack-me-up/blob/b06d6f3057a9d3354744ccbf6a6c1e285ccc5bba/src/services/solidPodBackup.ts#L177>.
+<#backups-t4-3> a sdo:DeleteAction; sdo:position 3; sdo:description "Every list that isn’t in the backup."@en;
+  sdo:target [ a sdo:EntryPoint; sdo:httpMethod "DELETE"; sdo:urlTemplate "{pod}pack-me-up/packing-lists/{list}.ttl" ];
+  dcterms:conformsTo <#PackingListShape>;
+  dcterms:source <https://github.com/timgent/pack-me-up/blob/b06d6f3057a9d3354744ccbf6a6c1e285ccc5bba/src/services/solidPod.ts#L1141>.
+<#backups-t4-4> a sdo:UpdateAction; sdo:position 4; sdo:description "Every list from the backup."@en;
+  sdo:target [ a sdo:EntryPoint; sdo:httpMethod "PUT"; sdo:urlTemplate "{pod}pack-me-up/packing-lists/{list}.ttl" ];
+  dcterms:conformsTo <#PackingListShape>;
+  dcterms:source <https://github.com/timgent/pack-me-up/blob/b06d6f3057a9d3354744ccbf6a6c1e285ccc5bba/src/services/solidPodBackup.ts#L183>.
+
+<urn:ujg:pack-me-up:backups-t5> sdo:potentialAction <#backups-t5-1>.
+<#backups-t5-1> a sdo:DeleteAction; sdo:position 1; sdo:description "The app doesn’t ask first."@en;
+  sdo:target [ a sdo:EntryPoint; sdo:httpMethod "DELETE"; sdo:urlTemplate "{pod}pack-me-up/backups/backup-{time}.json" ];
+  dcterms:source <https://github.com/timgent/pack-me-up/blob/b06d6f3057a9d3354744ccbf6a6c1e285ccc5bba/src/services/solidPodBackup.ts#L133>.
+
+<urn:ujg:pack-me-up:data-t4> sdo:potentialAction <#data-t4-1>, <#data-t4-2>, <#data-t4-3>.
+<#data-t4-1> a sdo:ReadAction; sdo:position 1; sdo:description "Lists what is in the folder, and in each folder below it."@en;
+  sdo:target [ a sdo:EntryPoint; sdo:httpMethod "GET"; sdo:urlTemplate "{pod}pack-me-up/" ];
+  dcterms:source <https://github.com/timgent/pack-me-up/blob/b06d6f3057a9d3354744ccbf6a6c1e285ccc5bba/src/services/dataDeletion.ts#L134>.
+<#data-t4-2> a sdo:DeleteAction; sdo:position 2; sdo:description "Every file: lists, questions, deletion marks, sharing, invites and backups."@en;
+  sdo:target [ a sdo:EntryPoint; sdo:httpMethod "DELETE"; sdo:urlTemplate "{pod}pack-me-up/{file}" ];
+  dcterms:source <https://github.com/timgent/pack-me-up/blob/b06d6f3057a9d3354744ccbf6a6c1e285ccc5bba/src/services/dataDeletion.ts#L134>.
+<#data-t4-3> a sdo:DeleteAction; sdo:position 3; sdo:description "The empty folders, last of all the app’s own."@en;
+  sdo:target [ a sdo:EntryPoint; sdo:httpMethod "DELETE"; sdo:urlTemplate "{pod}pack-me-up/" ];
+  dcterms:source <https://github.com/timgent/pack-me-up/blob/b06d6f3057a9d3354744ccbf6a6c1e285ccc5bba/src/services/dataDeletion.ts#L134>.
+
+<#PackingListShape> a sh:NodeShape; sh:name "PackingList";
+  sh:targetClass pmu:PackingList;
+  dcterms:isVersionOf <https://packmeup.tim-gent.com/#PackingListShape>;
+  sh:property [ sh:path schema:name; sh:order 0; sh:datatype xsd:string; sh:minCount 1; sh:maxCount 1 ];
+  sh:property [ sh:path dcterms:created; sh:order 1; sh:datatype xsd:dateTime; sh:minCount 1; sh:maxCount 1 ];
+  sh:property [ sh:path dcterms:modified; sh:order 2; sh:datatype xsd:dateTime; sh:maxCount 1 ];
+  sh:property [ sh:path pmu:nights; sh:order 3; sh:datatype xsd:integer; sh:maxCount 1; sh:description "The app writes this, but the shape it publishes leaves it out."@en ];
+  sh:property [ sh:path pmu:destination; sh:order 4; sh:datatype xsd:string; sh:maxCount 1 ];
+  sh:property [ sh:path pmu:tripStartDate; sh:order 5; sh:datatype xsd:string; sh:maxCount 1 ];
+  sh:property [ sh:path pmu:tripEndDate; sh:order 6; sh:datatype xsd:string; sh:maxCount 1 ];
+  sh:property [ sh:path pmu:hasItem; sh:order 7; sh:node <#PackingListItemShape> ];
+  sh:property [ sh:path pmu:hasDeletedItem; sh:order 8; sh:node <#PackingListItemShape> ];
+  sh:property [ sh:path pmu:hasGuest; sh:order 9; sh:node <#GuestShape> ];
+  sh:property [ sh:path pmu:selectedPersonId; sh:order 10; sh:datatype xsd:string ];
+  sh:property [ sh:path pmu:hasAnswer; sh:order 11; sh:node <#AnswerShape> ].
+
+<#PackingListItemShape> a sh:NodeShape; sh:name "PackingListItem";
+  sh:targetClass pmu:PackingListItem;
+  sh:property [ sh:path pmu:itemText; sh:order 0; sh:datatype xsd:string; sh:minCount 1; sh:maxCount 1 ];
+  sh:property [ sh:path pmu:personId; sh:order 1; sh:datatype xsd:string; sh:minCount 1; sh:maxCount 1 ];
+  sh:property [ sh:path pmu:personName; sh:order 2; sh:datatype xsd:string; sh:minCount 1; sh:maxCount 1 ];
+  sh:property [ sh:path pmu:questionId; sh:order 3; sh:datatype xsd:string; sh:minCount 1; sh:maxCount 1 ];
+  sh:property [ sh:path pmu:optionId; sh:order 4; sh:datatype xsd:string; sh:minCount 1; sh:maxCount 1 ];
+  sh:property [ sh:path pmu:packed; sh:order 5; sh:datatype xsd:boolean; sh:minCount 1; sh:maxCount 1 ];
+  sh:property [ sh:path pmu:communal; sh:order 6; sh:datatype xsd:boolean; sh:maxCount 1 ];
+  sh:property [ sh:path pmu:quantity; sh:order 7; sh:datatype xsd:integer; sh:maxCount 1 ];
+  sh:property [ sh:path pmu:category; sh:order 8; sh:datatype xsd:string; sh:maxCount 1 ];
+  sh:property [ sh:path pmu:reviewed; sh:order 9; sh:datatype xsd:boolean; sh:maxCount 1 ];
+  sh:property [ sh:path pmu:lastMinute; sh:order 10; sh:datatype xsd:boolean; sh:maxCount 1 ];
+  sh:property [ sh:path pmu:textEdited; sh:order 11; sh:datatype xsd:boolean; sh:maxCount 1 ];
+  sh:property [ sh:path pmu:quantityEdited; sh:order 12; sh:datatype xsd:boolean; sh:maxCount 1 ];
+  sh:property [ sh:path pmu:order; sh:order 13; sh:datatype xsd:integer; sh:maxCount 1 ];
+  sh:property [ sh:path pmu:itemLastModified; sh:order 14; sh:datatype xsd:dateTime; sh:maxCount 1 ].
+
+<#GuestShape> a sh:NodeShape; sh:name "Guest";
+  sh:property [ sh:path schema:name; sh:order 0; sh:datatype xsd:string; sh:minCount 1; sh:maxCount 1 ].
+
+<#AnswerShape> a sh:NodeShape; sh:name "Answer";
+  sh:property [ sh:path pmu:questionId; sh:order 0; sh:datatype xsd:string; sh:minCount 1; sh:maxCount 1 ];
+  sh:property [ sh:path pmu:selectedOptionId; sh:order 1; sh:datatype xsd:string ].
+
+<#QuestionSetShape> a sh:NodeShape; sh:name "QuestionSet";
+  sh:targetClass pmu:QuestionSet;
+  dcterms:isVersionOf <https://packmeup.tim-gent.com/#QuestionSetShape>;
+  sh:property [ sh:path dcterms:modified; sh:order 0; sh:datatype xsd:dateTime; sh:maxCount 1 ];
+  sh:property [ sh:path pmu:templateVersion; sh:order 1; sh:datatype xsd:integer; sh:maxCount 1 ];
+  sh:property [ sh:path pmu:hasPerson; sh:order 2; sh:node <#PersonShape> ];
+  sh:property [ sh:path pmu:hasQuestion; sh:order 3; sh:node <#QuestionShape> ];
+  sh:property [ sh:path pmu:hasAlwaysNeededItem; sh:order 4; sh:node <#QuestionItemShape> ];
+  sh:property [ sh:path pmu:alwaysNeededEmptySection; sh:order 5; sh:datatype xsd:string ];
+  sh:property [ sh:path pmu:hasSectionOrderEntry; sh:order 6; sh:node <#SectionOrderEntryShape> ].
+
+<#PersonShape> a sh:NodeShape; sh:name "Person";
+  sh:targetClass pmu:Person;
+  sh:property [ sh:path schema:name; sh:order 0; sh:datatype xsd:string; sh:minCount 1; sh:maxCount 1 ];
+  sh:property [ sh:path schema:birthDate; sh:order 1; sh:datatype xsd:string; sh:maxCount 1 ];
+  sh:property [ sh:path pmu:ageRange; sh:order 2; sh:datatype xsd:string; sh:maxCount 1 ];
+  sh:property [ sh:path pmu:gender; sh:order 3; sh:datatype xsd:string; sh:maxCount 1 ];
+  sh:property [ sh:path pmu:species; sh:order 4; sh:datatype xsd:string; sh:maxCount 1 ];
+  sh:property [ sh:path pmu:personColor; sh:order 5; sh:datatype xsd:string; sh:maxCount 1 ];
+  sh:property [ sh:path pmu:personEmoji; sh:order 6; sh:datatype xsd:string; sh:maxCount 1 ];
+  sh:property [ sh:path pmu:personWebId; sh:order 7; sh:datatype xsd:string; sh:maxCount 1 ];
+  sh:property [ sh:path pmu:personLastModified; sh:order 8; sh:datatype xsd:dateTime; sh:maxCount 1 ];
+  sh:property [ sh:path pmu:personDeletedAt; sh:order 9; sh:datatype xsd:dateTime; sh:maxCount 1 ].
+
+<#QuestionShape> a sh:NodeShape; sh:name "Question";
+  sh:targetClass pmu:Question;
+  sh:property [ sh:path pmu:text; sh:order 0; sh:datatype xsd:string; sh:minCount 1; sh:maxCount 1 ];
+  sh:property [ sh:path pmu:questionStatus; sh:order 1; sh:datatype xsd:string; sh:minCount 1; sh:maxCount 1 ];
+  sh:property [ sh:path pmu:order; sh:order 2; sh:datatype xsd:integer; sh:minCount 1; sh:maxCount 1 ];
+  sh:property [ sh:path pmu:questionType; sh:order 3; sh:datatype xsd:string; sh:maxCount 1 ];
+  sh:property [ sh:path pmu:hasOption; sh:order 4; sh:node <#QuestionOptionShape> ];
+  sh:property [ sh:path pmu:questionLastModified; sh:order 5; sh:datatype xsd:dateTime; sh:maxCount 1 ];
+  sh:property [ sh:path pmu:questionDeletedAt; sh:order 6; sh:datatype xsd:dateTime; sh:maxCount 1 ].
+
+<#QuestionOptionShape> a sh:NodeShape; sh:name "QuestionOption";
+  sh:targetClass pmu:QuestionOption;
+  sh:property [ sh:path pmu:text; sh:order 0; sh:datatype xsd:string; sh:minCount 1; sh:maxCount 1 ];
+  sh:property [ sh:path pmu:order; sh:order 1; sh:datatype xsd:integer; sh:minCount 1; sh:maxCount 1 ];
+  sh:property [ sh:path pmu:hasQuestionItem; sh:order 2; sh:node <#QuestionItemShape> ];
+  sh:property [ sh:path pmu:emptySection; sh:order 3; sh:datatype xsd:string ].
+
+<#QuestionItemShape> a sh:NodeShape; sh:name "QuestionItem";
+  sh:targetClass pmu:QuestionItem;
+  sh:property [ sh:path pmu:text; sh:order 0; sh:datatype xsd:string; sh:minCount 1; sh:maxCount 1 ];
+  sh:property [ sh:path pmu:questionItemId; sh:order 1; sh:datatype xsd:string; sh:maxCount 1 ];
+  sh:property [ sh:path pmu:order; sh:order 2; sh:datatype xsd:integer; sh:maxCount 1 ];
+  sh:property [ sh:path pmu:category; sh:order 3; sh:datatype xsd:string; sh:maxCount 1 ];
+  sh:property [ sh:path pmu:communal; sh:order 4; sh:datatype xsd:boolean; sh:maxCount 1 ];
+  sh:property [ sh:path pmu:perNight; sh:order 5; sh:datatype xsd:decimal; sh:maxCount 1 ];
+  sh:property [ sh:path pmu:perNights; sh:order 6; sh:datatype xsd:integer; sh:maxCount 1 ];
+  sh:property [ sh:path pmu:maxQuantity; sh:order 7; sh:datatype xsd:integer; sh:maxCount 1 ];
+  sh:property [ sh:path pmu:hasAgeRange; sh:order 8; sh:datatype xsd:string ];
+  sh:property [ sh:path pmu:hasPersonSelection; sh:order 9; sh:node <#PersonSelectionShape> ];
+  sh:property [ sh:path pmu:questionItemLastModified; sh:order 10; sh:datatype xsd:dateTime; sh:maxCount 1 ];
+  sh:property [ sh:path pmu:questionItemDeletedAt; sh:order 11; sh:datatype xsd:dateTime; sh:maxCount 1 ].
+
+<#PersonSelectionShape> a sh:NodeShape; sh:name "PersonSelection";
+  sh:targetClass pmu:PersonSelection;
+  sh:property [ sh:path pmu:selectionPersonId; sh:order 0; sh:datatype xsd:string; sh:minCount 1; sh:maxCount 1 ];
+  sh:property [ sh:path pmu:selected; sh:order 1; sh:datatype xsd:boolean; sh:minCount 1; sh:maxCount 1 ];
+  sh:property [ sh:path pmu:order; sh:order 2; sh:datatype xsd:integer; sh:minCount 1; sh:maxCount 1 ].
+
+<#SectionOrderEntryShape> a sh:NodeShape; sh:name "SectionOrderEntry";
+  sh:targetClass pmu:SectionOrderEntry;
+  sh:property [ sh:path pmu:text; sh:order 0; sh:datatype xsd:string; sh:minCount 1; sh:maxCount 1 ];
+  sh:property [ sh:path pmu:order; sh:order 1; sh:datatype xsd:integer; sh:minCount 1; sh:maxCount 1 ].
+
+<#DeletedPackingListsShape> a sh:NodeShape; sh:name "DeletedPackingLists";
+  sh:targetClass pmu:DeletedPackingLists;
+  sh:property [ sh:path dcterms:modified; sh:order 0; sh:datatype xsd:dateTime; sh:minCount 1; sh:maxCount 1 ];
+  sh:property [ sh:path pmu:hasPackingListDeletion; sh:order 1; sh:node <#PackingListDeletionShape> ].
+
+<#PackingListDeletionShape> a sh:NodeShape; sh:name "PackingListDeletion";
+  sh:targetClass pmu:PackingListDeletion;
+  sh:property [ sh:path pmu:deletedListId; sh:order 0; sh:datatype xsd:string; sh:minCount 1; sh:maxCount 1 ];
+  sh:property [ sh:path pmu:listDeletedAt; sh:order 1; sh:datatype xsd:dateTime; sh:minCount 1; sh:maxCount 1 ].
+
+<#SharedWithMeListShape> a sh:NodeShape; sh:name "SharedWithMeList";
+  sh:targetClass pmu:SharedWithMeList;
+  sh:property [ sh:path dcterms:modified; sh:order 0; sh:datatype xsd:dateTime; sh:minCount 1; sh:maxCount 1 ];
+  sh:property [ sh:path pmu:hasSharedContext; sh:order 1; sh:node <#SharedContextShape> ].
+
+<#SharedContextShape> a sh:NodeShape; sh:name "SharedContext";
+  sh:targetClass pmu:SharedContext;
+  sh:property [ sh:path pmu:sharedPodUrl; sh:order 0; sh:datatype xsd:string; sh:minCount 1; sh:maxCount 1 ];
+  sh:property [ sh:path pmu:sharedAddedAt; sh:order 1; sh:datatype xsd:dateTime; sh:minCount 1; sh:maxCount 1 ];
+  sh:property [ sh:path pmu:sharedWebId; sh:order 2; sh:datatype xsd:string; sh:maxCount 1 ];
+  sh:property [ sh:path pmu:sharedLabel; sh:order 3; sh:datatype xsd:string; sh:maxCount 1 ];
+  sh:property [ sh:path pmu:sharedAwaitingAccess; sh:order 4; sh:datatype xsd:boolean; sh:maxCount 1 ].
+
+<#SharedListsWithMeShape> a sh:NodeShape; sh:name "SharedListsWithMe";
+  sh:targetClass pmu:SharedListsWithMe;
+  sh:property [ sh:path dcterms:modified; sh:order 0; sh:datatype xsd:dateTime; sh:minCount 1; sh:maxCount 1 ];
+  sh:property [ sh:path pmu:hasSharedList; sh:order 1; sh:node <#SharedListContextShape> ].
+
+<#SharedListContextShape> a sh:NodeShape; sh:name "SharedListContext";
+  sh:targetClass pmu:SharedListContext;
+  sh:property [ sh:path pmu:sharedListId; sh:order 0; sh:datatype xsd:string; sh:minCount 1; sh:maxCount 1 ];
+  sh:property [ sh:path pmu:sharedListUrl; sh:order 1; sh:datatype xsd:string; sh:minCount 1; sh:maxCount 1 ];
+  sh:property [ sh:path pmu:sharedPodUrl; sh:order 2; sh:datatype xsd:string; sh:minCount 1; sh:maxCount 1 ];
+  sh:property [ sh:path pmu:sharedAddedAt; sh:order 3; sh:datatype xsd:dateTime; sh:minCount 1; sh:maxCount 1 ];
+  sh:property [ sh:path pmu:sharedWebId; sh:order 4; sh:datatype xsd:string; sh:maxCount 1 ];
+  sh:property [ sh:path pmu:sharedListLabel; sh:order 5; sh:datatype xsd:string; sh:maxCount 1 ];
+  sh:property [ sh:path pmu:sharedAwaitingAccess; sh:order 6; sh:datatype xsd:boolean; sh:maxCount 1 ].
+
+<#InviteShape> a sh:NodeShape; sh:name "Invite";
+  sh:targetClass pmu:Invite;
+  sh:property [ sh:path pmu:inviteToken; sh:order 0; sh:datatype xsd:string; sh:minCount 1; sh:maxCount 1 ];
+  sh:property [ sh:path pmu:inviteKind; sh:order 1; sh:datatype xsd:string; sh:minCount 1; sh:maxCount 1 ];
+  sh:property [ sh:path pmu:inviteCreatedAt; sh:order 2; sh:datatype xsd:dateTime; sh:minCount 1; sh:maxCount 1 ];
+  sh:property [ sh:path pmu:inviteListId; sh:order 3; sh:datatype xsd:string; sh:maxCount 1 ];
+  sh:property [ sh:path pmu:inviteLabel; sh:order 4; sh:datatype xsd:string; sh:maxCount 1 ];
+  sh:property [ sh:path pmu:acceptedBy; sh:order 5; sh:nodeKind sh:IRI ].
+
+<#ProfileShape> a sh:NodeShape; sh:name "Profile";
+  sh:property [ sh:path foaf:name; sh:order 0; sh:datatype xsd:string; sh:maxCount 1 ];
+  sh:property [ sh:path vcard:hasPhoto; sh:order 1; sh:nodeKind sh:IRI; sh:maxCount 1 ];
+  sh:property [ sh:path pim:storage; sh:order 2; sh:nodeKind sh:IRI ].
+
+<#AuthorizationShape> a sh:NodeShape; sh:name "Authorization";
+  sh:targetClass acl:Authorization;
+  sh:property [ sh:path acl:accessTo; sh:order 0; sh:nodeKind sh:IRI ];
+  sh:property [ sh:path acl:default; sh:order 1; sh:nodeKind sh:IRI ];
+  sh:property [ sh:path acl:agent; sh:order 2; sh:nodeKind sh:IRI ];
+  sh:property [ sh:path acl:agentClass; sh:order 3; sh:nodeKind sh:IRI ];
+  sh:property [ sh:path acl:mode; sh:order 4; sh:nodeKind sh:IRI; sh:minCount 1 ].

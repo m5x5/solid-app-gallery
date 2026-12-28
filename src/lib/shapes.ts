@@ -103,6 +103,14 @@ const LINKML_RANGE: Record<string, string> = {
   [XSD + "boolean"]: "boolean",
 };
 
+// LinkML names attributes; two properties called "name" need their prefix.
+export function attributeNames(curies: string[]): string[] {
+  const local = (c: string) => localName(c.replace(/^([\w-]+):(?!\/\/)/, "$1#").replace(/[<>]/g, ""));
+  return curies.map((c) =>
+    curies.some((d) => d !== c && local(d) === local(c)) ? `${c.split(":")[0].replace(/\W/g, "")}_${local(c)}` : local(c)
+  );
+}
+
 function renderLinkML(shape: Shape): string {
   const cls = shapeClassName(shape.name);
   const out: string[] = [];
@@ -124,8 +132,9 @@ function renderLinkML(shape: Shape): string {
   }
   out.push("    attributes:");
   if (!shape.properties.length) out.push("      {}");
-  for (const p of shape.properties) {
-    out.push(`      ${localName(p.predicate)}:`);
+  const names = attributeNames(shape.properties.map((p) => curie(p.predicate)));
+  for (const [i, p] of shape.properties.entries()) {
+    out.push(`      ${names[i]}:`);
     out.push(`        slot_uri: ${curie(p.predicate)}`);
     out.push(`        range: ${p.kind === "iri" ? "uriorcurie" : p.kind === "literal" ? LINKML_RANGE[p.datatype || ""] || "string" : "Any"}`);
     if (!p.edited) out.push("        readonly: true");
@@ -175,7 +184,7 @@ function renderShEx(shape: Shape): string {
     const constraint = p.kind === "literal" ? curie(p.datatype || XSD + "string") : p.kind === "iri" ? "IRI" : ".";
     // Optional and repeatable: a screenshot shows the property exists, not
     // how many values a resource may carry.
-    out.push(`  ${curie(p.predicate)} ${constraint} *${last ? "" : " ;"}  // ${provenance(p)}`);
+    out.push(`  ${curie(p.predicate)} ${constraint} *${last ? "" : " ;"}  # ${provenance(p)}`);
   });
   out.push("}");
   return out.join("\n") + "\n";

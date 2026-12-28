@@ -1,0 +1,408 @@
+@prefix acl: <http://www.w3.org/ns/auth/acl#>.
+@prefix dcterms: <http://purl.org/dc/terms/>.
+@prefix foaf: <http://xmlns.com/foaf/0.1/>.
+@prefix ldp: <http://www.w3.org/ns/ldp#>.
+@prefix oa: <http://www.w3.org/ns/oa#>.
+@prefix oidc: <http://www.w3.org/ns/solid/oidc#>.
+@prefix pim: <http://www.w3.org/ns/pim/space#>.
+@prefix rdfs: <http://www.w3.org/2000/01/rdf-schema#>.
+@prefix schema: <https://schema.org/>.
+@prefix sdo: <http://schema.org/>.
+@prefix sh: <http://www.w3.org/ns/shacl#>.
+@prefix solid: <http://www.w3.org/ns/solid/terms#>.
+@prefix vcard: <http://www.w3.org/2006/vcard/ns#>.
+@prefix xsd: <http://www.w3.org/2001/XMLSchema#>.
+
+# What Penny asks the pod for at each step of its journey. A step or transition has actions
+# (sdo:potentialAction); each names method, address and the shape of the data. Web annotations on a step
+# (oa:Annotation) say which terms its screen shows or lets you change.
+<> dcterms:title "Penny: requests to the pod"@en;
+  dcterms:source <https://gitlab.com/VincentTunru/Penny/-/tree/792b7c4899cff96e9a1a2bb1065d758749b7842c>;
+  dcterms:requires <penny.ujg.jsonld>.
+
+<#app-home-in-shown> a oa:Annotation; oa:motivatedBy oa:describing; oa:hasTarget <urn:ujg:penny:app-home-in>;
+  oa:hasBody foaf:name, vcard:fn, pim:storage, solid:account.
+<#connect-webid-shown> a oa:Annotation; oa:motivatedBy oa:describing; oa:hasTarget <urn:ujg:penny:connect-webid>;
+  oa:hasBody solid:oidcIssuer.
+<#resource-tree-shown> a oa:Annotation; oa:motivatedBy oa:describing; oa:hasTarget <urn:ujg:penny:resource-tree>;
+  oa:hasBody ldp:contains.
+<#folder-list-shown> a oa:Annotation; oa:motivatedBy oa:describing; oa:hasTarget <urn:ujg:penny:folder-list>;
+  oa:hasBody ldp:contains.
+<#folder-name-shown> a oa:Annotation; oa:motivatedBy oa:describing; oa:hasTarget <urn:ujg:penny:folder-name>;
+  oa:hasBody ldp:contains.
+<#folder-created-shown> a oa:Annotation; oa:motivatedBy oa:describing; oa:hasTarget <urn:ujg:penny:folder-created>;
+  oa:hasBody ldp:contains.
+<#folder-taken-shown> a oa:Annotation; oa:motivatedBy oa:describing; oa:hasTarget <urn:ujg:penny:folder-taken>;
+  oa:hasBody ldp:contains.
+<#folder-uploaded-shown> a oa:Annotation; oa:motivatedBy oa:describing; oa:hasTarget <urn:ujg:penny:folder-uploaded>;
+  oa:hasBody ldp:contains.
+<#folder-upload-failed-shown> a oa:Annotation; oa:motivatedBy oa:describing; oa:hasTarget <urn:ujg:penny:folder-upload-failed>;
+  oa:hasBody ldp:contains.
+<#data-clientid-edited> a oa:Annotation; oa:motivatedBy oa:editing; oa:hasTarget <urn:ujg:penny:data-clientid>;
+  oa:hasBody oidc:client_name, oidc:redirect_uris.
+<#access-rules-edited> a oa:Annotation; oa:motivatedBy oa:editing; oa:hasTarget <urn:ujg:penny:access-rules>;
+  oa:hasBody acl:accessTo, acl:default, acl:mode, acl:agent, acl:agentClass.
+<#access-saved-edited> a oa:Annotation; oa:motivatedBy oa:editing; oa:hasTarget <urn:ujg:penny:access-saved>;
+  oa:hasBody acl:accessTo, acl:default, acl:mode, acl:agent, acl:agentClass.
+<#access-guard-edited> a oa:Annotation; oa:motivatedBy oa:editing; oa:hasTarget <urn:ujg:penny:access-guard>;
+  oa:hasBody acl:accessTo, acl:default, acl:mode, acl:agent, acl:agentClass.
+
+<urn:ujg:penny:app-home-in> sdo:potentialAction <#app-home-in-1>, <#app-home-in-2>, <#app-home-in-3>.
+<#app-home-in-1> a sdo:ReadAction; sdo:position 1; sdo:description "Your name and where your pods are."@en;
+  sdo:target [ a sdo:EntryPoint; sdo:httpMethod "GET"; sdo:urlTemplate "{webid}" ];
+  dcterms:conformsTo <#ProfileShape>;
+  dcterms:source <https://gitlab.com/VincentTunru/Penny/-/blob/792b7c4899cff96e9a1a2bb1065d758749b7842c/src/hooks/profile.ts#L20>.
+<#app-home-in-2> a sdo:ReadAction; sdo:position 2; sdo:description "Each document your profile points to for more details (rdfs:seeAlso)."@en;
+  sdo:target [ a sdo:EntryPoint; sdo:httpMethod "GET"; sdo:urlTemplate "{pod}{profileDetails}" ];
+  dcterms:conformsTo <#ProfileShape>;
+  dcterms:source <https://gitlab.com/VincentTunru/Penny/-/blob/792b7c4899cff96e9a1a2bb1065d758749b7842c/src/hooks/profile.ts#L62>.
+<#app-home-in-3> a sdo:ReadAction; sdo:position 3; sdo:description "Only if the profile names no pod: asks each folder above it whether it is the top of a pod."@en;
+  sdo:target [ a sdo:EntryPoint; sdo:httpMethod "HEAD"; sdo:urlTemplate "{pod}{folder}/" ];
+  dcterms:source <https://gitlab.com/VincentTunru/Penny/-/blob/792b7c4899cff96e9a1a2bb1065d758749b7842c/src/hooks/storages.ts#L25>.
+
+<urn:ujg:penny:connect-checking> sdo:potentialAction <#connect-checking-1>.
+<#connect-checking-1> a sdo:ReadAction; sdo:position 1; sdo:description "Only if no provider answers at the typed address: reads it as a profile, without signing in, to find the provider it names."@en;
+  sdo:target [ a sdo:EntryPoint; sdo:httpMethod "GET"; sdo:urlTemplate "{webid}" ];
+  dcterms:conformsTo <#ProfileShape>;
+  dcterms:source <https://gitlab.com/VincentTunru/Penny/-/blob/792b7c4899cff96e9a1a2bb1065d758749b7842c/src/functions/fetchIdp.ts#L11>.
+
+<urn:ujg:penny:resource-loading> sdo:potentialAction <#resource-loading-1>, <#resource-loading-2>, <#resource-loading-3>.
+<#resource-loading-1> a sdo:ReadAction; sdo:position 1; sdo:description "Asks for data (Turtle) first and takes any other format if there is none. The answer decides which page opens. For a file this already loads the whole file."@en;
+  sdo:target [ a sdo:EntryPoint; sdo:httpMethod "GET"; sdo:urlTemplate "{pod}{path}" ];
+  dcterms:source <https://gitlab.com/VincentTunru/Penny/-/blob/792b7c4899cff96e9a1a2bb1065d758749b7842c/src/hooks/resource.ts#L40>.
+<#resource-loading-2> a sdo:ReadAction; sdo:position 2; sdo:description "Asks whether this is the top of the pod."@en;
+  sdo:target [ a sdo:EntryPoint; sdo:httpMethod "HEAD"; sdo:urlTemplate "{pod}{path}" ];
+  dcterms:source <https://gitlab.com/VincentTunru/Penny/-/blob/792b7c4899cff96e9a1a2bb1065d758749b7842c/src/hooks/root.ts#L84>.
+<#resource-loading-3> a sdo:ReadAction; sdo:position 3; sdo:description "The same for each folder above, until the top of the pod is found. The tree view starts there."@en;
+  sdo:target [ a sdo:EntryPoint; sdo:httpMethod "HEAD"; sdo:urlTemplate "{pod}{folder}/" ];
+  dcterms:source <https://gitlab.com/VincentTunru/Penny/-/blob/792b7c4899cff96e9a1a2bb1065d758749b7842c/src/hooks/root.ts#L84>.
+
+<urn:ujg:penny:resource-t4> sdo:potentialAction <#resource-t4-1>.
+<#resource-t4-1> a sdo:ReadAction; sdo:position 1; sdo:description "Refused: 401 when signed out, 403 when signed in without permission."@en;
+  sdo:target [ a sdo:EntryPoint; sdo:httpMethod "GET"; sdo:urlTemplate "{pod}{path}" ];
+  dcterms:source <https://gitlab.com/VincentTunru/Penny/-/blob/792b7c4899cff96e9a1a2bb1065d758749b7842c/src/hooks/resource.ts#L40>.
+
+<urn:ujg:penny:resource-t5> sdo:potentialAction <#resource-t5-1>.
+<#resource-t5-1> a sdo:ReadAction; sdo:position 1; sdo:description "The pod answers that nothing is there (404)."@en;
+  sdo:target [ a sdo:EntryPoint; sdo:httpMethod "GET"; sdo:urlTemplate "{pod}{path}" ];
+  dcterms:source <https://gitlab.com/VincentTunru/Penny/-/blob/792b7c4899cff96e9a1a2bb1065d758749b7842c/src/hooks/resource.ts#L40>.
+
+<urn:ujg:penny:resource-t8> sdo:potentialAction <#resource-t8-1>.
+<#resource-t8-1> a sdo:ReadAction; sdo:position 1; sdo:description "The same address again, now signed in."@en;
+  sdo:target [ a sdo:EntryPoint; sdo:httpMethod "GET"; sdo:urlTemplate "{pod}{path}" ];
+  dcterms:source <https://gitlab.com/VincentTunru/Penny/-/blob/792b7c4899cff96e9a1a2bb1065d758749b7842c/src/hooks/resource.ts#L40>.
+
+<urn:ujg:penny:resource-tree> sdo:potentialAction <#resource-tree-1>.
+<#resource-tree-1> a sdo:ReadAction; sdo:position 1; sdo:description "The list of the top folder, and of each folder that is open in the tree."@en;
+  sdo:target [ a sdo:EntryPoint; sdo:httpMethod "GET"; sdo:urlTemplate "{pod}{folder}/" ];
+  dcterms:conformsTo <#ContainerShape>;
+  dcterms:source <https://gitlab.com/VincentTunru/Penny/-/blob/792b7c4899cff96e9a1a2bb1065d758749b7842c/src/components/TreeView.tsx#L59>.
+
+<urn:ujg:penny:folder-list> sdo:potentialAction <#folder-list-1>, <#folder-list-2>.
+<#folder-list-1> a sdo:ReadAction; sdo:position 1; sdo:description "What is in the folder. Its own data appears further down the same page."@en;
+  sdo:target [ a sdo:EntryPoint; sdo:httpMethod "GET"; sdo:urlTemplate "{pod}{folder}/" ];
+  dcterms:conformsTo <#ContainerShape>;
+  dcterms:source <https://gitlab.com/VincentTunru/Penny/-/blob/792b7c4899cff96e9a1a2bb1065d758749b7842c/src/hooks/resource.ts#L40>.
+<#folder-list-2> a sdo:ReadAction; sdo:position 2; sdo:description "Looks for access rules of its own, to show the right link. “Not found” is normal here: most things use the rules of a folder above."@en;
+  sdo:target [ a sdo:EntryPoint; sdo:httpMethod "GET"; sdo:urlTemplate "{pod}{path}.acl" ];
+  dcterms:conformsTo <#AuthorizationShape>;
+  dcterms:source <https://gitlab.com/VincentTunru/Penny/-/blob/792b7c4899cff96e9a1a2bb1065d758749b7842c/src/components/viewers/LinkedResourcesViewer.tsx#L46>.
+
+<urn:ujg:penny:folder-t3> sdo:potentialAction <#folder-t3-1>, <#folder-t3-2>, <#folder-t3-3>.
+<#folder-t3-1> a sdo:UpdateAction; sdo:position 1; sdo:description "An empty data document. It is only created if the name is free."@en;
+  sdo:target [ a sdo:EntryPoint; sdo:httpMethod "PUT"; sdo:urlTemplate "{pod}{file}" ];
+  dcterms:source <https://gitlab.com/VincentTunru/Penny/-/blob/792b7c4899cff96e9a1a2bb1065d758749b7842c/src/components/adders/ResourceAdder.tsx#L63>.
+<#folder-t3-2> a sdo:UpdateAction; sdo:position 2; sdo:description "Instead, if the name ends with /: an empty folder."@en;
+  sdo:target [ a sdo:EntryPoint; sdo:httpMethod "PUT"; sdo:urlTemplate "{pod}{folder}/" ];
+  dcterms:source <https://gitlab.com/VincentTunru/Penny/-/blob/792b7c4899cff96e9a1a2bb1065d758749b7842c/src/components/adders/ResourceAdder.tsx#L62>.
+<#folder-t3-3> a sdo:ReadAction; sdo:position 3; sdo:description "The list again, now with the new entry."@en;
+  sdo:target [ a sdo:EntryPoint; sdo:httpMethod "GET"; sdo:urlTemplate "{pod}{folder}/" ];
+  dcterms:conformsTo <#ContainerShape>;
+  dcterms:source <https://gitlab.com/VincentTunru/Penny/-/blob/792b7c4899cff96e9a1a2bb1065d758749b7842c/src/components/adders/ResourceAdder.tsx#L68>.
+
+<urn:ujg:penny:folder-t4> sdo:potentialAction <#folder-t4-1>.
+<#folder-t4-1> a sdo:UpdateAction; sdo:position 1; sdo:description "Refused because the name is in use (412). Nothing is overwritten."@en;
+  sdo:target [ a sdo:EntryPoint; sdo:httpMethod "PUT"; sdo:urlTemplate "{pod}{file}" ];
+  dcterms:source <https://gitlab.com/VincentTunru/Penny/-/blob/792b7c4899cff96e9a1a2bb1065d758749b7842c/src/components/adders/ResourceAdder.tsx#L63>.
+
+<urn:ujg:penny:folder-t9> sdo:potentialAction <#folder-t9-1>.
+<#folder-t9-1> a sdo:CreateAction; sdo:position 1; sdo:description "One request per file, all at once. The file name is only a suggestion: the pod picks another one if it is in use."@en;
+  sdo:target [ a sdo:EntryPoint; sdo:httpMethod "POST"; sdo:urlTemplate "{pod}{folder}/" ];
+  dcterms:source <https://gitlab.com/VincentTunru/Penny/-/blob/792b7c4899cff96e9a1a2bb1065d758749b7842c/src/components/adders/FileAdder.tsx#L28>.
+
+<urn:ujg:penny:folder-t11> sdo:potentialAction <#folder-t11-1>.
+<#folder-t11-1> a sdo:CreateAction; sdo:position 1; sdo:description "Refused for at least one file. Files that were accepted stay in the pod."@en;
+  sdo:target [ a sdo:EntryPoint; sdo:httpMethod "POST"; sdo:urlTemplate "{pod}{folder}/" ];
+  dcterms:source <https://gitlab.com/VincentTunru/Penny/-/blob/792b7c4899cff96e9a1a2bb1065d758749b7842c/src/components/adders/FileAdder.tsx#L28>.
+
+<urn:ujg:penny:folder-t12> sdo:potentialAction <#folder-t12-1>.
+<#folder-t12-1> a sdo:ReadAction; sdo:position 1; sdo:description "The list again, with the names the pod has given."@en;
+  sdo:target [ a sdo:EntryPoint; sdo:httpMethod "GET"; sdo:urlTemplate "{pod}{folder}/" ];
+  dcterms:conformsTo <#ContainerShape>;
+  dcterms:source <https://gitlab.com/VincentTunru/Penny/-/blob/792b7c4899cff96e9a1a2bb1065d758749b7842c/src/components/adders/FileAdder.tsx#L34>.
+
+<urn:ujg:penny:data-things> sdo:potentialAction <#data-things-1>, <#data-things-2>.
+<#data-things-1> a sdo:ReadAction; sdo:position 1; sdo:description "The whole document. Any vocabulary can be in it."@en;
+  sdo:target [ a sdo:EntryPoint; sdo:httpMethod "GET"; sdo:urlTemplate "{pod}{file}" ];
+  dcterms:source <https://gitlab.com/VincentTunru/Penny/-/blob/792b7c4899cff96e9a1a2bb1065d758749b7842c/src/hooks/resource.ts#L40>.
+<#data-things-2> a sdo:ReadAction; sdo:position 2; sdo:description "Looks for access rules of its own, to show the right link. “Not found” is normal here."@en;
+  sdo:target [ a sdo:EntryPoint; sdo:httpMethod "GET"; sdo:urlTemplate "{pod}{path}.acl" ];
+  dcterms:conformsTo <#AuthorizationShape>;
+  dcterms:source <https://gitlab.com/VincentTunru/Penny/-/blob/792b7c4899cff96e9a1a2bb1065d758749b7842c/src/components/viewers/LinkedResourcesViewer.tsx#L46>.
+
+<urn:ujg:penny:data-empty> sdo:potentialAction <#data-empty-1>, <#data-empty-2>.
+<#data-empty-1> a sdo:ReadAction; sdo:position 1; sdo:description "The whole document. Any vocabulary can be in it."@en;
+  sdo:target [ a sdo:EntryPoint; sdo:httpMethod "GET"; sdo:urlTemplate "{pod}{file}" ];
+  dcterms:source <https://gitlab.com/VincentTunru/Penny/-/blob/792b7c4899cff96e9a1a2bb1065d758749b7842c/src/hooks/resource.ts#L40>.
+<#data-empty-2> a sdo:ReadAction; sdo:position 2; sdo:description "Looks for access rules of its own, to show the right link. “Not found” is normal here."@en;
+  sdo:target [ a sdo:EntryPoint; sdo:httpMethod "GET"; sdo:urlTemplate "{pod}{path}.acl" ];
+  dcterms:conformsTo <#AuthorizationShape>;
+  dcterms:source <https://gitlab.com/VincentTunru/Penny/-/blob/792b7c4899cff96e9a1a2bb1065d758749b7842c/src/components/viewers/LinkedResourcesViewer.tsx#L46>.
+
+<urn:ujg:penny:data-t10> sdo:potentialAction <#data-t10-1>, <#data-t10-2>.
+<#data-t10-1> a sdo:UpdateAction; sdo:position 1; sdo:description "Only the new value is sent, so other changes to the document stay."@en;
+  sdo:target [ a sdo:EntryPoint; sdo:httpMethod "PATCH"; sdo:urlTemplate "{pod}{file}" ];
+  dcterms:source <https://gitlab.com/VincentTunru/Penny/-/blob/792b7c4899cff96e9a1a2bb1065d758749b7842c/src/components/adders/ObjectAdder.tsx#L70>.
+<#data-t10-2> a sdo:ReadAction; sdo:position 2; sdo:description "Reads the document again."@en;
+  sdo:target [ a sdo:EntryPoint; sdo:httpMethod "GET"; sdo:urlTemplate "{pod}{file}" ];
+  dcterms:source <https://gitlab.com/VincentTunru/Penny/-/blob/792b7c4899cff96e9a1a2bb1065d758749b7842c/src/hooks/resource.ts#L112>.
+
+<urn:ujg:penny:data-t11> sdo:potentialAction <#data-t11-1>.
+<#data-t11-1> a sdo:UpdateAction; sdo:position 1; sdo:description "Refused or failed. The value isn’t saved."@en;
+  sdo:target [ a sdo:EntryPoint; sdo:httpMethod "PATCH"; sdo:urlTemplate "{pod}{file}" ];
+  dcterms:source <https://gitlab.com/VincentTunru/Penny/-/blob/792b7c4899cff96e9a1a2bb1065d758749b7842c/src/components/adders/ObjectAdder.tsx#L70>.
+
+<urn:ujg:penny:data-t13> sdo:potentialAction <#data-t13-1>, <#data-t13-2>.
+<#data-t13-1> a sdo:UpdateAction; sdo:position 1; sdo:description "Takes out one value, or all values of the thing."@en;
+  sdo:target [ a sdo:EntryPoint; sdo:httpMethod "PATCH"; sdo:urlTemplate "{pod}{file}" ];
+  dcterms:source <https://gitlab.com/VincentTunru/Penny/-/blob/792b7c4899cff96e9a1a2bb1065d758749b7842c/src/components/viewers/PredicateViewer.tsx#L142>.
+<#data-t13-2> a sdo:ReadAction; sdo:position 2; sdo:description "Reads the document again."@en;
+  sdo:target [ a sdo:EntryPoint; sdo:httpMethod "GET"; sdo:urlTemplate "{pod}{file}" ];
+  dcterms:source <https://gitlab.com/VincentTunru/Penny/-/blob/792b7c4899cff96e9a1a2bb1065d758749b7842c/src/hooks/resource.ts#L112>.
+
+<urn:ujg:penny:data-t14> sdo:potentialAction <#data-t14-1>.
+<#data-t14-1> a sdo:UpdateAction; sdo:position 1; sdo:description "Refused by the pod (403)."@en;
+  sdo:target [ a sdo:EntryPoint; sdo:httpMethod "PATCH"; sdo:urlTemplate "{pod}{file}" ];
+  dcterms:source <https://gitlab.com/VincentTunru/Penny/-/blob/792b7c4899cff96e9a1a2bb1065d758749b7842c/src/components/viewers/ThingViewer.tsx#L54>.
+
+<urn:ujg:penny:data-t16> sdo:potentialAction <#data-t16-1>, <#data-t16-2>.
+<#data-t16-1> a sdo:UpdateAction; sdo:position 1; sdo:description "Only for “Undo.”: puts the thing back as it was."@en;
+  sdo:target [ a sdo:EntryPoint; sdo:httpMethod "PATCH"; sdo:urlTemplate "{pod}{file}" ];
+  dcterms:source <https://gitlab.com/VincentTunru/Penny/-/blob/792b7c4899cff96e9a1a2bb1065d758749b7842c/src/components/viewers/DatasetViewer.tsx#L64>.
+<#data-t16-2> a sdo:ReadAction; sdo:position 2; sdo:description "Reads the document again."@en;
+  sdo:target [ a sdo:EntryPoint; sdo:httpMethod "GET"; sdo:urlTemplate "{pod}{file}" ];
+  dcterms:source <https://gitlab.com/VincentTunru/Penny/-/blob/792b7c4899cff96e9a1a2bb1065d758749b7842c/src/hooks/resource.ts#L112>.
+
+<urn:ujg:penny:data-turtle> sdo:potentialAction <#data-turtle-1>.
+<#data-turtle-1> a sdo:ReadAction; sdo:position 1; sdo:description "The document once more, this time as text."@en;
+  sdo:target [ a sdo:EntryPoint; sdo:httpMethod "GET"; sdo:urlTemplate "{pod}{file}" ];
+  dcterms:source <https://gitlab.com/VincentTunru/Penny/-/blob/792b7c4899cff96e9a1a2bb1065d758749b7842c/src/hooks/turtle.ts#L18>.
+
+<urn:ujg:penny:data-t18> sdo:potentialAction <#data-t18-1>.
+<#data-t18-1> a sdo:UpdateAction; sdo:position 1; sdo:description "Replaces the whole document with the text in the field. “Undo.” sends the old text in the same way."@en;
+  sdo:target [ a sdo:EntryPoint; sdo:httpMethod "PUT"; sdo:urlTemplate "{pod}{file}" ];
+  dcterms:source <https://gitlab.com/VincentTunru/Penny/-/blob/792b7c4899cff96e9a1a2bb1065d758749b7842c/src/hooks/turtle.ts#L61>.
+
+<urn:ujg:penny:data-t19> sdo:potentialAction <#data-t19-1>.
+<#data-t19-1> a sdo:UpdateAction; sdo:position 1; sdo:description "Refused or failed. The document in the pod stays as it was."@en;
+  sdo:target [ a sdo:EntryPoint; sdo:httpMethod "PUT"; sdo:urlTemplate "{pod}{file}" ];
+  dcterms:source <https://gitlab.com/VincentTunru/Penny/-/blob/792b7c4899cff96e9a1a2bb1065d758749b7842c/src/hooks/turtle.ts#L61>.
+
+<urn:ujg:penny:data-t20> sdo:potentialAction <#data-t20-1>.
+<#data-t20-1> a sdo:UpdateAction; sdo:position 1; sdo:description "The text is stored with its typo: Penny doesn’t check it before sending."@en;
+  sdo:target [ a sdo:EntryPoint; sdo:httpMethod "PUT"; sdo:urlTemplate "{pod}{file}" ];
+  dcterms:source <https://gitlab.com/VincentTunru/Penny/-/blob/792b7c4899cff96e9a1a2bb1065d758749b7842c/src/hooks/turtle.ts#L61>.
+
+<urn:ujg:penny:data-broken> sdo:potentialAction <#data-broken-1>.
+<#data-broken-1> a sdo:ReadAction; sdo:position 1; sdo:description "The pod still delivers the document, but Penny can’t read it."@en;
+  sdo:target [ a sdo:EntryPoint; sdo:httpMethod "GET"; sdo:urlTemplate "{pod}{file}" ];
+  dcterms:source <https://gitlab.com/VincentTunru/Penny/-/blob/792b7c4899cff96e9a1a2bb1065d758749b7842c/src/components/viewers/DatasetViewer.tsx#L82>.
+
+<urn:ujg:penny:data-t24> sdo:potentialAction <#data-t24-1>.
+<#data-t24-1> a sdo:ReadAction; sdo:position 1; sdo:description "Reads the document again."@en;
+  sdo:target [ a sdo:EntryPoint; sdo:httpMethod "GET"; sdo:urlTemplate "{pod}{file}" ];
+  dcterms:source <https://gitlab.com/VincentTunru/Penny/-/blob/792b7c4899cff96e9a1a2bb1065d758749b7842c/src/components/viewers/DatasetViewer.tsx#L82>.
+
+<urn:ujg:penny:data-clientid> sdo:potentialAction <#data-clientid-1>.
+<#data-clientid-1> a sdo:ReadAction; sdo:position 1; sdo:description "The app description, if there is one yet. Only a file with exactly this name gets the form."@en;
+  sdo:target [ a sdo:EntryPoint; sdo:httpMethod "GET"; sdo:urlTemplate "{pod}{folder}/clientid.jsonld" ];
+  dcterms:conformsTo <#ClientIdentifierShape>;
+  dcterms:source <https://gitlab.com/VincentTunru/Penny/-/blob/792b7c4899cff96e9a1a2bb1065d758749b7842c/src/hooks/resource.ts#L40>.
+
+<urn:ujg:penny:data-t26> sdo:potentialAction <#data-t26-1>.
+<#data-t26-1> a sdo:UpdateAction; sdo:position 1; sdo:description "Replaces the whole file with JSON-LD. Only name and redirect addresses come from the form; the rest is fixed, and other fields the file had are lost."@en;
+  sdo:target [ a sdo:EntryPoint; sdo:httpMethod "PUT"; sdo:urlTemplate "{pod}{folder}/clientid.jsonld" ];
+  dcterms:conformsTo <#ClientIdentifierShape>;
+  dcterms:source <https://gitlab.com/VincentTunru/Penny/-/blob/792b7c4899cff96e9a1a2bb1065d758749b7842c/src/components/viewers/ClientIdViewer.tsx#L88>.
+
+<urn:ujg:penny:file-file> sdo:potentialAction <#file-file-1>, <#file-file-2>.
+<#file-file-1> a sdo:ReadAction; sdo:position 1; sdo:description "The whole file. Preview, text field and “Download” use this copy."@en;
+  sdo:target [ a sdo:EntryPoint; sdo:httpMethod "GET"; sdo:urlTemplate "{pod}{file}" ];
+  dcterms:source <https://gitlab.com/VincentTunru/Penny/-/blob/792b7c4899cff96e9a1a2bb1065d758749b7842c/src/hooks/resource.ts#L40>.
+<#file-file-2> a sdo:ReadAction; sdo:position 2; sdo:description "Looks for access rules of its own, to show the right link. “Not found” is normal here."@en;
+  sdo:target [ a sdo:EntryPoint; sdo:httpMethod "GET"; sdo:urlTemplate "{pod}{path}.acl" ];
+  dcterms:conformsTo <#AuthorizationShape>;
+  dcterms:source <https://gitlab.com/VincentTunru/Penny/-/blob/792b7c4899cff96e9a1a2bb1065d758749b7842c/src/components/viewers/LinkedResourcesViewer.tsx#L46>.
+
+<urn:ujg:penny:file-t7> sdo:potentialAction <#file-t7-1>.
+<#file-t7-1> a sdo:UpdateAction; sdo:position 1; sdo:description "Replaces the whole file with the text in the field."@en;
+  sdo:target [ a sdo:EntryPoint; sdo:httpMethod "PUT"; sdo:urlTemplate "{pod}{file}" ];
+  dcterms:source <https://gitlab.com/VincentTunru/Penny/-/blob/792b7c4899cff96e9a1a2bb1065d758749b7842c/src/hooks/resource.ts#L92>.
+
+<urn:ujg:penny:file-t8> sdo:potentialAction <#file-t8-1>.
+<#file-t8-1> a sdo:UpdateAction; sdo:position 1; sdo:description "Refused by the pod. The file stays as it was."@en;
+  sdo:target [ a sdo:EntryPoint; sdo:httpMethod "PUT"; sdo:urlTemplate "{pod}{file}" ];
+  dcterms:source <https://gitlab.com/VincentTunru/Penny/-/blob/792b7c4899cff96e9a1a2bb1065d758749b7842c/src/hooks/resource.ts#L92>.
+
+<urn:ujg:penny:file-t10> sdo:potentialAction <#file-t10-1>.
+<#file-t10-1> a sdo:UpdateAction; sdo:position 1; sdo:description "Only for “Undo.”: replaces the file with the old text."@en;
+  sdo:target [ a sdo:EntryPoint; sdo:httpMethod "PUT"; sdo:urlTemplate "{pod}{file}" ];
+  dcterms:source <https://gitlab.com/VincentTunru/Penny/-/blob/792b7c4899cff96e9a1a2bb1065d758749b7842c/src/hooks/resource.ts#L92>.
+
+<urn:ujg:penny:delete-t2> sdo:potentialAction <#delete-t2-1>, <#delete-t2-2>, <#delete-t2-3>.
+<#delete-t2-1> a sdo:ReadAction; sdo:position 1; sdo:description "Only for a folder: reads each thing in it, in folders below as well, before anything in that folder is removed."@en;
+  sdo:target [ a sdo:EntryPoint; sdo:httpMethod "GET"; sdo:urlTemplate "{pod}{file}" ];
+  dcterms:source <https://gitlab.com/VincentTunru/Penny/-/blob/792b7c4899cff96e9a1a2bb1065d758749b7842c/src/functions/recursiveDelete.ts#L27>.
+<#delete-t2-2> a sdo:DeleteAction; sdo:position 2; sdo:description "The file. For a folder: each file in it, all at once."@en;
+  sdo:target [ a sdo:EntryPoint; sdo:httpMethod "DELETE"; sdo:urlTemplate "{pod}{file}" ];
+  dcterms:source <https://gitlab.com/VincentTunru/Penny/-/blob/792b7c4899cff96e9a1a2bb1065d758749b7842c/src/functions/recursiveDelete.ts#L34>.
+<#delete-t2-3> a sdo:DeleteAction; sdo:position 3; sdo:description "The folder itself, once it is empty. There is no bin."@en;
+  sdo:target [ a sdo:EntryPoint; sdo:httpMethod "DELETE"; sdo:urlTemplate "{pod}{folder}/" ];
+  dcterms:source <https://gitlab.com/VincentTunru/Penny/-/blob/792b7c4899cff96e9a1a2bb1065d758749b7842c/src/functions/recursiveDelete.ts#L50>.
+
+<urn:ujg:penny:delete-t4> sdo:potentialAction <#delete-t4-1>.
+<#delete-t4-1> a sdo:DeleteAction; sdo:position 1; sdo:description "Refused for one item. The folder stays, but everything removed so far is gone."@en;
+  sdo:target [ a sdo:EntryPoint; sdo:httpMethod "DELETE"; sdo:urlTemplate "{pod}{file}" ];
+  dcterms:source <https://gitlab.com/VincentTunru/Penny/-/blob/792b7c4899cff96e9a1a2bb1065d758749b7842c/src/functions/recursiveDelete.ts#L34>.
+
+<urn:ujg:penny:delete-done> sdo:potentialAction <#delete-done-1>.
+<#delete-done-1> a sdo:ReadAction; sdo:position 1; sdo:description "Asks for the address again. “Not found” is what is expected."@en;
+  sdo:target [ a sdo:EntryPoint; sdo:httpMethod "GET"; sdo:urlTemplate "{pod}{path}" ];
+  dcterms:source <https://gitlab.com/VincentTunru/Penny/-/blob/792b7c4899cff96e9a1a2bb1065d758749b7842c/src/components/viewers/FileViewer.tsx#L47>.
+
+<urn:ujg:penny:zip-collect> sdo:potentialAction <#zip-collect-1>, <#zip-collect-2>, <#zip-collect-3>, <#zip-collect-4>, <#zip-collect-5>, <#zip-collect-6>.
+<#zip-collect-1> a sdo:ReadAction; sdo:position 1; sdo:description "Each file and folder inside, to find what belongs to it."@en;
+  sdo:target [ a sdo:EntryPoint; sdo:httpMethod "HEAD"; sdo:urlTemplate "{pod}{path}" ];
+  dcterms:source <https://gitlab.com/VincentTunru/Penny/-/blob/792b7c4899cff96e9a1a2bb1065d758749b7842c/src/functions/downloadAsZip.ts#L148>.
+<#zip-collect-2> a sdo:ReadAction; sdo:position 2; sdo:description "Has it access rules of its own? “Not found” is normal here."@en;
+  sdo:target [ a sdo:EntryPoint; sdo:httpMethod "HEAD"; sdo:urlTemplate "{pod}{path}.acl" ];
+  dcterms:source <https://gitlab.com/VincentTunru/Penny/-/blob/792b7c4899cff96e9a1a2bb1065d758749b7842c/src/functions/downloadAsZip.ts#L278>.
+<#zip-collect-3> a sdo:ReadAction; sdo:position 3; sdo:description "The list of each folder below."@en;
+  sdo:target [ a sdo:EntryPoint; sdo:httpMethod "GET"; sdo:urlTemplate "{pod}{folder}/" ];
+  dcterms:conformsTo <#ContainerShape>;
+  dcterms:source <https://gitlab.com/VincentTunru/Penny/-/blob/792b7c4899cff96e9a1a2bb1065d758749b7842c/src/functions/downloadAsZip.ts#L159>.
+<#zip-collect-4> a sdo:ReadAction; sdo:position 4; sdo:description "Every file, at most five at a time."@en;
+  sdo:target [ a sdo:EntryPoint; sdo:httpMethod "GET"; sdo:urlTemplate "{pod}{file}" ];
+  dcterms:source <https://gitlab.com/VincentTunru/Penny/-/blob/792b7c4899cff96e9a1a2bb1065d758749b7842c/src/functions/downloadAsZip.ts#L95>.
+<#zip-collect-5> a sdo:ReadAction; sdo:position 5; sdo:description "Access rules, if there are any. They go into the zip too."@en;
+  sdo:target [ a sdo:EntryPoint; sdo:httpMethod "GET"; sdo:urlTemplate "{pod}{path}.acl" ];
+  dcterms:conformsTo <#AuthorizationShape>;
+  dcterms:source <https://gitlab.com/VincentTunru/Penny/-/blob/792b7c4899cff96e9a1a2bb1065d758749b7842c/src/functions/downloadAsZip.ts#L95>.
+<#zip-collect-6> a sdo:ReadAction; sdo:position 6; sdo:description "The pod’s own notes on each file, if the pod names such a document."@en;
+  sdo:target [ a sdo:EntryPoint; sdo:httpMethod "GET"; sdo:urlTemplate "{pod}{path}.meta" ];
+  dcterms:source <https://gitlab.com/VincentTunru/Penny/-/blob/792b7c4899cff96e9a1a2bb1065d758749b7842c/src/functions/downloadAsZip.ts#L95>.
+
+<urn:ujg:penny:access-links> sdo:potentialAction <#access-links-1>.
+<#access-links-1> a sdo:ReadAction; sdo:position 1; sdo:description "Decides the link: “Access Control List” if there are rules here, otherwise “Add Access Control List”."@en;
+  sdo:target [ a sdo:EntryPoint; sdo:httpMethod "GET"; sdo:urlTemplate "{pod}{path}.acl" ];
+  dcterms:conformsTo <#AuthorizationShape>;
+  dcterms:source <https://gitlab.com/VincentTunru/Penny/-/blob/792b7c4899cff96e9a1a2bb1065d758749b7842c/src/components/viewers/LinkedResourcesViewer.tsx#L46>.
+
+<urn:ujg:penny:access-t1> sdo:potentialAction <#access-t1-1>, <#access-t1-2>, <#access-t1-3>.
+<#access-t1-1> a sdo:ReadAction; sdo:position 1; sdo:description "Reads it again to find its rules."@en;
+  sdo:target [ a sdo:EntryPoint; sdo:httpMethod "GET"; sdo:urlTemplate "{pod}{path}" ];
+  dcterms:source <https://gitlab.com/VincentTunru/Penny/-/blob/792b7c4899cff96e9a1a2bb1065d758749b7842c/src/components/viewers/LinkedResourcesViewer.tsx#L110>.
+<#access-t1-2> a sdo:ReadAction; sdo:position 2; sdo:description "No rules of its own, so the rules of the next folder above that has some are read."@en;
+  sdo:target [ a sdo:EntryPoint; sdo:httpMethod "GET"; sdo:urlTemplate "{pod}{path}.acl" ];
+  dcterms:conformsTo <#AuthorizationShape>;
+  dcterms:source <https://gitlab.com/VincentTunru/Penny/-/blob/792b7c4899cff96e9a1a2bb1065d758749b7842c/src/components/viewers/LinkedResourcesViewer.tsx#L110>.
+<#access-t1-3> a sdo:UpdateAction; sdo:position 3; sdo:description "Creates the list as a copy of those rules. From now on, changes to the folder above no longer apply here."@en;
+  sdo:target [ a sdo:EntryPoint; sdo:httpMethod "PATCH"; sdo:urlTemplate "{pod}{path}.acl" ];
+  dcterms:conformsTo <#AuthorizationShape>;
+  dcterms:source <https://gitlab.com/VincentTunru/Penny/-/blob/792b7c4899cff96e9a1a2bb1065d758749b7842c/src/components/viewers/LinkedResourcesViewer.tsx#L126>.
+
+<urn:ujg:penny:access-t2> sdo:potentialAction <#access-t2-1>.
+<#access-t2-1> a sdo:UpdateAction; sdo:position 1; sdo:description "Refused or failed. The rules of the folder above still apply."@en;
+  sdo:target [ a sdo:EntryPoint; sdo:httpMethod "PATCH"; sdo:urlTemplate "{pod}{path}.acl" ];
+  dcterms:conformsTo <#AuthorizationShape>;
+  dcterms:source <https://gitlab.com/VincentTunru/Penny/-/blob/792b7c4899cff96e9a1a2bb1065d758749b7842c/src/components/viewers/LinkedResourcesViewer.tsx#L126>.
+
+<urn:ujg:penny:access-rules> sdo:potentialAction <#access-rules-1>.
+<#access-rules-1> a sdo:ReadAction; sdo:position 1; sdo:description "All rules. They are an ordinary data document, so the plain values appear below the switches."@en;
+  sdo:target [ a sdo:EntryPoint; sdo:httpMethod "GET"; sdo:urlTemplate "{pod}{path}.acl" ];
+  dcterms:conformsTo <#AuthorizationShape>;
+  dcterms:source <https://gitlab.com/VincentTunru/Penny/-/blob/792b7c4899cff96e9a1a2bb1065d758749b7842c/src/hooks/resource.ts#L40>.
+
+<urn:ujg:penny:access-t8> sdo:potentialAction <#access-t8-1>, <#access-t8-2>.
+<#access-t8-1> a sdo:UpdateAction; sdo:position 1; sdo:description "Adds the WebID to this rule. Only the change is sent."@en;
+  sdo:target [ a sdo:EntryPoint; sdo:httpMethod "PATCH"; sdo:urlTemplate "{pod}{path}.acl" ];
+  dcterms:conformsTo <#AuthorizationShape>;
+  dcterms:source <https://gitlab.com/VincentTunru/Penny/-/blob/792b7c4899cff96e9a1a2bb1065d758749b7842c/src/components/viewers/things/WacControl.tsx#L97>.
+<#access-t8-2> a sdo:ReadAction; sdo:position 2; sdo:description "Reads the rules again."@en;
+  sdo:target [ a sdo:EntryPoint; sdo:httpMethod "GET"; sdo:urlTemplate "{pod}{path}.acl" ];
+  dcterms:conformsTo <#AuthorizationShape>;
+  dcterms:source <https://gitlab.com/VincentTunru/Penny/-/blob/792b7c4899cff96e9a1a2bb1065d758749b7842c/src/hooks/resource.ts#L112>.
+
+<urn:ujg:penny:access-t9> sdo:potentialAction <#access-t9-1>, <#access-t9-2>.
+<#access-t9-1> a sdo:UpdateAction; sdo:position 1; sdo:description "Adds or takes out “everyone” (foaf:Agent) at once. Only the change is sent."@en;
+  sdo:target [ a sdo:EntryPoint; sdo:httpMethod "PATCH"; sdo:urlTemplate "{pod}{path}.acl" ];
+  dcterms:conformsTo <#AuthorizationShape>;
+  dcterms:source <https://gitlab.com/VincentTunru/Penny/-/blob/792b7c4899cff96e9a1a2bb1065d758749b7842c/src/components/viewers/things/WacControl.tsx#L97>.
+<#access-t9-2> a sdo:ReadAction; sdo:position 2; sdo:description "Reads the rules again."@en;
+  sdo:target [ a sdo:EntryPoint; sdo:httpMethod "GET"; sdo:urlTemplate "{pod}{path}.acl" ];
+  dcterms:conformsTo <#AuthorizationShape>;
+  dcterms:source <https://gitlab.com/VincentTunru/Penny/-/blob/792b7c4899cff96e9a1a2bb1065d758749b7842c/src/hooks/resource.ts#L112>.
+
+<urn:ujg:penny:access-t10> sdo:potentialAction <#access-t10-1>, <#access-t10-2>.
+<#access-t10-1> a sdo:UpdateAction; sdo:position 1; sdo:description "Takes out the person or the right at once. Only the change is sent."@en;
+  sdo:target [ a sdo:EntryPoint; sdo:httpMethod "PATCH"; sdo:urlTemplate "{pod}{path}.acl" ];
+  dcterms:conformsTo <#AuthorizationShape>;
+  dcterms:source <https://gitlab.com/VincentTunru/Penny/-/blob/792b7c4899cff96e9a1a2bb1065d758749b7842c/src/components/viewers/things/WacControl.tsx#L97>.
+<#access-t10-2> a sdo:ReadAction; sdo:position 2; sdo:description "Reads the rules again."@en;
+  sdo:target [ a sdo:EntryPoint; sdo:httpMethod "GET"; sdo:urlTemplate "{pod}{path}.acl" ];
+  dcterms:conformsTo <#AuthorizationShape>;
+  dcterms:source <https://gitlab.com/VincentTunru/Penny/-/blob/792b7c4899cff96e9a1a2bb1065d758749b7842c/src/hooks/resource.ts#L112>.
+
+<urn:ujg:penny:access-t15> sdo:potentialAction <#access-t15-1>, <#access-t15-2>.
+<#access-t15-1> a sdo:UpdateAction; sdo:position 1; sdo:description "A new rule for this resource, with no people and no rights yet."@en;
+  sdo:target [ a sdo:EntryPoint; sdo:httpMethod "PATCH"; sdo:urlTemplate "{pod}{path}.acl" ];
+  dcterms:conformsTo <#AuthorizationShape>;
+  dcterms:source <https://gitlab.com/VincentTunru/Penny/-/blob/792b7c4899cff96e9a1a2bb1065d758749b7842c/src/components/viewers/things/WacControl.tsx#L97>.
+<#access-t15-2> a sdo:ReadAction; sdo:position 2; sdo:description "Reads the rules again."@en;
+  sdo:target [ a sdo:EntryPoint; sdo:httpMethod "GET"; sdo:urlTemplate "{pod}{path}.acl" ];
+  dcterms:conformsTo <#AuthorizationShape>;
+  dcterms:source <https://gitlab.com/VincentTunru/Penny/-/blob/792b7c4899cff96e9a1a2bb1065d758749b7842c/src/hooks/resource.ts#L112>.
+
+<urn:ujg:penny:access-t13> sdo:potentialAction <#access-t13-1>.
+<#access-t13-1> a sdo:UpdateAction; sdo:position 1; sdo:description "Only for “Undo.”: puts the rule back as it was."@en;
+  sdo:target [ a sdo:EntryPoint; sdo:httpMethod "PATCH"; sdo:urlTemplate "{pod}{path}.acl" ];
+  dcterms:conformsTo <#AuthorizationShape>;
+  dcterms:source <https://gitlab.com/VincentTunru/Penny/-/blob/792b7c4899cff96e9a1a2bb1065d758749b7842c/src/components/viewers/DatasetViewer.tsx#L64>.
+
+<#ProfileShape> a sh:NodeShape; sh:name "Profile";
+  sh:property [ sh:path foaf:name; sh:order 0; sh:datatype xsd:string ];
+  sh:property [ sh:path vcard:fn; sh:order 1; sh:datatype xsd:string; sh:description "Shown if there is no foaf:name."@en ];
+  sh:property [ sh:path pim:storage; sh:order 2; sh:nodeKind sh:IRI; sh:description "Each pod gets a button."@en ];
+  sh:property [ sh:path solid:account; sh:order 3; sh:nodeKind sh:IRI; sh:description "Counts as a pod too."@en ];
+  sh:property [ sh:path rdfs:seeAlso; sh:order 4; sh:nodeKind sh:IRI; sh:description "More documents about the person, read as well."@en ];
+  sh:property [ sh:path solid:oidcIssuer; sh:order 5; sh:nodeKind sh:IRI ].
+
+<#ContainerShape> a sh:NodeShape; sh:name "Container";
+  sh:targetClass ldp:Container;
+  sh:property [ sh:path ldp:contains; sh:order 0; sh:nodeKind sh:IRI ].
+
+<#AuthorizationShape> a sh:NodeShape; sh:name "Authorization";
+  sh:targetClass acl:Authorization;
+  sh:property [ sh:path acl:accessTo; sh:order 0; sh:nodeKind sh:IRI; sh:description "The switch “The Resource”."@en ];
+  sh:property [ sh:path acl:default; sh:order 1; sh:nodeKind sh:IRI; sh:description "The switch “Contained Resources”."@en ];
+  sh:property [ sh:path acl:mode; sh:order 2; sh:nodeKind sh:IRI ];
+  sh:property [ sh:path acl:agent; sh:order 3; sh:nodeKind sh:IRI ];
+  sh:property [ sh:path acl:agentClass; sh:order 4; sh:nodeKind sh:IRI; sh:description "foaf:Agent is “Everyone”."@en ].
+
+<#ClientIdentifierShape> a sh:NodeShape; sh:name "ClientIdentifier";
+  sh:property [ sh:path oidc:client_name; sh:order 0; sh:datatype xsd:string; sh:maxCount 1 ];
+  sh:property [ sh:path oidc:redirect_uris; sh:order 1; sh:nodeKind sh:IRI ];
+  sh:property [ sh:path oidc:token_endpoint_auth_method; sh:order 2; sh:datatype xsd:string; sh:minCount 1; sh:maxCount 1 ];
+  sh:property [ sh:path oidc:grant_types; sh:order 3; sh:datatype xsd:string; sh:minCount 1 ];
+  sh:property [ sh:path oidc:response_types; sh:order 4; sh:datatype xsd:string; sh:minCount 1 ];
+  sh:property [ sh:path oidc:scope; sh:order 5; sh:datatype xsd:string; sh:minCount 1; sh:maxCount 1 ].

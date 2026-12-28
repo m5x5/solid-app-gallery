@@ -1,0 +1,307 @@
+@prefix acl: <http://www.w3.org/ns/auth/acl#>.
+@prefix dcterms: <http://purl.org/dc/terms/>.
+@prefix flow: <http://www.w3.org/2005/01/wf/flow#>.
+@prefix foaf: <http://xmlns.com/foaf/0.1/>.
+@prefix ldp: <http://www.w3.org/ns/ldp#>.
+@prefix oa: <http://www.w3.org/ns/oa#>.
+@prefix pim: <http://www.w3.org/ns/pim/space#>.
+@prefix rdf: <http://www.w3.org/1999/02/22-rdf-syntax-ns#>.
+@prefix rdfs: <http://www.w3.org/2000/01/rdf-schema#>.
+@prefix schema: <https://schema.org/>.
+@prefix sdo: <http://schema.org/>.
+@prefix sh: <http://www.w3.org/ns/shacl#>.
+@prefix solid: <http://www.w3.org/ns/solid/terms#>.
+@prefix vcard: <http://www.w3.org/2006/vcard/ns#>.
+@prefix xsd: <http://www.w3.org/2001/XMLSchema#>.
+
+# What PodOS Browser asks the pod for at each step of its journey. A step or transition has actions
+# (sdo:potentialAction); each names method, address and the shape of the data. Web annotations on a step
+# (oa:Annotation) say which terms its screen shows or lets you change.
+<> dcterms:title "PodOS Browser: requests to the pod"@en;
+  dcterms:source <https://github.com/pod-os/PodOS/tree/04a3e5347c9a6f74642fda7913b4c3884980a131>;
+  dcterms:requires <podos-browser.ujg.jsonld>.
+
+<#app-in-shown> a oa:Annotation; oa:motivatedBy oa:describing; oa:hasTarget <urn:ujg:podos-browser:app-in>;
+  oa:hasBody solid:forClass, solid:instanceContainer, solid:instance.
+<#app-menu-shown> a oa:Annotation; oa:motivatedBy oa:describing; oa:hasTarget <urn:ujg:podos-browser:app-menu>;
+  oa:hasBody vcard:fn, foaf:name.
+<#find-results-shown> a oa:Annotation; oa:motivatedBy oa:describing; oa:hasTarget <urn:ujg:podos-browser:find-results>;
+  oa:hasBody rdfs:label.
+<#folder-list-shown> a oa:Annotation; oa:motivatedBy oa:describing; oa:hasTarget <urn:ujg:podos-browser:folder-list>;
+  oa:hasBody ldp:contains.
+<#folder-name-shown> a oa:Annotation; oa:motivatedBy oa:describing; oa:hasTarget <urn:ujg:podos-browser:folder-name>;
+  oa:hasBody ldp:contains.
+<#folder-failed-shown> a oa:Annotation; oa:motivatedBy oa:describing; oa:hasTarget <urn:ujg:podos-browser:folder-failed>;
+  oa:hasBody ldp:contains.
+<#data-data-shown> a oa:Annotation; oa:motivatedBy oa:describing; oa:hasTarget <urn:ujg:podos-browser:data-data>;
+  oa:hasBody rdf:type, sdo:image, flow:attachment.
+<#data-data-edited> a oa:Annotation; oa:motivatedBy oa:editing; oa:hasTarget <urn:ujg:podos-browser:data-data>;
+  oa:hasBody rdfs:label.
+<#data-typing-shown> a oa:Annotation; oa:motivatedBy oa:describing; oa:hasTarget <urn:ujg:podos-browser:data-typing>;
+  oa:hasBody rdf:type, sdo:image, flow:attachment.
+<#data-typing-edited> a oa:Annotation; oa:motivatedBy oa:editing; oa:hasTarget <urn:ujg:podos-browser:data-typing>;
+  oa:hasBody rdfs:label.
+<#data-saved-shown> a oa:Annotation; oa:motivatedBy oa:describing; oa:hasTarget <urn:ujg:podos-browser:data-saved>;
+  oa:hasBody rdf:type, sdo:image, flow:attachment.
+<#data-saved-edited> a oa:Annotation; oa:motivatedBy oa:editing; oa:hasTarget <urn:ujg:podos-browser:data-saved>;
+  oa:hasBody rdfs:label.
+<#data-failed-shown> a oa:Annotation; oa:motivatedBy oa:describing; oa:hasTarget <urn:ujg:podos-browser:data-failed>;
+  oa:hasBody rdf:type, sdo:image, flow:attachment.
+<#data-failed-edited> a oa:Annotation; oa:motivatedBy oa:editing; oa:hasTarget <urn:ujg:podos-browser:data-failed>;
+  oa:hasBody rdfs:label.
+<#data-things-shown> a oa:Annotation; oa:motivatedBy oa:describing; oa:hasTarget <urn:ujg:podos-browser:data-things>;
+  oa:hasBody rdfs:label.
+<#data-picture-shown> a oa:Annotation; oa:motivatedBy oa:describing; oa:hasTarget <urn:ujg:podos-browser:data-picture>;
+  oa:hasBody rdf:type, rdfs:label.
+<#data-picture-edited> a oa:Annotation; oa:motivatedBy oa:editing; oa:hasTarget <urn:ujg:podos-browser:data-picture>;
+  oa:hasBody sdo:image.
+<#data-findable-shown> a oa:Annotation; oa:motivatedBy oa:describing; oa:hasTarget <urn:ujg:podos-browser:data-findable>;
+  oa:hasBody rdf:type, rdfs:label, sdo:image, flow:attachment.
+<#doc-acl-edited> a oa:Annotation; oa:motivatedBy oa:editing; oa:hasTarget <urn:ujg:podos-browser:doc-acl>;
+  oa:hasBody acl:accessTo, acl:default, acl:mode, acl:agent, acl:agentClass.
+<#attach-list-edited> a oa:Annotation; oa:motivatedBy oa:editing; oa:hasTarget <urn:ujg:podos-browser:attach-list>;
+  oa:hasBody flow:attachment.
+<#attach-chosen-edited> a oa:Annotation; oa:motivatedBy oa:editing; oa:hasTarget <urn:ujg:podos-browser:attach-chosen>;
+  oa:hasBody flow:attachment.
+<#attach-done-edited> a oa:Annotation; oa:motivatedBy oa:editing; oa:hasTarget <urn:ujg:podos-browser:attach-done>;
+  oa:hasBody flow:attachment.
+<#attach-failed-edited> a oa:Annotation; oa:motivatedBy oa:editing; oa:hasTarget <urn:ujg:podos-browser:attach-failed>;
+  oa:hasBody flow:attachment.
+<#new-form-edited> a oa:Annotation; oa:motivatedBy oa:editing; oa:hasTarget <urn:ujg:podos-browser:new-form>;
+  oa:hasBody rdf:type, rdfs:label.
+
+<urn:ujg:podos-browser:app-in> sdo:potentialAction <#app-in-1>, <#app-in-2>, <#app-in-3>, <#app-in-4>, <#app-in-5>.
+<#app-in-1> a sdo:ReadAction; sdo:position 1; sdo:description "Your name and where your lists are. Read each time the app is loaded, on any page."@en;
+  sdo:target [ a sdo:EntryPoint; sdo:httpMethod "GET"; sdo:urlTemplate "{webid}" ];
+  dcterms:conformsTo <#ProfileShape>;
+  dcterms:source <https://github.com/pod-os/PodOS/blob/04a3e5347c9a6f74642fda7913b4c3884980a131/core/src/profile/ProfileGateway.ts#L22>.
+<#app-in-2> a sdo:ReadAction; sdo:position 2; sdo:description "Only if the profile names a preferences file. The private lists can be named there."@en;
+  sdo:target [ a sdo:EntryPoint; sdo:httpMethod "GET"; sdo:urlTemplate "{pod}{preferences}" ];
+  dcterms:conformsTo <#PreferencesShape>;
+  dcterms:source <https://github.com/pod-os/PodOS/blob/04a3e5347c9a6f74642fda7913b4c3884980a131/core/src/profile/ProfileGateway.ts#L27>.
+<#app-in-3> a sdo:ReadAction; sdo:position 3; sdo:description "Only if the profile names it: “Your public things”."@en;
+  sdo:target [ a sdo:EntryPoint; sdo:httpMethod "GET"; sdo:urlTemplate "{pod}{publicTypeIndex}" ];
+  dcterms:conformsTo <#TypeRegistrationShape>;
+  dcterms:source <https://github.com/pod-os/PodOS/blob/04a3e5347c9a6f74642fda7913b4c3884980a131/core/src/profile/ProfileGateway.ts#L34>.
+<#app-in-4> a sdo:ReadAction; sdo:position 4; sdo:description "Only if the preferences name it: “Your private things”."@en;
+  sdo:target [ a sdo:EntryPoint; sdo:httpMethod "GET"; sdo:urlTemplate "{pod}{privateTypeIndex}" ];
+  dcterms:conformsTo <#TypeRegistrationShape>;
+  dcterms:source <https://github.com/pod-os/PodOS/blob/04a3e5347c9a6f74642fda7913b4c3884980a131/core/src/profile/ProfileGateway.ts#L34>.
+<#app-in-5> a sdo:ReadAction; sdo:position 5; sdo:description "Each label index, for the search. It is read once; typing in the search field then sends nothing."@en;
+  sdo:target [ a sdo:EntryPoint; sdo:httpMethod "GET"; sdo:urlTemplate "{pod}{labelIndex}" ];
+  dcterms:conformsTo <#LabelIndexEntryShape>;
+  dcterms:source <https://github.com/pod-os/PodOS/blob/04a3e5347c9a6f74642fda7913b4c3884980a131/core/src/search/SearchGateway.ts#L72>.
+
+<urn:ujg:podos-browser:resource-loading> sdo:potentialAction <#resource-loading-1>, <#resource-loading-2>.
+<#resource-loading-1> a sdo:ReadAction; sdo:position 1; sdo:description "Whatever is at this address. The type of the answer decides which tabs there are."@en;
+  sdo:target [ a sdo:EntryPoint; sdo:httpMethod "GET"; sdo:urlTemplate "{pod}{path}" ];
+  dcterms:source <https://github.com/pod-os/PodOS/blob/04a3e5347c9a6f74642fda7913b4c3884980a131/core/src/Store.ts#L92>.
+<#resource-loading-2> a sdo:ReadAction; sdo:position 2; sdo:description "The pod’s own notes on it, if the pod names such a document. If this fails, nothing is said. Not for a single thing inside a document."@en;
+  sdo:target [ a sdo:EntryPoint; sdo:httpMethod "GET"; sdo:urlTemplate "{pod}{path}.meta" ];
+  dcterms:source <https://github.com/pod-os/PodOS/blob/04a3e5347c9a6f74642fda7913b4c3884980a131/core/src/Store.ts#L107>.
+
+<urn:ujg:podos-browser:resource-t4> sdo:potentialAction <#resource-t4-1>.
+<#resource-t4-1> a sdo:ReadAction; sdo:position 1; sdo:description "Refused or not found: 401 when signed out, 403 without permission, 404 if nothing is there."@en;
+  sdo:target [ a sdo:EntryPoint; sdo:httpMethod "GET"; sdo:urlTemplate "{pod}{path}" ];
+  dcterms:source <https://github.com/pod-os/PodOS/blob/04a3e5347c9a6f74642fda7913b4c3884980a131/core/src/Store.ts#L92>.
+
+<urn:ujg:podos-browser:folder-list> sdo:potentialAction <#folder-list-1>.
+<#folder-list-1> a sdo:ReadAction; sdo:position 1; sdo:description "What is in the folder."@en;
+  sdo:target [ a sdo:EntryPoint; sdo:httpMethod "GET"; sdo:urlTemplate "{pod}{folder}/" ];
+  dcterms:conformsTo <#ContainerShape>;
+  dcterms:source <https://github.com/pod-os/PodOS/blob/04a3e5347c9a6f74642fda7913b4c3884980a131/core/src/Store.ts#L92>.
+
+<urn:ujg:podos-browser:folder-t6> sdo:potentialAction <#folder-t6-1>.
+<#folder-t6-1> a sdo:UpdateAction; sdo:position 1; sdo:description "An empty file. It is only created if the name is free."@en;
+  sdo:target [ a sdo:EntryPoint; sdo:httpMethod "PUT"; sdo:urlTemplate "{pod}{folder}/{newFile}" ];
+  dcterms:source <https://github.com/pod-os/PodOS/blob/04a3e5347c9a6f74642fda7913b4c3884980a131/core/src/files/FileFetcher.ts#L79>.
+
+<urn:ujg:podos-browser:folder-t7> sdo:potentialAction <#folder-t7-1>.
+<#folder-t7-1> a sdo:UpdateAction; sdo:position 1; sdo:description "An empty folder."@en;
+  sdo:target [ a sdo:EntryPoint; sdo:httpMethod "PUT"; sdo:urlTemplate "{pod}{folder}/{newFolder}/" ];
+  dcterms:source <https://github.com/pod-os/PodOS/blob/04a3e5347c9a6f74642fda7913b4c3884980a131/core/src/files/FileFetcher.ts#L100>.
+
+<urn:ujg:podos-browser:folder-t8> sdo:potentialAction <#folder-t8-1>, <#folder-t8-2>.
+<#folder-t8-1> a sdo:UpdateAction; sdo:position 1; sdo:description "Refused because the name is in use (412) or you may not write here (403). Nothing is overwritten."@en;
+  sdo:target [ a sdo:EntryPoint; sdo:httpMethod "PUT"; sdo:urlTemplate "{pod}{folder}/{newFile}" ];
+  dcterms:source <https://github.com/pod-os/PodOS/blob/04a3e5347c9a6f74642fda7913b4c3884980a131/core/src/files/FileFetcher.ts#L79>.
+<#folder-t8-2> a sdo:UpdateAction; sdo:position 2; sdo:description "The same for a folder: name in use (409) or no permission (403)."@en;
+  sdo:target [ a sdo:EntryPoint; sdo:httpMethod "PUT"; sdo:urlTemplate "{pod}{folder}/{newFolder}/" ];
+  dcterms:source <https://github.com/pod-os/PodOS/blob/04a3e5347c9a6f74642fda7913b4c3884980a131/core/src/files/FileFetcher.ts#L100>.
+
+<urn:ujg:podos-browser:data-data> sdo:potentialAction <#data-data-1>.
+<#data-data-1> a sdo:ReadAction; sdo:position 1; sdo:description "The document the thing is in. Any vocabulary can be in it."@en;
+  sdo:target [ a sdo:EntryPoint; sdo:httpMethod "GET"; sdo:urlTemplate "{pod}{file}" ];
+  dcterms:conformsTo <#ThingShape>;
+  dcterms:source <https://github.com/pod-os/PodOS/blob/04a3e5347c9a6f74642fda7913b4c3884980a131/core/src/Store.ts#L92>.
+
+<urn:ujg:podos-browser:data-t6> sdo:potentialAction <#data-t6-1>.
+<#data-t6-1> a sdo:UpdateAction; sdo:position 1; sdo:description "Replaces the old value by the new one. Only this change is sent, so the rest of the document stays."@en;
+  sdo:target [ a sdo:EntryPoint; sdo:httpMethod "PATCH"; sdo:urlTemplate "{pod}{file}" ];
+  dcterms:source <https://github.com/pod-os/PodOS/blob/04a3e5347c9a6f74642fda7913b4c3884980a131/core/src/Store.ts#L196>.
+
+<urn:ujg:podos-browser:data-t7> sdo:potentialAction <#data-t7-1>.
+<#data-t7-1> a sdo:UpdateAction; sdo:position 1; sdo:description "Refused or failed. The pod keeps the old value."@en;
+  sdo:target [ a sdo:EntryPoint; sdo:httpMethod "PATCH"; sdo:urlTemplate "{pod}{file}" ];
+  dcterms:source <https://github.com/pod-os/PodOS/blob/04a3e5347c9a6f74642fda7913b4c3884980a131/core/src/Store.ts#L196>.
+
+<urn:ujg:podos-browser:data-t13> sdo:potentialAction <#data-t13-1>.
+<#data-t13-1> a sdo:UpdateAction; sdo:position 1; sdo:description "Adds one value or link. There is no way to remove it again except in the source of the document (tab “Src”)."@en;
+  sdo:target [ a sdo:EntryPoint; sdo:httpMethod "PATCH"; sdo:urlTemplate "{pod}{file}" ];
+  dcterms:source <https://github.com/pod-os/PodOS/blob/04a3e5347c9a6f74642fda7913b4c3884980a131/core/src/Store.ts#L204>.
+
+<urn:ujg:podos-browser:data-t16> sdo:potentialAction <#data-t16-1>, <#data-t16-2>, <#data-t16-3>.
+<#data-t16-1> a sdo:UpdateAction; sdo:position 1; sdo:description "The picture, under its own file name in the folder of the document. Only if that name is free."@en;
+  sdo:target [ a sdo:EntryPoint; sdo:httpMethod "PUT"; sdo:urlTemplate "{pod}{folder}/{newFile}" ];
+  dcterms:source <https://github.com/pod-os/PodOS/blob/04a3e5347c9a6f74642fda7913b4c3884980a131/core/src/files/FileFetcher.ts#L79>.
+<#data-t16-2> a sdo:UpdateAction; sdo:position 2; sdo:description "Then the link from the thing to the picture. If this fails, the picture stays in the folder without a link."@en;
+  sdo:target [ a sdo:EntryPoint; sdo:httpMethod "PATCH"; sdo:urlTemplate "{pod}{file}" ];
+  dcterms:conformsTo <#ThingShape>;
+  dcterms:source <https://github.com/pod-os/PodOS/blob/04a3e5347c9a6f74642fda7913b4c3884980a131/core/src/files/FileGateway.ts#L93>.
+<#data-t16-3> a sdo:ReadAction; sdo:position 3; sdo:description "The picture, to show it."@en;
+  sdo:target [ a sdo:EntryPoint; sdo:httpMethod "GET"; sdo:urlTemplate "{pod}{folder}/{newFile}" ];
+  dcterms:source <https://github.com/pod-os/PodOS/blob/04a3e5347c9a6f74642fda7913b4c3884980a131/elements/src/components/pos-image/pos-image.tsx#L71>.
+
+<urn:ujg:podos-browser:data-t18> sdo:potentialAction <#data-t18-1>, <#data-t18-2>, <#data-t18-3>, <#data-t18-4>.
+<#data-t18-1> a sdo:UpdateAction; sdo:position 1; sdo:description "Only the first time: names the new label index in the profile. If there is a preferences file, it is named there instead."@en;
+  sdo:target [ a sdo:EntryPoint; sdo:httpMethod "PATCH"; sdo:urlTemplate "{webid}" ];
+  dcterms:conformsTo <#ProfileShape>;
+  dcterms:source <https://github.com/pod-os/PodOS/blob/04a3e5347c9a6f74642fda7913b4c3884980a131/core/src/search/createDefaultLabelIndex.ts#L26>.
+<#data-t18-2> a sdo:UpdateAction; sdo:position 2; sdo:description "Only the first time: creates privateLabelIndex.ttl next to the preferences or profile document."@en;
+  sdo:target [ a sdo:EntryPoint; sdo:httpMethod "PATCH"; sdo:urlTemplate "{pod}{labelIndex}" ];
+  dcterms:conformsTo <#LabelIndexEntryShape>;
+  dcterms:source <https://github.com/pod-os/PodOS/blob/04a3e5347c9a6f74642fda7913b4c3884980a131/core/src/search/SearchGateway.ts#L87>.
+<#data-t18-3> a sdo:ReadAction; sdo:position 3; sdo:description "Only the first time: reads the new list for the search."@en;
+  sdo:target [ a sdo:EntryPoint; sdo:httpMethod "GET"; sdo:urlTemplate "{pod}{labelIndex}" ];
+  dcterms:conformsTo <#LabelIndexEntryShape>;
+  dcterms:source <https://github.com/pod-os/PodOS/blob/04a3e5347c9a6f74642fda7913b4c3884980a131/core/src/search/SearchGateway.ts#L72>.
+<#data-t18-4> a sdo:UpdateAction; sdo:position 4; sdo:description "Adds the thing’s address and its name as it is now. If the thing gets another name later, the search still finds the old one."@en;
+  sdo:target [ a sdo:EntryPoint; sdo:httpMethod "PATCH"; sdo:urlTemplate "{pod}{labelIndex}" ];
+  dcterms:conformsTo <#LabelIndexEntryShape>;
+  dcterms:source <https://github.com/pod-os/PodOS/blob/04a3e5347c9a6f74642fda7913b4c3884980a131/core/src/search/SearchGateway.ts#L79>.
+
+<urn:ujg:podos-browser:doc-view> sdo:potentialAction <#doc-view-1>.
+<#doc-view-1> a sdo:ReadAction; sdo:position 1; sdo:description "The file itself. It was already read once to find out its type, so it is loaded twice."@en;
+  sdo:target [ a sdo:EntryPoint; sdo:httpMethod "GET"; sdo:urlTemplate "{pod}{file}" ];
+  dcterms:source <https://github.com/pod-os/PodOS/blob/04a3e5347c9a6f74642fda7913b4c3884980a131/elements/src/components/pos-document/pos-document.tsx#L83>.
+
+<urn:ujg:podos-browser:doc-pic> sdo:potentialAction <#doc-pic-1>.
+<#doc-pic-1> a sdo:ReadAction; sdo:position 1; sdo:description "The picture itself, loaded a second time to show it."@en;
+  sdo:target [ a sdo:EntryPoint; sdo:httpMethod "GET"; sdo:urlTemplate "{pod}{file}" ];
+  dcterms:source <https://github.com/pod-os/PodOS/blob/04a3e5347c9a6f74642fda7913b4c3884980a131/elements/src/components/pos-image/pos-image.tsx#L71>.
+
+<urn:ujg:podos-browser:doc-t1> sdo:potentialAction <#doc-t1-1>.
+<#doc-t1-1> a sdo:UpdateAction; sdo:position 1; sdo:description "Can happen before anything is typed: the editor writes Markdown in its own way, and that counts as a change."@en;
+  sdo:target [ a sdo:EntryPoint; sdo:httpMethod "PUT"; sdo:urlTemplate "{pod}{file}" ];
+  dcterms:source <https://github.com/pod-os/PodOS/blob/04a3e5347c9a6f74642fda7913b4c3884980a131/core/src/files/FileFetcher.ts#L52>.
+
+<urn:ujg:podos-browser:doc-t2> sdo:potentialAction <#doc-t2-1>, <#doc-t2-2>.
+<#doc-t2-1> a sdo:UpdateAction; sdo:position 1; sdo:description "The whole file, one second after the last key."@en;
+  sdo:target [ a sdo:EntryPoint; sdo:httpMethod "PUT"; sdo:urlTemplate "{pod}{file}" ];
+  dcterms:source <https://github.com/pod-os/PodOS/blob/04a3e5347c9a6f74642fda7913b4c3884980a131/core/src/files/FileFetcher.ts#L52>.
+<#doc-t2-2> a sdo:UpdateAction; sdo:position 2; sdo:description "Only if you mention a thing that doesn’t exist yet: creates a document for it with its name."@en;
+  sdo:target [ a sdo:EntryPoint; sdo:httpMethod "PATCH"; sdo:urlTemplate "{pod}{folder}/{newThing}" ];
+  dcterms:conformsTo <#ThingShape>;
+  dcterms:source <https://github.com/pod-os/PodOS/blob/04a3e5347c9a6f74642fda7913b4c3884980a131/elements/src/components/pos-markdown-document/rich-editor/mention-extension/processSelectedMention.ts#L7>.
+
+<urn:ujg:podos-browser:doc-t3> sdo:potentialAction <#doc-t3-1>.
+<#doc-t3-1> a sdo:UpdateAction; sdo:position 1; sdo:description "Refused or failed. The file in the pod stays as it was."@en;
+  sdo:target [ a sdo:EntryPoint; sdo:httpMethod "PUT"; sdo:urlTemplate "{pod}{file}" ];
+  dcterms:source <https://github.com/pod-os/PodOS/blob/04a3e5347c9a6f74642fda7913b4c3884980a131/core/src/files/FileFetcher.ts#L52>.
+
+<urn:ujg:podos-browser:doc-source> sdo:potentialAction <#doc-source-1>.
+<#doc-source-1> a sdo:ReadAction; sdo:position 1; sdo:description "The file once more, as plain text."@en;
+  sdo:target [ a sdo:EntryPoint; sdo:httpMethod "GET"; sdo:urlTemplate "{pod}{file}" ];
+  dcterms:source <https://github.com/pod-os/PodOS/blob/04a3e5347c9a6f74642fda7913b4c3884980a131/elements/src/tools/pos-tool-source-editor/pos-tool-source-editor.tsx#L60>.
+
+<urn:ujg:podos-browser:doc-t8> sdo:potentialAction <#doc-t8-1>.
+<#doc-t8-1> a sdo:UpdateAction; sdo:position 1; sdo:description "Replaces the whole file with the text in the editor."@en;
+  sdo:target [ a sdo:EntryPoint; sdo:httpMethod "PUT"; sdo:urlTemplate "{pod}{file}" ];
+  dcterms:source <https://github.com/pod-os/PodOS/blob/04a3e5347c9a6f74642fda7913b4c3884980a131/core/src/files/FileFetcher.ts#L52>.
+
+<urn:ujg:podos-browser:doc-t9> sdo:potentialAction <#doc-t9-1>.
+<#doc-t9-1> a sdo:UpdateAction; sdo:position 1; sdo:description "Refused or failed. The file in the pod stays as it was."@en;
+  sdo:target [ a sdo:EntryPoint; sdo:httpMethod "PUT"; sdo:urlTemplate "{pod}{file}" ];
+  dcterms:source <https://github.com/pod-os/PodOS/blob/04a3e5347c9a6f74642fda7913b4c3884980a131/core/src/files/FileFetcher.ts#L52>.
+
+<urn:ujg:podos-browser:doc-t10> sdo:potentialAction <#doc-t10-1>.
+<#doc-t10-1> a sdo:UpdateAction; sdo:position 1; sdo:description "The text is stored with its typo: the app doesn’t check it before sending."@en;
+  sdo:target [ a sdo:EntryPoint; sdo:httpMethod "PUT"; sdo:urlTemplate "{pod}{file}" ];
+  dcterms:source <https://github.com/pod-os/PodOS/blob/04a3e5347c9a6f74642fda7913b4c3884980a131/core/src/files/FileFetcher.ts#L52>.
+
+<urn:ujg:podos-browser:doc-broken> sdo:potentialAction <#doc-broken-1>.
+<#doc-broken-1> a sdo:ReadAction; sdo:position 1; sdo:description "The pod still delivers the document, but the app can’t read it."@en;
+  sdo:target [ a sdo:EntryPoint; sdo:httpMethod "GET"; sdo:urlTemplate "{pod}{file}" ];
+  dcterms:source <https://github.com/pod-os/PodOS/blob/04a3e5347c9a6f74642fda7913b4c3884980a131/core/src/Store.ts#L92>.
+
+<urn:ujg:podos-browser:doc-acl> sdo:potentialAction <#doc-acl-1>.
+<#doc-acl-1> a sdo:ReadAction; sdo:position 1; sdo:description "The rules of one file or folder, opened like any other document."@en;
+  sdo:target [ a sdo:EntryPoint; sdo:httpMethod "GET"; sdo:urlTemplate "{pod}{path}.acl" ];
+  dcterms:conformsTo <#AuthorizationShape>;
+  dcterms:source <https://github.com/pod-os/PodOS/blob/04a3e5347c9a6f74642fda7913b4c3884980a131/core/src/Store.ts#L92>.
+
+<urn:ujg:podos-browser:attach-t2> sdo:potentialAction <#attach-t2-1>, <#attach-t2-2>.
+<#attach-t2-1> a sdo:UpdateAction; sdo:position 1; sdo:description "The file, under its own name in the folder of the document. Only if that name is free."@en;
+  sdo:target [ a sdo:EntryPoint; sdo:httpMethod "PUT"; sdo:urlTemplate "{pod}{folder}/{newFile}" ];
+  dcterms:source <https://github.com/pod-os/PodOS/blob/04a3e5347c9a6f74642fda7913b4c3884980a131/core/src/files/FileFetcher.ts#L79>.
+<#attach-t2-2> a sdo:UpdateAction; sdo:position 2; sdo:description "Then the link from the thing to the file."@en;
+  sdo:target [ a sdo:EntryPoint; sdo:httpMethod "PATCH"; sdo:urlTemplate "{pod}{file}" ];
+  dcterms:conformsTo <#ThingShape>;
+  dcterms:source <https://github.com/pod-os/PodOS/blob/04a3e5347c9a6f74642fda7913b4c3884980a131/core/src/attachments/AttachmentGateway.ts#L33>.
+
+<urn:ujg:podos-browser:attach-t3> sdo:potentialAction <#attach-t3-1>.
+<#attach-t3-1> a sdo:UpdateAction; sdo:position 1; sdo:description "Refused because the name is in use (412) or you may not write here (403). No link is added."@en;
+  sdo:target [ a sdo:EntryPoint; sdo:httpMethod "PUT"; sdo:urlTemplate "{pod}{folder}/{newFile}" ];
+  dcterms:source <https://github.com/pod-os/PodOS/blob/04a3e5347c9a6f74642fda7913b4c3884980a131/core/src/files/FileFetcher.ts#L79>.
+
+<urn:ujg:podos-browser:new-t1> sdo:potentialAction <#new-t1-1>, <#new-t1-2>.
+<#new-t1-1> a sdo:ReadAction; sdo:position 1; sdo:description "Looks whether there is a document already. “Not found” is what is expected."@en;
+  sdo:target [ a sdo:EntryPoint; sdo:httpMethod "GET"; sdo:urlTemplate "{pod}{folder}/{newThing}" ];
+  dcterms:source <https://github.com/pod-os/PodOS/blob/04a3e5347c9a6f74642fda7913b4c3884980a131/core/src/Store.ts#L257>.
+<#new-t1-2> a sdo:UpdateAction; sdo:position 2; sdo:description "Creates the document with the name and, if given, the type."@en;
+  sdo:target [ a sdo:EntryPoint; sdo:httpMethod "PATCH"; sdo:urlTemplate "{pod}{folder}/{newThing}" ];
+  dcterms:conformsTo <#ThingShape>;
+  dcterms:source <https://github.com/pod-os/PodOS/blob/04a3e5347c9a6f74642fda7913b4c3884980a131/core/src/Store.ts#L257>.
+
+<urn:ujg:podos-browser:new-t2> sdo:potentialAction <#new-t2-1>.
+<#new-t2-1> a sdo:UpdateAction; sdo:position 1; sdo:description "Refused or failed. Nothing is created."@en;
+  sdo:target [ a sdo:EntryPoint; sdo:httpMethod "PATCH"; sdo:urlTemplate "{pod}{folder}/{newThing}" ];
+  dcterms:conformsTo <#ThingShape>;
+  dcterms:source <https://github.com/pod-os/PodOS/blob/04a3e5347c9a6f74642fda7913b4c3884980a131/core/src/Store.ts#L257>.
+
+<#ProfileShape> a sh:NodeShape; sh:name "Profile";
+  sh:property [ sh:path vcard:fn; sh:order 0; sh:datatype xsd:string ];
+  sh:property [ sh:path foaf:name; sh:order 1; sh:datatype xsd:string ];
+  sh:property [ sh:path pim:preferencesFile; sh:order 2; sh:nodeKind sh:IRI ];
+  sh:property [ sh:path solid:publicTypeIndex; sh:order 3; sh:nodeKind sh:IRI ];
+  sh:property [ sh:path solid:privateLabelIndex; sh:order 4; sh:nodeKind sh:IRI; sh:description "The lists the search uses. PodOS’s own idea."@en ].
+
+<#PreferencesShape> a sh:NodeShape; sh:name "Preferences";
+  sh:property [ sh:path solid:privateTypeIndex; sh:order 0; sh:nodeKind sh:IRI ];
+  sh:property [ sh:path solid:privateLabelIndex; sh:order 1; sh:nodeKind sh:IRI ].
+
+<#TypeRegistrationShape> a sh:NodeShape; sh:name "TypeRegistration";
+  sh:property [ sh:path solid:forClass; sh:order 0; sh:nodeKind sh:IRI ];
+  sh:property [ sh:path solid:instanceContainer; sh:order 1; sh:nodeKind sh:IRI ];
+  sh:property [ sh:path solid:instance; sh:order 2; sh:nodeKind sh:IRI ].
+
+<#LabelIndexEntryShape> a sh:NodeShape; sh:name "LabelIndexEntry";
+  sh:property [ sh:path rdfs:label; sh:order 0; sh:datatype xsd:string; sh:minCount 1; sh:description "The address of the thing and its name; nothing else. The list itself is called “Default Index”."@en ].
+
+<#ContainerShape> a sh:NodeShape; sh:name "Container";
+  sh:targetClass ldp:Container;
+  sh:property [ sh:path ldp:contains; sh:order 0; sh:nodeKind sh:IRI ].
+
+<#ThingShape> a sh:NodeShape; sh:name "Thing";
+  sh:property [ sh:path rdf:type; sh:order 0; sh:nodeKind sh:IRI; sh:description "Optional for a new thing."@en ];
+  sh:property [ sh:path rdfs:label; sh:order 1; sh:datatype xsd:string; sh:description "Always written for a new thing."@en ];
+  sh:property [ sh:path sdo:image; sh:order 2; sh:nodeKind sh:IRI; sh:description "An uploaded picture."@en ];
+  sh:property [ sh:path flow:attachment; sh:order 3; sh:nodeKind sh:IRI; sh:description "An attached file."@en ].
+
+<#AuthorizationShape> a sh:NodeShape; sh:name "Authorization";
+  sh:targetClass acl:Authorization;
+  sh:property [ sh:path acl:accessTo; sh:order 0; sh:nodeKind sh:IRI ];
+  sh:property [ sh:path acl:default; sh:order 1; sh:nodeKind sh:IRI ];
+  sh:property [ sh:path acl:mode; sh:order 2; sh:nodeKind sh:IRI ];
+  sh:property [ sh:path acl:agent; sh:order 3; sh:nodeKind sh:IRI ];
+  sh:property [ sh:path acl:agentClass; sh:order 4; sh:nodeKind sh:IRI ].

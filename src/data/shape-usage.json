@@ -1,0 +1,279 @@
+{
+ "http://www.w3.org/ns/auth/acl#Authorization": [
+  "https://solidproject.solidcommunity.net/catalog/data#Pack_Me_Up_mrugwr7f",
+  "https://solidproject.solidcommunity.net/catalog/data#Proxion_msyx529p",
+  "https://solidproject.solidcommunity.net/catalog/data#Solid_Memo_mxns97su",
+  "https://solidproject.solidcommunity.net/catalog/data#Solid_Share_muki1l80",
+  "urn:uuid:3023b1b2-ba51-4763-9bcb-a37ba9310d8c",
+  "urn:uuid:387508ca-7b30-4e1a-8aa3-32621b50096a",
+  "urn:uuid:51f0c7dc-d7f1-4ae8-ae40-28077c45050b",
+  "urn:uuid:9a6fb407-f587-47f3-b89e-9d5ac488edcf"
+ ],
+ "http://www.w3.org/ns/ldp#Container": [
+  "https://solidproject.solidcommunity.net/catalog/data#Solid_Share_muki1l80",
+  "urn:uuid:3023b1b2-ba51-4763-9bcb-a37ba9310d8c",
+  "urn:uuid:387508ca-7b30-4e1a-8aa3-32621b50096a",
+  "urn:uuid:48f199c8-3ee1-4c77-9f8d-98215178c39e",
+  "urn:uuid:51f0c7dc-d7f1-4ae8-ae40-28077c45050b",
+  "urn:uuid:865a30b8-b57f-472d-b9cc-99f0a5c591e6",
+  "urn:uuid:9a6fb407-f587-47f3-b89e-9d5ac488edcf"
+ ],
+ "http://www.w3.org/ns/solid/terms#TypeRegistration": [
+  "https://solidproject.solidcommunity.net/catalog/data#Leptum_mt7hi4hy",
+  "https://solidproject.solidcommunity.net/catalog/data#Proxion_msyx529p",
+  "https://solidproject.solidcommunity.net/catalog/data#Solid_Memo_mxns97su",
+  "https://solidproject.solidcommunity.net/catalog/data#Solid_Share_muki1l80",
+  "urn:uuid:387508ca-7b30-4e1a-8aa3-32621b50096a",
+  "urn:uuid:48f199c8-3ee1-4c77-9f8d-98215178c39e",
+  "urn:uuid:865a30b8-b57f-472d-b9cc-99f0a5c591e6"
+ ],
+ "http://www.w3.org/2006/vcard/ns#Group": [
+  "https://solidproject.solidcommunity.net/catalog/data#Solid_Share_muki1l80"
+ ],
+ "http://schema.org/Action": [
+  "https://solidproject.solidcommunity.net/catalog/data#Leptum_mt7hi4hy",
+  "urn:uuid:48f199c8-3ee1-4c77-9f8d-98215178c39e"
+ ],
+ "http://schema.org/GeoCoordinates": [
+  "https://solidproject.solidcommunity.net/catalog/data#Leptum_mt7hi4hy",
+  "https://solidproject.solidcommunity.net/catalog/data#Solid_Share_muki1l80"
+ ],
+ "https://www.w3.org/ns/activitystreams#Note": [
+  "https://solidproject.solidcommunity.net/catalog/data#Leptum_mt7hi4hy",
+  "urn:uuid:c5632c85-4733-419c-a83a-691c32afd227"
+ ],
+ "http://schema.org/AudioObject": [
+  "https://solidproject.solidcommunity.net/catalog/data#Leptum_mt7hi4hy"
+ ],
+ "http://schema.org/CompleteAction": [
+  "https://solidproject.solidcommunity.net/catalog/data#Leptum_mt7hi4hy"
+ ],
+ "http://schema.org/Event": [
+  "https://solidproject.solidcommunity.net/catalog/data#Leptum_mt7hi4hy"
+ ],
+ "http://schema.org/ImageObject": [
+  "https://solidproject.solidcommunity.net/catalog/data#Leptum_mt7hi4hy"
+ ],
+ "http://schema.org/Person": [
+  "https://solidproject.solidcommunity.net/catalog/data#Solid_Share_muki1l80"
+ ],
+ "http://www.w3.org/ns/oa#Annotation": [
+  "https://solidproject.solidcommunity.net/catalog/data#Leptum_mt7hi4hy"
+ ],
+ "http://www.w3.org/ns/pim/meeting#LongChat": [
+  "https://solidproject.solidcommunity.net/catalog/data#Proxion_msyx529p"
+ ],
+ "https://mpeters.dev/ns/leptum#ActivityWatchData": [
+  "https://solidproject.solidcommunity.net/catalog/data#Leptum_mt7hi4hy"
+ ],
+ "https://mpeters.dev/ns/leptum#DailyHealthMetrics": [
+  "https://solidproject.solidcommunity.net/catalog/data#Leptum_mt7hi4hy"
+ ],
+ "https://mpeters.dev/ns/leptum#Goal": [
+  "https://solidproject.solidcommunity.net/catalog/data#Leptum_mt7hi4hy"
+ ],
+ "https://mpeters.dev/ns/leptum#GoalType": [
+  "https://solidproject.solidcommunity.net/catalog/data#Leptum_mt7hi4hy"
+ ],
+ "https://mpeters.dev/ns/leptum#Insight": [
+  "https://solidproject.solidcommunity.net/catalog/data#Leptum_mt7hi4hy"
+ ],
+ "https://mpeters.dev/ns/leptum#PatternNote": [
+  "https://solidproject.solidcommunity.net/catalog/data#Leptum_mt7hi4hy"
+ ],
+ "https://mpeters.dev/ns/leptum#Routine": [
+  "https://solidproject.solidcommunity.net/catalog/data#Leptum_mt7hi4hy"
+ ],
+ "https://mpeters.dev/ns/leptum#UserSettings": [
+  "https://solidproject.solidcommunity.net/catalog/data#Leptum_mt7hi4hy"
+ ],
+ "https://mpeters.dev/ns/leptum#VelocityEntry": [
+  "https://solidproject.solidcommunity.net/catalog/data#Leptum_mt7hi4hy"
+ ],
+ "https://vocab.noeldemartin.com/crdt/Metadata": [
+  "urn:uuid:387508ca-7b30-4e1a-8aa3-32621b50096a",
+  "urn:uuid:48f199c8-3ee1-4c77-9f8d-98215178c39e"
+ ],
+ "https://vocab.noeldemartin.com/crdt/SetPropertyOperation": [
+  "urn:uuid:387508ca-7b30-4e1a-8aa3-32621b50096a",
+  "urn:uuid:48f199c8-3ee1-4c77-9f8d-98215178c39e"
+ ],
+ "https://vocab.noeldemartin.com/crdt/Tombstone": [
+  "urn:uuid:387508ca-7b30-4e1a-8aa3-32621b50096a",
+  "urn:uuid:48f199c8-3ee1-4c77-9f8d-98215178c39e"
+ ],
+ "http://purl.org/vocab/lifecycle/schema#Task": [
+  "urn:uuid:48f199c8-3ee1-4c77-9f8d-98215178c39e"
+ ],
+ "http://schema.org/HowToStep": [
+  "urn:uuid:387508ca-7b30-4e1a-8aa3-32621b50096a"
+ ],
+ "http://schema.org/ItemList": [
+  "urn:uuid:387508ca-7b30-4e1a-8aa3-32621b50096a"
+ ],
+ "http://schema.org/ListItem": [
+  "urn:uuid:387508ca-7b30-4e1a-8aa3-32621b50096a"
+ ],
+ "http://schema.org/Movie": [
+  "urn:uuid:865a30b8-b57f-472d-b9cc-99f0a5c591e6"
+ ],
+ "http://schema.org/Organization": [
+  "https://solidproject.solidcommunity.net/catalog/data#Solid_Share_muki1l80"
+ ],
+ "http://schema.org/Place": [
+  "https://solidproject.solidcommunity.net/catalog/data#Solid_Share_muki1l80"
+ ],
+ "http://schema.org/ProgramMembership": [
+  "https://solidproject.solidcommunity.net/catalog/data#Solid_Share_muki1l80"
+ ],
+ "http://schema.org/Recipe": [
+  "urn:uuid:387508ca-7b30-4e1a-8aa3-32621b50096a"
+ ],
+ "http://schema.org/Seat": [
+  "https://solidproject.solidcommunity.net/catalog/data#Solid_Share_muki1l80"
+ ],
+ "http://schema.org/Ticket": [
+  "https://solidproject.solidcommunity.net/catalog/data#Solid_Share_muki1l80"
+ ],
+ "http://schema.org/WatchAction": [
+  "urn:uuid:865a30b8-b57f-472d-b9cc-99f0a5c591e6"
+ ],
+ "http://www.w3.org/2006/vcard/ns#Address": [
+  "https://solidproject.solidcommunity.net/catalog/data#Solid_Share_muki1l80"
+ ],
+ "http://www.w3.org/2006/vcard/ns#AddressBook": [
+  "https://solidproject.solidcommunity.net/catalog/data#Solid_Share_muki1l80"
+ ],
+ "http://www.w3.org/2006/vcard/ns#Individual": [
+  "https://solidproject.solidcommunity.net/catalog/data#Solid_Share_muki1l80"
+ ],
+ "http://www.w3.org/ns/dcat#Catalog": [
+  "https://solidproject.solidcommunity.net/catalog/data#Solid_Memo_mxns97su"
+ ],
+ "http://www.w3.org/ns/solid/terms#TypeIndex": [
+  "https://solidproject.solidcommunity.net/catalog/data#Solid_Memo_mxns97su"
+ ],
+ "https://happy-track.app/vocab#Happy": [
+  "https://solidproject.solidcommunity.net/catalog/data#Happy_Track_mu7la5nk"
+ ],
+ "https://happy-track.app/vocab#HappyDeletion": [
+  "https://solidproject.solidcommunity.net/catalog/data#Happy_Track_mu7la5nk"
+ ],
+ "https://happy-track.app/vocab#HappyMonth": [
+  "https://solidproject.solidcommunity.net/catalog/data#Happy_Track_mu7la5nk"
+ ],
+ "https://happy-track.app/vocab#Settings": [
+  "https://solidproject.solidcommunity.net/catalog/data#Happy_Track_mu7la5nk"
+ ],
+ "https://pack-me-up.app/vocab#DeletedPackingLists": [
+  "https://solidproject.solidcommunity.net/catalog/data#Pack_Me_Up_mrugwr7f"
+ ],
+ "https://pack-me-up.app/vocab#Invite": [
+  "https://solidproject.solidcommunity.net/catalog/data#Pack_Me_Up_mrugwr7f"
+ ],
+ "https://pack-me-up.app/vocab#PackingList": [
+  "https://solidproject.solidcommunity.net/catalog/data#Pack_Me_Up_mrugwr7f"
+ ],
+ "https://pack-me-up.app/vocab#PackingListDeletion": [
+  "https://solidproject.solidcommunity.net/catalog/data#Pack_Me_Up_mrugwr7f"
+ ],
+ "https://pack-me-up.app/vocab#PackingListItem": [
+  "https://solidproject.solidcommunity.net/catalog/data#Pack_Me_Up_mrugwr7f"
+ ],
+ "https://pack-me-up.app/vocab#Person": [
+  "https://solidproject.solidcommunity.net/catalog/data#Pack_Me_Up_mrugwr7f"
+ ],
+ "https://pack-me-up.app/vocab#PersonSelection": [
+  "https://solidproject.solidcommunity.net/catalog/data#Pack_Me_Up_mrugwr7f"
+ ],
+ "https://pack-me-up.app/vocab#Question": [
+  "https://solidproject.solidcommunity.net/catalog/data#Pack_Me_Up_mrugwr7f"
+ ],
+ "https://pack-me-up.app/vocab#QuestionItem": [
+  "https://solidproject.solidcommunity.net/catalog/data#Pack_Me_Up_mrugwr7f"
+ ],
+ "https://pack-me-up.app/vocab#QuestionOption": [
+  "https://solidproject.solidcommunity.net/catalog/data#Pack_Me_Up_mrugwr7f"
+ ],
+ "https://pack-me-up.app/vocab#QuestionSet": [
+  "https://solidproject.solidcommunity.net/catalog/data#Pack_Me_Up_mrugwr7f"
+ ],
+ "https://pack-me-up.app/vocab#SectionOrderEntry": [
+  "https://solidproject.solidcommunity.net/catalog/data#Pack_Me_Up_mrugwr7f"
+ ],
+ "https://pack-me-up.app/vocab#SharedContext": [
+  "https://solidproject.solidcommunity.net/catalog/data#Pack_Me_Up_mrugwr7f"
+ ],
+ "https://pack-me-up.app/vocab#SharedListContext": [
+  "https://solidproject.solidcommunity.net/catalog/data#Pack_Me_Up_mrugwr7f"
+ ],
+ "https://pack-me-up.app/vocab#SharedListsWithMe": [
+  "https://solidproject.solidcommunity.net/catalog/data#Pack_Me_Up_mrugwr7f"
+ ],
+ "https://pack-me-up.app/vocab#SharedWithMeList": [
+  "https://solidproject.solidcommunity.net/catalog/data#Pack_Me_Up_mrugwr7f"
+ ],
+ "https://proxion.dev/vocab/v1#Index": [
+  "https://solidproject.solidcommunity.net/catalog/data#Proxion_msyx529p"
+ ],
+ "https://proxion.dev/vocab/v1#Message": [
+  "https://solidproject.solidcommunity.net/catalog/data#Proxion_msyx529p"
+ ],
+ "https://proxion.dev/vocab/v1#MessageChange": [
+  "https://solidproject.solidcommunity.net/catalog/data#Proxion_msyx529p"
+ ],
+ "https://solid-memo.com/ns/vocab/v1.ttl#Answer": [
+  "https://solidproject.solidcommunity.net/catalog/data#Solid_Memo_mxns97su"
+ ],
+ "https://solid-memo.com/ns/vocab/v1.ttl#Card": [
+  "https://solidproject.solidcommunity.net/catalog/data#Solid_Memo_mxns97su"
+ ],
+ "https://solid-memo.com/ns/vocab/v1.ttl#Deck": [
+  "https://solidproject.solidcommunity.net/catalog/data#Solid_Memo_mxns97su"
+ ],
+ "https://solid-memo.com/ns/vocab/v1.ttl#DeckGroup": [
+  "https://solidproject.solidcommunity.net/catalog/data#Solid_Memo_mxns97su"
+ ],
+ "https://solid-memo.com/ns/vocab/v1.ttl#DeckSchedule": [
+  "https://solidproject.solidcommunity.net/catalog/data#Solid_Memo_mxns97su"
+ ],
+ "https://solid-memo.com/ns/vocab/v1.ttl#Distractor": [
+  "https://solidproject.solidcommunity.net/catalog/data#Solid_Memo_mxns97su"
+ ],
+ "https://solid-memo.com/ns/vocab/v1.ttl#DocumentReceipt": [
+  "https://solidproject.solidcommunity.net/catalog/data#Solid_Memo_mxns97su"
+ ],
+ "https://solid-memo.com/ns/vocab/v1.ttl#Instance": [
+  "https://solidproject.solidcommunity.net/catalog/data#Solid_Memo_mxns97su"
+ ],
+ "https://solid-memo.com/ns/vocab/v1.ttl#Palette": [
+  "https://solidproject.solidcommunity.net/catalog/data#Solid_Memo_mxns97su"
+ ],
+ "https://solid-memo.com/ns/vocab/v1.ttl#Preferences": [
+  "https://solidproject.solidcommunity.net/catalog/data#Solid_Memo_mxns97su"
+ ],
+ "https://solid-memo.com/ns/vocab/v1.ttl#ReviewState": [
+  "https://solidproject.solidcommunity.net/catalog/data#Solid_Memo_mxns97su"
+ ],
+ "https://solidshare.app/ns#Barcode": [
+  "https://solidproject.solidcommunity.net/catalog/data#Solid_Share_muki1l80"
+ ],
+ "https://solidshare.app/ns#Beacon": [
+  "https://solidproject.solidcommunity.net/catalog/data#Solid_Share_muki1l80"
+ ],
+ "https://solidshare.app/ns#Detail": [
+  "https://solidproject.solidcommunity.net/catalog/data#Solid_Share_muki1l80"
+ ],
+ "https://solidshare.app/ns#PassStyle": [
+  "https://solidproject.solidcommunity.net/catalog/data#Solid_Share_muki1l80"
+ ],
+ "https://solidshare.app/ns#RelevantLocation": [
+  "https://solidproject.solidcommunity.net/catalog/data#Solid_Share_muki1l80"
+ ],
+ "https://solidshare.app/ns#Share": [
+  "https://solidproject.solidcommunity.net/catalog/data#Solid_Share_muki1l80"
+ ],
+ "https://solidshare.app/ns#WifiNetwork": [
+  "https://solidproject.solidcommunity.net/catalog/data#Solid_Share_muki1l80"
+ ]
+}

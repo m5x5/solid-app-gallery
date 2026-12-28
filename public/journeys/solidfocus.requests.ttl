@@ -1,0 +1,551 @@
+@prefix acl: <http://www.w3.org/ns/auth/acl#>.
+@prefix crdt: <https://vocab.noeldemartin.com/crdt/>.
+@prefix dcterms: <http://purl.org/dc/terms/>.
+@prefix foaf: <http://xmlns.com/foaf/0.1/>.
+@prefix ical: <http://www.w3.org/2002/12/cal/ical#>.
+@prefix ldp: <http://www.w3.org/ns/ldp#>.
+@prefix lifecycle: <http://purl.org/vocab/lifecycle/schema#>.
+@prefix oa: <http://www.w3.org/ns/oa#>.
+@prefix pim: <http://www.w3.org/ns/pim/space#>.
+@prefix rdfs: <http://www.w3.org/2000/01/rdf-schema#>.
+@prefix schema: <https://schema.org/>.
+@prefix sdo: <http://schema.org/>.
+@prefix sh: <http://www.w3.org/ns/shacl#>.
+@prefix solid: <http://www.w3.org/ns/solid/terms#>.
+@prefix vcard: <http://www.w3.org/2006/vcard/ns#>.
+@prefix xsd: <http://www.w3.org/2001/XMLSchema#>.
+
+# What SolidFocus asks the pod for at each step of its journey. A step or transition has actions
+# (sdo:potentialAction); each names method, address and the shape of the data. Web annotations on a step
+# (oa:Annotation) say which terms its screen shows or lets you change.
+<> dcterms:title "SolidFocus: requests to the pod"@en;
+  dcterms:source <https://github.com/NoelDeMartin/solid-focus/tree/ecdef05e5d267e81c12a04e20f7ff6e2a5cfb783>;
+  dcterms:requires <solidfocus.ujg.jsonld>.
+
+<#app-first-edited> a oa:Annotation; oa:motivatedBy oa:editing; oa:hasTarget <urn:ujg:solidfocus:app-first>;
+  oa:hasBody schema:name.
+<#signin-setup-shown> a oa:Annotation; oa:motivatedBy oa:describing; oa:hasTarget <urn:ujg:solidfocus:signin-setup>;
+  oa:hasBody rdfs:label.
+<#signin-setup-edited> a oa:Annotation; oa:motivatedBy oa:editing; oa:hasTarget <urn:ujg:solidfocus:signin-setup>;
+  oa:hasBody solid:instanceContainer.
+<#tasks-list-shown> a oa:Annotation; oa:motivatedBy oa:describing; oa:hasTarget <urn:ujg:solidfocus:tasks-list>;
+  oa:hasBody ical:priority, schema:description, ical:due, rdfs:label.
+<#tasks-list-edited> a oa:Annotation; oa:motivatedBy oa:editing; oa:hasTarget <urn:ujg:solidfocus:tasks-list>;
+  oa:hasBody schema:name, schema:actionStatus.
+<#tasks-empty-shown> a oa:Annotation; oa:motivatedBy oa:describing; oa:hasTarget <urn:ujg:solidfocus:tasks-empty>;
+  oa:hasBody rdfs:label, schema:color.
+<#tasks-empty-edited> a oa:Annotation; oa:motivatedBy oa:editing; oa:hasTarget <urn:ujg:solidfocus:tasks-empty>;
+  oa:hasBody schema:name.
+<#tasks-alldone-shown> a oa:Annotation; oa:motivatedBy oa:describing; oa:hasTarget <urn:ujg:solidfocus:tasks-alldone>;
+  oa:hasBody rdfs:label.
+<#tasks-alldone-edited> a oa:Annotation; oa:motivatedBy oa:editing; oa:hasTarget <urn:ujg:solidfocus:tasks-alldone>;
+  oa:hasBody schema:name.
+<#tasks-completed-shown> a oa:Annotation; oa:motivatedBy oa:describing; oa:hasTarget <urn:ujg:solidfocus:tasks-completed>;
+  oa:hasBody schema:name, ical:priority, schema:description, ical:due, rdfs:label.
+<#tasks-completed-edited> a oa:Annotation; oa:motivatedBy oa:editing; oa:hasTarget <urn:ujg:solidfocus:tasks-completed>;
+  oa:hasBody schema:actionStatus.
+<#tasks-task-shown> a oa:Annotation; oa:motivatedBy oa:describing; oa:hasTarget <urn:ujg:solidfocus:tasks-task>;
+  oa:hasBody schema:name, schema:description, ical:due, ical:completed, crdt:createdAt.
+<#tasks-task-edited> a oa:Annotation; oa:motivatedBy oa:editing; oa:hasTarget <urn:ujg:solidfocus:tasks-task>;
+  oa:hasBody schema:actionStatus, ical:priority.
+<#tasks-edit-shown> a oa:Annotation; oa:motivatedBy oa:describing; oa:hasTarget <urn:ujg:solidfocus:tasks-edit>;
+  oa:hasBody ical:completed, crdt:createdAt.
+<#tasks-edit-edited> a oa:Annotation; oa:motivatedBy oa:editing; oa:hasTarget <urn:ujg:solidfocus:tasks-edit>;
+  oa:hasBody schema:name, ical:priority, schema:description, ical:due.
+<#tasks-undo-shown> a oa:Annotation; oa:motivatedBy oa:describing; oa:hasTarget <urn:ujg:solidfocus:tasks-undo>;
+  oa:hasBody schema:name.
+<#tasks-undo-edited> a oa:Annotation; oa:motivatedBy oa:editing; oa:hasTarget <urn:ujg:solidfocus:tasks-undo>;
+  oa:hasBody schema:actionStatus, ical:completed.
+<#tasks-delete-shown> a oa:Annotation; oa:motivatedBy oa:describing; oa:hasTarget <urn:ujg:solidfocus:tasks-delete>;
+  oa:hasBody schema:name.
+<#organise-sidebar-shown> a oa:Annotation; oa:motivatedBy oa:describing; oa:hasTarget <urn:ujg:solidfocus:organise-sidebar>;
+  oa:hasBody rdfs:label, schema:color.
+<#organise-switch-shown> a oa:Annotation; oa:motivatedBy oa:describing; oa:hasTarget <urn:ujg:solidfocus:organise-switch>;
+  oa:hasBody rdfs:label, schema:color.
+<#organise-newlist-edited> a oa:Annotation; oa:motivatedBy oa:editing; oa:hasTarget <urn:ujg:solidfocus:organise-newlist>;
+  oa:hasBody rdfs:label.
+<#organise-editlist-edited> a oa:Annotation; oa:motivatedBy oa:editing; oa:hasTarget <urn:ujg:solidfocus:organise-editlist>;
+  oa:hasBody rdfs:label.
+<#organise-newworkspace-edited> a oa:Annotation; oa:motivatedBy oa:editing; oa:hasTarget <urn:ujg:solidfocus:organise-newworkspace>;
+  oa:hasBody rdfs:label, schema:color.
+<#organise-editworkspace-edited> a oa:Annotation; oa:motivatedBy oa:editing; oa:hasTarget <urn:ujg:solidfocus:organise-editworkspace>;
+  oa:hasBody rdfs:label, schema:color.
+<#search-field-shown> a oa:Annotation; oa:motivatedBy oa:describing; oa:hasTarget <urn:ujg:solidfocus:search-field>;
+  oa:hasBody rdfs:label.
+<#search-results-shown> a oa:Annotation; oa:motivatedBy oa:describing; oa:hasTarget <urn:ujg:solidfocus:search-results>;
+  oa:hasBody schema:name, rdfs:label.
+<#account-dialog-shown> a oa:Annotation; oa:motivatedBy oa:describing; oa:hasTarget <urn:ujg:solidfocus:account-dialog>;
+  oa:hasBody vcard:fn, foaf:name, vcard:hasPhoto, foaf:img.
+<#account-syncing-shown> a oa:Annotation; oa:motivatedBy oa:describing; oa:hasTarget <urn:ujg:solidfocus:account-syncing>;
+  oa:hasBody vcard:fn, foaf:name, vcard:hasPhoto, foaf:img.
+<#account-failed-shown> a oa:Annotation; oa:motivatedBy oa:describing; oa:hasTarget <urn:ujg:solidfocus:account-failed>;
+  oa:hasBody vcard:fn, foaf:name, vcard:hasPhoto, foaf:img.
+<#account-offline-shown> a oa:Annotation; oa:motivatedBy oa:describing; oa:hasTarget <urn:ujg:solidfocus:account-offline>;
+  oa:hasBody vcard:fn, foaf:name, vcard:hasPhoto, foaf:img.
+<#account-notbacked-shown> a oa:Annotation; oa:motivatedBy oa:describing; oa:hasTarget <urn:ujg:solidfocus:account-notbacked>;
+  oa:hasBody vcard:fn, foaf:name, vcard:hasPhoto, foaf:img.
+<#account-disconnected-shown> a oa:Annotation; oa:motivatedBy oa:describing; oa:hasTarget <urn:ujg:solidfocus:account-disconnected>;
+  oa:hasBody vcard:fn, foaf:name, vcard:hasPhoto, foaf:img.
+
+<urn:ujg:solidfocus:app-loading> sdo:potentialAction <#app-loading-1>.
+<#app-loading-1> a sdo:ReadAction; sdo:position 1; sdo:description "Only after an earlier sign-in: finds the provider again and where your pod is."@en;
+  sdo:target [ a sdo:EntryPoint; sdo:httpMethod "GET"; sdo:urlTemplate "{webid}" ];
+  dcterms:conformsTo <#ProfileShape>.
+
+<urn:ujg:solidfocus:app-t2> sdo:potentialAction <#app-t2-1>, <#app-t2-2>, <#app-t2-3>, <#app-t2-4>.
+<#app-t2-1> a sdo:ReadAction; sdo:position 1; sdo:description "Only when signed in, at every start. Which folders hold tasks. Only workspaces listed here are found."@en;
+  sdo:target [ a sdo:EntryPoint; sdo:httpMethod "GET"; sdo:urlTemplate "{pod}settings/privateTypeIndex" ];
+  dcterms:conformsTo <#TypeRegistrationShape>;
+  dcterms:source <https://github.com/NoelDeMartin/solid-focus/blob/ecdef05e5d267e81c12a04e20f7ff6e2a5cfb783/src/services/Workspaces.ts#L34>.
+<#app-t2-2> a sdo:ReadAction; sdo:position 2; sdo:description "Name and colour of each workspace, and what is in it."@en;
+  sdo:target [ a sdo:EntryPoint; sdo:httpMethod "GET"; sdo:urlTemplate "{pod}tasks/{workspace}/" ];
+  dcterms:conformsTo <#WorkspaceShape>;
+  dcterms:source <https://github.com/NoelDeMartin/solid-focus/blob/ecdef05e5d267e81c12a04e20f7ff6e2a5cfb783/src/models/Workspace.schema.ts#L7>.
+<#app-t2-3> a sdo:ReadAction; sdo:position 3; sdo:description "Each list in the workspace."@en;
+  sdo:target [ a sdo:EntryPoint; sdo:httpMethod "GET"; sdo:urlTemplate "{pod}tasks/{workspace}/{list}/" ];
+  dcterms:conformsTo <#ListShape>;
+  dcterms:source <https://github.com/NoelDeMartin/solid-focus/blob/ecdef05e5d267e81c12a04e20f7ff6e2a5cfb783/src/models/TasksList.schema.ts#L5>.
+<#app-t2-4> a sdo:ReadAction; sdo:position 4; sdo:description "Every task, one file each. Tasks of a list are in the folder of the list."@en;
+  sdo:target [ a sdo:EntryPoint; sdo:httpMethod "GET"; sdo:urlTemplate "{pod}tasks/{workspace}/{task}" ];
+  dcterms:conformsTo <#TaskFileShape>;
+  dcterms:source <https://github.com/NoelDeMartin/solid-focus/blob/ecdef05e5d267e81c12a04e20f7ff6e2a5cfb783/src/models/Task.schema.ts#L7>.
+
+<urn:ujg:solidfocus:app-firstsync> sdo:potentialAction <#app-firstsync-1>, <#app-firstsync-2>, <#app-firstsync-3>, <#app-firstsync-4>, <#app-firstsync-5>, <#app-firstsync-6>, <#app-firstsync-7>.
+<#app-firstsync-1> a sdo:ReadAction; sdo:position 1; sdo:description "Your name and picture, where the pod is and where the type index is."@en;
+  sdo:target [ a sdo:EntryPoint; sdo:httpMethod "GET"; sdo:urlTemplate "{webid}" ];
+  dcterms:conformsTo <#ProfileShape>.
+<#app-firstsync-2> a sdo:ReadAction; sdo:position 2; sdo:description "Which folders hold tasks. Only workspaces listed here are found."@en;
+  sdo:target [ a sdo:EntryPoint; sdo:httpMethod "GET"; sdo:urlTemplate "{pod}settings/privateTypeIndex" ];
+  dcterms:conformsTo <#TypeRegistrationShape>;
+  dcterms:source <https://github.com/NoelDeMartin/solid-focus/blob/ecdef05e5d267e81c12a04e20f7ff6e2a5cfb783/src/services/Workspaces.ts#L34>.
+<#app-firstsync-3> a sdo:ReadAction; sdo:position 3; sdo:description "Name and colour of each workspace, and what is in it."@en;
+  sdo:target [ a sdo:EntryPoint; sdo:httpMethod "GET"; sdo:urlTemplate "{pod}tasks/{workspace}/" ];
+  dcterms:conformsTo <#WorkspaceShape>;
+  dcterms:source <https://github.com/NoelDeMartin/solid-focus/blob/ecdef05e5d267e81c12a04e20f7ff6e2a5cfb783/src/models/Workspace.schema.ts#L7>.
+<#app-firstsync-4> a sdo:ReadAction; sdo:position 4; sdo:description "Each list in the workspace."@en;
+  sdo:target [ a sdo:EntryPoint; sdo:httpMethod "GET"; sdo:urlTemplate "{pod}tasks/{workspace}/{list}/" ];
+  dcterms:conformsTo <#ListShape>;
+  dcterms:source <https://github.com/NoelDeMartin/solid-focus/blob/ecdef05e5d267e81c12a04e20f7ff6e2a5cfb783/src/models/TasksList.schema.ts#L5>.
+<#app-firstsync-5> a sdo:ReadAction; sdo:position 5; sdo:description "Every task, one file each. Tasks of a list are in the folder of the list."@en;
+  sdo:target [ a sdo:EntryPoint; sdo:httpMethod "GET"; sdo:urlTemplate "{pod}tasks/{workspace}/{task}" ];
+  dcterms:conformsTo <#TaskFileShape>;
+  dcterms:source <https://github.com/NoelDeMartin/solid-focus/blob/ecdef05e5d267e81c12a04e20f7ff6e2a5cfb783/src/models/Task.schema.ts#L7>.
+<#app-firstsync-6> a sdo:ReadAction; sdo:position 6; sdo:description "Only if your profile still trusts the old version of Focus: lists all folders of the pod."@en;
+  sdo:target [ a sdo:EntryPoint; sdo:httpMethod "GET"; sdo:urlTemplate "{pod}" ];
+  dcterms:source <https://github.com/NoelDeMartin/solid-focus/blob/ecdef05e5d267e81c12a04e20f7ff6e2a5cfb783/src/services/Workspaces.ts#L80>.
+<#app-firstsync-7> a sdo:ReadAction; sdo:position 7; sdo:description "Only then: opens each folder to see if it holds tasks in the old format."@en;
+  sdo:target [ a sdo:EntryPoint; sdo:httpMethod "GET"; sdo:urlTemplate "{pod}{workspace}/" ];
+  dcterms:conformsTo <#WorkspaceShape>;
+  dcterms:source <https://github.com/NoelDeMartin/solid-focus/blob/ecdef05e5d267e81c12a04e20f7ff6e2a5cfb783/src/services/Workspaces.ts#L93>.
+
+<urn:ujg:solidfocus:app-t11> sdo:potentialAction <#app-t11-1>, <#app-t11-2>, <#app-t11-3>, <#app-t11-4>, <#app-t11-5>, <#app-t11-6>, <#app-t11-7>, <#app-t11-8>.
+<#app-t11-1> a sdo:ReadAction; sdo:position 1; sdo:description "Only when signed in, about a second later; otherwise all stays in this browser. Looks if the folder is there already. For a new workspace the pod answers “not found”."@en;
+  sdo:target [ a sdo:EntryPoint; sdo:httpMethod "GET"; sdo:urlTemplate "{pod}tasks/{workspace}/" ];
+  dcterms:source <https://github.com/NoelDeMartin/solid-focus/blob/ecdef05e5d267e81c12a04e20f7ff6e2a5cfb783/src/pages/landing/components/LandingGetStarted.vue#L91>.
+<#app-t11-2> a sdo:UpdateAction; sdo:position 2; sdo:description "A folder for the workspace."@en;
+  sdo:target [ a sdo:EntryPoint; sdo:httpMethod "PUT"; sdo:urlTemplate "{pod}tasks/{workspace}/" ];
+  dcterms:source <https://github.com/NoelDeMartin/solid-focus/blob/ecdef05e5d267e81c12a04e20f7ff6e2a5cfb783/src/pages/landing/components/LandingGetStarted.vue#L91>.
+<#app-t11-3> a sdo:UpdateAction; sdo:position 3; sdo:description "Its name and colour, and when it was made."@en;
+  sdo:target [ a sdo:EntryPoint; sdo:httpMethod "PATCH"; sdo:urlTemplate "{pod}tasks/{workspace}/.meta" ];
+  dcterms:conformsTo <#WorkspaceMetaShape>;
+  dcterms:source <https://github.com/NoelDeMartin/solid-focus/blob/ecdef05e5d267e81c12a04e20f7ff6e2a5cfb783/cypress/fixtures/sparql/create-container-meta.sparql#L1>.
+<#app-t11-4> a sdo:UpdateAction; sdo:position 4; sdo:description "The first task."@en;
+  sdo:target [ a sdo:EntryPoint; sdo:httpMethod "PATCH"; sdo:urlTemplate "{pod}tasks/{workspace}/{task}" ];
+  dcterms:conformsTo <#TaskFileShape>;
+  dcterms:source <https://github.com/NoelDeMartin/solid-focus/blob/ecdef05e5d267e81c12a04e20f7ff6e2a5cfb783/cypress/fixtures/sparql/create-task.sparql#L1>.
+<#app-t11-5> a sdo:ReadAction; sdo:position 5; sdo:description "Only without a type index in your profile: looks if the address is still free."@en;
+  sdo:target [ a sdo:EntryPoint; sdo:httpMethod "GET"; sdo:urlTemplate "{pod}settings/privateTypeIndex" ];
+  dcterms:source <https://github.com/NoelDeMartin/solid-focus/blob/ecdef05e5d267e81c12a04e20f7ff6e2a5cfb783/cypress/fixtures/sparql/declare-type-index.sparql#L1>.
+<#app-t11-6> a sdo:UpdateAction; sdo:position 6; sdo:description "Only without a type index: creates an empty one."@en;
+  sdo:target [ a sdo:EntryPoint; sdo:httpMethod "PUT"; sdo:urlTemplate "{pod}settings/privateTypeIndex" ];
+  dcterms:source <https://github.com/NoelDeMartin/solid-focus/blob/ecdef05e5d267e81c12a04e20f7ff6e2a5cfb783/cypress/fixtures/sparql/declare-type-index.sparql#L1>.
+<#app-t11-7> a sdo:UpdateAction; sdo:position 7; sdo:description "Only without a type index: links the new one in your profile."@en;
+  sdo:target [ a sdo:EntryPoint; sdo:httpMethod "PATCH"; sdo:urlTemplate "{webid}" ];
+  dcterms:conformsTo <#ProfileShape>;
+  dcterms:source <https://github.com/NoelDeMartin/solid-focus/blob/ecdef05e5d267e81c12a04e20f7ff6e2a5cfb783/cypress/fixtures/sparql/declare-type-index.sparql#L1>.
+<#app-t11-8> a sdo:UpdateAction; sdo:position 8; sdo:description "Adds the folder of the workspace, so other devices find it."@en;
+  sdo:target [ a sdo:EntryPoint; sdo:httpMethod "PATCH"; sdo:urlTemplate "{pod}settings/privateTypeIndex" ];
+  dcterms:conformsTo <#TypeRegistrationShape>;
+  dcterms:source <https://github.com/NoelDeMartin/solid-focus/blob/ecdef05e5d267e81c12a04e20f7ff6e2a5cfb783/cypress/fixtures/sparql/register-workspace.sparql#L1>.
+
+<urn:ujg:solidfocus:app-t15> sdo:potentialAction <#app-t15-1>, <#app-t15-2>, <#app-t15-3>, <#app-t15-4>.
+<#app-t15-1> a sdo:ReadAction; sdo:position 1; sdo:description "Which folders hold tasks. Only workspaces listed here are found."@en;
+  sdo:target [ a sdo:EntryPoint; sdo:httpMethod "GET"; sdo:urlTemplate "{pod}settings/privateTypeIndex" ];
+  dcterms:conformsTo <#TypeRegistrationShape>;
+  dcterms:source <https://github.com/NoelDeMartin/solid-focus/blob/ecdef05e5d267e81c12a04e20f7ff6e2a5cfb783/src/services/Workspaces.ts#L34>.
+<#app-t15-2> a sdo:ReadAction; sdo:position 2; sdo:description "Name and colour of each workspace, and what is in it."@en;
+  sdo:target [ a sdo:EntryPoint; sdo:httpMethod "GET"; sdo:urlTemplate "{pod}tasks/{workspace}/" ];
+  dcterms:conformsTo <#WorkspaceShape>;
+  dcterms:source <https://github.com/NoelDeMartin/solid-focus/blob/ecdef05e5d267e81c12a04e20f7ff6e2a5cfb783/src/models/Workspace.schema.ts#L7>.
+<#app-t15-3> a sdo:ReadAction; sdo:position 3; sdo:description "Each list in the workspace."@en;
+  sdo:target [ a sdo:EntryPoint; sdo:httpMethod "GET"; sdo:urlTemplate "{pod}tasks/{workspace}/{list}/" ];
+  dcterms:conformsTo <#ListShape>;
+  dcterms:source <https://github.com/NoelDeMartin/solid-focus/blob/ecdef05e5d267e81c12a04e20f7ff6e2a5cfb783/src/models/TasksList.schema.ts#L5>.
+<#app-t15-4> a sdo:ReadAction; sdo:position 4; sdo:description "Every task, one file each. Tasks of a list are in the folder of the list."@en;
+  sdo:target [ a sdo:EntryPoint; sdo:httpMethod "GET"; sdo:urlTemplate "{pod}tasks/{workspace}/{task}" ];
+  dcterms:conformsTo <#TaskFileShape>;
+  dcterms:source <https://github.com/NoelDeMartin/solid-focus/blob/ecdef05e5d267e81c12a04e20f7ff6e2a5cfb783/src/models/Task.schema.ts#L7>.
+
+<urn:ujg:solidfocus:signin-t1> sdo:potentialAction <#signin-t1-1>.
+<#signin-t1-1> a sdo:ReadAction; sdo:position 1; sdo:description "Which provider you use. If you typed another address, the app also looks for profile/card below it."@en;
+  sdo:target [ a sdo:EntryPoint; sdo:httpMethod "GET"; sdo:urlTemplate "{webid}" ];
+  dcterms:conformsTo <#ProfileShape>.
+
+<urn:ujg:solidfocus:signin-t3> sdo:potentialAction <#signin-t3-1>.
+<#signin-t3-1> a sdo:ReadAction; sdo:position 1; sdo:description "Which provider you use. If you typed another address, the app also looks for profile/card below it."@en;
+  sdo:target [ a sdo:EntryPoint; sdo:httpMethod "GET"; sdo:urlTemplate "{webid}" ];
+  dcterms:conformsTo <#ProfileShape>.
+
+<urn:ujg:solidfocus:signin-t8> sdo:potentialAction <#signin-t8-1>.
+<#signin-t8-1> a sdo:ReadAction; sdo:position 1; sdo:description "Read once more, now signed in: name, picture and where the pod is."@en;
+  sdo:target [ a sdo:EntryPoint; sdo:httpMethod "GET"; sdo:urlTemplate "{webid}" ];
+  dcterms:conformsTo <#ProfileShape>.
+
+<urn:ujg:solidfocus:signin-t12> sdo:potentialAction <#signin-t12-1>, <#signin-t12-2>, <#signin-t12-3>, <#signin-t12-4>, <#signin-t12-5>, <#signin-t12-6>, <#signin-t12-7>, <#signin-t12-8>, <#signin-t12-9>, <#signin-t12-10>, <#signin-t12-11>, <#signin-t12-12>.
+<#signin-t12-1> a sdo:ReadAction; sdo:position 1; sdo:description "Looks if the folder is there already. For a new workspace the pod answers “not found”."@en;
+  sdo:target [ a sdo:EntryPoint; sdo:httpMethod "GET"; sdo:urlTemplate "{pod}tasks/{workspace}/" ];
+  dcterms:source <https://github.com/NoelDeMartin/solid-focus/blob/ecdef05e5d267e81c12a04e20f7ff6e2a5cfb783/src/pages/workspace/components/WorkspaceCloudSetup.vue#L94>.
+<#signin-t12-2> a sdo:UpdateAction; sdo:position 2; sdo:description "A folder for the workspace."@en;
+  sdo:target [ a sdo:EntryPoint; sdo:httpMethod "PUT"; sdo:urlTemplate "{pod}tasks/{workspace}/" ];
+  dcterms:source <https://github.com/NoelDeMartin/solid-focus/blob/ecdef05e5d267e81c12a04e20f7ff6e2a5cfb783/src/pages/workspace/components/WorkspaceCloudSetup.vue#L94>.
+<#signin-t12-3> a sdo:UpdateAction; sdo:position 3; sdo:description "Its name and colour, and when it was made."@en;
+  sdo:target [ a sdo:EntryPoint; sdo:httpMethod "PATCH"; sdo:urlTemplate "{pod}tasks/{workspace}/.meta" ];
+  dcterms:conformsTo <#WorkspaceMetaShape>;
+  dcterms:source <https://github.com/NoelDeMartin/solid-focus/blob/ecdef05e5d267e81c12a04e20f7ff6e2a5cfb783/cypress/fixtures/sparql/create-container-meta.sparql#L1>.
+<#signin-t12-4> a sdo:ReadAction; sdo:position 4; sdo:description "Looks if the folder is there already. For a new list the pod answers “not found”."@en;
+  sdo:target [ a sdo:EntryPoint; sdo:httpMethod "GET"; sdo:urlTemplate "{pod}tasks/{workspace}/{list}/" ];
+  dcterms:source <https://github.com/NoelDeMartin/solid-focus/blob/ecdef05e5d267e81c12a04e20f7ff6e2a5cfb783/src/pages/workspace/components/WorkspaceCloudSetup.vue#L94>.
+<#signin-t12-5> a sdo:UpdateAction; sdo:position 5; sdo:description "A folder for the list."@en;
+  sdo:target [ a sdo:EntryPoint; sdo:httpMethod "PUT"; sdo:urlTemplate "{pod}tasks/{workspace}/{list}/" ];
+  dcterms:source <https://github.com/NoelDeMartin/solid-focus/blob/ecdef05e5d267e81c12a04e20f7ff6e2a5cfb783/src/pages/workspace/components/WorkspaceCloudSetup.vue#L94>.
+<#signin-t12-6> a sdo:UpdateAction; sdo:position 6; sdo:description "Its name, and when it was made."@en;
+  sdo:target [ a sdo:EntryPoint; sdo:httpMethod "PATCH"; sdo:urlTemplate "{pod}tasks/{workspace}/{list}/.meta" ];
+  dcterms:conformsTo <#ListMetaShape>;
+  dcterms:source <https://github.com/NoelDeMartin/solid-focus/blob/ecdef05e5d267e81c12a04e20f7ff6e2a5cfb783/cypress/fixtures/sparql/create-container-meta.sparql#L1>.
+<#signin-t12-7> a sdo:ReadAction; sdo:position 7; sdo:description "Looks for each task if its file is there already. In a new folder it isn’t."@en;
+  sdo:target [ a sdo:EntryPoint; sdo:httpMethod "GET"; sdo:urlTemplate "{pod}tasks/{workspace}/{task}" ];
+  dcterms:source <https://github.com/NoelDeMartin/solid-focus/blob/ecdef05e5d267e81c12a04e20f7ff6e2a5cfb783/src/pages/workspace/components/WorkspaceCloudSetup.vue#L94>.
+<#signin-t12-8> a sdo:UpdateAction; sdo:position 8; sdo:description "Every task from this browser, one new file each."@en;
+  sdo:target [ a sdo:EntryPoint; sdo:httpMethod "PATCH"; sdo:urlTemplate "{pod}tasks/{workspace}/{task}" ];
+  dcterms:conformsTo <#TaskFileShape>;
+  dcterms:source <https://github.com/NoelDeMartin/solid-focus/blob/ecdef05e5d267e81c12a04e20f7ff6e2a5cfb783/cypress/fixtures/sparql/create-task.sparql#L1>.
+<#signin-t12-9> a sdo:ReadAction; sdo:position 9; sdo:description "Only without a type index in your profile: looks if the address is still free."@en;
+  sdo:target [ a sdo:EntryPoint; sdo:httpMethod "GET"; sdo:urlTemplate "{pod}settings/privateTypeIndex" ];
+  dcterms:source <https://github.com/NoelDeMartin/solid-focus/blob/ecdef05e5d267e81c12a04e20f7ff6e2a5cfb783/cypress/fixtures/sparql/declare-type-index.sparql#L1>.
+<#signin-t12-10> a sdo:UpdateAction; sdo:position 10; sdo:description "Only without a type index: creates an empty one."@en;
+  sdo:target [ a sdo:EntryPoint; sdo:httpMethod "PUT"; sdo:urlTemplate "{pod}settings/privateTypeIndex" ];
+  dcterms:source <https://github.com/NoelDeMartin/solid-focus/blob/ecdef05e5d267e81c12a04e20f7ff6e2a5cfb783/cypress/fixtures/sparql/declare-type-index.sparql#L1>.
+<#signin-t12-11> a sdo:UpdateAction; sdo:position 11; sdo:description "Only without a type index: links the new one in your profile."@en;
+  sdo:target [ a sdo:EntryPoint; sdo:httpMethod "PATCH"; sdo:urlTemplate "{webid}" ];
+  dcterms:conformsTo <#ProfileShape>;
+  dcterms:source <https://github.com/NoelDeMartin/solid-focus/blob/ecdef05e5d267e81c12a04e20f7ff6e2a5cfb783/cypress/fixtures/sparql/declare-type-index.sparql#L1>.
+<#signin-t12-12> a sdo:UpdateAction; sdo:position 12; sdo:description "Adds the folder of the workspace, so other devices find it. In our test with several workspaces only one was added."@en;
+  sdo:target [ a sdo:EntryPoint; sdo:httpMethod "PATCH"; sdo:urlTemplate "{pod}settings/privateTypeIndex" ];
+  dcterms:conformsTo <#TypeRegistrationShape>;
+  dcterms:source <https://github.com/NoelDeMartin/solid-focus/blob/ecdef05e5d267e81c12a04e20f7ff6e2a5cfb783/cypress/fixtures/sparql/register-workspace.sparql#L1>.
+
+<urn:ujg:solidfocus:tasks-list> sdo:potentialAction <#tasks-list-1>, <#tasks-list-2>.
+<#tasks-list-1> a sdo:ReadAction; sdo:position 1; sdo:description "Every 10 minutes the app synchronizes by itself, on any page. It starts here."@en;
+  sdo:target [ a sdo:EntryPoint; sdo:httpMethod "GET"; sdo:urlTemplate "{pod}settings/privateTypeIndex" ];
+  dcterms:conformsTo <#TypeRegistrationShape>;
+  dcterms:source <https://github.com/NoelDeMartin/solid-focus/blob/ecdef05e5d267e81c12a04e20f7ff6e2a5cfb783/src/services/Workspaces.ts#L34>.
+<#tasks-list-2> a sdo:ReadAction; sdo:position 2; sdo:description "Then every task file, to take over changes from other devices."@en;
+  sdo:target [ a sdo:EntryPoint; sdo:httpMethod "GET"; sdo:urlTemplate "{pod}tasks/{workspace}/{task}" ];
+  dcterms:conformsTo <#TaskFileShape>.
+
+<urn:ujg:solidfocus:tasks-t2> sdo:potentialAction <#tasks-t2-1>, <#tasks-t2-2>.
+<#tasks-t2-1> a sdo:ReadAction; sdo:position 1; sdo:description "About a second later. Looks if the file is there already; the pod answers “not found”."@en;
+  sdo:target [ a sdo:EntryPoint; sdo:httpMethod "GET"; sdo:urlTemplate "{pod}tasks/{workspace}/{task}" ];
+  dcterms:source <https://github.com/NoelDeMartin/solid-focus/blob/ecdef05e5d267e81c12a04e20f7ff6e2a5cfb783/src/pages/workspace/components/WorkspaceContentBody.vue#L120>.
+<#tasks-t2-2> a sdo:UpdateAction; sdo:position 2; sdo:description "The new task, in the folder of its list."@en;
+  sdo:target [ a sdo:EntryPoint; sdo:httpMethod "PATCH"; sdo:urlTemplate "{pod}tasks/{workspace}/{task}" ];
+  dcterms:conformsTo <#TaskFileShape>;
+  dcterms:source <https://github.com/NoelDeMartin/solid-focus/blob/ecdef05e5d267e81c12a04e20f7ff6e2a5cfb783/cypress/fixtures/sparql/create-task.sparql#L1>.
+
+<urn:ujg:solidfocus:tasks-t3> sdo:potentialAction <#tasks-t3-1>, <#tasks-t3-2>.
+<#tasks-t3-1> a sdo:ReadAction; sdo:position 1; sdo:description "About a second later. Looks if the file is there already; the pod answers “not found”."@en;
+  sdo:target [ a sdo:EntryPoint; sdo:httpMethod "GET"; sdo:urlTemplate "{pod}tasks/{workspace}/{task}" ];
+  dcterms:source <https://github.com/NoelDeMartin/solid-focus/blob/ecdef05e5d267e81c12a04e20f7ff6e2a5cfb783/src/pages/workspace/components/WorkspaceContentBody.vue#L120>.
+<#tasks-t3-2> a sdo:UpdateAction; sdo:position 2; sdo:description "The new task, one file with a random name."@en;
+  sdo:target [ a sdo:EntryPoint; sdo:httpMethod "PATCH"; sdo:urlTemplate "{pod}tasks/{workspace}/{task}" ];
+  dcterms:conformsTo <#TaskFileShape>;
+  dcterms:source <https://github.com/NoelDeMartin/solid-focus/blob/ecdef05e5d267e81c12a04e20f7ff6e2a5cfb783/cypress/fixtures/sparql/create-task.sparql#L1>.
+
+<urn:ujg:solidfocus:tasks-t6> sdo:potentialAction <#tasks-t6-1>, <#tasks-t6-2>.
+<#tasks-t6-1> a sdo:ReadAction; sdo:position 1; sdo:description "About a second later. Looks if the file is there already; the pod answers “not found”."@en;
+  sdo:target [ a sdo:EntryPoint; sdo:httpMethod "GET"; sdo:urlTemplate "{pod}tasks/{workspace}/{task}" ];
+  dcterms:source <https://github.com/NoelDeMartin/solid-focus/blob/ecdef05e5d267e81c12a04e20f7ff6e2a5cfb783/src/pages/workspace/components/WorkspaceContentBody.vue#L120>.
+<#tasks-t6-2> a sdo:UpdateAction; sdo:position 2; sdo:description "The new task, one file with a random name."@en;
+  sdo:target [ a sdo:EntryPoint; sdo:httpMethod "PATCH"; sdo:urlTemplate "{pod}tasks/{workspace}/{task}" ];
+  dcterms:conformsTo <#TaskFileShape>;
+  dcterms:source <https://github.com/NoelDeMartin/solid-focus/blob/ecdef05e5d267e81c12a04e20f7ff6e2a5cfb783/cypress/fixtures/sparql/create-task.sparql#L1>.
+
+<urn:ujg:solidfocus:tasks-t4> sdo:potentialAction <#tasks-t4-1>, <#tasks-t4-2>.
+<#tasks-t4-1> a sdo:ReadAction; sdo:position 1; sdo:description "About a second later. Reads the file first, to take over changes from other devices."@en;
+  sdo:target [ a sdo:EntryPoint; sdo:httpMethod "GET"; sdo:urlTemplate "{pod}tasks/{workspace}/{task}" ];
+  dcterms:conformsTo <#TaskFileShape>;
+  dcterms:source <https://github.com/NoelDeMartin/solid-focus/blob/ecdef05e5d267e81c12a04e20f7ff6e2a5cfb783/src/pages/workspace/components/TasksListItem.vue#L21>.
+<#tasks-t4-2> a sdo:UpdateAction; sdo:position 2; sdo:description "Status and time of completion. The change is also written down in the file; the first change notes the original values too."@en;
+  sdo:target [ a sdo:EntryPoint; sdo:httpMethod "PATCH"; sdo:urlTemplate "{pod}tasks/{workspace}/{task}" ];
+  dcterms:conformsTo <#ChangeShape>;
+  dcterms:source <https://github.com/NoelDeMartin/solid-focus/blob/ecdef05e5d267e81c12a04e20f7ff6e2a5cfb783/src/pages/workspace/components/TasksListItem.vue#L21>.
+
+<urn:ujg:solidfocus:tasks-t5> sdo:potentialAction <#tasks-t5-1>, <#tasks-t5-2>.
+<#tasks-t5-1> a sdo:ReadAction; sdo:position 1; sdo:description "About a second later. Reads the file first, to take over changes from other devices."@en;
+  sdo:target [ a sdo:EntryPoint; sdo:httpMethod "GET"; sdo:urlTemplate "{pod}tasks/{workspace}/{task}" ];
+  dcterms:conformsTo <#TaskFileShape>;
+  dcterms:source <https://github.com/NoelDeMartin/solid-focus/blob/ecdef05e5d267e81c12a04e20f7ff6e2a5cfb783/src/pages/workspace/components/TasksListItem.vue#L21>.
+<#tasks-t5-2> a sdo:UpdateAction; sdo:position 2; sdo:description "Status and time of completion. The change is also written down in the file; the first change notes the original values too."@en;
+  sdo:target [ a sdo:EntryPoint; sdo:httpMethod "PATCH"; sdo:urlTemplate "{pod}tasks/{workspace}/{task}" ];
+  dcterms:conformsTo <#ChangeShape>;
+  dcterms:source <https://github.com/NoelDeMartin/solid-focus/blob/ecdef05e5d267e81c12a04e20f7ff6e2a5cfb783/src/pages/workspace/components/TasksListItem.vue#L21>.
+
+<urn:ujg:solidfocus:tasks-t14> sdo:potentialAction <#tasks-t14-1>, <#tasks-t14-2>.
+<#tasks-t14-1> a sdo:ReadAction; sdo:position 1; sdo:description "About a second later. Reads the file first, to take over changes from other devices."@en;
+  sdo:target [ a sdo:EntryPoint; sdo:httpMethod "GET"; sdo:urlTemplate "{pod}tasks/{workspace}/{task}" ];
+  dcterms:conformsTo <#TaskFileShape>;
+  dcterms:source <https://github.com/NoelDeMartin/solid-focus/blob/ecdef05e5d267e81c12a04e20f7ff6e2a5cfb783/src/pages/workspace/components/WorkspaceTask.vue#L308>.
+<#tasks-t14-2> a sdo:UpdateAction; sdo:position 2; sdo:description "Status and time of completion. The change is also written down in the file; the first change notes the original values too."@en;
+  sdo:target [ a sdo:EntryPoint; sdo:httpMethod "PATCH"; sdo:urlTemplate "{pod}tasks/{workspace}/{task}" ];
+  dcterms:conformsTo <#ChangeShape>;
+  dcterms:source <https://github.com/NoelDeMartin/solid-focus/blob/ecdef05e5d267e81c12a04e20f7ff6e2a5cfb783/src/pages/workspace/components/WorkspaceTask.vue#L308>.
+
+<urn:ujg:solidfocus:tasks-t13> sdo:potentialAction <#tasks-t13-1>, <#tasks-t13-2>.
+<#tasks-t13-1> a sdo:ReadAction; sdo:position 1; sdo:description "About a second later. Reads the file first, to take over changes from other devices."@en;
+  sdo:target [ a sdo:EntryPoint; sdo:httpMethod "GET"; sdo:urlTemplate "{pod}tasks/{workspace}/{task}" ];
+  dcterms:conformsTo <#TaskFileShape>;
+  dcterms:source <https://github.com/NoelDeMartin/solid-focus/blob/ecdef05e5d267e81c12a04e20f7ff6e2a5cfb783/src/pages/workspace/components/WorkspaceTask.vue#L288>.
+<#tasks-t13-2> a sdo:UpdateAction; sdo:position 2; sdo:description "Adds the priority 1, or removes it. The change is also written down in the file."@en;
+  sdo:target [ a sdo:EntryPoint; sdo:httpMethod "PATCH"; sdo:urlTemplate "{pod}tasks/{workspace}/{task}" ];
+  dcterms:conformsTo <#ChangeShape>;
+  dcterms:source <https://github.com/NoelDeMartin/solid-focus/blob/ecdef05e5d267e81c12a04e20f7ff6e2a5cfb783/src/pages/workspace/components/WorkspaceTask.vue#L288>.
+
+<urn:ujg:solidfocus:tasks-t16> sdo:potentialAction <#tasks-t16-1>, <#tasks-t16-2>.
+<#tasks-t16-1> a sdo:ReadAction; sdo:position 1; sdo:description "About a second later. Reads the file first, to take over changes from other devices."@en;
+  sdo:target [ a sdo:EntryPoint; sdo:httpMethod "GET"; sdo:urlTemplate "{pod}tasks/{workspace}/{task}" ];
+  dcterms:conformsTo <#TaskFileShape>;
+  dcterms:source <https://github.com/NoelDeMartin/solid-focus/blob/ecdef05e5d267e81c12a04e20f7ff6e2a5cfb783/src/pages/workspace/components/WorkspaceTask.vue#L318>.
+<#tasks-t16-2> a sdo:UpdateAction; sdo:position 2; sdo:description "Only what you changed, plus a note of each change with its time. Old values stay readable in these notes."@en;
+  sdo:target [ a sdo:EntryPoint; sdo:httpMethod "PATCH"; sdo:urlTemplate "{pod}tasks/{workspace}/{task}" ];
+  dcterms:conformsTo <#ChangeShape>;
+  dcterms:source <https://github.com/NoelDeMartin/solid-focus/blob/ecdef05e5d267e81c12a04e20f7ff6e2a5cfb783/src/pages/workspace/components/WorkspaceTask.vue#L318>.
+
+<urn:ujg:solidfocus:tasks-t19> sdo:potentialAction <#tasks-t19-1>, <#tasks-t19-2>.
+<#tasks-t19-1> a sdo:ReadAction; sdo:position 1; sdo:description "About a second later. Reads the file first, to take over changes from other devices."@en;
+  sdo:target [ a sdo:EntryPoint; sdo:httpMethod "GET"; sdo:urlTemplate "{pod}tasks/{workspace}/{task}" ];
+  dcterms:conformsTo <#TaskFileShape>;
+  dcterms:source <https://github.com/NoelDeMartin/solid-focus/blob/ecdef05e5d267e81c12a04e20f7ff6e2a5cfb783/src/pages/workspace/components/WorkspaceTask.vue#L308>.
+<#tasks-t19-2> a sdo:UpdateAction; sdo:position 2; sdo:description "Removes the time of completion and sets the status back. The old time stays in the noted changes."@en;
+  sdo:target [ a sdo:EntryPoint; sdo:httpMethod "PATCH"; sdo:urlTemplate "{pod}tasks/{workspace}/{task}" ];
+  dcterms:conformsTo <#ChangeShape>;
+  dcterms:source <https://github.com/NoelDeMartin/solid-focus/blob/ecdef05e5d267e81c12a04e20f7ff6e2a5cfb783/src/pages/workspace/components/WorkspaceTask.vue#L308>.
+
+<urn:ujg:solidfocus:tasks-t22> sdo:potentialAction <#tasks-t22-1>, <#tasks-t22-2>.
+<#tasks-t22-1> a sdo:ReadAction; sdo:position 1; sdo:description "About a second later. Reads what has to be emptied."@en;
+  sdo:target [ a sdo:EntryPoint; sdo:httpMethod "GET"; sdo:urlTemplate "{pod}tasks/{workspace}/{task}" ];
+  dcterms:conformsTo <#TaskFileShape>;
+  dcterms:source <https://github.com/NoelDeMartin/solid-focus/blob/ecdef05e5d267e81c12a04e20f7ff6e2a5cfb783/src/pages/workspace/components/WorkspaceTask.vue#L348>.
+<#tasks-t22-2> a sdo:UpdateAction; sdo:position 2; sdo:description "The file is not deleted: all its content is replaced by a small note with the time of deletion, so other devices delete the task too."@en;
+  sdo:target [ a sdo:EntryPoint; sdo:httpMethod "PATCH"; sdo:urlTemplate "{pod}tasks/{workspace}/{task}" ];
+  dcterms:conformsTo <#TombstoneShape>;
+  dcterms:source <https://github.com/NoelDeMartin/solid-focus/blob/ecdef05e5d267e81c12a04e20f7ff6e2a5cfb783/cypress/e2e/cloud.cy.ts#L94>.
+
+<urn:ujg:solidfocus:organise-t3> sdo:potentialAction <#organise-t3-1>, <#organise-t3-2>, <#organise-t3-3>.
+<#organise-t3-1> a sdo:ReadAction; sdo:position 1; sdo:description "About a second later. Looks if the folder is there already. For a new list the pod answers “not found”."@en;
+  sdo:target [ a sdo:EntryPoint; sdo:httpMethod "GET"; sdo:urlTemplate "{pod}tasks/{workspace}/{list}/" ];
+  dcterms:source <https://github.com/NoelDeMartin/solid-focus/blob/ecdef05e5d267e81c12a04e20f7ff6e2a5cfb783/src/pages/workspace/components/WorkspaceSidebarNav.vue#L44>.
+<#organise-t3-2> a sdo:UpdateAction; sdo:position 2; sdo:description "A folder for the list."@en;
+  sdo:target [ a sdo:EntryPoint; sdo:httpMethod "PUT"; sdo:urlTemplate "{pod}tasks/{workspace}/{list}/" ];
+  dcterms:source <https://github.com/NoelDeMartin/solid-focus/blob/ecdef05e5d267e81c12a04e20f7ff6e2a5cfb783/src/pages/workspace/components/WorkspaceSidebarNav.vue#L44>.
+<#organise-t3-3> a sdo:UpdateAction; sdo:position 3; sdo:description "Its name, and when it was made."@en;
+  sdo:target [ a sdo:EntryPoint; sdo:httpMethod "PATCH"; sdo:urlTemplate "{pod}tasks/{workspace}/{list}/.meta" ];
+  dcterms:conformsTo <#ListMetaShape>;
+  dcterms:source <https://github.com/NoelDeMartin/solid-focus/blob/ecdef05e5d267e81c12a04e20f7ff6e2a5cfb783/cypress/fixtures/sparql/create-container-meta.sparql#L1>.
+
+<urn:ujg:solidfocus:organise-t11> sdo:potentialAction <#organise-t11-1>, <#organise-t11-2>, <#organise-t11-3>.
+<#organise-t11-1> a sdo:ReadAction; sdo:position 1; sdo:description "With the synchronization that follows. Looks if the folder is there already. For a new workspace the pod answers “not found”."@en;
+  sdo:target [ a sdo:EntryPoint; sdo:httpMethod "GET"; sdo:urlTemplate "{pod}tasks/{workspace}/" ];
+  dcterms:source <https://github.com/NoelDeMartin/solid-focus/blob/ecdef05e5d267e81c12a04e20f7ff6e2a5cfb783/src/pages/workspace/components/modals/WorkspaceSettingsModal.vue#L101>.
+<#organise-t11-2> a sdo:UpdateAction; sdo:position 2; sdo:description "A folder for the workspace."@en;
+  sdo:target [ a sdo:EntryPoint; sdo:httpMethod "PUT"; sdo:urlTemplate "{pod}tasks/{workspace}/" ];
+  dcterms:source <https://github.com/NoelDeMartin/solid-focus/blob/ecdef05e5d267e81c12a04e20f7ff6e2a5cfb783/src/pages/workspace/components/modals/WorkspaceSettingsModal.vue#L101>.
+<#organise-t11-3> a sdo:UpdateAction; sdo:position 3; sdo:description "Its name and colour, and when it was made."@en;
+  sdo:target [ a sdo:EntryPoint; sdo:httpMethod "PATCH"; sdo:urlTemplate "{pod}tasks/{workspace}/.meta" ];
+  dcterms:conformsTo <#WorkspaceMetaShape>;
+  dcterms:source <https://github.com/NoelDeMartin/solid-focus/blob/ecdef05e5d267e81c12a04e20f7ff6e2a5cfb783/cypress/fixtures/sparql/create-container-meta.sparql#L1>.
+
+<urn:ujg:solidfocus:organise-t6> sdo:potentialAction <#organise-t6-1>, <#organise-t6-2>.
+<#organise-t6-1> a sdo:ReadAction; sdo:position 1; sdo:description "About a second later. Reads the folder first."@en;
+  sdo:target [ a sdo:EntryPoint; sdo:httpMethod "GET"; sdo:urlTemplate "{pod}tasks/{workspace}/{list}/" ];
+  dcterms:conformsTo <#ListShape>;
+  dcterms:source <https://github.com/NoelDeMartin/solid-focus/blob/ecdef05e5d267e81c12a04e20f7ff6e2a5cfb783/src/models/TasksList.ts#L49>.
+<#organise-t6-2> a sdo:UpdateAction; sdo:position 2; sdo:description "The new name, and a note of the change. The folder keeps its old address."@en;
+  sdo:target [ a sdo:EntryPoint; sdo:httpMethod "PATCH"; sdo:urlTemplate "{pod}tasks/{workspace}/{list}/.meta" ];
+  dcterms:conformsTo <#ChangeShape>;
+  dcterms:source <https://github.com/NoelDeMartin/solid-focus/blob/ecdef05e5d267e81c12a04e20f7ff6e2a5cfb783/cypress/fixtures/sparql/sync-list-updates-2.sparql#L1>.
+
+<urn:ujg:solidfocus:organise-t14> sdo:potentialAction <#organise-t14-1>, <#organise-t14-2>.
+<#organise-t14-1> a sdo:ReadAction; sdo:position 1; sdo:description "About a second later. Reads the folder first."@en;
+  sdo:target [ a sdo:EntryPoint; sdo:httpMethod "GET"; sdo:urlTemplate "{pod}tasks/{workspace}/" ];
+  dcterms:conformsTo <#WorkspaceShape>;
+  dcterms:source <https://github.com/NoelDeMartin/solid-focus/blob/ecdef05e5d267e81c12a04e20f7ff6e2a5cfb783/src/pages/workspace/components/modals/WorkspaceSettingsModal.vue#L101>.
+<#organise-t14-2> a sdo:UpdateAction; sdo:position 2; sdo:description "The new name or colour, and a note of the change. The folder keeps its old address."@en;
+  sdo:target [ a sdo:EntryPoint; sdo:httpMethod "PATCH"; sdo:urlTemplate "{pod}tasks/{workspace}/.meta" ];
+  dcterms:conformsTo <#ChangeShape>;
+  dcterms:source <https://github.com/NoelDeMartin/solid-focus/blob/ecdef05e5d267e81c12a04e20f7ff6e2a5cfb783/cypress/fixtures/sparql/sync-list-updates-2.sparql#L1>.
+
+<urn:ujg:solidfocus:account-t6> sdo:potentialAction <#account-t6-1>, <#account-t6-2>, <#account-t6-3>, <#account-t6-4>, <#account-t6-5>, <#account-t6-6>, <#account-t6-7>, <#account-t6-8>.
+<#account-t6-1> a sdo:ReadAction; sdo:position 1; sdo:description "Your profile, read again."@en;
+  sdo:target [ a sdo:EntryPoint; sdo:httpMethod "GET"; sdo:urlTemplate "{webid}" ];
+  dcterms:conformsTo <#ProfileShape>.
+<#account-t6-2> a sdo:ReadAction; sdo:position 2; sdo:description "Which folders hold tasks. Only workspaces listed here are found."@en;
+  sdo:target [ a sdo:EntryPoint; sdo:httpMethod "GET"; sdo:urlTemplate "{pod}settings/privateTypeIndex" ];
+  dcterms:conformsTo <#TypeRegistrationShape>;
+  dcterms:source <https://github.com/NoelDeMartin/solid-focus/blob/ecdef05e5d267e81c12a04e20f7ff6e2a5cfb783/src/services/Workspaces.ts#L34>.
+<#account-t6-3> a sdo:ReadAction; sdo:position 3; sdo:description "Name and colour of each workspace, and what is in it."@en;
+  sdo:target [ a sdo:EntryPoint; sdo:httpMethod "GET"; sdo:urlTemplate "{pod}tasks/{workspace}/" ];
+  dcterms:conformsTo <#WorkspaceShape>;
+  dcterms:source <https://github.com/NoelDeMartin/solid-focus/blob/ecdef05e5d267e81c12a04e20f7ff6e2a5cfb783/src/models/Workspace.schema.ts#L7>.
+<#account-t6-4> a sdo:ReadAction; sdo:position 4; sdo:description "Each list in the workspace."@en;
+  sdo:target [ a sdo:EntryPoint; sdo:httpMethod "GET"; sdo:urlTemplate "{pod}tasks/{workspace}/{list}/" ];
+  dcterms:conformsTo <#ListShape>;
+  dcterms:source <https://github.com/NoelDeMartin/solid-focus/blob/ecdef05e5d267e81c12a04e20f7ff6e2a5cfb783/src/models/TasksList.schema.ts#L5>.
+<#account-t6-5> a sdo:ReadAction; sdo:position 5; sdo:description "Every task, one file each. Tasks of a list are in the folder of the list."@en;
+  sdo:target [ a sdo:EntryPoint; sdo:httpMethod "GET"; sdo:urlTemplate "{pod}tasks/{workspace}/{task}" ];
+  dcterms:conformsTo <#TaskFileShape>;
+  dcterms:source <https://github.com/NoelDeMartin/solid-focus/blob/ecdef05e5d267e81c12a04e20f7ff6e2a5cfb783/src/models/Task.schema.ts#L7>.
+<#account-t6-6> a sdo:UpdateAction; sdo:position 6; sdo:description "Only for tasks changed here and not sent yet."@en;
+  sdo:target [ a sdo:EntryPoint; sdo:httpMethod "PATCH"; sdo:urlTemplate "{pod}tasks/{workspace}/{task}" ];
+  dcterms:conformsTo <#ChangeShape>.
+<#account-t6-7> a sdo:UpdateAction; sdo:position 7; sdo:description "Only with several workspaces, a known problem: a workspace missing in the type index is copied to a new folder with a longer name, each time."@en;
+  sdo:target [ a sdo:EntryPoint; sdo:httpMethod "PUT"; sdo:urlTemplate "{pod}tasks/{workspace}/" ].
+<#account-t6-8> a sdo:UpdateAction; sdo:position 8; sdo:description "In that case also a copy of each of its tasks, next to the original."@en;
+  sdo:target [ a sdo:EntryPoint; sdo:httpMethod "PATCH"; sdo:urlTemplate "{pod}tasks/{workspace}/{task}" ];
+  dcterms:conformsTo <#TaskFileShape>.
+
+<urn:ujg:solidfocus:account-t10> sdo:potentialAction <#account-t10-1>, <#account-t10-2>, <#account-t10-3>, <#account-t10-4>, <#account-t10-5>.
+<#account-t10-1> a sdo:ReadAction; sdo:position 1; sdo:description "Your profile, read again."@en;
+  sdo:target [ a sdo:EntryPoint; sdo:httpMethod "GET"; sdo:urlTemplate "{webid}" ];
+  dcterms:conformsTo <#ProfileShape>.
+<#account-t10-2> a sdo:ReadAction; sdo:position 2; sdo:description "Which folders hold tasks. Only workspaces listed here are found."@en;
+  sdo:target [ a sdo:EntryPoint; sdo:httpMethod "GET"; sdo:urlTemplate "{pod}settings/privateTypeIndex" ];
+  dcterms:conformsTo <#TypeRegistrationShape>;
+  dcterms:source <https://github.com/NoelDeMartin/solid-focus/blob/ecdef05e5d267e81c12a04e20f7ff6e2a5cfb783/src/services/Workspaces.ts#L34>.
+<#account-t10-3> a sdo:ReadAction; sdo:position 3; sdo:description "Name and colour of each workspace, and what is in it."@en;
+  sdo:target [ a sdo:EntryPoint; sdo:httpMethod "GET"; sdo:urlTemplate "{pod}tasks/{workspace}/" ];
+  dcterms:conformsTo <#WorkspaceShape>;
+  dcterms:source <https://github.com/NoelDeMartin/solid-focus/blob/ecdef05e5d267e81c12a04e20f7ff6e2a5cfb783/src/models/Workspace.schema.ts#L7>.
+<#account-t10-4> a sdo:ReadAction; sdo:position 4; sdo:description "Each list in the workspace."@en;
+  sdo:target [ a sdo:EntryPoint; sdo:httpMethod "GET"; sdo:urlTemplate "{pod}tasks/{workspace}/{list}/" ];
+  dcterms:conformsTo <#ListShape>;
+  dcterms:source <https://github.com/NoelDeMartin/solid-focus/blob/ecdef05e5d267e81c12a04e20f7ff6e2a5cfb783/src/models/TasksList.schema.ts#L5>.
+<#account-t10-5> a sdo:ReadAction; sdo:position 5; sdo:description "Every task, one file each. Tasks of a list are in the folder of the list."@en;
+  sdo:target [ a sdo:EntryPoint; sdo:httpMethod "GET"; sdo:urlTemplate "{pod}tasks/{workspace}/{task}" ];
+  dcterms:conformsTo <#TaskFileShape>;
+  dcterms:source <https://github.com/NoelDeMartin/solid-focus/blob/ecdef05e5d267e81c12a04e20f7ff6e2a5cfb783/src/models/Task.schema.ts#L7>.
+
+<urn:ujg:solidfocus:account-t9> sdo:potentialAction <#account-t9-1>.
+<#account-t9-1> a sdo:ReadAction; sdo:position 1; sdo:description "No answer from the pod. Nothing is sent, and the changes wait in this browser."@en;
+  sdo:target [ a sdo:EntryPoint; sdo:httpMethod "GET"; sdo:urlTemplate "{webid}" ];
+  dcterms:conformsTo <#ProfileShape>.
+
+<urn:ujg:solidfocus:migrate-t1> sdo:potentialAction <#migrate-t1-1>, <#migrate-t1-2>.
+<#migrate-t1-1> a sdo:ReadAction; sdo:position 1; sdo:description "Every task, one after the other, in the old format."@en;
+  sdo:target [ a sdo:EntryPoint; sdo:httpMethod "GET"; sdo:urlTemplate "{pod}{workspace}/{task}" ];
+  dcterms:conformsTo <#OldTaskShape>;
+  dcterms:source <https://github.com/NoelDeMartin/solid-focus/blob/ecdef05e5d267e81c12a04e20f7ff6e2a5cfb783/src/models/legacy/LegacyTask.schema.ts#L5>.
+<#migrate-t1-2> a sdo:UpdateAction; sdo:position 2; sdo:description "Rewrites the same file in the new format. The old terms are gone then."@en;
+  sdo:target [ a sdo:EntryPoint; sdo:httpMethod "PATCH"; sdo:urlTemplate "{pod}{workspace}/{task}" ];
+  dcterms:conformsTo <#TaskFileShape>;
+  dcterms:source <https://github.com/NoelDeMartin/solid-focus/blob/ecdef05e5d267e81c12a04e20f7ff6e2a5cfb783/src/services/Workspaces.ts#L55>.
+
+<urn:ujg:solidfocus:migrate-t6> sdo:potentialAction <#migrate-t6-1>, <#migrate-t6-2>.
+<#migrate-t6-1> a sdo:ReadAction; sdo:position 1; sdo:description "The tasks that are left, one after the other, in the old format."@en;
+  sdo:target [ a sdo:EntryPoint; sdo:httpMethod "GET"; sdo:urlTemplate "{pod}{workspace}/{task}" ];
+  dcterms:conformsTo <#OldTaskShape>;
+  dcterms:source <https://github.com/NoelDeMartin/solid-focus/blob/ecdef05e5d267e81c12a04e20f7ff6e2a5cfb783/src/models/legacy/LegacyTask.schema.ts#L5>.
+<#migrate-t6-2> a sdo:UpdateAction; sdo:position 2; sdo:description "Rewrites the same file in the new format. The old terms are gone then."@en;
+  sdo:target [ a sdo:EntryPoint; sdo:httpMethod "PATCH"; sdo:urlTemplate "{pod}{workspace}/{task}" ];
+  dcterms:conformsTo <#TaskFileShape>;
+  dcterms:source <https://github.com/NoelDeMartin/solid-focus/blob/ecdef05e5d267e81c12a04e20f7ff6e2a5cfb783/src/services/Workspaces.ts#L55>.
+
+<urn:ujg:solidfocus:migrate-t4> sdo:potentialAction <#migrate-t4-1>.
+<#migrate-t4-1> a sdo:UpdateAction; sdo:position 1; sdo:description "Changes the kind of data named for the workspace to the new one."@en;
+  sdo:target [ a sdo:EntryPoint; sdo:httpMethod "PATCH"; sdo:urlTemplate "{pod}settings/privateTypeIndex" ];
+  dcterms:conformsTo <#TypeRegistrationShape>;
+  dcterms:source <https://github.com/NoelDeMartin/solid-focus/blob/ecdef05e5d267e81c12a04e20f7ff6e2a5cfb783/src/services/Workspaces.ts#L55>.
+
+<#ProfileShape> a sh:NodeShape; sh:name "Profile";
+  sh:property [ sh:path vcard:fn; sh:order 0; sh:datatype xsd:string; sh:maxCount 1 ];
+  sh:property [ sh:path foaf:name; sh:order 1; sh:datatype xsd:string; sh:maxCount 1; sh:description "Used if there is no vcard:fn."@en ];
+  sh:property [ sh:path vcard:hasPhoto; sh:order 2; sh:nodeKind sh:IRI; sh:maxCount 1 ];
+  sh:property [ sh:path foaf:img; sh:order 3; sh:nodeKind sh:IRI; sh:maxCount 1; sh:description "Used if there is no vcard:hasPhoto."@en ];
+  sh:property [ sh:path pim:storage; sh:order 4; sh:nodeKind sh:IRI; sh:description "The app takes the first one."@en ];
+  sh:property [ sh:path solid:oidcIssuer; sh:order 5; sh:nodeKind sh:IRI; sh:maxCount 1 ];
+  sh:property [ sh:path solid:privateTypeIndex; sh:order 6; sh:nodeKind sh:IRI; sh:maxCount 1 ].
+
+<#TypeRegistrationShape> a sh:NodeShape; sh:name "TypeRegistration";
+  sh:targetClass solid:TypeRegistration;
+  sh:property [ sh:path solid:forClass; sh:order 0; sh:nodeKind sh:IRI; sh:minCount 1; sh:description "schema:Action and ical:Vtodo."@en ];
+  sh:property [ sh:path solid:instanceContainer; sh:order 1; sh:nodeKind sh:IRI; sh:minCount 1; sh:maxCount 1; sh:description "The folder of a workspace."@en ].
+
+<#WorkspaceShape> a sh:NodeShape; sh:name "Workspace";
+  sh:targetClass ldp:Container;
+  sh:property [ sh:path rdfs:label; sh:order 0; sh:datatype xsd:string; sh:maxCount 1 ];
+  sh:property [ sh:path schema:color; sh:order 1; sh:datatype xsd:string; sh:maxCount 1; sh:description "Any CSS colour, such as oklch(58.8% 0.158 241.966)."@en ];
+  sh:property [ sh:path ldp:contains; sh:order 2; sh:nodeKind sh:IRI; sh:description "Tasks of the inbox and folders of the lists. Kept by the server."@en ].
+
+<#ListShape> a sh:NodeShape; sh:name "List";
+  sh:targetClass ldp:Container;
+  sh:property [ sh:path rdfs:label; sh:order 0; sh:datatype xsd:string; sh:maxCount 1 ];
+  sh:property [ sh:path ldp:contains; sh:order 1; sh:nodeKind sh:IRI; sh:description "The tasks. Kept by the server."@en ].
+
+<#TaskShape> a sh:NodeShape; sh:name "Task";
+  sh:targetClass schema:Action;
+  sh:property [ sh:path schema:name; sh:order 0; sh:datatype xsd:string; sh:minCount 1; sh:maxCount 1; sh:description "The task is also an ical:Vtodo."@en ];
+  sh:property [ sh:path ical:summary; sh:order 1; sh:datatype xsd:string; sh:maxCount 1; sh:description "The name once more, for calendar apps."@en ];
+  sh:property [ sh:path schema:description; sh:order 2; sh:datatype xsd:string; sh:maxCount 1; sh:description "Markdown."@en ];
+  sh:property [ sh:path schema:actionStatus; sh:order 3; sh:nodeKind sh:IRI; sh:minCount 1; sh:maxCount 1; sh:description "schema:PotentialActionStatus or schema:CompletedActionStatus."@en ];
+  sh:property [ sh:path ical:priority; sh:order 4; sh:datatype xsd:integer; sh:maxCount 1; sh:description "1 for an important task, otherwise missing."@en ];
+  sh:property [ sh:path ical:due; sh:order 5; sh:datatype xsd:dateTime; sh:maxCount 1 ];
+  sh:property [ sh:path ical:completed; sh:order 6; sh:datatype xsd:dateTime; sh:maxCount 1 ].
+
+<#TaskFileShape> a sh:NodeShape; sh:name "TaskFile";
+  sh:targetClass crdt:Metadata;
+  sh:property [ sh:path crdt:resource; sh:order 0; sh:node <#TaskShape>; sh:minCount 1; sh:maxCount 1; sh:description "The task itself, in the same file."@en ];
+  sh:property [ sh:path crdt:createdAt; sh:order 1; sh:datatype xsd:dateTime; sh:minCount 1; sh:maxCount 1 ];
+  sh:property [ sh:path crdt:updatedAt; sh:order 2; sh:datatype xsd:dateTime; sh:minCount 1; sh:maxCount 1 ].
+
+<#WorkspaceMetaShape> a sh:NodeShape; sh:name "WorkspaceMeta";
+  sh:targetClass crdt:Metadata;
+  sh:property [ sh:path crdt:resource; sh:order 0; sh:node <#WorkspaceShape>; sh:minCount 1; sh:maxCount 1; sh:description "The workspace itself."@en ];
+  sh:property [ sh:path crdt:createdAt; sh:order 1; sh:datatype xsd:dateTime; sh:minCount 1; sh:maxCount 1 ];
+  sh:property [ sh:path crdt:updatedAt; sh:order 2; sh:datatype xsd:dateTime; sh:minCount 1; sh:maxCount 1 ].
+
+<#ListMetaShape> a sh:NodeShape; sh:name "ListMeta";
+  sh:targetClass crdt:Metadata;
+  sh:property [ sh:path crdt:resource; sh:order 0; sh:node <#ListShape>; sh:minCount 1; sh:maxCount 1; sh:description "The list itself."@en ];
+  sh:property [ sh:path crdt:createdAt; sh:order 1; sh:datatype xsd:dateTime; sh:minCount 1; sh:maxCount 1 ];
+  sh:property [ sh:path crdt:updatedAt; sh:order 2; sh:datatype xsd:dateTime; sh:minCount 1; sh:maxCount 1 ].
+
+<#ChangeShape> a sh:NodeShape; sh:name "Change";
+  sh:targetClass crdt:SetPropertyOperation;
+  sh:property [ sh:path crdt:resource; sh:order 0; sh:nodeKind sh:IRI; sh:minCount 1; sh:maxCount 1; sh:description "The task, list or workspace that changed."@en ];
+  sh:property [ sh:path crdt:property; sh:order 1; sh:nodeKind sh:IRI; sh:minCount 1; sh:maxCount 1; sh:description "The term that changed, such as schema:name."@en ];
+  sh:property [ sh:path crdt:value; sh:order 2; sh:datatype xsd:string; sh:maxCount 1; sh:description "Written with its own type: text, date, number or address. Missing when a value was removed (crdt:UnsetPropertyOperation)."@en ];
+  sh:property [ sh:path crdt:date; sh:order 3; sh:datatype xsd:dateTime; sh:minCount 1; sh:maxCount 1 ].
+
+<#TombstoneShape> a sh:NodeShape; sh:name "Tombstone";
+  sh:targetClass crdt:Tombstone;
+  sh:property [ sh:path crdt:resource; sh:order 0; sh:nodeKind sh:IRI; sh:minCount 1; sh:maxCount 1; sh:description "The task that was deleted."@en ];
+  sh:property [ sh:path crdt:deletedAt; sh:order 1; sh:datatype xsd:dateTime; sh:minCount 1; sh:maxCount 1 ].
+
+<#OldTaskShape> a sh:NodeShape; sh:name "OldTask";
+  sh:targetClass lifecycle:Task;
+  sh:property [ sh:path rdfs:label; sh:order 0; sh:datatype xsd:string; sh:minCount 1; sh:maxCount 1 ];
+  sh:property [ sh:path rdfs:comment; sh:order 1; sh:datatype xsd:string; sh:maxCount 1 ];
+  sh:property [ sh:path ical:priority; sh:order 2; sh:datatype xsd:integer; sh:maxCount 1 ];
+  sh:property [ sh:path ical:due; sh:order 3; sh:datatype xsd:dateTime; sh:maxCount 1 ];
+  sh:property [ sh:path ical:completed; sh:order 4; sh:datatype xsd:dateTime; sh:maxCount 1 ];
+  sh:property [ sh:path dcterms:created; sh:order 5; sh:datatype xsd:dateTime; sh:maxCount 1 ];
+  sh:property [ sh:path dcterms:modified; sh:order 6; sh:datatype xsd:dateTime; sh:maxCount 1 ].

@@ -1,4 +1,4 @@
-import { useEffect, useMemo, useState } from "react";
+import { useEffect, useMemo, useRef, useState } from "react";
 import { useNavigate, useParams, useSearchParams, useLocation, Link } from "react-router-dom";
 import { X, ChevronLeft, ChevronRight, MessageCircle, Scan } from "lucide-react";
 import { cn } from "@/lib/utils";
@@ -146,6 +146,27 @@ export function ScreenDetail() {
     else if (window.history.length > 1) navigate(-1);
     else navigate("/screens", { viewTransition: true });
   }
+
+  // Escape goes back one step: leave a text field, drop a half-made box, then
+  // close. Menus and dialogs that handle the key themselves come first.
+  const onEscape = useRef<(e: KeyboardEvent) => void>(() => {});
+  useEffect(() => {
+    onEscape.current = (e) => {
+      const target = e.composedPath()[0];
+      if (target instanceof HTMLElement && target.matches("input, textarea, select, [contenteditable]")) target.blur();
+      else if (drawing || draft) {
+        setDrawing(false);
+        setDraft(null);
+      } else close();
+    };
+  });
+  useEffect(() => {
+    const onKey = (e: KeyboardEvent) => {
+      if (e.key === "Escape" && !e.defaultPrevented && !e.isComposing) onEscape.current(e);
+    };
+    window.addEventListener("keydown", onKey);
+    return () => window.removeEventListener("keydown", onKey);
+  }, []);
 
   // Adaptive frame: wide screenshots get a desktop window, tall ones a phone.
   const formFactors = useFormFactors(frames.filter(Boolean) as string[]);

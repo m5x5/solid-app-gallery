@@ -1,0 +1,4195 @@
+{
+ "@context": [
+  "https://ujg.specs.openuji.org/ed/ns/core.context.jsonld",
+  "https://ujg.specs.openuji.org/ed/ns/graph.context.jsonld",
+  "https://ujg.specs.openuji.org/ed/ns/surface.context.jsonld",
+  "https://solid-app-gallery.mpeters.dev/journeys/ujg-ref-keys.context.jsonld"
+ ],
+ "@id": "urn:ujg:solid-filemanager",
+ "@type": "UJGDocument",
+ "nodes": [
+  {
+   "@id": "urn:ujg:solid-filemanager:web",
+   "@type": "Touchpoint",
+   "label": "Solid Filemanager (web app)",
+   "journeyRefs": [
+    "urn:ujg:solid-filemanager:app-journey",
+    "urn:ujg:solid-filemanager:location-journey",
+    "urn:ujg:solid-filemanager:signin-journey",
+    "urn:ujg:solid-filemanager:received-journey",
+    "urn:ujg:solid-filemanager:actions-journey",
+    "urn:ujg:solid-filemanager:upload-journey",
+    "urn:ujg:solid-filemanager:create-folder-journey",
+    "urn:ujg:solid-filemanager:create-file-journey",
+    "urn:ujg:solid-filemanager:edit-journey",
+    "urn:ujg:solid-filemanager:preview-journey",
+    "urn:ujg:solid-filemanager:download-journey",
+    "urn:ujg:solid-filemanager:copy-journey",
+    "urn:ujg:solid-filemanager:move-journey",
+    "urn:ujg:solid-filemanager:rename-journey",
+    "urn:ujg:solid-filemanager:remove-journey",
+    "urn:ujg:solid-filemanager:zip-journey",
+    "urn:ujg:solid-filemanager:extract-journey",
+    "urn:ujg:solid-filemanager:settings-journey"
+   ]
+  },
+  {
+   "@id": "urn:ujg:solid-filemanager:idp",
+   "@type": "Touchpoint",
+   "label": "Solid ID provider (login)",
+   "journeyRefs": [
+    "urn:ujg:solid-filemanager:signin-journey"
+   ]
+  },
+  {
+   "@id": "urn:ujg:solid-filemanager:pod",
+   "@type": "Touchpoint",
+   "label": "The opened pod or folder, one's own or someone else's",
+   "journeyRefs": [
+    "urn:ujg:solid-filemanager:app-journey",
+    "urn:ujg:solid-filemanager:received-journey",
+    "urn:ujg:solid-filemanager:actions-journey",
+    "urn:ujg:solid-filemanager:upload-journey",
+    "urn:ujg:solid-filemanager:create-folder-journey",
+    "urn:ujg:solid-filemanager:create-file-journey",
+    "urn:ujg:solid-filemanager:edit-journey",
+    "urn:ujg:solid-filemanager:preview-journey",
+    "urn:ujg:solid-filemanager:download-journey",
+    "urn:ujg:solid-filemanager:copy-journey",
+    "urn:ujg:solid-filemanager:move-journey",
+    "urn:ujg:solid-filemanager:rename-journey",
+    "urn:ujg:solid-filemanager:remove-journey",
+    "urn:ujg:solid-filemanager:zip-journey",
+    "urn:ujg:solid-filemanager:extract-journey"
+   ]
+  },
+  {
+   "@id": "urn:ujg:solid-filemanager:app-open-entry",
+   "@type": "JourneyEntry",
+   "label": "Open the app",
+   "stateRef": "urn:ujg:solid-filemanager:app-starting"
+  },
+  {
+   "@id": "urn:ujg:solid-filemanager:app-link-entry",
+   "@type": "JourneyEntry",
+   "label": "Open an address with ?url=<folder> (own bookmark, or a link from someone else)",
+   "stateRef": "urn:ujg:solid-filemanager:app-received-flow"
+  },
+  {
+   "@id": "urn:ujg:solid-filemanager:app-starting",
+   "@type": "State",
+   "label": "App starts: an earlier session is restored if there is one; the location dialog opens on every start"
+  },
+  {
+   "@id": "urn:ujg:solid-filemanager:app-location-flow",
+   "@type": "CompositeState",
+   "label": "Choose the storage location (and log in or out)",
+   "subjourneyRefs": [
+    "urn:ujg:solid-filemanager:location-journey"
+   ]
+  },
+  {
+   "@id": "urn:ujg:solid-filemanager:app-received-flow",
+   "@type": "CompositeState",
+   "label": "Open a folder from an address with ?url=",
+   "subjourneyRefs": [
+    "urn:ujg:solid-filemanager:received-journey"
+   ]
+  },
+  {
+   "@id": "urn:ujg:solid-filemanager:app-no-location",
+   "@type": "State",
+   "label": "Main screen without a location: title “Solid Filemanager”, “No files in this folder”; only the menu ⋮ leads further"
+  },
+  {
+   "@id": "urn:ujg:solid-filemanager:app-loading",
+   "@type": "State",
+   "label": "Folder is being read (spinner instead of the list); listings are cached until Refresh or a change made in the app"
+  },
+  {
+   "@id": "urn:ujg:solid-filemanager:app-list",
+   "@type": "State",
+   "label": "Folder view, the main screen: files (“Unknown size”) and folders, path, “Search…”, Refresh, menu ⋮. There is no sharing here: no share button, no list of people, no public link, no view of who has access. .acl and .meta files are left out of the list"
+  },
+  {
+   "@id": "urn:ujg:solid-filemanager:app-empty",
+   "@type": "State",
+   "label": "“No files in this folder”"
+  },
+  {
+   "@id": "urn:ujg:solid-filemanager:app-load-error",
+   "@type": "State",
+   "label": "Message at the bottom left, for example “Error: SFCFetchError 403 <address> - Make sure that the origin of your app is authorized for your pod” (the clearer texts in the app's code did not appear). The path already names the new folder, but the list still shows what was there before"
+  },
+  {
+   "@id": "urn:ujg:solid-filemanager:app-filtered",
+   "@type": "State",
+   "label": "“Search…” filters the names in this folder only (field hidden on narrow screens)"
+  },
+  {
+   "@id": "urn:ujg:solid-filemanager:app-filter-crash",
+   "@type": "State",
+   "label": "The search text is used as a regular expression: an invalid one such as “(” throws while the list is drawn, and the whole page goes blank"
+  },
+  {
+   "@id": "urn:ujg:solid-filemanager:app-selected",
+   "@type": "State",
+   "label": "Items selected: click for one, Shift+click for a range, Ctrl+click to add or remove one (not on a Mac, where Ctrl+click opens the context menu)"
+  },
+  {
+   "@id": "urn:ujg:solid-filemanager:app-range-error",
+   "@type": "State",
+   "label": "“Couldn't enlarge selection because no items were previously selected”"
+  },
+  {
+   "@id": "urn:ujg:solid-filemanager:app-more",
+   "@type": "State",
+   "label": "Menu ⋮: “Create folder”, “Create file”, “Upload files”, “Choose root location”, “Settings”"
+  },
+  {
+   "@id": "urn:ujg:solid-filemanager:app-actions-flow",
+   "@type": "CompositeState",
+   "label": "Context menu for the selected items",
+   "subjourneyRefs": [
+    "urn:ujg:solid-filemanager:actions-journey"
+   ]
+  },
+  {
+   "@id": "urn:ujg:solid-filemanager:app-upload-flow",
+   "@type": "CompositeState",
+   "label": "Upload files",
+   "subjourneyRefs": [
+    "urn:ujg:solid-filemanager:upload-journey"
+   ]
+  },
+  {
+   "@id": "urn:ujg:solid-filemanager:app-folder-flow",
+   "@type": "CompositeState",
+   "label": "Create folder",
+   "subjourneyRefs": [
+    "urn:ujg:solid-filemanager:create-folder-journey"
+   ]
+  },
+  {
+   "@id": "urn:ujg:solid-filemanager:app-file-flow",
+   "@type": "CompositeState",
+   "label": "Create file",
+   "subjourneyRefs": [
+    "urn:ujg:solid-filemanager:create-file-journey"
+   ]
+  },
+  {
+   "@id": "urn:ujg:solid-filemanager:app-settings-flow",
+   "@type": "CompositeState",
+   "label": "Settings",
+   "subjourneyRefs": [
+    "urn:ujg:solid-filemanager:settings-journey"
+   ]
+  },
+  {
+   "@id": "urn:ujg:solid-filemanager:app-edit-flow",
+   "@type": "CompositeState",
+   "label": "Edit a text file",
+   "subjourneyRefs": [
+    "urn:ujg:solid-filemanager:edit-journey"
+   ]
+  },
+  {
+   "@id": "urn:ujg:solid-filemanager:app-preview-flow",
+   "@type": "CompositeState",
+   "label": "View an image, play audio or video",
+   "subjourneyRefs": [
+    "urn:ujg:solid-filemanager:preview-journey"
+   ]
+  },
+  {
+   "@id": "urn:ujg:solid-filemanager:app-closed-exit",
+   "@type": "JourneyExit",
+   "label": "Tab closed"
+  },
+  {
+   "@id": "urn:ujg:solid-filemanager:app-t1",
+   "@type": "Transition",
+   "label": "Dialog “Choose the storage location” opens",
+   "from": "urn:ujg:solid-filemanager:app-starting",
+   "to": "urn:ujg:solid-filemanager:app-location-flow",
+   "tags": [
+    "primary"
+   ]
+  },
+  {
+   "@id": "urn:ujg:solid-filemanager:app-t2",
+   "@type": "Transition",
+   "label": "“Open directory”",
+   "from": "urn:ujg:solid-filemanager:app-location-flow",
+   "to": "urn:ujg:solid-filemanager:app-loading",
+   "tags": [
+    "primary"
+   ]
+  },
+  {
+   "@id": "urn:ujg:solid-filemanager:app-t3",
+   "@type": "Transition",
+   "label": "“Cancel” before any location was opened, or logged out and closed",
+   "from": "urn:ujg:solid-filemanager:app-location-flow",
+   "to": "urn:ujg:solid-filemanager:app-no-location",
+   "tags": [
+    "cancel"
+   ]
+  },
+  {
+   "@id": "urn:ujg:solid-filemanager:app-t4",
+   "@type": "Transition",
+   "label": "“Cancel” while a folder is open",
+   "from": "urn:ujg:solid-filemanager:app-location-flow",
+   "to": "urn:ujg:solid-filemanager:app-list",
+   "tags": [
+    "cancel"
+   ]
+  },
+  {
+   "@id": "urn:ujg:solid-filemanager:app-t5",
+   "@type": "Transition",
+   "label": "Folder from the link is open",
+   "from": "urn:ujg:solid-filemanager:app-received-flow",
+   "to": "urn:ujg:solid-filemanager:app-list",
+   "tags": [
+    "primary"
+   ]
+  },
+  {
+   "@id": "urn:ujg:solid-filemanager:app-t6",
+   "@type": "Transition",
+   "label": "Dialog cancelled",
+   "from": "urn:ujg:solid-filemanager:app-received-flow",
+   "to": "urn:ujg:solid-filemanager:app-no-location",
+   "tags": [
+    "cancel"
+   ]
+  },
+  {
+   "@id": "urn:ujg:solid-filemanager:app-t7",
+   "@type": "Transition",
+   "label": "Click ⋮",
+   "from": "urn:ujg:solid-filemanager:app-no-location",
+   "to": "urn:ujg:solid-filemanager:app-more"
+  },
+  {
+   "@id": "urn:ujg:solid-filemanager:app-t8",
+   "@type": "Transition",
+   "label": "Folder read",
+   "from": "urn:ujg:solid-filemanager:app-loading",
+   "to": "urn:ujg:solid-filemanager:app-list",
+   "tags": [
+    "primary",
+    "outcome"
+   ]
+  },
+  {
+   "@id": "urn:ujg:solid-filemanager:app-t9",
+   "@type": "Transition",
+   "label": "Folder has no items",
+   "from": "urn:ujg:solid-filemanager:app-loading",
+   "to": "urn:ujg:solid-filemanager:app-empty"
+  },
+  {
+   "@id": "urn:ujg:solid-filemanager:app-t10",
+   "@type": "Transition",
+   "label": "Server refuses, folder missing, or no connection",
+   "from": "urn:ujg:solid-filemanager:app-loading",
+   "to": "urn:ujg:solid-filemanager:app-load-error",
+   "tags": [
+    "error"
+   ]
+  },
+  {
+   "@id": "urn:ujg:solid-filemanager:app-t11",
+   "@type": "Transition",
+   "label": "Click Refresh, or go up in the path",
+   "from": "urn:ujg:solid-filemanager:app-load-error",
+   "to": "urn:ujg:solid-filemanager:app-loading"
+  },
+  {
+   "@id": "urn:ujg:solid-filemanager:app-t12",
+   "@type": "Transition",
+   "label": "Click ⋮, for example to log in or pick another location",
+   "from": "urn:ujg:solid-filemanager:app-load-error",
+   "to": "urn:ujg:solid-filemanager:app-more"
+  },
+  {
+   "@id": "urn:ujg:solid-filemanager:app-t13",
+   "@type": "Transition",
+   "label": "Close the message (×; it closes by itself after 60 seconds): the old items stay on screen under the new path",
+   "from": "urn:ujg:solid-filemanager:app-load-error",
+   "to": "urn:ujg:solid-filemanager:app-list"
+  },
+  {
+   "@id": "urn:ujg:solid-filemanager:app-t14",
+   "@type": "Transition",
+   "label": "Click ⋮",
+   "from": "urn:ujg:solid-filemanager:app-empty",
+   "to": "urn:ujg:solid-filemanager:app-more",
+   "tags": [
+    "primary"
+   ]
+  },
+  {
+   "@id": "urn:ujg:solid-filemanager:app-t15",
+   "@type": "Transition",
+   "label": "Click Refresh, or go up in the path",
+   "from": "urn:ujg:solid-filemanager:app-empty",
+   "to": "urn:ujg:solid-filemanager:app-loading",
+   "tags": [
+    "back"
+   ]
+  },
+  {
+   "@id": "urn:ujg:solid-filemanager:app-t16",
+   "@type": "Transition",
+   "label": "Double-click a folder",
+   "from": "urn:ujg:solid-filemanager:app-list",
+   "to": "urn:ujg:solid-filemanager:app-loading",
+   "tags": [
+    "primary"
+   ]
+  },
+  {
+   "@id": "urn:ujg:solid-filemanager:app-t17",
+   "@type": "Transition",
+   "label": "Click a part of the path, or the back arrow on narrow screens",
+   "from": "urn:ujg:solid-filemanager:app-list",
+   "to": "urn:ujg:solid-filemanager:app-loading",
+   "tags": [
+    "back"
+   ]
+  },
+  {
+   "@id": "urn:ujg:solid-filemanager:app-t18",
+   "@type": "Transition",
+   "label": "Click Refresh",
+   "from": "urn:ujg:solid-filemanager:app-list",
+   "to": "urn:ujg:solid-filemanager:app-loading"
+  },
+  {
+   "@id": "urn:ujg:solid-filemanager:app-t19",
+   "@type": "Transition",
+   "label": "Browser back or forward (after switching pods, the first pod's address appears with the other pod's list if both have the same path)",
+   "from": "urn:ujg:solid-filemanager:app-list",
+   "to": "urn:ujg:solid-filemanager:app-loading"
+  },
+  {
+   "@id": "urn:ujg:solid-filemanager:app-t20",
+   "@type": "Transition",
+   "label": "Type in “Search…”",
+   "from": "urn:ujg:solid-filemanager:app-list",
+   "to": "urn:ujg:solid-filemanager:app-filtered"
+  },
+  {
+   "@id": "urn:ujg:solid-filemanager:app-t21",
+   "@type": "Transition",
+   "label": "Clear the field, or open another folder",
+   "from": "urn:ujg:solid-filemanager:app-filtered",
+   "to": "urn:ujg:solid-filemanager:app-list"
+  },
+  {
+   "@id": "urn:ujg:solid-filemanager:app-t22",
+   "@type": "Transition",
+   "label": "Click a match",
+   "from": "urn:ujg:solid-filemanager:app-filtered",
+   "to": "urn:ujg:solid-filemanager:app-selected"
+  },
+  {
+   "@id": "urn:ujg:solid-filemanager:app-t23",
+   "@type": "Transition",
+   "label": "Type text that is not a valid regular expression",
+   "from": "urn:ujg:solid-filemanager:app-filtered",
+   "to": "urn:ujg:solid-filemanager:app-filter-crash",
+   "tags": [
+    "error"
+   ]
+  },
+  {
+   "@id": "urn:ujg:solid-filemanager:app-t24",
+   "@type": "Transition",
+   "label": "Reload the page",
+   "from": "urn:ujg:solid-filemanager:app-filter-crash",
+   "to": "urn:ujg:solid-filemanager:app-starting"
+  },
+  {
+   "@id": "urn:ujg:solid-filemanager:app-t25",
+   "@type": "Transition",
+   "label": "Click an item",
+   "from": "urn:ujg:solid-filemanager:app-list",
+   "to": "urn:ujg:solid-filemanager:app-selected"
+  },
+  {
+   "@id": "urn:ujg:solid-filemanager:app-t26",
+   "@type": "Transition",
+   "label": "Shift+click with nothing selected",
+   "from": "urn:ujg:solid-filemanager:app-list",
+   "to": "urn:ujg:solid-filemanager:app-range-error",
+   "tags": [
+    "error"
+   ]
+  },
+  {
+   "@id": "urn:ujg:solid-filemanager:app-t27",
+   "@type": "Transition",
+   "label": "Close the message",
+   "from": "urn:ujg:solid-filemanager:app-range-error",
+   "to": "urn:ujg:solid-filemanager:app-list",
+   "tags": [
+    "back"
+   ]
+  },
+  {
+   "@id": "urn:ujg:solid-filemanager:app-t28",
+   "@type": "Transition",
+   "label": "Ctrl+click the last selected item, or Refresh",
+   "from": "urn:ujg:solid-filemanager:app-selected",
+   "to": "urn:ujg:solid-filemanager:app-list",
+   "tags": [
+    "back"
+   ]
+  },
+  {
+   "@id": "urn:ujg:solid-filemanager:app-t29",
+   "@type": "Transition",
+   "label": "Right-click a selected item",
+   "from": "urn:ujg:solid-filemanager:app-selected",
+   "to": "urn:ujg:solid-filemanager:app-actions-flow"
+  },
+  {
+   "@id": "urn:ujg:solid-filemanager:app-t30",
+   "@type": "Transition",
+   "label": "Right-click an item (selects it)",
+   "from": "urn:ujg:solid-filemanager:app-list",
+   "to": "urn:ujg:solid-filemanager:app-actions-flow",
+   "tags": [
+    "primary"
+   ]
+  },
+  {
+   "@id": "urn:ujg:solid-filemanager:app-t31",
+   "@type": "Transition",
+   "label": "Action finished, failed or cancelled",
+   "from": "urn:ujg:solid-filemanager:app-actions-flow",
+   "to": "urn:ujg:solid-filemanager:app-list"
+  },
+  {
+   "@id": "urn:ujg:solid-filemanager:app-t32",
+   "@type": "Transition",
+   "label": "“Open” on a folder",
+   "from": "urn:ujg:solid-filemanager:app-actions-flow",
+   "to": "urn:ujg:solid-filemanager:app-loading"
+  },
+  {
+   "@id": "urn:ujg:solid-filemanager:app-t33",
+   "@type": "Transition",
+   "label": "Double-click a text file (.txt, .md, .html, .json, .ttl, also .svg)",
+   "from": "urn:ujg:solid-filemanager:app-list",
+   "to": "urn:ujg:solid-filemanager:app-edit-flow"
+  },
+  {
+   "@id": "urn:ujg:solid-filemanager:app-t34",
+   "@type": "Transition",
+   "label": "Editor closed or file saved",
+   "from": "urn:ujg:solid-filemanager:app-edit-flow",
+   "to": "urn:ujg:solid-filemanager:app-list",
+   "tags": [
+    "back"
+   ]
+  },
+  {
+   "@id": "urn:ujg:solid-filemanager:app-t35",
+   "@type": "Transition",
+   "label": "Double-click an image, audio or video file",
+   "from": "urn:ujg:solid-filemanager:app-list",
+   "to": "urn:ujg:solid-filemanager:app-preview-flow"
+  },
+  {
+   "@id": "urn:ujg:solid-filemanager:app-t36",
+   "@type": "Transition",
+   "label": "Viewer closed",
+   "from": "urn:ujg:solid-filemanager:app-preview-flow",
+   "to": "urn:ujg:solid-filemanager:app-list",
+   "tags": [
+    "back"
+   ]
+  },
+  {
+   "@id": "urn:ujg:solid-filemanager:app-t37",
+   "@type": "Transition",
+   "label": "Double-click any other file, such as a PDF: nothing happens",
+   "from": "urn:ujg:solid-filemanager:app-list",
+   "to": "urn:ujg:solid-filemanager:app-list"
+  },
+  {
+   "@id": "urn:ujg:solid-filemanager:app-t38",
+   "@type": "Transition",
+   "label": "Click ⋮",
+   "from": "urn:ujg:solid-filemanager:app-list",
+   "to": "urn:ujg:solid-filemanager:app-more",
+   "tags": [
+    "primary"
+   ]
+  },
+  {
+   "@id": "urn:ujg:solid-filemanager:app-t39",
+   "@type": "Transition",
+   "label": "Click outside the menu",
+   "from": "urn:ujg:solid-filemanager:app-more",
+   "to": "urn:ujg:solid-filemanager:app-list",
+   "tags": [
+    "cancel"
+   ]
+  },
+  {
+   "@id": "urn:ujg:solid-filemanager:app-t40",
+   "@type": "Transition",
+   "label": "“Upload files”",
+   "from": "urn:ujg:solid-filemanager:app-more",
+   "to": "urn:ujg:solid-filemanager:app-upload-flow",
+   "tags": [
+    "primary"
+   ]
+  },
+  {
+   "@id": "urn:ujg:solid-filemanager:app-t41",
+   "@type": "Transition",
+   "label": "Uploaded or cancelled",
+   "from": "urn:ujg:solid-filemanager:app-upload-flow",
+   "to": "urn:ujg:solid-filemanager:app-list"
+  },
+  {
+   "@id": "urn:ujg:solid-filemanager:app-t42",
+   "@type": "Transition",
+   "label": "“Create folder”",
+   "from": "urn:ujg:solid-filemanager:app-more",
+   "to": "urn:ujg:solid-filemanager:app-folder-flow"
+  },
+  {
+   "@id": "urn:ujg:solid-filemanager:app-t43",
+   "@type": "Transition",
+   "label": "Created or cancelled",
+   "from": "urn:ujg:solid-filemanager:app-folder-flow",
+   "to": "urn:ujg:solid-filemanager:app-list"
+  },
+  {
+   "@id": "urn:ujg:solid-filemanager:app-t44",
+   "@type": "Transition",
+   "label": "“Create file”",
+   "from": "urn:ujg:solid-filemanager:app-more",
+   "to": "urn:ujg:solid-filemanager:app-file-flow"
+  },
+  {
+   "@id": "urn:ujg:solid-filemanager:app-t45",
+   "@type": "Transition",
+   "label": "Created, edited or cancelled",
+   "from": "urn:ujg:solid-filemanager:app-file-flow",
+   "to": "urn:ujg:solid-filemanager:app-list"
+  },
+  {
+   "@id": "urn:ujg:solid-filemanager:app-t46",
+   "@type": "Transition",
+   "label": "“Choose root location”: another pod, another folder, or log out",
+   "from": "urn:ujg:solid-filemanager:app-more",
+   "to": "urn:ujg:solid-filemanager:app-location-flow"
+  },
+  {
+   "@id": "urn:ujg:solid-filemanager:app-t47",
+   "@type": "Transition",
+   "label": "“Settings”",
+   "from": "urn:ujg:solid-filemanager:app-more",
+   "to": "urn:ujg:solid-filemanager:app-settings-flow"
+  },
+  {
+   "@id": "urn:ujg:solid-filemanager:app-t48",
+   "@type": "Transition",
+   "label": "Settings closed",
+   "from": "urn:ujg:solid-filemanager:app-settings-flow",
+   "to": "urn:ujg:solid-filemanager:app-list",
+   "tags": [
+    "back"
+   ]
+  },
+  {
+   "@id": "urn:ujg:solid-filemanager:app-t49",
+   "@type": "Transition",
+   "label": "Close the tab",
+   "from": "urn:ujg:solid-filemanager:app-list",
+   "to": "urn:ujg:solid-filemanager:app-closed-exit"
+  },
+  {
+   "@id": "urn:ujg:solid-filemanager:app-journey",
+   "@type": "Journey",
+   "label": "Solid Filemanager (start and folder view)",
+   "defaultEntryRef": "urn:ujg:solid-filemanager:app-open-entry",
+   "entryRefs": [
+    "urn:ujg:solid-filemanager:app-open-entry",
+    "urn:ujg:solid-filemanager:app-link-entry"
+   ],
+   "stateRefs": [
+    "urn:ujg:solid-filemanager:app-starting",
+    "urn:ujg:solid-filemanager:app-location-flow",
+    "urn:ujg:solid-filemanager:app-received-flow",
+    "urn:ujg:solid-filemanager:app-no-location",
+    "urn:ujg:solid-filemanager:app-loading",
+    "urn:ujg:solid-filemanager:app-list",
+    "urn:ujg:solid-filemanager:app-empty",
+    "urn:ujg:solid-filemanager:app-load-error",
+    "urn:ujg:solid-filemanager:app-filtered",
+    "urn:ujg:solid-filemanager:app-filter-crash",
+    "urn:ujg:solid-filemanager:app-selected",
+    "urn:ujg:solid-filemanager:app-range-error",
+    "urn:ujg:solid-filemanager:app-more",
+    "urn:ujg:solid-filemanager:app-actions-flow",
+    "urn:ujg:solid-filemanager:app-upload-flow",
+    "urn:ujg:solid-filemanager:app-folder-flow",
+    "urn:ujg:solid-filemanager:app-file-flow",
+    "urn:ujg:solid-filemanager:app-settings-flow",
+    "urn:ujg:solid-filemanager:app-edit-flow",
+    "urn:ujg:solid-filemanager:app-preview-flow"
+   ],
+   "transitionRefs": [
+    "urn:ujg:solid-filemanager:app-t1",
+    "urn:ujg:solid-filemanager:app-t2",
+    "urn:ujg:solid-filemanager:app-t3",
+    "urn:ujg:solid-filemanager:app-t4",
+    "urn:ujg:solid-filemanager:app-t5",
+    "urn:ujg:solid-filemanager:app-t6",
+    "urn:ujg:solid-filemanager:app-t7",
+    "urn:ujg:solid-filemanager:app-t8",
+    "urn:ujg:solid-filemanager:app-t9",
+    "urn:ujg:solid-filemanager:app-t10",
+    "urn:ujg:solid-filemanager:app-t11",
+    "urn:ujg:solid-filemanager:app-t12",
+    "urn:ujg:solid-filemanager:app-t13",
+    "urn:ujg:solid-filemanager:app-t14",
+    "urn:ujg:solid-filemanager:app-t15",
+    "urn:ujg:solid-filemanager:app-t16",
+    "urn:ujg:solid-filemanager:app-t17",
+    "urn:ujg:solid-filemanager:app-t18",
+    "urn:ujg:solid-filemanager:app-t19",
+    "urn:ujg:solid-filemanager:app-t20",
+    "urn:ujg:solid-filemanager:app-t21",
+    "urn:ujg:solid-filemanager:app-t22",
+    "urn:ujg:solid-filemanager:app-t23",
+    "urn:ujg:solid-filemanager:app-t24",
+    "urn:ujg:solid-filemanager:app-t25",
+    "urn:ujg:solid-filemanager:app-t26",
+    "urn:ujg:solid-filemanager:app-t27",
+    "urn:ujg:solid-filemanager:app-t28",
+    "urn:ujg:solid-filemanager:app-t29",
+    "urn:ujg:solid-filemanager:app-t30",
+    "urn:ujg:solid-filemanager:app-t31",
+    "urn:ujg:solid-filemanager:app-t32",
+    "urn:ujg:solid-filemanager:app-t33",
+    "urn:ujg:solid-filemanager:app-t34",
+    "urn:ujg:solid-filemanager:app-t35",
+    "urn:ujg:solid-filemanager:app-t36",
+    "urn:ujg:solid-filemanager:app-t37",
+    "urn:ujg:solid-filemanager:app-t38",
+    "urn:ujg:solid-filemanager:app-t39",
+    "urn:ujg:solid-filemanager:app-t40",
+    "urn:ujg:solid-filemanager:app-t41",
+    "urn:ujg:solid-filemanager:app-t42",
+    "urn:ujg:solid-filemanager:app-t43",
+    "urn:ujg:solid-filemanager:app-t44",
+    "urn:ujg:solid-filemanager:app-t45",
+    "urn:ujg:solid-filemanager:app-t46",
+    "urn:ujg:solid-filemanager:app-t47",
+    "urn:ujg:solid-filemanager:app-t48",
+    "urn:ujg:solid-filemanager:app-t49"
+   ],
+   "exitRefs": [
+    "urn:ujg:solid-filemanager:app-closed-exit"
+   ]
+  },
+  {
+   "@id": "urn:ujg:solid-filemanager:location-start-entry",
+   "@type": "JourneyEntry",
+   "label": "App start, or ⋮ → “Choose root location”",
+   "stateRef": "urn:ujg:solid-filemanager:location-out"
+  },
+  {
+   "@id": "urn:ujg:solid-filemanager:location-start-in-entry",
+   "@type": "JourneyEntry",
+   "label": "Same dialog with a session",
+   "stateRef": "urn:ujg:solid-filemanager:location-in"
+  },
+  {
+   "@id": "urn:ujg:solid-filemanager:location-out",
+   "@type": "State",
+   "label": "“Choose the storage location”, not logged in: “If you want to access private resources, please choose your ID provider and login with the button below.” Fields “Solid ID provider” (https://solidcommunity.net/) and “Storage Location”"
+  },
+  {
+   "@id": "urn:ujg:solid-filemanager:location-signin-flow",
+   "@type": "CompositeState",
+   "label": "Log in with Solid",
+   "subjourneyRefs": [
+    "urn:ujg:solid-filemanager:signin-journey"
+   ]
+  },
+  {
+   "@id": "urn:ujg:solid-filemanager:location-in",
+   "@type": "State",
+   "label": "“Logged in as <WebID>.” with “Logout”. “Storage Location” is filled from ?url= in the address, otherwise with the origin of the WebID (the pod's address is not read from the profile, so it is often wrong: on a server with several pods it is the server itself, and opening it ends in an error)"
+  },
+  {
+   "@id": "urn:ujg:solid-filemanager:location-typed",
+   "@type": "State",
+   "label": "“Storage Location” holds the address of a pod or of any folder, also in someone else's pod"
+  },
+  {
+   "@id": "urn:ujg:solid-filemanager:location-missing",
+   "@type": "State",
+   "label": "“Please enter the folder which should be opened”"
+  },
+  {
+   "@id": "urn:ujg:solid-filemanager:location-invalid",
+   "@type": "State",
+   "label": "Address that is not a full URL (for example without https://): nothing happens and no message appears"
+  },
+  {
+   "@id": "urn:ujg:solid-filemanager:location-logging-out",
+   "@type": "State",
+   "label": "Logging out: list, path and selection are emptied"
+  },
+  {
+   "@id": "urn:ujg:solid-filemanager:location-logout-error",
+   "@type": "State",
+   "label": "Logout failed: the error text appears at the bottom left"
+  },
+  {
+   "@id": "urn:ujg:solid-filemanager:location-opened-exit",
+   "@type": "JourneyExit",
+   "label": "Location chosen: its folder is read"
+  },
+  {
+   "@id": "urn:ujg:solid-filemanager:location-closed-exit",
+   "@type": "JourneyExit",
+   "label": "Dialog closed"
+  },
+  {
+   "@id": "urn:ujg:solid-filemanager:location-t1",
+   "@type": "Transition",
+   "label": "“Login”",
+   "from": "urn:ujg:solid-filemanager:location-out",
+   "to": "urn:ujg:solid-filemanager:location-signin-flow",
+   "tags": [
+    "primary"
+   ]
+  },
+  {
+   "@id": "urn:ujg:solid-filemanager:location-t2",
+   "@type": "Transition",
+   "label": "Logged in: the app starts again with this dialog",
+   "from": "urn:ujg:solid-filemanager:location-signin-flow",
+   "to": "urn:ujg:solid-filemanager:location-in",
+   "tags": [
+    "primary"
+   ]
+  },
+  {
+   "@id": "urn:ujg:solid-filemanager:location-t3",
+   "@type": "Transition",
+   "label": "Not logged in",
+   "from": "urn:ujg:solid-filemanager:location-signin-flow",
+   "to": "urn:ujg:solid-filemanager:location-out",
+   "tags": [
+    "cancel"
+   ]
+  },
+  {
+   "@id": "urn:ujg:solid-filemanager:location-t4",
+   "@type": "Transition",
+   "label": "Type an address (public folders open without login)",
+   "from": "urn:ujg:solid-filemanager:location-out",
+   "to": "urn:ujg:solid-filemanager:location-typed"
+  },
+  {
+   "@id": "urn:ujg:solid-filemanager:location-t5",
+   "@type": "Transition",
+   "label": "Change the address",
+   "from": "urn:ujg:solid-filemanager:location-in",
+   "to": "urn:ujg:solid-filemanager:location-typed"
+  },
+  {
+   "@id": "urn:ujg:solid-filemanager:location-t6",
+   "@type": "Transition",
+   "label": "“Open directory” with the suggested address",
+   "from": "urn:ujg:solid-filemanager:location-in",
+   "to": "urn:ujg:solid-filemanager:location-opened-exit",
+   "tags": [
+    "primary",
+    "outcome"
+   ]
+  },
+  {
+   "@id": "urn:ujg:solid-filemanager:location-t7",
+   "@type": "Transition",
+   "label": "“Open directory”",
+   "from": "urn:ujg:solid-filemanager:location-typed",
+   "to": "urn:ujg:solid-filemanager:location-opened-exit",
+   "tags": [
+    "primary",
+    "outcome"
+   ]
+  },
+  {
+   "@id": "urn:ujg:solid-filemanager:location-t8",
+   "@type": "Transition",
+   "label": "“Open directory” with an address that cannot be read as a URL",
+   "from": "urn:ujg:solid-filemanager:location-typed",
+   "to": "urn:ujg:solid-filemanager:location-invalid",
+   "tags": [
+    "error"
+   ]
+  },
+  {
+   "@id": "urn:ujg:solid-filemanager:location-t9",
+   "@type": "Transition",
+   "label": "Correct the address",
+   "from": "urn:ujg:solid-filemanager:location-invalid",
+   "to": "urn:ujg:solid-filemanager:location-typed"
+  },
+  {
+   "@id": "urn:ujg:solid-filemanager:location-t10",
+   "@type": "Transition",
+   "label": "“Open directory” with an empty field",
+   "from": "urn:ujg:solid-filemanager:location-out",
+   "to": "urn:ujg:solid-filemanager:location-missing",
+   "tags": [
+    "error"
+   ]
+  },
+  {
+   "@id": "urn:ujg:solid-filemanager:location-t11",
+   "@type": "Transition",
+   "label": "Enter an address",
+   "from": "urn:ujg:solid-filemanager:location-missing",
+   "to": "urn:ujg:solid-filemanager:location-typed"
+  },
+  {
+   "@id": "urn:ujg:solid-filemanager:location-t12",
+   "@type": "Transition",
+   "label": "“Logout”",
+   "from": "urn:ujg:solid-filemanager:location-in",
+   "to": "urn:ujg:solid-filemanager:location-logging-out"
+  },
+  {
+   "@id": "urn:ujg:solid-filemanager:location-t13",
+   "@type": "Transition",
+   "label": "Logged out; the dialog stays open",
+   "from": "urn:ujg:solid-filemanager:location-logging-out",
+   "to": "urn:ujg:solid-filemanager:location-out"
+  },
+  {
+   "@id": "urn:ujg:solid-filemanager:location-t14",
+   "@type": "Transition",
+   "label": "Logout fails",
+   "from": "urn:ujg:solid-filemanager:location-logging-out",
+   "to": "urn:ujg:solid-filemanager:location-logout-error",
+   "tags": [
+    "error"
+   ]
+  },
+  {
+   "@id": "urn:ujg:solid-filemanager:location-t15",
+   "@type": "Transition",
+   "label": "Close the message; still logged in",
+   "from": "urn:ujg:solid-filemanager:location-logout-error",
+   "to": "urn:ujg:solid-filemanager:location-in",
+   "tags": [
+    "back"
+   ]
+  },
+  {
+   "@id": "urn:ujg:solid-filemanager:location-t16",
+   "@type": "Transition",
+   "label": "“Cancel”, Esc or click outside",
+   "from": "urn:ujg:solid-filemanager:location-out",
+   "to": "urn:ujg:solid-filemanager:location-closed-exit",
+   "tags": [
+    "cancel"
+   ]
+  },
+  {
+   "@id": "urn:ujg:solid-filemanager:location-t17",
+   "@type": "Transition",
+   "label": "“Cancel”, Esc or click outside",
+   "from": "urn:ujg:solid-filemanager:location-in",
+   "to": "urn:ujg:solid-filemanager:location-closed-exit",
+   "tags": [
+    "cancel"
+   ]
+  },
+  {
+   "@id": "urn:ujg:solid-filemanager:location-t18",
+   "@type": "Transition",
+   "label": "“Cancel”, Esc or click outside",
+   "from": "urn:ujg:solid-filemanager:location-typed",
+   "to": "urn:ujg:solid-filemanager:location-closed-exit",
+   "tags": [
+    "cancel"
+   ]
+  },
+  {
+   "@id": "urn:ujg:solid-filemanager:location-journey",
+   "@type": "Journey",
+   "label": "Choose the storage location (one pod or folder at a time, any address)",
+   "defaultEntryRef": "urn:ujg:solid-filemanager:location-start-entry",
+   "entryRefs": [
+    "urn:ujg:solid-filemanager:location-start-entry",
+    "urn:ujg:solid-filemanager:location-start-in-entry"
+   ],
+   "stateRefs": [
+    "urn:ujg:solid-filemanager:location-out",
+    "urn:ujg:solid-filemanager:location-signin-flow",
+    "urn:ujg:solid-filemanager:location-in",
+    "urn:ujg:solid-filemanager:location-typed",
+    "urn:ujg:solid-filemanager:location-missing",
+    "urn:ujg:solid-filemanager:location-invalid",
+    "urn:ujg:solid-filemanager:location-logging-out",
+    "urn:ujg:solid-filemanager:location-logout-error"
+   ],
+   "transitionRefs": [
+    "urn:ujg:solid-filemanager:location-t1",
+    "urn:ujg:solid-filemanager:location-t2",
+    "urn:ujg:solid-filemanager:location-t3",
+    "urn:ujg:solid-filemanager:location-t4",
+    "urn:ujg:solid-filemanager:location-t5",
+    "urn:ujg:solid-filemanager:location-t6",
+    "urn:ujg:solid-filemanager:location-t7",
+    "urn:ujg:solid-filemanager:location-t8",
+    "urn:ujg:solid-filemanager:location-t9",
+    "urn:ujg:solid-filemanager:location-t10",
+    "urn:ujg:solid-filemanager:location-t11",
+    "urn:ujg:solid-filemanager:location-t12",
+    "urn:ujg:solid-filemanager:location-t13",
+    "urn:ujg:solid-filemanager:location-t14",
+    "urn:ujg:solid-filemanager:location-t15",
+    "urn:ujg:solid-filemanager:location-t16",
+    "urn:ujg:solid-filemanager:location-t17",
+    "urn:ujg:solid-filemanager:location-t18"
+   ],
+   "exitRefs": [
+    "urn:ujg:solid-filemanager:location-opened-exit",
+    "urn:ujg:solid-filemanager:location-closed-exit"
+   ]
+  },
+  {
+   "@id": "urn:ujg:solid-filemanager:signin-start-entry",
+   "@type": "JourneyEntry",
+   "label": "Dialog “Choose the storage location”, not logged in",
+   "stateRef": "urn:ujg:solid-filemanager:signin-provider"
+  },
+  {
+   "@id": "urn:ujg:solid-filemanager:signin-provider",
+   "@type": "State",
+   "label": "Field “Solid ID provider”, one free text field without a list of providers"
+  },
+  {
+   "@id": "urn:ujg:solid-filemanager:signin-connecting",
+   "@type": "State",
+   "label": "“Login” clicked: the app contacts the provider as “Solid File Manager”; a spinner runs behind the dialog"
+  },
+  {
+   "@id": "urn:ujg:solid-filemanager:signin-stuck",
+   "@type": "State",
+   "label": "Provider wrong or unreachable: the app does not handle it, so no message appears and the spinner stays"
+  },
+  {
+   "@id": "urn:ujg:solid-filemanager:signin-idp",
+   "@type": "State",
+   "label": "On the provider's own pages (outside the app): log in and allow the app"
+  },
+  {
+   "@id": "urn:ujg:solid-filemanager:signin-return",
+   "@type": "State",
+   "label": "Back at the address where login started, including ?url=; the session is completed"
+  },
+  {
+   "@id": "urn:ujg:solid-filemanager:signin-return-error",
+   "@type": "State",
+   "label": "Session could not be completed: not handled, no message, the dialog simply still offers “Login”"
+  },
+  {
+   "@id": "urn:ujg:solid-filemanager:signin-done-exit",
+   "@type": "JourneyExit",
+   "label": "Logged in"
+  },
+  {
+   "@id": "urn:ujg:solid-filemanager:signin-cancelled-exit",
+   "@type": "JourneyExit",
+   "label": "Not logged in"
+  },
+  {
+   "@id": "urn:ujg:solid-filemanager:signin-t1",
+   "@type": "Transition",
+   "label": "Keep or change the provider, click “Login”",
+   "from": "urn:ujg:solid-filemanager:signin-provider",
+   "to": "urn:ujg:solid-filemanager:signin-connecting",
+   "tags": [
+    "primary"
+   ]
+  },
+  {
+   "@id": "urn:ujg:solid-filemanager:signin-t2",
+   "@type": "Transition",
+   "label": "Browser goes to the provider",
+   "from": "urn:ujg:solid-filemanager:signin-connecting",
+   "to": "urn:ujg:solid-filemanager:signin-idp",
+   "tags": [
+    "primary"
+   ]
+  },
+  {
+   "@id": "urn:ujg:solid-filemanager:signin-t3",
+   "@type": "Transition",
+   "label": "Address wrong or provider not reachable",
+   "from": "urn:ujg:solid-filemanager:signin-connecting",
+   "to": "urn:ujg:solid-filemanager:signin-stuck",
+   "tags": [
+    "error"
+   ]
+  },
+  {
+   "@id": "urn:ujg:solid-filemanager:signin-t4",
+   "@type": "Transition",
+   "label": "Correct the provider",
+   "from": "urn:ujg:solid-filemanager:signin-stuck",
+   "to": "urn:ujg:solid-filemanager:signin-provider"
+  },
+  {
+   "@id": "urn:ujg:solid-filemanager:signin-t5",
+   "@type": "Transition",
+   "label": "“Cancel”",
+   "from": "urn:ujg:solid-filemanager:signin-stuck",
+   "to": "urn:ujg:solid-filemanager:signin-cancelled-exit",
+   "tags": [
+    "cancel"
+   ]
+  },
+  {
+   "@id": "urn:ujg:solid-filemanager:signin-t6",
+   "@type": "Transition",
+   "label": "Allowed: redirect back",
+   "from": "urn:ujg:solid-filemanager:signin-idp",
+   "to": "urn:ujg:solid-filemanager:signin-return",
+   "tags": [
+    "primary"
+   ]
+  },
+  {
+   "@id": "urn:ujg:solid-filemanager:signin-t7",
+   "@type": "Transition",
+   "label": "Go back or close the page",
+   "from": "urn:ujg:solid-filemanager:signin-idp",
+   "to": "urn:ujg:solid-filemanager:signin-cancelled-exit",
+   "tags": [
+    "cancel"
+   ]
+  },
+  {
+   "@id": "urn:ujg:solid-filemanager:signin-t8",
+   "@type": "Transition",
+   "label": "Session and WebID received",
+   "from": "urn:ujg:solid-filemanager:signin-return",
+   "to": "urn:ujg:solid-filemanager:signin-done-exit",
+   "tags": [
+    "outcome"
+   ]
+  },
+  {
+   "@id": "urn:ujg:solid-filemanager:signin-t9",
+   "@type": "Transition",
+   "label": "No valid session",
+   "from": "urn:ujg:solid-filemanager:signin-return",
+   "to": "urn:ujg:solid-filemanager:signin-return-error",
+   "tags": [
+    "error"
+   ]
+  },
+  {
+   "@id": "urn:ujg:solid-filemanager:signin-t10",
+   "@type": "Transition",
+   "label": "Try again",
+   "from": "urn:ujg:solid-filemanager:signin-return-error",
+   "to": "urn:ujg:solid-filemanager:signin-provider"
+  },
+  {
+   "@id": "urn:ujg:solid-filemanager:signin-t11",
+   "@type": "Transition",
+   "label": "“Cancel” or click outside",
+   "from": "urn:ujg:solid-filemanager:signin-provider",
+   "to": "urn:ujg:solid-filemanager:signin-cancelled-exit",
+   "tags": [
+    "cancel"
+   ]
+  },
+  {
+   "@id": "urn:ujg:solid-filemanager:signin-journey",
+   "@type": "Journey",
+   "label": "Log in with Solid",
+   "defaultEntryRef": "urn:ujg:solid-filemanager:signin-start-entry",
+   "entryRefs": [
+    "urn:ujg:solid-filemanager:signin-start-entry"
+   ],
+   "stateRefs": [
+    "urn:ujg:solid-filemanager:signin-provider",
+    "urn:ujg:solid-filemanager:signin-connecting",
+    "urn:ujg:solid-filemanager:signin-stuck",
+    "urn:ujg:solid-filemanager:signin-idp",
+    "urn:ujg:solid-filemanager:signin-return",
+    "urn:ujg:solid-filemanager:signin-return-error"
+   ],
+   "transitionRefs": [
+    "urn:ujg:solid-filemanager:signin-t1",
+    "urn:ujg:solid-filemanager:signin-t2",
+    "urn:ujg:solid-filemanager:signin-t3",
+    "urn:ujg:solid-filemanager:signin-t4",
+    "urn:ujg:solid-filemanager:signin-t5",
+    "urn:ujg:solid-filemanager:signin-t6",
+    "urn:ujg:solid-filemanager:signin-t7",
+    "urn:ujg:solid-filemanager:signin-t8",
+    "urn:ujg:solid-filemanager:signin-t9",
+    "urn:ujg:solid-filemanager:signin-t10",
+    "urn:ujg:solid-filemanager:signin-t11"
+   ],
+   "exitRefs": [
+    "urn:ujg:solid-filemanager:signin-done-exit",
+    "urn:ujg:solid-filemanager:signin-cancelled-exit"
+   ]
+  },
+  {
+   "@id": "urn:ujg:solid-filemanager:received-open-entry",
+   "@type": "JourneyEntry",
+   "label": "Open …/?url=<folder>: the app writes this into the address bar for every folder opened, so it can be copied and sent; it gives nobody access",
+   "stateRef": "urn:ujg:solid-filemanager:received-prefilled"
+  },
+  {
+   "@id": "urn:ujg:solid-filemanager:received-prefilled",
+   "@type": "State",
+   "label": "“Choose the storage location” with “Storage Location” filled from the link; the folder does not open by itself. Works for folders, not for a single file"
+  },
+  {
+   "@id": "urn:ujg:solid-filemanager:received-signin-flow",
+   "@type": "CompositeState",
+   "label": "Log in with Solid",
+   "subjourneyRefs": [
+    "urn:ujg:solid-filemanager:signin-journey"
+   ]
+  },
+  {
+   "@id": "urn:ujg:solid-filemanager:received-ready",
+   "@type": "State",
+   "label": "“Logged in as <WebID>.”, the address from the link still filled in"
+  },
+  {
+   "@id": "urn:ujg:solid-filemanager:received-cut",
+   "@type": "State",
+   "label": "A “&” in a folder name cuts the address short, because the app does not encode it in the link: a different address is filled in. Only on servers that list “&” as it is; the Community Solid Server writes %26, and the link works"
+  },
+  {
+   "@id": "urn:ujg:solid-filemanager:received-shown",
+   "@type": "State",
+   "label": "The folder as the other person sees it, because its owner gave read access with another tool. Nothing says that it is read-only: “Upload files”, “Rename” or “Remove” are offered and end in an error 403"
+  },
+  {
+   "@id": "urn:ujg:solid-filemanager:received-refused",
+   "@type": "State",
+   "label": "No access: “Error: SFCFetchError 401 <address> - Make sure that the user is properly logged in”, or 403 when logged in as someone without access. There is no way to ask for access"
+  },
+  {
+   "@id": "urn:ujg:solid-filemanager:received-opened-exit",
+   "@type": "JourneyExit",
+   "label": "The folder is open"
+  },
+  {
+   "@id": "urn:ujg:solid-filemanager:received-closed-exit",
+   "@type": "JourneyExit",
+   "label": "Dialog closed"
+  },
+  {
+   "@id": "urn:ujg:solid-filemanager:received-t1",
+   "@type": "Transition",
+   "label": "“Open directory” without login (public folder)",
+   "from": "urn:ujg:solid-filemanager:received-prefilled",
+   "to": "urn:ujg:solid-filemanager:received-shown"
+  },
+  {
+   "@id": "urn:ujg:solid-filemanager:received-t2",
+   "@type": "Transition",
+   "label": "“Open directory” without login, folder not public",
+   "from": "urn:ujg:solid-filemanager:received-prefilled",
+   "to": "urn:ujg:solid-filemanager:received-refused",
+   "tags": [
+    "error"
+   ]
+  },
+  {
+   "@id": "urn:ujg:solid-filemanager:received-t3",
+   "@type": "Transition",
+   "label": "“Login” for a folder that is not public",
+   "from": "urn:ujg:solid-filemanager:received-prefilled",
+   "to": "urn:ujg:solid-filemanager:received-signin-flow",
+   "tags": [
+    "primary"
+   ]
+  },
+  {
+   "@id": "urn:ujg:solid-filemanager:received-t4",
+   "@type": "Transition",
+   "label": "Logged in",
+   "from": "urn:ujg:solid-filemanager:received-signin-flow",
+   "to": "urn:ujg:solid-filemanager:received-ready",
+   "tags": [
+    "primary"
+   ]
+  },
+  {
+   "@id": "urn:ujg:solid-filemanager:received-t5",
+   "@type": "Transition",
+   "label": "Not logged in",
+   "from": "urn:ujg:solid-filemanager:received-signin-flow",
+   "to": "urn:ujg:solid-filemanager:received-prefilled",
+   "tags": [
+    "cancel"
+   ]
+  },
+  {
+   "@id": "urn:ujg:solid-filemanager:received-t6",
+   "@type": "Transition",
+   "label": "“Open directory”",
+   "from": "urn:ujg:solid-filemanager:received-ready",
+   "to": "urn:ujg:solid-filemanager:received-shown",
+   "tags": [
+    "primary",
+    "outcome"
+   ]
+  },
+  {
+   "@id": "urn:ujg:solid-filemanager:received-t7",
+   "@type": "Transition",
+   "label": "“Open directory”, but no access for this person",
+   "from": "urn:ujg:solid-filemanager:received-ready",
+   "to": "urn:ujg:solid-filemanager:received-refused",
+   "tags": [
+    "error"
+   ]
+  },
+  {
+   "@id": "urn:ujg:solid-filemanager:received-t8",
+   "@type": "Transition",
+   "label": "⋮ → “Choose root location”, to log in or log in as someone else",
+   "from": "urn:ujg:solid-filemanager:received-refused",
+   "to": "urn:ujg:solid-filemanager:received-prefilled"
+  },
+  {
+   "@id": "urn:ujg:solid-filemanager:received-t9",
+   "@type": "Transition",
+   "label": "Give up",
+   "from": "urn:ujg:solid-filemanager:received-refused",
+   "to": "urn:ujg:solid-filemanager:received-closed-exit",
+   "tags": [
+    "cancel"
+   ]
+  },
+  {
+   "@id": "urn:ujg:solid-filemanager:received-t10",
+   "@type": "Transition",
+   "label": "Go on in the folder",
+   "from": "urn:ujg:solid-filemanager:received-shown",
+   "to": "urn:ujg:solid-filemanager:received-opened-exit"
+  },
+  {
+   "@id": "urn:ujg:solid-filemanager:received-t11",
+   "@type": "Transition",
+   "label": "“Cancel”",
+   "from": "urn:ujg:solid-filemanager:received-ready",
+   "to": "urn:ujg:solid-filemanager:received-closed-exit",
+   "tags": [
+    "cancel"
+   ]
+  },
+  {
+   "@id": "urn:ujg:solid-filemanager:received-t12",
+   "@type": "Transition",
+   "label": "Link contains “&” in a folder name",
+   "from": "urn:ujg:solid-filemanager:received-prefilled",
+   "to": "urn:ujg:solid-filemanager:received-cut",
+   "tags": [
+    "error"
+   ]
+  },
+  {
+   "@id": "urn:ujg:solid-filemanager:received-t13",
+   "@type": "Transition",
+   "label": "Correct the address by hand",
+   "from": "urn:ujg:solid-filemanager:received-cut",
+   "to": "urn:ujg:solid-filemanager:received-prefilled"
+  },
+  {
+   "@id": "urn:ujg:solid-filemanager:received-t14",
+   "@type": "Transition",
+   "label": "“Cancel”, Esc or click outside",
+   "from": "urn:ujg:solid-filemanager:received-prefilled",
+   "to": "urn:ujg:solid-filemanager:received-closed-exit",
+   "tags": [
+    "cancel"
+   ]
+  },
+  {
+   "@id": "urn:ujg:solid-filemanager:received-journey",
+   "@type": "Journey",
+   "label": "Open a folder from a link (also the other person's side)",
+   "defaultEntryRef": "urn:ujg:solid-filemanager:received-open-entry",
+   "entryRefs": [
+    "urn:ujg:solid-filemanager:received-open-entry"
+   ],
+   "stateRefs": [
+    "urn:ujg:solid-filemanager:received-prefilled",
+    "urn:ujg:solid-filemanager:received-signin-flow",
+    "urn:ujg:solid-filemanager:received-ready",
+    "urn:ujg:solid-filemanager:received-cut",
+    "urn:ujg:solid-filemanager:received-shown",
+    "urn:ujg:solid-filemanager:received-refused"
+   ],
+   "transitionRefs": [
+    "urn:ujg:solid-filemanager:received-t1",
+    "urn:ujg:solid-filemanager:received-t2",
+    "urn:ujg:solid-filemanager:received-t3",
+    "urn:ujg:solid-filemanager:received-t4",
+    "urn:ujg:solid-filemanager:received-t5",
+    "urn:ujg:solid-filemanager:received-t6",
+    "urn:ujg:solid-filemanager:received-t7",
+    "urn:ujg:solid-filemanager:received-t8",
+    "urn:ujg:solid-filemanager:received-t9",
+    "urn:ujg:solid-filemanager:received-t10",
+    "urn:ujg:solid-filemanager:received-t11",
+    "urn:ujg:solid-filemanager:received-t12",
+    "urn:ujg:solid-filemanager:received-t13",
+    "urn:ujg:solid-filemanager:received-t14"
+   ],
+   "exitRefs": [
+    "urn:ujg:solid-filemanager:received-opened-exit",
+    "urn:ujg:solid-filemanager:received-closed-exit"
+   ]
+  },
+  {
+   "@id": "urn:ujg:solid-filemanager:actions-file-entry",
+   "@type": "JourneyEntry",
+   "label": "Right-click one file",
+   "stateRef": "urn:ujg:solid-filemanager:actions-file-menu"
+  },
+  {
+   "@id": "urn:ujg:solid-filemanager:actions-folder-entry",
+   "@type": "JourneyEntry",
+   "label": "Right-click one folder",
+   "stateRef": "urn:ujg:solid-filemanager:actions-folder-menu"
+  },
+  {
+   "@id": "urn:ujg:solid-filemanager:actions-several-entry",
+   "@type": "JourneyEntry",
+   "label": "Right-click one of several selected items",
+   "stateRef": "urn:ujg:solid-filemanager:actions-multi-menu"
+  },
+  {
+   "@id": "urn:ujg:solid-filemanager:actions-file-menu",
+   "@type": "State",
+   "label": "One file: “Open in new Tab”, “Download”, “Copy”, “Move”, “Rename”, “Remove”; also “Open” for images and media, “Edit” for text files, “Extract here” for .zip. No “Share”"
+  },
+  {
+   "@id": "urn:ujg:solid-filemanager:actions-folder-menu",
+   "@type": "State",
+   "label": "One folder: “Open”, “Open in new Tab”, “Download Zip”, “Zip here”, “Copy”, “Move”, “Rename”, “Remove”. No “Share”"
+  },
+  {
+   "@id": "urn:ujg:solid-filemanager:actions-multi-menu",
+   "@type": "State",
+   "label": "Several items: “Download Zip”, “Zip here”, “Copy”, “Move”, “Remove”"
+  },
+  {
+   "@id": "urn:ujg:solid-filemanager:actions-new-tab",
+   "@type": "State",
+   "label": "The item's own address on the pod server in a new tab. It is loaded without the app's login. The address can be copied from there, but it opens for others only if the item is already readable for them"
+  },
+  {
+   "@id": "urn:ujg:solid-filemanager:actions-preview-flow",
+   "@type": "CompositeState",
+   "label": "View an image, play audio or video",
+   "subjourneyRefs": [
+    "urn:ujg:solid-filemanager:preview-journey"
+   ]
+  },
+  {
+   "@id": "urn:ujg:solid-filemanager:actions-edit-flow",
+   "@type": "CompositeState",
+   "label": "Edit a text file",
+   "subjourneyRefs": [
+    "urn:ujg:solid-filemanager:edit-journey"
+   ]
+  },
+  {
+   "@id": "urn:ujg:solid-filemanager:actions-download-flow",
+   "@type": "CompositeState",
+   "label": "Download",
+   "subjourneyRefs": [
+    "urn:ujg:solid-filemanager:download-journey"
+   ]
+  },
+  {
+   "@id": "urn:ujg:solid-filemanager:actions-copy-flow",
+   "@type": "CompositeState",
+   "label": "Copy to another folder",
+   "subjourneyRefs": [
+    "urn:ujg:solid-filemanager:copy-journey"
+   ]
+  },
+  {
+   "@id": "urn:ujg:solid-filemanager:actions-move-flow",
+   "@type": "CompositeState",
+   "label": "Move to another folder",
+   "subjourneyRefs": [
+    "urn:ujg:solid-filemanager:move-journey"
+   ]
+  },
+  {
+   "@id": "urn:ujg:solid-filemanager:actions-rename-flow",
+   "@type": "CompositeState",
+   "label": "Rename",
+   "subjourneyRefs": [
+    "urn:ujg:solid-filemanager:rename-journey"
+   ]
+  },
+  {
+   "@id": "urn:ujg:solid-filemanager:actions-remove-flow",
+   "@type": "CompositeState",
+   "label": "Remove",
+   "subjourneyRefs": [
+    "urn:ujg:solid-filemanager:remove-journey"
+   ]
+  },
+  {
+   "@id": "urn:ujg:solid-filemanager:actions-zip-flow",
+   "@type": "CompositeState",
+   "label": "Zip in the pod",
+   "subjourneyRefs": [
+    "urn:ujg:solid-filemanager:zip-journey"
+   ]
+  },
+  {
+   "@id": "urn:ujg:solid-filemanager:actions-extract-flow",
+   "@type": "CompositeState",
+   "label": "Extract a zip in the pod",
+   "subjourneyRefs": [
+    "urn:ujg:solid-filemanager:extract-journey"
+   ]
+  },
+  {
+   "@id": "urn:ujg:solid-filemanager:actions-list-exit",
+   "@type": "JourneyExit",
+   "label": "Back in the folder view"
+  },
+  {
+   "@id": "urn:ujg:solid-filemanager:actions-folder-exit",
+   "@type": "JourneyExit",
+   "label": "Folder opens"
+  },
+  {
+   "@id": "urn:ujg:solid-filemanager:actions-t1",
+   "@type": "Transition",
+   "label": "“Open in new Tab”",
+   "from": "urn:ujg:solid-filemanager:actions-file-menu",
+   "to": "urn:ujg:solid-filemanager:actions-new-tab"
+  },
+  {
+   "@id": "urn:ujg:solid-filemanager:actions-t2",
+   "@type": "Transition",
+   "label": "“Rename”",
+   "from": "urn:ujg:solid-filemanager:actions-file-menu",
+   "to": "urn:ujg:solid-filemanager:actions-rename-flow"
+  },
+  {
+   "@id": "urn:ujg:solid-filemanager:actions-t3",
+   "@type": "Transition",
+   "label": "“Open in new Tab”",
+   "from": "urn:ujg:solid-filemanager:actions-folder-menu",
+   "to": "urn:ujg:solid-filemanager:actions-new-tab"
+  },
+  {
+   "@id": "urn:ujg:solid-filemanager:actions-t4",
+   "@type": "Transition",
+   "label": "“Rename”",
+   "from": "urn:ujg:solid-filemanager:actions-folder-menu",
+   "to": "urn:ujg:solid-filemanager:actions-rename-flow"
+  },
+  {
+   "@id": "urn:ujg:solid-filemanager:actions-t5",
+   "@type": "Transition",
+   "label": "“Download”",
+   "from": "urn:ujg:solid-filemanager:actions-file-menu",
+   "to": "urn:ujg:solid-filemanager:actions-download-flow"
+  },
+  {
+   "@id": "urn:ujg:solid-filemanager:actions-t6",
+   "@type": "Transition",
+   "label": "“Copy”",
+   "from": "urn:ujg:solid-filemanager:actions-file-menu",
+   "to": "urn:ujg:solid-filemanager:actions-copy-flow"
+  },
+  {
+   "@id": "urn:ujg:solid-filemanager:actions-t7",
+   "@type": "Transition",
+   "label": "“Move”",
+   "from": "urn:ujg:solid-filemanager:actions-file-menu",
+   "to": "urn:ujg:solid-filemanager:actions-move-flow"
+  },
+  {
+   "@id": "urn:ujg:solid-filemanager:actions-t8",
+   "@type": "Transition",
+   "label": "“Remove”",
+   "from": "urn:ujg:solid-filemanager:actions-file-menu",
+   "to": "urn:ujg:solid-filemanager:actions-remove-flow",
+   "tags": [
+    "delete"
+   ]
+  },
+  {
+   "@id": "urn:ujg:solid-filemanager:actions-t9",
+   "@type": "Transition",
+   "label": "Click outside the menu",
+   "from": "urn:ujg:solid-filemanager:actions-file-menu",
+   "to": "urn:ujg:solid-filemanager:actions-list-exit",
+   "tags": [
+    "cancel"
+   ]
+  },
+  {
+   "@id": "urn:ujg:solid-filemanager:actions-t10",
+   "@type": "Transition",
+   "label": "“Download Zip”",
+   "from": "urn:ujg:solid-filemanager:actions-folder-menu",
+   "to": "urn:ujg:solid-filemanager:actions-download-flow"
+  },
+  {
+   "@id": "urn:ujg:solid-filemanager:actions-t11",
+   "@type": "Transition",
+   "label": "“Copy”",
+   "from": "urn:ujg:solid-filemanager:actions-folder-menu",
+   "to": "urn:ujg:solid-filemanager:actions-copy-flow"
+  },
+  {
+   "@id": "urn:ujg:solid-filemanager:actions-t12",
+   "@type": "Transition",
+   "label": "“Move”",
+   "from": "urn:ujg:solid-filemanager:actions-folder-menu",
+   "to": "urn:ujg:solid-filemanager:actions-move-flow"
+  },
+  {
+   "@id": "urn:ujg:solid-filemanager:actions-t13",
+   "@type": "Transition",
+   "label": "“Remove”",
+   "from": "urn:ujg:solid-filemanager:actions-folder-menu",
+   "to": "urn:ujg:solid-filemanager:actions-remove-flow",
+   "tags": [
+    "delete"
+   ]
+  },
+  {
+   "@id": "urn:ujg:solid-filemanager:actions-t14",
+   "@type": "Transition",
+   "label": "Click outside the menu",
+   "from": "urn:ujg:solid-filemanager:actions-folder-menu",
+   "to": "urn:ujg:solid-filemanager:actions-list-exit",
+   "tags": [
+    "cancel"
+   ]
+  },
+  {
+   "@id": "urn:ujg:solid-filemanager:actions-t15",
+   "@type": "Transition",
+   "label": "“Download Zip”",
+   "from": "urn:ujg:solid-filemanager:actions-multi-menu",
+   "to": "urn:ujg:solid-filemanager:actions-download-flow"
+  },
+  {
+   "@id": "urn:ujg:solid-filemanager:actions-t16",
+   "@type": "Transition",
+   "label": "“Copy”",
+   "from": "urn:ujg:solid-filemanager:actions-multi-menu",
+   "to": "urn:ujg:solid-filemanager:actions-copy-flow"
+  },
+  {
+   "@id": "urn:ujg:solid-filemanager:actions-t17",
+   "@type": "Transition",
+   "label": "“Move”",
+   "from": "urn:ujg:solid-filemanager:actions-multi-menu",
+   "to": "urn:ujg:solid-filemanager:actions-move-flow"
+  },
+  {
+   "@id": "urn:ujg:solid-filemanager:actions-t18",
+   "@type": "Transition",
+   "label": "“Remove”",
+   "from": "urn:ujg:solid-filemanager:actions-multi-menu",
+   "to": "urn:ujg:solid-filemanager:actions-remove-flow",
+   "tags": [
+    "delete"
+   ]
+  },
+  {
+   "@id": "urn:ujg:solid-filemanager:actions-t19",
+   "@type": "Transition",
+   "label": "Click outside the menu",
+   "from": "urn:ujg:solid-filemanager:actions-multi-menu",
+   "to": "urn:ujg:solid-filemanager:actions-list-exit",
+   "tags": [
+    "cancel"
+   ]
+  },
+  {
+   "@id": "urn:ujg:solid-filemanager:actions-t20",
+   "@type": "Transition",
+   "label": "“Open” (image, audio, video)",
+   "from": "urn:ujg:solid-filemanager:actions-file-menu",
+   "to": "urn:ujg:solid-filemanager:actions-preview-flow"
+  },
+  {
+   "@id": "urn:ujg:solid-filemanager:actions-t21",
+   "@type": "Transition",
+   "label": "“Edit”, or “Open” on an .svg",
+   "from": "urn:ujg:solid-filemanager:actions-file-menu",
+   "to": "urn:ujg:solid-filemanager:actions-edit-flow"
+  },
+  {
+   "@id": "urn:ujg:solid-filemanager:actions-t22",
+   "@type": "Transition",
+   "label": "“Extract here” (.zip)",
+   "from": "urn:ujg:solid-filemanager:actions-file-menu",
+   "to": "urn:ujg:solid-filemanager:actions-extract-flow"
+  },
+  {
+   "@id": "urn:ujg:solid-filemanager:actions-t23",
+   "@type": "Transition",
+   "label": "“Open”",
+   "from": "urn:ujg:solid-filemanager:actions-folder-menu",
+   "to": "urn:ujg:solid-filemanager:actions-folder-exit",
+   "tags": [
+    "primary"
+   ]
+  },
+  {
+   "@id": "urn:ujg:solid-filemanager:actions-t24",
+   "@type": "Transition",
+   "label": "“Zip here”",
+   "from": "urn:ujg:solid-filemanager:actions-folder-menu",
+   "to": "urn:ujg:solid-filemanager:actions-zip-flow"
+  },
+  {
+   "@id": "urn:ujg:solid-filemanager:actions-t25",
+   "@type": "Transition",
+   "label": "“Zip here”",
+   "from": "urn:ujg:solid-filemanager:actions-multi-menu",
+   "to": "urn:ujg:solid-filemanager:actions-zip-flow"
+  },
+  {
+   "@id": "urn:ujg:solid-filemanager:actions-t26",
+   "@type": "Transition",
+   "label": "Go back to the app's tab",
+   "from": "urn:ujg:solid-filemanager:actions-new-tab",
+   "to": "urn:ujg:solid-filemanager:actions-list-exit",
+   "tags": [
+    "back"
+   ]
+  },
+  {
+   "@id": "urn:ujg:solid-filemanager:actions-t27",
+   "@type": "Transition",
+   "label": "Finished or cancelled",
+   "from": "urn:ujg:solid-filemanager:actions-preview-flow",
+   "to": "urn:ujg:solid-filemanager:actions-list-exit"
+  },
+  {
+   "@id": "urn:ujg:solid-filemanager:actions-t28",
+   "@type": "Transition",
+   "label": "Finished or cancelled",
+   "from": "urn:ujg:solid-filemanager:actions-edit-flow",
+   "to": "urn:ujg:solid-filemanager:actions-list-exit"
+  },
+  {
+   "@id": "urn:ujg:solid-filemanager:actions-t29",
+   "@type": "Transition",
+   "label": "Finished or cancelled",
+   "from": "urn:ujg:solid-filemanager:actions-download-flow",
+   "to": "urn:ujg:solid-filemanager:actions-list-exit"
+  },
+  {
+   "@id": "urn:ujg:solid-filemanager:actions-t30",
+   "@type": "Transition",
+   "label": "Finished or cancelled",
+   "from": "urn:ujg:solid-filemanager:actions-copy-flow",
+   "to": "urn:ujg:solid-filemanager:actions-list-exit"
+  },
+  {
+   "@id": "urn:ujg:solid-filemanager:actions-t31",
+   "@type": "Transition",
+   "label": "Finished or cancelled",
+   "from": "urn:ujg:solid-filemanager:actions-move-flow",
+   "to": "urn:ujg:solid-filemanager:actions-list-exit"
+  },
+  {
+   "@id": "urn:ujg:solid-filemanager:actions-t32",
+   "@type": "Transition",
+   "label": "Finished or cancelled",
+   "from": "urn:ujg:solid-filemanager:actions-rename-flow",
+   "to": "urn:ujg:solid-filemanager:actions-list-exit"
+  },
+  {
+   "@id": "urn:ujg:solid-filemanager:actions-t33",
+   "@type": "Transition",
+   "label": "Finished or cancelled",
+   "from": "urn:ujg:solid-filemanager:actions-remove-flow",
+   "to": "urn:ujg:solid-filemanager:actions-list-exit"
+  },
+  {
+   "@id": "urn:ujg:solid-filemanager:actions-t34",
+   "@type": "Transition",
+   "label": "Finished or cancelled",
+   "from": "urn:ujg:solid-filemanager:actions-zip-flow",
+   "to": "urn:ujg:solid-filemanager:actions-list-exit"
+  },
+  {
+   "@id": "urn:ujg:solid-filemanager:actions-t35",
+   "@type": "Transition",
+   "label": "Finished or cancelled",
+   "from": "urn:ujg:solid-filemanager:actions-extract-flow",
+   "to": "urn:ujg:solid-filemanager:actions-list-exit"
+  },
+  {
+   "@id": "urn:ujg:solid-filemanager:actions-journey",
+   "@type": "Journey",
+   "label": "Context menu: what can be done with items",
+   "defaultEntryRef": "urn:ujg:solid-filemanager:actions-file-entry",
+   "entryRefs": [
+    "urn:ujg:solid-filemanager:actions-file-entry",
+    "urn:ujg:solid-filemanager:actions-folder-entry",
+    "urn:ujg:solid-filemanager:actions-several-entry"
+   ],
+   "stateRefs": [
+    "urn:ujg:solid-filemanager:actions-file-menu",
+    "urn:ujg:solid-filemanager:actions-folder-menu",
+    "urn:ujg:solid-filemanager:actions-multi-menu",
+    "urn:ujg:solid-filemanager:actions-new-tab",
+    "urn:ujg:solid-filemanager:actions-preview-flow",
+    "urn:ujg:solid-filemanager:actions-edit-flow",
+    "urn:ujg:solid-filemanager:actions-download-flow",
+    "urn:ujg:solid-filemanager:actions-copy-flow",
+    "urn:ujg:solid-filemanager:actions-move-flow",
+    "urn:ujg:solid-filemanager:actions-rename-flow",
+    "urn:ujg:solid-filemanager:actions-remove-flow",
+    "urn:ujg:solid-filemanager:actions-zip-flow",
+    "urn:ujg:solid-filemanager:actions-extract-flow"
+   ],
+   "transitionRefs": [
+    "urn:ujg:solid-filemanager:actions-t1",
+    "urn:ujg:solid-filemanager:actions-t2",
+    "urn:ujg:solid-filemanager:actions-t3",
+    "urn:ujg:solid-filemanager:actions-t4",
+    "urn:ujg:solid-filemanager:actions-t5",
+    "urn:ujg:solid-filemanager:actions-t6",
+    "urn:ujg:solid-filemanager:actions-t7",
+    "urn:ujg:solid-filemanager:actions-t8",
+    "urn:ujg:solid-filemanager:actions-t9",
+    "urn:ujg:solid-filemanager:actions-t10",
+    "urn:ujg:solid-filemanager:actions-t11",
+    "urn:ujg:solid-filemanager:actions-t12",
+    "urn:ujg:solid-filemanager:actions-t13",
+    "urn:ujg:solid-filemanager:actions-t14",
+    "urn:ujg:solid-filemanager:actions-t15",
+    "urn:ujg:solid-filemanager:actions-t16",
+    "urn:ujg:solid-filemanager:actions-t17",
+    "urn:ujg:solid-filemanager:actions-t18",
+    "urn:ujg:solid-filemanager:actions-t19",
+    "urn:ujg:solid-filemanager:actions-t20",
+    "urn:ujg:solid-filemanager:actions-t21",
+    "urn:ujg:solid-filemanager:actions-t22",
+    "urn:ujg:solid-filemanager:actions-t23",
+    "urn:ujg:solid-filemanager:actions-t24",
+    "urn:ujg:solid-filemanager:actions-t25",
+    "urn:ujg:solid-filemanager:actions-t26",
+    "urn:ujg:solid-filemanager:actions-t27",
+    "urn:ujg:solid-filemanager:actions-t28",
+    "urn:ujg:solid-filemanager:actions-t29",
+    "urn:ujg:solid-filemanager:actions-t30",
+    "urn:ujg:solid-filemanager:actions-t31",
+    "urn:ujg:solid-filemanager:actions-t32",
+    "urn:ujg:solid-filemanager:actions-t33",
+    "urn:ujg:solid-filemanager:actions-t34",
+    "urn:ujg:solid-filemanager:actions-t35"
+   ],
+   "exitRefs": [
+    "urn:ujg:solid-filemanager:actions-list-exit",
+    "urn:ujg:solid-filemanager:actions-folder-exit"
+   ]
+  },
+  {
+   "@id": "urn:ujg:solid-filemanager:upload-start-entry",
+   "@type": "JourneyEntry",
+   "label": "⋮ → “Upload files”",
+   "stateRef": "urn:ujg:solid-filemanager:upload-dialog"
+  },
+  {
+   "@id": "urn:ujg:solid-filemanager:upload-dialog",
+   "@type": "State",
+   "label": "“Upload files”: the browser's file field, several files allowed; “Upload” is disabled. No drag and drop, no whole folders"
+  },
+  {
+   "@id": "urn:ujg:solid-filemanager:upload-chosen",
+   "@type": "State",
+   "label": "List of the chosen files with name and size, “Clear”, progress bar at 0"
+  },
+  {
+   "@id": "urn:ujg:solid-filemanager:upload-uploading",
+   "@type": "State",
+   "label": "All files are sent at once; the bar jumps to 50 % and then to 100 %, it does not measure progress"
+  },
+  {
+   "@id": "urn:ujg:solid-filemanager:upload-error",
+   "@type": "State",
+   "label": "Upload failed: message at the bottom left, dialog and files stay. Some files may already be in the pod"
+  },
+  {
+   "@id": "urn:ujg:solid-filemanager:upload-wrong-name",
+   "@type": "State",
+   "label": "The app puts file names into the address without encoding them: with “#” in the name, everything from there on is lost: “Plan #2.txt” is stored as “Plan”, without a message"
+  },
+  {
+   "@id": "urn:ujg:solid-filemanager:upload-done-exit",
+   "@type": "JourneyExit",
+   "label": "Files are in the folder; the list is read again. The app sets no access rules for them"
+  },
+  {
+   "@id": "urn:ujg:solid-filemanager:upload-cancelled-exit",
+   "@type": "JourneyExit",
+   "label": "Dialog closed"
+  },
+  {
+   "@id": "urn:ujg:solid-filemanager:upload-t1",
+   "@type": "Transition",
+   "label": "Choose files",
+   "from": "urn:ujg:solid-filemanager:upload-dialog",
+   "to": "urn:ujg:solid-filemanager:upload-chosen",
+   "tags": [
+    "primary"
+   ]
+  },
+  {
+   "@id": "urn:ujg:solid-filemanager:upload-t2",
+   "@type": "Transition",
+   "label": "“Clear”",
+   "from": "urn:ujg:solid-filemanager:upload-chosen",
+   "to": "urn:ujg:solid-filemanager:upload-dialog",
+   "tags": [
+    "back"
+   ]
+  },
+  {
+   "@id": "urn:ujg:solid-filemanager:upload-t3",
+   "@type": "Transition",
+   "label": "“Upload” (no warning when a file of the same name exists: it is replaced)",
+   "from": "urn:ujg:solid-filemanager:upload-chosen",
+   "to": "urn:ujg:solid-filemanager:upload-uploading",
+   "tags": [
+    "primary",
+    "pod-write"
+   ]
+  },
+  {
+   "@id": "urn:ujg:solid-filemanager:upload-t4",
+   "@type": "Transition",
+   "label": "All files stored",
+   "from": "urn:ujg:solid-filemanager:upload-uploading",
+   "to": "urn:ujg:solid-filemanager:upload-done-exit",
+   "tags": [
+    "outcome"
+   ]
+  },
+  {
+   "@id": "urn:ujg:solid-filemanager:upload-t5",
+   "@type": "Transition",
+   "label": "Name contains “#”",
+   "from": "urn:ujg:solid-filemanager:upload-uploading",
+   "to": "urn:ujg:solid-filemanager:upload-wrong-name",
+   "tags": [
+    "error"
+   ]
+  },
+  {
+   "@id": "urn:ujg:solid-filemanager:upload-t6",
+   "@type": "Transition",
+   "label": "Dialog closes as if all went well",
+   "from": "urn:ujg:solid-filemanager:upload-wrong-name",
+   "to": "urn:ujg:solid-filemanager:upload-done-exit"
+  },
+  {
+   "@id": "urn:ujg:solid-filemanager:upload-t7",
+   "@type": "Transition",
+   "label": "One file is refused or the connection fails",
+   "from": "urn:ujg:solid-filemanager:upload-uploading",
+   "to": "urn:ujg:solid-filemanager:upload-error",
+   "tags": [
+    "error"
+   ]
+  },
+  {
+   "@id": "urn:ujg:solid-filemanager:upload-t8",
+   "@type": "Transition",
+   "label": "“Upload” again",
+   "from": "urn:ujg:solid-filemanager:upload-error",
+   "to": "urn:ujg:solid-filemanager:upload-uploading",
+   "tags": [
+    "pod-write"
+   ]
+  },
+  {
+   "@id": "urn:ujg:solid-filemanager:upload-t9",
+   "@type": "Transition",
+   "label": "“Cancel”",
+   "from": "urn:ujg:solid-filemanager:upload-error",
+   "to": "urn:ujg:solid-filemanager:upload-cancelled-exit",
+   "tags": [
+    "cancel"
+   ]
+  },
+  {
+   "@id": "urn:ujg:solid-filemanager:upload-t10",
+   "@type": "Transition",
+   "label": "“Cancel”, Esc or click outside",
+   "from": "urn:ujg:solid-filemanager:upload-dialog",
+   "to": "urn:ujg:solid-filemanager:upload-cancelled-exit",
+   "tags": [
+    "cancel"
+   ]
+  },
+  {
+   "@id": "urn:ujg:solid-filemanager:upload-t11",
+   "@type": "Transition",
+   "label": "“Cancel”, Esc or click outside",
+   "from": "urn:ujg:solid-filemanager:upload-chosen",
+   "to": "urn:ujg:solid-filemanager:upload-cancelled-exit",
+   "tags": [
+    "cancel"
+   ]
+  },
+  {
+   "@id": "urn:ujg:solid-filemanager:upload-t12",
+   "@type": "Transition",
+   "label": "“Cancel” closes the dialog, but the running upload goes on",
+   "from": "urn:ujg:solid-filemanager:upload-uploading",
+   "to": "urn:ujg:solid-filemanager:upload-cancelled-exit",
+   "tags": [
+    "cancel"
+   ]
+  },
+  {
+   "@id": "urn:ujg:solid-filemanager:upload-journey",
+   "@type": "Journey",
+   "label": "Upload files into the open folder",
+   "defaultEntryRef": "urn:ujg:solid-filemanager:upload-start-entry",
+   "entryRefs": [
+    "urn:ujg:solid-filemanager:upload-start-entry"
+   ],
+   "stateRefs": [
+    "urn:ujg:solid-filemanager:upload-dialog",
+    "urn:ujg:solid-filemanager:upload-chosen",
+    "urn:ujg:solid-filemanager:upload-uploading",
+    "urn:ujg:solid-filemanager:upload-error",
+    "urn:ujg:solid-filemanager:upload-wrong-name"
+   ],
+   "transitionRefs": [
+    "urn:ujg:solid-filemanager:upload-t1",
+    "urn:ujg:solid-filemanager:upload-t2",
+    "urn:ujg:solid-filemanager:upload-t3",
+    "urn:ujg:solid-filemanager:upload-t4",
+    "urn:ujg:solid-filemanager:upload-t5",
+    "urn:ujg:solid-filemanager:upload-t6",
+    "urn:ujg:solid-filemanager:upload-t7",
+    "urn:ujg:solid-filemanager:upload-t8",
+    "urn:ujg:solid-filemanager:upload-t9",
+    "urn:ujg:solid-filemanager:upload-t10",
+    "urn:ujg:solid-filemanager:upload-t11",
+    "urn:ujg:solid-filemanager:upload-t12"
+   ],
+   "exitRefs": [
+    "urn:ujg:solid-filemanager:upload-done-exit",
+    "urn:ujg:solid-filemanager:upload-cancelled-exit"
+   ]
+  },
+  {
+   "@id": "urn:ujg:solid-filemanager:create-folder-start-entry",
+   "@type": "JourneyEntry",
+   "label": "⋮ → “Create folder”",
+   "stateRef": "urn:ujg:solid-filemanager:create-folder-dialog"
+  },
+  {
+   "@id": "urn:ujg:solid-filemanager:create-folder-dialog",
+   "@type": "State",
+   "label": "“Create folder”: field “Folder name”, “Cancel”, “Save”"
+  },
+  {
+   "@id": "urn:ujg:solid-filemanager:create-folder-saving",
+   "@type": "State",
+   "label": "Folder is being created"
+  },
+  {
+   "@id": "urn:ujg:solid-filemanager:create-folder-invalid",
+   "@type": "State",
+   "label": "“Invalid folder name” (empty name); the dialog stays open"
+  },
+  {
+   "@id": "urn:ujg:solid-filemanager:create-folder-error",
+   "@type": "State",
+   "label": "Server's refusal as a message; the dialog stays open"
+  },
+  {
+   "@id": "urn:ujg:solid-filemanager:create-folder-done-exit",
+   "@type": "JourneyExit",
+   "label": "Folder created; the list is read again"
+  },
+  {
+   "@id": "urn:ujg:solid-filemanager:create-folder-cancelled-exit",
+   "@type": "JourneyExit",
+   "label": "Dialog closed"
+  },
+  {
+   "@id": "urn:ujg:solid-filemanager:create-folder-t1",
+   "@type": "Transition",
+   "label": "Type a name, “Save”",
+   "from": "urn:ujg:solid-filemanager:create-folder-dialog",
+   "to": "urn:ujg:solid-filemanager:create-folder-saving",
+   "tags": [
+    "primary",
+    "pod-write"
+   ]
+  },
+  {
+   "@id": "urn:ujg:solid-filemanager:create-folder-t2",
+   "@type": "Transition",
+   "label": "“Save” with an empty name",
+   "from": "urn:ujg:solid-filemanager:create-folder-dialog",
+   "to": "urn:ujg:solid-filemanager:create-folder-invalid",
+   "tags": [
+    "error"
+   ]
+  },
+  {
+   "@id": "urn:ujg:solid-filemanager:create-folder-t3",
+   "@type": "Transition",
+   "label": "Type a name",
+   "from": "urn:ujg:solid-filemanager:create-folder-invalid",
+   "to": "urn:ujg:solid-filemanager:create-folder-dialog"
+  },
+  {
+   "@id": "urn:ujg:solid-filemanager:create-folder-t4",
+   "@type": "Transition",
+   "label": "Created (an existing folder of that name is kept as it is)",
+   "from": "urn:ujg:solid-filemanager:create-folder-saving",
+   "to": "urn:ujg:solid-filemanager:create-folder-done-exit",
+   "tags": [
+    "outcome"
+   ]
+  },
+  {
+   "@id": "urn:ujg:solid-filemanager:create-folder-t5",
+   "@type": "Transition",
+   "label": "Creating fails",
+   "from": "urn:ujg:solid-filemanager:create-folder-saving",
+   "to": "urn:ujg:solid-filemanager:create-folder-error",
+   "tags": [
+    "error"
+   ]
+  },
+  {
+   "@id": "urn:ujg:solid-filemanager:create-folder-t6",
+   "@type": "Transition",
+   "label": "Try again",
+   "from": "urn:ujg:solid-filemanager:create-folder-error",
+   "to": "urn:ujg:solid-filemanager:create-folder-dialog"
+  },
+  {
+   "@id": "urn:ujg:solid-filemanager:create-folder-t7",
+   "@type": "Transition",
+   "label": "“Cancel”, Esc or click outside",
+   "from": "urn:ujg:solid-filemanager:create-folder-dialog",
+   "to": "urn:ujg:solid-filemanager:create-folder-cancelled-exit",
+   "tags": [
+    "cancel"
+   ]
+  },
+  {
+   "@id": "urn:ujg:solid-filemanager:create-folder-journey",
+   "@type": "Journey",
+   "label": "Create a folder",
+   "defaultEntryRef": "urn:ujg:solid-filemanager:create-folder-start-entry",
+   "entryRefs": [
+    "urn:ujg:solid-filemanager:create-folder-start-entry"
+   ],
+   "stateRefs": [
+    "urn:ujg:solid-filemanager:create-folder-dialog",
+    "urn:ujg:solid-filemanager:create-folder-saving",
+    "urn:ujg:solid-filemanager:create-folder-invalid",
+    "urn:ujg:solid-filemanager:create-folder-error"
+   ],
+   "transitionRefs": [
+    "urn:ujg:solid-filemanager:create-folder-t1",
+    "urn:ujg:solid-filemanager:create-folder-t2",
+    "urn:ujg:solid-filemanager:create-folder-t3",
+    "urn:ujg:solid-filemanager:create-folder-t4",
+    "urn:ujg:solid-filemanager:create-folder-t5",
+    "urn:ujg:solid-filemanager:create-folder-t6",
+    "urn:ujg:solid-filemanager:create-folder-t7"
+   ],
+   "exitRefs": [
+    "urn:ujg:solid-filemanager:create-folder-done-exit",
+    "urn:ujg:solid-filemanager:create-folder-cancelled-exit"
+   ]
+  },
+  {
+   "@id": "urn:ujg:solid-filemanager:create-file-start-entry",
+   "@type": "JourneyEntry",
+   "label": "⋮ → “Create file”",
+   "stateRef": "urn:ujg:solid-filemanager:create-file-dialog"
+  },
+  {
+   "@id": "urn:ujg:solid-filemanager:create-file-dialog",
+   "@type": "State",
+   "label": "“Create file”: field “File name”, “Cancel”, “Create”. The type is guessed from the name (Turtle if unknown); an empty name is not caught"
+  },
+  {
+   "@id": "urn:ujg:solid-filemanager:create-file-creating",
+   "@type": "State",
+   "label": "An empty file is written. A file of the same name is overwritten with an empty one, without a warning"
+  },
+  {
+   "@id": "urn:ujg:solid-filemanager:create-file-error",
+   "@type": "State",
+   "label": "Server's refusal as a message; the dialog stays open"
+  },
+  {
+   "@id": "urn:ujg:solid-filemanager:create-file-edit-flow",
+   "@type": "CompositeState",
+   "label": "The editor opens for the new file",
+   "subjourneyRefs": [
+    "urn:ujg:solid-filemanager:edit-journey"
+   ]
+  },
+  {
+   "@id": "urn:ujg:solid-filemanager:create-file-not-found",
+   "@type": "State",
+   "label": "“Error: Couldn't load created file for editing”: the new file is not in the list, for example a name ending in .acl, which is hidden. The editor shows “No item selected” and “Update” does nothing"
+  },
+  {
+   "@id": "urn:ujg:solid-filemanager:create-file-done-exit",
+   "@type": "JourneyExit",
+   "label": "File created"
+  },
+  {
+   "@id": "urn:ujg:solid-filemanager:create-file-cancelled-exit",
+   "@type": "JourneyExit",
+   "label": "Dialog closed"
+  },
+  {
+   "@id": "urn:ujg:solid-filemanager:create-file-t1",
+   "@type": "Transition",
+   "label": "Type a name, “Create”",
+   "from": "urn:ujg:solid-filemanager:create-file-dialog",
+   "to": "urn:ujg:solid-filemanager:create-file-creating",
+   "tags": [
+    "primary",
+    "pod-write"
+   ]
+  },
+  {
+   "@id": "urn:ujg:solid-filemanager:create-file-t2",
+   "@type": "Transition",
+   "label": "File created",
+   "from": "urn:ujg:solid-filemanager:create-file-creating",
+   "to": "urn:ujg:solid-filemanager:create-file-edit-flow",
+   "tags": [
+    "primary"
+   ]
+  },
+  {
+   "@id": "urn:ujg:solid-filemanager:create-file-t3",
+   "@type": "Transition",
+   "label": "Creating fails",
+   "from": "urn:ujg:solid-filemanager:create-file-creating",
+   "to": "urn:ujg:solid-filemanager:create-file-error",
+   "tags": [
+    "error"
+   ]
+  },
+  {
+   "@id": "urn:ujg:solid-filemanager:create-file-t4",
+   "@type": "Transition",
+   "label": "New file is missing from the list",
+   "from": "urn:ujg:solid-filemanager:create-file-creating",
+   "to": "urn:ujg:solid-filemanager:create-file-not-found",
+   "tags": [
+    "error"
+   ]
+  },
+  {
+   "@id": "urn:ujg:solid-filemanager:create-file-t5",
+   "@type": "Transition",
+   "label": "Try another name",
+   "from": "urn:ujg:solid-filemanager:create-file-error",
+   "to": "urn:ujg:solid-filemanager:create-file-dialog"
+  },
+  {
+   "@id": "urn:ujg:solid-filemanager:create-file-t6",
+   "@type": "Transition",
+   "label": "“Close”",
+   "from": "urn:ujg:solid-filemanager:create-file-not-found",
+   "to": "urn:ujg:solid-filemanager:create-file-done-exit"
+  },
+  {
+   "@id": "urn:ujg:solid-filemanager:create-file-t7",
+   "@type": "Transition",
+   "label": "Text saved, or editor closed with the file still empty",
+   "from": "urn:ujg:solid-filemanager:create-file-edit-flow",
+   "to": "urn:ujg:solid-filemanager:create-file-done-exit",
+   "tags": [
+    "outcome"
+   ]
+  },
+  {
+   "@id": "urn:ujg:solid-filemanager:create-file-t8",
+   "@type": "Transition",
+   "label": "“Cancel”, Esc or click outside",
+   "from": "urn:ujg:solid-filemanager:create-file-dialog",
+   "to": "urn:ujg:solid-filemanager:create-file-cancelled-exit",
+   "tags": [
+    "cancel"
+   ]
+  },
+  {
+   "@id": "urn:ujg:solid-filemanager:create-file-journey",
+   "@type": "Journey",
+   "label": "Create a text file",
+   "defaultEntryRef": "urn:ujg:solid-filemanager:create-file-start-entry",
+   "entryRefs": [
+    "urn:ujg:solid-filemanager:create-file-start-entry"
+   ],
+   "stateRefs": [
+    "urn:ujg:solid-filemanager:create-file-dialog",
+    "urn:ujg:solid-filemanager:create-file-creating",
+    "urn:ujg:solid-filemanager:create-file-error",
+    "urn:ujg:solid-filemanager:create-file-edit-flow",
+    "urn:ujg:solid-filemanager:create-file-not-found"
+   ],
+   "transitionRefs": [
+    "urn:ujg:solid-filemanager:create-file-t1",
+    "urn:ujg:solid-filemanager:create-file-t2",
+    "urn:ujg:solid-filemanager:create-file-t3",
+    "urn:ujg:solid-filemanager:create-file-t4",
+    "urn:ujg:solid-filemanager:create-file-t5",
+    "urn:ujg:solid-filemanager:create-file-t6",
+    "urn:ujg:solid-filemanager:create-file-t7",
+    "urn:ujg:solid-filemanager:create-file-t8"
+   ],
+   "exitRefs": [
+    "urn:ujg:solid-filemanager:create-file-done-exit",
+    "urn:ujg:solid-filemanager:create-file-cancelled-exit"
+   ]
+  },
+  {
+   "@id": "urn:ujg:solid-filemanager:edit-start-entry",
+   "@type": "JourneyEntry",
+   "label": "Double-click, “Edit”, or a file just created",
+   "stateRef": "urn:ujg:solid-filemanager:edit-loading"
+  },
+  {
+   "@id": "urn:ujg:solid-filemanager:edit-loading",
+   "@type": "State",
+   "label": "“Editing file: <name>” with “Loading...”"
+  },
+  {
+   "@id": "urn:ujg:solid-filemanager:edit-load-error",
+   "@type": "State",
+   "label": "File could not be read: message at the bottom left, the dialog stays at “Loading...” and “Update” does nothing"
+  },
+  {
+   "@id": "urn:ujg:solid-filemanager:edit-editor",
+   "@type": "State",
+   "label": "Plain text field with “Close” and “Update”; no highlighting, no preview"
+  },
+  {
+   "@id": "urn:ujg:solid-filemanager:edit-saving",
+   "@type": "State",
+   "label": "The whole file is written back with its content type; changes made elsewhere meanwhile are not detected"
+  },
+  {
+   "@id": "urn:ujg:solid-filemanager:edit-save-error",
+   "@type": "State",
+   "label": "Saving failed: message at the bottom left, the text stays in the dialog"
+  },
+  {
+   "@id": "urn:ujg:solid-filemanager:edit-saved-exit",
+   "@type": "JourneyExit",
+   "label": "File saved"
+  },
+  {
+   "@id": "urn:ujg:solid-filemanager:edit-closed-exit",
+   "@type": "JourneyExit",
+   "label": "Editor closed"
+  },
+  {
+   "@id": "urn:ujg:solid-filemanager:edit-t1",
+   "@type": "Transition",
+   "label": "Text loaded",
+   "from": "urn:ujg:solid-filemanager:edit-loading",
+   "to": "urn:ujg:solid-filemanager:edit-editor",
+   "tags": [
+    "primary"
+   ]
+  },
+  {
+   "@id": "urn:ujg:solid-filemanager:edit-t2",
+   "@type": "Transition",
+   "label": "Reading fails",
+   "from": "urn:ujg:solid-filemanager:edit-loading",
+   "to": "urn:ujg:solid-filemanager:edit-load-error",
+   "tags": [
+    "error"
+   ]
+  },
+  {
+   "@id": "urn:ujg:solid-filemanager:edit-t3",
+   "@type": "Transition",
+   "label": "“Close”",
+   "from": "urn:ujg:solid-filemanager:edit-load-error",
+   "to": "urn:ujg:solid-filemanager:edit-closed-exit",
+   "tags": [
+    "back"
+   ]
+  },
+  {
+   "@id": "urn:ujg:solid-filemanager:edit-t4",
+   "@type": "Transition",
+   "label": "Change the text, “Update”",
+   "from": "urn:ujg:solid-filemanager:edit-editor",
+   "to": "urn:ujg:solid-filemanager:edit-saving",
+   "tags": [
+    "primary",
+    "pod-write"
+   ]
+  },
+  {
+   "@id": "urn:ujg:solid-filemanager:edit-t5",
+   "@type": "Transition",
+   "label": "Saved; the dialog closes",
+   "from": "urn:ujg:solid-filemanager:edit-saving",
+   "to": "urn:ujg:solid-filemanager:edit-saved-exit",
+   "tags": [
+    "outcome"
+   ]
+  },
+  {
+   "@id": "urn:ujg:solid-filemanager:edit-t6",
+   "@type": "Transition",
+   "label": "Server refuses",
+   "from": "urn:ujg:solid-filemanager:edit-saving",
+   "to": "urn:ujg:solid-filemanager:edit-save-error",
+   "tags": [
+    "error"
+   ]
+  },
+  {
+   "@id": "urn:ujg:solid-filemanager:edit-t7",
+   "@type": "Transition",
+   "label": "“Update” again",
+   "from": "urn:ujg:solid-filemanager:edit-save-error",
+   "to": "urn:ujg:solid-filemanager:edit-saving",
+   "tags": [
+    "pod-write"
+   ]
+  },
+  {
+   "@id": "urn:ujg:solid-filemanager:edit-t8",
+   "@type": "Transition",
+   "label": "“Close”: the change is lost",
+   "from": "urn:ujg:solid-filemanager:edit-save-error",
+   "to": "urn:ujg:solid-filemanager:edit-closed-exit",
+   "tags": [
+    "cancel"
+   ]
+  },
+  {
+   "@id": "urn:ujg:solid-filemanager:edit-t9",
+   "@type": "Transition",
+   "label": "“Close”, Esc or click outside: no warning about unsaved text",
+   "from": "urn:ujg:solid-filemanager:edit-editor",
+   "to": "urn:ujg:solid-filemanager:edit-closed-exit",
+   "tags": [
+    "cancel"
+   ]
+  },
+  {
+   "@id": "urn:ujg:solid-filemanager:edit-journey",
+   "@type": "Journey",
+   "label": "Edit a text file",
+   "defaultEntryRef": "urn:ujg:solid-filemanager:edit-start-entry",
+   "entryRefs": [
+    "urn:ujg:solid-filemanager:edit-start-entry"
+   ],
+   "stateRefs": [
+    "urn:ujg:solid-filemanager:edit-loading",
+    "urn:ujg:solid-filemanager:edit-load-error",
+    "urn:ujg:solid-filemanager:edit-editor",
+    "urn:ujg:solid-filemanager:edit-saving",
+    "urn:ujg:solid-filemanager:edit-save-error"
+   ],
+   "transitionRefs": [
+    "urn:ujg:solid-filemanager:edit-t1",
+    "urn:ujg:solid-filemanager:edit-t2",
+    "urn:ujg:solid-filemanager:edit-t3",
+    "urn:ujg:solid-filemanager:edit-t4",
+    "urn:ujg:solid-filemanager:edit-t5",
+    "urn:ujg:solid-filemanager:edit-t6",
+    "urn:ujg:solid-filemanager:edit-t7",
+    "urn:ujg:solid-filemanager:edit-t8",
+    "urn:ujg:solid-filemanager:edit-t9"
+   ],
+   "exitRefs": [
+    "urn:ujg:solid-filemanager:edit-saved-exit",
+    "urn:ujg:solid-filemanager:edit-closed-exit"
+   ]
+  },
+  {
+   "@id": "urn:ujg:solid-filemanager:preview-image-entry",
+   "@type": "JourneyEntry",
+   "label": "Open an image (jpg, gif, bmp, png, tiff)",
+   "stateRef": "urn:ujg:solid-filemanager:preview-image-loading"
+  },
+  {
+   "@id": "urn:ujg:solid-filemanager:preview-media-entry",
+   "@type": "JourneyEntry",
+   "label": "Open audio or video (mp3, ogg, wav, mp4, webm)",
+   "stateRef": "urn:ujg:solid-filemanager:preview-media"
+  },
+  {
+   "@id": "urn:ujg:solid-filemanager:preview-image-loading",
+   "@type": "State",
+   "label": "“Viewing file” opens while the image is read with the user's login"
+  },
+  {
+   "@id": "urn:ujg:solid-filemanager:preview-image",
+   "@type": "State",
+   "label": "“Viewing file”: the image, “Close”; no next or previous"
+  },
+  {
+   "@id": "urn:ujg:solid-filemanager:preview-image-error",
+   "@type": "State",
+   "label": "Image could not be read: message at the bottom left, the dialog stays empty"
+  },
+  {
+   "@id": "urn:ujg:solid-filemanager:preview-media",
+   "@type": "State",
+   "label": "“Display Media”: “Playing <name>” with a player that gets the file's address directly"
+  },
+  {
+   "@id": "urn:ujg:solid-filemanager:preview-media-error",
+   "@type": "State",
+   "label": "A file that is not public does not play: the player loads the address without the app's login, and the app shows no message"
+  },
+  {
+   "@id": "urn:ujg:solid-filemanager:preview-closed-exit",
+   "@type": "JourneyExit",
+   "label": "Viewer closed"
+  },
+  {
+   "@id": "urn:ujg:solid-filemanager:preview-t1",
+   "@type": "Transition",
+   "label": "Image loaded",
+   "from": "urn:ujg:solid-filemanager:preview-image-loading",
+   "to": "urn:ujg:solid-filemanager:preview-image",
+   "tags": [
+    "primary",
+    "outcome"
+   ]
+  },
+  {
+   "@id": "urn:ujg:solid-filemanager:preview-t2",
+   "@type": "Transition",
+   "label": "Reading fails",
+   "from": "urn:ujg:solid-filemanager:preview-image-loading",
+   "to": "urn:ujg:solid-filemanager:preview-image-error",
+   "tags": [
+    "error"
+   ]
+  },
+  {
+   "@id": "urn:ujg:solid-filemanager:preview-t3",
+   "@type": "Transition",
+   "label": "“Close”",
+   "from": "urn:ujg:solid-filemanager:preview-image",
+   "to": "urn:ujg:solid-filemanager:preview-closed-exit",
+   "tags": [
+    "back"
+   ]
+  },
+  {
+   "@id": "urn:ujg:solid-filemanager:preview-t4",
+   "@type": "Transition",
+   "label": "“Close”",
+   "from": "urn:ujg:solid-filemanager:preview-image-error",
+   "to": "urn:ujg:solid-filemanager:preview-closed-exit",
+   "tags": [
+    "back"
+   ]
+  },
+  {
+   "@id": "urn:ujg:solid-filemanager:preview-t5",
+   "@type": "Transition",
+   "label": "File needs a login",
+   "from": "urn:ujg:solid-filemanager:preview-media",
+   "to": "urn:ujg:solid-filemanager:preview-media-error",
+   "tags": [
+    "error"
+   ]
+  },
+  {
+   "@id": "urn:ujg:solid-filemanager:preview-t6",
+   "@type": "Transition",
+   "label": "Play it, then “Close”",
+   "from": "urn:ujg:solid-filemanager:preview-media",
+   "to": "urn:ujg:solid-filemanager:preview-closed-exit",
+   "tags": [
+    "outcome"
+   ]
+  },
+  {
+   "@id": "urn:ujg:solid-filemanager:preview-t7",
+   "@type": "Transition",
+   "label": "“Close”",
+   "from": "urn:ujg:solid-filemanager:preview-media-error",
+   "to": "urn:ujg:solid-filemanager:preview-closed-exit",
+   "tags": [
+    "back"
+   ]
+  },
+  {
+   "@id": "urn:ujg:solid-filemanager:preview-journey",
+   "@type": "Journey",
+   "label": "View an image, play audio or video",
+   "defaultEntryRef": "urn:ujg:solid-filemanager:preview-image-entry",
+   "entryRefs": [
+    "urn:ujg:solid-filemanager:preview-image-entry",
+    "urn:ujg:solid-filemanager:preview-media-entry"
+   ],
+   "stateRefs": [
+    "urn:ujg:solid-filemanager:preview-image-loading",
+    "urn:ujg:solid-filemanager:preview-image",
+    "urn:ujg:solid-filemanager:preview-image-error",
+    "urn:ujg:solid-filemanager:preview-media",
+    "urn:ujg:solid-filemanager:preview-media-error"
+   ],
+   "transitionRefs": [
+    "urn:ujg:solid-filemanager:preview-t1",
+    "urn:ujg:solid-filemanager:preview-t2",
+    "urn:ujg:solid-filemanager:preview-t3",
+    "urn:ujg:solid-filemanager:preview-t4",
+    "urn:ujg:solid-filemanager:preview-t5",
+    "urn:ujg:solid-filemanager:preview-t6",
+    "urn:ujg:solid-filemanager:preview-t7"
+   ],
+   "exitRefs": [
+    "urn:ujg:solid-filemanager:preview-closed-exit"
+   ]
+  },
+  {
+   "@id": "urn:ujg:solid-filemanager:download-one-entry",
+   "@type": "JourneyEntry",
+   "label": "“Download” on one file",
+   "stateRef": "urn:ujg:solid-filemanager:download-file"
+  },
+  {
+   "@id": "urn:ujg:solid-filemanager:download-zip-entry",
+   "@type": "JourneyEntry",
+   "label": "“Download Zip” on a folder or several items",
+   "stateRef": "urn:ujg:solid-filemanager:download-zip"
+  },
+  {
+   "@id": "urn:ujg:solid-filemanager:download-file",
+   "@type": "State",
+   "label": "The file is read completely, then handed to the browser"
+  },
+  {
+   "@id": "urn:ujg:solid-filemanager:download-zip",
+   "@type": "State",
+   "label": "All contents are read and zipped in the browser: <folder>.zip, or Archive.zip for several items"
+  },
+  {
+   "@id": "urn:ujg:solid-filemanager:download-only-one",
+   "@type": "State",
+   "label": "“Error: Please select exactly one item when zipping with ACL/Meta enabled.”"
+  },
+  {
+   "@id": "urn:ujg:solid-filemanager:download-error",
+   "@type": "State",
+   "label": "Something could not be read: message at the bottom left, nothing is downloaded"
+  },
+  {
+   "@id": "urn:ujg:solid-filemanager:download-done-exit",
+   "@type": "JourneyExit",
+   "label": "Saved by the browser (special characters in the name stay encoded, such as %20)"
+  },
+  {
+   "@id": "urn:ujg:solid-filemanager:download-back-exit",
+   "@type": "JourneyExit",
+   "label": "Nothing downloaded"
+  },
+  {
+   "@id": "urn:ujg:solid-filemanager:download-t1",
+   "@type": "Transition",
+   "label": "File read",
+   "from": "urn:ujg:solid-filemanager:download-file",
+   "to": "urn:ujg:solid-filemanager:download-done-exit",
+   "tags": [
+    "primary",
+    "outcome"
+   ]
+  },
+  {
+   "@id": "urn:ujg:solid-filemanager:download-t2",
+   "@type": "Transition",
+   "label": "Zip ready (with .acl and .meta files if the settings say so)",
+   "from": "urn:ujg:solid-filemanager:download-zip",
+   "to": "urn:ujg:solid-filemanager:download-done-exit",
+   "tags": [
+    "outcome"
+   ]
+  },
+  {
+   "@id": "urn:ujg:solid-filemanager:download-t3",
+   "@type": "Transition",
+   "label": "Several items while a setting for .acl or .meta is on",
+   "from": "urn:ujg:solid-filemanager:download-zip",
+   "to": "urn:ujg:solid-filemanager:download-only-one",
+   "tags": [
+    "error"
+   ]
+  },
+  {
+   "@id": "urn:ujg:solid-filemanager:download-t4",
+   "@type": "Transition",
+   "label": "Reading fails",
+   "from": "urn:ujg:solid-filemanager:download-file",
+   "to": "urn:ujg:solid-filemanager:download-error",
+   "tags": [
+    "error"
+   ]
+  },
+  {
+   "@id": "urn:ujg:solid-filemanager:download-t5",
+   "@type": "Transition",
+   "label": "One item cannot be read",
+   "from": "urn:ujg:solid-filemanager:download-zip",
+   "to": "urn:ujg:solid-filemanager:download-error",
+   "tags": [
+    "error"
+   ]
+  },
+  {
+   "@id": "urn:ujg:solid-filemanager:download-t6",
+   "@type": "Transition",
+   "label": "Close the message",
+   "from": "urn:ujg:solid-filemanager:download-only-one",
+   "to": "urn:ujg:solid-filemanager:download-back-exit",
+   "tags": [
+    "back"
+   ]
+  },
+  {
+   "@id": "urn:ujg:solid-filemanager:download-t7",
+   "@type": "Transition",
+   "label": "Close the message",
+   "from": "urn:ujg:solid-filemanager:download-error",
+   "to": "urn:ujg:solid-filemanager:download-back-exit",
+   "tags": [
+    "back"
+   ]
+  },
+  {
+   "@id": "urn:ujg:solid-filemanager:download-journey",
+   "@type": "Journey",
+   "label": "Download",
+   "defaultEntryRef": "urn:ujg:solid-filemanager:download-one-entry",
+   "entryRefs": [
+    "urn:ujg:solid-filemanager:download-one-entry",
+    "urn:ujg:solid-filemanager:download-zip-entry"
+   ],
+   "stateRefs": [
+    "urn:ujg:solid-filemanager:download-file",
+    "urn:ujg:solid-filemanager:download-zip",
+    "urn:ujg:solid-filemanager:download-only-one",
+    "urn:ujg:solid-filemanager:download-error"
+   ],
+   "transitionRefs": [
+    "urn:ujg:solid-filemanager:download-t1",
+    "urn:ujg:solid-filemanager:download-t2",
+    "urn:ujg:solid-filemanager:download-t3",
+    "urn:ujg:solid-filemanager:download-t4",
+    "urn:ujg:solid-filemanager:download-t5",
+    "urn:ujg:solid-filemanager:download-t6",
+    "urn:ujg:solid-filemanager:download-t7"
+   ],
+   "exitRefs": [
+    "urn:ujg:solid-filemanager:download-done-exit",
+    "urn:ujg:solid-filemanager:download-back-exit"
+   ]
+  },
+  {
+   "@id": "urn:ujg:solid-filemanager:copy-start-entry",
+   "@type": "JourneyEntry",
+   "label": "Context menu → “Copy”",
+   "stateRef": "urn:ujg:solid-filemanager:copy-picker"
+  },
+  {
+   "@id": "urn:ujg:solid-filemanager:copy-picker",
+   "@type": "State",
+   "label": "“Copy items to <address>”: the subfolders; a single click opens one. It starts in the open folder, or where it was left when it was used there before. Only folders of the same host, not another pod on another host"
+  },
+  {
+   "@id": "urn:ujg:solid-filemanager:copy-picker-error",
+   "@type": "State",
+   "label": "Folder could not be read: the spinner stays and no message appears"
+  },
+  {
+   "@id": "urn:ujg:solid-filemanager:copy-cancelled-exit",
+   "@type": "JourneyExit",
+   "label": "Dialog closed"
+  },
+  {
+   "@id": "urn:ujg:solid-filemanager:copy-t1",
+   "@type": "Transition",
+   "label": "Click a folder, or “Go back directory”",
+   "from": "urn:ujg:solid-filemanager:copy-picker",
+   "to": "urn:ujg:solid-filemanager:copy-picker",
+   "tags": [
+    "primary"
+   ]
+  },
+  {
+   "@id": "urn:ujg:solid-filemanager:copy-t2",
+   "@type": "Transition",
+   "label": "Reading the folder fails",
+   "from": "urn:ujg:solid-filemanager:copy-picker",
+   "to": "urn:ujg:solid-filemanager:copy-picker-error",
+   "tags": [
+    "error"
+   ]
+  },
+  {
+   "@id": "urn:ujg:solid-filemanager:copy-t3",
+   "@type": "Transition",
+   "label": "“Go back directory”",
+   "from": "urn:ujg:solid-filemanager:copy-picker-error",
+   "to": "urn:ujg:solid-filemanager:copy-picker",
+   "tags": [
+    "back"
+   ]
+  },
+  {
+   "@id": "urn:ujg:solid-filemanager:copy-t4",
+   "@type": "Transition",
+   "label": "“Cancel”",
+   "from": "urn:ujg:solid-filemanager:copy-picker-error",
+   "to": "urn:ujg:solid-filemanager:copy-cancelled-exit",
+   "tags": [
+    "cancel"
+   ]
+  },
+  {
+   "@id": "urn:ujg:solid-filemanager:copy-t5",
+   "@type": "Transition",
+   "label": "“Cancel”, Esc or click outside",
+   "from": "urn:ujg:solid-filemanager:copy-picker",
+   "to": "urn:ujg:solid-filemanager:copy-cancelled-exit",
+   "tags": [
+    "cancel"
+   ]
+  },
+  {
+   "@id": "urn:ujg:solid-filemanager:copy-working",
+   "@type": "State",
+   "label": "Copying: a file of the same name in the target is replaced, folders are merged; no question first. Own access rules (.acl) of the items are not copied"
+  },
+  {
+   "@id": "urn:ujg:solid-filemanager:copy-error",
+   "@type": "State",
+   "label": "Copying failed: message at the bottom left, the dialog stays open. Some items may already be copied"
+  },
+  {
+   "@id": "urn:ujg:solid-filemanager:copy-done-exit",
+   "@type": "JourneyExit",
+   "label": "Copies are in the target folder; the open folder stays the same"
+  },
+  {
+   "@id": "urn:ujg:solid-filemanager:copy-t6",
+   "@type": "Transition",
+   "label": "All items copied",
+   "from": "urn:ujg:solid-filemanager:copy-working",
+   "to": "urn:ujg:solid-filemanager:copy-done-exit",
+   "tags": [
+    "outcome"
+   ]
+  },
+  {
+   "@id": "urn:ujg:solid-filemanager:copy-meta-error",
+   "@type": "State",
+   "label": "“Error: SFCFetchError 405 ….meta”, dialog still open: seen every time on the Community Solid Server, which refuses the .meta file sent along. The copy is there all the same"
+  },
+  {
+   "@id": "urn:ujg:solid-filemanager:copy-t7",
+   "@type": "Transition",
+   "label": "Server does not accept .meta files (Community Solid Server)",
+   "from": "urn:ujg:solid-filemanager:copy-working",
+   "to": "urn:ujg:solid-filemanager:copy-meta-error",
+   "tags": [
+    "error"
+   ]
+  },
+  {
+   "@id": "urn:ujg:solid-filemanager:copy-t8",
+   "@type": "Transition",
+   "label": "“Cancel”, then Refresh",
+   "from": "urn:ujg:solid-filemanager:copy-meta-error",
+   "to": "urn:ujg:solid-filemanager:copy-cancelled-exit",
+   "tags": [
+    "back"
+   ]
+  },
+  {
+   "@id": "urn:ujg:solid-filemanager:copy-t9",
+   "@type": "Transition",
+   "label": "“Copy”",
+   "from": "urn:ujg:solid-filemanager:copy-picker",
+   "to": "urn:ujg:solid-filemanager:copy-working",
+   "tags": [
+    "primary",
+    "pod-write"
+   ]
+  },
+  {
+   "@id": "urn:ujg:solid-filemanager:copy-t10",
+   "@type": "Transition",
+   "label": "Reading or writing is refused",
+   "from": "urn:ujg:solid-filemanager:copy-working",
+   "to": "urn:ujg:solid-filemanager:copy-error",
+   "tags": [
+    "error"
+   ]
+  },
+  {
+   "@id": "urn:ujg:solid-filemanager:copy-t11",
+   "@type": "Transition",
+   "label": "Choose another folder",
+   "from": "urn:ujg:solid-filemanager:copy-error",
+   "to": "urn:ujg:solid-filemanager:copy-picker"
+  },
+  {
+   "@id": "urn:ujg:solid-filemanager:copy-t12",
+   "@type": "Transition",
+   "label": "“Cancel”",
+   "from": "urn:ujg:solid-filemanager:copy-error",
+   "to": "urn:ujg:solid-filemanager:copy-cancelled-exit",
+   "tags": [
+    "cancel"
+   ]
+  },
+  {
+   "@id": "urn:ujg:solid-filemanager:copy-journey",
+   "@type": "Journey",
+   "label": "Copy items to another folder",
+   "defaultEntryRef": "urn:ujg:solid-filemanager:copy-start-entry",
+   "entryRefs": [
+    "urn:ujg:solid-filemanager:copy-start-entry"
+   ],
+   "stateRefs": [
+    "urn:ujg:solid-filemanager:copy-picker",
+    "urn:ujg:solid-filemanager:copy-picker-error",
+    "urn:ujg:solid-filemanager:copy-working",
+    "urn:ujg:solid-filemanager:copy-error",
+    "urn:ujg:solid-filemanager:copy-meta-error"
+   ],
+   "transitionRefs": [
+    "urn:ujg:solid-filemanager:copy-t1",
+    "urn:ujg:solid-filemanager:copy-t2",
+    "urn:ujg:solid-filemanager:copy-t3",
+    "urn:ujg:solid-filemanager:copy-t4",
+    "urn:ujg:solid-filemanager:copy-t5",
+    "urn:ujg:solid-filemanager:copy-t6",
+    "urn:ujg:solid-filemanager:copy-t7",
+    "urn:ujg:solid-filemanager:copy-t8",
+    "urn:ujg:solid-filemanager:copy-t9",
+    "urn:ujg:solid-filemanager:copy-t10",
+    "urn:ujg:solid-filemanager:copy-t11",
+    "urn:ujg:solid-filemanager:copy-t12"
+   ],
+   "exitRefs": [
+    "urn:ujg:solid-filemanager:copy-cancelled-exit",
+    "urn:ujg:solid-filemanager:copy-done-exit"
+   ]
+  },
+  {
+   "@id": "urn:ujg:solid-filemanager:move-start-entry",
+   "@type": "JourneyEntry",
+   "label": "Context menu → “Move”",
+   "stateRef": "urn:ujg:solid-filemanager:move-picker"
+  },
+  {
+   "@id": "urn:ujg:solid-filemanager:move-picker",
+   "@type": "State",
+   "label": "“Move items to <address>”: the subfolders; a single click opens one. It starts in the open folder, or where it was left when it was used there before. Only folders of the same host, not another pod on another host"
+  },
+  {
+   "@id": "urn:ujg:solid-filemanager:move-picker-error",
+   "@type": "State",
+   "label": "Folder could not be read: the spinner stays and no message appears"
+  },
+  {
+   "@id": "urn:ujg:solid-filemanager:move-cancelled-exit",
+   "@type": "JourneyExit",
+   "label": "Dialog closed"
+  },
+  {
+   "@id": "urn:ujg:solid-filemanager:move-t1",
+   "@type": "Transition",
+   "label": "Click a folder, or “Go back directory”",
+   "from": "urn:ujg:solid-filemanager:move-picker",
+   "to": "urn:ujg:solid-filemanager:move-picker",
+   "tags": [
+    "primary"
+   ]
+  },
+  {
+   "@id": "urn:ujg:solid-filemanager:move-t2",
+   "@type": "Transition",
+   "label": "Reading the folder fails",
+   "from": "urn:ujg:solid-filemanager:move-picker",
+   "to": "urn:ujg:solid-filemanager:move-picker-error",
+   "tags": [
+    "error"
+   ]
+  },
+  {
+   "@id": "urn:ujg:solid-filemanager:move-t3",
+   "@type": "Transition",
+   "label": "“Go back directory”",
+   "from": "urn:ujg:solid-filemanager:move-picker-error",
+   "to": "urn:ujg:solid-filemanager:move-picker",
+   "tags": [
+    "back"
+   ]
+  },
+  {
+   "@id": "urn:ujg:solid-filemanager:move-t4",
+   "@type": "Transition",
+   "label": "“Cancel”",
+   "from": "urn:ujg:solid-filemanager:move-picker-error",
+   "to": "urn:ujg:solid-filemanager:move-cancelled-exit",
+   "tags": [
+    "cancel"
+   ]
+  },
+  {
+   "@id": "urn:ujg:solid-filemanager:move-t5",
+   "@type": "Transition",
+   "label": "“Cancel”, Esc or click outside",
+   "from": "urn:ujg:solid-filemanager:move-picker",
+   "to": "urn:ujg:solid-filemanager:move-cancelled-exit",
+   "tags": [
+    "cancel"
+   ]
+  },
+  {
+   "@id": "urn:ujg:solid-filemanager:move-working",
+   "@type": "State",
+   "label": "Moving means: copy everything, then remove the originals. A file of the same name in the target is replaced. Own access rules (.acl) are not taken along: a public file was private after the move"
+  },
+  {
+   "@id": "urn:ujg:solid-filemanager:move-same-folder",
+   "@type": "State",
+   "label": "Target is the folder the items are already in (where the dialog starts): the app does not stop this. On a server that accepts .meta files the file is DELETED without a message (tested with such an answer); on the Community Solid Server the error about .meta happens to save it"
+  },
+  {
+   "@id": "urn:ujg:solid-filemanager:move-error",
+   "@type": "State",
+   "label": "Moving failed: message at the bottom left, the dialog stays open. Items can exist in both places"
+  },
+  {
+   "@id": "urn:ujg:solid-filemanager:move-done-exit",
+   "@type": "JourneyExit",
+   "label": "Items are in the target folder; the list is read again"
+  },
+  {
+   "@id": "urn:ujg:solid-filemanager:move-t6",
+   "@type": "Transition",
+   "label": "Copied and originals removed",
+   "from": "urn:ujg:solid-filemanager:move-working",
+   "to": "urn:ujg:solid-filemanager:move-done-exit",
+   "tags": [
+    "outcome",
+    "delete"
+   ]
+  },
+  {
+   "@id": "urn:ujg:solid-filemanager:move-t7",
+   "@type": "Transition",
+   "label": "“Move” without choosing another folder",
+   "from": "urn:ujg:solid-filemanager:move-picker",
+   "to": "urn:ujg:solid-filemanager:move-same-folder",
+   "tags": [
+    "error"
+   ]
+  },
+  {
+   "@id": "urn:ujg:solid-filemanager:move-t8",
+   "@type": "Transition",
+   "label": "Runs like any other move",
+   "from": "urn:ujg:solid-filemanager:move-same-folder",
+   "to": "urn:ujg:solid-filemanager:move-working",
+   "tags": [
+    "pod-write"
+   ]
+  },
+  {
+   "@id": "urn:ujg:solid-filemanager:move-meta-error",
+   "@type": "State",
+   "label": "“Error: SFCFetchError 405 ….meta”, dialog still open: seen every time on the Community Solid Server, which refuses the .meta file sent along. The item is now in both folders, the original is not removed"
+  },
+  {
+   "@id": "urn:ujg:solid-filemanager:move-t9",
+   "@type": "Transition",
+   "label": "Server does not accept .meta files (Community Solid Server)",
+   "from": "urn:ujg:solid-filemanager:move-working",
+   "to": "urn:ujg:solid-filemanager:move-meta-error",
+   "tags": [
+    "error"
+   ]
+  },
+  {
+   "@id": "urn:ujg:solid-filemanager:move-t10",
+   "@type": "Transition",
+   "label": "“Cancel”, then Refresh",
+   "from": "urn:ujg:solid-filemanager:move-meta-error",
+   "to": "urn:ujg:solid-filemanager:move-cancelled-exit",
+   "tags": [
+    "back"
+   ]
+  },
+  {
+   "@id": "urn:ujg:solid-filemanager:move-t11",
+   "@type": "Transition",
+   "label": "“Move”",
+   "from": "urn:ujg:solid-filemanager:move-picker",
+   "to": "urn:ujg:solid-filemanager:move-working",
+   "tags": [
+    "primary",
+    "pod-write"
+   ]
+  },
+  {
+   "@id": "urn:ujg:solid-filemanager:move-t12",
+   "@type": "Transition",
+   "label": "Reading or writing is refused",
+   "from": "urn:ujg:solid-filemanager:move-working",
+   "to": "urn:ujg:solid-filemanager:move-error",
+   "tags": [
+    "error"
+   ]
+  },
+  {
+   "@id": "urn:ujg:solid-filemanager:move-t13",
+   "@type": "Transition",
+   "label": "Choose another folder",
+   "from": "urn:ujg:solid-filemanager:move-error",
+   "to": "urn:ujg:solid-filemanager:move-picker"
+  },
+  {
+   "@id": "urn:ujg:solid-filemanager:move-t14",
+   "@type": "Transition",
+   "label": "“Cancel”",
+   "from": "urn:ujg:solid-filemanager:move-error",
+   "to": "urn:ujg:solid-filemanager:move-cancelled-exit",
+   "tags": [
+    "cancel"
+   ]
+  },
+  {
+   "@id": "urn:ujg:solid-filemanager:move-journey",
+   "@type": "Journey",
+   "label": "Move items to another folder",
+   "defaultEntryRef": "urn:ujg:solid-filemanager:move-start-entry",
+   "entryRefs": [
+    "urn:ujg:solid-filemanager:move-start-entry"
+   ],
+   "stateRefs": [
+    "urn:ujg:solid-filemanager:move-picker",
+    "urn:ujg:solid-filemanager:move-picker-error",
+    "urn:ujg:solid-filemanager:move-working",
+    "urn:ujg:solid-filemanager:move-same-folder",
+    "urn:ujg:solid-filemanager:move-error",
+    "urn:ujg:solid-filemanager:move-meta-error"
+   ],
+   "transitionRefs": [
+    "urn:ujg:solid-filemanager:move-t1",
+    "urn:ujg:solid-filemanager:move-t2",
+    "urn:ujg:solid-filemanager:move-t3",
+    "urn:ujg:solid-filemanager:move-t4",
+    "urn:ujg:solid-filemanager:move-t5",
+    "urn:ujg:solid-filemanager:move-t6",
+    "urn:ujg:solid-filemanager:move-t7",
+    "urn:ujg:solid-filemanager:move-t8",
+    "urn:ujg:solid-filemanager:move-t9",
+    "urn:ujg:solid-filemanager:move-t10",
+    "urn:ujg:solid-filemanager:move-t11",
+    "urn:ujg:solid-filemanager:move-t12",
+    "urn:ujg:solid-filemanager:move-t13",
+    "urn:ujg:solid-filemanager:move-t14"
+   ],
+   "exitRefs": [
+    "urn:ujg:solid-filemanager:move-cancelled-exit",
+    "urn:ujg:solid-filemanager:move-done-exit"
+   ]
+  },
+  {
+   "@id": "urn:ujg:solid-filemanager:rename-start-entry",
+   "@type": "JourneyEntry",
+   "label": "Context menu → “Rename”",
+   "stateRef": "urn:ujg:solid-filemanager:rename-dialog"
+  },
+  {
+   "@id": "urn:ujg:solid-filemanager:rename-dialog",
+   "@type": "State",
+   "label": "“Rename”: field “Item name” with the current name as it is in the address (a space shows as %20), “Cancel”, “Save”"
+  },
+  {
+   "@id": "urn:ujg:solid-filemanager:rename-saving",
+   "@type": "State",
+   "label": "Renaming means: copy under the new name, with its access rules, then remove the old one. A file that already has the new name is overwritten without a question"
+  },
+  {
+   "@id": "urn:ujg:solid-filemanager:rename-error",
+   "@type": "State",
+   "label": "Renaming failed: message at the bottom left, the dialog stays open"
+  },
+  {
+   "@id": "urn:ujg:solid-filemanager:rename-done-exit",
+   "@type": "JourneyExit",
+   "label": "Renamed; the list is read again"
+  },
+  {
+   "@id": "urn:ujg:solid-filemanager:rename-cancelled-exit",
+   "@type": "JourneyExit",
+   "label": "Dialog closed"
+  },
+  {
+   "@id": "urn:ujg:solid-filemanager:rename-meta-error",
+   "@type": "State",
+   "label": "“Error: SFCFetchError 405 ….meta”, dialog still open: seen every time on the Community Solid Server. The file now exists under both names, the new one without its own access rules"
+  },
+  {
+   "@id": "urn:ujg:solid-filemanager:rename-t1",
+   "@type": "Transition",
+   "label": "Server does not accept .meta files (Community Solid Server)",
+   "from": "urn:ujg:solid-filemanager:rename-saving",
+   "to": "urn:ujg:solid-filemanager:rename-meta-error",
+   "tags": [
+    "error"
+   ]
+  },
+  {
+   "@id": "urn:ujg:solid-filemanager:rename-t2",
+   "@type": "Transition",
+   "label": "“Cancel”, then Refresh",
+   "from": "urn:ujg:solid-filemanager:rename-meta-error",
+   "to": "urn:ujg:solid-filemanager:rename-cancelled-exit",
+   "tags": [
+    "back"
+   ]
+  },
+  {
+   "@id": "urn:ujg:solid-filemanager:rename-t3",
+   "@type": "Transition",
+   "label": "Change the name, “Save”",
+   "from": "urn:ujg:solid-filemanager:rename-dialog",
+   "to": "urn:ujg:solid-filemanager:rename-saving",
+   "tags": [
+    "primary",
+    "pod-write"
+   ]
+  },
+  {
+   "@id": "urn:ujg:solid-filemanager:rename-t4",
+   "@type": "Transition",
+   "label": "Renamed (its address changes, so old links stop working)",
+   "from": "urn:ujg:solid-filemanager:rename-saving",
+   "to": "urn:ujg:solid-filemanager:rename-done-exit",
+   "tags": [
+    "outcome"
+   ]
+  },
+  {
+   "@id": "urn:ujg:solid-filemanager:rename-t5",
+   "@type": "Transition",
+   "label": "Server refuses",
+   "from": "urn:ujg:solid-filemanager:rename-saving",
+   "to": "urn:ujg:solid-filemanager:rename-error",
+   "tags": [
+    "error"
+   ]
+  },
+  {
+   "@id": "urn:ujg:solid-filemanager:rename-t6",
+   "@type": "Transition",
+   "label": "Try again",
+   "from": "urn:ujg:solid-filemanager:rename-error",
+   "to": "urn:ujg:solid-filemanager:rename-dialog"
+  },
+  {
+   "@id": "urn:ujg:solid-filemanager:rename-t7",
+   "@type": "Transition",
+   "label": "“Cancel”, Esc or click outside",
+   "from": "urn:ujg:solid-filemanager:rename-dialog",
+   "to": "urn:ujg:solid-filemanager:rename-cancelled-exit",
+   "tags": [
+    "cancel"
+   ]
+  },
+  {
+   "@id": "urn:ujg:solid-filemanager:rename-journey",
+   "@type": "Journey",
+   "label": "Rename a file or folder",
+   "defaultEntryRef": "urn:ujg:solid-filemanager:rename-start-entry",
+   "entryRefs": [
+    "urn:ujg:solid-filemanager:rename-start-entry"
+   ],
+   "stateRefs": [
+    "urn:ujg:solid-filemanager:rename-dialog",
+    "urn:ujg:solid-filemanager:rename-saving",
+    "urn:ujg:solid-filemanager:rename-error",
+    "urn:ujg:solid-filemanager:rename-meta-error"
+   ],
+   "transitionRefs": [
+    "urn:ujg:solid-filemanager:rename-t1",
+    "urn:ujg:solid-filemanager:rename-t2",
+    "urn:ujg:solid-filemanager:rename-t3",
+    "urn:ujg:solid-filemanager:rename-t4",
+    "urn:ujg:solid-filemanager:rename-t5",
+    "urn:ujg:solid-filemanager:rename-t6",
+    "urn:ujg:solid-filemanager:rename-t7"
+   ],
+   "exitRefs": [
+    "urn:ujg:solid-filemanager:rename-done-exit",
+    "urn:ujg:solid-filemanager:rename-cancelled-exit"
+   ]
+  },
+  {
+   "@id": "urn:ujg:solid-filemanager:remove-start-entry",
+   "@type": "JourneyEntry",
+   "label": "Context menu → “Remove”",
+   "stateRef": "urn:ujg:solid-filemanager:remove-removing"
+  },
+  {
+   "@id": "urn:ujg:solid-filemanager:remove-removing",
+   "@type": "State",
+   "label": "Removed at once: no question, no trash, no undo. Folders are meant to go with everything in them"
+  },
+  {
+   "@id": "urn:ujg:solid-filemanager:remove-error",
+   "@type": "State",
+   "label": "Something was refused: message at the bottom left. Other items may be gone already; the list is not read again"
+  },
+  {
+   "@id": "urn:ujg:solid-filemanager:remove-silent",
+   "@type": "State",
+   "label": "The server answers 404: this counts as removed, no message appears and the item is still there. On the Community Solid Server this happens with every folder, so folders cannot be removed there"
+  },
+  {
+   "@id": "urn:ujg:solid-filemanager:remove-done-exit",
+   "@type": "JourneyExit",
+   "label": "Items are gone; the list is read again"
+  },
+  {
+   "@id": "urn:ujg:solid-filemanager:remove-back-exit",
+   "@type": "JourneyExit",
+   "label": "Back in the folder view after an error"
+  },
+  {
+   "@id": "urn:ujg:solid-filemanager:remove-t1",
+   "@type": "Transition",
+   "label": "Server removed them",
+   "from": "urn:ujg:solid-filemanager:remove-removing",
+   "to": "urn:ujg:solid-filemanager:remove-done-exit",
+   "tags": [
+    "primary",
+    "outcome",
+    "delete",
+    "pod-write"
+   ]
+  },
+  {
+   "@id": "urn:ujg:solid-filemanager:remove-t2",
+   "@type": "Transition",
+   "label": "No permission or no connection",
+   "from": "urn:ujg:solid-filemanager:remove-removing",
+   "to": "urn:ujg:solid-filemanager:remove-error",
+   "tags": [
+    "error"
+   ]
+  },
+  {
+   "@id": "urn:ujg:solid-filemanager:remove-t3",
+   "@type": "Transition",
+   "label": "404 for an item, as for every folder on the Community Solid Server",
+   "from": "urn:ujg:solid-filemanager:remove-removing",
+   "to": "urn:ujg:solid-filemanager:remove-silent",
+   "tags": [
+    "error"
+   ]
+  },
+  {
+   "@id": "urn:ujg:solid-filemanager:remove-t4",
+   "@type": "Transition",
+   "label": "List is read again and shows what is really there",
+   "from": "urn:ujg:solid-filemanager:remove-silent",
+   "to": "urn:ujg:solid-filemanager:remove-done-exit"
+  },
+  {
+   "@id": "urn:ujg:solid-filemanager:remove-t5",
+   "@type": "Transition",
+   "label": "Close the message, then Refresh",
+   "from": "urn:ujg:solid-filemanager:remove-error",
+   "to": "urn:ujg:solid-filemanager:remove-back-exit",
+   "tags": [
+    "back"
+   ]
+  },
+  {
+   "@id": "urn:ujg:solid-filemanager:remove-journey",
+   "@type": "Journey",
+   "label": "Remove files and folders",
+   "defaultEntryRef": "urn:ujg:solid-filemanager:remove-start-entry",
+   "entryRefs": [
+    "urn:ujg:solid-filemanager:remove-start-entry"
+   ],
+   "stateRefs": [
+    "urn:ujg:solid-filemanager:remove-removing",
+    "urn:ujg:solid-filemanager:remove-error",
+    "urn:ujg:solid-filemanager:remove-silent"
+   ],
+   "transitionRefs": [
+    "urn:ujg:solid-filemanager:remove-t1",
+    "urn:ujg:solid-filemanager:remove-t2",
+    "urn:ujg:solid-filemanager:remove-t3",
+    "urn:ujg:solid-filemanager:remove-t4",
+    "urn:ujg:solid-filemanager:remove-t5"
+   ],
+   "exitRefs": [
+    "urn:ujg:solid-filemanager:remove-done-exit",
+    "urn:ujg:solid-filemanager:remove-back-exit"
+   ]
+  },
+  {
+   "@id": "urn:ujg:solid-filemanager:zip-start-entry",
+   "@type": "JourneyEntry",
+   "label": "“Zip here” on a folder or several items",
+   "stateRef": "urn:ujg:solid-filemanager:zip-zipping"
+  },
+  {
+   "@id": "urn:ujg:solid-filemanager:zip-zipping",
+   "@type": "State",
+   "label": "Contents are read and zipped in the browser, then uploaded into the open folder"
+  },
+  {
+   "@id": "urn:ujg:solid-filemanager:zip-only-one",
+   "@type": "State",
+   "label": "“Error: Please select exactly one item when zipping with ACL/Meta enabled.”"
+  },
+  {
+   "@id": "urn:ujg:solid-filemanager:zip-error",
+   "@type": "State",
+   "label": "Reading or uploading failed: message at the bottom left"
+  },
+  {
+   "@id": "urn:ujg:solid-filemanager:zip-done-exit",
+   "@type": "JourneyExit",
+   "label": "<folder>.zip or Archive.zip is in the folder (an existing one is replaced without a question)"
+  },
+  {
+   "@id": "urn:ujg:solid-filemanager:zip-back-exit",
+   "@type": "JourneyExit",
+   "label": "No zip made"
+  },
+  {
+   "@id": "urn:ujg:solid-filemanager:zip-t1",
+   "@type": "Transition",
+   "label": "Zip stored",
+   "from": "urn:ujg:solid-filemanager:zip-zipping",
+   "to": "urn:ujg:solid-filemanager:zip-done-exit",
+   "tags": [
+    "primary",
+    "outcome",
+    "pod-write"
+   ]
+  },
+  {
+   "@id": "urn:ujg:solid-filemanager:zip-t2",
+   "@type": "Transition",
+   "label": "Several items while a setting for .acl or .meta is on",
+   "from": "urn:ujg:solid-filemanager:zip-zipping",
+   "to": "urn:ujg:solid-filemanager:zip-only-one",
+   "tags": [
+    "error"
+   ]
+  },
+  {
+   "@id": "urn:ujg:solid-filemanager:zip-t3",
+   "@type": "Transition",
+   "label": "One step fails",
+   "from": "urn:ujg:solid-filemanager:zip-zipping",
+   "to": "urn:ujg:solid-filemanager:zip-error",
+   "tags": [
+    "error"
+   ]
+  },
+  {
+   "@id": "urn:ujg:solid-filemanager:zip-t4",
+   "@type": "Transition",
+   "label": "Close the message; zip one folder or change the settings",
+   "from": "urn:ujg:solid-filemanager:zip-only-one",
+   "to": "urn:ujg:solid-filemanager:zip-back-exit",
+   "tags": [
+    "back"
+   ]
+  },
+  {
+   "@id": "urn:ujg:solid-filemanager:zip-t5",
+   "@type": "Transition",
+   "label": "Close the message",
+   "from": "urn:ujg:solid-filemanager:zip-error",
+   "to": "urn:ujg:solid-filemanager:zip-back-exit",
+   "tags": [
+    "back"
+   ]
+  },
+  {
+   "@id": "urn:ujg:solid-filemanager:zip-journey",
+   "@type": "Journey",
+   "label": "Zip in the pod",
+   "defaultEntryRef": "urn:ujg:solid-filemanager:zip-start-entry",
+   "entryRefs": [
+    "urn:ujg:solid-filemanager:zip-start-entry"
+   ],
+   "stateRefs": [
+    "urn:ujg:solid-filemanager:zip-zipping",
+    "urn:ujg:solid-filemanager:zip-only-one",
+    "urn:ujg:solid-filemanager:zip-error"
+   ],
+   "transitionRefs": [
+    "urn:ujg:solid-filemanager:zip-t1",
+    "urn:ujg:solid-filemanager:zip-t2",
+    "urn:ujg:solid-filemanager:zip-t3",
+    "urn:ujg:solid-filemanager:zip-t4",
+    "urn:ujg:solid-filemanager:zip-t5"
+   ],
+   "exitRefs": [
+    "urn:ujg:solid-filemanager:zip-done-exit",
+    "urn:ujg:solid-filemanager:zip-back-exit"
+   ]
+  },
+  {
+   "@id": "urn:ujg:solid-filemanager:extract-start-entry",
+   "@type": "JourneyEntry",
+   "label": "“Extract here” on a .zip",
+   "stateRef": "urn:ujg:solid-filemanager:extract-check"
+  },
+  {
+   "@id": "urn:ujg:solid-filemanager:extract-check",
+   "@type": "State",
+   "label": "Starts at once, into the open folder and not into a new one; the settings decide about .acl and .meta files"
+  },
+  {
+   "@id": "urn:ujg:solid-filemanager:extract-plain",
+   "@type": "State",
+   "label": "Normal case: files and folders are written, files of the same name replaced; .acl and .meta files in the zip are ignored"
+  },
+  {
+   "@id": "urn:ujg:solid-filemanager:extract-with-rules",
+   "@type": "State",
+   "label": "Setting for .acl or .meta on: the files of the enabled kind in the zip are written too. A prepared .acl can make a file public or give a person access. Together with uploading a hand-made .acl file this is the only way the app touches access rules: they come from an earlier zip or are written by hand, and only for WAC (.acl); the code has nothing for ACP (.acr)"
+  },
+  {
+   "@id": "urn:ujg:solid-filemanager:extract-error",
+   "@type": "State",
+   "label": "Extracting failed: message at the bottom left (with the setting on: “Error: Could not extract all files: …”). Part of the files may be there"
+  },
+  {
+   "@id": "urn:ujg:solid-filemanager:extract-skipped",
+   "@type": "State",
+   "label": "A zip without entries of its own for folders: the files inside those folders are left out, and no message says so"
+  },
+  {
+   "@id": "urn:ujg:solid-filemanager:extract-t1",
+   "@type": "Transition",
+   "label": "Zip has no folder entries",
+   "from": "urn:ujg:solid-filemanager:extract-plain",
+   "to": "urn:ujg:solid-filemanager:extract-skipped",
+   "tags": [
+    "error"
+   ]
+  },
+  {
+   "@id": "urn:ujg:solid-filemanager:extract-t2",
+   "@type": "Transition",
+   "label": "List is read again without the missing files",
+   "from": "urn:ujg:solid-filemanager:extract-skipped",
+   "to": "urn:ujg:solid-filemanager:extract-done-exit"
+  },
+  {
+   "@id": "urn:ujg:solid-filemanager:extract-done-exit",
+   "@type": "JourneyExit",
+   "label": "Contents are in the open folder; the list is read again"
+  },
+  {
+   "@id": "urn:ujg:solid-filemanager:extract-back-exit",
+   "@type": "JourneyExit",
+   "label": "Back in the folder view after an error"
+  },
+  {
+   "@id": "urn:ujg:solid-filemanager:extract-t3",
+   "@type": "Transition",
+   "label": "Both settings off (default)",
+   "from": "urn:ujg:solid-filemanager:extract-check",
+   "to": "urn:ujg:solid-filemanager:extract-plain",
+   "tags": [
+    "primary"
+   ]
+  },
+  {
+   "@id": "urn:ujg:solid-filemanager:extract-t4",
+   "@type": "Transition",
+   "label": "A setting is on",
+   "from": "urn:ujg:solid-filemanager:extract-check",
+   "to": "urn:ujg:solid-filemanager:extract-with-rules"
+  },
+  {
+   "@id": "urn:ujg:solid-filemanager:extract-t5",
+   "@type": "Transition",
+   "label": "All written",
+   "from": "urn:ujg:solid-filemanager:extract-plain",
+   "to": "urn:ujg:solid-filemanager:extract-done-exit",
+   "tags": [
+    "primary",
+    "outcome",
+    "pod-write"
+   ]
+  },
+  {
+   "@id": "urn:ujg:solid-filemanager:extract-t6",
+   "@type": "Transition",
+   "label": "All written, with the enabled .acl or .meta files",
+   "from": "urn:ujg:solid-filemanager:extract-with-rules",
+   "to": "urn:ujg:solid-filemanager:extract-done-exit",
+   "tags": [
+    "pod-write"
+   ]
+  },
+  {
+   "@id": "urn:ujg:solid-filemanager:extract-t7",
+   "@type": "Transition",
+   "label": "Zip damaged, or writing refused",
+   "from": "urn:ujg:solid-filemanager:extract-plain",
+   "to": "urn:ujg:solid-filemanager:extract-error",
+   "tags": [
+    "error"
+   ]
+  },
+  {
+   "@id": "urn:ujg:solid-filemanager:extract-t8",
+   "@type": "Transition",
+   "label": "Zip damaged, or writing refused",
+   "from": "urn:ujg:solid-filemanager:extract-with-rules",
+   "to": "urn:ujg:solid-filemanager:extract-error",
+   "tags": [
+    "error"
+   ]
+  },
+  {
+   "@id": "urn:ujg:solid-filemanager:extract-t9",
+   "@type": "Transition",
+   "label": "Close the message, then Refresh",
+   "from": "urn:ujg:solid-filemanager:extract-error",
+   "to": "urn:ujg:solid-filemanager:extract-back-exit",
+   "tags": [
+    "back"
+   ]
+  },
+  {
+   "@id": "urn:ujg:solid-filemanager:extract-journey",
+   "@type": "Journey",
+   "label": "Extract a zip in the pod",
+   "defaultEntryRef": "urn:ujg:solid-filemanager:extract-start-entry",
+   "entryRefs": [
+    "urn:ujg:solid-filemanager:extract-start-entry"
+   ],
+   "stateRefs": [
+    "urn:ujg:solid-filemanager:extract-check",
+    "urn:ujg:solid-filemanager:extract-plain",
+    "urn:ujg:solid-filemanager:extract-with-rules",
+    "urn:ujg:solid-filemanager:extract-error",
+    "urn:ujg:solid-filemanager:extract-skipped"
+   ],
+   "transitionRefs": [
+    "urn:ujg:solid-filemanager:extract-t1",
+    "urn:ujg:solid-filemanager:extract-t2",
+    "urn:ujg:solid-filemanager:extract-t3",
+    "urn:ujg:solid-filemanager:extract-t4",
+    "urn:ujg:solid-filemanager:extract-t5",
+    "urn:ujg:solid-filemanager:extract-t6",
+    "urn:ujg:solid-filemanager:extract-t7",
+    "urn:ujg:solid-filemanager:extract-t8",
+    "urn:ujg:solid-filemanager:extract-t9"
+   ],
+   "exitRefs": [
+    "urn:ujg:solid-filemanager:extract-done-exit",
+    "urn:ujg:solid-filemanager:extract-back-exit"
+   ]
+  },
+  {
+   "@id": "urn:ujg:solid-filemanager:settings-start-entry",
+   "@type": "JourneyEntry",
+   "label": "⋮ → “Settings”",
+   "stateRef": "urn:ujg:solid-filemanager:settings-dialog"
+  },
+  {
+   "@id": "urn:ujg:solid-filemanager:settings-dialog",
+   "@type": "State",
+   "label": "Two switches, both off at first: “Should zipping/extracting include .acl files?” and “Should zipping/extracting include .meta files?”. Kept in this browser, not in the pod"
+  },
+  {
+   "@id": "urn:ujg:solid-filemanager:settings-on",
+   "@type": "State",
+   "label": "A switch is on: applies at once to zipping, zip downloads and extracting. With .acl on, access rules travel in the zip and are written when it is extracted"
+  },
+  {
+   "@id": "urn:ujg:solid-filemanager:settings-closed-exit",
+   "@type": "JourneyExit",
+   "label": "Settings closed"
+  },
+  {
+   "@id": "urn:ujg:solid-filemanager:settings-t1",
+   "@type": "Transition",
+   "label": "Flip a switch",
+   "from": "urn:ujg:solid-filemanager:settings-dialog",
+   "to": "urn:ujg:solid-filemanager:settings-on",
+   "tags": [
+    "primary"
+   ]
+  },
+  {
+   "@id": "urn:ujg:solid-filemanager:settings-t2",
+   "@type": "Transition",
+   "label": "Flip it back",
+   "from": "urn:ujg:solid-filemanager:settings-on",
+   "to": "urn:ujg:solid-filemanager:settings-dialog"
+  },
+  {
+   "@id": "urn:ujg:solid-filemanager:settings-t3",
+   "@type": "Transition",
+   "label": "“Close”",
+   "from": "urn:ujg:solid-filemanager:settings-on",
+   "to": "urn:ujg:solid-filemanager:settings-closed-exit",
+   "tags": [
+    "back"
+   ]
+  },
+  {
+   "@id": "urn:ujg:solid-filemanager:settings-t4",
+   "@type": "Transition",
+   "label": "“Close”",
+   "from": "urn:ujg:solid-filemanager:settings-dialog",
+   "to": "urn:ujg:solid-filemanager:settings-closed-exit",
+   "tags": [
+    "back"
+   ]
+  },
+  {
+   "@id": "urn:ujg:solid-filemanager:settings-journey",
+   "@type": "Journey",
+   "label": "Settings",
+   "defaultEntryRef": "urn:ujg:solid-filemanager:settings-start-entry",
+   "entryRefs": [
+    "urn:ujg:solid-filemanager:settings-start-entry"
+   ],
+   "stateRefs": [
+    "urn:ujg:solid-filemanager:settings-dialog",
+    "urn:ujg:solid-filemanager:settings-on"
+   ],
+   "transitionRefs": [
+    "urn:ujg:solid-filemanager:settings-t1",
+    "urn:ujg:solid-filemanager:settings-t2",
+    "urn:ujg:solid-filemanager:settings-t3",
+    "urn:ujg:solid-filemanager:settings-t4"
+   ],
+   "exitRefs": [
+    "urn:ujg:solid-filemanager:settings-closed-exit"
+   ]
+  },
+  {
+   "@id": "urn:ujg:solid-filemanager:app-starting-surface",
+   "@type": "Surface",
+   "graphNodeRef": "urn:ujg:solid-filemanager:app-starting"
+  },
+  {
+   "@id": "urn:ujg:solid-filemanager:app-no-location-surface",
+   "@type": "Surface",
+   "graphNodeRef": "urn:ujg:solid-filemanager:app-no-location"
+  },
+  {
+   "@id": "urn:ujg:solid-filemanager:app-loading-surface",
+   "@type": "Surface",
+   "graphNodeRef": "urn:ujg:solid-filemanager:app-loading"
+  },
+  {
+   "@id": "urn:ujg:solid-filemanager:app-list-surface",
+   "@type": "Surface",
+   "graphNodeRef": "urn:ujg:solid-filemanager:app-list"
+  },
+  {
+   "@id": "urn:ujg:solid-filemanager:app-empty-surface",
+   "@type": "Surface",
+   "graphNodeRef": "urn:ujg:solid-filemanager:app-empty"
+  },
+  {
+   "@id": "urn:ujg:solid-filemanager:app-load-error-surface",
+   "@type": "Surface",
+   "graphNodeRef": "urn:ujg:solid-filemanager:app-load-error"
+  },
+  {
+   "@id": "urn:ujg:solid-filemanager:app-filtered-surface",
+   "@type": "Surface",
+   "graphNodeRef": "urn:ujg:solid-filemanager:app-filtered"
+  },
+  {
+   "@id": "urn:ujg:solid-filemanager:app-filter-crash-surface",
+   "@type": "Surface",
+   "graphNodeRef": "urn:ujg:solid-filemanager:app-filter-crash"
+  },
+  {
+   "@id": "urn:ujg:solid-filemanager:app-selected-surface",
+   "@type": "Surface",
+   "graphNodeRef": "urn:ujg:solid-filemanager:app-selected"
+  },
+  {
+   "@id": "urn:ujg:solid-filemanager:app-range-error-surface",
+   "@type": "Surface",
+   "graphNodeRef": "urn:ujg:solid-filemanager:app-range-error"
+  },
+  {
+   "@id": "urn:ujg:solid-filemanager:app-more-surface",
+   "@type": "Surface",
+   "graphNodeRef": "urn:ujg:solid-filemanager:app-more"
+  },
+  {
+   "@id": "urn:ujg:solid-filemanager:location-out-surface",
+   "@type": "Surface",
+   "graphNodeRef": "urn:ujg:solid-filemanager:location-out"
+  },
+  {
+   "@id": "urn:ujg:solid-filemanager:location-in-surface",
+   "@type": "Surface",
+   "graphNodeRef": "urn:ujg:solid-filemanager:location-in"
+  },
+  {
+   "@id": "urn:ujg:solid-filemanager:location-typed-surface",
+   "@type": "Surface",
+   "graphNodeRef": "urn:ujg:solid-filemanager:location-typed"
+  },
+  {
+   "@id": "urn:ujg:solid-filemanager:location-missing-surface",
+   "@type": "Surface",
+   "graphNodeRef": "urn:ujg:solid-filemanager:location-missing"
+  },
+  {
+   "@id": "urn:ujg:solid-filemanager:location-invalid-surface",
+   "@type": "Surface",
+   "graphNodeRef": "urn:ujg:solid-filemanager:location-invalid"
+  },
+  {
+   "@id": "urn:ujg:solid-filemanager:location-logging-out-surface",
+   "@type": "Surface",
+   "graphNodeRef": "urn:ujg:solid-filemanager:location-logging-out"
+  },
+  {
+   "@id": "urn:ujg:solid-filemanager:location-logout-error-surface",
+   "@type": "Surface",
+   "graphNodeRef": "urn:ujg:solid-filemanager:location-logout-error"
+  },
+  {
+   "@id": "urn:ujg:solid-filemanager:signin-provider-surface",
+   "@type": "Surface",
+   "graphNodeRef": "urn:ujg:solid-filemanager:signin-provider"
+  },
+  {
+   "@id": "urn:ujg:solid-filemanager:signin-connecting-surface",
+   "@type": "Surface",
+   "graphNodeRef": "urn:ujg:solid-filemanager:signin-connecting"
+  },
+  {
+   "@id": "urn:ujg:solid-filemanager:signin-stuck-surface",
+   "@type": "Surface",
+   "graphNodeRef": "urn:ujg:solid-filemanager:signin-stuck"
+  },
+  {
+   "@id": "urn:ujg:solid-filemanager:signin-idp-surface",
+   "@type": "Surface",
+   "graphNodeRef": "urn:ujg:solid-filemanager:signin-idp"
+  },
+  {
+   "@id": "urn:ujg:solid-filemanager:signin-return-surface",
+   "@type": "Surface",
+   "graphNodeRef": "urn:ujg:solid-filemanager:signin-return"
+  },
+  {
+   "@id": "urn:ujg:solid-filemanager:signin-return-error-surface",
+   "@type": "Surface",
+   "graphNodeRef": "urn:ujg:solid-filemanager:signin-return-error"
+  },
+  {
+   "@id": "urn:ujg:solid-filemanager:received-prefilled-surface",
+   "@type": "Surface",
+   "graphNodeRef": "urn:ujg:solid-filemanager:received-prefilled"
+  },
+  {
+   "@id": "urn:ujg:solid-filemanager:received-ready-surface",
+   "@type": "Surface",
+   "graphNodeRef": "urn:ujg:solid-filemanager:received-ready"
+  },
+  {
+   "@id": "urn:ujg:solid-filemanager:received-cut-surface",
+   "@type": "Surface",
+   "graphNodeRef": "urn:ujg:solid-filemanager:received-cut"
+  },
+  {
+   "@id": "urn:ujg:solid-filemanager:received-shown-surface",
+   "@type": "Surface",
+   "graphNodeRef": "urn:ujg:solid-filemanager:received-shown"
+  },
+  {
+   "@id": "urn:ujg:solid-filemanager:received-refused-surface",
+   "@type": "Surface",
+   "graphNodeRef": "urn:ujg:solid-filemanager:received-refused"
+  },
+  {
+   "@id": "urn:ujg:solid-filemanager:actions-file-menu-surface",
+   "@type": "Surface",
+   "graphNodeRef": "urn:ujg:solid-filemanager:actions-file-menu"
+  },
+  {
+   "@id": "urn:ujg:solid-filemanager:actions-folder-menu-surface",
+   "@type": "Surface",
+   "graphNodeRef": "urn:ujg:solid-filemanager:actions-folder-menu"
+  },
+  {
+   "@id": "urn:ujg:solid-filemanager:actions-multi-menu-surface",
+   "@type": "Surface",
+   "graphNodeRef": "urn:ujg:solid-filemanager:actions-multi-menu"
+  },
+  {
+   "@id": "urn:ujg:solid-filemanager:actions-new-tab-surface",
+   "@type": "Surface",
+   "graphNodeRef": "urn:ujg:solid-filemanager:actions-new-tab"
+  },
+  {
+   "@id": "urn:ujg:solid-filemanager:upload-dialog-surface",
+   "@type": "Surface",
+   "graphNodeRef": "urn:ujg:solid-filemanager:upload-dialog"
+  },
+  {
+   "@id": "urn:ujg:solid-filemanager:upload-chosen-surface",
+   "@type": "Surface",
+   "graphNodeRef": "urn:ujg:solid-filemanager:upload-chosen"
+  },
+  {
+   "@id": "urn:ujg:solid-filemanager:upload-uploading-surface",
+   "@type": "Surface",
+   "graphNodeRef": "urn:ujg:solid-filemanager:upload-uploading"
+  },
+  {
+   "@id": "urn:ujg:solid-filemanager:upload-error-surface",
+   "@type": "Surface",
+   "graphNodeRef": "urn:ujg:solid-filemanager:upload-error"
+  },
+  {
+   "@id": "urn:ujg:solid-filemanager:upload-wrong-name-surface",
+   "@type": "Surface",
+   "graphNodeRef": "urn:ujg:solid-filemanager:upload-wrong-name"
+  },
+  {
+   "@id": "urn:ujg:solid-filemanager:create-folder-dialog-surface",
+   "@type": "Surface",
+   "graphNodeRef": "urn:ujg:solid-filemanager:create-folder-dialog"
+  },
+  {
+   "@id": "urn:ujg:solid-filemanager:create-folder-saving-surface",
+   "@type": "Surface",
+   "graphNodeRef": "urn:ujg:solid-filemanager:create-folder-saving"
+  },
+  {
+   "@id": "urn:ujg:solid-filemanager:create-folder-invalid-surface",
+   "@type": "Surface",
+   "graphNodeRef": "urn:ujg:solid-filemanager:create-folder-invalid"
+  },
+  {
+   "@id": "urn:ujg:solid-filemanager:create-folder-error-surface",
+   "@type": "Surface",
+   "graphNodeRef": "urn:ujg:solid-filemanager:create-folder-error"
+  },
+  {
+   "@id": "urn:ujg:solid-filemanager:create-file-dialog-surface",
+   "@type": "Surface",
+   "graphNodeRef": "urn:ujg:solid-filemanager:create-file-dialog"
+  },
+  {
+   "@id": "urn:ujg:solid-filemanager:create-file-creating-surface",
+   "@type": "Surface",
+   "graphNodeRef": "urn:ujg:solid-filemanager:create-file-creating"
+  },
+  {
+   "@id": "urn:ujg:solid-filemanager:create-file-error-surface",
+   "@type": "Surface",
+   "graphNodeRef": "urn:ujg:solid-filemanager:create-file-error"
+  },
+  {
+   "@id": "urn:ujg:solid-filemanager:create-file-not-found-surface",
+   "@type": "Surface",
+   "graphNodeRef": "urn:ujg:solid-filemanager:create-file-not-found"
+  },
+  {
+   "@id": "urn:ujg:solid-filemanager:edit-loading-surface",
+   "@type": "Surface",
+   "graphNodeRef": "urn:ujg:solid-filemanager:edit-loading"
+  },
+  {
+   "@id": "urn:ujg:solid-filemanager:edit-load-error-surface",
+   "@type": "Surface",
+   "graphNodeRef": "urn:ujg:solid-filemanager:edit-load-error"
+  },
+  {
+   "@id": "urn:ujg:solid-filemanager:edit-editor-surface",
+   "@type": "Surface",
+   "graphNodeRef": "urn:ujg:solid-filemanager:edit-editor"
+  },
+  {
+   "@id": "urn:ujg:solid-filemanager:edit-saving-surface",
+   "@type": "Surface",
+   "graphNodeRef": "urn:ujg:solid-filemanager:edit-saving"
+  },
+  {
+   "@id": "urn:ujg:solid-filemanager:edit-save-error-surface",
+   "@type": "Surface",
+   "graphNodeRef": "urn:ujg:solid-filemanager:edit-save-error"
+  },
+  {
+   "@id": "urn:ujg:solid-filemanager:preview-image-loading-surface",
+   "@type": "Surface",
+   "graphNodeRef": "urn:ujg:solid-filemanager:preview-image-loading"
+  },
+  {
+   "@id": "urn:ujg:solid-filemanager:preview-image-surface",
+   "@type": "Surface",
+   "graphNodeRef": "urn:ujg:solid-filemanager:preview-image"
+  },
+  {
+   "@id": "urn:ujg:solid-filemanager:preview-image-error-surface",
+   "@type": "Surface",
+   "graphNodeRef": "urn:ujg:solid-filemanager:preview-image-error"
+  },
+  {
+   "@id": "urn:ujg:solid-filemanager:preview-media-surface",
+   "@type": "Surface",
+   "graphNodeRef": "urn:ujg:solid-filemanager:preview-media"
+  },
+  {
+   "@id": "urn:ujg:solid-filemanager:preview-media-error-surface",
+   "@type": "Surface",
+   "graphNodeRef": "urn:ujg:solid-filemanager:preview-media-error"
+  },
+  {
+   "@id": "urn:ujg:solid-filemanager:download-file-surface",
+   "@type": "Surface",
+   "graphNodeRef": "urn:ujg:solid-filemanager:download-file"
+  },
+  {
+   "@id": "urn:ujg:solid-filemanager:download-zip-surface",
+   "@type": "Surface",
+   "graphNodeRef": "urn:ujg:solid-filemanager:download-zip"
+  },
+  {
+   "@id": "urn:ujg:solid-filemanager:download-only-one-surface",
+   "@type": "Surface",
+   "graphNodeRef": "urn:ujg:solid-filemanager:download-only-one"
+  },
+  {
+   "@id": "urn:ujg:solid-filemanager:download-error-surface",
+   "@type": "Surface",
+   "graphNodeRef": "urn:ujg:solid-filemanager:download-error"
+  },
+  {
+   "@id": "urn:ujg:solid-filemanager:copy-picker-surface",
+   "@type": "Surface",
+   "graphNodeRef": "urn:ujg:solid-filemanager:copy-picker"
+  },
+  {
+   "@id": "urn:ujg:solid-filemanager:copy-picker-error-surface",
+   "@type": "Surface",
+   "graphNodeRef": "urn:ujg:solid-filemanager:copy-picker-error"
+  },
+  {
+   "@id": "urn:ujg:solid-filemanager:copy-working-surface",
+   "@type": "Surface",
+   "graphNodeRef": "urn:ujg:solid-filemanager:copy-working"
+  },
+  {
+   "@id": "urn:ujg:solid-filemanager:copy-error-surface",
+   "@type": "Surface",
+   "graphNodeRef": "urn:ujg:solid-filemanager:copy-error"
+  },
+  {
+   "@id": "urn:ujg:solid-filemanager:copy-meta-error-surface",
+   "@type": "Surface",
+   "graphNodeRef": "urn:ujg:solid-filemanager:copy-meta-error"
+  },
+  {
+   "@id": "urn:ujg:solid-filemanager:move-picker-surface",
+   "@type": "Surface",
+   "graphNodeRef": "urn:ujg:solid-filemanager:move-picker"
+  },
+  {
+   "@id": "urn:ujg:solid-filemanager:move-picker-error-surface",
+   "@type": "Surface",
+   "graphNodeRef": "urn:ujg:solid-filemanager:move-picker-error"
+  },
+  {
+   "@id": "urn:ujg:solid-filemanager:move-working-surface",
+   "@type": "Surface",
+   "graphNodeRef": "urn:ujg:solid-filemanager:move-working"
+  },
+  {
+   "@id": "urn:ujg:solid-filemanager:move-same-folder-surface",
+   "@type": "Surface",
+   "graphNodeRef": "urn:ujg:solid-filemanager:move-same-folder"
+  },
+  {
+   "@id": "urn:ujg:solid-filemanager:move-error-surface",
+   "@type": "Surface",
+   "graphNodeRef": "urn:ujg:solid-filemanager:move-error"
+  },
+  {
+   "@id": "urn:ujg:solid-filemanager:move-meta-error-surface",
+   "@type": "Surface",
+   "graphNodeRef": "urn:ujg:solid-filemanager:move-meta-error"
+  },
+  {
+   "@id": "urn:ujg:solid-filemanager:rename-dialog-surface",
+   "@type": "Surface",
+   "graphNodeRef": "urn:ujg:solid-filemanager:rename-dialog"
+  },
+  {
+   "@id": "urn:ujg:solid-filemanager:rename-saving-surface",
+   "@type": "Surface",
+   "graphNodeRef": "urn:ujg:solid-filemanager:rename-saving"
+  },
+  {
+   "@id": "urn:ujg:solid-filemanager:rename-error-surface",
+   "@type": "Surface",
+   "graphNodeRef": "urn:ujg:solid-filemanager:rename-error"
+  },
+  {
+   "@id": "urn:ujg:solid-filemanager:rename-meta-error-surface",
+   "@type": "Surface",
+   "graphNodeRef": "urn:ujg:solid-filemanager:rename-meta-error"
+  },
+  {
+   "@id": "urn:ujg:solid-filemanager:remove-removing-surface",
+   "@type": "Surface",
+   "graphNodeRef": "urn:ujg:solid-filemanager:remove-removing"
+  },
+  {
+   "@id": "urn:ujg:solid-filemanager:remove-error-surface",
+   "@type": "Surface",
+   "graphNodeRef": "urn:ujg:solid-filemanager:remove-error"
+  },
+  {
+   "@id": "urn:ujg:solid-filemanager:remove-silent-surface",
+   "@type": "Surface",
+   "graphNodeRef": "urn:ujg:solid-filemanager:remove-silent"
+  },
+  {
+   "@id": "urn:ujg:solid-filemanager:zip-zipping-surface",
+   "@type": "Surface",
+   "graphNodeRef": "urn:ujg:solid-filemanager:zip-zipping"
+  },
+  {
+   "@id": "urn:ujg:solid-filemanager:zip-only-one-surface",
+   "@type": "Surface",
+   "graphNodeRef": "urn:ujg:solid-filemanager:zip-only-one"
+  },
+  {
+   "@id": "urn:ujg:solid-filemanager:zip-error-surface",
+   "@type": "Surface",
+   "graphNodeRef": "urn:ujg:solid-filemanager:zip-error"
+  },
+  {
+   "@id": "urn:ujg:solid-filemanager:extract-check-surface",
+   "@type": "Surface",
+   "graphNodeRef": "urn:ujg:solid-filemanager:extract-check"
+  },
+  {
+   "@id": "urn:ujg:solid-filemanager:extract-plain-surface",
+   "@type": "Surface",
+   "graphNodeRef": "urn:ujg:solid-filemanager:extract-plain"
+  },
+  {
+   "@id": "urn:ujg:solid-filemanager:extract-with-rules-surface",
+   "@type": "Surface",
+   "graphNodeRef": "urn:ujg:solid-filemanager:extract-with-rules"
+  },
+  {
+   "@id": "urn:ujg:solid-filemanager:extract-error-surface",
+   "@type": "Surface",
+   "graphNodeRef": "urn:ujg:solid-filemanager:extract-error"
+  },
+  {
+   "@id": "urn:ujg:solid-filemanager:extract-skipped-surface",
+   "@type": "Surface",
+   "graphNodeRef": "urn:ujg:solid-filemanager:extract-skipped"
+  },
+  {
+   "@id": "urn:ujg:solid-filemanager:settings-dialog-surface",
+   "@type": "Surface",
+   "graphNodeRef": "urn:ujg:solid-filemanager:settings-dialog"
+  },
+  {
+   "@id": "urn:ujg:solid-filemanager:settings-on-surface",
+   "@type": "Surface",
+   "graphNodeRef": "urn:ujg:solid-filemanager:settings-on"
+  }
+ ]
+}

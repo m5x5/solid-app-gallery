@@ -128,7 +128,7 @@ function highlight(text: string, lang: ShapeLang) {
 function tokens(line: string, lang: ShapeLang) {
   if (/^\s*#/.test(line)) return <span className="text-zinc-500">{line}</span>;
   // ShEx trailing comments
-  const cIdx = lang === "shex" ? line.indexOf("//") : -1;
+  const cIdx = lang === "shex" ? line.search(/(?<=\s)#/) : -1;
   const code = cIdx >= 0 ? line.slice(0, cIdx) : line;
   const comment = cIdx >= 0 ? line.slice(cIdx) : "";
   const out: React.ReactNode[] = [];

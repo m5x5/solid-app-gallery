@@ -4,6 +4,7 @@
 // stored as its own JSON-LD resource in the admin pod — one container per
 // app, next to the public comments — so anyone logged in can add one and the
 // gallery can derive an app's data shape (lib/shapes) from the whole set.
+import usage from "@/data/shape-usage.json";
 import { useEffect, useState } from "react";
 import { getSolidDataset, getContainedResourceUrlAll } from "@inrupt/solid-client";
 import { solidFetch } from "./solid-auth";
@@ -125,6 +126,21 @@ async function readRegionsIn(dir: string): Promise<Region[]> {
   }
 }
 
+// Marks somebody has prepared but not saved to the gallery yet. Only on a
+// development server, from a local file, so they can be looked at first.
+async function draftRegions(appId: string): Promise<Region[]> {
+  const file = import.meta.env.DEV && import.meta.env.VITE_DRAFT_MARKS;
+  if (!file) return [];
+  try {
+    const marks: Region[] = await fetch(file).then((r) => r.json());
+    return marks
+      .filter((m) => m.appId === appId)
+      .map((m, i) => ({ ...m, id: `draft:${i}`, authorLabel: "Draft", created: new Date(0).toISOString() }));
+  } catch {
+    return [];
+  }
+}
+
 // --- in-memory store: one list per app, shared by cards, detail views and
 // the annotation tool, refreshed after every write ---
 const cache = new Map<string, Region[]>();
@@ -146,7 +162,8 @@ function emit(appId: string) {
 export function loadRegions(appId: string, fresh = false): Promise<Region[]> {
   if (!fresh && cache.has(appId)) return Promise.resolve(cache.get(appId)!);
   if (!fresh && inflight.has(appId)) return inflight.get(appId)!;
-  const p = readRegionsIn(regionsDir(appId)).then((rs) => {
+  const p = Promise.all([readRegionsIn(regionsDir(appId)), draftRegions(appId)]).then(([saved, drafts]) => {
+    const rs = [...saved, ...drafts];
     cache.set(appId, rs);
     inflight.delete(appId);
     emit(appId);
@@ -219,19 +236,29 @@ export function useAllRegions(): { regions: Region[]; loading: boolean } {
   return { regions, loading };
 }
 
-// The most widespread terms across apps: classes first (what kind of data),
-// then properties, each counted by how many different apps carry a region
-// with it.
-export function topTerms(regions: Region[], limit = 5): { term: string; kind: TermKind; apps: number }[] {
-  const byTerm = new Map<string, { kind: TermKind; apps: Set<string> }>();
-  for (const r of regions) {
-    const cur = byTerm.get(r.term) || { kind: r.termKind, apps: new Set<string>() };
-    cur.apps.add(r.appId || r.screenId);
-    byTerm.set(r.term, cur);
-  }
-  const rows = [...byTerm.entries()].map(([term, v]) => ({ term, kind: v.kind, apps: v.apps.size }));
-  rows.sort((a, b) => (a.kind === b.kind ? b.apps - a.apps : a.kind === "class" ? -1 : 1));
-  return rows.slice(0, limit);
+// Apps per data shape, from the apps' journeys (scripts/shape-usage.mjs).
+const shapeUsage: Record<string, string[]> = usage;
+const usageKey = (term: string) => term.replace(/^https:\/\/schema\.org\//, "http://schema.org/");
+
+/** Does the app use this term: marked on a screenshot, or a shape in its journey? */
+export const appUsesTerm = (appId: string, term: string, regions: Region[]) =>
+  !!shapeUsage[usageKey(term)]?.includes(appId) || regions.some((r) => r.appId === appId && usageKey(r.term) === usageKey(term));
+
+/** The most popular shapes: the types of data that the most of these apps use. */
+export function topShapes(regions: Region[], appIds: string[], limit = 5): { term: string; apps: number }[] {
+  const known = new Set(appIds);
+  const byTerm = new Map<string, Set<string>>();
+  const add = (term: string, appId: string) => {
+    if (!known.has(appId)) return;
+    const key = usageKey(term);
+    byTerm.set(key, (byTerm.get(key) ?? new Set()).add(appId));
+  };
+  for (const [term, ids] of Object.entries(shapeUsage)) for (const id of ids) add(term, id);
+  for (const r of regions) if (r.termKind === "class" && r.appId) add(r.term, r.appId);
+  return [...byTerm]
+    .map(([term, ids]) => ({ term, apps: ids.size }))
+    .sort((a, b) => b.apps - a.apps || a.term.localeCompare(b.term))
+    .slice(0, limit);
 }
 
 // Live view of an app's regions; fetches on first use.

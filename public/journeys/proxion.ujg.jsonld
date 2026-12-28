@@ -1,0 +1,3024 @@
+{
+ "@context": [
+  "https://ujg.specs.openuji.org/ed/ns/core.context.jsonld",
+  "https://ujg.specs.openuji.org/ed/ns/graph.context.jsonld",
+  "https://ujg.specs.openuji.org/ed/ns/surface.context.jsonld",
+  "https://solid-app-gallery.mpeters.dev/journeys/ujg-ref-keys.context.jsonld"
+ ],
+ "@id": "urn:ujg:proxion",
+ "@type": "UJGDocument",
+ "nodes": [
+  {
+   "@id": "urn:ujg:proxion:web",
+   "@type": "Touchpoint",
+   "label": "Proxion in the browser",
+   "journeyRefs": [
+    "urn:ujg:proxion:app-journey",
+    "urn:ujg:proxion:lock-journey",
+    "urn:ujg:proxion:signin-journey",
+    "urn:ujg:proxion:room-journey",
+    "urn:ujg:proxion:join-journey",
+    "urn:ujg:proxion:talk-journey",
+    "urn:ujg:proxion:dm-journey",
+    "urn:ujg:proxion:call-journey",
+    "urn:ujg:proxion:solidchat-journey",
+    "urn:ujg:proxion:keys-journey"
+   ]
+  },
+  {
+   "@id": "urn:ujg:proxion:desktop-app",
+   "@type": "Touchpoint",
+   "label": "Proxion desktop app with its own gateway",
+   "journeyRefs": [
+    "urn:ujg:proxion:desktop-journey"
+   ]
+  },
+  {
+   "@id": "urn:ujg:proxion:pods",
+   "@type": "Touchpoint",
+   "label": "Solid pods of everybody involved",
+   "journeyRefs": [
+    "urn:ujg:proxion:room-journey",
+    "urn:ujg:proxion:join-journey",
+    "urn:ujg:proxion:talk-journey",
+    "urn:ujg:proxion:dm-journey",
+    "urn:ujg:proxion:call-journey",
+    "urn:ujg:proxion:solidchat-journey",
+    "urn:ujg:proxion:keys-journey"
+   ]
+  },
+  {
+   "@id": "urn:ujg:proxion:app-site-entry",
+   "@type": "JourneyEntry",
+   "label": "Open the project’s page",
+   "stateRef": "urn:ujg:proxion:app-landing"
+  },
+  {
+   "@id": "urn:ujg:proxion:app-webapp-entry",
+   "@type": "JourneyEntry",
+   "label": "Open the web app",
+   "stateRef": "urn:ujg:proxion:app-starting"
+  },
+  {
+   "@id": "urn:ujg:proxion:app-invite-entry",
+   "@type": "JourneyEntry",
+   "label": "Open a room invite",
+   "stateRef": "urn:ujg:proxion:app-starting"
+  },
+  {
+   "@id": "urn:ujg:proxion:app-landing",
+   "@type": "State",
+   "label": "Project page: what Proxion is, downloads for Windows, macOS and Linux, and a way to the web app; it asks GitHub for the latest release"
+  },
+  {
+   "@id": "urn:ujg:proxion:app-desktop",
+   "@type": "CompositeState",
+   "label": "Use the desktop app with a gateway of one’s own",
+   "subjourneyRefs": [
+    "urn:ujg:proxion:desktop-journey"
+   ]
+  },
+  {
+   "@id": "urn:ujg:proxion:app-starting",
+   "@type": "State",
+   "label": "The web app starts and locks its local storage first"
+  },
+  {
+   "@id": "urn:ujg:proxion:app-lock",
+   "@type": "CompositeState",
+   "label": "Set or open the app lock",
+   "subjourneyRefs": [
+    "urn:ujg:proxion:lock-journey"
+   ]
+  },
+  {
+   "@id": "urn:ujg:proxion:app-signin",
+   "@type": "CompositeState",
+   "label": "Sign in with a Solid provider",
+   "subjourneyRefs": [
+    "urn:ujg:proxion:signin-journey"
+   ]
+  },
+  {
+   "@id": "urn:ujg:proxion:app-setup",
+   "@type": "State",
+   "label": "First sign-in: without asking, Proxion makes its folder “proxion/” in the pod, for you only. In it lie drop boxes to which anyone may add but which only you can read (messages, calls, join and friend requests), and three files anyone can read: two with public keys and one with the online status"
+  },
+  {
+   "@id": "urn:ujg:proxion:app-home",
+   "@type": "State",
+   "label": "Main screen: “Rooms”, “Friends”, “DMs” and “Solid chats” on the side; “Select a conversation to start chatting.”"
+  },
+  {
+   "@id": "urn:ujg:proxion:app-second-tab",
+   "@type": "State",
+   "label": "“Proxion is open in another tab”: “Only one tab can be active at a time, so your encrypted chats stay in sync.”"
+  },
+  {
+   "@id": "urn:ujg:proxion:app-no-pod",
+   "@type": "State",
+   "label": "“Can't reach your pod. Messages you send will go out when it answers again.”"
+  },
+  {
+   "@id": "urn:ujg:proxion:app-expired",
+   "@type": "State",
+   "label": "“Your pod session ended. Sign in again to send and receive; what you write is kept and goes out after you sign in.”"
+  },
+  {
+   "@id": "urn:ujg:proxion:app-room",
+   "@type": "CompositeState",
+   "label": "Make a room",
+   "subjourneyRefs": [
+    "urn:ujg:proxion:room-journey"
+   ]
+  },
+  {
+   "@id": "urn:ujg:proxion:app-join",
+   "@type": "CompositeState",
+   "label": "Join a room",
+   "subjourneyRefs": [
+    "urn:ujg:proxion:join-journey"
+   ]
+  },
+  {
+   "@id": "urn:ujg:proxion:app-talk",
+   "@type": "CompositeState",
+   "label": "Talk in a room",
+   "subjourneyRefs": [
+    "urn:ujg:proxion:talk-journey"
+   ]
+  },
+  {
+   "@id": "urn:ujg:proxion:app-dm",
+   "@type": "CompositeState",
+   "label": "Write to one person",
+   "subjourneyRefs": [
+    "urn:ujg:proxion:dm-journey"
+   ]
+  },
+  {
+   "@id": "urn:ujg:proxion:app-call",
+   "@type": "CompositeState",
+   "label": "Call someone",
+   "subjourneyRefs": [
+    "urn:ujg:proxion:call-journey"
+   ]
+  },
+  {
+   "@id": "urn:ujg:proxion:app-solidchat",
+   "@type": "CompositeState",
+   "label": "Open a chat of other Solid apps",
+   "subjourneyRefs": [
+    "urn:ujg:proxion:solidchat-journey"
+   ]
+  },
+  {
+   "@id": "urn:ujg:proxion:app-keys",
+   "@type": "CompositeState",
+   "label": "Look after keys and stored data",
+   "subjourneyRefs": [
+    "urn:ujg:proxion:keys-journey"
+   ]
+  },
+  {
+   "@id": "urn:ujg:proxion:app-left-exit",
+   "@type": "JourneyExit",
+   "label": "Proxion closed; the browser build brings no messages while it is closed"
+  },
+  {
+   "@id": "urn:ujg:proxion:app-t1",
+   "@type": "Transition",
+   "label": "Download the app",
+   "from": "urn:ujg:proxion:app-landing",
+   "to": "urn:ujg:proxion:app-desktop"
+  },
+  {
+   "@id": "urn:ujg:proxion:app-t2",
+   "@type": "Transition",
+   "label": "Open the web app",
+   "from": "urn:ujg:proxion:app-landing",
+   "to": "urn:ujg:proxion:app-starting",
+   "tags": [
+    "primary"
+   ]
+  },
+  {
+   "@id": "urn:ujg:proxion:app-t3",
+   "@type": "Transition",
+   "label": "Go on in the desktop app",
+   "from": "urn:ujg:proxion:app-desktop",
+   "to": "urn:ujg:proxion:app-left-exit",
+   "tags": [
+    "outcome"
+   ]
+  },
+  {
+   "@id": "urn:ujg:proxion:app-t4",
+   "@type": "Transition",
+   "label": "Every start",
+   "from": "urn:ujg:proxion:app-starting",
+   "to": "urn:ujg:proxion:app-lock",
+   "tags": [
+    "primary"
+   ]
+  },
+  {
+   "@id": "urn:ujg:proxion:app-t5",
+   "@type": "Transition",
+   "label": "Another tab has it open",
+   "from": "urn:ujg:proxion:app-starting",
+   "to": "urn:ujg:proxion:app-second-tab",
+   "tags": [
+    "error"
+   ]
+  },
+  {
+   "@id": "urn:ujg:proxion:app-t6",
+   "@type": "Transition",
+   "label": "Click “Use here”: the other tab pauses",
+   "from": "urn:ujg:proxion:app-second-tab",
+   "to": "urn:ujg:proxion:app-lock"
+  },
+  {
+   "@id": "urn:ujg:proxion:app-t7",
+   "@type": "Transition",
+   "label": "No session",
+   "from": "urn:ujg:proxion:app-lock",
+   "to": "urn:ujg:proxion:app-signin"
+  },
+  {
+   "@id": "urn:ujg:proxion:app-t8",
+   "@type": "Transition",
+   "label": "Session still there",
+   "from": "urn:ujg:proxion:app-lock",
+   "to": "urn:ujg:proxion:app-home",
+   "tags": [
+    "primary"
+   ]
+  },
+  {
+   "@id": "urn:ujg:proxion:app-t9",
+   "@type": "Transition",
+   "label": "First time with this pod",
+   "from": "urn:ujg:proxion:app-signin",
+   "to": "urn:ujg:proxion:app-setup",
+   "tags": [
+    "primary"
+   ]
+  },
+  {
+   "@id": "urn:ujg:proxion:app-t10",
+   "@type": "Transition",
+   "label": "Back from the provider",
+   "from": "urn:ujg:proxion:app-signin",
+   "to": "urn:ujg:proxion:app-home"
+  },
+  {
+   "@id": "urn:ujg:proxion:app-t11",
+   "@type": "Transition",
+   "label": "Not signed in",
+   "from": "urn:ujg:proxion:app-signin",
+   "to": "urn:ujg:proxion:app-left-exit",
+   "tags": [
+    "cancel"
+   ]
+  },
+  {
+   "@id": "urn:ujg:proxion:app-t12",
+   "@type": "Transition",
+   "label": "The name is taken from the profile",
+   "from": "urn:ujg:proxion:app-setup",
+   "to": "urn:ujg:proxion:app-home",
+   "tags": [
+    "primary"
+   ]
+  },
+  {
+   "@id": "urn:ujg:proxion:app-t13",
+   "@type": "Transition",
+   "label": "Create a room",
+   "from": "urn:ujg:proxion:app-home",
+   "to": "urn:ujg:proxion:app-room",
+   "tags": [
+    "primary"
+   ]
+  },
+  {
+   "@id": "urn:ujg:proxion:app-t14",
+   "@type": "Transition",
+   "label": "Choose a room",
+   "from": "urn:ujg:proxion:app-home",
+   "to": "urn:ujg:proxion:app-talk",
+   "tags": [
+    "primary"
+   ]
+  },
+  {
+   "@id": "urn:ujg:proxion:app-t15",
+   "@type": "Transition",
+   "label": "Choose a person",
+   "from": "urn:ujg:proxion:app-home",
+   "to": "urn:ujg:proxion:app-dm",
+   "tags": [
+    "primary"
+   ]
+  },
+  {
+   "@id": "urn:ujg:proxion:app-t16",
+   "@type": "Transition",
+   "label": "Click + beside “Solid chats”",
+   "from": "urn:ujg:proxion:app-home",
+   "to": "urn:ujg:proxion:app-solidchat"
+  },
+  {
+   "@id": "urn:ujg:proxion:app-t17",
+   "@type": "Transition",
+   "label": "Open “Settings”",
+   "from": "urn:ujg:proxion:app-home",
+   "to": "urn:ujg:proxion:app-keys"
+  },
+  {
+   "@id": "urn:ujg:proxion:app-t18",
+   "@type": "Transition",
+   "label": "Paste an invite, or come from one",
+   "from": "urn:ujg:proxion:app-home",
+   "to": "urn:ujg:proxion:app-join"
+  },
+  {
+   "@id": "urn:ujg:proxion:app-t19",
+   "@type": "Transition",
+   "label": "A call comes in",
+   "from": "urn:ujg:proxion:app-home",
+   "to": "urn:ujg:proxion:app-call"
+  },
+  {
+   "@id": "urn:ujg:proxion:app-t20",
+   "@type": "Transition",
+   "label": "Done",
+   "from": "urn:ujg:proxion:app-room",
+   "to": "urn:ujg:proxion:app-home",
+   "tags": [
+    "back"
+   ]
+  },
+  {
+   "@id": "urn:ujg:proxion:app-t21",
+   "@type": "Transition",
+   "label": "Done",
+   "from": "urn:ujg:proxion:app-join",
+   "to": "urn:ujg:proxion:app-home",
+   "tags": [
+    "back"
+   ]
+  },
+  {
+   "@id": "urn:ujg:proxion:app-t22",
+   "@type": "Transition",
+   "label": "Done",
+   "from": "urn:ujg:proxion:app-talk",
+   "to": "urn:ujg:proxion:app-home",
+   "tags": [
+    "back"
+   ]
+  },
+  {
+   "@id": "urn:ujg:proxion:app-t23",
+   "@type": "Transition",
+   "label": "Done",
+   "from": "urn:ujg:proxion:app-dm",
+   "to": "urn:ujg:proxion:app-home",
+   "tags": [
+    "back"
+   ]
+  },
+  {
+   "@id": "urn:ujg:proxion:app-t24",
+   "@type": "Transition",
+   "label": "Done",
+   "from": "urn:ujg:proxion:app-call",
+   "to": "urn:ujg:proxion:app-home",
+   "tags": [
+    "back"
+   ]
+  },
+  {
+   "@id": "urn:ujg:proxion:app-t25",
+   "@type": "Transition",
+   "label": "Done",
+   "from": "urn:ujg:proxion:app-solidchat",
+   "to": "urn:ujg:proxion:app-home",
+   "tags": [
+    "back"
+   ]
+  },
+  {
+   "@id": "urn:ujg:proxion:app-t26",
+   "@type": "Transition",
+   "label": "Done",
+   "from": "urn:ujg:proxion:app-keys",
+   "to": "urn:ujg:proxion:app-home",
+   "tags": [
+    "back"
+   ]
+  },
+  {
+   "@id": "urn:ujg:proxion:app-t27",
+   "@type": "Transition",
+   "label": "The pod doesn’t answer",
+   "from": "urn:ujg:proxion:app-home",
+   "to": "urn:ujg:proxion:app-no-pod",
+   "tags": [
+    "error"
+   ]
+  },
+  {
+   "@id": "urn:ujg:proxion:app-t28",
+   "@type": "Transition",
+   "label": "It answers again; waiting messages go out",
+   "from": "urn:ujg:proxion:app-no-pod",
+   "to": "urn:ujg:proxion:app-home"
+  },
+  {
+   "@id": "urn:ujg:proxion:app-t29",
+   "@type": "Transition",
+   "label": "The sign-in has run out",
+   "from": "urn:ujg:proxion:app-home",
+   "to": "urn:ujg:proxion:app-expired",
+   "tags": [
+    "error"
+   ]
+  },
+  {
+   "@id": "urn:ujg:proxion:app-t30",
+   "@type": "Transition",
+   "label": "Click “Sign in again”",
+   "from": "urn:ujg:proxion:app-expired",
+   "to": "urn:ujg:proxion:app-signin",
+   "tags": [
+    "primary"
+   ]
+  },
+  {
+   "@id": "urn:ujg:proxion:app-t31",
+   "@type": "Transition",
+   "label": "Close the tab",
+   "from": "urn:ujg:proxion:app-home",
+   "to": "urn:ujg:proxion:app-left-exit"
+  },
+  {
+   "@id": "urn:ujg:proxion:app-journey",
+   "@type": "Journey",
+   "label": "Proxion (start and main screen)",
+   "defaultEntryRef": "urn:ujg:proxion:app-site-entry",
+   "entryRefs": [
+    "urn:ujg:proxion:app-site-entry",
+    "urn:ujg:proxion:app-webapp-entry",
+    "urn:ujg:proxion:app-invite-entry"
+   ],
+   "stateRefs": [
+    "urn:ujg:proxion:app-landing",
+    "urn:ujg:proxion:app-desktop",
+    "urn:ujg:proxion:app-starting",
+    "urn:ujg:proxion:app-lock",
+    "urn:ujg:proxion:app-signin",
+    "urn:ujg:proxion:app-setup",
+    "urn:ujg:proxion:app-home",
+    "urn:ujg:proxion:app-second-tab",
+    "urn:ujg:proxion:app-no-pod",
+    "urn:ujg:proxion:app-expired",
+    "urn:ujg:proxion:app-room",
+    "urn:ujg:proxion:app-join",
+    "urn:ujg:proxion:app-talk",
+    "urn:ujg:proxion:app-dm",
+    "urn:ujg:proxion:app-call",
+    "urn:ujg:proxion:app-solidchat",
+    "urn:ujg:proxion:app-keys"
+   ],
+   "transitionRefs": [
+    "urn:ujg:proxion:app-t1",
+    "urn:ujg:proxion:app-t2",
+    "urn:ujg:proxion:app-t3",
+    "urn:ujg:proxion:app-t4",
+    "urn:ujg:proxion:app-t5",
+    "urn:ujg:proxion:app-t6",
+    "urn:ujg:proxion:app-t7",
+    "urn:ujg:proxion:app-t8",
+    "urn:ujg:proxion:app-t9",
+    "urn:ujg:proxion:app-t10",
+    "urn:ujg:proxion:app-t11",
+    "urn:ujg:proxion:app-t12",
+    "urn:ujg:proxion:app-t13",
+    "urn:ujg:proxion:app-t14",
+    "urn:ujg:proxion:app-t15",
+    "urn:ujg:proxion:app-t16",
+    "urn:ujg:proxion:app-t17",
+    "urn:ujg:proxion:app-t18",
+    "urn:ujg:proxion:app-t19",
+    "urn:ujg:proxion:app-t20",
+    "urn:ujg:proxion:app-t21",
+    "urn:ujg:proxion:app-t22",
+    "urn:ujg:proxion:app-t23",
+    "urn:ujg:proxion:app-t24",
+    "urn:ujg:proxion:app-t25",
+    "urn:ujg:proxion:app-t26",
+    "urn:ujg:proxion:app-t27",
+    "urn:ujg:proxion:app-t28",
+    "urn:ujg:proxion:app-t29",
+    "urn:ujg:proxion:app-t30",
+    "urn:ujg:proxion:app-t31"
+   ],
+   "exitRefs": [
+    "urn:ujg:proxion:app-left-exit"
+   ]
+  },
+  {
+   "@id": "urn:ujg:proxion:lock-start-entry",
+   "@type": "JourneyEntry",
+   "label": "Start the web app",
+   "stateRef": "urn:ujg:proxion:lock-new"
+  },
+  {
+   "@id": "urn:ujg:proxion:lock-return-entry",
+   "@type": "JourneyEntry",
+   "label": "Start it again, or come back after a pause",
+   "stateRef": "urn:ujg:proxion:lock-locked"
+  },
+  {
+   "@id": "urn:ujg:proxion:lock-new",
+   "@type": "State",
+   "label": "“Set an app lock”: a passphrase twice, or “Use device unlock instead”; it can’t be skipped. “There is no reset. If you lose the passphrase and device unlock, you erase this device and start a new account.”"
+  },
+  {
+   "@id": "urn:ujg:proxion:lock-rejected",
+   "@type": "State",
+   "label": "“This passphrase is too short. Use at least 12 characters.”"
+  },
+  {
+   "@id": "urn:ujg:proxion:lock-mismatch",
+   "@type": "State",
+   "label": "“Passphrases do not match.”"
+  },
+  {
+   "@id": "urn:ujg:proxion:lock-locked",
+   "@type": "State",
+   "label": "“Proxion is locked”: “Unlock this device to decrypt your local messages, keys, and saved files.”"
+  },
+  {
+   "@id": "urn:ujg:proxion:lock-wrong",
+   "@type": "State",
+   "label": "“Incorrect passphrase.”; after several tries a waiting time"
+  },
+  {
+   "@id": "urn:ujg:proxion:lock-erase",
+   "@type": "State",
+   "label": "“Erase local data?”: “This permanently deletes all messages, keys, and downloaded files stored on this device. Your pod data is untouched.”"
+  },
+  {
+   "@id": "urn:ujg:proxion:lock-open-exit",
+   "@type": "JourneyExit",
+   "label": "Local storage is open"
+  },
+  {
+   "@id": "urn:ujg:proxion:lock-away-exit",
+   "@type": "JourneyExit",
+   "label": "Left locked"
+  },
+  {
+   "@id": "urn:ujg:proxion:lock-t1",
+   "@type": "Transition",
+   "label": "Click “Set app lock”",
+   "from": "urn:ujg:proxion:lock-new",
+   "to": "urn:ujg:proxion:lock-open-exit",
+   "tags": [
+    "primary",
+    "outcome"
+   ]
+  },
+  {
+   "@id": "urn:ujg:proxion:lock-t2",
+   "@type": "Transition",
+   "label": "Too short",
+   "from": "urn:ujg:proxion:lock-new",
+   "to": "urn:ujg:proxion:lock-rejected",
+   "tags": [
+    "error"
+   ]
+  },
+  {
+   "@id": "urn:ujg:proxion:lock-t3",
+   "@type": "Transition",
+   "label": "Choose a longer one",
+   "from": "urn:ujg:proxion:lock-rejected",
+   "to": "urn:ujg:proxion:lock-new",
+   "tags": [
+    "back"
+   ]
+  },
+  {
+   "@id": "urn:ujg:proxion:lock-t4",
+   "@type": "Transition",
+   "label": "Two different ones",
+   "from": "urn:ujg:proxion:lock-new",
+   "to": "urn:ujg:proxion:lock-mismatch",
+   "tags": [
+    "error"
+   ]
+  },
+  {
+   "@id": "urn:ujg:proxion:lock-t5",
+   "@type": "Transition",
+   "label": "Type them again",
+   "from": "urn:ujg:proxion:lock-mismatch",
+   "to": "urn:ujg:proxion:lock-new",
+   "tags": [
+    "back"
+   ]
+  },
+  {
+   "@id": "urn:ujg:proxion:lock-t6",
+   "@type": "Transition",
+   "label": "Leave: there is no use without a lock",
+   "from": "urn:ujg:proxion:lock-new",
+   "to": "urn:ujg:proxion:lock-away-exit",
+   "tags": [
+    "cancel"
+   ]
+  },
+  {
+   "@id": "urn:ujg:proxion:lock-t7",
+   "@type": "Transition",
+   "label": "Enter the passphrase or use the device unlock",
+   "from": "urn:ujg:proxion:lock-locked",
+   "to": "urn:ujg:proxion:lock-open-exit",
+   "tags": [
+    "primary",
+    "outcome"
+   ]
+  },
+  {
+   "@id": "urn:ujg:proxion:lock-t8",
+   "@type": "Transition",
+   "label": "Passphrase is wrong",
+   "from": "urn:ujg:proxion:lock-locked",
+   "to": "urn:ujg:proxion:lock-wrong",
+   "tags": [
+    "error"
+   ]
+  },
+  {
+   "@id": "urn:ujg:proxion:lock-t9",
+   "@type": "Transition",
+   "label": "Try again",
+   "from": "urn:ujg:proxion:lock-wrong",
+   "to": "urn:ujg:proxion:lock-locked",
+   "tags": [
+    "back"
+   ]
+  },
+  {
+   "@id": "urn:ujg:proxion:lock-t10",
+   "@type": "Transition",
+   "label": "Click “Erase local data”",
+   "from": "urn:ujg:proxion:lock-locked",
+   "to": "urn:ujg:proxion:lock-erase"
+  },
+  {
+   "@id": "urn:ujg:proxion:lock-t11",
+   "@type": "Transition",
+   "label": "Click “Cancel”",
+   "from": "urn:ujg:proxion:lock-erase",
+   "to": "urn:ujg:proxion:lock-locked",
+   "tags": [
+    "cancel"
+   ]
+  },
+  {
+   "@id": "urn:ujg:proxion:lock-t12",
+   "@type": "Transition",
+   "label": "Click “Erase everything”",
+   "from": "urn:ujg:proxion:lock-erase",
+   "to": "urn:ujg:proxion:lock-new",
+   "tags": [
+    "delete"
+   ]
+  },
+  {
+   "@id": "urn:ujg:proxion:lock-journey",
+   "@type": "Journey",
+   "label": "Set or open the app lock",
+   "defaultEntryRef": "urn:ujg:proxion:lock-start-entry",
+   "entryRefs": [
+    "urn:ujg:proxion:lock-start-entry",
+    "urn:ujg:proxion:lock-return-entry"
+   ],
+   "stateRefs": [
+    "urn:ujg:proxion:lock-new",
+    "urn:ujg:proxion:lock-rejected",
+    "urn:ujg:proxion:lock-mismatch",
+    "urn:ujg:proxion:lock-locked",
+    "urn:ujg:proxion:lock-wrong",
+    "urn:ujg:proxion:lock-erase"
+   ],
+   "transitionRefs": [
+    "urn:ujg:proxion:lock-t1",
+    "urn:ujg:proxion:lock-t2",
+    "urn:ujg:proxion:lock-t3",
+    "urn:ujg:proxion:lock-t4",
+    "urn:ujg:proxion:lock-t5",
+    "urn:ujg:proxion:lock-t6",
+    "urn:ujg:proxion:lock-t7",
+    "urn:ujg:proxion:lock-t8",
+    "urn:ujg:proxion:lock-t9",
+    "urn:ujg:proxion:lock-t10",
+    "urn:ujg:proxion:lock-t11",
+    "urn:ujg:proxion:lock-t12"
+   ],
+   "exitRefs": [
+    "urn:ujg:proxion:lock-open-exit",
+    "urn:ujg:proxion:lock-away-exit"
+   ]
+  },
+  {
+   "@id": "urn:ujg:proxion:signin-start-entry",
+   "@type": "JourneyEntry",
+   "label": "No session",
+   "stateRef": "urn:ujg:proxion:signin-form"
+  },
+  {
+   "@id": "urn:ujg:proxion:signin-invited-entry",
+   "@type": "JourneyEntry",
+   "label": "Came through a room invite",
+   "stateRef": "urn:ujg:proxion:signin-invited"
+  },
+  {
+   "@id": "urn:ujg:proxion:signin-form",
+   "@type": "State",
+   "label": "“Welcome to Proxion Web”: “Pod provider”, prefilled with https://solidcommunity.net, “Sign in”, and a link to a free pod there"
+  },
+  {
+   "@id": "urn:ujg:proxion:signin-invited",
+   "@type": "State",
+   "label": "The same page: nothing says that this is about an invite, but after signing in the request to join is sent by itself"
+  },
+  {
+   "@id": "urn:ujg:proxion:signin-only-https",
+   "@type": "State",
+   "label": "“Enter your pod provider URL (https://…).”: addresses with http:// aren’t taken"
+  },
+  {
+   "@id": "urn:ujg:proxion:signin-failed",
+   "@type": "State",
+   "label": "“Could not start sign-in. Check the provider URL.”"
+  },
+  {
+   "@id": "urn:ujg:proxion:signin-provider",
+   "@type": "State",
+   "label": "The provider’s own sign-in and consent pages; the app names itself “Proxion”"
+  },
+  {
+   "@id": "urn:ujg:proxion:signin-cancelled",
+   "@type": "State",
+   "label": "“Sign-in was cancelled. Sign in again to continue.”"
+  },
+  {
+   "@id": "urn:ujg:proxion:signin-done-exit",
+   "@type": "JourneyExit",
+   "label": "Signed in; after coming back the app lock has to be opened again"
+  },
+  {
+   "@id": "urn:ujg:proxion:signin-quit-exit",
+   "@type": "JourneyExit",
+   "label": "Not signed in"
+  },
+  {
+   "@id": "urn:ujg:proxion:signin-t1",
+   "@type": "Transition",
+   "label": "Enter any https:// provider, click “Sign in”",
+   "from": "urn:ujg:proxion:signin-form",
+   "to": "urn:ujg:proxion:signin-provider",
+   "tags": [
+    "primary"
+   ]
+  },
+  {
+   "@id": "urn:ujg:proxion:signin-t2",
+   "@type": "Transition",
+   "label": "The same",
+   "from": "urn:ujg:proxion:signin-invited",
+   "to": "urn:ujg:proxion:signin-provider",
+   "tags": [
+    "primary"
+   ]
+  },
+  {
+   "@id": "urn:ujg:proxion:signin-t3",
+   "@type": "Transition",
+   "label": "An address with http://",
+   "from": "urn:ujg:proxion:signin-form",
+   "to": "urn:ujg:proxion:signin-only-https",
+   "tags": [
+    "error"
+   ]
+  },
+  {
+   "@id": "urn:ujg:proxion:signin-t4",
+   "@type": "Transition",
+   "label": "Enter another one",
+   "from": "urn:ujg:proxion:signin-only-https",
+   "to": "urn:ujg:proxion:signin-form",
+   "tags": [
+    "back"
+   ]
+  },
+  {
+   "@id": "urn:ujg:proxion:signin-t5",
+   "@type": "Transition",
+   "label": "Nothing answers there",
+   "from": "urn:ujg:proxion:signin-form",
+   "to": "urn:ujg:proxion:signin-failed",
+   "tags": [
+    "error"
+   ]
+  },
+  {
+   "@id": "urn:ujg:proxion:signin-t6",
+   "@type": "Transition",
+   "label": "Correct it",
+   "from": "urn:ujg:proxion:signin-failed",
+   "to": "urn:ujg:proxion:signin-form",
+   "tags": [
+    "back"
+   ]
+  },
+  {
+   "@id": "urn:ujg:proxion:signin-t7",
+   "@type": "Transition",
+   "label": "Sign in and allow access",
+   "from": "urn:ujg:proxion:signin-provider",
+   "to": "urn:ujg:proxion:signin-done-exit",
+   "tags": [
+    "primary",
+    "outcome"
+   ]
+  },
+  {
+   "@id": "urn:ujg:proxion:signin-t8",
+   "@type": "Transition",
+   "label": "Refuse",
+   "from": "urn:ujg:proxion:signin-provider",
+   "to": "urn:ujg:proxion:signin-cancelled",
+   "tags": [
+    "cancel"
+   ]
+  },
+  {
+   "@id": "urn:ujg:proxion:signin-t9",
+   "@type": "Transition",
+   "label": "Try again",
+   "from": "urn:ujg:proxion:signin-cancelled",
+   "to": "urn:ujg:proxion:signin-form",
+   "tags": [
+    "back"
+   ]
+  },
+  {
+   "@id": "urn:ujg:proxion:signin-t10",
+   "@type": "Transition",
+   "label": "Leave",
+   "from": "urn:ujg:proxion:signin-form",
+   "to": "urn:ujg:proxion:signin-quit-exit",
+   "tags": [
+    "cancel"
+   ]
+  },
+  {
+   "@id": "urn:ujg:proxion:signin-journey",
+   "@type": "Journey",
+   "label": "Sign in with a Solid provider",
+   "defaultEntryRef": "urn:ujg:proxion:signin-start-entry",
+   "entryRefs": [
+    "urn:ujg:proxion:signin-start-entry",
+    "urn:ujg:proxion:signin-invited-entry"
+   ],
+   "stateRefs": [
+    "urn:ujg:proxion:signin-form",
+    "urn:ujg:proxion:signin-invited",
+    "urn:ujg:proxion:signin-only-https",
+    "urn:ujg:proxion:signin-failed",
+    "urn:ujg:proxion:signin-provider",
+    "urn:ujg:proxion:signin-cancelled"
+   ],
+   "transitionRefs": [
+    "urn:ujg:proxion:signin-t1",
+    "urn:ujg:proxion:signin-t2",
+    "urn:ujg:proxion:signin-t3",
+    "urn:ujg:proxion:signin-t4",
+    "urn:ujg:proxion:signin-t5",
+    "urn:ujg:proxion:signin-t6",
+    "urn:ujg:proxion:signin-t7",
+    "urn:ujg:proxion:signin-t8",
+    "urn:ujg:proxion:signin-t9",
+    "urn:ujg:proxion:signin-t10"
+   ],
+   "exitRefs": [
+    "urn:ujg:proxion:signin-done-exit",
+    "urn:ujg:proxion:signin-quit-exit"
+   ]
+  },
+  {
+   "@id": "urn:ujg:proxion:room-create-entry",
+   "@type": "JourneyEntry",
+   "label": "Click “Create a room”",
+   "stateRef": "urn:ujg:proxion:room-form"
+  },
+  {
+   "@id": "urn:ujg:proxion:room-form",
+   "@type": "State",
+   "label": "“Create a room”: “Room name”, “Encrypt messages end to end” (ticked) and “Share message history with new members”"
+  },
+  {
+   "@id": "urn:ujg:proxion:room-plain",
+   "@type": "State",
+   "label": "Encryption unticked: the messages lie readable in the owner’s pod, as a Long Chat like other Solid chat apps use"
+  },
+  {
+   "@id": "urn:ujg:proxion:room-creating",
+   "@type": "State",
+   "label": "“Creating…”: the room gets a folder of its own in your pod, closed to others"
+  },
+  {
+   "@id": "urn:ujg:proxion:room-failed",
+   "@type": "State",
+   "label": "“Could not create the room in your pod.”"
+  },
+  {
+   "@id": "urn:ujg:proxion:room-invite",
+   "@type": "State",
+   "label": "“Room created.”: an invite link with your WebID and the room’s number. “When they open it, Proxion adds you automatically.”, but in fact you are asked first"
+  },
+  {
+   "@id": "urn:ujg:proxion:room-request",
+   "@type": "State",
+   "label": "“Join request”: “… wants to join …. Let them in?”"
+  },
+  {
+   "@id": "urn:ujg:proxion:room-approved",
+   "@type": "State",
+   "label": "“Approved …”: they may now read the room’s folder in your pod and add to it, and get its key"
+  },
+  {
+   "@id": "urn:ujg:proxion:room-done-exit",
+   "@type": "JourneyExit",
+   "label": "The room is in the list"
+  },
+  {
+   "@id": "urn:ujg:proxion:room-none-exit",
+   "@type": "JourneyExit",
+   "label": "No room"
+  },
+  {
+   "@id": "urn:ujg:proxion:room-t1",
+   "@type": "Transition",
+   "label": "Enter a name, click “Create”",
+   "from": "urn:ujg:proxion:room-form",
+   "to": "urn:ujg:proxion:room-creating",
+   "tags": [
+    "primary",
+    "pod-write"
+   ]
+  },
+  {
+   "@id": "urn:ujg:proxion:room-t2",
+   "@type": "Transition",
+   "label": "Untick the encryption",
+   "from": "urn:ujg:proxion:room-form",
+   "to": "urn:ujg:proxion:room-plain"
+  },
+  {
+   "@id": "urn:ujg:proxion:room-t3",
+   "@type": "Transition",
+   "label": "Click “Create”",
+   "from": "urn:ujg:proxion:room-plain",
+   "to": "urn:ujg:proxion:room-creating",
+   "tags": [
+    "pod-write"
+   ]
+  },
+  {
+   "@id": "urn:ujg:proxion:room-t4",
+   "@type": "Transition",
+   "label": "Click “Cancel”",
+   "from": "urn:ujg:proxion:room-form",
+   "to": "urn:ujg:proxion:room-none-exit",
+   "tags": [
+    "cancel"
+   ]
+  },
+  {
+   "@id": "urn:ujg:proxion:room-t5",
+   "@type": "Transition",
+   "label": "Created",
+   "from": "urn:ujg:proxion:room-creating",
+   "to": "urn:ujg:proxion:room-invite",
+   "tags": [
+    "primary"
+   ]
+  },
+  {
+   "@id": "urn:ujg:proxion:room-t6",
+   "@type": "Transition",
+   "label": "The pod refuses",
+   "from": "urn:ujg:proxion:room-creating",
+   "to": "urn:ujg:proxion:room-failed",
+   "tags": [
+    "error"
+   ]
+  },
+  {
+   "@id": "urn:ujg:proxion:room-t7",
+   "@type": "Transition",
+   "label": "Try again",
+   "from": "urn:ujg:proxion:room-failed",
+   "to": "urn:ujg:proxion:room-form",
+   "tags": [
+    "back"
+   ]
+  },
+  {
+   "@id": "urn:ujg:proxion:room-t8",
+   "@type": "Transition",
+   "label": "Someone opens the link and asks; Proxion has to be open here to answer",
+   "from": "urn:ujg:proxion:room-invite",
+   "to": "urn:ujg:proxion:room-request",
+   "tags": [
+    "primary"
+   ]
+  },
+  {
+   "@id": "urn:ujg:proxion:room-t9",
+   "@type": "Transition",
+   "label": "Click “Done”",
+   "from": "urn:ujg:proxion:room-invite",
+   "to": "urn:ujg:proxion:room-done-exit",
+   "tags": [
+    "outcome"
+   ]
+  },
+  {
+   "@id": "urn:ujg:proxion:room-t10",
+   "@type": "Transition",
+   "label": "Click “Let them in”",
+   "from": "urn:ujg:proxion:room-request",
+   "to": "urn:ujg:proxion:room-approved",
+   "tags": [
+    "primary",
+    "pod-write"
+   ]
+  },
+  {
+   "@id": "urn:ujg:proxion:room-t11",
+   "@type": "Transition",
+   "label": "Click “Decline”",
+   "from": "urn:ujg:proxion:room-request",
+   "to": "urn:ujg:proxion:room-done-exit",
+   "tags": [
+    "cancel"
+   ]
+  },
+  {
+   "@id": "urn:ujg:proxion:room-t12",
+   "@type": "Transition",
+   "label": "Go on",
+   "from": "urn:ujg:proxion:room-approved",
+   "to": "urn:ujg:proxion:room-done-exit",
+   "tags": [
+    "outcome"
+   ]
+  },
+  {
+   "@id": "urn:ujg:proxion:room-journey",
+   "@type": "Journey",
+   "label": "Make a room",
+   "defaultEntryRef": "urn:ujg:proxion:room-create-entry",
+   "entryRefs": [
+    "urn:ujg:proxion:room-create-entry"
+   ],
+   "stateRefs": [
+    "urn:ujg:proxion:room-form",
+    "urn:ujg:proxion:room-plain",
+    "urn:ujg:proxion:room-creating",
+    "urn:ujg:proxion:room-failed",
+    "urn:ujg:proxion:room-invite",
+    "urn:ujg:proxion:room-request",
+    "urn:ujg:proxion:room-approved"
+   ],
+   "transitionRefs": [
+    "urn:ujg:proxion:room-t1",
+    "urn:ujg:proxion:room-t2",
+    "urn:ujg:proxion:room-t3",
+    "urn:ujg:proxion:room-t4",
+    "urn:ujg:proxion:room-t5",
+    "urn:ujg:proxion:room-t6",
+    "urn:ujg:proxion:room-t7",
+    "urn:ujg:proxion:room-t8",
+    "urn:ujg:proxion:room-t9",
+    "urn:ujg:proxion:room-t10",
+    "urn:ujg:proxion:room-t11",
+    "urn:ujg:proxion:room-t12"
+   ],
+   "exitRefs": [
+    "urn:ujg:proxion:room-done-exit",
+    "urn:ujg:proxion:room-none-exit"
+   ]
+  },
+  {
+   "@id": "urn:ujg:proxion:join-link-entry",
+   "@type": "JourneyEntry",
+   "label": "Open an invite, or paste it into “Join room”",
+   "stateRef": "urn:ujg:proxion:join-check"
+  },
+  {
+   "@id": "urn:ujg:proxion:join-check",
+   "@type": "State",
+   "label": "The invite is read; the pod of the room’s owner is derived from their WebID"
+  },
+  {
+   "@id": "urn:ujg:proxion:join-wrong-kind",
+   "@type": "State",
+   "label": "“This is a room on Proxion desktop or a Proxion gateway. The browser build can't join it yet. Open the link in Proxion desktop instead.”"
+  },
+  {
+   "@id": "urn:ujg:proxion:join-invalid",
+   "@type": "State",
+   "label": "“That does not look like a valid room invite.”"
+  },
+  {
+   "@id": "urn:ujg:proxion:join-unreachable",
+   "@type": "State",
+   "label": "“Could not reach the room owner's pod. Try again later.”"
+  },
+  {
+   "@id": "urn:ujg:proxion:join-waiting",
+   "@type": "State",
+   "label": "“Waiting for the room owner to approve your join request.”: your WebID and name lie in a drop box in the owner’s pod until answered"
+  },
+  {
+   "@id": "urn:ujg:proxion:join-declined",
+   "@type": "State",
+   "label": "“The room owner declined your join request.”"
+  },
+  {
+   "@id": "urn:ujg:proxion:join-joined-exit",
+   "@type": "JourneyExit",
+   "label": "“Joined …”"
+  },
+  {
+   "@id": "urn:ujg:proxion:join-not-exit",
+   "@type": "JourneyExit",
+   "label": "Not in the room"
+  },
+  {
+   "@id": "urn:ujg:proxion:join-t1",
+   "@type": "Transition",
+   "label": "Room found",
+   "from": "urn:ujg:proxion:join-check",
+   "to": "urn:ujg:proxion:join-waiting",
+   "tags": [
+    "primary",
+    "pod-write"
+   ]
+  },
+  {
+   "@id": "urn:ujg:proxion:join-t2",
+   "@type": "Transition",
+   "label": "Link of a gateway room",
+   "from": "urn:ujg:proxion:join-check",
+   "to": "urn:ujg:proxion:join-wrong-kind",
+   "tags": [
+    "error"
+   ]
+  },
+  {
+   "@id": "urn:ujg:proxion:join-t3",
+   "@type": "Transition",
+   "label": "Not an invite",
+   "from": "urn:ujg:proxion:join-check",
+   "to": "urn:ujg:proxion:join-invalid",
+   "tags": [
+    "error"
+   ]
+  },
+  {
+   "@id": "urn:ujg:proxion:join-t4",
+   "@type": "Transition",
+   "label": "The owner’s pod doesn’t answer",
+   "from": "urn:ujg:proxion:join-check",
+   "to": "urn:ujg:proxion:join-unreachable",
+   "tags": [
+    "error"
+   ]
+  },
+  {
+   "@id": "urn:ujg:proxion:join-t5",
+   "@type": "Transition",
+   "label": "Try again",
+   "from": "urn:ujg:proxion:join-unreachable",
+   "to": "urn:ujg:proxion:join-check"
+  },
+  {
+   "@id": "urn:ujg:proxion:join-t6",
+   "@type": "Transition",
+   "label": "The owner lets you in",
+   "from": "urn:ujg:proxion:join-waiting",
+   "to": "urn:ujg:proxion:join-joined-exit",
+   "tags": [
+    "primary",
+    "outcome"
+   ]
+  },
+  {
+   "@id": "urn:ujg:proxion:join-t7",
+   "@type": "Transition",
+   "label": "The owner declines",
+   "from": "urn:ujg:proxion:join-waiting",
+   "to": "urn:ujg:proxion:join-declined"
+  },
+  {
+   "@id": "urn:ujg:proxion:join-t8",
+   "@type": "Transition",
+   "label": "Leave it",
+   "from": "urn:ujg:proxion:join-wrong-kind",
+   "to": "urn:ujg:proxion:join-not-exit",
+   "tags": [
+    "back"
+   ]
+  },
+  {
+   "@id": "urn:ujg:proxion:join-t9",
+   "@type": "Transition",
+   "label": "Leave it",
+   "from": "urn:ujg:proxion:join-invalid",
+   "to": "urn:ujg:proxion:join-not-exit",
+   "tags": [
+    "back"
+   ]
+  },
+  {
+   "@id": "urn:ujg:proxion:join-t10",
+   "@type": "Transition",
+   "label": "Leave it",
+   "from": "urn:ujg:proxion:join-declined",
+   "to": "urn:ujg:proxion:join-not-exit",
+   "tags": [
+    "back"
+   ]
+  },
+  {
+   "@id": "urn:ujg:proxion:join-t11",
+   "@type": "Transition",
+   "label": "The owner doesn’t answer",
+   "from": "urn:ujg:proxion:join-waiting",
+   "to": "urn:ujg:proxion:join-not-exit"
+  },
+  {
+   "@id": "urn:ujg:proxion:join-journey",
+   "@type": "Journey",
+   "label": "Join a room",
+   "defaultEntryRef": "urn:ujg:proxion:join-link-entry",
+   "entryRefs": [
+    "urn:ujg:proxion:join-link-entry"
+   ],
+   "stateRefs": [
+    "urn:ujg:proxion:join-check",
+    "urn:ujg:proxion:join-wrong-kind",
+    "urn:ujg:proxion:join-invalid",
+    "urn:ujg:proxion:join-unreachable",
+    "urn:ujg:proxion:join-waiting",
+    "urn:ujg:proxion:join-declined"
+   ],
+   "transitionRefs": [
+    "urn:ujg:proxion:join-t1",
+    "urn:ujg:proxion:join-t2",
+    "urn:ujg:proxion:join-t3",
+    "urn:ujg:proxion:join-t4",
+    "urn:ujg:proxion:join-t5",
+    "urn:ujg:proxion:join-t6",
+    "urn:ujg:proxion:join-t7",
+    "urn:ujg:proxion:join-t8",
+    "urn:ujg:proxion:join-t9",
+    "urn:ujg:proxion:join-t10",
+    "urn:ujg:proxion:join-t11"
+   ],
+   "exitRefs": [
+    "urn:ujg:proxion:join-joined-exit",
+    "urn:ujg:proxion:join-not-exit"
+   ]
+  },
+  {
+   "@id": "urn:ujg:proxion:talk-open-entry",
+   "@type": "JourneyEntry",
+   "label": "Choose a room",
+   "stateRef": "urn:ujg:proxion:talk-feed"
+  },
+  {
+   "@id": "urn:ujg:proxion:talk-feed",
+   "@type": "State",
+   "label": "The messages, stored day by day in the owner’s pod, each signed by its sender. In an encrypted room the pod shows names, times and reactions, not the text"
+  },
+  {
+   "@id": "urn:ujg:proxion:talk-no-key",
+   "@type": "State",
+   "label": "“This room is encrypted and this device has no key for it yet. The owner's device sends one when it is online.”"
+  },
+  {
+   "@id": "urn:ujg:proxion:talk-not-saved",
+   "@type": "State",
+   "label": "“Not saved to your pod”: the message is kept here and tried again"
+  },
+  {
+   "@id": "urn:ujg:proxion:talk-edit",
+   "@type": "State",
+   "label": "The menu of a message: “Reply”, “React”, “Copy”, “Forward”, “Pin”, “Save for later”, “Edit”, “Delete for me”, “Delete”"
+  },
+  {
+   "@id": "urn:ujg:proxion:talk-poll",
+   "@type": "State",
+   "label": "“Create a poll” with a question and up to five options"
+  },
+  {
+   "@id": "urn:ujg:proxion:talk-delete",
+   "@type": "State",
+   "label": "“Delete this message?”: in the pod it is marked as deleted, not removed"
+  },
+  {
+   "@id": "urn:ujg:proxion:talk-file",
+   "@type": "State",
+   "label": "“Send file”: “Send …?”, with “Mark as spoiler (blurred until revealed)”"
+  },
+  {
+   "@id": "urn:ujg:proxion:talk-serving",
+   "@type": "State",
+   "label": "“Serving to room members while online”: the file stays on this device, the pod gets only an encrypted note about it"
+  },
+  {
+   "@id": "urn:ujg:proxion:talk-offered",
+   "@type": "State",
+   "label": "Someone else’s file: “File offered”, then “Saved on this device”; on another device of the sender it says “Source unavailable”"
+  },
+  {
+   "@id": "urn:ujg:proxion:talk-members",
+   "@type": "State",
+   "label": "“Members”: who is online and who isn’t; the owner can remove someone, which by the source also changes the room’s key"
+  },
+  {
+   "@id": "urn:ujg:proxion:talk-close",
+   "@type": "State",
+   "label": "“Close this room and remove member access? Your saved messages and files will remain in your pod.”"
+  },
+  {
+   "@id": "urn:ujg:proxion:talk-leave",
+   "@type": "State",
+   "label": "“Leave this room? You can rejoin with the invite link.”"
+  },
+  {
+   "@id": "urn:ujg:proxion:talk-read-exit",
+   "@type": "JourneyExit",
+   "label": "Up to date"
+  },
+  {
+   "@id": "urn:ujg:proxion:talk-gone-exit",
+   "@type": "JourneyExit",
+   "label": "Out of the room"
+  },
+  {
+   "@id": "urn:ujg:proxion:talk-t1",
+   "@type": "Transition",
+   "label": "Write a message and send it",
+   "from": "urn:ujg:proxion:talk-feed",
+   "to": "urn:ujg:proxion:talk-feed",
+   "tags": [
+    "primary",
+    "pod-write"
+   ]
+  },
+  {
+   "@id": "urn:ujg:proxion:talk-t2",
+   "@type": "Transition",
+   "label": "No key on this device",
+   "from": "urn:ujg:proxion:talk-feed",
+   "to": "urn:ujg:proxion:talk-no-key",
+   "tags": [
+    "error"
+   ]
+  },
+  {
+   "@id": "urn:ujg:proxion:talk-t3",
+   "@type": "Transition",
+   "label": "The key arrives",
+   "from": "urn:ujg:proxion:talk-no-key",
+   "to": "urn:ujg:proxion:talk-feed"
+  },
+  {
+   "@id": "urn:ujg:proxion:talk-t4",
+   "@type": "Transition",
+   "label": "The pod doesn’t take it",
+   "from": "urn:ujg:proxion:talk-feed",
+   "to": "urn:ujg:proxion:talk-not-saved",
+   "tags": [
+    "error"
+   ]
+  },
+  {
+   "@id": "urn:ujg:proxion:talk-t5",
+   "@type": "Transition",
+   "label": "Click “Retry”",
+   "from": "urn:ujg:proxion:talk-not-saved",
+   "to": "urn:ujg:proxion:talk-feed"
+  },
+  {
+   "@id": "urn:ujg:proxion:talk-t6",
+   "@type": "Transition",
+   "label": "Open the menu of a message",
+   "from": "urn:ujg:proxion:talk-feed",
+   "to": "urn:ujg:proxion:talk-edit"
+  },
+  {
+   "@id": "urn:ujg:proxion:talk-t7",
+   "@type": "Transition",
+   "label": "React or change it",
+   "from": "urn:ujg:proxion:talk-edit",
+   "to": "urn:ujg:proxion:talk-feed",
+   "tags": [
+    "pod-write"
+   ]
+  },
+  {
+   "@id": "urn:ujg:proxion:talk-t8",
+   "@type": "Transition",
+   "label": "Click “Delete”",
+   "from": "urn:ujg:proxion:talk-edit",
+   "to": "urn:ujg:proxion:talk-delete"
+  },
+  {
+   "@id": "urn:ujg:proxion:talk-t9",
+   "@type": "Transition",
+   "label": "Click “Delete” again",
+   "from": "urn:ujg:proxion:talk-delete",
+   "to": "urn:ujg:proxion:talk-feed",
+   "tags": [
+    "delete",
+    "pod-write"
+   ]
+  },
+  {
+   "@id": "urn:ujg:proxion:talk-t10",
+   "@type": "Transition",
+   "label": "Click the poll button",
+   "from": "urn:ujg:proxion:talk-feed",
+   "to": "urn:ujg:proxion:talk-poll"
+  },
+  {
+   "@id": "urn:ujg:proxion:talk-t11",
+   "@type": "Transition",
+   "label": "Click “Create poll”",
+   "from": "urn:ujg:proxion:talk-poll",
+   "to": "urn:ujg:proxion:talk-feed",
+   "tags": [
+    "pod-write"
+   ]
+  },
+  {
+   "@id": "urn:ujg:proxion:talk-t12",
+   "@type": "Transition",
+   "label": "Click “Attach a file”",
+   "from": "urn:ujg:proxion:talk-feed",
+   "to": "urn:ujg:proxion:talk-file"
+  },
+  {
+   "@id": "urn:ujg:proxion:talk-t13",
+   "@type": "Transition",
+   "label": "Click “Send”",
+   "from": "urn:ujg:proxion:talk-file",
+   "to": "urn:ujg:proxion:talk-serving",
+   "tags": [
+    "pod-write"
+   ]
+  },
+  {
+   "@id": "urn:ujg:proxion:talk-t14",
+   "@type": "Transition",
+   "label": "Click “Cancel”",
+   "from": "urn:ujg:proxion:talk-file",
+   "to": "urn:ujg:proxion:talk-feed",
+   "tags": [
+    "cancel"
+   ]
+  },
+  {
+   "@id": "urn:ujg:proxion:talk-t15",
+   "@type": "Transition",
+   "label": "Click “Stop serving”, or write on",
+   "from": "urn:ujg:proxion:talk-serving",
+   "to": "urn:ujg:proxion:talk-feed",
+   "tags": [
+    "back"
+   ]
+  },
+  {
+   "@id": "urn:ujg:proxion:talk-t16",
+   "@type": "Transition",
+   "label": "Someone sends a file",
+   "from": "urn:ujg:proxion:talk-feed",
+   "to": "urn:ujg:proxion:talk-offered"
+  },
+  {
+   "@id": "urn:ujg:proxion:talk-t17",
+   "@type": "Transition",
+   "label": "Click “Download”: it comes straight from the other device",
+   "from": "urn:ujg:proxion:talk-offered",
+   "to": "urn:ujg:proxion:talk-feed",
+   "tags": [
+    "back"
+   ]
+  },
+  {
+   "@id": "urn:ujg:proxion:talk-t18",
+   "@type": "Transition",
+   "label": "Open “Members”",
+   "from": "urn:ujg:proxion:talk-feed",
+   "to": "urn:ujg:proxion:talk-members"
+  },
+  {
+   "@id": "urn:ujg:proxion:talk-t19",
+   "@type": "Transition",
+   "label": "Close it",
+   "from": "urn:ujg:proxion:talk-members",
+   "to": "urn:ujg:proxion:talk-feed",
+   "tags": [
+    "back"
+   ]
+  },
+  {
+   "@id": "urn:ujg:proxion:talk-t20",
+   "@type": "Transition",
+   "label": "Own room: “Delete room”",
+   "from": "urn:ujg:proxion:talk-feed",
+   "to": "urn:ujg:proxion:talk-close"
+  },
+  {
+   "@id": "urn:ujg:proxion:talk-t21",
+   "@type": "Transition",
+   "label": "Confirm",
+   "from": "urn:ujg:proxion:talk-close",
+   "to": "urn:ujg:proxion:talk-gone-exit",
+   "tags": [
+    "delete",
+    "pod-write"
+   ]
+  },
+  {
+   "@id": "urn:ujg:proxion:talk-t22",
+   "@type": "Transition",
+   "label": "Someone else’s room: “Leave room”",
+   "from": "urn:ujg:proxion:talk-feed",
+   "to": "urn:ujg:proxion:talk-leave"
+  },
+  {
+   "@id": "urn:ujg:proxion:talk-t23",
+   "@type": "Transition",
+   "label": "Confirm",
+   "from": "urn:ujg:proxion:talk-leave",
+   "to": "urn:ujg:proxion:talk-gone-exit",
+   "tags": [
+    "delete",
+    "pod-write"
+   ]
+  },
+  {
+   "@id": "urn:ujg:proxion:talk-t24",
+   "@type": "Transition",
+   "label": "Click “Cancel”",
+   "from": "urn:ujg:proxion:talk-leave",
+   "to": "urn:ujg:proxion:talk-feed",
+   "tags": [
+    "cancel"
+   ]
+  },
+  {
+   "@id": "urn:ujg:proxion:talk-t25",
+   "@type": "Transition",
+   "label": "Read to the end",
+   "from": "urn:ujg:proxion:talk-feed",
+   "to": "urn:ujg:proxion:talk-read-exit",
+   "tags": [
+    "primary",
+    "outcome"
+   ]
+  },
+  {
+   "@id": "urn:ujg:proxion:talk-journey",
+   "@type": "Journey",
+   "label": "Talk in a room",
+   "defaultEntryRef": "urn:ujg:proxion:talk-open-entry",
+   "entryRefs": [
+    "urn:ujg:proxion:talk-open-entry"
+   ],
+   "stateRefs": [
+    "urn:ujg:proxion:talk-feed",
+    "urn:ujg:proxion:talk-no-key",
+    "urn:ujg:proxion:talk-not-saved",
+    "urn:ujg:proxion:talk-edit",
+    "urn:ujg:proxion:talk-poll",
+    "urn:ujg:proxion:talk-delete",
+    "urn:ujg:proxion:talk-file",
+    "urn:ujg:proxion:talk-serving",
+    "urn:ujg:proxion:talk-offered",
+    "urn:ujg:proxion:talk-members",
+    "urn:ujg:proxion:talk-close",
+    "urn:ujg:proxion:talk-leave"
+   ],
+   "transitionRefs": [
+    "urn:ujg:proxion:talk-t1",
+    "urn:ujg:proxion:talk-t2",
+    "urn:ujg:proxion:talk-t3",
+    "urn:ujg:proxion:talk-t4",
+    "urn:ujg:proxion:talk-t5",
+    "urn:ujg:proxion:talk-t6",
+    "urn:ujg:proxion:talk-t7",
+    "urn:ujg:proxion:talk-t8",
+    "urn:ujg:proxion:talk-t9",
+    "urn:ujg:proxion:talk-t10",
+    "urn:ujg:proxion:talk-t11",
+    "urn:ujg:proxion:talk-t12",
+    "urn:ujg:proxion:talk-t13",
+    "urn:ujg:proxion:talk-t14",
+    "urn:ujg:proxion:talk-t15",
+    "urn:ujg:proxion:talk-t16",
+    "urn:ujg:proxion:talk-t17",
+    "urn:ujg:proxion:talk-t18",
+    "urn:ujg:proxion:talk-t19",
+    "urn:ujg:proxion:talk-t20",
+    "urn:ujg:proxion:talk-t21",
+    "urn:ujg:proxion:talk-t22",
+    "urn:ujg:proxion:talk-t23",
+    "urn:ujg:proxion:talk-t24",
+    "urn:ujg:proxion:talk-t25"
+   ],
+   "exitRefs": [
+    "urn:ujg:proxion:talk-read-exit",
+    "urn:ujg:proxion:talk-gone-exit"
+   ]
+  },
+  {
+   "@id": "urn:ujg:proxion:dm-add-entry",
+   "@type": "JourneyEntry",
+   "label": "Click “Add contact”, or choose a room member",
+   "stateRef": "urn:ujg:proxion:dm-address"
+  },
+  {
+   "@id": "urn:ujg:proxion:dm-address",
+   "@type": "State",
+   "label": "“Add contact” with the person’s WebID: “This saves the person in your contacts so you can message them. It does not add you to their contacts.”"
+  },
+  {
+   "@id": "urn:ujg:proxion:dm-no-webid",
+   "@type": "State",
+   "label": "“That does not look like a Solid WebID. A WebID usually looks like https://pod.example/alice/profile/card#me.”"
+  },
+  {
+   "@id": "urn:ujg:proxion:dm-thread",
+   "@type": "State",
+   "label": "The conversation: messages are encrypted in the browser and put into a drop box in the other person’s pod; there the sender’s WebID, name and the time are readable, not the text"
+  },
+  {
+   "@id": "urn:ujg:proxion:dm-no-key",
+   "@type": "State",
+   "label": "“Message not sent”: “Can't send yet: waiting for …'s encryption key. Ask them to open Proxion.”, with “Keep waiting” and “Send unencrypted”"
+  },
+  {
+   "@id": "urn:ujg:proxion:dm-sent",
+   "@type": "State",
+   "label": "The message lies in the other person’s pod until their Proxion has fetched it, then it is deleted. Both keep the conversation only in their browsers; in a new browser it is empty, even with the keys restored"
+  },
+  {
+   "@id": "urn:ujg:proxion:dm-unverified",
+   "@type": "State",
+   "label": "“Unverified message, not opened: its signature did not match this sender's published identity.”"
+  },
+  {
+   "@id": "urn:ujg:proxion:dm-verify",
+   "@type": "State",
+   "label": "“Verify contact”: “Compare this number with your contact in person or on a call.”"
+  },
+  {
+   "@id": "urn:ujg:proxion:dm-friend",
+   "@type": "State",
+   "label": "“Add friend”: “Send a friend request. They can accept or decline it. You can also send a DM without being friends.”"
+  },
+  {
+   "@id": "urn:ujg:proxion:dm-asked",
+   "@type": "State",
+   "label": "The request is on its way: “Waiting for an answer”"
+  },
+  {
+   "@id": "urn:ujg:proxion:dm-request",
+   "@type": "State",
+   "label": "“Friend requests”: someone asks, with “Accept” and “Decline”"
+  },
+  {
+   "@id": "urn:ujg:proxion:dm-friend-entry",
+   "@type": "JourneyEntry",
+   "label": "Click “Add friend”",
+   "stateRef": "urn:ujg:proxion:dm-friend"
+  },
+  {
+   "@id": "urn:ujg:proxion:dm-asked-entry",
+   "@type": "JourneyEntry",
+   "label": "Someone sends a friend request",
+   "stateRef": "urn:ujg:proxion:dm-request"
+  },
+  {
+   "@id": "urn:ujg:proxion:dm-done-exit",
+   "@type": "JourneyExit",
+   "label": "Written"
+  },
+  {
+   "@id": "urn:ujg:proxion:dm-friends-exit",
+   "@type": "JourneyExit",
+   "label": "In each other’s list of friends"
+  },
+  {
+   "@id": "urn:ujg:proxion:dm-none-exit",
+   "@type": "JourneyExit",
+   "label": "Not written"
+  },
+  {
+   "@id": "urn:ujg:proxion:dm-t1",
+   "@type": "Transition",
+   "label": "Click “Add”",
+   "from": "urn:ujg:proxion:dm-address",
+   "to": "urn:ujg:proxion:dm-thread",
+   "tags": [
+    "primary",
+    "pod-write"
+   ]
+  },
+  {
+   "@id": "urn:ujg:proxion:dm-t2",
+   "@type": "Transition",
+   "label": "Not a WebID",
+   "from": "urn:ujg:proxion:dm-address",
+   "to": "urn:ujg:proxion:dm-no-webid",
+   "tags": [
+    "error"
+   ]
+  },
+  {
+   "@id": "urn:ujg:proxion:dm-t3",
+   "@type": "Transition",
+   "label": "Correct it",
+   "from": "urn:ujg:proxion:dm-no-webid",
+   "to": "urn:ujg:proxion:dm-address",
+   "tags": [
+    "back"
+   ]
+  },
+  {
+   "@id": "urn:ujg:proxion:dm-t4",
+   "@type": "Transition",
+   "label": "Click “Cancel”",
+   "from": "urn:ujg:proxion:dm-address",
+   "to": "urn:ujg:proxion:dm-none-exit",
+   "tags": [
+    "cancel"
+   ]
+  },
+  {
+   "@id": "urn:ujg:proxion:dm-t5",
+   "@type": "Transition",
+   "label": "Write and send",
+   "from": "urn:ujg:proxion:dm-thread",
+   "to": "urn:ujg:proxion:dm-sent",
+   "tags": [
+    "primary",
+    "pod-write"
+   ]
+  },
+  {
+   "@id": "urn:ujg:proxion:dm-t6",
+   "@type": "Transition",
+   "label": "The person has never opened Proxion",
+   "from": "urn:ujg:proxion:dm-thread",
+   "to": "urn:ujg:proxion:dm-no-key",
+   "tags": [
+    "error"
+   ]
+  },
+  {
+   "@id": "urn:ujg:proxion:dm-t7",
+   "@type": "Transition",
+   "label": "Click “Keep waiting”: the text stays in the field",
+   "from": "urn:ujg:proxion:dm-no-key",
+   "to": "urn:ujg:proxion:dm-none-exit",
+   "tags": [
+    "cancel"
+   ]
+  },
+  {
+   "@id": "urn:ujg:proxion:dm-t8",
+   "@type": "Transition",
+   "label": "Click “Send unencrypted”",
+   "from": "urn:ujg:proxion:dm-no-key",
+   "to": "urn:ujg:proxion:dm-sent",
+   "tags": [
+    "pod-write"
+   ]
+  },
+  {
+   "@id": "urn:ujg:proxion:dm-t9",
+   "@type": "Transition",
+   "label": "Wait for the answer",
+   "from": "urn:ujg:proxion:dm-sent",
+   "to": "urn:ujg:proxion:dm-done-exit",
+   "tags": [
+    "outcome"
+   ]
+  },
+  {
+   "@id": "urn:ujg:proxion:dm-t10",
+   "@type": "Transition",
+   "label": "A message with a wrong signature comes in",
+   "from": "urn:ujg:proxion:dm-thread",
+   "to": "urn:ujg:proxion:dm-unverified",
+   "tags": [
+    "error"
+   ]
+  },
+  {
+   "@id": "urn:ujg:proxion:dm-t11",
+   "@type": "Transition",
+   "label": "Go on",
+   "from": "urn:ujg:proxion:dm-unverified",
+   "to": "urn:ujg:proxion:dm-thread",
+   "tags": [
+    "back"
+   ]
+  },
+  {
+   "@id": "urn:ujg:proxion:dm-t12",
+   "@type": "Transition",
+   "label": "Click “Verify”",
+   "from": "urn:ujg:proxion:dm-thread",
+   "to": "urn:ujg:proxion:dm-verify"
+  },
+  {
+   "@id": "urn:ujg:proxion:dm-t13",
+   "@type": "Transition",
+   "label": "Click “Mark as verified” or “Cancel”",
+   "from": "urn:ujg:proxion:dm-verify",
+   "to": "urn:ujg:proxion:dm-thread",
+   "tags": [
+    "back"
+   ]
+  },
+  {
+   "@id": "urn:ujg:proxion:dm-t14",
+   "@type": "Transition",
+   "label": "Click “Send friend request”",
+   "from": "urn:ujg:proxion:dm-friend",
+   "to": "urn:ujg:proxion:dm-asked",
+   "tags": [
+    "primary",
+    "pod-write"
+   ]
+  },
+  {
+   "@id": "urn:ujg:proxion:dm-t15",
+   "@type": "Transition",
+   "label": "Click “Cancel”",
+   "from": "urn:ujg:proxion:dm-friend",
+   "to": "urn:ujg:proxion:dm-none-exit",
+   "tags": [
+    "cancel"
+   ]
+  },
+  {
+   "@id": "urn:ujg:proxion:dm-t16",
+   "@type": "Transition",
+   "label": "They accept",
+   "from": "urn:ujg:proxion:dm-asked",
+   "to": "urn:ujg:proxion:dm-friends-exit",
+   "tags": [
+    "primary"
+   ]
+  },
+  {
+   "@id": "urn:ujg:proxion:dm-t17",
+   "@type": "Transition",
+   "label": "Click “Cancel request”, or they decline",
+   "from": "urn:ujg:proxion:dm-asked",
+   "to": "urn:ujg:proxion:dm-none-exit",
+   "tags": [
+    "cancel"
+   ]
+  },
+  {
+   "@id": "urn:ujg:proxion:dm-t18",
+   "@type": "Transition",
+   "label": "Click “Accept”",
+   "from": "urn:ujg:proxion:dm-request",
+   "to": "urn:ujg:proxion:dm-friends-exit",
+   "tags": [
+    "primary",
+    "pod-write",
+    "outcome"
+   ]
+  },
+  {
+   "@id": "urn:ujg:proxion:dm-t19",
+   "@type": "Transition",
+   "label": "Click “Decline”",
+   "from": "urn:ujg:proxion:dm-request",
+   "to": "urn:ujg:proxion:dm-none-exit",
+   "tags": [
+    "cancel"
+   ]
+  },
+  {
+   "@id": "urn:ujg:proxion:dm-journey",
+   "@type": "Journey",
+   "label": "Write to one person",
+   "defaultEntryRef": "urn:ujg:proxion:dm-add-entry",
+   "entryRefs": [
+    "urn:ujg:proxion:dm-add-entry",
+    "urn:ujg:proxion:dm-friend-entry",
+    "urn:ujg:proxion:dm-asked-entry"
+   ],
+   "stateRefs": [
+    "urn:ujg:proxion:dm-address",
+    "urn:ujg:proxion:dm-no-webid",
+    "urn:ujg:proxion:dm-thread",
+    "urn:ujg:proxion:dm-no-key",
+    "urn:ujg:proxion:dm-sent",
+    "urn:ujg:proxion:dm-unverified",
+    "urn:ujg:proxion:dm-verify",
+    "urn:ujg:proxion:dm-friend",
+    "urn:ujg:proxion:dm-asked",
+    "urn:ujg:proxion:dm-request"
+   ],
+   "transitionRefs": [
+    "urn:ujg:proxion:dm-t1",
+    "urn:ujg:proxion:dm-t2",
+    "urn:ujg:proxion:dm-t3",
+    "urn:ujg:proxion:dm-t4",
+    "urn:ujg:proxion:dm-t5",
+    "urn:ujg:proxion:dm-t6",
+    "urn:ujg:proxion:dm-t7",
+    "urn:ujg:proxion:dm-t8",
+    "urn:ujg:proxion:dm-t9",
+    "urn:ujg:proxion:dm-t10",
+    "urn:ujg:proxion:dm-t11",
+    "urn:ujg:proxion:dm-t12",
+    "urn:ujg:proxion:dm-t13",
+    "urn:ujg:proxion:dm-t14",
+    "urn:ujg:proxion:dm-t15",
+    "urn:ujg:proxion:dm-t16",
+    "urn:ujg:proxion:dm-t17",
+    "urn:ujg:proxion:dm-t18",
+    "urn:ujg:proxion:dm-t19"
+   ],
+   "exitRefs": [
+    "urn:ujg:proxion:dm-done-exit",
+    "urn:ujg:proxion:dm-friends-exit",
+    "urn:ujg:proxion:dm-none-exit"
+   ]
+  },
+  {
+   "@id": "urn:ujg:proxion:call-out-entry",
+   "@type": "JourneyEntry",
+   "label": "Click “Call” or “Video”",
+   "stateRef": "urn:ujg:proxion:call-preview"
+  },
+  {
+   "@id": "urn:ujg:proxion:call-in-entry",
+   "@type": "JourneyEntry",
+   "label": "Someone calls",
+   "stateRef": "urn:ujg:proxion:call-ringing"
+  },
+  {
+   "@id": "urn:ujg:proxion:call-preview",
+   "@type": "State",
+   "label": "“Check your camera and microphone”"
+  },
+  {
+   "@id": "urn:ujg:proxion:call-ringing",
+   "@type": "State",
+   "label": "“Incoming call from …” or “Calling…”; the calls are arranged over drop boxes in both pods"
+  },
+  {
+   "@id": "urn:ujg:proxion:call-talking",
+   "@type": "State",
+   "label": "“In call …”: sound and picture go straight between the devices, so each side sees the other’s IP address"
+  },
+  {
+   "@id": "urn:ujg:proxion:call-no-mic",
+   "@type": "State",
+   "label": "“Microphone is required to start a call.”, with the reason above it"
+  },
+  {
+   "@id": "urn:ujg:proxion:call-no-way",
+   "@type": "State",
+   "label": "“Couldn't connect the call. This network is blocking a direct connection and needs a relay server to get through.”"
+  },
+  {
+   "@id": "urn:ujg:proxion:call-relay",
+   "@type": "State",
+   "label": "Settings, “Calls”: a relay of one’s own, “Use a free public relay …” and Google’s STUN servers, both “Off by default” and with a note that they see your IP address"
+  },
+  {
+   "@id": "urn:ujg:proxion:call-over-exit",
+   "@type": "JourneyExit",
+   "label": "“Call ended”"
+  },
+  {
+   "@id": "urn:ujg:proxion:call-none-exit",
+   "@type": "JourneyExit",
+   "label": "No call"
+  },
+  {
+   "@id": "urn:ujg:proxion:call-t1",
+   "@type": "Transition",
+   "label": "Click “Join call”",
+   "from": "urn:ujg:proxion:call-preview",
+   "to": "urn:ujg:proxion:call-ringing",
+   "tags": [
+    "primary",
+    "pod-write"
+   ]
+  },
+  {
+   "@id": "urn:ujg:proxion:call-t2",
+   "@type": "Transition",
+   "label": "No microphone, or no permission",
+   "from": "urn:ujg:proxion:call-preview",
+   "to": "urn:ujg:proxion:call-no-mic",
+   "tags": [
+    "error"
+   ]
+  },
+  {
+   "@id": "urn:ujg:proxion:call-t3",
+   "@type": "Transition",
+   "label": "Give the permission in the browser first",
+   "from": "urn:ujg:proxion:call-no-mic",
+   "to": "urn:ujg:proxion:call-none-exit",
+   "tags": [
+    "back"
+   ]
+  },
+  {
+   "@id": "urn:ujg:proxion:call-t4",
+   "@type": "Transition",
+   "label": "Click “Cancel”",
+   "from": "urn:ujg:proxion:call-preview",
+   "to": "urn:ujg:proxion:call-none-exit",
+   "tags": [
+    "cancel"
+   ]
+  },
+  {
+   "@id": "urn:ujg:proxion:call-t5",
+   "@type": "Transition",
+   "label": "Answered",
+   "from": "urn:ujg:proxion:call-ringing",
+   "to": "urn:ujg:proxion:call-talking",
+   "tags": [
+    "primary"
+   ]
+  },
+  {
+   "@id": "urn:ujg:proxion:call-t6",
+   "@type": "Transition",
+   "label": "“Call declined” or “Call not answered”",
+   "from": "urn:ujg:proxion:call-ringing",
+   "to": "urn:ujg:proxion:call-none-exit"
+  },
+  {
+   "@id": "urn:ujg:proxion:call-t7",
+   "@type": "Transition",
+   "label": "Click “End call”",
+   "from": "urn:ujg:proxion:call-talking",
+   "to": "urn:ujg:proxion:call-over-exit",
+   "tags": [
+    "outcome"
+   ]
+  },
+  {
+   "@id": "urn:ujg:proxion:call-t8",
+   "@type": "Transition",
+   "label": "No direct connection",
+   "from": "urn:ujg:proxion:call-ringing",
+   "to": "urn:ujg:proxion:call-no-way",
+   "tags": [
+    "error"
+   ]
+  },
+  {
+   "@id": "urn:ujg:proxion:call-t9",
+   "@type": "Transition",
+   "label": "Set up a relay",
+   "from": "urn:ujg:proxion:call-no-way",
+   "to": "urn:ujg:proxion:call-relay"
+  },
+  {
+   "@id": "urn:ujg:proxion:call-t10",
+   "@type": "Transition",
+   "label": "Call again",
+   "from": "urn:ujg:proxion:call-relay",
+   "to": "urn:ujg:proxion:call-none-exit",
+   "tags": [
+    "back"
+   ]
+  },
+  {
+   "@id": "urn:ujg:proxion:call-journey",
+   "@type": "Journey",
+   "label": "Call someone",
+   "defaultEntryRef": "urn:ujg:proxion:call-out-entry",
+   "entryRefs": [
+    "urn:ujg:proxion:call-out-entry",
+    "urn:ujg:proxion:call-in-entry"
+   ],
+   "stateRefs": [
+    "urn:ujg:proxion:call-preview",
+    "urn:ujg:proxion:call-ringing",
+    "urn:ujg:proxion:call-talking",
+    "urn:ujg:proxion:call-no-mic",
+    "urn:ujg:proxion:call-no-way",
+    "urn:ujg:proxion:call-relay"
+   ],
+   "transitionRefs": [
+    "urn:ujg:proxion:call-t1",
+    "urn:ujg:proxion:call-t2",
+    "urn:ujg:proxion:call-t3",
+    "urn:ujg:proxion:call-t4",
+    "urn:ujg:proxion:call-t5",
+    "urn:ujg:proxion:call-t6",
+    "urn:ujg:proxion:call-t7",
+    "urn:ujg:proxion:call-t8",
+    "urn:ujg:proxion:call-t9",
+    "urn:ujg:proxion:call-t10"
+   ],
+   "exitRefs": [
+    "urn:ujg:proxion:call-over-exit",
+    "urn:ujg:proxion:call-none-exit"
+   ]
+  },
+  {
+   "@id": "urn:ujg:proxion:solidchat-new-entry",
+   "@type": "JourneyEntry",
+   "label": "Click + “New Solid conversation”",
+   "stateRef": "urn:ujg:proxion:solidchat-dialog"
+  },
+  {
+   "@id": "urn:ujg:proxion:solidchat-dialog",
+   "@type": "State",
+   "label": "“New Solid conversation”: “These messages are shared plaintext, not end-to-end encrypted.”; host one, join by link, find someone’s chats by WebID, or take an invitation"
+  },
+  {
+   "@id": "urn:ujg:proxion:solidchat-nothing",
+   "@type": "State",
+   "label": "“No chats found for that WebID.” or “Could not open that conversation (no access?)”"
+  },
+  {
+   "@id": "urn:ujg:proxion:solidchat-quiet",
+   "@type": "State",
+   "label": "“Access granted; no reachable inbox to notify.”: the invited person can open the chat but isn’t told, so the link has to be passed on"
+  },
+  {
+   "@id": "urn:ujg:proxion:solidchat-chat",
+   "@type": "State",
+   "label": "The conversation, marked “Plaintext”: everything lies readable in the host’s pod, for the people invited"
+  },
+  {
+   "@id": "urn:ujg:proxion:solidchat-done-exit",
+   "@type": "JourneyExit",
+   "label": "Conversation is in the list"
+  },
+  {
+   "@id": "urn:ujg:proxion:solidchat-none-exit",
+   "@type": "JourneyExit",
+   "label": "No conversation"
+  },
+  {
+   "@id": "urn:ujg:proxion:solidchat-t1",
+   "@type": "Transition",
+   "label": "Host one, or join one",
+   "from": "urn:ujg:proxion:solidchat-dialog",
+   "to": "urn:ujg:proxion:solidchat-chat",
+   "tags": [
+    "primary",
+    "pod-write"
+   ]
+  },
+  {
+   "@id": "urn:ujg:proxion:solidchat-t2",
+   "@type": "Transition",
+   "label": "Host one with someone whose inbox takes nothing",
+   "from": "urn:ujg:proxion:solidchat-dialog",
+   "to": "urn:ujg:proxion:solidchat-quiet",
+   "tags": [
+    "pod-write"
+   ]
+  },
+  {
+   "@id": "urn:ujg:proxion:solidchat-t3",
+   "@type": "Transition",
+   "label": "Go on",
+   "from": "urn:ujg:proxion:solidchat-quiet",
+   "to": "urn:ujg:proxion:solidchat-chat"
+  },
+  {
+   "@id": "urn:ujg:proxion:solidchat-t4",
+   "@type": "Transition",
+   "label": "Nothing there, or no access",
+   "from": "urn:ujg:proxion:solidchat-dialog",
+   "to": "urn:ujg:proxion:solidchat-nothing",
+   "tags": [
+    "error"
+   ]
+  },
+  {
+   "@id": "urn:ujg:proxion:solidchat-t5",
+   "@type": "Transition",
+   "label": "Try another address",
+   "from": "urn:ujg:proxion:solidchat-nothing",
+   "to": "urn:ujg:proxion:solidchat-dialog",
+   "tags": [
+    "back"
+   ]
+  },
+  {
+   "@id": "urn:ujg:proxion:solidchat-t6",
+   "@type": "Transition",
+   "label": "Click “Close”",
+   "from": "urn:ujg:proxion:solidchat-dialog",
+   "to": "urn:ujg:proxion:solidchat-none-exit",
+   "tags": [
+    "cancel"
+   ]
+  },
+  {
+   "@id": "urn:ujg:proxion:solidchat-t7",
+   "@type": "Transition",
+   "label": "Write a message",
+   "from": "urn:ujg:proxion:solidchat-chat",
+   "to": "urn:ujg:proxion:solidchat-chat",
+   "tags": [
+    "primary",
+    "pod-write"
+   ]
+  },
+  {
+   "@id": "urn:ujg:proxion:solidchat-t8",
+   "@type": "Transition",
+   "label": "Go back",
+   "from": "urn:ujg:proxion:solidchat-chat",
+   "to": "urn:ujg:proxion:solidchat-done-exit",
+   "tags": [
+    "outcome"
+   ]
+  },
+  {
+   "@id": "urn:ujg:proxion:solidchat-journey",
+   "@type": "Journey",
+   "label": "Open a chat of other Solid apps",
+   "defaultEntryRef": "urn:ujg:proxion:solidchat-new-entry",
+   "entryRefs": [
+    "urn:ujg:proxion:solidchat-new-entry"
+   ],
+   "stateRefs": [
+    "urn:ujg:proxion:solidchat-dialog",
+    "urn:ujg:proxion:solidchat-nothing",
+    "urn:ujg:proxion:solidchat-quiet",
+    "urn:ujg:proxion:solidchat-chat"
+   ],
+   "transitionRefs": [
+    "urn:ujg:proxion:solidchat-t1",
+    "urn:ujg:proxion:solidchat-t2",
+    "urn:ujg:proxion:solidchat-t3",
+    "urn:ujg:proxion:solidchat-t4",
+    "urn:ujg:proxion:solidchat-t5",
+    "urn:ujg:proxion:solidchat-t6",
+    "urn:ujg:proxion:solidchat-t7",
+    "urn:ujg:proxion:solidchat-t8"
+   ],
+   "exitRefs": [
+    "urn:ujg:proxion:solidchat-done-exit",
+    "urn:ujg:proxion:solidchat-none-exit"
+   ]
+  },
+  {
+   "@id": "urn:ujg:proxion:keys-settings-entry",
+   "@type": "JourneyEntry",
+   "label": "Open “Settings”",
+   "stateRef": "urn:ujg:proxion:keys-settings"
+  },
+  {
+   "@id": "urn:ujg:proxion:keys-settings",
+   "@type": "State",
+   "label": "“Profile”, “Privacy”, “Pending direct messages”, “Pod & sync”, “Backup & recovery”, “Blocked users”, “Calls”, “About” and “Danger zone”"
+  },
+  {
+   "@id": "urn:ujg:proxion:keys-backup",
+   "@type": "State",
+   "label": "“Key backup”: an encrypted copy of the keys for the pod or a file, with a recovery code “shown only once”"
+  },
+  {
+   "@id": "urn:ujg:proxion:keys-archive",
+   "@type": "State",
+   "label": "“Archive DM history to my pod”, “Off by default”: “Stores your decrypted DM history on your own pod (private, only you can read it) so it syncs across your devices.” In the test nothing was stored: the browser build skips conversations named by a WebID, without a message"
+  },
+  {
+   "@id": "urn:ujg:proxion:keys-signout",
+   "@type": "State",
+   "label": "“Sign out of your pod?”: “Proxion stops syncing with your pod. Your identity, rooms and messages on this device are kept.”"
+  },
+  {
+   "@id": "urn:ujg:proxion:keys-restore",
+   "@type": "State",
+   "label": "“Restore your keys”: “This browser has no keys for your account yet, and your pod has a key backup.” Restore it, or “Start fresh”"
+  },
+  {
+   "@id": "urn:ujg:proxion:keys-reset",
+   "@type": "State",
+   "label": "“Reset all local data”: clears Proxion’s data for all accounts on this browser; what is in the pod stays"
+  },
+  {
+   "@id": "urn:ujg:proxion:keys-elsewhere-entry",
+   "@type": "JourneyEntry",
+   "label": "Sign in in a new browser",
+   "stateRef": "urn:ujg:proxion:keys-restore"
+  },
+  {
+   "@id": "urn:ujg:proxion:keys-done-exit",
+   "@type": "JourneyExit",
+   "label": "Settings closed"
+  },
+  {
+   "@id": "urn:ujg:proxion:keys-restored-exit",
+   "@type": "JourneyExit",
+   "label": "Proxion opens in the new browser"
+  },
+  {
+   "@id": "urn:ujg:proxion:keys-signed-out-exit",
+   "@type": "JourneyExit",
+   "label": "Signed out, back at the start"
+  },
+  {
+   "@id": "urn:ujg:proxion:keys-t1",
+   "@type": "Transition",
+   "label": "Click “Create key backup”",
+   "from": "urn:ujg:proxion:keys-settings",
+   "to": "urn:ujg:proxion:keys-backup",
+   "tags": [
+    "primary"
+   ]
+  },
+  {
+   "@id": "urn:ujg:proxion:keys-t2",
+   "@type": "Transition",
+   "label": "Click “Save to my pod” or “Download file”",
+   "from": "urn:ujg:proxion:keys-backup",
+   "to": "urn:ujg:proxion:keys-done-exit",
+   "tags": [
+    "outcome",
+    "pod-write"
+   ]
+  },
+  {
+   "@id": "urn:ujg:proxion:keys-t3",
+   "@type": "Transition",
+   "label": "Turn on the archive",
+   "from": "urn:ujg:proxion:keys-settings",
+   "to": "urn:ujg:proxion:keys-archive"
+  },
+  {
+   "@id": "urn:ujg:proxion:keys-t4",
+   "@type": "Transition",
+   "label": "Leave it on",
+   "from": "urn:ujg:proxion:keys-archive",
+   "to": "urn:ujg:proxion:keys-done-exit"
+  },
+  {
+   "@id": "urn:ujg:proxion:keys-t5",
+   "@type": "Transition",
+   "label": "Go to “Danger zone”",
+   "from": "urn:ujg:proxion:keys-settings",
+   "to": "urn:ujg:proxion:keys-reset"
+  },
+  {
+   "@id": "urn:ujg:proxion:keys-t6",
+   "@type": "Transition",
+   "label": "Confirm",
+   "from": "urn:ujg:proxion:keys-reset",
+   "to": "urn:ujg:proxion:keys-signed-out-exit",
+   "tags": [
+    "delete"
+   ]
+  },
+  {
+   "@id": "urn:ujg:proxion:keys-t7",
+   "@type": "Transition",
+   "label": "Click “Cancel”",
+   "from": "urn:ujg:proxion:keys-reset",
+   "to": "urn:ujg:proxion:keys-settings",
+   "tags": [
+    "cancel"
+   ]
+  },
+  {
+   "@id": "urn:ujg:proxion:keys-t8",
+   "@type": "Transition",
+   "label": "Click “Sign out of pod”",
+   "from": "urn:ujg:proxion:keys-settings",
+   "to": "urn:ujg:proxion:keys-signout"
+  },
+  {
+   "@id": "urn:ujg:proxion:keys-t9",
+   "@type": "Transition",
+   "label": "Click “Sign out”",
+   "from": "urn:ujg:proxion:keys-signout",
+   "to": "urn:ujg:proxion:keys-signed-out-exit"
+  },
+  {
+   "@id": "urn:ujg:proxion:keys-t10",
+   "@type": "Transition",
+   "label": "Click “Cancel”",
+   "from": "urn:ujg:proxion:keys-signout",
+   "to": "urn:ujg:proxion:keys-settings",
+   "tags": [
+    "cancel"
+   ]
+  },
+  {
+   "@id": "urn:ujg:proxion:keys-t11",
+   "@type": "Transition",
+   "label": "Enter the recovery code: rooms can be read again, direct messages don’t come back",
+   "from": "urn:ujg:proxion:keys-restore",
+   "to": "urn:ujg:proxion:keys-restored-exit",
+   "tags": [
+    "primary",
+    "outcome"
+   ]
+  },
+  {
+   "@id": "urn:ujg:proxion:keys-t12",
+   "@type": "Transition",
+   "label": "Click “Start fresh”",
+   "from": "urn:ujg:proxion:keys-restore",
+   "to": "urn:ujg:proxion:keys-restored-exit"
+  },
+  {
+   "@id": "urn:ujg:proxion:keys-t13",
+   "@type": "Transition",
+   "label": "Close them",
+   "from": "urn:ujg:proxion:keys-settings",
+   "to": "urn:ujg:proxion:keys-done-exit",
+   "tags": [
+    "back"
+   ]
+  },
+  {
+   "@id": "urn:ujg:proxion:keys-journey",
+   "@type": "Journey",
+   "label": "Look after keys and stored data",
+   "defaultEntryRef": "urn:ujg:proxion:keys-settings-entry",
+   "entryRefs": [
+    "urn:ujg:proxion:keys-settings-entry",
+    "urn:ujg:proxion:keys-elsewhere-entry"
+   ],
+   "stateRefs": [
+    "urn:ujg:proxion:keys-settings",
+    "urn:ujg:proxion:keys-backup",
+    "urn:ujg:proxion:keys-archive",
+    "urn:ujg:proxion:keys-signout",
+    "urn:ujg:proxion:keys-restore",
+    "urn:ujg:proxion:keys-reset"
+   ],
+   "transitionRefs": [
+    "urn:ujg:proxion:keys-t1",
+    "urn:ujg:proxion:keys-t2",
+    "urn:ujg:proxion:keys-t3",
+    "urn:ujg:proxion:keys-t4",
+    "urn:ujg:proxion:keys-t5",
+    "urn:ujg:proxion:keys-t6",
+    "urn:ujg:proxion:keys-t7",
+    "urn:ujg:proxion:keys-t8",
+    "urn:ujg:proxion:keys-t9",
+    "urn:ujg:proxion:keys-t10",
+    "urn:ujg:proxion:keys-t11",
+    "urn:ujg:proxion:keys-t12",
+    "urn:ujg:proxion:keys-t13"
+   ],
+   "exitRefs": [
+    "urn:ujg:proxion:keys-done-exit",
+    "urn:ujg:proxion:keys-restored-exit",
+    "urn:ujg:proxion:keys-signed-out-exit"
+   ]
+  },
+  {
+   "@id": "urn:ujg:proxion:desktop-install-entry",
+   "@type": "JourneyEntry",
+   "label": "Start the downloaded app",
+   "stateRef": "urn:ujg:proxion:desktop-welcome"
+  },
+  {
+   "@id": "urn:ujg:proxion:desktop-welcome",
+   "@type": "State",
+   "label": "“Welcome to Proxion”: “Start now, no account needed”; app and gateway are one program on this computer"
+  },
+  {
+   "@id": "urn:ujg:proxion:desktop-where",
+   "@type": "State",
+   "label": "“Where should your data live?”: solidcommunity.net, Inrupt PodSpaces or “My own server”"
+  },
+  {
+   "@id": "urn:ujg:proxion:desktop-credentials",
+   "@type": "State",
+   "label": "Pod server, email and password are given to one’s own gateway, which then signs in by itself; after that comes the sign-in at the provider"
+  },
+  {
+   "@id": "urn:ujg:proxion:desktop-no-pod",
+   "@type": "State",
+   "label": "“Without a pod, your messages won't sync across devices and won't be backed up. Continue without a pod?”"
+  },
+  {
+   "@id": "urn:ujg:proxion:desktop-running",
+   "@type": "State",
+   "label": "Messages are kept in the gateway’s database and go from gateway to gateway; the other person’s gateway sees who writes to whom and when, in direct messages not the text"
+  },
+  {
+   "@id": "urn:ujg:proxion:desktop-ready-exit",
+   "@type": "JourneyExit",
+   "label": "“You're all set!”"
+  },
+  {
+   "@id": "urn:ujg:proxion:desktop-t1",
+   "@type": "Transition",
+   "label": "Click “Get started” and enter a name",
+   "from": "urn:ujg:proxion:desktop-welcome",
+   "to": "urn:ujg:proxion:desktop-where",
+   "tags": [
+    "primary"
+   ]
+  },
+  {
+   "@id": "urn:ujg:proxion:desktop-t2",
+   "@type": "Transition",
+   "label": "Choose a provider",
+   "from": "urn:ujg:proxion:desktop-where",
+   "to": "urn:ujg:proxion:desktop-credentials",
+   "tags": [
+    "primary"
+   ]
+  },
+  {
+   "@id": "urn:ujg:proxion:desktop-t3",
+   "@type": "Transition",
+   "label": "Click “Skip”",
+   "from": "urn:ujg:proxion:desktop-where",
+   "to": "urn:ujg:proxion:desktop-no-pod"
+  },
+  {
+   "@id": "urn:ujg:proxion:desktop-t4",
+   "@type": "Transition",
+   "label": "Click “Start without a pod”",
+   "from": "urn:ujg:proxion:desktop-no-pod",
+   "to": "urn:ujg:proxion:desktop-running"
+  },
+  {
+   "@id": "urn:ujg:proxion:desktop-t5",
+   "@type": "Transition",
+   "label": "Pod connected",
+   "from": "urn:ujg:proxion:desktop-credentials",
+   "to": "urn:ujg:proxion:desktop-running",
+   "tags": [
+    "primary"
+   ]
+  },
+  {
+   "@id": "urn:ujg:proxion:desktop-t6",
+   "@type": "Transition",
+   "label": "Start chatting",
+   "from": "urn:ujg:proxion:desktop-running",
+   "to": "urn:ujg:proxion:desktop-ready-exit",
+   "tags": [
+    "primary",
+    "outcome"
+   ]
+  },
+  {
+   "@id": "urn:ujg:proxion:desktop-journey",
+   "@type": "Journey",
+   "label": "Use the desktop app with a gateway of one’s own",
+   "defaultEntryRef": "urn:ujg:proxion:desktop-install-entry",
+   "entryRefs": [
+    "urn:ujg:proxion:desktop-install-entry"
+   ],
+   "stateRefs": [
+    "urn:ujg:proxion:desktop-welcome",
+    "urn:ujg:proxion:desktop-where",
+    "urn:ujg:proxion:desktop-credentials",
+    "urn:ujg:proxion:desktop-no-pod",
+    "urn:ujg:proxion:desktop-running"
+   ],
+   "transitionRefs": [
+    "urn:ujg:proxion:desktop-t1",
+    "urn:ujg:proxion:desktop-t2",
+    "urn:ujg:proxion:desktop-t3",
+    "urn:ujg:proxion:desktop-t4",
+    "urn:ujg:proxion:desktop-t5",
+    "urn:ujg:proxion:desktop-t6"
+   ],
+   "exitRefs": [
+    "urn:ujg:proxion:desktop-ready-exit"
+   ]
+  },
+  {
+   "@id": "urn:ujg:proxion:app-landing-surface",
+   "@type": "Surface",
+   "graphNodeRef": "urn:ujg:proxion:app-landing"
+  },
+  {
+   "@id": "urn:ujg:proxion:app-starting-surface",
+   "@type": "Surface",
+   "graphNodeRef": "urn:ujg:proxion:app-starting"
+  },
+  {
+   "@id": "urn:ujg:proxion:app-setup-surface",
+   "@type": "Surface",
+   "graphNodeRef": "urn:ujg:proxion:app-setup"
+  },
+  {
+   "@id": "urn:ujg:proxion:app-home-surface",
+   "@type": "Surface",
+   "graphNodeRef": "urn:ujg:proxion:app-home"
+  },
+  {
+   "@id": "urn:ujg:proxion:app-second-tab-surface",
+   "@type": "Surface",
+   "graphNodeRef": "urn:ujg:proxion:app-second-tab"
+  },
+  {
+   "@id": "urn:ujg:proxion:app-no-pod-surface",
+   "@type": "Surface",
+   "graphNodeRef": "urn:ujg:proxion:app-no-pod"
+  },
+  {
+   "@id": "urn:ujg:proxion:app-expired-surface",
+   "@type": "Surface",
+   "graphNodeRef": "urn:ujg:proxion:app-expired"
+  },
+  {
+   "@id": "urn:ujg:proxion:lock-new-surface",
+   "@type": "Surface",
+   "graphNodeRef": "urn:ujg:proxion:lock-new"
+  },
+  {
+   "@id": "urn:ujg:proxion:lock-rejected-surface",
+   "@type": "Surface",
+   "graphNodeRef": "urn:ujg:proxion:lock-rejected"
+  },
+  {
+   "@id": "urn:ujg:proxion:lock-mismatch-surface",
+   "@type": "Surface",
+   "graphNodeRef": "urn:ujg:proxion:lock-mismatch"
+  },
+  {
+   "@id": "urn:ujg:proxion:lock-locked-surface",
+   "@type": "Surface",
+   "graphNodeRef": "urn:ujg:proxion:lock-locked"
+  },
+  {
+   "@id": "urn:ujg:proxion:lock-wrong-surface",
+   "@type": "Surface",
+   "graphNodeRef": "urn:ujg:proxion:lock-wrong"
+  },
+  {
+   "@id": "urn:ujg:proxion:lock-erase-surface",
+   "@type": "Surface",
+   "graphNodeRef": "urn:ujg:proxion:lock-erase"
+  },
+  {
+   "@id": "urn:ujg:proxion:signin-form-surface",
+   "@type": "Surface",
+   "graphNodeRef": "urn:ujg:proxion:signin-form"
+  },
+  {
+   "@id": "urn:ujg:proxion:signin-invited-surface",
+   "@type": "Surface",
+   "graphNodeRef": "urn:ujg:proxion:signin-invited"
+  },
+  {
+   "@id": "urn:ujg:proxion:signin-only-https-surface",
+   "@type": "Surface",
+   "graphNodeRef": "urn:ujg:proxion:signin-only-https"
+  },
+  {
+   "@id": "urn:ujg:proxion:signin-failed-surface",
+   "@type": "Surface",
+   "graphNodeRef": "urn:ujg:proxion:signin-failed"
+  },
+  {
+   "@id": "urn:ujg:proxion:signin-provider-surface",
+   "@type": "Surface",
+   "graphNodeRef": "urn:ujg:proxion:signin-provider"
+  },
+  {
+   "@id": "urn:ujg:proxion:signin-cancelled-surface",
+   "@type": "Surface",
+   "graphNodeRef": "urn:ujg:proxion:signin-cancelled"
+  },
+  {
+   "@id": "urn:ujg:proxion:room-form-surface",
+   "@type": "Surface",
+   "graphNodeRef": "urn:ujg:proxion:room-form"
+  },
+  {
+   "@id": "urn:ujg:proxion:room-plain-surface",
+   "@type": "Surface",
+   "graphNodeRef": "urn:ujg:proxion:room-plain"
+  },
+  {
+   "@id": "urn:ujg:proxion:room-creating-surface",
+   "@type": "Surface",
+   "graphNodeRef": "urn:ujg:proxion:room-creating"
+  },
+  {
+   "@id": "urn:ujg:proxion:room-failed-surface",
+   "@type": "Surface",
+   "graphNodeRef": "urn:ujg:proxion:room-failed"
+  },
+  {
+   "@id": "urn:ujg:proxion:room-invite-surface",
+   "@type": "Surface",
+   "graphNodeRef": "urn:ujg:proxion:room-invite"
+  },
+  {
+   "@id": "urn:ujg:proxion:room-request-surface",
+   "@type": "Surface",
+   "graphNodeRef": "urn:ujg:proxion:room-request"
+  },
+  {
+   "@id": "urn:ujg:proxion:room-approved-surface",
+   "@type": "Surface",
+   "graphNodeRef": "urn:ujg:proxion:room-approved"
+  },
+  {
+   "@id": "urn:ujg:proxion:join-check-surface",
+   "@type": "Surface",
+   "graphNodeRef": "urn:ujg:proxion:join-check"
+  },
+  {
+   "@id": "urn:ujg:proxion:join-wrong-kind-surface",
+   "@type": "Surface",
+   "graphNodeRef": "urn:ujg:proxion:join-wrong-kind"
+  },
+  {
+   "@id": "urn:ujg:proxion:join-invalid-surface",
+   "@type": "Surface",
+   "graphNodeRef": "urn:ujg:proxion:join-invalid"
+  },
+  {
+   "@id": "urn:ujg:proxion:join-unreachable-surface",
+   "@type": "Surface",
+   "graphNodeRef": "urn:ujg:proxion:join-unreachable"
+  },
+  {
+   "@id": "urn:ujg:proxion:join-waiting-surface",
+   "@type": "Surface",
+   "graphNodeRef": "urn:ujg:proxion:join-waiting"
+  },
+  {
+   "@id": "urn:ujg:proxion:join-declined-surface",
+   "@type": "Surface",
+   "graphNodeRef": "urn:ujg:proxion:join-declined"
+  },
+  {
+   "@id": "urn:ujg:proxion:talk-feed-surface",
+   "@type": "Surface",
+   "graphNodeRef": "urn:ujg:proxion:talk-feed"
+  },
+  {
+   "@id": "urn:ujg:proxion:talk-no-key-surface",
+   "@type": "Surface",
+   "graphNodeRef": "urn:ujg:proxion:talk-no-key"
+  },
+  {
+   "@id": "urn:ujg:proxion:talk-not-saved-surface",
+   "@type": "Surface",
+   "graphNodeRef": "urn:ujg:proxion:talk-not-saved"
+  },
+  {
+   "@id": "urn:ujg:proxion:talk-edit-surface",
+   "@type": "Surface",
+   "graphNodeRef": "urn:ujg:proxion:talk-edit"
+  },
+  {
+   "@id": "urn:ujg:proxion:talk-poll-surface",
+   "@type": "Surface",
+   "graphNodeRef": "urn:ujg:proxion:talk-poll"
+  },
+  {
+   "@id": "urn:ujg:proxion:talk-delete-surface",
+   "@type": "Surface",
+   "graphNodeRef": "urn:ujg:proxion:talk-delete"
+  },
+  {
+   "@id": "urn:ujg:proxion:talk-file-surface",
+   "@type": "Surface",
+   "graphNodeRef": "urn:ujg:proxion:talk-file"
+  },
+  {
+   "@id": "urn:ujg:proxion:talk-serving-surface",
+   "@type": "Surface",
+   "graphNodeRef": "urn:ujg:proxion:talk-serving"
+  },
+  {
+   "@id": "urn:ujg:proxion:talk-offered-surface",
+   "@type": "Surface",
+   "graphNodeRef": "urn:ujg:proxion:talk-offered"
+  },
+  {
+   "@id": "urn:ujg:proxion:talk-members-surface",
+   "@type": "Surface",
+   "graphNodeRef": "urn:ujg:proxion:talk-members"
+  },
+  {
+   "@id": "urn:ujg:proxion:talk-close-surface",
+   "@type": "Surface",
+   "graphNodeRef": "urn:ujg:proxion:talk-close"
+  },
+  {
+   "@id": "urn:ujg:proxion:talk-leave-surface",
+   "@type": "Surface",
+   "graphNodeRef": "urn:ujg:proxion:talk-leave"
+  },
+  {
+   "@id": "urn:ujg:proxion:dm-address-surface",
+   "@type": "Surface",
+   "graphNodeRef": "urn:ujg:proxion:dm-address"
+  },
+  {
+   "@id": "urn:ujg:proxion:dm-no-webid-surface",
+   "@type": "Surface",
+   "graphNodeRef": "urn:ujg:proxion:dm-no-webid"
+  },
+  {
+   "@id": "urn:ujg:proxion:dm-thread-surface",
+   "@type": "Surface",
+   "graphNodeRef": "urn:ujg:proxion:dm-thread"
+  },
+  {
+   "@id": "urn:ujg:proxion:dm-no-key-surface",
+   "@type": "Surface",
+   "graphNodeRef": "urn:ujg:proxion:dm-no-key"
+  },
+  {
+   "@id": "urn:ujg:proxion:dm-sent-surface",
+   "@type": "Surface",
+   "graphNodeRef": "urn:ujg:proxion:dm-sent"
+  },
+  {
+   "@id": "urn:ujg:proxion:dm-unverified-surface",
+   "@type": "Surface",
+   "graphNodeRef": "urn:ujg:proxion:dm-unverified"
+  },
+  {
+   "@id": "urn:ujg:proxion:dm-verify-surface",
+   "@type": "Surface",
+   "graphNodeRef": "urn:ujg:proxion:dm-verify"
+  },
+  {
+   "@id": "urn:ujg:proxion:dm-friend-surface",
+   "@type": "Surface",
+   "graphNodeRef": "urn:ujg:proxion:dm-friend"
+  },
+  {
+   "@id": "urn:ujg:proxion:dm-asked-surface",
+   "@type": "Surface",
+   "graphNodeRef": "urn:ujg:proxion:dm-asked"
+  },
+  {
+   "@id": "urn:ujg:proxion:dm-request-surface",
+   "@type": "Surface",
+   "graphNodeRef": "urn:ujg:proxion:dm-request"
+  },
+  {
+   "@id": "urn:ujg:proxion:call-preview-surface",
+   "@type": "Surface",
+   "graphNodeRef": "urn:ujg:proxion:call-preview"
+  },
+  {
+   "@id": "urn:ujg:proxion:call-ringing-surface",
+   "@type": "Surface",
+   "graphNodeRef": "urn:ujg:proxion:call-ringing"
+  },
+  {
+   "@id": "urn:ujg:proxion:call-talking-surface",
+   "@type": "Surface",
+   "graphNodeRef": "urn:ujg:proxion:call-talking"
+  },
+  {
+   "@id": "urn:ujg:proxion:call-no-mic-surface",
+   "@type": "Surface",
+   "graphNodeRef": "urn:ujg:proxion:call-no-mic"
+  },
+  {
+   "@id": "urn:ujg:proxion:call-no-way-surface",
+   "@type": "Surface",
+   "graphNodeRef": "urn:ujg:proxion:call-no-way"
+  },
+  {
+   "@id": "urn:ujg:proxion:call-relay-surface",
+   "@type": "Surface",
+   "graphNodeRef": "urn:ujg:proxion:call-relay"
+  },
+  {
+   "@id": "urn:ujg:proxion:solidchat-dialog-surface",
+   "@type": "Surface",
+   "graphNodeRef": "urn:ujg:proxion:solidchat-dialog"
+  },
+  {
+   "@id": "urn:ujg:proxion:solidchat-nothing-surface",
+   "@type": "Surface",
+   "graphNodeRef": "urn:ujg:proxion:solidchat-nothing"
+  },
+  {
+   "@id": "urn:ujg:proxion:solidchat-quiet-surface",
+   "@type": "Surface",
+   "graphNodeRef": "urn:ujg:proxion:solidchat-quiet"
+  },
+  {
+   "@id": "urn:ujg:proxion:solidchat-chat-surface",
+   "@type": "Surface",
+   "graphNodeRef": "urn:ujg:proxion:solidchat-chat"
+  },
+  {
+   "@id": "urn:ujg:proxion:keys-settings-surface",
+   "@type": "Surface",
+   "graphNodeRef": "urn:ujg:proxion:keys-settings"
+  },
+  {
+   "@id": "urn:ujg:proxion:keys-backup-surface",
+   "@type": "Surface",
+   "graphNodeRef": "urn:ujg:proxion:keys-backup"
+  },
+  {
+   "@id": "urn:ujg:proxion:keys-archive-surface",
+   "@type": "Surface",
+   "graphNodeRef": "urn:ujg:proxion:keys-archive"
+  },
+  {
+   "@id": "urn:ujg:proxion:keys-signout-surface",
+   "@type": "Surface",
+   "graphNodeRef": "urn:ujg:proxion:keys-signout"
+  },
+  {
+   "@id": "urn:ujg:proxion:keys-restore-surface",
+   "@type": "Surface",
+   "graphNodeRef": "urn:ujg:proxion:keys-restore"
+  },
+  {
+   "@id": "urn:ujg:proxion:keys-reset-surface",
+   "@type": "Surface",
+   "graphNodeRef": "urn:ujg:proxion:keys-reset"
+  },
+  {
+   "@id": "urn:ujg:proxion:desktop-welcome-surface",
+   "@type": "Surface",
+   "graphNodeRef": "urn:ujg:proxion:desktop-welcome"
+  },
+  {
+   "@id": "urn:ujg:proxion:desktop-where-surface",
+   "@type": "Surface",
+   "graphNodeRef": "urn:ujg:proxion:desktop-where"
+  },
+  {
+   "@id": "urn:ujg:proxion:desktop-credentials-surface",
+   "@type": "Surface",
+   "graphNodeRef": "urn:ujg:proxion:desktop-credentials"
+  },
+  {
+   "@id": "urn:ujg:proxion:desktop-no-pod-surface",
+   "@type": "Surface",
+   "graphNodeRef": "urn:ujg:proxion:desktop-no-pod"
+  },
+  {
+   "@id": "urn:ujg:proxion:desktop-running-surface",
+   "@type": "Surface",
+   "graphNodeRef": "urn:ujg:proxion:desktop-running"
+  }
+ ]
+}

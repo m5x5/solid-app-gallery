@@ -1,0 +1,1186 @@
+@prefix acl: <http://www.w3.org/ns/auth/acl#>.
+@prefix adms: <http://www.w3.org/ns/adms#>.
+@prefix dcat: <http://www.w3.org/ns/dcat#>.
+@prefix dcterms: <http://purl.org/dc/terms/>.
+@prefix foaf: <http://xmlns.com/foaf/0.1/>.
+@prefix ldp: <http://www.w3.org/ns/ldp#>.
+@prefix oa: <http://www.w3.org/ns/oa#>.
+@prefix owl: <http://www.w3.org/2002/07/owl#>.
+@prefix pim: <http://www.w3.org/ns/pim/space#>.
+@prefix prov: <http://www.w3.org/ns/prov#>.
+@prefix rdf: <http://www.w3.org/1999/02/22-rdf-syntax-ns#>.
+@prefix schema: <https://schema.org/>.
+@prefix sdo: <http://schema.org/>.
+@prefix sh: <http://www.w3.org/ns/shacl#>.
+@prefix sm: <https://solid-memo.com/ns/vocab/v1.ttl#>.
+@prefix solid: <http://www.w3.org/ns/solid/terms#>.
+@prefix vcard: <http://www.w3.org/2006/vcard/ns#>.
+@prefix xsd: <http://www.w3.org/2001/XMLSchema#>.
+
+# What Solid Memo asks the pod for at each step of its journey. A step or transition has actions
+# (sdo:potentialAction); each names method, address and the shape of the data. Web annotations on a step
+# (oa:Annotation) say which terms its screen shows or lets you change.
+<> dcterms:title "Solid Memo: requests to the pod"@en;
+  dcterms:source <https://github.com/solid-memo/website/tree/d754e8f4a1a246b84915da3746f5948aea1a8526>;
+  dcterms:requires <solid-memo.ujg.jsonld>.
+
+<#app-signedin-shown> a oa:Annotation; oa:motivatedBy oa:describing; oa:hasTarget <urn:ujg:solid-memo:app-signedin>;
+  oa:hasBody foaf:name, dcterms:title, sm:due, sm:answeredOn, sm:completedChapter, dcat:dataset.
+<#app-offline-shown> a oa:Annotation; oa:motivatedBy oa:describing; oa:hasTarget <urn:ujg:solid-memo:app-offline>;
+  oa:hasBody foaf:name, dcterms:title, sm:due, sm:answeredOn, sm:completedChapter, dcat:dataset.
+<#app-deckmenu-shown> a oa:Annotation; oa:motivatedBy oa:describing; oa:hasTarget <urn:ujg:solid-memo:app-deckmenu>;
+  oa:hasBody foaf:name, dcterms:title, sm:due, sm:answeredOn, sm:completedChapter, dcat:dataset.
+<#app-menu-shown> a oa:Annotation; oa:motivatedBy oa:describing; oa:hasTarget <urn:ujg:solid-memo:app-menu>;
+  oa:hasBody foaf:name, dcterms:title, sm:due, sm:answeredOn, sm:completedChapter, dcat:dataset.
+<#connect-moved-shown> a oa:Annotation; oa:motivatedBy oa:describing; oa:hasTarget <urn:ujg:solid-memo:connect-moved>;
+  oa:hasBody foaf:name, dcterms:title, sm:due, sm:answeredOn, sm:completedChapter, dcat:dataset.
+<#connect-merged-shown> a oa:Annotation; oa:motivatedBy oa:describing; oa:hasTarget <urn:ujg:solid-memo:connect-merged>;
+  oa:hasBody foaf:name, dcterms:title, sm:due, dcat:dataset.
+<#connect-connected-shown> a oa:Annotation; oa:motivatedBy oa:describing; oa:hasTarget <urn:ujg:solid-memo:connect-connected>;
+  oa:hasBody foaf:name, pim:storage, solid:oidcIssuer.
+<#connect-first-shown> a oa:Annotation; oa:motivatedBy oa:describing; oa:hasTarget <urn:ujg:solid-memo:connect-first>;
+  oa:hasBody foaf:name.
+<#connect-first-edited> a oa:Annotation; oa:motivatedBy oa:editing; oa:hasTarget <urn:ujg:solid-memo:connect-first>;
+  oa:hasBody dcterms:title, solid:instanceContainer.
+<#connect-form-shown> a oa:Annotation; oa:motivatedBy oa:describing; oa:hasTarget <urn:ujg:solid-memo:connect-form>;
+  oa:hasBody foaf:name.
+<#connect-form-edited> a oa:Annotation; oa:motivatedBy oa:editing; oa:hasTarget <urn:ujg:solid-memo:connect-form>;
+  oa:hasBody solid:instanceContainer.
+<#connect-created-shown> a oa:Annotation; oa:motivatedBy oa:describing; oa:hasTarget <urn:ujg:solid-memo:connect-created>;
+  oa:hasBody foaf:name, dcat:dataset.
+<#instances-created-shown> a oa:Annotation; oa:motivatedBy oa:describing; oa:hasTarget <urn:ujg:solid-memo:instances-created>;
+  oa:hasBody foaf:name, dcat:dataset.
+<#connect-merge-shown> a oa:Annotation; oa:motivatedBy oa:describing; oa:hasTarget <urn:ujg:solid-memo:connect-merge>;
+  oa:hasBody foaf:name, dcterms:title.
+<#library-try-shown> a oa:Annotation; oa:motivatedBy oa:describing; oa:hasTarget <urn:ujg:solid-memo:library-try>;
+  oa:hasBody dcterms:title, dcterms:description.
+<#deck-create-shown> a oa:Annotation; oa:motivatedBy oa:describing; oa:hasTarget <urn:ujg:solid-memo:deck-create>;
+  oa:hasBody foaf:name.
+<#deck-create-edited> a oa:Annotation; oa:motivatedBy oa:editing; oa:hasTarget <urn:ujg:solid-memo:deck-create>;
+  oa:hasBody dcterms:title.
+<#deck-nolanguage-shown> a oa:Annotation; oa:motivatedBy oa:describing; oa:hasTarget <urn:ujg:solid-memo:deck-nolanguage>;
+  oa:hasBody foaf:name.
+<#deck-nolanguage-edited> a oa:Annotation; oa:motivatedBy oa:editing; oa:hasTarget <urn:ujg:solid-memo:deck-nolanguage>;
+  oa:hasBody dcterms:title.
+<#deck-createfailed-shown> a oa:Annotation; oa:motivatedBy oa:describing; oa:hasTarget <urn:ujg:solid-memo:deck-createfailed>;
+  oa:hasBody foaf:name.
+<#deck-createfailed-edited> a oa:Annotation; oa:motivatedBy oa:editing; oa:hasTarget <urn:ujg:solid-memo:deck-createfailed>;
+  oa:hasBody dcterms:title.
+<#deck-page-shown> a oa:Annotation; oa:motivatedBy oa:describing; oa:hasTarget <urn:ujg:solid-memo:deck-page>;
+  oa:hasBody foaf:name, dcterms:title, dcterms:description, sm:due.
+<#deck-studied-shown> a oa:Annotation; oa:motivatedBy oa:describing; oa:hasTarget <urn:ujg:solid-memo:deck-studied>;
+  oa:hasBody foaf:name, dcterms:title, dcterms:description, sm:due, sm:grade, sm:answeredOn.
+<#deck-browser-shown> a oa:Annotation; oa:motivatedBy oa:describing; oa:hasTarget <urn:ujg:solid-memo:deck-browser>;
+  oa:hasBody foaf:name, dcterms:title, dcterms:description.
+<#deck-browser-edited> a oa:Annotation; oa:motivatedBy oa:editing; oa:hasTarget <urn:ujg:solid-memo:deck-browser>;
+  oa:hasBody sm:studyDirection.
+<#deck-cards-shown> a oa:Annotation; oa:motivatedBy oa:describing; oa:hasTarget <urn:ujg:solid-memo:deck-cards>;
+  oa:hasBody foaf:name, dcterms:title, dcterms:description, sm:front, sm:back.
+<#deck-cards-edited> a oa:Annotation; oa:motivatedBy oa:editing; oa:hasTarget <urn:ujg:solid-memo:deck-cards>;
+  oa:hasBody sm:studyDirection.
+<#deck-cardremoved-shown> a oa:Annotation; oa:motivatedBy oa:describing; oa:hasTarget <urn:ujg:solid-memo:deck-cardremoved>;
+  oa:hasBody foaf:name, dcterms:title, dcterms:description, sm:front, sm:back.
+<#deck-cardremoved-edited> a oa:Annotation; oa:motivatedBy oa:editing; oa:hasTarget <urn:ujg:solid-memo:deck-cardremoved>;
+  oa:hasBody sm:studyDirection.
+<#deck-newcard-shown> a oa:Annotation; oa:motivatedBy oa:describing; oa:hasTarget <urn:ujg:solid-memo:deck-newcard>;
+  oa:hasBody foaf:name, dcterms:title.
+<#deck-newcard-edited> a oa:Annotation; oa:motivatedBy oa:editing; oa:hasTarget <urn:ujg:solid-memo:deck-newcard>;
+  oa:hasBody sm:frontLabel, sm:front, sm:frontImage, sm:frontImageDescription, sm:frontNote, sm:backLabel, sm:back, sm:backImage, sm:backImageDescription, sm:backNote, sm:textFormat.
+<#deck-cardadded-shown> a oa:Annotation; oa:motivatedBy oa:describing; oa:hasTarget <urn:ujg:solid-memo:deck-cardadded>;
+  oa:hasBody foaf:name, dcterms:title.
+<#deck-cardadded-edited> a oa:Annotation; oa:motivatedBy oa:editing; oa:hasTarget <urn:ujg:solid-memo:deck-cardadded>;
+  oa:hasBody sm:frontLabel, sm:front, sm:frontImage, sm:frontImageDescription, sm:frontNote, sm:backLabel, sm:back, sm:backImage, sm:backImageDescription, sm:backNote, sm:textFormat.
+<#deck-card-shown> a oa:Annotation; oa:motivatedBy oa:describing; oa:hasTarget <urn:ujg:solid-memo:deck-card>;
+  oa:hasBody foaf:name, dcterms:title.
+<#deck-card-edited> a oa:Annotation; oa:motivatedBy oa:editing; oa:hasTarget <urn:ujg:solid-memo:deck-card>;
+  oa:hasBody sm:frontLabel, sm:front, sm:frontImage, sm:frontImageDescription, sm:frontNote, sm:backLabel, sm:back, sm:backImage, sm:backImageDescription, sm:backNote, sm:textFormat.
+<#deck-preferences-shown> a oa:Annotation; oa:motivatedBy oa:describing; oa:hasTarget <urn:ujg:solid-memo:deck-preferences>;
+  oa:hasBody foaf:name, dcterms:title.
+<#deck-preferences-edited> a oa:Annotation; oa:motivatedBy oa:editing; oa:hasTarget <urn:ujg:solid-memo:deck-preferences>;
+  oa:hasBody sm:deckNewCardsPerDay, sm:deckMaxReviewsPerDay, sm:deckCardLanguage.
+<#deck-pause-shown> a oa:Annotation; oa:motivatedBy oa:describing; oa:hasTarget <urn:ujg:solid-memo:deck-pause>;
+  oa:hasBody dcterms:title.
+<#deck-pause-edited> a oa:Annotation; oa:motivatedBy oa:editing; oa:hasTarget <urn:ujg:solid-memo:deck-pause>;
+  oa:hasBody sm:deckResumesOn.
+<#study-front-shown> a oa:Annotation; oa:motivatedBy oa:describing; oa:hasTarget <urn:ujg:solid-memo:study-front>;
+  oa:hasBody dcterms:title, sm:front.
+<#study-back-shown> a oa:Annotation; oa:motivatedBy oa:describing; oa:hasTarget <urn:ujg:solid-memo:study-back>;
+  oa:hasBody dcterms:title, sm:front, sm:back, sm:backNote, sm:nextIntervalDays.
+<#study-back-edited> a oa:Annotation; oa:motivatedBy oa:editing; oa:hasTarget <urn:ujg:solid-memo:study-back>;
+  oa:hasBody sm:grade.
+<#study-again-shown> a oa:Annotation; oa:motivatedBy oa:describing; oa:hasTarget <urn:ujg:solid-memo:study-again>;
+  oa:hasBody foaf:name, dcterms:title, sm:front.
+<#study-undone-shown> a oa:Annotation; oa:motivatedBy oa:describing; oa:hasTarget <urn:ujg:solid-memo:study-undone>;
+  oa:hasBody foaf:name, dcterms:title, sm:front.
+<#statistics-overview-shown> a oa:Annotation; oa:motivatedBy oa:describing; oa:hasTarget <urn:ujg:solid-memo:statistics-overview>;
+  oa:hasBody foaf:name, sm:answeredOn, sm:answeredCard, sm:nextIntervalDays.
+<#statistics-cards-shown> a oa:Annotation; oa:motivatedBy oa:describing; oa:hasTarget <urn:ujg:solid-memo:statistics-cards>;
+  oa:hasBody foaf:name, sm:due, sm:intervalDays, sm:maxReviewsPerDay.
+<#settings-page-shown> a oa:Annotation; oa:motivatedBy oa:describing; oa:hasTarget <urn:ujg:solid-memo:settings-page>;
+  oa:hasBody foaf:name.
+<#settings-page-edited> a oa:Annotation; oa:motivatedBy oa:editing; oa:hasTarget <urn:ujg:solid-memo:settings-page>;
+  oa:hasBody sm:theme, sm:palette, sm:textSize, sm:newCardsPerDay, sm:maxReviewsPerDay, sm:studyScheduler, sm:answerScale.
+<#settings-contrast-edited> a oa:Annotation; oa:motivatedBy oa:editing; oa:hasTarget <urn:ujg:solid-memo:settings-contrast>;
+  oa:hasBody sm:theme, sm:palette, sm:textSize, sm:newCardsPerDay, sm:maxReviewsPerDay, sm:studyScheduler, sm:answerScale.
+<#instances-list-shown> a oa:Annotation; oa:motivatedBy oa:describing; oa:hasTarget <urn:ujg:solid-memo:instances-list>;
+  oa:hasBody foaf:name, dcterms:title, solid:instanceContainer.
+<#instances-two-shown> a oa:Annotation; oa:motivatedBy oa:describing; oa:hasTarget <urn:ujg:solid-memo:instances-two>;
+  oa:hasBody foaf:name, dcterms:title, solid:instanceContainer.
+<#instances-deleted-shown> a oa:Annotation; oa:motivatedBy oa:describing; oa:hasTarget <urn:ujg:solid-memo:instances-deleted>;
+  oa:hasBody foaf:name, dcterms:title, solid:instanceContainer.
+<#instances-create-shown> a oa:Annotation; oa:motivatedBy oa:describing; oa:hasTarget <urn:ujg:solid-memo:instances-create>;
+  oa:hasBody foaf:name.
+<#instances-create-edited> a oa:Annotation; oa:motivatedBy oa:editing; oa:hasTarget <urn:ujg:solid-memo:instances-create>;
+  oa:hasBody dcterms:title, solid:instanceContainer.
+<#instances-taken-shown> a oa:Annotation; oa:motivatedBy oa:describing; oa:hasTarget <urn:ujg:solid-memo:instances-taken>;
+  oa:hasBody foaf:name.
+<#instances-taken-edited> a oa:Annotation; oa:motivatedBy oa:editing; oa:hasTarget <urn:ujg:solid-memo:instances-taken>;
+  oa:hasBody dcterms:title, solid:instanceContainer.
+<#studio-home-shown> a oa:Annotation; oa:motivatedBy oa:describing; oa:hasTarget <urn:ujg:solid-memo:studio-home>;
+  oa:hasBody foaf:name, dcterms:title, sm:studyDirection, sm:deckNewCardsPerDay, sm:deckMaxReviewsPerDay, sm:newCardsPerDay, sm:maxReviewsPerDay, sm:due, dcat:catalog.
+<#studio-drafts-shown> a oa:Annotation; oa:motivatedBy oa:describing; oa:hasTarget <urn:ujg:solid-memo:studio-drafts>;
+  oa:hasBody foaf:name.
+<#studio-drafts-edited> a oa:Annotation; oa:motivatedBy oa:editing; oa:hasTarget <urn:ujg:solid-memo:studio-drafts>;
+  oa:hasBody dcterms:title.
+<#studio-newdraft-shown> a oa:Annotation; oa:motivatedBy oa:describing; oa:hasTarget <urn:ujg:solid-memo:studio-newdraft>;
+  oa:hasBody foaf:name, dcterms:title.
+<#studio-draft-shown> a oa:Annotation; oa:motivatedBy oa:describing; oa:hasTarget <urn:ujg:solid-memo:studio-draft>;
+  oa:hasBody foaf:name, dcat:version.
+<#studio-draft-edited> a oa:Annotation; oa:motivatedBy oa:editing; oa:hasTarget <urn:ujg:solid-memo:studio-draft>;
+  oa:hasBody dcterms:title, dcterms:description, sm:front, sm:back.
+<#studio-release-shown> a oa:Annotation; oa:motivatedBy oa:describing; oa:hasTarget <urn:ujg:solid-memo:studio-release>;
+  oa:hasBody foaf:name, dcterms:title, dcat:version.
+<#studio-release-edited> a oa:Annotation; oa:motivatedBy oa:editing; oa:hasTarget <urn:ujg:solid-memo:studio-release>;
+  oa:hasBody adms:versionNotes, dcterms:language, dcterms:license, dcterms:creator.
+<#studio-published-shown> a oa:Annotation; oa:motivatedBy oa:describing; oa:hasTarget <urn:ujg:solid-memo:studio-published>;
+  oa:hasBody foaf:name, dcterms:title, sm:releasedAs.
+<#studio-releaselist-shown> a oa:Annotation; oa:motivatedBy oa:describing; oa:hasTarget <urn:ujg:solid-memo:studio-releaselist>;
+  oa:hasBody foaf:name, dcterms:title, sm:publishedRelease, dcat:version.
+<#studio-health-shown> a oa:Annotation; oa:motivatedBy oa:describing; oa:hasTarget <urn:ujg:solid-memo:studio-health>;
+  oa:hasBody foaf:name, dcterms:title.
+<#studio-graph-shown> a oa:Annotation; oa:motivatedBy oa:describing; oa:hasTarget <urn:ujg:solid-memo:studio-graph>;
+  oa:hasBody foaf:name, dcterms:title.
+<#studio-transfer-shown> a oa:Annotation; oa:motivatedBy oa:describing; oa:hasTarget <urn:ujg:solid-memo:studio-transfer>;
+  oa:hasBody foaf:name, dcterms:title.
+<#studio-releases-shown> a oa:Annotation; oa:motivatedBy oa:describing; oa:hasTarget <urn:ujg:solid-memo:studio-releases>;
+  oa:hasBody foaf:name, dcterms:title.
+
+<urn:ujg:solid-memo:signin-t1> sdo:potentialAction <#signin-t1-1>.
+<#signin-t1-1> a sdo:ReadAction; sdo:position 1; sdo:description "Read before the login, to find the person’s provider."@en;
+  sdo:target [ a sdo:EntryPoint; sdo:httpMethod "GET"; sdo:urlTemplate "{webid}" ];
+  dcterms:conformsTo <#ProfileShape>;
+  dcterms:source <https://github.com/solid-memo/website/blob/d754e8f4a1a246b84915da3746f5948aea1a8526/packages/adapters/solid/src/solidWebIdDocumentRepository.ts#L21>.
+
+<urn:ujg:solid-memo:signin-t4> sdo:potentialAction <#signin-t4-1>.
+<#signin-t4-1> a sdo:ReadAction; sdo:position 1; sdo:description "Answered with an error, so there is no provider to send the person to."@en;
+  sdo:target [ a sdo:EntryPoint; sdo:httpMethod "GET"; sdo:urlTemplate "{webid}" ];
+  dcterms:conformsTo <#ProfileShape>;
+  dcterms:source <https://github.com/solid-memo/website/blob/d754e8f4a1a246b84915da3746f5948aea1a8526/packages/adapters/solid/src/solidWebIdDocumentRepository.ts#L21>.
+
+<urn:ujg:solid-memo:connect-connected> sdo:potentialAction <#connect-connected-1>.
+<#connect-connected-1> a sdo:ReadAction; sdo:position 1; sdo:description "Name, pod and provider for this page, and where the list of the person’s data is."@en;
+  sdo:target [ a sdo:EntryPoint; sdo:httpMethod "GET"; sdo:urlTemplate "{webid}" ];
+  dcterms:conformsTo <#ProfileShape>;
+  dcterms:source <https://github.com/solid-memo/website/blob/d754e8f4a1a246b84915da3746f5948aea1a8526/packages/adapters/solid/src/solidStorageGateway.ts#L47>.
+
+<urn:ujg:solid-memo:connect-t1> sdo:potentialAction <#connect-t1-1>.
+<#connect-t1-1> a sdo:ReadAction; sdo:position 1; sdo:description "No link to a type index, so there is no instance yet."@en;
+  sdo:target [ a sdo:EntryPoint; sdo:httpMethod "GET"; sdo:urlTemplate "{webid}" ];
+  dcterms:conformsTo <#ProfileShape>;
+  dcterms:source <https://github.com/solid-memo/website/blob/d754e8f4a1a246b84915da3746f5948aea1a8526/packages/adapters/solid/src/solidInstanceRepository.ts#L123>.
+
+<urn:ujg:solid-memo:connect-t4> sdo:potentialAction <#connect-t4-1>, <#connect-t4-2>.
+<#connect-t4-1> a sdo:ReadAction; sdo:position 1; sdo:description "Which folders hold a Solid Memo instance."@en;
+  sdo:target [ a sdo:EntryPoint; sdo:httpMethod "GET"; sdo:urlTemplate "{pod}settings/privateTypeIndex.ttl" ];
+  dcterms:conformsTo <#TypeRegistrationShape>;
+  dcterms:source <https://github.com/solid-memo/website/blob/d754e8f4a1a246b84915da3746f5948aea1a8526/packages/adapters/solid/src/solidInstanceRepository.ts#L123>.
+<#connect-t4-2> a sdo:ReadAction; sdo:position 2; sdo:description "Also says whether to skip the “Your Pod is connected” screen next time."@en;
+  sdo:target [ a sdo:EntryPoint; sdo:httpMethod "GET"; sdo:urlTemplate "{pod}solid-memo/{instance}/preferences.ttl" ];
+  dcterms:conformsTo <#PreferencesShape>;
+  dcterms:source <https://github.com/solid-memo/website/blob/d754e8f4a1a246b84915da3746f5948aea1a8526/packages/adapters/solid/src/solidPreferencesRepository.ts#L148>.
+
+<urn:ujg:solid-memo:connect-t5> sdo:potentialAction <#connect-t5-1>.
+<#connect-t5-1> a sdo:ReadAction; sdo:position 1; sdo:description "Which folders hold a Solid Memo instance."@en;
+  sdo:target [ a sdo:EntryPoint; sdo:httpMethod "GET"; sdo:urlTemplate "{pod}settings/privateTypeIndex.ttl" ];
+  dcterms:conformsTo <#TypeRegistrationShape>;
+  dcterms:source <https://github.com/solid-memo/website/blob/d754e8f4a1a246b84915da3746f5948aea1a8526/packages/adapters/solid/src/solidInstanceRepository.ts#L123>.
+
+<urn:ujg:solid-memo:connect-t2> sdo:potentialAction <#connect-t2-1>, <#connect-t2-2>, <#connect-t2-3>, <#connect-t2-4>, <#connect-t2-5>, <#connect-t2-6>.
+<#connect-t2-1> a sdo:UpdateAction; sdo:position 1; sdo:description "Marks the folder as an instance, with its name. Written first, and only if the folder has no such file."@en;
+  sdo:target [ a sdo:EntryPoint; sdo:httpMethod "PUT"; sdo:urlTemplate "{pod}solid-memo/{instance}/meta.ttl" ];
+  dcterms:conformsTo <#InstanceShape>;
+  dcterms:source <https://github.com/solid-memo/website/blob/d754e8f4a1a246b84915da3746f5948aea1a8526/packages/adapters/solid/src/solidInstanceRepository.ts#L159>.
+<#connect-t2-2> a sdo:UpdateAction; sdo:position 2; sdo:description "Only if the profile has none: creates the private type index, a list of where apps keep their data."@en;
+  sdo:target [ a sdo:EntryPoint; sdo:httpMethod "PUT"; sdo:urlTemplate "{pod}settings/privateTypeIndex.ttl" ];
+  dcterms:conformsTo <#TypeIndexShape>;
+  dcterms:source <https://github.com/solid-memo/website/blob/d754e8f4a1a246b84915da3746f5948aea1a8526/packages/adapters/solid/src/typeIndex.ts#L333>.
+<#connect-t2-3> a sdo:UpdateAction; sdo:position 3; sdo:description "Only if the profile has none: links that new list from the profile, so apps can find it."@en;
+  sdo:target [ a sdo:EntryPoint; sdo:httpMethod "PATCH"; sdo:urlTemplate "{webid}" ];
+  dcterms:conformsTo <#ProfileShape>;
+  dcterms:source <https://github.com/solid-memo/website/blob/d754e8f4a1a246b84915da3746f5948aea1a8526/packages/adapters/solid/src/typeIndex.ts#L347>.
+<#connect-t2-4> a sdo:UpdateAction; sdo:position 4; sdo:description "Adds the new folder to the type index. This entry is how the app finds the decks after the next login."@en;
+  sdo:target [ a sdo:EntryPoint; sdo:httpMethod "PATCH"; sdo:urlTemplate "{pod}settings/privateTypeIndex.ttl" ];
+  dcterms:conformsTo <#TypeRegistrationShape>;
+  dcterms:source <https://github.com/solid-memo/website/blob/d754e8f4a1a246b84915da3746f5948aea1a8526/packages/adapters/solid/src/typeIndex.ts#L758>.
+<#connect-t2-5> a sdo:UpdateAction; sdo:position 5; sdo:description "An empty list of decks."@en;
+  sdo:target [ a sdo:EntryPoint; sdo:httpMethod "PUT"; sdo:urlTemplate "{pod}solid-memo/{instance}/catalog.ttl" ];
+  dcterms:conformsTo <#CatalogShape>;
+  dcterms:source <https://github.com/solid-memo/website/blob/d754e8f4a1a246b84915da3746f5948aea1a8526/packages/core/application/src/instances.ts#L380>.
+<#connect-t2-6> a sdo:UpdateAction; sdo:position 6; sdo:description "The study preferences, at their defaults."@en;
+  sdo:target [ a sdo:EntryPoint; sdo:httpMethod "PUT"; sdo:urlTemplate "{pod}solid-memo/{instance}/preferences.ttl" ];
+  dcterms:conformsTo <#PreferencesShape>;
+  dcterms:source <https://github.com/solid-memo/website/blob/d754e8f4a1a246b84915da3746f5948aea1a8526/packages/core/application/src/instances.ts#L385>.
+
+<urn:ujg:solid-memo:connect-t10> sdo:potentialAction <#connect-t10-1>, <#connect-t10-2>, <#connect-t10-3>, <#connect-t10-4>, <#connect-t10-5>, <#connect-t10-6>, <#connect-t10-7>, <#connect-t10-8>, <#connect-t10-9>, <#connect-t10-10>, <#connect-t10-11>, <#connect-t10-12>, <#connect-t10-13>.
+<#connect-t10-1> a sdo:ReadAction; sdo:position 1; sdo:description "Is the folder free? The move only starts if it isn’t there."@en;
+  sdo:target [ a sdo:EntryPoint; sdo:httpMethod "HEAD"; sdo:urlTemplate "{pod}solid-memo/{instance}/" ];
+  dcterms:source <https://github.com/solid-memo/website/blob/d754e8f4a1a246b84915da3746f5948aea1a8526/packages/adapters/solid/src/solidInstanceCopier.ts#L135>.
+<#connect-t10-2> a sdo:UpdateAction; sdo:position 2; sdo:description "Creates the folder. The folders for decks, reviews and history follow in the same way."@en;
+  sdo:target [ a sdo:EntryPoint; sdo:httpMethod "PUT"; sdo:urlTemplate "{pod}solid-memo/{instance}/" ];
+  dcterms:source <https://github.com/solid-memo/website/blob/d754e8f4a1a246b84915da3746f5948aea1a8526/packages/adapters/solid/src/solidInstanceCopier.ts#L143>.
+<#connect-t10-3> a sdo:UpdateAction; sdo:position 3; sdo:description "The guest’s list of decks, copied from this browser."@en;
+  sdo:target [ a sdo:EntryPoint; sdo:httpMethod "PUT"; sdo:urlTemplate "{pod}solid-memo/{instance}/catalog.ttl" ];
+  dcterms:conformsTo <#CatalogShape>;
+  dcterms:source <https://github.com/solid-memo/website/blob/d754e8f4a1a246b84915da3746f5948aea1a8526/packages/adapters/solid/src/solidInstanceCopier.ts#L158>.
+<#connect-t10-4> a sdo:UpdateAction; sdo:position 4; sdo:description "One file per deck, with its cards."@en;
+  sdo:target [ a sdo:EntryPoint; sdo:httpMethod "PUT"; sdo:urlTemplate "{pod}solid-memo/{instance}/decks/{deck}.ttl" ];
+  dcterms:conformsTo <#CardShape>;
+  dcterms:source <https://github.com/solid-memo/website/blob/d754e8f4a1a246b84915da3746f5948aea1a8526/packages/adapters/solid/src/solidInstanceCopier.ts#L158>.
+<#connect-t10-5> a sdo:UpdateAction; sdo:position 5; sdo:description "Every answer given as a guest, one file per month."@en;
+  sdo:target [ a sdo:EntryPoint; sdo:httpMethod "PUT"; sdo:urlTemplate "{pod}solid-memo/{instance}/history/{month}.ttl" ];
+  dcterms:conformsTo <#AnswerShape>;
+  dcterms:source <https://github.com/solid-memo/website/blob/d754e8f4a1a246b84915da3746f5948aea1a8526/packages/adapters/solid/src/solidInstanceCopier.ts#L158>.
+<#connect-t10-6> a sdo:UpdateAction; sdo:position 6; sdo:description "The guest’s instance, now a real folder in the pod."@en;
+  sdo:target [ a sdo:EntryPoint; sdo:httpMethod "PUT"; sdo:urlTemplate "{pod}solid-memo/{instance}/meta.ttl" ];
+  dcterms:conformsTo <#InstanceShape>;
+  dcterms:source <https://github.com/solid-memo/website/blob/d754e8f4a1a246b84915da3746f5948aea1a8526/packages/adapters/solid/src/solidInstanceCopier.ts#L158>.
+<#connect-t10-7> a sdo:UpdateAction; sdo:position 7; sdo:description "The preferences set as a guest."@en;
+  sdo:target [ a sdo:EntryPoint; sdo:httpMethod "PUT"; sdo:urlTemplate "{pod}solid-memo/{instance}/preferences.ttl" ];
+  dcterms:conformsTo <#PreferencesShape>;
+  dcterms:source <https://github.com/solid-memo/website/blob/d754e8f4a1a246b84915da3746f5948aea1a8526/packages/adapters/solid/src/solidInstanceCopier.ts#L158>.
+<#connect-t10-8> a sdo:UpdateAction; sdo:position 8; sdo:description "One file per deck: when each card is due again."@en;
+  sdo:target [ a sdo:EntryPoint; sdo:httpMethod "PUT"; sdo:urlTemplate "{pod}solid-memo/{instance}/reviews/{deck}.ttl" ];
+  dcterms:conformsTo <#ReviewStateShape>;
+  dcterms:source <https://github.com/solid-memo/website/blob/d754e8f4a1a246b84915da3746f5948aea1a8526/packages/adapters/solid/src/solidInstanceCopier.ts#L158>.
+<#connect-t10-9> a sdo:UpdateAction; sdo:position 9; sdo:description "Names the person as the publisher instead of the guest."@en;
+  sdo:target [ a sdo:EntryPoint; sdo:httpMethod "PATCH"; sdo:urlTemplate "{pod}solid-memo/{instance}/catalog.ttl" ];
+  dcterms:conformsTo <#CatalogShape>;
+  dcterms:source <https://github.com/solid-memo/website/blob/d754e8f4a1a246b84915da3746f5948aea1a8526/packages/core/application/src/session.ts#L776>.
+<#connect-t10-10> a sdo:ReadAction; sdo:position 10; sdo:description "Every copied file is read again and checked before anything is removed from this browser."@en;
+  sdo:target [ a sdo:EntryPoint; sdo:httpMethod "GET"; sdo:urlTemplate "{pod}solid-memo/{instance}/decks/{deck}.ttl" ];
+  dcterms:conformsTo <#CardShape>;
+  dcterms:source <https://github.com/solid-memo/website/blob/d754e8f4a1a246b84915da3746f5948aea1a8526/packages/core/application/src/session.ts#L786>.
+<#connect-t10-11> a sdo:UpdateAction; sdo:position 11; sdo:description "Only if the profile has none: creates the private type index, a list of where apps keep their data."@en;
+  sdo:target [ a sdo:EntryPoint; sdo:httpMethod "PUT"; sdo:urlTemplate "{pod}settings/privateTypeIndex.ttl" ];
+  dcterms:conformsTo <#TypeIndexShape>;
+  dcterms:source <https://github.com/solid-memo/website/blob/d754e8f4a1a246b84915da3746f5948aea1a8526/packages/adapters/solid/src/typeIndex.ts#L333>.
+<#connect-t10-12> a sdo:UpdateAction; sdo:position 12; sdo:description "Only if the profile has none: links that new list from the profile, so apps can find it."@en;
+  sdo:target [ a sdo:EntryPoint; sdo:httpMethod "PATCH"; sdo:urlTemplate "{webid}" ];
+  dcterms:conformsTo <#ProfileShape>;
+  dcterms:source <https://github.com/solid-memo/website/blob/d754e8f4a1a246b84915da3746f5948aea1a8526/packages/adapters/solid/src/typeIndex.ts#L347>.
+<#connect-t10-13> a sdo:UpdateAction; sdo:position 13; sdo:description "Adds the new folder to the type index. This entry is how the app finds the decks after the next login."@en;
+  sdo:target [ a sdo:EntryPoint; sdo:httpMethod "PATCH"; sdo:urlTemplate "{pod}settings/privateTypeIndex.ttl" ];
+  dcterms:conformsTo <#TypeRegistrationShape>;
+  dcterms:source <https://github.com/solid-memo/website/blob/d754e8f4a1a246b84915da3746f5948aea1a8526/packages/adapters/solid/src/typeIndex.ts#L758>.
+
+<urn:ujg:solid-memo:connect-t13> sdo:potentialAction <#connect-t13-1>, <#connect-t13-2>, <#connect-t13-3>, <#connect-t13-4>.
+<#connect-t13-1> a sdo:UpdateAction; sdo:position 1; sdo:description "The cards of each chosen deck, as a new deck. A deck without cards gets no file."@en;
+  sdo:target [ a sdo:EntryPoint; sdo:httpMethod "PUT"; sdo:urlTemplate "{pod}solid-memo/{instance}/decks/{deck}.ttl" ];
+  dcterms:conformsTo <#CardShape>;
+  dcterms:source <https://github.com/solid-memo/website/blob/d754e8f4a1a246b84915da3746f5948aea1a8526/packages/core/application/src/session.ts#L417>.
+<#connect-t13-2> a sdo:UpdateAction; sdo:position 2; sdo:description "When each of its cards is due, if any were studied."@en;
+  sdo:target [ a sdo:EntryPoint; sdo:httpMethod "PUT"; sdo:urlTemplate "{pod}solid-memo/{instance}/reviews/{deck}.ttl" ];
+  dcterms:conformsTo <#ReviewStateShape>;
+  dcterms:source <https://github.com/solid-memo/website/blob/d754e8f4a1a246b84915da3746f5948aea1a8526/packages/core/application/src/session.ts#L455>.
+<#connect-t13-3> a sdo:UpdateAction; sdo:position 3; sdo:description "Adds the deck to the list. Decks that were there stay as they are."@en;
+  sdo:target [ a sdo:EntryPoint; sdo:httpMethod "PATCH"; sdo:urlTemplate "{pod}solid-memo/{instance}/catalog.ttl" ];
+  dcterms:conformsTo <#CatalogShape>;
+  dcterms:source <https://github.com/solid-memo/website/blob/d754e8f4a1a246b84915da3746f5948aea1a8526/packages/adapters/solid/src/solidDeckRepository.ts#L388>.
+<#connect-t13-4> a sdo:UpdateAction; sdo:position 4; sdo:description "Adds the guest’s answers to those of the month."@en;
+  sdo:target [ a sdo:EntryPoint; sdo:httpMethod "PATCH"; sdo:urlTemplate "{pod}solid-memo/{instance}/history/{month}.ttl" ];
+  dcterms:conformsTo <#AnswerShape>;
+  dcterms:source <https://github.com/solid-memo/website/blob/d754e8f4a1a246b84915da3746f5948aea1a8526/packages/adapters/solid/src/solidAnswerLog.ts#L113>.
+
+<urn:ujg:solid-memo:connect-merge> sdo:potentialAction <#connect-merge-1>.
+<#connect-merge-1> a sdo:ReadAction; sdo:position 1; sdo:description "Which decks the instance already has."@en;
+  sdo:target [ a sdo:EntryPoint; sdo:httpMethod "GET"; sdo:urlTemplate "{pod}solid-memo/{instance}/catalog.ttl" ];
+  dcterms:conformsTo <#CatalogShape>;
+  dcterms:source <https://github.com/solid-memo/website/blob/d754e8f4a1a246b84915da3746f5948aea1a8526/packages/core/application/src/session.ts#L824>.
+
+<urn:ujg:solid-memo:app-signedin> sdo:potentialAction <#app-signedin-1>, <#app-signedin-2>, <#app-signedin-3>, <#app-signedin-4>, <#app-signedin-5>, <#app-signedin-6>, <#app-signedin-7>, <#app-signedin-8>, <#app-signedin-9>, <#app-signedin-10>, <#app-signedin-11>, <#app-signedin-12>, <#app-signedin-13>, <#app-signedin-14>.
+<#app-signedin-1> a sdo:ReadAction; sdo:position 1; sdo:description "Name, pod and the link to the type index."@en;
+  sdo:target [ a sdo:EntryPoint; sdo:httpMethod "GET"; sdo:urlTemplate "{webid}" ];
+  dcterms:conformsTo <#ProfileShape>;
+  dcterms:source <https://github.com/solid-memo/website/blob/d754e8f4a1a246b84915da3746f5948aea1a8526/packages/adapters/solid/src/solidStorageGateway.ts#L47>.
+<#app-signedin-2> a sdo:ReadAction; sdo:position 2; sdo:description "Which folder in the pod is the Solid Memo instance."@en;
+  sdo:target [ a sdo:EntryPoint; sdo:httpMethod "GET"; sdo:urlTemplate "{pod}settings/privateTypeIndex.ttl" ];
+  dcterms:conformsTo <#TypeRegistrationShape>;
+  dcterms:source <https://github.com/solid-memo/website/blob/d754e8f4a1a246b84915da3746f5948aea1a8526/packages/adapters/solid/src/solidInstanceRepository.ts#L123>.
+<#app-signedin-3> a sdo:ReadAction; sdo:position 3; sdo:description "The name of the instance."@en;
+  sdo:target [ a sdo:EntryPoint; sdo:httpMethod "GET"; sdo:urlTemplate "{pod}solid-memo/{instance}/meta.ttl" ];
+  dcterms:conformsTo <#InstanceShape>;
+  dcterms:source <https://github.com/solid-memo/website/blob/d754e8f4a1a246b84915da3746f5948aea1a8526/packages/adapters/solid/src/solidInstanceRepository.ts#L255>.
+<#app-signedin-4> a sdo:ReadAction; sdo:position 4; sdo:description "The decks, their order and their groups. A deck’s name is only here, not in its own file."@en;
+  sdo:target [ a sdo:EntryPoint; sdo:httpMethod "GET"; sdo:urlTemplate "{pod}solid-memo/{instance}/catalog.ttl" ];
+  dcterms:conformsTo <#CatalogShape>;
+  dcterms:source <https://github.com/solid-memo/website/blob/d754e8f4a1a246b84915da3746f5948aea1a8526/packages/adapters/solid/src/solidDeckRepository.ts#L298>.
+<#app-signedin-5> a sdo:ReadAction; sdo:position 5; sdo:description "Daily limits, colors and how cards are scheduled."@en;
+  sdo:target [ a sdo:EntryPoint; sdo:httpMethod "GET"; sdo:urlTemplate "{pod}solid-memo/{instance}/preferences.ttl" ];
+  dcterms:conformsTo <#PreferencesShape>;
+  dcterms:source <https://github.com/solid-memo/website/blob/d754e8f4a1a246b84915da3746f5948aea1a8526/packages/adapters/solid/src/solidPreferencesRepository.ts#L82>.
+<#app-signedin-6> a sdo:ReadAction; sdo:position 6; sdo:description "Colors the person designed. Usually there is no such file."@en;
+  sdo:target [ a sdo:EntryPoint; sdo:httpMethod "GET"; sdo:urlTemplate "{pod}solid-memo/{instance}/palettes.ttl" ];
+  dcterms:conformsTo <#PaletteShape>;
+  dcterms:source <https://github.com/solid-memo/website/blob/d754e8f4a1a246b84915da3746f5948aea1a8526/packages/adapters/solid/src/solidPaletteRepository.ts#L24>.
+<#app-signedin-7> a sdo:ReadAction; sdo:position 7; sdo:description "What the app worked out last time, such as the cards due per day, so unchanged decks needn’t be counted again."@en;
+  sdo:target [ a sdo:EntryPoint; sdo:httpMethod "GET"; sdo:urlTemplate "{pod}solid-memo/{instance}/digest.ttl" ];
+  dcterms:conformsTo <#DeckScheduleShape>;
+  dcterms:source <https://github.com/solid-memo/website/blob/d754e8f4a1a246b84915da3746f5948aea1a8526/packages/adapters/solid/src/solidDigestRepository.ts#L205>.
+<#app-signedin-8> a sdo:ReadAction; sdo:position 8; sdo:description "Every deck’s cards. A new deck has no file until its first card."@en;
+  sdo:target [ a sdo:EntryPoint; sdo:httpMethod "GET"; sdo:urlTemplate "{pod}solid-memo/{instance}/decks/{deck}.ttl" ];
+  dcterms:conformsTo <#CardShape>;
+  dcterms:source <https://github.com/solid-memo/website/blob/d754e8f4a1a246b84915da3746f5948aea1a8526/packages/adapters/solid/src/solidDeckRepository.ts#L456>.
+<#app-signedin-9> a sdo:ReadAction; sdo:position 9; sdo:description "Every deck’s progress, for “to review” and “Done for today”."@en;
+  sdo:target [ a sdo:EntryPoint; sdo:httpMethod "GET"; sdo:urlTemplate "{pod}solid-memo/{instance}/reviews/{deck}.ttl" ];
+  dcterms:conformsTo <#ReviewStateShape>;
+  dcterms:source <https://github.com/solid-memo/website/blob/d754e8f4a1a246b84915da3746f5948aea1a8526/packages/adapters/solid/src/solidReviewStateRepository.ts#L203>.
+<#app-signedin-10> a sdo:ReadAction; sdo:position 10; sdo:description "Which months have answers."@en;
+  sdo:target [ a sdo:EntryPoint; sdo:httpMethod "GET"; sdo:urlTemplate "{pod}solid-memo/{instance}/history/" ];
+  dcterms:source <https://github.com/solid-memo/website/blob/d754e8f4a1a246b84915da3746f5948aea1a8526/packages/adapters/solid/src/solidAnswerLog.ts#L132>.
+<#app-signedin-11> a sdo:ReadAction; sdo:position 11; sdo:description "The answers behind the streak and today’s numbers."@en;
+  sdo:target [ a sdo:EntryPoint; sdo:httpMethod "GET"; sdo:urlTemplate "{pod}solid-memo/{instance}/history/{month}.ttl" ];
+  dcterms:conformsTo <#AnswerShape>;
+  dcterms:source <https://github.com/solid-memo/website/blob/d754e8f4a1a246b84915da3746f5948aea1a8526/packages/adapters/solid/src/solidAnswerLog.ts#L148>.
+<#app-signedin-12> a sdo:ReadAction; sdo:position 12; sdo:description "In the background, if there are drafts: their files are checked too."@en;
+  sdo:target [ a sdo:EntryPoint; sdo:httpMethod "GET"; sdo:urlTemplate "{pod}solid-memo/{instance}/drafts/{name}/v{version}/" ];
+  dcterms:source <https://github.com/solid-memo/website/blob/d754e8f4a1a246b84915da3746f5948aea1a8526/packages/adapters/solid/src/solidReleaseDraftRepository.ts#L335>.
+<#app-signedin-13> a sdo:UpdateAction; sdo:position 13; sdo:description "In the background, the first time: notes what was just read and checked."@en;
+  sdo:target [ a sdo:EntryPoint; sdo:httpMethod "PUT"; sdo:urlTemplate "{pod}solid-memo/{instance}/digest.ttl" ];
+  dcterms:conformsTo <#DocumentReceiptShape>;
+  dcterms:source <https://github.com/solid-memo/website/blob/d754e8f4a1a246b84915da3746f5948aea1a8526/packages/adapters/solid/src/solidDigestRepository.ts#L128>.
+<#app-signedin-14> a sdo:UpdateAction; sdo:position 14; sdo:description "In the background: updates those notes. Only a shortcut; without the file the app works more slowly, but the same."@en;
+  sdo:target [ a sdo:EntryPoint; sdo:httpMethod "PATCH"; sdo:urlTemplate "{pod}solid-memo/{instance}/digest.ttl" ];
+  dcterms:conformsTo <#DocumentReceiptShape>;
+  dcterms:source <https://github.com/solid-memo/website/blob/d754e8f4a1a246b84915da3746f5948aea1a8526/packages/adapters/solid/src/solidDigestRepository.ts#L128>.
+
+<urn:ujg:solid-memo:app-t30> sdo:potentialAction <#app-t30-1>, <#app-t30-2>, <#app-t30-3>.
+<#app-t30-1> a sdo:UpdateAction; sdo:position 1; sdo:description "A new name, order or group is written to the list of decks; the deck’s own file isn’t touched. Deleting also takes the deck off this list."@en;
+  sdo:target [ a sdo:EntryPoint; sdo:httpMethod "PATCH"; sdo:urlTemplate "{pod}solid-memo/{instance}/catalog.ttl" ];
+  dcterms:conformsTo <#CatalogShape>;
+  dcterms:source <https://github.com/solid-memo/website/blob/d754e8f4a1a246b84915da3746f5948aea1a8526/packages/adapters/solid/src/solidDeckRepository.ts#L427>.
+<#app-t30-2> a sdo:DeleteAction; sdo:position 2; sdo:description "“Delete deck” only: the cards are gone for good. The file stays if another app has data in it."@en;
+  sdo:target [ a sdo:EntryPoint; sdo:httpMethod "DELETE"; sdo:urlTemplate "{pod}solid-memo/{instance}/decks/{deck}.ttl" ];
+  dcterms:conformsTo <#CardShape>;
+  dcterms:source <https://github.com/solid-memo/website/blob/d754e8f4a1a246b84915da3746f5948aea1a8526/packages/adapters/solid/src/solidDeckRepository.ts#L875>.
+<#app-t30-3> a sdo:DeleteAction; sdo:position 3; sdo:description "“Delete deck” only: its progress. The answers stay in the history, so the statistics keep them."@en;
+  sdo:target [ a sdo:EntryPoint; sdo:httpMethod "DELETE"; sdo:urlTemplate "{pod}solid-memo/{instance}/reviews/{deck}.ttl" ];
+  dcterms:conformsTo <#ReviewStateShape>;
+  dcterms:source <https://github.com/solid-memo/website/blob/d754e8f4a1a246b84915da3746f5948aea1a8526/packages/adapters/solid/src/solidDeckRepository.ts#L875>.
+
+<urn:ujg:solid-memo:app-t43> sdo:potentialAction <#app-t43-1>.
+<#app-t43-1> a sdo:ReadAction; sdo:position 1; sdo:description "Fails without a connection. A page that is open goes on showing what it had read."@en;
+  sdo:target [ a sdo:EntryPoint; sdo:httpMethod "GET"; sdo:urlTemplate "{pod}solid-memo/{instance}/catalog.ttl" ];
+  dcterms:conformsTo <#CatalogShape>;
+  dcterms:source <https://github.com/solid-memo/website/blob/d754e8f4a1a246b84915da3746f5948aea1a8526/packages/adapters/solid/src/solidDeckRepository.ts#L298>.
+
+<urn:ujg:solid-memo:library-try> sdo:potentialAction <#library-try-1>.
+<#library-try-1> a sdo:ReadAction; sdo:position 1; sdo:description "The published deck, read from its author’s pod without a login."@en;
+  sdo:target [ a sdo:EntryPoint; sdo:httpMethod "GET"; sdo:urlTemplate "{ownerPod}solid-memo/{instance}/releases/{name}/v{version}.ttl" ];
+  dcterms:conformsTo <#ReleaseShape>;
+  dcterms:source <https://github.com/solid-memo/website/blob/d754e8f4a1a246b84915da3746f5948aea1a8526/packages/adapters/solid/src/solidDeckLibrary.ts#L682>.
+
+<urn:ujg:solid-memo:library-t16> sdo:potentialAction <#library-t16-1>.
+<#library-t16-1> a sdo:ReadAction; sdo:position 1; sdo:description "If the link leads to a pod: the release there. The address can be anywhere, not just in this folder."@en;
+  sdo:target [ a sdo:EntryPoint; sdo:httpMethod "GET"; sdo:urlTemplate "{ownerPod}solid-memo/{instance}/releases/{name}/v{version}.ttl" ];
+  dcterms:conformsTo <#ReleaseShape>;
+  dcterms:source <https://github.com/solid-memo/website/blob/d754e8f4a1a246b84915da3746f5948aea1a8526/packages/adapters/solid/src/solidDeckLibrary.ts#L682>.
+
+<urn:ujg:solid-memo:library-t11> sdo:potentialAction <#library-t11-1>, <#library-t11-2>.
+<#library-t11-1> a sdo:UpdateAction; sdo:position 1; sdo:description "When logged in: all cards of the deck, as your own copy. A guest’s copy stays in this browser."@en;
+  sdo:target [ a sdo:EntryPoint; sdo:httpMethod "PUT"; sdo:urlTemplate "{pod}solid-memo/{instance}/decks/{deck}.ttl" ];
+  dcterms:conformsTo <#CardShape>;
+  dcterms:source <https://github.com/solid-memo/website/blob/d754e8f4a1a246b84915da3746f5948aea1a8526/packages/adapters/solid/src/solidDeckRepository.ts#L365>.
+<#library-t11-2> a sdo:UpdateAction; sdo:position 2; sdo:description "When logged in: adds the deck to the list, with the address of the release it came from."@en;
+  sdo:target [ a sdo:EntryPoint; sdo:httpMethod "PATCH"; sdo:urlTemplate "{pod}solid-memo/{instance}/catalog.ttl" ];
+  dcterms:conformsTo <#CatalogShape>;
+  dcterms:source <https://github.com/solid-memo/website/blob/d754e8f4a1a246b84915da3746f5948aea1a8526/packages/adapters/solid/src/solidDeckRepository.ts#L1155>.
+
+<urn:ujg:solid-memo:library-t17> sdo:potentialAction <#library-t17-1>, <#library-t17-2>.
+<#library-t17-1> a sdo:UpdateAction; sdo:position 1; sdo:description "When logged in: all cards of the deck, as your own copy. A guest’s copy stays in this browser."@en;
+  sdo:target [ a sdo:EntryPoint; sdo:httpMethod "PUT"; sdo:urlTemplate "{pod}solid-memo/{instance}/decks/{deck}.ttl" ];
+  dcterms:conformsTo <#CardShape>;
+  dcterms:source <https://github.com/solid-memo/website/blob/d754e8f4a1a246b84915da3746f5948aea1a8526/packages/adapters/solid/src/solidDeckRepository.ts#L365>.
+<#library-t17-2> a sdo:UpdateAction; sdo:position 2; sdo:description "When logged in: adds the deck to the list, with the address of the release it came from."@en;
+  sdo:target [ a sdo:EntryPoint; sdo:httpMethod "PATCH"; sdo:urlTemplate "{pod}solid-memo/{instance}/catalog.ttl" ];
+  dcterms:conformsTo <#CatalogShape>;
+  dcterms:source <https://github.com/solid-memo/website/blob/d754e8f4a1a246b84915da3746f5948aea1a8526/packages/adapters/solid/src/solidDeckRepository.ts#L1155>.
+
+<urn:ujg:solid-memo:library-t18> sdo:potentialAction <#library-t18-1>, <#library-t18-2>.
+<#library-t18-1> a sdo:UpdateAction; sdo:position 1; sdo:description "When logged in: all cards of the deck, as your own copy. A guest’s copy stays in this browser."@en;
+  sdo:target [ a sdo:EntryPoint; sdo:httpMethod "PUT"; sdo:urlTemplate "{pod}solid-memo/{instance}/decks/{deck}.ttl" ];
+  dcterms:conformsTo <#CardShape>;
+  dcterms:source <https://github.com/solid-memo/website/blob/d754e8f4a1a246b84915da3746f5948aea1a8526/packages/adapters/solid/src/solidDeckRepository.ts#L365>.
+<#library-t18-2> a sdo:UpdateAction; sdo:position 2; sdo:description "When logged in: adds the deck to the list, with the address of the release it came from."@en;
+  sdo:target [ a sdo:EntryPoint; sdo:httpMethod "PATCH"; sdo:urlTemplate "{pod}solid-memo/{instance}/catalog.ttl" ];
+  dcterms:conformsTo <#CatalogShape>;
+  dcterms:source <https://github.com/solid-memo/website/blob/d754e8f4a1a246b84915da3746f5948aea1a8526/packages/adapters/solid/src/solidDeckRepository.ts#L1155>.
+
+<urn:ujg:solid-memo:course-t3> sdo:potentialAction <#course-t3-1>, <#course-t3-2>, <#course-t3-3>.
+<#course-t3-1> a sdo:UpdateAction; sdo:position 1; sdo:description "When logged in: the question joins the deck as a card. The first one creates the file (PUT)."@en;
+  sdo:target [ a sdo:EntryPoint; sdo:httpMethod "PATCH"; sdo:urlTemplate "{pod}solid-memo/{instance}/decks/{deck}.ttl" ];
+  dcterms:conformsTo <#CardShape>;
+  dcterms:source <https://github.com/solid-memo/website/blob/d754e8f4a1a246b84915da3746f5948aea1a8526/packages/core/application/src/courses.ts#L280>.
+<#course-t3-2> a sdo:UpdateAction; sdo:position 2; sdo:description "When logged in: when to ask it again. The first one creates the file (PUT)."@en;
+  sdo:target [ a sdo:EntryPoint; sdo:httpMethod "PATCH"; sdo:urlTemplate "{pod}solid-memo/{instance}/reviews/{deck}.ttl" ];
+  dcterms:conformsTo <#ReviewStateShape>;
+  dcterms:source <https://github.com/solid-memo/website/blob/d754e8f4a1a246b84915da3746f5948aea1a8526/packages/adapters/solid/src/solidReviewStateRepository.ts#L233>.
+<#course-t3-3> a sdo:UpdateAction; sdo:position 3; sdo:description "When logged in: the answer, and which wrong option was chosen."@en;
+  sdo:target [ a sdo:EntryPoint; sdo:httpMethod "PATCH"; sdo:urlTemplate "{pod}solid-memo/{instance}/history/{month}.ttl" ];
+  dcterms:conformsTo <#AnswerShape>;
+  dcterms:source <https://github.com/solid-memo/website/blob/d754e8f4a1a246b84915da3746f5948aea1a8526/packages/adapters/solid/src/solidAnswerLog.ts#L99>.
+
+<urn:ujg:solid-memo:course-t4> sdo:potentialAction <#course-t4-1>, <#course-t4-2>, <#course-t4-3>.
+<#course-t4-1> a sdo:UpdateAction; sdo:position 1; sdo:description "When logged in: the question joins the deck as a card. The first one creates the file (PUT)."@en;
+  sdo:target [ a sdo:EntryPoint; sdo:httpMethod "PATCH"; sdo:urlTemplate "{pod}solid-memo/{instance}/decks/{deck}.ttl" ];
+  dcterms:conformsTo <#CardShape>;
+  dcterms:source <https://github.com/solid-memo/website/blob/d754e8f4a1a246b84915da3746f5948aea1a8526/packages/core/application/src/courses.ts#L280>.
+<#course-t4-2> a sdo:UpdateAction; sdo:position 2; sdo:description "When logged in: when to ask it again. The first one creates the file (PUT)."@en;
+  sdo:target [ a sdo:EntryPoint; sdo:httpMethod "PATCH"; sdo:urlTemplate "{pod}solid-memo/{instance}/reviews/{deck}.ttl" ];
+  dcterms:conformsTo <#ReviewStateShape>;
+  dcterms:source <https://github.com/solid-memo/website/blob/d754e8f4a1a246b84915da3746f5948aea1a8526/packages/adapters/solid/src/solidReviewStateRepository.ts#L233>.
+<#course-t4-3> a sdo:UpdateAction; sdo:position 3; sdo:description "When logged in: the answer, and which wrong option was chosen."@en;
+  sdo:target [ a sdo:EntryPoint; sdo:httpMethod "PATCH"; sdo:urlTemplate "{pod}solid-memo/{instance}/history/{month}.ttl" ];
+  dcterms:conformsTo <#AnswerShape>;
+  dcterms:source <https://github.com/solid-memo/website/blob/d754e8f4a1a246b84915da3746f5948aea1a8526/packages/adapters/solid/src/solidAnswerLog.ts#L99>.
+
+<urn:ujg:solid-memo:deck-t5> sdo:potentialAction <#deck-t5-1>.
+<#deck-t5-1> a sdo:UpdateAction; sdo:position 1; sdo:description "Adds the deck to the list. It gets no file of its own until the first card."@en;
+  sdo:target [ a sdo:EntryPoint; sdo:httpMethod "PATCH"; sdo:urlTemplate "{pod}solid-memo/{instance}/catalog.ttl" ];
+  dcterms:conformsTo <#CatalogShape>;
+  dcterms:source <https://github.com/solid-memo/website/blob/d754e8f4a1a246b84915da3746f5948aea1a8526/packages/adapters/solid/src/solidDeckRepository.ts#L1155>.
+
+<urn:ujg:solid-memo:deck-t3> sdo:potentialAction <#deck-t3-1>.
+<#deck-t3-1> a sdo:UpdateAction; sdo:position 1; sdo:description "Refused by the pod. Nothing was saved."@en;
+  sdo:target [ a sdo:EntryPoint; sdo:httpMethod "PATCH"; sdo:urlTemplate "{pod}solid-memo/{instance}/catalog.ttl" ];
+  dcterms:conformsTo <#CatalogShape>;
+  dcterms:source <https://github.com/solid-memo/website/blob/d754e8f4a1a246b84915da3746f5948aea1a8526/packages/adapters/solid/src/solidDeckRepository.ts#L1155>.
+
+<urn:ujg:solid-memo:deck-page> sdo:potentialAction <#deck-page-1>, <#deck-page-2>, <#deck-page-3>.
+<#deck-page-1> a sdo:ReadAction; sdo:position 1; sdo:description "The cards, to count new ones. Missing for a deck without cards."@en;
+  sdo:target [ a sdo:EntryPoint; sdo:httpMethod "GET"; sdo:urlTemplate "{pod}solid-memo/{instance}/decks/{deck}.ttl" ];
+  dcterms:conformsTo <#CardShape>;
+  dcterms:source <https://github.com/solid-memo/website/blob/d754e8f4a1a246b84915da3746f5948aea1a8526/packages/adapters/solid/src/solidDeckRepository.ts#L456>.
+<#deck-page-2> a sdo:ReadAction; sdo:position 2; sdo:description "How far each card is. Missing until the first study."@en;
+  sdo:target [ a sdo:EntryPoint; sdo:httpMethod "GET"; sdo:urlTemplate "{pod}solid-memo/{instance}/reviews/{deck}.ttl" ];
+  dcterms:conformsTo <#ReviewStateShape>;
+  dcterms:source <https://github.com/solid-memo/website/blob/d754e8f4a1a246b84915da3746f5948aea1a8526/packages/adapters/solid/src/solidReviewStateRepository.ts#L203>.
+<#deck-page-3> a sdo:ReadAction; sdo:position 3; sdo:description "The answers, for the statistics below."@en;
+  sdo:target [ a sdo:EntryPoint; sdo:httpMethod "GET"; sdo:urlTemplate "{pod}solid-memo/{instance}/history/{month}.ttl" ];
+  dcterms:conformsTo <#AnswerShape>;
+  dcterms:source <https://github.com/solid-memo/website/blob/d754e8f4a1a246b84915da3746f5948aea1a8526/packages/adapters/solid/src/solidAnswerLog.ts#L148>.
+
+<urn:ujg:solid-memo:deck-studied> sdo:potentialAction <#deck-studied-1>, <#deck-studied-2>, <#deck-studied-3>.
+<#deck-studied-1> a sdo:ReadAction; sdo:position 1; sdo:description "The cards, to count new ones. Missing for a deck without cards."@en;
+  sdo:target [ a sdo:EntryPoint; sdo:httpMethod "GET"; sdo:urlTemplate "{pod}solid-memo/{instance}/decks/{deck}.ttl" ];
+  dcterms:conformsTo <#CardShape>;
+  dcterms:source <https://github.com/solid-memo/website/blob/d754e8f4a1a246b84915da3746f5948aea1a8526/packages/adapters/solid/src/solidDeckRepository.ts#L456>.
+<#deck-studied-2> a sdo:ReadAction; sdo:position 2; sdo:description "How far each card is. Missing until the first study."@en;
+  sdo:target [ a sdo:EntryPoint; sdo:httpMethod "GET"; sdo:urlTemplate "{pod}solid-memo/{instance}/reviews/{deck}.ttl" ];
+  dcterms:conformsTo <#ReviewStateShape>;
+  dcterms:source <https://github.com/solid-memo/website/blob/d754e8f4a1a246b84915da3746f5948aea1a8526/packages/adapters/solid/src/solidReviewStateRepository.ts#L203>.
+<#deck-studied-3> a sdo:ReadAction; sdo:position 3; sdo:description "The answers, for the statistics below."@en;
+  sdo:target [ a sdo:EntryPoint; sdo:httpMethod "GET"; sdo:urlTemplate "{pod}solid-memo/{instance}/history/{month}.ttl" ];
+  dcterms:conformsTo <#AnswerShape>;
+  dcterms:source <https://github.com/solid-memo/website/blob/d754e8f4a1a246b84915da3746f5948aea1a8526/packages/adapters/solid/src/solidAnswerLog.ts#L148>.
+
+<urn:ujg:solid-memo:deck-browser> sdo:potentialAction <#deck-browser-1>.
+<#deck-browser-1> a sdo:ReadAction; sdo:position 1; sdo:description "All cards of the deck are in one file."@en;
+  sdo:target [ a sdo:EntryPoint; sdo:httpMethod "GET"; sdo:urlTemplate "{pod}solid-memo/{instance}/decks/{deck}.ttl" ];
+  dcterms:conformsTo <#CardShape>;
+  dcterms:source <https://github.com/solid-memo/website/blob/d754e8f4a1a246b84915da3746f5948aea1a8526/packages/adapters/solid/src/solidDeckRepository.ts#L456>.
+
+<urn:ujg:solid-memo:deck-cards> sdo:potentialAction <#deck-cards-1>.
+<#deck-cards-1> a sdo:ReadAction; sdo:position 1; sdo:description "All cards of the deck are in one file."@en;
+  sdo:target [ a sdo:EntryPoint; sdo:httpMethod "GET"; sdo:urlTemplate "{pod}solid-memo/{instance}/decks/{deck}.ttl" ];
+  dcterms:conformsTo <#CardShape>;
+  dcterms:source <https://github.com/solid-memo/website/blob/d754e8f4a1a246b84915da3746f5948aea1a8526/packages/adapters/solid/src/solidDeckRepository.ts#L456>.
+
+<urn:ujg:solid-memo:deck-card> sdo:potentialAction <#deck-card-1>.
+<#deck-card-1> a sdo:ReadAction; sdo:position 1; sdo:description "All cards of the deck are in one file."@en;
+  sdo:target [ a sdo:EntryPoint; sdo:httpMethod "GET"; sdo:urlTemplate "{pod}solid-memo/{instance}/decks/{deck}.ttl" ];
+  dcterms:conformsTo <#CardShape>;
+  dcterms:source <https://github.com/solid-memo/website/blob/d754e8f4a1a246b84915da3746f5948aea1a8526/packages/adapters/solid/src/solidDeckRepository.ts#L456>.
+
+<urn:ujg:solid-memo:deck-t9> sdo:potentialAction <#deck-t9-1>, <#deck-t9-2>.
+<#deck-t9-1> a sdo:UpdateAction; sdo:position 1; sdo:description "The first card creates the deck’s file."@en;
+  sdo:target [ a sdo:EntryPoint; sdo:httpMethod "PUT"; sdo:urlTemplate "{pod}solid-memo/{instance}/decks/{deck}.ttl" ];
+  dcterms:conformsTo <#CardShape>;
+  dcterms:source <https://github.com/solid-memo/website/blob/d754e8f4a1a246b84915da3746f5948aea1a8526/packages/adapters/solid/src/solidDeckRepository.ts#L481>.
+<#deck-t9-2> a sdo:UpdateAction; sdo:position 2; sdo:description "Every further card is added to it."@en;
+  sdo:target [ a sdo:EntryPoint; sdo:httpMethod "PATCH"; sdo:urlTemplate "{pod}solid-memo/{instance}/decks/{deck}.ttl" ];
+  dcterms:conformsTo <#CardShape>;
+  dcterms:source <https://github.com/solid-memo/website/blob/d754e8f4a1a246b84915da3746f5948aea1a8526/packages/adapters/solid/src/solidDeckRepository.ts#L481>.
+
+<urn:ujg:solid-memo:deck-t13> sdo:potentialAction <#deck-t13-1>.
+<#deck-t13-1> a sdo:UpdateAction; sdo:position 1; sdo:description "Only what changed on the card."@en;
+  sdo:target [ a sdo:EntryPoint; sdo:httpMethod "PATCH"; sdo:urlTemplate "{pod}solid-memo/{instance}/decks/{deck}.ttl" ];
+  dcterms:conformsTo <#CardShape>;
+  dcterms:source <https://github.com/solid-memo/website/blob/d754e8f4a1a246b84915da3746f5948aea1a8526/packages/adapters/solid/src/solidDeckRepository.ts#L498>.
+
+<urn:ujg:solid-memo:deck-t14> sdo:potentialAction <#deck-t14-1>, <#deck-t14-2>.
+<#deck-t14-1> a sdo:UpdateAction; sdo:position 1; sdo:description "Takes the card out of the deck’s file."@en;
+  sdo:target [ a sdo:EntryPoint; sdo:httpMethod "PATCH"; sdo:urlTemplate "{pod}solid-memo/{instance}/decks/{deck}.ttl" ];
+  dcterms:conformsTo <#CardShape>;
+  dcterms:source <https://github.com/solid-memo/website/blob/d754e8f4a1a246b84915da3746f5948aea1a8526/packages/adapters/solid/src/solidDeckRepository.ts#L676>.
+<#deck-t14-2> a sdo:UpdateAction; sdo:position 2; sdo:description "Its progress goes too, if it was studied. Its answers stay in the history."@en;
+  sdo:target [ a sdo:EntryPoint; sdo:httpMethod "PATCH"; sdo:urlTemplate "{pod}solid-memo/{instance}/reviews/{deck}.ttl" ];
+  dcterms:conformsTo <#ReviewStateShape>;
+  dcterms:source <https://github.com/solid-memo/website/blob/d754e8f4a1a246b84915da3746f5948aea1a8526/packages/adapters/solid/src/solidDeckRepository.ts#L701>.
+
+<urn:ujg:solid-memo:deck-t17> sdo:potentialAction <#deck-t17-1>, <#deck-t17-2>.
+<#deck-t17-1> a sdo:UpdateAction; sdo:position 1; sdo:description "Takes today’s answers for this deck out of the history."@en;
+  sdo:target [ a sdo:EntryPoint; sdo:httpMethod "PATCH"; sdo:urlTemplate "{pod}solid-memo/{instance}/history/{month}.ttl" ];
+  dcterms:conformsTo <#AnswerShape>;
+  dcterms:source <https://github.com/solid-memo/website/blob/d754e8f4a1a246b84915da3746f5948aea1a8526/packages/adapters/solid/src/solidAnswerLog.ts#L155>.
+<#deck-t17-2> a sdo:UpdateAction; sdo:position 2; sdo:description "Puts every card back to where it was this morning. The file keeps that earlier state beside the current one."@en;
+  sdo:target [ a sdo:EntryPoint; sdo:httpMethod "PATCH"; sdo:urlTemplate "{pod}solid-memo/{instance}/reviews/{deck}.ttl" ];
+  dcterms:conformsTo <#ReviewStateShape>;
+  dcterms:source <https://github.com/solid-memo/website/blob/d754e8f4a1a246b84915da3746f5948aea1a8526/packages/core/application/src/study.ts#L289>.
+
+<urn:ujg:solid-memo:deck-t19> sdo:potentialAction <#deck-t19-1>.
+<#deck-t19-1> a sdo:UpdateAction; sdo:position 1; sdo:description "The deck’s own daily limits. They are kept in the list of decks, not in the deck’s file."@en;
+  sdo:target [ a sdo:EntryPoint; sdo:httpMethod "PATCH"; sdo:urlTemplate "{pod}solid-memo/{instance}/catalog.ttl" ];
+  dcterms:conformsTo <#CatalogShape>;
+  dcterms:source <https://github.com/solid-memo/website/blob/d754e8f4a1a246b84915da3746f5948aea1a8526/packages/adapters/solid/src/solidDeckRepository.ts#L824>.
+
+<urn:ujg:solid-memo:deck-t20> sdo:potentialAction <#deck-t20-1>.
+<#deck-t20-1> a sdo:UpdateAction; sdo:position 1; sdo:description "When the pause began, and the day it ends if one was chosen."@en;
+  sdo:target [ a sdo:EntryPoint; sdo:httpMethod "PATCH"; sdo:urlTemplate "{pod}solid-memo/{instance}/catalog.ttl" ];
+  dcterms:conformsTo <#CatalogShape>;
+  dcterms:source <https://github.com/solid-memo/website/blob/d754e8f4a1a246b84915da3746f5948aea1a8526/packages/adapters/solid/src/solidDeckRepository.ts#L665>.
+
+<urn:ujg:solid-memo:study-front> sdo:potentialAction <#study-front-1>, <#study-front-2>, <#study-front-3>.
+<#study-front-1> a sdo:ReadAction; sdo:position 1; sdo:description "The cards to study."@en;
+  sdo:target [ a sdo:EntryPoint; sdo:httpMethod "GET"; sdo:urlTemplate "{pod}solid-memo/{instance}/decks/{deck}.ttl" ];
+  dcterms:conformsTo <#CardShape>;
+  dcterms:source <https://github.com/solid-memo/website/blob/d754e8f4a1a246b84915da3746f5948aea1a8526/packages/core/application/src/study.ts#L231>.
+<#study-front-2> a sdo:ReadAction; sdo:position 2; sdo:description "Which of them are due."@en;
+  sdo:target [ a sdo:EntryPoint; sdo:httpMethod "GET"; sdo:urlTemplate "{pod}solid-memo/{instance}/reviews/{deck}.ttl" ];
+  dcterms:conformsTo <#ReviewStateShape>;
+  dcterms:source <https://github.com/solid-memo/website/blob/d754e8f4a1a246b84915da3746f5948aea1a8526/packages/core/application/src/study.ts#L232>.
+<#study-front-3> a sdo:ReadAction; sdo:position 3; sdo:description "Daily limits, answer buttons and scheduler."@en;
+  sdo:target [ a sdo:EntryPoint; sdo:httpMethod "GET"; sdo:urlTemplate "{pod}solid-memo/{instance}/preferences.ttl" ];
+  dcterms:conformsTo <#PreferencesShape>;
+  dcterms:source <https://github.com/solid-memo/website/blob/d754e8f4a1a246b84915da3746f5948aea1a8526/packages/adapters/solid/src/solidPreferencesRepository.ts#L82>.
+
+<urn:ujg:solid-memo:study-t2> sdo:potentialAction <#study-t2-1>, <#study-t2-2>, <#study-t2-3>.
+<#study-t2-1> a sdo:UpdateAction; sdo:position 1; sdo:description "Only the first time a deck is studied: creates the file."@en;
+  sdo:target [ a sdo:EntryPoint; sdo:httpMethod "PUT"; sdo:urlTemplate "{pod}solid-memo/{instance}/reviews/{deck}.ttl" ];
+  dcterms:conformsTo <#ReviewStateShape>;
+  dcterms:source <https://github.com/solid-memo/website/blob/d754e8f4a1a246b84915da3746f5948aea1a8526/packages/adapters/solid/src/solidReviewStateRepository.ts#L233>.
+<#study-t2-2> a sdo:UpdateAction; sdo:position 2; sdo:description "The card’s next due day, saved after every answer."@en;
+  sdo:target [ a sdo:EntryPoint; sdo:httpMethod "PATCH"; sdo:urlTemplate "{pod}solid-memo/{instance}/reviews/{deck}.ttl" ];
+  dcterms:conformsTo <#ReviewStateShape>;
+  dcterms:source <https://github.com/solid-memo/website/blob/d754e8f4a1a246b84915da3746f5948aea1a8526/packages/adapters/solid/src/solidReviewStateRepository.ts#L233>.
+<#study-t2-3> a sdo:UpdateAction; sdo:position 3; sdo:description "Adds the answer to this month’s history, a moment later, so the next card needn’t wait."@en;
+  sdo:target [ a sdo:EntryPoint; sdo:httpMethod "PATCH"; sdo:urlTemplate "{pod}solid-memo/{instance}/history/{month}.ttl" ];
+  dcterms:conformsTo <#AnswerShape>;
+  dcterms:source <https://github.com/solid-memo/website/blob/d754e8f4a1a246b84915da3746f5948aea1a8526/packages/adapters/solid/src/solidAnswerLog.ts#L99>.
+
+<urn:ujg:solid-memo:study-t3> sdo:potentialAction <#study-t3-1>, <#study-t3-2>, <#study-t3-3>.
+<#study-t3-1> a sdo:UpdateAction; sdo:position 1; sdo:description "Only the first time a deck is studied: creates the file."@en;
+  sdo:target [ a sdo:EntryPoint; sdo:httpMethod "PUT"; sdo:urlTemplate "{pod}solid-memo/{instance}/reviews/{deck}.ttl" ];
+  dcterms:conformsTo <#ReviewStateShape>;
+  dcterms:source <https://github.com/solid-memo/website/blob/d754e8f4a1a246b84915da3746f5948aea1a8526/packages/adapters/solid/src/solidReviewStateRepository.ts#L233>.
+<#study-t3-2> a sdo:UpdateAction; sdo:position 2; sdo:description "The card’s next due day, saved after every answer."@en;
+  sdo:target [ a sdo:EntryPoint; sdo:httpMethod "PATCH"; sdo:urlTemplate "{pod}solid-memo/{instance}/reviews/{deck}.ttl" ];
+  dcterms:conformsTo <#ReviewStateShape>;
+  dcterms:source <https://github.com/solid-memo/website/blob/d754e8f4a1a246b84915da3746f5948aea1a8526/packages/adapters/solid/src/solidReviewStateRepository.ts#L233>.
+<#study-t3-3> a sdo:UpdateAction; sdo:position 3; sdo:description "Adds the answer to this month’s history, a moment later, so the next card needn’t wait."@en;
+  sdo:target [ a sdo:EntryPoint; sdo:httpMethod "PATCH"; sdo:urlTemplate "{pod}solid-memo/{instance}/history/{month}.ttl" ];
+  dcterms:conformsTo <#AnswerShape>;
+  dcterms:source <https://github.com/solid-memo/website/blob/d754e8f4a1a246b84915da3746f5948aea1a8526/packages/adapters/solid/src/solidAnswerLog.ts#L99>.
+
+<urn:ujg:solid-memo:study-t7> sdo:potentialAction <#study-t7-1>, <#study-t7-2>, <#study-t7-3>.
+<#study-t7-1> a sdo:UpdateAction; sdo:position 1; sdo:description "Only the first time a deck is studied: creates the file."@en;
+  sdo:target [ a sdo:EntryPoint; sdo:httpMethod "PUT"; sdo:urlTemplate "{pod}solid-memo/{instance}/reviews/{deck}.ttl" ];
+  dcterms:conformsTo <#ReviewStateShape>;
+  dcterms:source <https://github.com/solid-memo/website/blob/d754e8f4a1a246b84915da3746f5948aea1a8526/packages/adapters/solid/src/solidReviewStateRepository.ts#L233>.
+<#study-t7-2> a sdo:UpdateAction; sdo:position 2; sdo:description "The card’s next due day, saved after every answer."@en;
+  sdo:target [ a sdo:EntryPoint; sdo:httpMethod "PATCH"; sdo:urlTemplate "{pod}solid-memo/{instance}/reviews/{deck}.ttl" ];
+  dcterms:conformsTo <#ReviewStateShape>;
+  dcterms:source <https://github.com/solid-memo/website/blob/d754e8f4a1a246b84915da3746f5948aea1a8526/packages/adapters/solid/src/solidReviewStateRepository.ts#L233>.
+<#study-t7-3> a sdo:UpdateAction; sdo:position 3; sdo:description "Adds the answer to this month’s history, a moment later, so the next card needn’t wait."@en;
+  sdo:target [ a sdo:EntryPoint; sdo:httpMethod "PATCH"; sdo:urlTemplate "{pod}solid-memo/{instance}/history/{month}.ttl" ];
+  dcterms:conformsTo <#AnswerShape>;
+  dcterms:source <https://github.com/solid-memo/website/blob/d754e8f4a1a246b84915da3746f5948aea1a8526/packages/adapters/solid/src/solidAnswerLog.ts#L99>.
+
+<urn:ujg:solid-memo:study-t4> sdo:potentialAction <#study-t4-1>, <#study-t4-2>.
+<#study-t4-1> a sdo:UpdateAction; sdo:position 1; sdo:description "The card goes back to how it was before the answer."@en;
+  sdo:target [ a sdo:EntryPoint; sdo:httpMethod "PATCH"; sdo:urlTemplate "{pod}solid-memo/{instance}/reviews/{deck}.ttl" ];
+  dcterms:conformsTo <#ReviewStateShape>;
+  dcterms:source <https://github.com/solid-memo/website/blob/d754e8f4a1a246b84915da3746f5948aea1a8526/packages/core/application/src/study.ts#L268>.
+<#study-t4-2> a sdo:UpdateAction; sdo:position 2; sdo:description "Removes that one answer from the history."@en;
+  sdo:target [ a sdo:EntryPoint; sdo:httpMethod "PATCH"; sdo:urlTemplate "{pod}solid-memo/{instance}/history/{month}.ttl" ];
+  dcterms:conformsTo <#AnswerShape>;
+  dcterms:source <https://github.com/solid-memo/website/blob/d754e8f4a1a246b84915da3746f5948aea1a8526/packages/adapters/solid/src/solidAnswerLog.ts#L162>.
+
+<urn:ujg:solid-memo:study-t8> sdo:potentialAction <#study-t8-1>.
+<#study-t8-1> a sdo:UpdateAction; sdo:position 1; sdo:description "Notes the deck’s new counts for the next visit."@en;
+  sdo:target [ a sdo:EntryPoint; sdo:httpMethod "PATCH"; sdo:urlTemplate "{pod}solid-memo/{instance}/digest.ttl" ];
+  dcterms:conformsTo <#DeckScheduleShape>;
+  dcterms:source <https://github.com/solid-memo/website/blob/d754e8f4a1a246b84915da3746f5948aea1a8526/packages/adapters/solid/src/solidDigestRepository.ts#L128>.
+
+<urn:ujg:solid-memo:study-t9> sdo:potentialAction <#study-t9-1>.
+<#study-t9-1> a sdo:UpdateAction; sdo:position 1; sdo:description "Notes the deck’s new counts for the next visit."@en;
+  sdo:target [ a sdo:EntryPoint; sdo:httpMethod "PATCH"; sdo:urlTemplate "{pod}solid-memo/{instance}/digest.ttl" ];
+  dcterms:conformsTo <#DeckScheduleShape>;
+  dcterms:source <https://github.com/solid-memo/website/blob/d754e8f4a1a246b84915da3746f5948aea1a8526/packages/adapters/solid/src/solidDigestRepository.ts#L128>.
+
+<urn:ujg:solid-memo:statistics-overview> sdo:potentialAction <#statistics-overview-1>, <#statistics-overview-2>.
+<#statistics-overview-1> a sdo:ReadAction; sdo:position 1; sdo:description "Which months have answers."@en;
+  sdo:target [ a sdo:EntryPoint; sdo:httpMethod "GET"; sdo:urlTemplate "{pod}solid-memo/{instance}/history/" ];
+  dcterms:source <https://github.com/solid-memo/website/blob/d754e8f4a1a246b84915da3746f5948aea1a8526/packages/adapters/solid/src/solidAnswerLog.ts#L132>.
+<#statistics-overview-2> a sdo:ReadAction; sdo:position 2; sdo:description "One file per month of the chosen range. Months that haven’t changed aren’t sent again."@en;
+  sdo:target [ a sdo:EntryPoint; sdo:httpMethod "GET"; sdo:urlTemplate "{pod}solid-memo/{instance}/history/{month}.ttl" ];
+  dcterms:conformsTo <#AnswerShape>;
+  dcterms:source <https://github.com/solid-memo/website/blob/d754e8f4a1a246b84915da3746f5948aea1a8526/packages/adapters/solid/src/solidAnswerLog.ts#L148>.
+
+<urn:ujg:solid-memo:statistics-cards> sdo:potentialAction <#statistics-cards-1>, <#statistics-cards-2>.
+<#statistics-cards-1> a sdo:ReadAction; sdo:position 1; sdo:description "All cards of all decks."@en;
+  sdo:target [ a sdo:EntryPoint; sdo:httpMethod "GET"; sdo:urlTemplate "{pod}solid-memo/{instance}/decks/{deck}.ttl" ];
+  dcterms:conformsTo <#CardShape>;
+  dcterms:source <https://github.com/solid-memo/website/blob/d754e8f4a1a246b84915da3746f5948aea1a8526/packages/adapters/solid/src/solidDeckRepository.ts#L456>.
+<#statistics-cards-2> a sdo:ReadAction; sdo:position 2; sdo:description "How well each card is known and when it comes back."@en;
+  sdo:target [ a sdo:EntryPoint; sdo:httpMethod "GET"; sdo:urlTemplate "{pod}solid-memo/{instance}/reviews/{deck}.ttl" ];
+  dcterms:conformsTo <#ReviewStateShape>;
+  dcterms:source <https://github.com/solid-memo/website/blob/d754e8f4a1a246b84915da3746f5948aea1a8526/packages/adapters/solid/src/solidReviewStateRepository.ts#L203>.
+
+<urn:ujg:solid-memo:settings-page> sdo:potentialAction <#settings-page-1>, <#settings-page-2>.
+<#settings-page-1> a sdo:ReadAction; sdo:position 1; sdo:description "The current choices. The page’s language isn’t among them: it stays on this device."@en;
+  sdo:target [ a sdo:EntryPoint; sdo:httpMethod "GET"; sdo:urlTemplate "{pod}solid-memo/{instance}/preferences.ttl" ];
+  dcterms:conformsTo <#PreferencesShape>;
+  dcterms:source <https://github.com/solid-memo/website/blob/d754e8f4a1a246b84915da3746f5948aea1a8526/packages/adapters/solid/src/solidPreferencesRepository.ts#L82>.
+<#settings-page-2> a sdo:ReadAction; sdo:position 2; sdo:description "Colors the person designed, if any."@en;
+  sdo:target [ a sdo:EntryPoint; sdo:httpMethod "GET"; sdo:urlTemplate "{pod}solid-memo/{instance}/palettes.ttl" ];
+  dcterms:conformsTo <#PaletteShape>;
+  dcterms:source <https://github.com/solid-memo/website/blob/d754e8f4a1a246b84915da3746f5948aea1a8526/packages/adapters/solid/src/solidPaletteRepository.ts#L24>.
+
+<urn:ujg:solid-memo:settings-t3> sdo:potentialAction <#settings-t3-1>.
+<#settings-t3-1> a sdo:UpdateAction; sdo:position 1; sdo:description "Writes the whole file again."@en;
+  sdo:target [ a sdo:EntryPoint; sdo:httpMethod "PUT"; sdo:urlTemplate "{pod}solid-memo/{instance}/preferences.ttl" ];
+  dcterms:conformsTo <#PreferencesShape>;
+  dcterms:source <https://github.com/solid-memo/website/blob/d754e8f4a1a246b84915da3746f5948aea1a8526/packages/adapters/solid/src/solidPreferencesRepository.ts#L97>.
+
+<urn:ujg:solid-memo:settings-t4> sdo:potentialAction <#settings-t4-1>.
+<#settings-t4-1> a sdo:UpdateAction; sdo:position 1; sdo:description "Writes the whole file again."@en;
+  sdo:target [ a sdo:EntryPoint; sdo:httpMethod "PUT"; sdo:urlTemplate "{pod}solid-memo/{instance}/preferences.ttl" ];
+  dcterms:conformsTo <#PreferencesShape>;
+  dcterms:source <https://github.com/solid-memo/website/blob/d754e8f4a1a246b84915da3746f5948aea1a8526/packages/adapters/solid/src/solidPreferencesRepository.ts#L97>.
+
+<urn:ujg:solid-memo:instances-list> sdo:potentialAction <#instances-list-1>, <#instances-list-2>.
+<#instances-list-1> a sdo:ReadAction; sdo:position 1; sdo:description "Where the type indexes are."@en;
+  sdo:target [ a sdo:EntryPoint; sdo:httpMethod "GET"; sdo:urlTemplate "{webid}" ];
+  dcterms:conformsTo <#ProfileShape>;
+  dcterms:source <https://github.com/solid-memo/website/blob/d754e8f4a1a246b84915da3746f5948aea1a8526/packages/adapters/solid/src/solidInstanceRepository.ts#L123>.
+<#instances-list-2> a sdo:ReadAction; sdo:position 2; sdo:description "Every instance and its name."@en;
+  sdo:target [ a sdo:EntryPoint; sdo:httpMethod "GET"; sdo:urlTemplate "{pod}settings/privateTypeIndex.ttl" ];
+  dcterms:conformsTo <#TypeRegistrationShape>;
+  dcterms:source <https://github.com/solid-memo/website/blob/d754e8f4a1a246b84915da3746f5948aea1a8526/packages/adapters/solid/src/solidInstanceRepository.ts#L123>.
+
+<urn:ujg:solid-memo:instances-two> sdo:potentialAction <#instances-two-1>, <#instances-two-2>.
+<#instances-two-1> a sdo:ReadAction; sdo:position 1; sdo:description "Where the type indexes are."@en;
+  sdo:target [ a sdo:EntryPoint; sdo:httpMethod "GET"; sdo:urlTemplate "{webid}" ];
+  dcterms:conformsTo <#ProfileShape>;
+  dcterms:source <https://github.com/solid-memo/website/blob/d754e8f4a1a246b84915da3746f5948aea1a8526/packages/adapters/solid/src/solidInstanceRepository.ts#L123>.
+<#instances-two-2> a sdo:ReadAction; sdo:position 2; sdo:description "Every instance and its name."@en;
+  sdo:target [ a sdo:EntryPoint; sdo:httpMethod "GET"; sdo:urlTemplate "{pod}settings/privateTypeIndex.ttl" ];
+  dcterms:conformsTo <#TypeRegistrationShape>;
+  dcterms:source <https://github.com/solid-memo/website/blob/d754e8f4a1a246b84915da3746f5948aea1a8526/packages/adapters/solid/src/solidInstanceRepository.ts#L123>.
+
+<urn:ujg:solid-memo:instances-deleted> sdo:potentialAction <#instances-deleted-1>, <#instances-deleted-2>.
+<#instances-deleted-1> a sdo:ReadAction; sdo:position 1; sdo:description "Where the type indexes are."@en;
+  sdo:target [ a sdo:EntryPoint; sdo:httpMethod "GET"; sdo:urlTemplate "{webid}" ];
+  dcterms:conformsTo <#ProfileShape>;
+  dcterms:source <https://github.com/solid-memo/website/blob/d754e8f4a1a246b84915da3746f5948aea1a8526/packages/adapters/solid/src/solidInstanceRepository.ts#L123>.
+<#instances-deleted-2> a sdo:ReadAction; sdo:position 2; sdo:description "Every instance and its name."@en;
+  sdo:target [ a sdo:EntryPoint; sdo:httpMethod "GET"; sdo:urlTemplate "{pod}settings/privateTypeIndex.ttl" ];
+  dcterms:conformsTo <#TypeRegistrationShape>;
+  dcterms:source <https://github.com/solid-memo/website/blob/d754e8f4a1a246b84915da3746f5948aea1a8526/packages/adapters/solid/src/solidInstanceRepository.ts#L123>.
+
+<urn:ujg:solid-memo:instances-create> sdo:potentialAction <#instances-create-1>, <#instances-create-2>.
+<#instances-create-1> a sdo:ReadAction; sdo:position 1; sdo:description "Offered as the place to register the new instance."@en;
+  sdo:target [ a sdo:EntryPoint; sdo:httpMethod "GET"; sdo:urlTemplate "{pod}settings/privateTypeIndex.ttl" ];
+  dcterms:conformsTo <#TypeRegistrationShape>;
+  dcterms:source <https://github.com/solid-memo/website/blob/d754e8f4a1a246b84915da3746f5948aea1a8526/packages/adapters/solid/src/typeIndex.ts#L410>.
+<#instances-create-2> a sdo:ReadAction; sdo:position 2; sdo:description "Asked without the login, to warn if others could read the private list."@en;
+  sdo:target [ a sdo:EntryPoint; sdo:httpMethod "HEAD"; sdo:urlTemplate "{pod}settings/privateTypeIndex.ttl" ];
+  dcterms:source <https://github.com/solid-memo/website/blob/d754e8f4a1a246b84915da3746f5948aea1a8526/packages/adapters/solid/src/typeIndex.ts#L486>.
+
+<urn:ujg:solid-memo:instances-t3> sdo:potentialAction <#instances-t3-1>.
+<#instances-t3-1> a sdo:UpdateAction; sdo:position 1; sdo:description "Refused by the pod, because the folder already has an instance. Nothing was changed."@en;
+  sdo:target [ a sdo:EntryPoint; sdo:httpMethod "PUT"; sdo:urlTemplate "{pod}solid-memo/{instance}/meta.ttl" ];
+  dcterms:conformsTo <#InstanceShape>;
+  dcterms:source <https://github.com/solid-memo/website/blob/d754e8f4a1a246b84915da3746f5948aea1a8526/packages/adapters/solid/src/solidInstanceRepository.ts#L159>.
+
+<urn:ujg:solid-memo:instances-t4> sdo:potentialAction <#instances-t4-1>, <#instances-t4-2>, <#instances-t4-3>, <#instances-t4-4>.
+<#instances-t4-1> a sdo:UpdateAction; sdo:position 1; sdo:description "Marks the folder as an instance, with its name. Written first, and only if the folder has no such file."@en;
+  sdo:target [ a sdo:EntryPoint; sdo:httpMethod "PUT"; sdo:urlTemplate "{pod}solid-memo/{instance}/meta.ttl" ];
+  dcterms:conformsTo <#InstanceShape>;
+  dcterms:source <https://github.com/solid-memo/website/blob/d754e8f4a1a246b84915da3746f5948aea1a8526/packages/adapters/solid/src/solidInstanceRepository.ts#L159>.
+<#instances-t4-2> a sdo:UpdateAction; sdo:position 2; sdo:description "Adds the new folder to the type index. This entry is how the app finds the decks after the next login."@en;
+  sdo:target [ a sdo:EntryPoint; sdo:httpMethod "PATCH"; sdo:urlTemplate "{pod}settings/privateTypeIndex.ttl" ];
+  dcterms:conformsTo <#TypeRegistrationShape>;
+  dcterms:source <https://github.com/solid-memo/website/blob/d754e8f4a1a246b84915da3746f5948aea1a8526/packages/adapters/solid/src/typeIndex.ts#L758>.
+<#instances-t4-3> a sdo:UpdateAction; sdo:position 3; sdo:description "An empty list of decks."@en;
+  sdo:target [ a sdo:EntryPoint; sdo:httpMethod "PUT"; sdo:urlTemplate "{pod}solid-memo/{instance}/catalog.ttl" ];
+  dcterms:conformsTo <#CatalogShape>;
+  dcterms:source <https://github.com/solid-memo/website/blob/d754e8f4a1a246b84915da3746f5948aea1a8526/packages/core/application/src/instances.ts#L380>.
+<#instances-t4-4> a sdo:UpdateAction; sdo:position 4; sdo:description "The study preferences, at their defaults."@en;
+  sdo:target [ a sdo:EntryPoint; sdo:httpMethod "PUT"; sdo:urlTemplate "{pod}solid-memo/{instance}/preferences.ttl" ];
+  dcterms:conformsTo <#PreferencesShape>;
+  dcterms:source <https://github.com/solid-memo/website/blob/d754e8f4a1a246b84915da3746f5948aea1a8526/packages/core/application/src/instances.ts#L385>.
+
+<urn:ujg:solid-memo:instances-t8> sdo:potentialAction <#instances-t8-1>, <#instances-t8-2>, <#instances-t8-3>, <#instances-t8-4>, <#instances-t8-5>, <#instances-t8-6>, <#instances-t8-7>, <#instances-t8-8>, <#instances-t8-9>, <#instances-t8-10>, <#instances-t8-11>.
+<#instances-t8-1> a sdo:ReadAction; sdo:position 1; sdo:description "Which decks and drafts belong to the instance."@en;
+  sdo:target [ a sdo:EntryPoint; sdo:httpMethod "GET"; sdo:urlTemplate "{pod}solid-memo/{instance}/catalog.ttl" ];
+  dcterms:conformsTo <#CatalogShape>;
+  dcterms:source <https://github.com/solid-memo/website/blob/d754e8f4a1a246b84915da3746f5948aea1a8526/packages/adapters/solid/src/instanceData.ts#L97>.
+<#instances-t8-2> a sdo:DeleteAction; sdo:position 2; sdo:description "Each deck’s cards."@en;
+  sdo:target [ a sdo:EntryPoint; sdo:httpMethod "DELETE"; sdo:urlTemplate "{pod}solid-memo/{instance}/decks/{deck}.ttl" ];
+  dcterms:conformsTo <#CardShape>;
+  dcterms:source <https://github.com/solid-memo/website/blob/d754e8f4a1a246b84915da3746f5948aea1a8526/packages/adapters/solid/src/instanceData.ts#L118>.
+<#instances-t8-3> a sdo:DeleteAction; sdo:position 3; sdo:description "Each deck’s progress."@en;
+  sdo:target [ a sdo:EntryPoint; sdo:httpMethod "DELETE"; sdo:urlTemplate "{pod}solid-memo/{instance}/reviews/{deck}.ttl" ];
+  dcterms:conformsTo <#ReviewStateShape>;
+  dcterms:source <https://github.com/solid-memo/website/blob/d754e8f4a1a246b84915da3746f5948aea1a8526/packages/adapters/solid/src/instanceData.ts#L118>.
+<#instances-t8-4> a sdo:DeleteAction; sdo:position 4; sdo:description "All answers."@en;
+  sdo:target [ a sdo:EntryPoint; sdo:httpMethod "DELETE"; sdo:urlTemplate "{pod}solid-memo/{instance}/history/{month}.ttl" ];
+  dcterms:conformsTo <#AnswerShape>;
+  dcterms:source <https://github.com/solid-memo/website/blob/d754e8f4a1a246b84915da3746f5948aea1a8526/packages/adapters/solid/src/instanceData.ts#L134>.
+<#instances-t8-5> a sdo:DeleteAction; sdo:position 5; sdo:description "Drafts of releases go too."@en;
+  sdo:target [ a sdo:EntryPoint; sdo:httpMethod "DELETE"; sdo:urlTemplate "{pod}solid-memo/{instance}/drafts/{name}/v{version}/release.ttl" ];
+  dcterms:conformsTo <#DraftShape>;
+  dcterms:source <https://github.com/solid-memo/website/blob/d754e8f4a1a246b84915da3746f5948aea1a8526/packages/adapters/solid/src/instanceData.ts#L138>.
+<#instances-t8-6> a sdo:DeleteAction; sdo:position 6; sdo:description "The preferences."@en;
+  sdo:target [ a sdo:EntryPoint; sdo:httpMethod "DELETE"; sdo:urlTemplate "{pod}solid-memo/{instance}/preferences.ttl" ];
+  dcterms:conformsTo <#PreferencesShape>;
+  dcterms:source <https://github.com/solid-memo/website/blob/d754e8f4a1a246b84915da3746f5948aea1a8526/packages/adapters/solid/src/instanceData.ts#L140>.
+<#instances-t8-7> a sdo:DeleteAction; sdo:position 7; sdo:description "The app’s notes."@en;
+  sdo:target [ a sdo:EntryPoint; sdo:httpMethod "DELETE"; sdo:urlTemplate "{pod}solid-memo/{instance}/digest.ttl" ];
+  dcterms:conformsTo <#DocumentReceiptShape>;
+  dcterms:source <https://github.com/solid-memo/website/blob/d754e8f4a1a246b84915da3746f5948aea1a8526/packages/adapters/solid/src/instanceData.ts#L143>.
+<#instances-t8-8> a sdo:DeleteAction; sdo:position 8; sdo:description "The list of decks."@en;
+  sdo:target [ a sdo:EntryPoint; sdo:httpMethod "DELETE"; sdo:urlTemplate "{pod}solid-memo/{instance}/catalog.ttl" ];
+  dcterms:conformsTo <#CatalogShape>;
+  dcterms:source <https://github.com/solid-memo/website/blob/d754e8f4a1a246b84915da3746f5948aea1a8526/packages/adapters/solid/src/instanceData.ts#L147>.
+<#instances-t8-9> a sdo:DeleteAction; sdo:position 9; sdo:description "The last file, so a delete that was cut off can be repeated."@en;
+  sdo:target [ a sdo:EntryPoint; sdo:httpMethod "DELETE"; sdo:urlTemplate "{pod}solid-memo/{instance}/meta.ttl" ];
+  dcterms:conformsTo <#InstanceShape>;
+  dcterms:source <https://github.com/solid-memo/website/blob/d754e8f4a1a246b84915da3746f5948aea1a8526/packages/adapters/solid/src/instanceData.ts#L156>.
+<#instances-t8-10> a sdo:DeleteAction; sdo:position 10; sdo:description "The folder, only if it is empty. Published releases and other apps’ files stay, and the folder with them."@en;
+  sdo:target [ a sdo:EntryPoint; sdo:httpMethod "DELETE"; sdo:urlTemplate "{pod}solid-memo/{instance}/" ];
+  dcterms:source <https://github.com/solid-memo/website/blob/d754e8f4a1a246b84915da3746f5948aea1a8526/packages/adapters/solid/src/instanceData.ts#L157>.
+<#instances-t8-11> a sdo:UpdateAction; sdo:position 11; sdo:description "Takes the instance off the list."@en;
+  sdo:target [ a sdo:EntryPoint; sdo:httpMethod "PATCH"; sdo:urlTemplate "{pod}settings/privateTypeIndex.ttl" ];
+  dcterms:conformsTo <#TypeRegistrationShape>;
+  dcterms:source <https://github.com/solid-memo/website/blob/d754e8f4a1a246b84915da3746f5948aea1a8526/packages/adapters/solid/src/typeIndex.ts#L799>.
+
+<urn:ujg:solid-memo:studio-home> sdo:potentialAction <#studio-home-1>, <#studio-home-2>, <#studio-home-3>.
+<#studio-home-1> a sdo:ReadAction; sdo:position 1; sdo:description "The decks with their groups, limits and direction."@en;
+  sdo:target [ a sdo:EntryPoint; sdo:httpMethod "GET"; sdo:urlTemplate "{pod}solid-memo/{instance}/catalog.ttl" ];
+  dcterms:conformsTo <#CatalogShape>;
+  dcterms:source <https://github.com/solid-memo/website/blob/d754e8f4a1a246b84915da3746f5948aea1a8526/packages/adapters/solid/src/solidDeckRepository.ts#L298>.
+<#studio-home-2> a sdo:ReadAction; sdo:position 2; sdo:description "The cards, for the numbers in the table."@en;
+  sdo:target [ a sdo:EntryPoint; sdo:httpMethod "GET"; sdo:urlTemplate "{pod}solid-memo/{instance}/decks/{deck}.ttl" ];
+  dcterms:conformsTo <#CardShape>;
+  dcterms:source <https://github.com/solid-memo/website/blob/d754e8f4a1a246b84915da3746f5948aea1a8526/packages/adapters/solid/src/solidDeckRepository.ts#L456>.
+<#studio-home-3> a sdo:ReadAction; sdo:position 3; sdo:description "What is due today."@en;
+  sdo:target [ a sdo:EntryPoint; sdo:httpMethod "GET"; sdo:urlTemplate "{pod}solid-memo/{instance}/reviews/{deck}.ttl" ];
+  dcterms:conformsTo <#ReviewStateShape>;
+  dcterms:source <https://github.com/solid-memo/website/blob/d754e8f4a1a246b84915da3746f5948aea1a8526/packages/adapters/solid/src/solidReviewStateRepository.ts#L203>.
+
+<urn:ujg:solid-memo:studio-t20> sdo:potentialAction <#studio-t20-1>.
+<#studio-t20-1> a sdo:UpdateAction; sdo:position 1; sdo:description "All chosen decks are changed in one request."@en;
+  sdo:target [ a sdo:EntryPoint; sdo:httpMethod "PATCH"; sdo:urlTemplate "{pod}solid-memo/{instance}/catalog.ttl" ];
+  dcterms:conformsTo <#CatalogShape>;
+  dcterms:source <https://github.com/solid-memo/website/blob/d754e8f4a1a246b84915da3746f5948aea1a8526/packages/adapters/solid/src/solidDeckRepository.ts#L824>.
+
+<urn:ujg:solid-memo:studio-drafts> sdo:potentialAction <#studio-drafts-1>, <#studio-drafts-2>.
+<#studio-drafts-1> a sdo:ReadAction; sdo:position 1; sdo:description "Links to the drafts."@en;
+  sdo:target [ a sdo:EntryPoint; sdo:httpMethod "GET"; sdo:urlTemplate "{pod}solid-memo/{instance}/catalog.ttl" ];
+  dcterms:conformsTo <#CatalogShape>;
+  dcterms:source <https://github.com/solid-memo/website/blob/d754e8f4a1a246b84915da3746f5948aea1a8526/packages/adapters/solid/src/catalogLinks.ts#L60>.
+<#studio-drafts-2> a sdo:ReadAction; sdo:position 2; sdo:description "Each draft’s title and version."@en;
+  sdo:target [ a sdo:EntryPoint; sdo:httpMethod "GET"; sdo:urlTemplate "{pod}solid-memo/{instance}/drafts/{name}/v{version}/release.ttl" ];
+  dcterms:conformsTo <#DraftShape>;
+  dcterms:source <https://github.com/solid-memo/website/blob/d754e8f4a1a246b84915da3746f5948aea1a8526/packages/adapters/solid/src/solidReleaseDraftRepository.ts#L320>.
+
+<urn:ujg:solid-memo:studio-t3> sdo:potentialAction <#studio-t3-1>, <#studio-t3-2>, <#studio-t3-3>.
+<#studio-t3-1> a sdo:UpdateAction; sdo:position 1; sdo:description "What the release will say about itself."@en;
+  sdo:target [ a sdo:EntryPoint; sdo:httpMethod "PUT"; sdo:urlTemplate "{pod}solid-memo/{instance}/drafts/{name}/v{version}/release.ttl" ];
+  dcterms:conformsTo <#DraftShape>;
+  dcterms:source <https://github.com/solid-memo/website/blob/d754e8f4a1a246b84915da3746f5948aea1a8526/packages/adapters/solid/src/solidReleaseDraftRepository.ts#L349>.
+<#studio-t3-2> a sdo:UpdateAction; sdo:position 2; sdo:description "A copy of the cards. Later changes to the deck don’t reach the draft."@en;
+  sdo:target [ a sdo:EntryPoint; sdo:httpMethod "PUT"; sdo:urlTemplate "{pod}solid-memo/{instance}/drafts/{name}/v{version}/cards.ttl" ];
+  dcterms:conformsTo <#CardShape>;
+  dcterms:source <https://github.com/solid-memo/website/blob/d754e8f4a1a246b84915da3746f5948aea1a8526/packages/adapters/solid/src/solidReleaseDraftRepository.ts#L349>.
+<#studio-t3-3> a sdo:UpdateAction; sdo:position 3; sdo:description "Links the draft from the list of decks."@en;
+  sdo:target [ a sdo:EntryPoint; sdo:httpMethod "PATCH"; sdo:urlTemplate "{pod}solid-memo/{instance}/catalog.ttl" ];
+  dcterms:conformsTo <#CatalogShape>;
+  dcterms:source <https://github.com/solid-memo/website/blob/d754e8f4a1a246b84915da3746f5948aea1a8526/packages/adapters/solid/src/solidReleaseDraftRepository.ts#L370>.
+
+<urn:ujg:solid-memo:studio-draft> sdo:potentialAction <#studio-draft-1>, <#studio-draft-2>, <#studio-draft-3>.
+<#studio-draft-1> a sdo:ReadAction; sdo:position 1; sdo:description "Which files the draft has. A course has one more per chapter."@en;
+  sdo:target [ a sdo:EntryPoint; sdo:httpMethod "GET"; sdo:urlTemplate "{pod}solid-memo/{instance}/drafts/{name}/v{version}/" ];
+  dcterms:source <https://github.com/solid-memo/website/blob/d754e8f4a1a246b84915da3746f5948aea1a8526/packages/adapters/solid/src/solidReleaseDraftRepository.ts#L245>.
+<#studio-draft-2> a sdo:ReadAction; sdo:position 2; sdo:description "Title, description and what is filled in so far."@en;
+  sdo:target [ a sdo:EntryPoint; sdo:httpMethod "GET"; sdo:urlTemplate "{pod}solid-memo/{instance}/drafts/{name}/v{version}/release.ttl" ];
+  dcterms:conformsTo <#DraftShape>;
+  dcterms:source <https://github.com/solid-memo/website/blob/d754e8f4a1a246b84915da3746f5948aea1a8526/packages/adapters/solid/src/solidReleaseDraftRepository.ts#L245>.
+<#studio-draft-3> a sdo:ReadAction; sdo:position 3; sdo:description "The cards of the draft."@en;
+  sdo:target [ a sdo:EntryPoint; sdo:httpMethod "GET"; sdo:urlTemplate "{pod}solid-memo/{instance}/drafts/{name}/v{version}/cards.ttl" ];
+  dcterms:conformsTo <#CardShape>;
+  dcterms:source <https://github.com/solid-memo/website/blob/d754e8f4a1a246b84915da3746f5948aea1a8526/packages/adapters/solid/src/solidReleaseDraftRepository.ts#L245>.
+
+<urn:ujg:solid-memo:studio-release> sdo:potentialAction <#studio-release-1>.
+<#studio-release-1> a sdo:ReadAction; sdo:position 1; sdo:description "License, authors, languages and version notes."@en;
+  sdo:target [ a sdo:EntryPoint; sdo:httpMethod "GET"; sdo:urlTemplate "{pod}solid-memo/{instance}/drafts/{name}/v{version}/release.ttl" ];
+  dcterms:conformsTo <#DraftShape>;
+  dcterms:source <https://github.com/solid-memo/website/blob/d754e8f4a1a246b84915da3746f5948aea1a8526/packages/adapters/solid/src/solidReleaseDraftRepository.ts#L245>.
+
+<urn:ujg:solid-memo:studio-t7> sdo:potentialAction <#studio-t7-1>.
+<#studio-t7-1> a sdo:UpdateAction; sdo:position 1; sdo:description "Every change is saved at once, without a button, as the whole file."@en;
+  sdo:target [ a sdo:EntryPoint; sdo:httpMethod "PUT"; sdo:urlTemplate "{pod}solid-memo/{instance}/drafts/{name}/v{version}/release.ttl" ];
+  dcterms:conformsTo <#DraftShape>;
+  dcterms:source <https://github.com/solid-memo/website/blob/d754e8f4a1a246b84915da3746f5948aea1a8526/packages/adapters/solid/src/solidReleaseDraftRepository.ts#L398>.
+
+<urn:ujg:solid-memo:studio-t8> sdo:potentialAction <#studio-t8-1>, <#studio-t8-2>, <#studio-t8-3>, <#studio-t8-4>, <#studio-t8-5>.
+<#studio-t8-1> a sdo:UpdateAction; sdo:position 1; sdo:description "The whole release in one file: description and cards. It is refused if the address is taken, and never changed later."@en;
+  sdo:target [ a sdo:EntryPoint; sdo:httpMethod "PUT"; sdo:urlTemplate "{pod}solid-memo/{instance}/releases/{name}/v{version}.ttl" ];
+  dcterms:conformsTo <#ReleaseShape>;
+  dcterms:source <https://github.com/solid-memo/website/blob/d754e8f4a1a246b84915da3746f5948aea1a8526/packages/adapters/solid/src/solidReleasePublisher.ts#L134>.
+<#studio-t8-2> a sdo:UpdateAction; sdo:position 2; sdo:description "Links the release from the list of decks."@en;
+  sdo:target [ a sdo:EntryPoint; sdo:httpMethod "PATCH"; sdo:urlTemplate "{pod}solid-memo/{instance}/catalog.ttl" ];
+  dcterms:conformsTo <#CatalogShape>;
+  dcterms:source <https://github.com/solid-memo/website/blob/d754e8f4a1a246b84915da3746f5948aea1a8526/packages/adapters/solid/src/solidReleasePublisher.ts#L149>.
+<#studio-t8-3> a sdo:ReadAction; sdo:position 3; sdo:description "Does the file have permissions of its own? If not, the app goes up the folders to the ones that apply."@en;
+  sdo:target [ a sdo:EntryPoint; sdo:httpMethod "GET"; sdo:urlTemplate "{pod}solid-memo/{instance}/releases/{name}/v{version}.ttl.acl" ];
+  dcterms:conformsTo <#AuthorizationShape>;
+  dcterms:source <https://github.com/solid-memo/website/blob/d754e8f4a1a246b84915da3746f5948aea1a8526/packages/adapters/solid/src/solidReleasePublisher.ts#L89>.
+<#studio-t8-4> a sdo:UpdateAction; sdo:position 4; sdo:description "Creates permissions for this one file: everyone may read it. The rest of the folder stays as it was."@en;
+  sdo:target [ a sdo:EntryPoint; sdo:httpMethod "PATCH"; sdo:urlTemplate "{pod}solid-memo/{instance}/releases/{name}/v{version}.ttl.acl" ];
+  dcterms:conformsTo <#AuthorizationShape>;
+  dcterms:source <https://github.com/solid-memo/website/blob/d754e8f4a1a246b84915da3746f5948aea1a8526/packages/adapters/solid/src/solidReleasePublisher.ts#L89>.
+<#studio-t8-5> a sdo:UpdateAction; sdo:position 5; sdo:description "The draft stays and notes where it was published. From now on it can’t be edited."@en;
+  sdo:target [ a sdo:EntryPoint; sdo:httpMethod "PUT"; sdo:urlTemplate "{pod}solid-memo/{instance}/drafts/{name}/v{version}/release.ttl" ];
+  dcterms:conformsTo <#DraftShape>;
+  dcterms:source <https://github.com/solid-memo/website/blob/d754e8f4a1a246b84915da3746f5948aea1a8526/packages/core/application/src/releasePublishing.ts#L155>.
+
+<urn:ujg:solid-memo:studio-published> sdo:potentialAction <#studio-published-1>.
+<#studio-published-1> a sdo:ReadAction; sdo:position 1; sdo:description "Asked without the login, to make sure everyone can read it."@en;
+  sdo:target [ a sdo:EntryPoint; sdo:httpMethod "HEAD"; sdo:urlTemplate "{pod}solid-memo/{instance}/releases/{name}/v{version}.ttl" ];
+  dcterms:source <https://github.com/solid-memo/website/blob/d754e8f4a1a246b84915da3746f5948aea1a8526/packages/adapters/solid/src/solidReleasePublisher.ts#L163>.
+
+<urn:ujg:solid-memo:studio-releaselist> sdo:potentialAction <#studio-releaselist-1>, <#studio-releaselist-2>.
+<#studio-releaselist-1> a sdo:ReadAction; sdo:position 1; sdo:description "Links to the published releases."@en;
+  sdo:target [ a sdo:EntryPoint; sdo:httpMethod "GET"; sdo:urlTemplate "{pod}solid-memo/{instance}/catalog.ttl" ];
+  dcterms:conformsTo <#CatalogShape>;
+  dcterms:source <https://github.com/solid-memo/website/blob/d754e8f4a1a246b84915da3746f5948aea1a8526/packages/adapters/solid/src/solidReleasePublisher.ts#L113>.
+<#studio-releaselist-2> a sdo:ReadAction; sdo:position 2; sdo:description "For each release, without the login: can everyone read it?"@en;
+  sdo:target [ a sdo:EntryPoint; sdo:httpMethod "HEAD"; sdo:urlTemplate "{pod}solid-memo/{instance}/releases/{name}/v{version}.ttl" ];
+  dcterms:source <https://github.com/solid-memo/website/blob/d754e8f4a1a246b84915da3746f5948aea1a8526/packages/adapters/solid/src/solidReleasePublisher.ts#L163>.
+
+<urn:ujg:solid-memo:studio-releases> sdo:potentialAction <#studio-releases-1>.
+<#studio-releases-1> a sdo:ReadAction; sdo:position 1; sdo:description "No links to releases yet."@en;
+  sdo:target [ a sdo:EntryPoint; sdo:httpMethod "GET"; sdo:urlTemplate "{pod}solid-memo/{instance}/catalog.ttl" ];
+  dcterms:conformsTo <#CatalogShape>;
+  dcterms:source <https://github.com/solid-memo/website/blob/d754e8f4a1a246b84915da3746f5948aea1a8526/packages/adapters/solid/src/solidReleasePublisher.ts#L113>.
+
+<urn:ujg:solid-memo:studio-health> sdo:potentialAction <#studio-health-1>, <#studio-health-2>, <#studio-health-3>, <#studio-health-4>.
+<#studio-health-1> a sdo:ReadAction; sdo:position 1; sdo:description "The name and format of the instance."@en;
+  sdo:target [ a sdo:EntryPoint; sdo:httpMethod "GET"; sdo:urlTemplate "{pod}solid-memo/{instance}/meta.ttl" ];
+  dcterms:conformsTo <#InstanceShape>;
+  dcterms:source <https://github.com/solid-memo/website/blob/d754e8f4a1a246b84915da3746f5948aea1a8526/packages/core/application/src/instanceChecks.ts#L285>.
+<#studio-health-2> a sdo:ReadAction; sdo:position 2; sdo:description "The list of decks."@en;
+  sdo:target [ a sdo:EntryPoint; sdo:httpMethod "GET"; sdo:urlTemplate "{pod}solid-memo/{instance}/catalog.ttl" ];
+  dcterms:conformsTo <#CatalogShape>;
+  dcterms:source <https://github.com/solid-memo/website/blob/d754e8f4a1a246b84915da3746f5948aea1a8526/packages/core/application/src/instanceChecks.ts#L285>.
+<#studio-health-3> a sdo:ReadAction; sdo:position 3; sdo:description "Every deck’s cards. Files that haven’t changed since the last check aren’t checked again."@en;
+  sdo:target [ a sdo:EntryPoint; sdo:httpMethod "GET"; sdo:urlTemplate "{pod}solid-memo/{instance}/decks/{deck}.ttl" ];
+  dcterms:conformsTo <#CardShape>;
+  dcterms:source <https://github.com/solid-memo/website/blob/d754e8f4a1a246b84915da3746f5948aea1a8526/packages/core/application/src/instanceChecks.ts#L285>.
+<#studio-health-4> a sdo:ReadAction; sdo:position 4; sdo:description "Every deck’s progress."@en;
+  sdo:target [ a sdo:EntryPoint; sdo:httpMethod "GET"; sdo:urlTemplate "{pod}solid-memo/{instance}/reviews/{deck}.ttl" ];
+  dcterms:conformsTo <#ReviewStateShape>;
+  dcterms:source <https://github.com/solid-memo/website/blob/d754e8f4a1a246b84915da3746f5948aea1a8526/packages/core/application/src/instanceChecks.ts#L285>.
+
+<urn:ujg:solid-memo:studio-graph> sdo:potentialAction <#studio-graph-1>, <#studio-graph-2>, <#studio-graph-3>, <#studio-graph-4>, <#studio-graph-5>.
+<#studio-graph-1> a sdo:ReadAction; sdo:position 1; sdo:description "The decks and what they link to."@en;
+  sdo:target [ a sdo:EntryPoint; sdo:httpMethod "GET"; sdo:urlTemplate "{pod}solid-memo/{instance}/catalog.ttl" ];
+  dcterms:conformsTo <#CatalogShape>;
+  dcterms:source <https://github.com/solid-memo/website/blob/d754e8f4a1a246b84915da3746f5948aea1a8526/packages/adapters/solid/src/solidInstanceGraphReader.ts#L22>.
+<#studio-graph-2> a sdo:ReadAction; sdo:position 2; sdo:description "The cards become dots."@en;
+  sdo:target [ a sdo:EntryPoint; sdo:httpMethod "GET"; sdo:urlTemplate "{pod}solid-memo/{instance}/decks/{deck}.ttl" ];
+  dcterms:conformsTo <#CardShape>;
+  dcterms:source <https://github.com/solid-memo/website/blob/d754e8f4a1a246b84915da3746f5948aea1a8526/packages/adapters/solid/src/solidInstanceGraphReader.ts#L22>.
+<#studio-graph-3> a sdo:ReadAction; sdo:position 3; sdo:description "So does each card’s progress."@en;
+  sdo:target [ a sdo:EntryPoint; sdo:httpMethod "GET"; sdo:urlTemplate "{pod}solid-memo/{instance}/reviews/{deck}.ttl" ];
+  dcterms:conformsTo <#ReviewStateShape>;
+  dcterms:source <https://github.com/solid-memo/website/blob/d754e8f4a1a246b84915da3746f5948aea1a8526/packages/adapters/solid/src/solidInstanceGraphReader.ts#L22>.
+<#studio-graph-4> a sdo:ReadAction; sdo:position 4; sdo:description "And each answer."@en;
+  sdo:target [ a sdo:EntryPoint; sdo:httpMethod "GET"; sdo:urlTemplate "{pod}solid-memo/{instance}/history/{month}.ttl" ];
+  dcterms:conformsTo <#AnswerShape>;
+  dcterms:source <https://github.com/solid-memo/website/blob/d754e8f4a1a246b84915da3746f5948aea1a8526/packages/adapters/solid/src/solidInstanceGraphReader.ts#L22>.
+<#studio-graph-5> a sdo:ReadAction; sdo:position 5; sdo:description "Even the app’s own notes are drawn."@en;
+  sdo:target [ a sdo:EntryPoint; sdo:httpMethod "GET"; sdo:urlTemplate "{pod}solid-memo/{instance}/digest.ttl" ];
+  dcterms:conformsTo <#DocumentReceiptShape>;
+  dcterms:source <https://github.com/solid-memo/website/blob/d754e8f4a1a246b84915da3746f5948aea1a8526/packages/adapters/solid/src/solidInstanceGraphReader.ts#L22>.
+
+<urn:ujg:solid-memo:studio-transfer> sdo:potentialAction <#studio-transfer-1>.
+<#studio-transfer-1> a sdo:ReadAction; sdo:position 1; sdo:description "The decks to choose from. An export reads their cards, and saves a file on this device."@en;
+  sdo:target [ a sdo:EntryPoint; sdo:httpMethod "GET"; sdo:urlTemplate "{pod}solid-memo/{instance}/catalog.ttl" ];
+  dcterms:conformsTo <#CatalogShape>;
+  dcterms:source <https://github.com/solid-memo/website/blob/d754e8f4a1a246b84915da3746f5948aea1a8526/packages/adapters/solid/src/solidDeckRepository.ts#L298>.
+
+<#ProfileShape> a sh:NodeShape; sh:name "Profile";
+  sh:property [ sh:path foaf:name; sh:order 0; sh:datatype xsd:string; sh:maxCount 1 ];
+  sh:property [ sh:path pim:storage; sh:order 1; sh:nodeKind sh:IRI ];
+  sh:property [ sh:path solid:privateTypeIndex; sh:order 2; sh:nodeKind sh:IRI ];
+  sh:property [ sh:path solid:oidcIssuer; sh:order 3; sh:nodeKind sh:IRI ].
+
+<#TypeIndexShape> a sh:NodeShape; sh:name "TypeIndex";
+  sh:targetClass solid:TypeIndex;
+  sh:property [ sh:path rdf:type; sh:order 0; sh:nodeKind sh:IRI; sh:minCount 1; sh:description "Also solid:UnlistedDocument, because the list is private."@en ].
+
+<#TypeRegistrationShape> a sh:NodeShape; sh:name "TypeRegistration";
+  sh:targetClass solid:TypeRegistration;
+  sh:property [ sh:path solid:forClass; sh:order 0; sh:nodeKind sh:IRI; sh:minCount 1; sh:maxCount 1; sh:description "Always sm:Instance."@en ];
+  sh:property [ sh:path solid:instanceContainer; sh:order 1; sh:nodeKind sh:IRI; sh:minCount 1; sh:maxCount 1 ];
+  sh:property [ sh:path dcterms:title; sh:order 2; sh:datatype xsd:string; sh:minCount 1; sh:maxCount 1 ].
+
+<#InstanceShape> a sh:NodeShape; sh:name "Instance";
+  sh:targetClass sm:Instance;
+  sh:property [ sh:path sm:formatVersion; sh:order 0; sh:datatype xsd:integer; sh:minCount 1; sh:maxCount 1 ];
+  sh:property [ sh:path dcterms:title; sh:order 1; sh:datatype xsd:string; sh:minCount 1; sh:maxCount 1 ];
+  sh:property [ sh:path dcterms:created; sh:order 2; sh:datatype xsd:dateTime; sh:minCount 1; sh:maxCount 1 ].
+
+<#PreferencesShape> a sh:NodeShape; sh:name "Preferences";
+  sh:targetClass sm:Preferences;
+  sh:property [ sh:path sm:formatVersion; sh:order 0; sh:datatype xsd:integer; sh:minCount 1; sh:maxCount 1 ];
+  sh:property [ sh:path sm:newCardsPerDay; sh:order 1; sh:datatype xsd:integer; sh:minCount 1; sh:maxCount 1 ];
+  sh:property [ sh:path sm:maxReviewsPerDay; sh:order 2; sh:datatype xsd:integer; sh:minCount 1; sh:maxCount 1 ];
+  sh:property [ sh:path sm:dayBoundaryHour; sh:order 3; sh:datatype xsd:integer; sh:minCount 1; sh:maxCount 1 ];
+  sh:property [ sh:path sm:answerScale; sh:order 4; sh:datatype xsd:string; sh:minCount 1; sh:maxCount 1 ];
+  sh:property [ sh:path sm:developerMode; sh:order 5; sh:datatype xsd:boolean; sh:minCount 1; sh:maxCount 1 ];
+  sh:property [ sh:path sm:invalidDataPolicy; sh:order 6; sh:nodeKind sh:IRI; sh:minCount 1; sh:maxCount 1 ];
+  sh:property [ sh:path sm:theme; sh:order 7; sh:nodeKind sh:IRI; sh:minCount 1; sh:maxCount 1 ];
+  sh:property [ sh:path sm:studyScheduler; sh:order 8; sh:nodeKind sh:IRI; sh:minCount 1; sh:maxCount 1 ];
+  sh:property [ sh:path sm:desiredRetention; sh:order 9; sh:datatype xsd:decimal; sh:minCount 1; sh:maxCount 1 ];
+  sh:property [ sh:path sm:schedulerInvitationDismissed; sh:order 10; sh:datatype xsd:boolean; sh:minCount 1; sh:maxCount 1 ];
+  sh:property [ sh:path sm:palette; sh:order 11; sh:nodeKind sh:IRI; sh:minCount 1; sh:maxCount 1 ];
+  sh:property [ sh:path sm:textSize; sh:order 12; sh:nodeKind sh:IRI; sh:minCount 1; sh:maxCount 1 ];
+  sh:property [ sh:path sm:connectedScreenSkipped; sh:order 13; sh:datatype xsd:boolean; sh:maxCount 1 ].
+
+<#PaletteShape> a sh:NodeShape; sh:name "Palette";
+  sh:targetClass sm:Palette;
+  sh:property [ sh:path sm:formatVersion; sh:order 0; sh:datatype xsd:integer; sh:maxCount 1 ];
+  sh:property [ sh:path dcterms:title; sh:order 1; sh:datatype xsd:string; sh:minCount 1; sh:description "With its language. Can be given in several."@en ];
+  sh:property [ sh:path sm:basedOn; sh:order 2; sh:nodeKind sh:IRI; sh:minCount 1; sh:maxCount 1 ];
+  sh:property [ sh:path sm:lightColors; sh:order 3; sh:nodeKind sh:IRI; sh:minCount 1; sh:maxCount 1 ];
+  sh:property [ sh:path sm:darkColors; sh:order 4; sh:nodeKind sh:IRI; sh:minCount 1; sh:maxCount 1 ].
+
+<#CatalogShape> a sh:NodeShape; sh:name "Catalog";
+  sh:targetClass dcat:Catalog;
+  sh:property [ sh:path sm:formatVersion; sh:order 0; sh:datatype xsd:integer; sh:maxCount 1 ];
+  sh:property [ sh:path dcterms:title; sh:order 1; sh:datatype xsd:string; sh:minCount 1; sh:maxCount 1 ];
+  sh:property [ sh:path dcterms:description; sh:order 2; sh:datatype xsd:string; sh:minCount 1; sh:maxCount 1 ];
+  sh:property [ sh:path dcterms:publisher; sh:order 3; sh:nodeKind sh:IRI; sh:minCount 1; sh:maxCount 1 ];
+  sh:property [ sh:path dcterms:license; sh:order 4; sh:nodeKind sh:IRI; sh:maxCount 1 ];
+  sh:property [ sh:path dcterms:modified; sh:order 5; sh:datatype xsd:dateTime; sh:maxCount 1 ];
+  sh:property [ sh:path dcat:themeTaxonomy; sh:order 6; sh:nodeKind sh:IRI ];
+  sh:property [ sh:path dcat:dataset; sh:order 7; sh:node <#DeckShape> ];
+  sh:property [ sh:path dcat:catalog; sh:order 8; sh:node <#DeckGroupShape> ];
+  sh:property [ sh:path sm:releaseDraft; sh:order 9; sh:nodeKind sh:IRI ];
+  sh:property [ sh:path sm:publishedRelease; sh:order 10; sh:nodeKind sh:IRI ].
+
+<#DeckShape> a sh:NodeShape; sh:name "Deck";
+  sh:targetClass sm:Deck;
+  sh:property [ sh:path sm:formatVersion; sh:order 0; sh:datatype xsd:integer; sh:minCount 1; sh:maxCount 1 ];
+  sh:property [ sh:path dcterms:title; sh:order 1; sh:datatype xsd:string; sh:minCount 1; sh:description "With its language. Can be given in several."@en ];
+  sh:property [ sh:path dcterms:description; sh:order 2; sh:datatype xsd:string; sh:minCount 1; sh:description "With its language. Can be given in several."@en ];
+  sh:property [ sh:path dcterms:created; sh:order 3; sh:datatype xsd:dateTime; sh:maxCount 1 ];
+  sh:property [ sh:path dcterms:modified; sh:order 4; sh:datatype xsd:dateTime; sh:maxCount 1 ];
+  sh:property [ sh:path dcterms:creator; sh:order 5; sh:nodeKind sh:IRI ];
+  sh:property [ sh:path dcterms:license; sh:order 6; sh:nodeKind sh:IRI; sh:maxCount 1 ];
+  sh:property [ sh:path sm:studyDirection; sh:order 7; sh:nodeKind sh:IRI; sh:minCount 1; sh:maxCount 1 ];
+  sh:property [ sh:path dcat:theme; sh:order 8; sh:nodeKind sh:IRI ];
+  sh:property [ sh:path dcat:keyword; sh:order 9; sh:datatype xsd:string ];
+  sh:property [ sh:path dcat:distribution; sh:order 10; sh:nodeKind sh:IRI ];
+  sh:property [ sh:path sm:cardsDocument; sh:order 11; sh:nodeKind sh:IRI; sh:minCount 1; sh:maxCount 1 ];
+  sh:property [ sh:path sm:reviewsDocument; sh:order 12; sh:nodeKind sh:IRI; sh:minCount 1; sh:maxCount 1 ];
+  sh:property [ sh:path prov:wasDerivedFrom; sh:order 13; sh:nodeKind sh:IRI; sh:maxCount 1; sh:description "The release it was copied from."@en ];
+  sh:property [ sh:path sm:deckNewCardsPerDay; sh:order 14; sh:datatype xsd:integer; sh:maxCount 1 ];
+  sh:property [ sh:path sm:deckMaxReviewsPerDay; sh:order 15; sh:datatype xsd:integer; sh:maxCount 1 ];
+  sh:property [ sh:path sm:position; sh:order 16; sh:datatype xsd:integer; sh:maxCount 1 ];
+  sh:property [ sh:path sm:completedChapter; sh:order 17; sh:nodeKind sh:IRI ];
+  sh:property [ sh:path sm:deckCardLanguage; sh:order 18; sh:datatype xsd:string; sh:maxCount 1 ];
+  sh:property [ sh:path sm:deckPausedAt; sh:order 19; sh:datatype xsd:dateTime; sh:maxCount 1 ];
+  sh:property [ sh:path sm:deckResumesOn; sh:order 20; sh:datatype xsd:string; sh:maxCount 1 ].
+
+<#DeckGroupShape> a sh:NodeShape; sh:name "DeckGroup";
+  sh:targetClass sm:DeckGroup;
+  sh:property [ sh:path sm:formatVersion; sh:order 0; sh:datatype xsd:integer; sh:maxCount 1 ];
+  sh:property [ sh:path dcterms:title; sh:order 1; sh:datatype xsd:string; sh:minCount 1; sh:description "With its language. Can be given in several."@en ];
+  sh:property [ sh:path dcterms:description; sh:order 2; sh:datatype xsd:string; sh:minCount 1; sh:description "With its language. Can be given in several."@en ];
+  sh:property [ sh:path dcterms:publisher; sh:order 3; sh:nodeKind sh:IRI; sh:minCount 1; sh:maxCount 1 ];
+  sh:property [ sh:path dcat:dataset; sh:order 4; sh:nodeKind sh:IRI ];
+  sh:property [ sh:path dcat:catalog; sh:order 5; sh:nodeKind sh:IRI ];
+  sh:property [ sh:path sm:position; sh:order 6; sh:datatype xsd:integer; sh:maxCount 1 ].
+
+<#CardShape> a sh:NodeShape; sh:name "Card";
+  sh:targetClass sm:Card;
+  sh:property [ sh:path sm:formatVersion; sh:order 0; sh:datatype xsd:integer; sh:minCount 1; sh:maxCount 1 ];
+  sh:property [ sh:path sm:front; sh:order 1; sh:datatype xsd:string; sh:description "Text or a picture; one of the two is needed on each side."@en ];
+  sh:property [ sh:path sm:back; sh:order 2; sh:datatype xsd:string ];
+  sh:property [ sh:path sm:frontImage; sh:order 3; sh:nodeKind sh:IRI; sh:maxCount 1 ];
+  sh:property [ sh:path sm:backImage; sh:order 4; sh:nodeKind sh:IRI; sh:maxCount 1 ];
+  sh:property [ sh:path sm:frontImageDescription; sh:order 5; sh:datatype xsd:string; sh:description "With its language. Can be given in several."@en ];
+  sh:property [ sh:path sm:backImageDescription; sh:order 6; sh:datatype xsd:string; sh:description "With its language. Can be given in several."@en ];
+  sh:property [ sh:path sm:frontNote; sh:order 7; sh:datatype xsd:string; sh:description "With its language. Can be given in several."@en ];
+  sh:property [ sh:path sm:frontLabel; sh:order 8; sh:datatype xsd:string; sh:description "With its language. Can be given in several."@en ];
+  sh:property [ sh:path sm:backLabel; sh:order 9; sh:datatype xsd:string; sh:description "With its language. Can be given in several."@en ];
+  sh:property [ sh:path sm:backNote; sh:order 10; sh:datatype xsd:string; sh:description "With its language. Can be given in several."@en ];
+  sh:property [ sh:path dcterms:created; sh:order 11; sh:datatype xsd:dateTime; sh:maxCount 1 ];
+  sh:property [ sh:path owl:deprecated; sh:order 12; sh:datatype xsd:boolean; sh:maxCount 1; sh:description "Kept, but no longer studied."@en ];
+  sh:property [ sh:path sm:distractor; sh:order 13; sh:node <#DistractorShape> ];
+  sh:property [ sh:path sm:textFormat; sh:order 14; sh:nodeKind sh:IRI; sh:maxCount 1 ];
+  sh:property [ sh:path dcterms:subject; sh:order 15; sh:nodeKind sh:IRI ];
+  sh:property [ sh:path sm:fromRelease; sh:order 16; sh:nodeKind sh:IRI; sh:maxCount 1 ].
+
+<#DistractorShape> a sh:NodeShape; sh:name "Distractor";
+  sh:targetClass sm:Distractor;
+  sh:property [ sh:path sm:formatVersion; sh:order 0; sh:datatype xsd:integer; sh:maxCount 1 ];
+  sh:property [ sh:path sm:distractorText; sh:order 1; sh:datatype xsd:string; sh:minCount 1; sh:description "A wrong option of a question."@en ];
+  sh:property [ sh:path sm:distractorNote; sh:order 2; sh:datatype xsd:string; sh:description "With its language. Can be given in several."@en ];
+  sh:property [ sh:path owl:deprecated; sh:order 3; sh:datatype xsd:boolean; sh:maxCount 1 ].
+
+<#ReviewStateShape> a sh:NodeShape; sh:name "ReviewState";
+  sh:targetClass sm:ReviewState;
+  sh:property [ sh:path sm:formatVersion; sh:order 0; sh:datatype xsd:integer; sh:minCount 1; sh:maxCount 1 ];
+  sh:property [ sh:path sm:reviewOf; sh:order 1; sh:nodeKind sh:IRI; sh:maxCount 1 ];
+  sh:property [ sh:path sm:reviewDirection; sh:order 2; sh:nodeKind sh:IRI; sh:maxCount 1 ];
+  sh:property [ sh:path sm:scheduler; sh:order 3; sh:nodeKind sh:IRI; sh:maxCount 1; sh:description "SM-2 or FSRS-6. A card can have one of each."@en ];
+  sh:property [ sh:path sm:due; sh:order 4; sh:datatype xsd:string; sh:minCount 1; sh:maxCount 1 ];
+  sh:property [ sh:path sm:firstReviewedAt; sh:order 5; sh:datatype xsd:dateTime; sh:minCount 1; sh:maxCount 1 ];
+  sh:property [ sh:path sm:lastReviewedAt; sh:order 6; sh:datatype xsd:dateTime; sh:minCount 1; sh:maxCount 1 ];
+  sh:property [ sh:path sm:easeFactor; sh:order 7; sh:datatype xsd:decimal; sh:maxCount 1; sh:description "SM-2 only."@en ];
+  sh:property [ sh:path sm:intervalDays; sh:order 8; sh:datatype xsd:integer; sh:maxCount 1; sh:description "SM-2 only."@en ];
+  sh:property [ sh:path sm:repetitions; sh:order 9; sh:datatype xsd:integer; sh:maxCount 1; sh:description "SM-2 only."@en ];
+  sh:property [ sh:path sm:stability; sh:order 10; sh:datatype xsd:decimal; sh:maxCount 1; sh:description "FSRS-6 only."@en ];
+  sh:property [ sh:path sm:difficulty; sh:order 11; sh:datatype xsd:decimal; sh:maxCount 1; sh:description "FSRS-6 only."@en ];
+  sh:property [ sh:path sm:previousEaseFactor; sh:order 12; sh:datatype xsd:decimal; sh:maxCount 1; sh:description "The previous values are the state before today, for “Reset today’s study”."@en ];
+  sh:property [ sh:path sm:previousIntervalDays; sh:order 13; sh:datatype xsd:integer; sh:maxCount 1 ];
+  sh:property [ sh:path sm:previousRepetitions; sh:order 14; sh:datatype xsd:integer; sh:maxCount 1 ];
+  sh:property [ sh:path sm:previousStability; sh:order 15; sh:datatype xsd:decimal; sh:maxCount 1 ];
+  sh:property [ sh:path sm:previousDifficulty; sh:order 16; sh:datatype xsd:decimal; sh:maxCount 1 ];
+  sh:property [ sh:path sm:previousDue; sh:order 17; sh:datatype xsd:string; sh:maxCount 1 ];
+  sh:property [ sh:path sm:previousLastReviewedAt; sh:order 18; sh:datatype xsd:dateTime; sh:maxCount 1 ].
+
+<#AnswerShape> a sh:NodeShape; sh:name "Answer";
+  sh:targetClass sm:Answer;
+  sh:property [ sh:path sm:formatVersion; sh:order 0; sh:datatype xsd:integer; sh:maxCount 1 ];
+  sh:property [ sh:path sm:answeredDeck; sh:order 1; sh:nodeKind sh:IRI; sh:minCount 1; sh:maxCount 1 ];
+  sh:property [ sh:path sm:answeredCard; sh:order 2; sh:nodeKind sh:IRI; sh:minCount 1; sh:maxCount 1 ];
+  sh:property [ sh:path sm:answeredDirection; sh:order 3; sh:nodeKind sh:IRI; sh:minCount 1; sh:maxCount 1 ];
+  sh:property [ sh:path sm:grade; sh:order 4; sh:datatype xsd:integer; sh:minCount 1; sh:maxCount 1 ];
+  sh:property [ sh:path sm:answeredAt; sh:order 5; sh:datatype xsd:dateTime; sh:minCount 1; sh:maxCount 1 ];
+  sh:property [ sh:path sm:answeredOn; sh:order 6; sh:datatype xsd:string; sh:minCount 1; sh:maxCount 1 ];
+  sh:property [ sh:path sm:priorIntervalDays; sh:order 7; sh:datatype xsd:integer; sh:maxCount 1 ];
+  sh:property [ sh:path sm:nextIntervalDays; sh:order 8; sh:datatype xsd:integer; sh:minCount 1; sh:maxCount 1 ];
+  sh:property [ sh:path sm:answerMode; sh:order 9; sh:nodeKind sh:IRI; sh:maxCount 1 ];
+  sh:property [ sh:path sm:chosenDistractor; sh:order 10; sh:nodeKind sh:IRI; sh:maxCount 1 ];
+  sh:property [ sh:path sm:recallMillis; sh:order 11; sh:datatype xsd:integer; sh:maxCount 1 ];
+  sh:property [ sh:path sm:gradeMillis; sh:order 12; sh:datatype xsd:integer; sh:maxCount 1 ];
+  sh:property [ sh:path sm:priorDue; sh:order 13; sh:datatype xsd:string; sh:maxCount 1 ];
+  sh:property [ sh:path sm:utcOffsetMinutes; sh:order 14; sh:datatype xsd:integer; sh:maxCount 1 ].
+
+<#DeckScheduleShape> a sh:NodeShape; sh:name "DeckSchedule";
+  sh:targetClass sm:DeckSchedule;
+  sh:property [ sh:path sm:formatVersion; sh:order 0; sh:datatype xsd:integer; sh:minCount 1; sh:maxCount 1 ];
+  sh:property [ sh:path sm:scheduleOf; sh:order 1; sh:nodeKind sh:IRI; sh:minCount 1; sh:maxCount 1 ];
+  sh:property [ sh:path sm:cardsVersion; sh:order 2; sh:datatype xsd:string; sh:minCount 1; sh:maxCount 1 ];
+  sh:property [ sh:path sm:reviewsVersion; sh:order 3; sh:datatype xsd:string; sh:minCount 1; sh:maxCount 1 ];
+  sh:property [ sh:path sm:scheduledDirection; sh:order 4; sh:nodeKind sh:IRI; sh:minCount 1; sh:maxCount 1 ];
+  sh:property [ sh:path sm:scheduledDayBoundaryHour; sh:order 5; sh:datatype xsd:integer; sh:minCount 1; sh:maxCount 1 ];
+  sh:property [ sh:path sm:scheduledWith; sh:order 6; sh:nodeKind sh:IRI; sh:minCount 1; sh:maxCount 1 ];
+  sh:property [ sh:path sm:scheduledOn; sh:order 7; sh:datatype xsd:string; sh:minCount 1; sh:maxCount 1 ];
+  sh:property [ sh:path sm:dueOnDay; sh:order 8; sh:datatype xsd:string ];
+  sh:property [ sh:path sm:unreviewedCount; sh:order 9; sh:datatype xsd:integer; sh:minCount 1; sh:maxCount 1 ];
+  sh:property [ sh:path sm:reviewedOnDayCount; sh:order 10; sh:datatype xsd:integer; sh:minCount 1; sh:maxCount 1 ];
+  sh:property [ sh:path sm:introducedOnDayCount; sh:order 11; sh:datatype xsd:integer; sh:minCount 1; sh:maxCount 1 ].
+
+<#DocumentReceiptShape> a sh:NodeShape; sh:name "DocumentReceipt";
+  sh:targetClass sm:DocumentReceipt;
+  sh:property [ sh:path sm:formatVersion; sh:order 0; sh:datatype xsd:integer; sh:maxCount 1 ];
+  sh:property [ sh:path sm:receiptOf; sh:order 1; sh:nodeKind sh:IRI; sh:minCount 1; sh:maxCount 1 ];
+  sh:property [ sh:path sm:documentVersion; sh:order 2; sh:datatype xsd:string; sh:minCount 1; sh:maxCount 1 ];
+  sh:property [ sh:path sm:conformedTo; sh:order 3; sh:datatype xsd:string; sh:maxCount 1 ];
+  sh:property [ sh:path sm:latestFormat; sh:order 4; sh:datatype xsd:boolean; sh:maxCount 1 ].
+
+<#DraftShape> a sh:NodeShape; sh:name "Draft";
+  sh:targetClass sm:Deck;
+  sh:property [ sh:path sm:formatVersion; sh:order 0; sh:datatype xsd:integer; sh:maxCount 1 ];
+  sh:property [ sh:path dcterms:title; sh:order 1; sh:datatype xsd:string; sh:description "With its language. Can be given in several."@en ];
+  sh:property [ sh:path dcterms:description; sh:order 2; sh:datatype xsd:string; sh:description "With its language. Can be given in several."@en ];
+  sh:property [ sh:path dcterms:created; sh:order 3; sh:datatype xsd:dateTime; sh:maxCount 1 ];
+  sh:property [ sh:path dcterms:modified; sh:order 4; sh:datatype xsd:dateTime; sh:maxCount 1 ];
+  sh:property [ sh:path dcterms:issued; sh:order 5; sh:datatype xsd:dateTime; sh:maxCount 1 ];
+  sh:property [ sh:path dcterms:creator; sh:order 6; sh:nodeKind sh:IRI ];
+  sh:property [ sh:path dcterms:publisher; sh:order 7; sh:nodeKind sh:IRI; sh:maxCount 1 ];
+  sh:property [ sh:path dcterms:license; sh:order 8; sh:nodeKind sh:IRI; sh:maxCount 1 ];
+  sh:property [ sh:path sm:studyDirection; sh:order 9; sh:nodeKind sh:IRI; sh:minCount 1; sh:maxCount 1 ];
+  sh:property [ sh:path dcat:theme; sh:order 10; sh:nodeKind sh:IRI ];
+  sh:property [ sh:path dcat:keyword; sh:order 11; sh:datatype xsd:string ];
+  sh:property [ sh:path dcterms:language; sh:order 12; sh:nodeKind sh:IRI ];
+  sh:property [ sh:path dcat:version; sh:order 13; sh:datatype xsd:string; sh:maxCount 1 ];
+  sh:property [ sh:path adms:versionNotes; sh:order 14; sh:datatype xsd:string; sh:maxCount 1 ];
+  sh:property [ sh:path dcat:inSeries; sh:order 15; sh:nodeKind sh:IRI; sh:maxCount 1 ];
+  sh:property [ sh:path dcat:isVersionOf; sh:order 16; sh:nodeKind sh:IRI; sh:maxCount 1 ];
+  sh:property [ sh:path dcat:prev; sh:order 17; sh:nodeKind sh:IRI; sh:maxCount 1 ];
+  sh:property [ sh:path dcat:previousVersion; sh:order 18; sh:nodeKind sh:IRI; sh:maxCount 1 ];
+  sh:property [ sh:path dcat:distribution; sh:order 19; sh:nodeKind sh:IRI ];
+  sh:property [ sh:path prov:wasDerivedFrom; sh:order 20; sh:nodeKind sh:IRI ];
+  sh:property [ sh:path sm:releasedAs; sh:order 21; sh:nodeKind sh:IRI; sh:maxCount 1 ].
+
+<#ReleaseShape> a sh:NodeShape; sh:name "Release";
+  sh:targetClass sm:Deck;
+  sh:property [ sh:path sm:formatVersion; sh:order 0; sh:datatype xsd:integer; sh:minCount 1; sh:maxCount 1 ];
+  sh:property [ sh:path dcterms:title; sh:order 1; sh:datatype xsd:string; sh:minCount 1; sh:description "With its language. Can be given in several."@en ];
+  sh:property [ sh:path dcterms:description; sh:order 2; sh:datatype xsd:string; sh:minCount 1; sh:description "With its language. Can be given in several."@en ];
+  sh:property [ sh:path dcterms:created; sh:order 3; sh:datatype xsd:dateTime; sh:maxCount 1 ];
+  sh:property [ sh:path dcterms:modified; sh:order 4; sh:datatype xsd:dateTime; sh:maxCount 1 ];
+  sh:property [ sh:path dcterms:issued; sh:order 5; sh:datatype xsd:dateTime; sh:maxCount 1 ];
+  sh:property [ sh:path dcterms:creator; sh:order 6; sh:nodeKind sh:IRI ];
+  sh:property [ sh:path dcterms:publisher; sh:order 7; sh:nodeKind sh:IRI; sh:minCount 1; sh:maxCount 1 ];
+  sh:property [ sh:path dcterms:license; sh:order 8; sh:nodeKind sh:IRI; sh:maxCount 1 ];
+  sh:property [ sh:path sm:studyDirection; sh:order 9; sh:nodeKind sh:IRI; sh:minCount 1; sh:maxCount 1 ];
+  sh:property [ sh:path dcat:theme; sh:order 10; sh:nodeKind sh:IRI; sh:minCount 1 ];
+  sh:property [ sh:path dcat:keyword; sh:order 11; sh:datatype xsd:string ];
+  sh:property [ sh:path dcterms:language; sh:order 12; sh:nodeKind sh:IRI ];
+  sh:property [ sh:path dcat:version; sh:order 13; sh:datatype xsd:string; sh:minCount 1; sh:maxCount 1 ];
+  sh:property [ sh:path adms:versionNotes; sh:order 14; sh:datatype xsd:string; sh:maxCount 1 ];
+  sh:property [ sh:path dcat:inSeries; sh:order 15; sh:nodeKind sh:IRI; sh:minCount 1; sh:maxCount 1 ];
+  sh:property [ sh:path dcat:isVersionOf; sh:order 16; sh:nodeKind sh:IRI; sh:minCount 1; sh:maxCount 1 ];
+  sh:property [ sh:path dcat:prev; sh:order 17; sh:nodeKind sh:IRI; sh:maxCount 1 ];
+  sh:property [ sh:path dcat:previousVersion; sh:order 18; sh:nodeKind sh:IRI; sh:maxCount 1 ];
+  sh:property [ sh:path dcat:distribution; sh:order 19; sh:nodeKind sh:IRI; sh:minCount 1 ];
+  sh:property [ sh:path prov:wasDerivedFrom; sh:order 20; sh:nodeKind sh:IRI ].
+
+<#AuthorizationShape> a sh:NodeShape; sh:name "Authorization";
+  sh:targetClass acl:Authorization;
+  sh:property [ sh:path acl:accessTo; sh:order 0; sh:nodeKind sh:IRI ];
+  sh:property [ sh:path acl:default; sh:order 1; sh:nodeKind sh:IRI ];
+  sh:property [ sh:path acl:agent; sh:order 2; sh:nodeKind sh:IRI ];
+  sh:property [ sh:path acl:agentClass; sh:order 3; sh:nodeKind sh:IRI ];
+  sh:property [ sh:path acl:mode; sh:order 4; sh:nodeKind sh:IRI; sh:minCount 1 ].

@@ -7,28 +7,75 @@
     {
       "source": "/id.jsonld",
       "headers": [
-        { "key": "Content-Type", "value": "application/ld+json" },
-        { "key": "Access-Control-Allow-Origin", "value": "*" }
+        {
+          "key": "Content-Type",
+          "value": "application/ld+json"
+        },
+        {
+          "key": "Access-Control-Allow-Origin",
+          "value": "*"
+        }
       ]
     },
     {
       "source": "/sai/access-needs.jsonld",
       "headers": [
-        { "key": "Content-Type", "value": "application/ld+json" },
-        { "key": "Access-Control-Allow-Origin", "value": "*" }
+        {
+          "key": "Content-Type",
+          "value": "application/ld+json"
+        },
+        {
+          "key": "Access-Control-Allow-Origin",
+          "value": "*"
+        }
       ]
     },
     {
       "source": "/sai/access-needs.ttl",
       "headers": [
-        { "key": "Content-Type", "value": "text/turtle" },
-        { "key": "Access-Control-Allow-Origin", "value": "*" }
+        {
+          "key": "Content-Type",
+          "value": "text/turtle"
+        },
+        {
+          "key": "Access-Control-Allow-Origin",
+          "value": "*"
+        }
       ]
     },
     {
       "source": "/llms.txt",
       "headers": [
-        { "key": "Content-Type", "value": "text/plain; charset=utf-8" }
+        {
+          "key": "Content-Type",
+          "value": "text/plain; charset=utf-8"
+        }
+      ]
+    },
+    {
+      "source": "/journeys/(.*).jsonld",
+      "headers": [
+        {
+          "key": "Content-Type",
+          "value": "application/ld+json"
+        },
+        {
+          "key": "Access-Control-Allow-Origin",
+          "value": "*"
+        }
+      ]
+    },
+    {
+      "source": "/journeys/(.*).ttl",
+      "headers": [
+        {
+          "key": "Content-Type",
+          "value": "text/turtle; charset=utf-8"
+        },
+        {
+          "key": "Access-Control-Allow-Origin",
+          "value": "*"
+        }
       ]
     }
   ],
@@ -46,7 +93,7 @@
       "destination": "/api/shapes-gallery"
     },
     {
-      "source": "/(.*)",
+      "source": "/((?!journeys/).*)",
       "destination": "/index.html"
     }
   ],

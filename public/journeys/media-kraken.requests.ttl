@@ -1,0 +1,292 @@
+@prefix acl: <http://www.w3.org/ns/auth/acl#>.
+@prefix dcterms: <http://purl.org/dc/terms/>.
+@prefix foaf: <http://xmlns.com/foaf/0.1/>.
+@prefix ldp: <http://www.w3.org/ns/ldp#>.
+@prefix oa: <http://www.w3.org/ns/oa#>.
+@prefix pim: <http://www.w3.org/ns/pim/space#>.
+@prefix rdfs: <http://www.w3.org/2000/01/rdf-schema#>.
+@prefix schema: <https://schema.org/>.
+@prefix sdo: <http://schema.org/>.
+@prefix sh: <http://www.w3.org/ns/shacl#>.
+@prefix solid: <http://www.w3.org/ns/solid/terms#>.
+@prefix vcard: <http://www.w3.org/2006/vcard/ns#>.
+@prefix xsd: <http://www.w3.org/2001/XMLSchema#>.
+
+# What Media Kraken asks the pod for at each step of its journey. A step or transition has actions
+# (sdo:potentialAction); each names method, address and the shape of the data. Web annotations on a step
+# (oa:Annotation) say which terms its screen shows or lets you change.
+<> dcterms:title "Media Kraken: requests to the pod"@en;
+  dcterms:source <https://github.com/NoelDeMartin/media-kraken/tree/ecedca1f5dec2effa5c63c9e3235352a4975fb45>;
+  dcterms:requires <media-kraken.ujg.jsonld>.
+
+<#app-home-shown> a oa:Annotation; oa:motivatedBy oa:describing; oa:hasTarget <urn:ujg:media-kraken:app-home>;
+  oa:hasBody schema:image, schema:object.
+<#collection-grid-shown> a oa:Annotation; oa:motivatedBy oa:describing; oa:hasTarget <urn:ujg:media-kraken:collection-grid>;
+  oa:hasBody schema:image, schema:object.
+<#collection-filter-shown> a oa:Annotation; oa:motivatedBy oa:describing; oa:hasTarget <urn:ujg:media-kraken:collection-filter>;
+  oa:hasBody schema:image, schema:object.
+<#collection-menu-shown> a oa:Annotation; oa:motivatedBy oa:describing; oa:hasTarget <urn:ujg:media-kraken:collection-menu>;
+  oa:hasBody schema:image, schema:object.
+<#film-deletefailed-shown> a oa:Annotation; oa:motivatedBy oa:describing; oa:hasTarget <urn:ujg:media-kraken:film-deletefailed>;
+  oa:hasBody schema:image, schema:object.
+<#import-progress-shown> a oa:Annotation; oa:motivatedBy oa:describing; oa:hasTarget <urn:ujg:media-kraken:import-progress>;
+  oa:hasBody schema:image, schema:object.
+<#app-menu-shown> a oa:Annotation; oa:motivatedBy oa:describing; oa:hasTarget <urn:ujg:media-kraken:app-menu>;
+  oa:hasBody vcard:fn, foaf:name, schema:image, schema:object.
+<#search-added-shown> a oa:Annotation; oa:motivatedBy oa:describing; oa:hasTarget <urn:ujg:media-kraken:search-added>;
+  oa:hasBody schema:name, schema:image, schema:object.
+<#search-results-shown> a oa:Annotation; oa:motivatedBy oa:describing; oa:hasTarget <urn:ujg:media-kraken:search-results>;
+  oa:hasBody schema:image, schema:object.
+<#import-details-shown> a oa:Annotation; oa:motivatedBy oa:describing; oa:hasTarget <urn:ujg:media-kraken:import-details>;
+  oa:hasBody schema:name.
+<#film-pending-shown> a oa:Annotation; oa:motivatedBy oa:describing; oa:hasTarget <urn:ujg:media-kraken:film-pending>;
+  oa:hasBody schema:name, schema:datePublished, schema:description, schema:image, schema:sameAs, schema:object.
+<#film-saving-shown> a oa:Annotation; oa:motivatedBy oa:describing; oa:hasTarget <urn:ujg:media-kraken:film-saving>;
+  oa:hasBody schema:name, schema:datePublished, schema:description, schema:image, schema:sameAs, schema:object.
+<#film-watched-shown> a oa:Annotation; oa:motivatedBy oa:describing; oa:hasTarget <urn:ujg:media-kraken:film-watched>;
+  oa:hasBody schema:name, schema:datePublished, schema:description, schema:image, schema:sameAs, schema:object.
+<#film-later-shown> a oa:Annotation; oa:motivatedBy oa:describing; oa:hasTarget <urn:ujg:media-kraken:film-later>;
+  oa:hasBody schema:name, schema:datePublished, schema:description, schema:image, schema:sameAs, schema:object.
+<#film-failed-shown> a oa:Annotation; oa:motivatedBy oa:describing; oa:hasTarget <urn:ujg:media-kraken:film-failed>;
+  oa:hasBody schema:name, schema:datePublished, schema:description, schema:image, schema:sameAs, schema:object.
+<#film-delete-shown> a oa:Annotation; oa:motivatedBy oa:describing; oa:hasTarget <urn:ujg:media-kraken:film-delete>;
+  oa:hasBody schema:name, schema:datePublished, schema:description, schema:image, schema:sameAs, schema:object.
+<#viewer-collection-shown> a oa:Annotation; oa:motivatedBy oa:describing; oa:hasTarget <urn:ujg:media-kraken:viewer-collection>;
+  oa:hasBody schema:image.
+<#viewer-film-shown> a oa:Annotation; oa:motivatedBy oa:describing; oa:hasTarget <urn:ujg:media-kraken:viewer-film>;
+  oa:hasBody schema:name, schema:datePublished, schema:description, schema:image, schema:sameAs.
+
+<urn:ujg:media-kraken:signin-going> sdo:potentialAction <#signin-going-1>.
+<#signin-going-1> a sdo:ReadAction; sdo:position 1; sdo:description "Which provider you use. If you typed the address of the pod, the app reads that first and finds the profile from it."@en;
+  sdo:target [ a sdo:EntryPoint; sdo:httpMethod "GET"; sdo:urlTemplate "{webid}" ];
+  dcterms:conformsTo <#ProfileShape>;
+  dcterms:source <https://github.com/NoelDeMartin/media-kraken/blob/ecedca1f5dec2effa5c63c9e3235352a4975fb45/src/authentication/SolidAuth.ts#L69>.
+
+<urn:ujg:media-kraken:signin-t14> sdo:potentialAction <#signin-t14-1>, <#signin-t14-2>.
+<#signin-t14-1> a sdo:ReadAction; sdo:position 1; sdo:description "Read again, now signed in: name, picture, storage and type index."@en;
+  sdo:target [ a sdo:EntryPoint; sdo:httpMethod "GET"; sdo:urlTemplate "{webid}" ];
+  dcterms:conformsTo <#ProfileShape>;
+  dcterms:source <https://github.com/NoelDeMartin/media-kraken/blob/ecedca1f5dec2effa5c63c9e3235352a4975fb45/src/authentication/SolidAuth.ts#L127>.
+<#signin-t14-2> a sdo:ReadAction; sdo:position 2; sdo:description "Only if your profile links one: looks for the film folder."@en;
+  sdo:target [ a sdo:EntryPoint; sdo:httpMethod "GET"; sdo:urlTemplate "{pod}settings/privateTypeIndex" ];
+  dcterms:conformsTo <#TypeRegistrationShape>;
+  dcterms:source <https://github.com/NoelDeMartin/media-kraken/blob/ecedca1f5dec2effa5c63c9e3235352a4975fb45/src/models/users/SolidUser.ts#L108>.
+
+<urn:ujg:media-kraken:signin-t15> sdo:potentialAction <#signin-t15-1>, <#signin-t15-2>.
+<#signin-t15-1> a sdo:ReadAction; sdo:position 1; sdo:description "Read again, now signed in: name, picture, storage and type index."@en;
+  sdo:target [ a sdo:EntryPoint; sdo:httpMethod "GET"; sdo:urlTemplate "{webid}" ];
+  dcterms:conformsTo <#ProfileShape>;
+  dcterms:source <https://github.com/NoelDeMartin/media-kraken/blob/ecedca1f5dec2effa5c63c9e3235352a4975fb45/src/authentication/SolidAuth.ts#L127>.
+<#signin-t15-2> a sdo:ReadAction; sdo:position 2; sdo:description "Finds the film folder."@en;
+  sdo:target [ a sdo:EntryPoint; sdo:httpMethod "GET"; sdo:urlTemplate "{pod}settings/privateTypeIndex" ];
+  dcterms:conformsTo <#TypeRegistrationShape>;
+  dcterms:source <https://github.com/NoelDeMartin/media-kraken/blob/ecedca1f5dec2effa5c63c9e3235352a4975fb45/src/models/users/SolidUser.ts#L108>.
+
+<urn:ujg:media-kraken:signin-setup> sdo:potentialAction <#signin-setup-1>, <#signin-setup-2>, <#signin-setup-3>, <#signin-setup-4>, <#signin-setup-5>, <#signin-setup-6>.
+<#signin-setup-1> a sdo:ReadAction; sdo:position 1; sdo:description "Only without a private type index in your profile: looks if the address is still free."@en;
+  sdo:target [ a sdo:EntryPoint; sdo:httpMethod "GET"; sdo:urlTemplate "{pod}settings/privateTypeIndex" ];
+  dcterms:source <https://github.com/NoelDeMartin/media-kraken/blob/ecedca1f5dec2effa5c63c9e3235352a4975fb45/src/models/users/SolidUser.ts#L153>.
+<#signin-setup-2> a sdo:UpdateAction; sdo:position 2; sdo:description "Only without a private type index: creates an empty one."@en;
+  sdo:target [ a sdo:EntryPoint; sdo:httpMethod "PUT"; sdo:urlTemplate "{pod}settings/privateTypeIndex" ];
+  dcterms:source <https://github.com/NoelDeMartin/media-kraken/blob/ecedca1f5dec2effa5c63c9e3235352a4975fb45/src/models/users/SolidUser.ts#L153>.
+<#signin-setup-3> a sdo:UpdateAction; sdo:position 3; sdo:description "Only without a private type index: links the new one in your profile. Sent at the same time as the file."@en;
+  sdo:target [ a sdo:EntryPoint; sdo:httpMethod "PATCH"; sdo:urlTemplate "{webid}" ];
+  dcterms:conformsTo <#ProfileShape>;
+  dcterms:source <https://github.com/NoelDeMartin/media-kraken/blob/ecedca1f5dec2effa5c63c9e3235352a4975fb45/cypress/fixtures/add-type-index.sparql#L1>.
+<#signin-setup-4> a sdo:CreateAction; sdo:position 4; sdo:description "Makes the folder movies/ in your first storage, without asking."@en;
+  sdo:target [ a sdo:EntryPoint; sdo:httpMethod "POST"; sdo:urlTemplate "{pod}" ];
+  dcterms:conformsTo <#FilmFolderShape>;
+  dcterms:source <https://github.com/NoelDeMartin/media-kraken/blob/ecedca1f5dec2effa5c63c9e3235352a4975fb45/src/models/users/SolidUser.ts#L137>.
+<#signin-setup-5> a sdo:ReadAction; sdo:position 5; sdo:description "Reads the type index before each new entry."@en;
+  sdo:target [ a sdo:EntryPoint; sdo:httpMethod "GET"; sdo:urlTemplate "{pod}settings/privateTypeIndex" ];
+  dcterms:conformsTo <#TypeRegistrationShape>;
+  dcterms:source <https://github.com/NoelDeMartin/media-kraken/blob/ecedca1f5dec2effa5c63c9e3235352a4975fb45/src/models/users/SolidUser.ts#L146>.
+<#signin-setup-6> a sdo:UpdateAction; sdo:position 6; sdo:description "Two entries, one for films and one for watch dates, both with the film folder. Other apps can find it there."@en;
+  sdo:target [ a sdo:EntryPoint; sdo:httpMethod "PATCH"; sdo:urlTemplate "{pod}settings/privateTypeIndex" ];
+  dcterms:conformsTo <#TypeRegistrationShape>;
+  dcterms:source <https://github.com/NoelDeMartin/media-kraken/blob/ecedca1f5dec2effa5c63c9e3235352a4975fb45/cypress/fixtures/register-movies-container.sparql#L1>.
+
+<urn:ujg:media-kraken:signin-t17> sdo:potentialAction <#signin-t17-1>.
+<#signin-t17-1> a sdo:ReadAction; sdo:position 1; sdo:description "Refused by the pod, or no answer."@en;
+  sdo:target [ a sdo:EntryPoint; sdo:httpMethod "GET"; sdo:urlTemplate "{pod}movies/" ];
+  dcterms:conformsTo <#FilmFolderShape>;
+  dcterms:source <https://github.com/NoelDeMartin/media-kraken/blob/ecedca1f5dec2effa5c63c9e3235352a4975fb45/src/models/users/SolidUser.ts#L68>.
+
+<urn:ujg:media-kraken:app-t10> sdo:potentialAction <#app-t10-1>, <#app-t10-2>, <#app-t10-3>.
+<#app-t10-1> a sdo:ReadAction; sdo:position 1; sdo:description "Looks when the film folder changed last. If nothing is new, the films are taken from the copy in this browser."@en;
+  sdo:target [ a sdo:EntryPoint; sdo:httpMethod "GET"; sdo:urlTemplate "{pod}" ];
+  dcterms:conformsTo <#PodShape>;
+  dcterms:source <https://github.com/NoelDeMartin/media-kraken/blob/ecedca1f5dec2effa5c63c9e3235352a4975fb45/src/models/users/SolidUser.ts#L87>.
+<#app-t10-2> a sdo:ReadAction; sdo:position 2; sdo:description "Only if something changed: which films there are."@en;
+  sdo:target [ a sdo:EntryPoint; sdo:httpMethod "GET"; sdo:urlTemplate "{pod}movies/" ];
+  dcterms:conformsTo <#FilmFolderShape>;
+  dcterms:source <https://github.com/NoelDeMartin/media-kraken/blob/ecedca1f5dec2effa5c63c9e3235352a4975fb45/src/models/users/SolidUser.ts#L68>.
+<#app-t10-3> a sdo:ReadAction; sdo:position 3; sdo:description "Films this browser has no current copy of, one file each, ten at a time. A film that can’t be read is left out without a message."@en;
+  sdo:target [ a sdo:EntryPoint; sdo:httpMethod "GET"; sdo:urlTemplate "{pod}movies/{film}" ];
+  dcterms:conformsTo <#FilmShape>;
+  dcterms:source <https://github.com/NoelDeMartin/media-kraken/blob/ecedca1f5dec2effa5c63c9e3235352a4975fb45/src/workers/LoadMediaWorker.ts#L162>.
+
+<urn:ujg:media-kraken:app-t9> sdo:potentialAction <#app-t9-1>, <#app-t9-2>.
+<#app-t9-1> a sdo:ReadAction; sdo:position 1; sdo:description "Looks when the film folder changed last. If nothing is new, the films are taken from the copy in this browser."@en;
+  sdo:target [ a sdo:EntryPoint; sdo:httpMethod "GET"; sdo:urlTemplate "{pod}" ];
+  dcterms:conformsTo <#PodShape>;
+  dcterms:source <https://github.com/NoelDeMartin/media-kraken/blob/ecedca1f5dec2effa5c63c9e3235352a4975fb45/src/models/users/SolidUser.ts#L87>.
+<#app-t9-2> a sdo:ReadAction; sdo:position 2; sdo:description "Only if something changed: which films there are."@en;
+  sdo:target [ a sdo:EntryPoint; sdo:httpMethod "GET"; sdo:urlTemplate "{pod}movies/" ];
+  dcterms:conformsTo <#FilmFolderShape>;
+  dcterms:source <https://github.com/NoelDeMartin/media-kraken/blob/ecedca1f5dec2effa5c63c9e3235352a4975fb45/src/models/users/SolidUser.ts#L68>.
+
+<urn:ujg:media-kraken:app-t11> sdo:potentialAction <#app-t11-1>.
+<#app-t11-1> a sdo:ReadAction; sdo:position 1; sdo:description "Refused by the pod. The app only says that something crashed."@en;
+  sdo:target [ a sdo:EntryPoint; sdo:httpMethod "GET"; sdo:urlTemplate "{pod}movies/" ];
+  dcterms:conformsTo <#FilmFolderShape>;
+  dcterms:source <https://github.com/NoelDeMartin/media-kraken/blob/ecedca1f5dec2effa5c63c9e3235352a4975fb45/src/models/users/SolidUser.ts#L68>.
+
+<urn:ujg:media-kraken:search-t13> sdo:potentialAction <#search-t13-1>, <#search-t13-2>.
+<#search-t13-1> a sdo:ReadAction; sdo:position 1; sdo:description "Looks if the address is still free; the pod answers “not found”."@en;
+  sdo:target [ a sdo:EntryPoint; sdo:httpMethod "GET"; sdo:urlTemplate "{pod}movies/{film}" ];
+  dcterms:source <https://github.com/NoelDeMartin/media-kraken/blob/ecedca1f5dec2effa5c63c9e3235352a4975fb45/src/components/modals/MovieModal.vue#L149>.
+<#search-t13-2> a sdo:UpdateAction; sdo:position 2; sdo:description "A new file, named after title and year. All details come from The Movie Database."@en;
+  sdo:target [ a sdo:EntryPoint; sdo:httpMethod "PATCH"; sdo:urlTemplate "{pod}movies/{film}" ];
+  dcterms:conformsTo <#FilmShape>;
+  dcterms:source <https://github.com/NoelDeMartin/media-kraken/blob/ecedca1f5dec2effa5c63c9e3235352a4975fb45/src/components/modals/MovieModal.vue#L149>.
+
+<urn:ujg:media-kraken:search-t14> sdo:potentialAction <#search-t14-1>, <#search-t14-2>.
+<#search-t14-1> a sdo:ReadAction; sdo:position 1; sdo:description "Looks if the address is still free; the pod answers “not found”."@en;
+  sdo:target [ a sdo:EntryPoint; sdo:httpMethod "GET"; sdo:urlTemplate "{pod}movies/{film}" ];
+  dcterms:source <https://github.com/NoelDeMartin/media-kraken/blob/ecedca1f5dec2effa5c63c9e3235352a4975fb45/src/components/modals/MovieModal.vue#L149>.
+<#search-t14-2> a sdo:UpdateAction; sdo:position 2; sdo:description "A new file, named after title and year. The watch date, which is now, is in the same file."@en;
+  sdo:target [ a sdo:EntryPoint; sdo:httpMethod "PATCH"; sdo:urlTemplate "{pod}movies/{film}" ];
+  dcterms:conformsTo <#FilmShape>;
+  dcterms:source <https://github.com/NoelDeMartin/media-kraken/blob/ecedca1f5dec2effa5c63c9e3235352a4975fb45/src/components/modals/MovieModal.vue#L149>.
+
+<urn:ujg:media-kraken:import-progress> sdo:potentialAction <#import-progress-1>, <#import-progress-2>.
+<#import-progress-1> a sdo:ReadAction; sdo:position 1; sdo:description "Looks if the address is still free; the pod answers “not found”."@en;
+  sdo:target [ a sdo:EntryPoint; sdo:httpMethod "GET"; sdo:urlTemplate "{pod}movies/{film}" ];
+  dcterms:source <https://github.com/NoelDeMartin/media-kraken/blob/ecedca1f5dec2effa5c63c9e3235352a4975fb45/src/services/Media.ts#L185>.
+<#import-progress-2> a sdo:UpdateAction; sdo:position 2; sdo:description "For each film one new file, named after title and year. Films you already have are skipped."@en;
+  sdo:target [ a sdo:EntryPoint; sdo:httpMethod "PATCH"; sdo:urlTemplate "{pod}movies/{film}" ];
+  dcterms:conformsTo <#FilmShape>;
+  dcterms:source <https://github.com/NoelDeMartin/media-kraken/blob/ecedca1f5dec2effa5c63c9e3235352a4975fb45/src/services/Media.ts#L185>.
+
+<urn:ujg:media-kraken:app-t22> sdo:potentialAction <#app-t22-1>, <#app-t22-2>.
+<#app-t22-1> a sdo:ReadAction; sdo:position 1; sdo:description "Reads the film first."@en;
+  sdo:target [ a sdo:EntryPoint; sdo:httpMethod "GET"; sdo:urlTemplate "{pod}movies/{film}" ];
+  dcterms:conformsTo <#FilmShape>;
+  dcterms:source <https://github.com/NoelDeMartin/media-kraken/blob/ecedca1f5dec2effa5c63c9e3235352a4975fb45/src/components/MoviesGridItem.vue#L74>.
+<#app-t22-2> a sdo:UpdateAction; sdo:position 2; sdo:description "Adds the watch date, which is now. There is no way to choose another day."@en;
+  sdo:target [ a sdo:EntryPoint; sdo:httpMethod "PATCH"; sdo:urlTemplate "{pod}movies/{film}" ];
+  dcterms:conformsTo <#WatchedShape>;
+  dcterms:source <https://github.com/NoelDeMartin/media-kraken/blob/ecedca1f5dec2effa5c63c9e3235352a4975fb45/src/components/MoviesGridItem.vue#L74>.
+
+<urn:ujg:media-kraken:app-t23> sdo:potentialAction <#app-t23-1>, <#app-t23-2>.
+<#app-t23-1> a sdo:ReadAction; sdo:position 1; sdo:description "Reads the film first."@en;
+  sdo:target [ a sdo:EntryPoint; sdo:httpMethod "GET"; sdo:urlTemplate "{pod}movies/{film}" ];
+  dcterms:conformsTo <#FilmShape>;
+  dcterms:source <https://github.com/NoelDeMartin/media-kraken/blob/ecedca1f5dec2effa5c63c9e3235352a4975fb45/src/components/MoviesGridItem.vue#L74>.
+<#app-t23-2> a sdo:UpdateAction; sdo:position 2; sdo:description "Adds the watch date, which is now. There is no way to choose another day."@en;
+  sdo:target [ a sdo:EntryPoint; sdo:httpMethod "PATCH"; sdo:urlTemplate "{pod}movies/{film}" ];
+  dcterms:conformsTo <#WatchedShape>;
+  dcterms:source <https://github.com/NoelDeMartin/media-kraken/blob/ecedca1f5dec2effa5c63c9e3235352a4975fb45/src/components/MoviesGridItem.vue#L74>.
+
+<urn:ujg:media-kraken:film-t1> sdo:potentialAction <#film-t1-1>, <#film-t1-2>.
+<#film-t1-1> a sdo:ReadAction; sdo:position 1; sdo:description "Reads the film first."@en;
+  sdo:target [ a sdo:EntryPoint; sdo:httpMethod "GET"; sdo:urlTemplate "{pod}movies/{film}" ];
+  dcterms:conformsTo <#FilmShape>;
+  dcterms:source <https://github.com/NoelDeMartin/media-kraken/blob/ecedca1f5dec2effa5c63c9e3235352a4975fb45/src/components/MovieDetails.vue#L165>.
+<#film-t1-2> a sdo:UpdateAction; sdo:position 2; sdo:description "Adds the watch date, which is now. There is no way to choose another day."@en;
+  sdo:target [ a sdo:EntryPoint; sdo:httpMethod "PATCH"; sdo:urlTemplate "{pod}movies/{film}" ];
+  dcterms:conformsTo <#WatchedShape>;
+  dcterms:source <https://github.com/NoelDeMartin/media-kraken/blob/ecedca1f5dec2effa5c63c9e3235352a4975fb45/src/components/MovieDetails.vue#L165>.
+
+<urn:ujg:media-kraken:film-t3> sdo:potentialAction <#film-t3-1>.
+<#film-t3-1> a sdo:ReadAction; sdo:position 1; sdo:description "No answer. Nothing is written, and the app doesn’t try again."@en;
+  sdo:target [ a sdo:EntryPoint; sdo:httpMethod "GET"; sdo:urlTemplate "{pod}movies/{film}" ];
+  dcterms:conformsTo <#FilmShape>;
+  dcterms:source <https://github.com/NoelDeMartin/media-kraken/blob/ecedca1f5dec2effa5c63c9e3235352a4975fb45/src/components/MovieDetails.vue#L165>.
+
+<urn:ujg:media-kraken:film-t6> sdo:potentialAction <#film-t6-1>, <#film-t6-2>.
+<#film-t6-1> a sdo:ReadAction; sdo:position 1; sdo:description "Reads the film first."@en;
+  sdo:target [ a sdo:EntryPoint; sdo:httpMethod "GET"; sdo:urlTemplate "{pod}movies/{film}" ];
+  dcterms:conformsTo <#FilmShape>;
+  dcterms:source <https://github.com/NoelDeMartin/media-kraken/blob/ecedca1f5dec2effa5c63c9e3235352a4975fb45/src/components/MovieDetails.vue#L177>.
+<#film-t6-2> a sdo:UpdateAction; sdo:position 2; sdo:description "Removes the watch dates for good; the film itself stays."@en;
+  sdo:target [ a sdo:EntryPoint; sdo:httpMethod "PATCH"; sdo:urlTemplate "{pod}movies/{film}" ];
+  dcterms:conformsTo <#WatchedShape>;
+  dcterms:source <https://github.com/NoelDeMartin/media-kraken/blob/ecedca1f5dec2effa5c63c9e3235352a4975fb45/src/components/MovieDetails.vue#L177>.
+
+<urn:ujg:media-kraken:film-t12> sdo:potentialAction <#film-t12-1>, <#film-t12-2>.
+<#film-t12-1> a sdo:ReadAction; sdo:position 1; sdo:description "Reads the film first."@en;
+  sdo:target [ a sdo:EntryPoint; sdo:httpMethod "GET"; sdo:urlTemplate "{pod}movies/{film}" ];
+  dcterms:conformsTo <#FilmShape>;
+  dcterms:source <https://github.com/NoelDeMartin/media-kraken/blob/ecedca1f5dec2effa5c63c9e3235352a4975fb45/src/components/MovieDetails.vue#L196>.
+<#film-t12-2> a sdo:DeleteAction; sdo:position 2; sdo:description "The file with the film and its watch dates is gone for good."@en;
+  sdo:target [ a sdo:EntryPoint; sdo:httpMethod "DELETE"; sdo:urlTemplate "{pod}movies/{film}" ];
+  dcterms:source <https://github.com/NoelDeMartin/media-kraken/blob/ecedca1f5dec2effa5c63c9e3235352a4975fb45/src/components/MovieDetails.vue#L196>.
+
+<urn:ujg:media-kraken:film-t13> sdo:potentialAction <#film-t13-1>.
+<#film-t13-1> a sdo:ReadAction; sdo:position 1; sdo:description "No answer, so nothing is deleted. The film is only gone from the screen."@en;
+  sdo:target [ a sdo:EntryPoint; sdo:httpMethod "GET"; sdo:urlTemplate "{pod}movies/{film}" ];
+  dcterms:conformsTo <#FilmShape>;
+  dcterms:source <https://github.com/NoelDeMartin/media-kraken/blob/ecedca1f5dec2effa5c63c9e3235352a4975fb45/src/components/MovieDetails.vue#L196>.
+
+<urn:ujg:media-kraken:viewer-loading> sdo:potentialAction <#viewer-loading-1>, <#viewer-loading-2>.
+<#viewer-loading-1> a sdo:ReadAction; sdo:position 1; sdo:description "Which films there are. Read without signing in, so the folder must be public. Any folder address works."@en;
+  sdo:target [ a sdo:EntryPoint; sdo:httpMethod "GET"; sdo:urlTemplate "{ownerPod}movies/" ];
+  dcterms:conformsTo <#FilmFolderShape>;
+  dcterms:source <https://github.com/NoelDeMartin/media-kraken/blob/ecedca1f5dec2effa5c63c9e3235352a4975fb45/src/services/Viewer.ts#L182>.
+<#viewer-loading-2> a sdo:ReadAction; sdo:position 2; sdo:description "One file each, ten at a time. After 30 films the app stops and doesn’t show the rest."@en;
+  sdo:target [ a sdo:EntryPoint; sdo:httpMethod "GET"; sdo:urlTemplate "{ownerPod}movies/{film}" ];
+  dcterms:conformsTo <#FilmShape>;
+  dcterms:source <https://github.com/NoelDeMartin/media-kraken/blob/ecedca1f5dec2effa5c63c9e3235352a4975fb45/src/services/Viewer.ts#L191>.
+
+<urn:ujg:media-kraken:viewer-t3> sdo:potentialAction <#viewer-t3-1>.
+<#viewer-t3-1> a sdo:ReadAction; sdo:position 1; sdo:description "Refused by the owner’s pod if the folder isn’t public, or not found."@en;
+  sdo:target [ a sdo:EntryPoint; sdo:httpMethod "GET"; sdo:urlTemplate "{ownerPod}movies/" ];
+  dcterms:conformsTo <#FilmFolderShape>;
+  dcterms:source <https://github.com/NoelDeMartin/media-kraken/blob/ecedca1f5dec2effa5c63c9e3235352a4975fb45/src/services/Viewer.ts#L182>.
+
+<#ProfileShape> a sh:NodeShape; sh:name "Profile";
+  sh:property [ sh:path vcard:fn; sh:order 0; sh:datatype xsd:string; sh:maxCount 1 ];
+  sh:property [ sh:path foaf:name; sh:order 1; sh:datatype xsd:string; sh:maxCount 1; sh:description "Used if there is no vcard:fn."@en ];
+  sh:property [ sh:path vcard:hasPhoto; sh:order 2; sh:nodeKind sh:IRI; sh:maxCount 1 ];
+  sh:property [ sh:path foaf:img; sh:order 3; sh:nodeKind sh:IRI; sh:maxCount 1; sh:description "Used if there is no vcard:hasPhoto."@en ];
+  sh:property [ sh:path pim:storage; sh:order 4; sh:nodeKind sh:IRI; sh:description "The app takes the first one."@en ];
+  sh:property [ sh:path solid:oidcIssuer; sh:order 5; sh:nodeKind sh:IRI; sh:maxCount 1 ];
+  sh:property [ sh:path solid:privateTypeIndex; sh:order 6; sh:nodeKind sh:IRI; sh:maxCount 1 ].
+
+<#TypeRegistrationShape> a sh:NodeShape; sh:name "TypeRegistration";
+  sh:targetClass solid:TypeRegistration;
+  sh:property [ sh:path solid:forClass; sh:order 0; sh:nodeKind sh:IRI; sh:minCount 1; sh:maxCount 1; sh:description "schema:Movie or schema:WatchAction, one entry each."@en ];
+  sh:property [ sh:path solid:instanceContainer; sh:order 1; sh:nodeKind sh:IRI; sh:minCount 1; sh:maxCount 1; sh:description "The film folder, the same for both."@en ].
+
+<#PodShape> a sh:NodeShape; sh:name "Pod";
+  sh:targetClass ldp:Container;
+  sh:property [ sh:path ldp:contains; sh:order 0; sh:node <#FolderDateShape> ].
+
+<#FolderDateShape> a sh:NodeShape; sh:name "FolderDate";
+  sh:targetClass ldp:Container;
+  sh:property [ sh:path dcterms:modified; sh:order 0; sh:datatype xsd:dateTime; sh:maxCount 1; sh:description "When the film folder changed last. Kept by the server."@en ].
+
+<#FilmFolderShape> a sh:NodeShape; sh:name "FilmFolder";
+  sh:targetClass ldp:Container;
+  sh:property [ sh:path rdfs:label; sh:order 0; sh:datatype xsd:string; sh:maxCount 1; sh:description "“Movies”. Some servers don’t keep it."@en ];
+  sh:property [ sh:path dcterms:created; sh:order 1; sh:datatype xsd:dateTime; sh:maxCount 1 ];
+  sh:property [ sh:path ldp:contains; sh:order 2; sh:nodeKind sh:IRI; sh:description "The films. Kept by the server."@en ].
+
+<#FilmShape> a sh:NodeShape; sh:name "Film";
+  sh:targetClass schema:Movie;
+  sh:property [ sh:path schema:name; sh:order 0; sh:datatype xsd:string; sh:minCount 1; sh:maxCount 1 ];
+  sh:property [ sh:path schema:description; sh:order 1; sh:datatype xsd:string; sh:maxCount 1 ];
+  sh:property [ sh:path schema:datePublished; sh:order 2; sh:datatype xsd:dateTime; sh:maxCount 1 ];
+  sh:property [ sh:path schema:image; sh:order 3; sh:nodeKind sh:IRI; sh:maxCount 1; sh:description "The poster, an address at The Movie Database."@en ];
+  sh:property [ sh:path schema:sameAs; sh:order 4; sh:nodeKind sh:IRI; sh:description "The film at The Movie Database and IMDb."@en ];
+  sh:property [ sh:path dcterms:created; sh:order 5; sh:datatype xsd:dateTime; sh:minCount 1; sh:maxCount 1; sh:description "When you added it; “Watch next” is sorted by it."@en ];
+  sh:property [ sh:path dcterms:modified; sh:order 6; sh:datatype xsd:dateTime; sh:minCount 1; sh:maxCount 1 ].
+
+<#WatchedShape> a sh:NodeShape; sh:name "Watched";
+  sh:targetClass schema:WatchAction;
+  sh:property [ sh:path schema:object; sh:order 0; sh:nodeKind sh:IRI; sh:minCount 1; sh:maxCount 1; sh:description "The film. In the same file."@en ];
+  sh:property [ sh:path schema:startTime; sh:order 1; sh:datatype xsd:dateTime; sh:maxCount 1 ];
+  sh:property [ sh:path schema:endTime; sh:order 2; sh:datatype xsd:dateTime; sh:maxCount 1; sh:description "The same as the start."@en ];
+  sh:property [ sh:path dcterms:created; sh:order 3; sh:datatype xsd:dateTime; sh:minCount 1; sh:maxCount 1 ].

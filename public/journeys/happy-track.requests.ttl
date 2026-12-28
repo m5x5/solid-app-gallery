@@ -1,0 +1,237 @@
+@prefix acl: <http://www.w3.org/ns/auth/acl#>.
+@prefix dcterms: <http://purl.org/dc/terms/>.
+@prefix foaf: <http://xmlns.com/foaf/0.1/>.
+@prefix ht: <https://happy-track.app/vocab#>.
+@prefix ldp: <http://www.w3.org/ns/ldp#>.
+@prefix oa: <http://www.w3.org/ns/oa#>.
+@prefix pim: <http://www.w3.org/ns/pim/space#>.
+@prefix schema: <https://schema.org/>.
+@prefix sdo: <http://schema.org/>.
+@prefix sh: <http://www.w3.org/ns/shacl#>.
+@prefix solid: <http://www.w3.org/ns/solid/terms#>.
+@prefix vcard: <http://www.w3.org/2006/vcard/ns#>.
+@prefix xsd: <http://www.w3.org/2001/XMLSchema#>.
+
+# What Happy Track asks the pod for at each step of its journey. A step or transition has actions
+# (sdo:potentialAction); each names method, address and the shape of the data. Web annotations on a step
+# (oa:Annotation) say which terms its screen shows or lets you change.
+<> dcterms:title "Happy Track: requests to the pod"@en;
+  dcterms:source <https://github.com/timgent/happy-track/tree/0f4366280854930d06bb029a5228760894742180>;
+  dcterms:requires <happy-track.ujg.jsonld>.
+
+<#app-signedin-shown> a oa:Annotation; oa:motivatedBy oa:describing; oa:hasTarget <urn:ujg:happy-track:app-signedin>;
+  oa:hasBody schema:text, ht:mood, ht:tag, dcterms:created, foaf:name.
+<#write-savefailed-shown> a oa:Annotation; oa:motivatedBy oa:describing; oa:hasTarget <urn:ujg:happy-track:write-savefailed>;
+  oa:hasBody schema:text, ht:mood, ht:tag, dcterms:created, foaf:name.
+<#connect-both-shown> a oa:Annotation; oa:motivatedBy oa:describing; oa:hasTarget <urn:ujg:happy-track:connect-both>;
+  oa:hasBody schema:text, ht:mood, ht:tag, dcterms:created, foaf:name.
+<#connect-after-shown> a oa:Annotation; oa:motivatedBy oa:describing; oa:hasTarget <urn:ujg:happy-track:connect-after>;
+  oa:hasBody schema:text, ht:mood, ht:tag, dcterms:created.
+<#app-menu-shown> a oa:Annotation; oa:motivatedBy oa:describing; oa:hasTarget <urn:ujg:happy-track:app-menu>;
+  oa:hasBody schema:text, ht:mood, ht:tag, dcterms:created, foaf:name.
+<#app-actions-shown> a oa:Annotation; oa:motivatedBy oa:describing; oa:hasTarget <urn:ujg:happy-track:app-actions>;
+  oa:hasBody schema:text, ht:mood, ht:tag, dcterms:created.
+<#app-delete-shown> a oa:Annotation; oa:motivatedBy oa:describing; oa:hasTarget <urn:ujg:happy-track:app-delete>;
+  oa:hasBody schema:text.
+<#app-offline-shown> a oa:Annotation; oa:motivatedBy oa:describing; oa:hasTarget <urn:ujg:happy-track:app-offline>;
+  oa:hasBody schema:text, ht:mood, ht:tag, dcterms:created.
+<#write-filled-edited> a oa:Annotation; oa:motivatedBy oa:editing; oa:hasTarget <urn:ujg:happy-track:write-filled>;
+  oa:hasBody schema:text, ht:mood, ht:tag.
+<#write-edit-edited> a oa:Annotation; oa:motivatedBy oa:editing; oa:hasTarget <urn:ujg:happy-track:write-edit>;
+  oa:hasBody schema:text, ht:mood, ht:tag.
+<#journal-month-shown> a oa:Annotation; oa:motivatedBy oa:describing; oa:hasTarget <urn:ujg:happy-track:journal-month>;
+  oa:hasBody schema:text, ht:mood, ht:tag, dcterms:created, ht:happyDate.
+<#journal-search-shown> a oa:Annotation; oa:motivatedBy oa:describing; oa:hasTarget <urn:ujg:happy-track:journal-search>;
+  oa:hasBody schema:text, ht:mood, ht:tag, dcterms:created, ht:happyDate.
+<#insights-page-shown> a oa:Annotation; oa:motivatedBy oa:describing; oa:hasTarget <urn:ujg:happy-track:insights-page>;
+  oa:hasBody ht:happyDate, ht:mood, ht:tag.
+<#settings-signedin-shown> a oa:Annotation; oa:motivatedBy oa:describing; oa:hasTarget <urn:ujg:happy-track:settings-signedin>;
+  oa:hasBody foaf:name.
+<#settings-signedin-edited> a oa:Annotation; oa:motivatedBy oa:editing; oa:hasTarget <urn:ujg:happy-track:settings-signedin>;
+  oa:hasBody ht:promptsEnabled, ht:moodEnabled, ht:onThisDayEnabled.
+
+<urn:ujg:happy-track:app-signedin> sdo:potentialAction <#app-signedin-1>, <#app-signedin-2>, <#app-signedin-3>, <#app-signedin-4>, <#app-signedin-5>, <#app-signedin-6>.
+<#app-signedin-1> a sdo:ReadAction; sdo:position 1; sdo:description "Name and picture for the menu, and where the pod is."@en;
+  sdo:target [ a sdo:EntryPoint; sdo:httpMethod "GET"; sdo:urlTemplate "{webid}" ];
+  dcterms:conformsTo <#WebIDProfileShape>;
+  dcterms:source <https://github.com/timgent/happy-track/blob/0f4366280854930d06bb029a5228760894742180/src/services/solidPod.ts#L218>.
+<#app-signedin-2> a sdo:ReadAction; sdo:position 2; sdo:description "Which months there are."@en;
+  sdo:target [ a sdo:EntryPoint; sdo:httpMethod "GET"; sdo:urlTemplate "{pod}happy-track/months/" ];
+  dcterms:source <https://github.com/timgent/happy-track/blob/0f4366280854930d06bb029a5228760894742180/src/services/solidPod.ts#L612>.
+<#app-signedin-3> a sdo:ReadAction; sdo:position 3; sdo:description "Every month, also the old ones. They are merged with the copy on this device."@en;
+  sdo:target [ a sdo:EntryPoint; sdo:httpMethod "GET"; sdo:urlTemplate "{pod}happy-track/months/{month}.ttl" ];
+  dcterms:conformsTo <#HappyMonthShape>;
+  dcterms:source <https://github.com/timgent/happy-track/blob/0f4366280854930d06bb029a5228760894742180/src/services/solidPod.ts#L612>.
+<#app-signedin-4> a sdo:ReadAction; sdo:position 4; sdo:description "The three writing settings. Missing until one of them is changed."@en;
+  sdo:target [ a sdo:EntryPoint; sdo:httpMethod "GET"; sdo:urlTemplate "{pod}happy-track/settings.ttl" ];
+  dcterms:conformsTo <#SettingsShape>;
+  dcterms:source <https://github.com/timgent/happy-track/blob/0f4366280854930d06bb029a5228760894742180/src/services/solidPod.ts#L707>.
+<#app-signedin-5> a sdo:ReadAction; sdo:position 5; sdo:description "The current month every 10 seconds, so that happies from another device appear. Also on Journal, Insights and Your data."@en;
+  sdo:target [ a sdo:EntryPoint; sdo:httpMethod "GET"; sdo:urlTemplate "{pod}happy-track/months/{month}.ttl" ];
+  dcterms:conformsTo <#HappyMonthShape>;
+  dcterms:source <https://github.com/timgent/happy-track/blob/0f4366280854930d06bb029a5228760894742180/src/hooks/useHappies.ts#L23>.
+<#app-signedin-6> a sdo:UpdateAction; sdo:position 6; sdo:description "Only if this device has something the pod lacks: the merged month."@en;
+  sdo:target [ a sdo:EntryPoint; sdo:httpMethod "PUT"; sdo:urlTemplate "{pod}happy-track/months/{month}.ttl" ];
+  dcterms:conformsTo <#HappyMonthShape>;
+  dcterms:source <https://github.com/timgent/happy-track/blob/0f4366280854930d06bb029a5228760894742180/src/services/solidPod.ts#L707>.
+
+<urn:ujg:happy-track:connect-ask> sdo:potentialAction <#connect-ask-1>, <#connect-ask-2>.
+<#connect-ask-1> a sdo:ReadAction; sdo:position 1; sdo:description "Is there anything in the pod yet? The question is asked only if there isn’t."@en;
+  sdo:target [ a sdo:EntryPoint; sdo:httpMethod "GET"; sdo:urlTemplate "{pod}happy-track/months/" ];
+  dcterms:source <https://github.com/timgent/happy-track/blob/0f4366280854930d06bb029a5228760894742180/src/services/solidPod.ts#L829>.
+<#connect-ask-2> a sdo:ReadAction; sdo:position 2; sdo:description "The same check for the settings."@en;
+  sdo:target [ a sdo:EntryPoint; sdo:httpMethod "GET"; sdo:urlTemplate "{pod}happy-track/settings.ttl" ];
+  dcterms:conformsTo <#SettingsShape>;
+  dcterms:source <https://github.com/timgent/happy-track/blob/0f4366280854930d06bb029a5228760894742180/src/services/solidPod.ts#L829>.
+
+<urn:ujg:happy-track:connect-after> sdo:potentialAction <#connect-after-1>.
+<#connect-after-1> a sdo:ReadAction; sdo:position 1; sdo:description "Asks for the current month every 10 seconds. It isn’t there yet: nothing has been sent."@en;
+  sdo:target [ a sdo:EntryPoint; sdo:httpMethod "GET"; sdo:urlTemplate "{pod}happy-track/months/{month}.ttl" ];
+  dcterms:conformsTo <#HappyMonthShape>;
+  dcterms:source <https://github.com/timgent/happy-track/blob/0f4366280854930d06bb029a5228760894742180/src/hooks/useHappies.ts#L23>.
+
+<urn:ujg:happy-track:connect-t3> sdo:potentialAction <#connect-t3-1>, <#connect-t3-2>.
+<#connect-t3-1> a sdo:UpdateAction; sdo:position 1; sdo:description "Makes the folder."@en;
+  sdo:target [ a sdo:EntryPoint; sdo:httpMethod "PUT"; sdo:urlTemplate "{pod}happy-track/months/" ];
+  dcterms:source <https://github.com/timgent/happy-track/blob/0f4366280854930d06bb029a5228760894742180/src/services/solidPod.ts#L430>.
+<#connect-t3-2> a sdo:UpdateAction; sdo:position 2; sdo:description "The month with the new happy, and with those written as a guest."@en;
+  sdo:target [ a sdo:EntryPoint; sdo:httpMethod "PUT"; sdo:urlTemplate "{pod}happy-track/months/{month}.ttl" ];
+  dcterms:conformsTo <#HappyMonthShape>;
+  dcterms:source <https://github.com/timgent/happy-track/blob/0f4366280854930d06bb029a5228760894742180/src/services/solidPod.ts#L544>.
+
+<urn:ujg:happy-track:connect-both> sdo:potentialAction <#connect-both-1>, <#connect-both-2>.
+<#connect-both-1> a sdo:ReadAction; sdo:position 1; sdo:description "The pod has months already, so no question is asked."@en;
+  sdo:target [ a sdo:EntryPoint; sdo:httpMethod "GET"; sdo:urlTemplate "{pod}happy-track/months/" ];
+  dcterms:source <https://github.com/timgent/happy-track/blob/0f4366280854930d06bb029a5228760894742180/src/services/solidPod.ts#L829>.
+<#connect-both-2> a sdo:ReadAction; sdo:position 2; sdo:description "Each month of the pod."@en;
+  sdo:target [ a sdo:EntryPoint; sdo:httpMethod "GET"; sdo:urlTemplate "{pod}happy-track/months/{month}.ttl" ];
+  dcterms:conformsTo <#HappyMonthShape>;
+  dcterms:source <https://github.com/timgent/happy-track/blob/0f4366280854930d06bb029a5228760894742180/src/services/solidPod.ts#L612>.
+
+<urn:ujg:happy-track:write-t2> sdo:potentialAction <#write-t2-1>, <#write-t2-2>, <#write-t2-3>.
+<#write-t2-1> a sdo:ReadAction; sdo:position 1; sdo:description "Is the folder there? Asked once after opening the app."@en;
+  sdo:target [ a sdo:EntryPoint; sdo:httpMethod "GET"; sdo:urlTemplate "{pod}happy-track/months/" ];
+  dcterms:source <https://github.com/timgent/happy-track/blob/0f4366280854930d06bb029a5228760894742180/src/services/solidPod.ts#L430>.
+<#write-t2-2> a sdo:UpdateAction; sdo:position 2; sdo:description "Only the first time: makes the folder."@en;
+  sdo:target [ a sdo:EntryPoint; sdo:httpMethod "PUT"; sdo:urlTemplate "{pod}happy-track/months/" ];
+  dcterms:source <https://github.com/timgent/happy-track/blob/0f4366280854930d06bb029a5228760894742180/src/services/solidPod.ts#L430>.
+<#write-t2-3> a sdo:UpdateAction; sdo:position 3; sdo:description "The whole month with the new happy. It is saved on the device first. As a guest nothing is sent."@en;
+  sdo:target [ a sdo:EntryPoint; sdo:httpMethod "PUT"; sdo:urlTemplate "{pod}happy-track/months/{month}.ttl" ];
+  dcterms:conformsTo <#HappyMonthShape>;
+  dcterms:source <https://github.com/timgent/happy-track/blob/0f4366280854930d06bb029a5228760894742180/src/services/solidPod.ts#L544>.
+
+<urn:ujg:happy-track:write-t3> sdo:potentialAction <#write-t3-1>.
+<#write-t3-1> a sdo:UpdateAction; sdo:position 1; sdo:description "The pod answers with an error."@en;
+  sdo:target [ a sdo:EntryPoint; sdo:httpMethod "PUT"; sdo:urlTemplate "{pod}happy-track/months/{month}.ttl" ];
+  dcterms:conformsTo <#HappyMonthShape>;
+  dcterms:source <https://github.com/timgent/happy-track/blob/0f4366280854930d06bb029a5228760894742180/src/services/solidPod.ts#L544>.
+
+<urn:ujg:happy-track:write-t4> sdo:potentialAction <#write-t4-1>.
+<#write-t4-1> a sdo:UpdateAction; sdo:position 1; sdo:description "The month once more, after the page was opened again."@en;
+  sdo:target [ a sdo:EntryPoint; sdo:httpMethod "PUT"; sdo:urlTemplate "{pod}happy-track/months/{month}.ttl" ];
+  dcterms:conformsTo <#HappyMonthShape>;
+  dcterms:source <https://github.com/timgent/happy-track/blob/0f4366280854930d06bb029a5228760894742180/src/services/solidPod.ts#L707>.
+
+<urn:ujg:happy-track:write-t5> sdo:potentialAction <#write-t5-1>.
+<#write-t5-1> a sdo:UpdateAction; sdo:position 1; sdo:description "The whole month with the changed text."@en;
+  sdo:target [ a sdo:EntryPoint; sdo:httpMethod "PUT"; sdo:urlTemplate "{pod}happy-track/months/{month}.ttl" ];
+  dcterms:conformsTo <#HappyMonthShape>;
+  dcterms:source <https://github.com/timgent/happy-track/blob/0f4366280854930d06bb029a5228760894742180/src/services/solidPod.ts#L544>.
+
+<urn:ujg:happy-track:app-t16> sdo:potentialAction <#app-t16-1>.
+<#app-t16-1> a sdo:UpdateAction; sdo:position 1; sdo:description "The whole month without this happy. A note stays with its id and the time, so that other devices delete it too."@en;
+  sdo:target [ a sdo:EntryPoint; sdo:httpMethod "PUT"; sdo:urlTemplate "{pod}happy-track/months/{month}.ttl" ];
+  dcterms:conformsTo <#HappyMonthShape>;
+  dcterms:source <https://github.com/timgent/happy-track/blob/0f4366280854930d06bb029a5228760894742180/src/happies/mergeMonths.ts#L135>.
+
+<urn:ujg:happy-track:app-t18> sdo:potentialAction <#app-t18-1>.
+<#app-t18-1> a sdo:UpdateAction; sdo:position 1; sdo:description "The month with the happy again. The note about deleting it goes."@en;
+  sdo:target [ a sdo:EntryPoint; sdo:httpMethod "PUT"; sdo:urlTemplate "{pod}happy-track/months/{month}.ttl" ];
+  dcterms:conformsTo <#HappyMonthShape>;
+  dcterms:source <https://github.com/timgent/happy-track/blob/0f4366280854930d06bb029a5228760894742180/src/happies/mergeMonths.ts#L116>.
+
+<urn:ujg:happy-track:app-offline> sdo:potentialAction <#app-offline-1>.
+<#app-offline-1> a sdo:ReadAction; sdo:position 1; sdo:description "Fails without a connection. New happies wait on this device."@en;
+  sdo:target [ a sdo:EntryPoint; sdo:httpMethod "GET"; sdo:urlTemplate "{pod}happy-track/months/{month}.ttl" ];
+  dcterms:conformsTo <#HappyMonthShape>;
+  dcterms:source <https://github.com/timgent/happy-track/blob/0f4366280854930d06bb029a5228760894742180/src/hooks/useHappies.ts#L23>.
+
+<urn:ujg:happy-track:app-t30> sdo:potentialAction <#app-t30-1>, <#app-t30-2>, <#app-t30-3>.
+<#app-t30-1> a sdo:ReadAction; sdo:position 1; sdo:description "Which months there are."@en;
+  sdo:target [ a sdo:EntryPoint; sdo:httpMethod "GET"; sdo:urlTemplate "{pod}happy-track/months/" ];
+  dcterms:source <https://github.com/timgent/happy-track/blob/0f4366280854930d06bb029a5228760894742180/src/services/solidPod.ts#L612>.
+<#app-t30-2> a sdo:ReadAction; sdo:position 2; sdo:description "Every month."@en;
+  sdo:target [ a sdo:EntryPoint; sdo:httpMethod "GET"; sdo:urlTemplate "{pod}happy-track/months/{month}.ttl" ];
+  dcterms:conformsTo <#HappyMonthShape>;
+  dcterms:source <https://github.com/timgent/happy-track/blob/0f4366280854930d06bb029a5228760894742180/src/services/solidPod.ts#L612>.
+<#app-t30-3> a sdo:UpdateAction; sdo:position 3; sdo:description "The month with what was written offline, merged with the pod’s."@en;
+  sdo:target [ a sdo:EntryPoint; sdo:httpMethod "PUT"; sdo:urlTemplate "{pod}happy-track/months/{month}.ttl" ];
+  dcterms:conformsTo <#HappyMonthShape>;
+  dcterms:source <https://github.com/timgent/happy-track/blob/0f4366280854930d06bb029a5228760894742180/src/services/solidPod.ts#L707>.
+
+<urn:ujg:happy-track:settings-t3> sdo:potentialAction <#settings-t3-1>, <#settings-t3-2>.
+<#settings-t3-1> a sdo:ReadAction; sdo:position 1; sdo:description "Is the folder there?"@en;
+  sdo:target [ a sdo:EntryPoint; sdo:httpMethod "GET"; sdo:urlTemplate "{pod}happy-track/" ];
+  dcterms:source <https://github.com/timgent/happy-track/blob/0f4366280854930d06bb029a5228760894742180/src/services/solidPod.ts#L430>.
+<#settings-t3-2> a sdo:UpdateAction; sdo:position 2; sdo:description "All three settings."@en;
+  sdo:target [ a sdo:EntryPoint; sdo:httpMethod "PUT"; sdo:urlTemplate "{pod}happy-track/settings.ttl" ];
+  dcterms:conformsTo <#SettingsShape>;
+  dcterms:source <https://github.com/timgent/happy-track/blob/0f4366280854930d06bb029a5228760894742180/src/hooks/useHappySettings.ts#L62>.
+
+<urn:ujg:happy-track:data-t7> sdo:potentialAction <#data-t7-1>, <#data-t7-2>, <#data-t7-3>, <#data-t7-4>, <#data-t7-5>, <#data-t7-6>.
+<#data-t7-1> a sdo:ReadAction; sdo:position 1; sdo:description "What is in the folder."@en;
+  sdo:target [ a sdo:EntryPoint; sdo:httpMethod "GET"; sdo:urlTemplate "{pod}happy-track/" ];
+  dcterms:source <https://github.com/timgent/happy-track/blob/0f4366280854930d06bb029a5228760894742180/src/services/dataDeletion.ts#L132>.
+<#data-t7-2> a sdo:ReadAction; sdo:position 2; sdo:description "Which months there are."@en;
+  sdo:target [ a sdo:EntryPoint; sdo:httpMethod "GET"; sdo:urlTemplate "{pod}happy-track/months/" ];
+  dcterms:source <https://github.com/timgent/happy-track/blob/0f4366280854930d06bb029a5228760894742180/src/services/dataDeletion.ts#L132>.
+<#data-t7-3> a sdo:DeleteAction; sdo:position 3; sdo:description "Every month, one by one."@en;
+  sdo:target [ a sdo:EntryPoint; sdo:httpMethod "DELETE"; sdo:urlTemplate "{pod}happy-track/months/{month}.ttl" ];
+  dcterms:conformsTo <#HappyMonthShape>;
+  dcterms:source <https://github.com/timgent/happy-track/blob/0f4366280854930d06bb029a5228760894742180/src/services/dataDeletion.ts#L132>.
+<#data-t7-4> a sdo:DeleteAction; sdo:position 4; sdo:description "The empty folder."@en;
+  sdo:target [ a sdo:EntryPoint; sdo:httpMethod "DELETE"; sdo:urlTemplate "{pod}happy-track/months/" ];
+  dcterms:source <https://github.com/timgent/happy-track/blob/0f4366280854930d06bb029a5228760894742180/src/services/dataDeletion.ts#L132>.
+<#data-t7-5> a sdo:DeleteAction; sdo:position 5; sdo:description "The settings."@en;
+  sdo:target [ a sdo:EntryPoint; sdo:httpMethod "DELETE"; sdo:urlTemplate "{pod}happy-track/settings.ttl" ];
+  dcterms:conformsTo <#SettingsShape>;
+  dcterms:source <https://github.com/timgent/happy-track/blob/0f4366280854930d06bb029a5228760894742180/src/services/dataDeletion.ts#L132>.
+<#data-t7-6> a sdo:DeleteAction; sdo:position 6; sdo:description "Last the folder itself. Nothing of Happy Track is left in the pod."@en;
+  sdo:target [ a sdo:EntryPoint; sdo:httpMethod "DELETE"; sdo:urlTemplate "{pod}happy-track/" ];
+  dcterms:source <https://github.com/timgent/happy-track/blob/0f4366280854930d06bb029a5228760894742180/src/services/dataDeletion.ts#L132>.
+
+<#HappyMonthShape> a sh:NodeShape; sh:name "HappyMonth";
+  sh:targetClass ht:HappyMonth;
+  sh:property [ sh:path ht:monthKey; sh:order 0; sh:datatype xsd:string; sh:minCount 1; sh:maxCount 1; sh:description "e.g. “2026-12”."@en ];
+  sh:property [ sh:path dcterms:modified; sh:order 1; sh:datatype xsd:dateTime; sh:maxCount 1 ];
+  sh:property [ sh:path ht:hasHappy; sh:order 2; sh:node <#HappyShape> ];
+  sh:property [ sh:path ht:hasDeletion; sh:order 3; sh:node <#HappyDeletionShape> ].
+
+<#HappyShape> a sh:NodeShape; sh:name "Happy";
+  sh:targetClass ht:Happy;
+  sh:property [ sh:path schema:text; sh:order 0; sh:datatype xsd:string; sh:minCount 1; sh:maxCount 1 ];
+  sh:property [ sh:path ht:happyDate; sh:order 1; sh:datatype xsd:string; sh:minCount 1; sh:maxCount 1; sh:description "The day as text, without a time zone."@en ];
+  sh:property [ sh:path dcterms:created; sh:order 2; sh:datatype xsd:dateTime; sh:minCount 1; sh:maxCount 1 ];
+  sh:property [ sh:path ht:happyLastModified; sh:order 3; sh:datatype xsd:dateTime; sh:minCount 1; sh:maxCount 1 ];
+  sh:property [ sh:path ht:mood; sh:order 4; sh:datatype xsd:integer; sh:maxCount 1; sh:description "1 to 5."@en ];
+  sh:property [ sh:path ht:tag; sh:order 5; sh:datatype xsd:string ].
+
+<#HappyDeletionShape> a sh:NodeShape; sh:name "HappyDeletion";
+  sh:targetClass ht:HappyDeletion;
+  sh:property [ sh:path ht:deletedHappyId; sh:order 0; sh:datatype xsd:string; sh:minCount 1; sh:maxCount 1 ];
+  sh:property [ sh:path ht:happyDeletedAt; sh:order 1; sh:datatype xsd:dateTime; sh:minCount 1; sh:maxCount 1 ].
+
+<#SettingsShape> a sh:NodeShape; sh:name "Settings";
+  sh:targetClass ht:Settings;
+  sh:property [ sh:path ht:promptsEnabled; sh:order 0; sh:datatype xsd:boolean; sh:minCount 1; sh:maxCount 1 ];
+  sh:property [ sh:path ht:moodEnabled; sh:order 1; sh:datatype xsd:boolean; sh:minCount 1; sh:maxCount 1 ];
+  sh:property [ sh:path ht:onThisDayEnabled; sh:order 2; sh:datatype xsd:boolean; sh:minCount 1; sh:maxCount 1 ];
+  sh:property [ sh:path schema:name; sh:order 3; sh:datatype xsd:string; sh:maxCount 1 ];
+  sh:property [ sh:path dcterms:modified; sh:order 4; sh:datatype xsd:dateTime; sh:maxCount 1 ].
+
+<#WebIDProfileShape> a sh:NodeShape; sh:name "WebIDProfile";
+  sh:property [ sh:path foaf:name; sh:order 0; sh:datatype xsd:string; sh:maxCount 1 ];
+  sh:property [ sh:path vcard:hasPhoto; sh:order 1; sh:nodeKind sh:IRI; sh:maxCount 1 ];
+  sh:property [ sh:path foaf:img; sh:order 2; sh:nodeKind sh:IRI; sh:maxCount 1 ];
+  sh:property [ sh:path foaf:depiction; sh:order 3; sh:nodeKind sh:IRI; sh:maxCount 1 ];
+  sh:property [ sh:path pim:storage; sh:order 4; sh:nodeKind sh:IRI ].

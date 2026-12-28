@@ -1,0 +1,2015 @@
+{
+ "@context": [
+  "https://ujg.specs.openuji.org/ed/ns/core.context.jsonld",
+  "https://ujg.specs.openuji.org/ed/ns/graph.context.jsonld",
+  "https://ujg.specs.openuji.org/ed/ns/surface.context.jsonld",
+  "https://solid-app-gallery.mpeters.dev/journeys/ujg-ref-keys.context.jsonld"
+ ],
+ "@id": "urn:ujg:podos-browser",
+ "@type": "UJGDocument",
+ "nodes": [
+  {
+   "@id": "urn:ujg:podos-browser:web",
+   "@type": "Touchpoint",
+   "label": "PodOS Browser (web)",
+   "journeyRefs": [
+    "urn:ujg:podos-browser:app-journey",
+    "urn:ujg:podos-browser:signin-journey",
+    "urn:ujg:podos-browser:find-journey",
+    "urn:ujg:podos-browser:resource-journey",
+    "urn:ujg:podos-browser:folder-journey",
+    "urn:ujg:podos-browser:data-journey",
+    "urn:ujg:podos-browser:doc-journey",
+    "urn:ujg:podos-browser:attach-journey",
+    "urn:ujg:podos-browser:new-journey"
+   ]
+  },
+  {
+   "@id": "urn:ujg:podos-browser:provider",
+   "@type": "Touchpoint",
+   "label": "Identity provider (web)",
+   "journeyRefs": [
+    "urn:ujg:podos-browser:signin-journey"
+   ]
+  },
+  {
+   "@id": "urn:ujg:podos-browser:app-open-entry",
+   "@type": "JourneyEntry",
+   "label": "Open browser.pod-os.org",
+   "stateRef": "urn:ujg:podos-browser:app-starting"
+  },
+  {
+   "@id": "urn:ujg:podos-browser:app-link-entry",
+   "@type": "JourneyEntry",
+   "label": "Open a link to a resource (?uri=…)",
+   "stateRef": "urn:ujg:podos-browser:app-resource-flow"
+  },
+  {
+   "@id": "urn:ujg:podos-browser:app-starting",
+   "@type": "State",
+   "label": "Progress bar: the last session is restored"
+  },
+  {
+   "@id": "urn:ujg:podos-browser:app-out",
+   "@type": "State",
+   "label": "Dashboard, signed out: “Getting started”, “Try these...” with four example resources, “Get a Pod”; search field and “Login” in the header"
+  },
+  {
+   "@id": "urn:ujg:podos-browser:app-in",
+   "@type": "State",
+   "label": "Dashboard, signed in: “Try these...” and, if the profile names type indexes, “Your public things” and “Your private things”; user menu in the header"
+  },
+  {
+   "@id": "urn:ujg:podos-browser:app-menu",
+   "@type": "State",
+   "label": "User menu: “Dashboard”, own name, “Settings”, “Logout”"
+  },
+  {
+   "@id": "urn:ujg:podos-browser:app-settings",
+   "@type": "State",
+   "label": "“Cache Settings”: “Enable offline cache”, with the warning that private data may be stored on this device"
+  },
+  {
+   "@id": "urn:ujg:podos-browser:app-signin-flow",
+   "@type": "CompositeState",
+   "label": "Sign in",
+   "subjourneyRefs": [
+    "urn:ujg:podos-browser:signin-journey"
+   ]
+  },
+  {
+   "@id": "urn:ujg:podos-browser:app-find-flow",
+   "@type": "CompositeState",
+   "label": "Search or enter an address",
+   "subjourneyRefs": [
+    "urn:ujg:podos-browser:find-journey"
+   ]
+  },
+  {
+   "@id": "urn:ujg:podos-browser:app-resource-flow",
+   "@type": "CompositeState",
+   "label": "Look at a resource",
+   "subjourneyRefs": [
+    "urn:ujg:podos-browser:resource-journey"
+   ]
+  },
+  {
+   "@id": "urn:ujg:podos-browser:app-closed-exit",
+   "@type": "JourneyExit",
+   "label": "App closed"
+  },
+  {
+   "@id": "urn:ujg:podos-browser:app-t1",
+   "@type": "Transition",
+   "label": "No session",
+   "from": "urn:ujg:podos-browser:app-starting",
+   "to": "urn:ujg:podos-browser:app-out",
+   "tags": [
+    "primary"
+   ]
+  },
+  {
+   "@id": "urn:ujg:podos-browser:app-t2",
+   "@type": "Transition",
+   "label": "Back from the provider, or session restored",
+   "from": "urn:ujg:podos-browser:app-starting",
+   "to": "urn:ujg:podos-browser:app-in"
+  },
+  {
+   "@id": "urn:ujg:podos-browser:app-t3",
+   "@type": "Transition",
+   "label": "“Login” or “Sign in”",
+   "from": "urn:ujg:podos-browser:app-out",
+   "to": "urn:ujg:podos-browser:app-signin-flow",
+   "tags": [
+    "primary"
+   ]
+  },
+  {
+   "@id": "urn:ujg:podos-browser:app-t4",
+   "@type": "Transition",
+   "label": "Signed in",
+   "from": "urn:ujg:podos-browser:app-signin-flow",
+   "to": "urn:ujg:podos-browser:app-in",
+   "tags": [
+    "outcome"
+   ]
+  },
+  {
+   "@id": "urn:ujg:podos-browser:app-t5",
+   "@type": "Transition",
+   "label": "Not signed in",
+   "from": "urn:ujg:podos-browser:app-signin-flow",
+   "to": "urn:ujg:podos-browser:app-out",
+   "tags": [
+    "cancel"
+   ]
+  },
+  {
+   "@id": "urn:ujg:podos-browser:app-t6",
+   "@type": "Transition",
+   "label": "Click the search field or press Ctrl/⌘ K",
+   "from": "urn:ujg:podos-browser:app-out",
+   "to": "urn:ujg:podos-browser:app-find-flow"
+  },
+  {
+   "@id": "urn:ujg:podos-browser:app-t7",
+   "@type": "Transition",
+   "label": "Click the search field or press Ctrl/⌘ K",
+   "from": "urn:ujg:podos-browser:app-in",
+   "to": "urn:ujg:podos-browser:app-find-flow",
+   "tags": [
+    "primary"
+   ]
+  },
+  {
+   "@id": "urn:ujg:podos-browser:app-t8",
+   "@type": "Transition",
+   "label": "Address or search result chosen",
+   "from": "urn:ujg:podos-browser:app-find-flow",
+   "to": "urn:ujg:podos-browser:app-resource-flow",
+   "tags": [
+    "primary"
+   ]
+  },
+  {
+   "@id": "urn:ujg:podos-browser:app-t9",
+   "@type": "Transition",
+   "label": "Escape",
+   "from": "urn:ujg:podos-browser:app-find-flow",
+   "to": "urn:ujg:podos-browser:app-in",
+   "tags": [
+    "cancel"
+   ]
+  },
+  {
+   "@id": "urn:ujg:podos-browser:app-t10",
+   "@type": "Transition",
+   "label": "Escape (signed out)",
+   "from": "urn:ujg:podos-browser:app-find-flow",
+   "to": "urn:ujg:podos-browser:app-out",
+   "tags": [
+    "cancel"
+   ]
+  },
+  {
+   "@id": "urn:ujg:podos-browser:app-t11",
+   "@type": "Transition",
+   "label": "Click one of the example resources",
+   "from": "urn:ujg:podos-browser:app-out",
+   "to": "urn:ujg:podos-browser:app-resource-flow"
+  },
+  {
+   "@id": "urn:ujg:podos-browser:app-t12",
+   "@type": "Transition",
+   "label": "Click an example or an entry of the type indexes",
+   "from": "urn:ujg:podos-browser:app-in",
+   "to": "urn:ujg:podos-browser:app-resource-flow"
+  },
+  {
+   "@id": "urn:ujg:podos-browser:app-t13",
+   "@type": "Transition",
+   "label": "Click the name of the resource in the header",
+   "from": "urn:ujg:podos-browser:app-resource-flow",
+   "to": "urn:ujg:podos-browser:app-find-flow"
+  },
+  {
+   "@id": "urn:ujg:podos-browser:app-t14",
+   "@type": "Transition",
+   "label": "User menu",
+   "from": "urn:ujg:podos-browser:app-resource-flow",
+   "to": "urn:ujg:podos-browser:app-menu"
+  },
+  {
+   "@id": "urn:ujg:podos-browser:app-t15",
+   "@type": "Transition",
+   "label": "User menu",
+   "from": "urn:ujg:podos-browser:app-in",
+   "to": "urn:ujg:podos-browser:app-menu"
+  },
+  {
+   "@id": "urn:ujg:podos-browser:app-t16",
+   "@type": "Transition",
+   "label": "“Dashboard”",
+   "from": "urn:ujg:podos-browser:app-menu",
+   "to": "urn:ujg:podos-browser:app-in",
+   "tags": [
+    "back"
+   ]
+  },
+  {
+   "@id": "urn:ujg:podos-browser:app-t17",
+   "@type": "Transition",
+   "label": "Own name: the profile",
+   "from": "urn:ujg:podos-browser:app-menu",
+   "to": "urn:ujg:podos-browser:app-resource-flow"
+  },
+  {
+   "@id": "urn:ujg:podos-browser:app-t18",
+   "@type": "Transition",
+   "label": "“Settings”",
+   "from": "urn:ujg:podos-browser:app-menu",
+   "to": "urn:ujg:podos-browser:app-settings"
+  },
+  {
+   "@id": "urn:ujg:podos-browser:app-t19",
+   "@type": "Transition",
+   "label": "“Enable offline cache” on or off: kept in this browser; on, every document read is copied to it",
+   "from": "urn:ujg:podos-browser:app-settings",
+   "to": "urn:ujg:podos-browser:app-settings"
+  },
+  {
+   "@id": "urn:ujg:podos-browser:app-t20",
+   "@type": "Transition",
+   "label": "User menu",
+   "from": "urn:ujg:podos-browser:app-settings",
+   "to": "urn:ujg:podos-browser:app-menu",
+   "tags": [
+    "back"
+   ]
+  },
+  {
+   "@id": "urn:ujg:podos-browser:app-t21",
+   "@type": "Transition",
+   "label": "“Logout”: signed out in the app, offline cache emptied",
+   "from": "urn:ujg:podos-browser:app-menu",
+   "to": "urn:ujg:podos-browser:app-out"
+  },
+  {
+   "@id": "urn:ujg:podos-browser:app-t22",
+   "@type": "Transition",
+   "label": "Close the tab",
+   "from": "urn:ujg:podos-browser:app-out",
+   "to": "urn:ujg:podos-browser:app-closed-exit"
+  },
+  {
+   "@id": "urn:ujg:podos-browser:app-t23",
+   "@type": "Transition",
+   "label": "Close the tab; the next visit restores the session",
+   "from": "urn:ujg:podos-browser:app-in",
+   "to": "urn:ujg:podos-browser:app-closed-exit"
+  },
+  {
+   "@id": "urn:ujg:podos-browser:app-journey",
+   "@type": "Journey",
+   "label": "PodOS Browser (dashboard)",
+   "defaultEntryRef": "urn:ujg:podos-browser:app-open-entry",
+   "entryRefs": [
+    "urn:ujg:podos-browser:app-open-entry",
+    "urn:ujg:podos-browser:app-link-entry"
+   ],
+   "stateRefs": [
+    "urn:ujg:podos-browser:app-starting",
+    "urn:ujg:podos-browser:app-out",
+    "urn:ujg:podos-browser:app-in",
+    "urn:ujg:podos-browser:app-menu",
+    "urn:ujg:podos-browser:app-settings",
+    "urn:ujg:podos-browser:app-signin-flow",
+    "urn:ujg:podos-browser:app-find-flow",
+    "urn:ujg:podos-browser:app-resource-flow"
+   ],
+   "transitionRefs": [
+    "urn:ujg:podos-browser:app-t1",
+    "urn:ujg:podos-browser:app-t2",
+    "urn:ujg:podos-browser:app-t3",
+    "urn:ujg:podos-browser:app-t4",
+    "urn:ujg:podos-browser:app-t5",
+    "urn:ujg:podos-browser:app-t6",
+    "urn:ujg:podos-browser:app-t7",
+    "urn:ujg:podos-browser:app-t8",
+    "urn:ujg:podos-browser:app-t9",
+    "urn:ujg:podos-browser:app-t10",
+    "urn:ujg:podos-browser:app-t11",
+    "urn:ujg:podos-browser:app-t12",
+    "urn:ujg:podos-browser:app-t13",
+    "urn:ujg:podos-browser:app-t14",
+    "urn:ujg:podos-browser:app-t15",
+    "urn:ujg:podos-browser:app-t16",
+    "urn:ujg:podos-browser:app-t17",
+    "urn:ujg:podos-browser:app-t18",
+    "urn:ujg:podos-browser:app-t19",
+    "urn:ujg:podos-browser:app-t20",
+    "urn:ujg:podos-browser:app-t21",
+    "urn:ujg:podos-browser:app-t22",
+    "urn:ujg:podos-browser:app-t23"
+   ],
+   "exitRefs": [
+    "urn:ujg:podos-browser:app-closed-exit"
+   ]
+  },
+  {
+   "@id": "urn:ujg:podos-browser:signin-dialog-entry",
+   "@type": "JourneyEntry",
+   "label": "“Login”",
+   "stateRef": "urn:ujg:podos-browser:signin-dialog"
+  },
+  {
+   "@id": "urn:ujg:podos-browser:signin-dialog",
+   "@type": "State",
+   "label": "“Sign in to your Pod”: “Please enter your Identity Provider” (any address, seven suggestions), “Remember me” (keeps only the provider’s address)"
+  },
+  {
+   "@id": "urn:ujg:podos-browser:signin-provider",
+   "@type": "State",
+   "label": "The provider’s own pages: password and consent"
+  },
+  {
+   "@id": "urn:ujg:podos-browser:signin-nothing",
+   "@type": "State",
+   "label": "The address is not a provider (or is a WebID): the dialog simply stays, nothing is said",
+   "tags": [
+    "error"
+   ]
+  },
+  {
+   "@id": "urn:ujg:podos-browser:signin-in-exit",
+   "@type": "JourneyExit",
+   "label": "Signed in"
+  },
+  {
+   "@id": "urn:ujg:podos-browser:signin-out-exit",
+   "@type": "JourneyExit",
+   "label": "Not signed in"
+  },
+  {
+   "@id": "urn:ujg:podos-browser:signin-t1",
+   "@type": "Transition",
+   "label": "“Login”: sent to the provider (code with PKCE, DPoP)",
+   "from": "urn:ujg:podos-browser:signin-dialog",
+   "to": "urn:ujg:podos-browser:signin-provider",
+   "tags": [
+    "primary"
+   ]
+  },
+  {
+   "@id": "urn:ujg:podos-browser:signin-t2",
+   "@type": "Transition",
+   "label": "No provider at this address",
+   "from": "urn:ujg:podos-browser:signin-dialog",
+   "to": "urn:ujg:podos-browser:signin-nothing",
+   "tags": [
+    "error"
+   ]
+  },
+  {
+   "@id": "urn:ujg:podos-browser:signin-t3",
+   "@type": "Transition",
+   "label": "Type another address",
+   "from": "urn:ujg:podos-browser:signin-nothing",
+   "to": "urn:ujg:podos-browser:signin-dialog"
+  },
+  {
+   "@id": "urn:ujg:podos-browser:signin-t4",
+   "@type": "Transition",
+   "label": "Give up",
+   "from": "urn:ujg:podos-browser:signin-nothing",
+   "to": "urn:ujg:podos-browser:signin-out-exit",
+   "tags": [
+    "cancel"
+   ]
+  },
+  {
+   "@id": "urn:ujg:podos-browser:signin-t5",
+   "@type": "Transition",
+   "label": "Allowed: back to the page where the person started",
+   "from": "urn:ujg:podos-browser:signin-provider",
+   "to": "urn:ujg:podos-browser:signin-in-exit",
+   "tags": [
+    "outcome"
+   ]
+  },
+  {
+   "@id": "urn:ujg:podos-browser:signin-t6",
+   "@type": "Transition",
+   "label": "Refused or gone back",
+   "from": "urn:ujg:podos-browser:signin-provider",
+   "to": "urn:ujg:podos-browser:signin-out-exit",
+   "tags": [
+    "cancel"
+   ]
+  },
+  {
+   "@id": "urn:ujg:podos-browser:signin-t7",
+   "@type": "Transition",
+   "label": "Close the dialog",
+   "from": "urn:ujg:podos-browser:signin-dialog",
+   "to": "urn:ujg:podos-browser:signin-out-exit",
+   "tags": [
+    "cancel"
+   ]
+  },
+  {
+   "@id": "urn:ujg:podos-browser:signin-journey",
+   "@type": "Journey",
+   "label": "Sign in",
+   "defaultEntryRef": "urn:ujg:podos-browser:signin-dialog-entry",
+   "entryRefs": [
+    "urn:ujg:podos-browser:signin-dialog-entry"
+   ],
+   "stateRefs": [
+    "urn:ujg:podos-browser:signin-dialog",
+    "urn:ujg:podos-browser:signin-provider",
+    "urn:ujg:podos-browser:signin-nothing"
+   ],
+   "transitionRefs": [
+    "urn:ujg:podos-browser:signin-t1",
+    "urn:ujg:podos-browser:signin-t2",
+    "urn:ujg:podos-browser:signin-t3",
+    "urn:ujg:podos-browser:signin-t4",
+    "urn:ujg:podos-browser:signin-t5",
+    "urn:ujg:podos-browser:signin-t6",
+    "urn:ujg:podos-browser:signin-t7"
+   ],
+   "exitRefs": [
+    "urn:ujg:podos-browser:signin-in-exit",
+    "urn:ujg:podos-browser:signin-out-exit"
+   ]
+  },
+  {
+   "@id": "urn:ujg:podos-browser:find-open-entry",
+   "@type": "JourneyEntry",
+   "label": "Search field opened",
+   "stateRef": "urn:ujg:podos-browser:find-field"
+  },
+  {
+   "@id": "urn:ujg:podos-browser:find-field",
+   "@type": "State",
+   "label": "“Search or enter URI” with the current address"
+  },
+  {
+   "@id": "urn:ujg:podos-browser:find-results",
+   "@type": "State",
+   "label": "Suggestions from the own label indexes, by the names of things made findable"
+  },
+  {
+   "@id": "urn:ujg:podos-browser:find-chosen-exit",
+   "@type": "JourneyExit",
+   "label": "Resource chosen"
+  },
+  {
+   "@id": "urn:ujg:podos-browser:find-closed-exit",
+   "@type": "JourneyExit",
+   "label": "Closed"
+  },
+  {
+   "@id": "urn:ujg:podos-browser:find-t1",
+   "@type": "Transition",
+   "label": "Type an address, Enter",
+   "from": "urn:ujg:podos-browser:find-field",
+   "to": "urn:ujg:podos-browser:find-chosen-exit",
+   "tags": [
+    "primary"
+   ]
+  },
+  {
+   "@id": "urn:ujg:podos-browser:find-t2",
+   "@type": "Transition",
+   "label": "Type part of a name (signed in, with a label index)",
+   "from": "urn:ujg:podos-browser:find-field",
+   "to": "urn:ujg:podos-browser:find-results"
+  },
+  {
+   "@id": "urn:ujg:podos-browser:find-t3",
+   "@type": "Transition",
+   "label": "Click a result, or arrow keys and Enter",
+   "from": "urn:ujg:podos-browser:find-results",
+   "to": "urn:ujg:podos-browser:find-chosen-exit",
+   "tags": [
+    "outcome"
+   ]
+  },
+  {
+   "@id": "urn:ujg:podos-browser:find-t4",
+   "@type": "Transition",
+   "label": "Change the text",
+   "from": "urn:ujg:podos-browser:find-results",
+   "to": "urn:ujg:podos-browser:find-field"
+  },
+  {
+   "@id": "urn:ujg:podos-browser:find-t5",
+   "@type": "Transition",
+   "label": "Escape or click elsewhere",
+   "from": "urn:ujg:podos-browser:find-field",
+   "to": "urn:ujg:podos-browser:find-closed-exit",
+   "tags": [
+    "cancel"
+   ]
+  },
+  {
+   "@id": "urn:ujg:podos-browser:find-journey",
+   "@type": "Journey",
+   "label": "Search or enter an address",
+   "defaultEntryRef": "urn:ujg:podos-browser:find-open-entry",
+   "entryRefs": [
+    "urn:ujg:podos-browser:find-open-entry"
+   ],
+   "stateRefs": [
+    "urn:ujg:podos-browser:find-field",
+    "urn:ujg:podos-browser:find-results"
+   ],
+   "transitionRefs": [
+    "urn:ujg:podos-browser:find-t1",
+    "urn:ujg:podos-browser:find-t2",
+    "urn:ujg:podos-browser:find-t3",
+    "urn:ujg:podos-browser:find-t4",
+    "urn:ujg:podos-browser:find-t5"
+   ],
+   "exitRefs": [
+    "urn:ujg:podos-browser:find-chosen-exit",
+    "urn:ujg:podos-browser:find-closed-exit"
+   ]
+  },
+  {
+   "@id": "urn:ujg:podos-browser:resource-address-entry",
+   "@type": "JourneyEntry",
+   "label": "Address chosen",
+   "stateRef": "urn:ujg:podos-browser:resource-loading"
+  },
+  {
+   "@id": "urn:ujg:podos-browser:resource-loading",
+   "@type": "State",
+   "label": "Progress bar while the resource is read"
+  },
+  {
+   "@id": "urn:ujg:podos-browser:resource-error",
+   "@type": "State",
+   "label": "“⚠ Sorry, something went wrong”; opened, it shows the status, the server’s text and a link outside PodOS",
+   "tags": [
+    "error"
+   ]
+  },
+  {
+   "@id": "urn:ujg:podos-browser:resource-share",
+   "@type": "State",
+   "label": "Share menu: “Copy URI” and “Open with...” Data Browser (SolidOS), Penny and, by type, Solid File Manager, Umai, dokieli, PodOS Contacts. It gives nobody access"
+  },
+  {
+   "@id": "urn:ujg:podos-browser:resource-folder-flow",
+   "@type": "CompositeState",
+   "label": "Folder (tab “Content”)",
+   "subjourneyRefs": [
+    "urn:ujg:podos-browser:folder-journey"
+   ]
+  },
+  {
+   "@id": "urn:ujg:podos-browser:resource-data-flow",
+   "@type": "CompositeState",
+   "label": "Data of a thing (tabs “Data” and “Things”)",
+   "subjourneyRefs": [
+    "urn:ujg:podos-browser:data-journey"
+   ]
+  },
+  {
+   "@id": "urn:ujg:podos-browser:resource-doc-flow",
+   "@type": "CompositeState",
+   "label": "Document or picture (tabs “Doc”, “Src”, “Pic”)",
+   "subjourneyRefs": [
+    "urn:ujg:podos-browser:doc-journey"
+   ]
+  },
+  {
+   "@id": "urn:ujg:podos-browser:resource-attach-flow",
+   "@type": "CompositeState",
+   "label": "Attachments (tab “Attach”)",
+   "subjourneyRefs": [
+    "urn:ujg:podos-browser:attach-journey"
+   ]
+  },
+  {
+   "@id": "urn:ujg:podos-browser:resource-new-flow",
+   "@type": "CompositeState",
+   "label": "Add a new thing (⊕ in the header)",
+   "subjourneyRefs": [
+    "urn:ujg:podos-browser:new-journey"
+   ]
+  },
+  {
+   "@id": "urn:ujg:podos-browser:resource-leave-exit",
+   "@type": "JourneyExit",
+   "label": "Back to dashboard, search or user menu"
+  },
+  {
+   "@id": "urn:ujg:podos-browser:resource-t1",
+   "@type": "Transition",
+   "label": "It is a container",
+   "from": "urn:ujg:podos-browser:resource-loading",
+   "to": "urn:ujg:podos-browser:resource-folder-flow",
+   "tags": [
+    "primary"
+   ]
+  },
+  {
+   "@id": "urn:ujg:podos-browser:resource-t2",
+   "@type": "Transition",
+   "label": "It is data",
+   "from": "urn:ujg:podos-browser:resource-loading",
+   "to": "urn:ujg:podos-browser:resource-data-flow"
+  },
+  {
+   "@id": "urn:ujg:podos-browser:resource-t3",
+   "@type": "Transition",
+   "label": "It is a document or picture",
+   "from": "urn:ujg:podos-browser:resource-loading",
+   "to": "urn:ujg:podos-browser:resource-doc-flow"
+  },
+  {
+   "@id": "urn:ujg:podos-browser:resource-t4",
+   "@type": "Transition",
+   "label": "No access, not there, or the server can’t be reached",
+   "from": "urn:ujg:podos-browser:resource-loading",
+   "to": "urn:ujg:podos-browser:resource-error",
+   "tags": [
+    "error"
+   ]
+  },
+  {
+   "@id": "urn:ujg:podos-browser:resource-t5",
+   "@type": "Transition",
+   "label": "Sign in, or search for something else",
+   "from": "urn:ujg:podos-browser:resource-error",
+   "to": "urn:ujg:podos-browser:resource-leave-exit",
+   "tags": [
+    "back"
+   ]
+  },
+  {
+   "@id": "urn:ujg:podos-browser:resource-t6",
+   "@type": "Transition",
+   "label": "Open something in the folder",
+   "from": "urn:ujg:podos-browser:resource-folder-flow",
+   "to": "urn:ujg:podos-browser:resource-loading"
+  },
+  {
+   "@id": "urn:ujg:podos-browser:resource-t7",
+   "@type": "Transition",
+   "label": "Follow a link",
+   "from": "urn:ujg:podos-browser:resource-data-flow",
+   "to": "urn:ujg:podos-browser:resource-loading"
+  },
+  {
+   "@id": "urn:ujg:podos-browser:resource-t8",
+   "@type": "Transition",
+   "label": "Tab “Data”",
+   "from": "urn:ujg:podos-browser:resource-folder-flow",
+   "to": "urn:ujg:podos-browser:resource-data-flow"
+  },
+  {
+   "@id": "urn:ujg:podos-browser:resource-t9",
+   "@type": "Transition",
+   "label": "Tab “Content”",
+   "from": "urn:ujg:podos-browser:resource-data-flow",
+   "to": "urn:ujg:podos-browser:resource-folder-flow"
+  },
+  {
+   "@id": "urn:ujg:podos-browser:resource-t10",
+   "@type": "Transition",
+   "label": "Tab “Data”",
+   "from": "urn:ujg:podos-browser:resource-doc-flow",
+   "to": "urn:ujg:podos-browser:resource-data-flow"
+  },
+  {
+   "@id": "urn:ujg:podos-browser:resource-t11",
+   "@type": "Transition",
+   "label": "Tab “Src”, “Doc” or “Pic”",
+   "from": "urn:ujg:podos-browser:resource-data-flow",
+   "to": "urn:ujg:podos-browser:resource-doc-flow"
+  },
+  {
+   "@id": "urn:ujg:podos-browser:resource-t12",
+   "@type": "Transition",
+   "label": "Tab “Attach”",
+   "from": "urn:ujg:podos-browser:resource-data-flow",
+   "to": "urn:ujg:podos-browser:resource-attach-flow"
+  },
+  {
+   "@id": "urn:ujg:podos-browser:resource-t13",
+   "@type": "Transition",
+   "label": "Tab “Data”",
+   "from": "urn:ujg:podos-browser:resource-attach-flow",
+   "to": "urn:ujg:podos-browser:resource-data-flow",
+   "tags": [
+    "back"
+   ]
+  },
+  {
+   "@id": "urn:ujg:podos-browser:resource-t14",
+   "@type": "Transition",
+   "label": "⊕ “Add a new thing”",
+   "from": "urn:ujg:podos-browser:resource-data-flow",
+   "to": "urn:ujg:podos-browser:resource-new-flow"
+  },
+  {
+   "@id": "urn:ujg:podos-browser:resource-t15",
+   "@type": "Transition",
+   "label": "⊕ “Add a new thing”",
+   "from": "urn:ujg:podos-browser:resource-folder-flow",
+   "to": "urn:ujg:podos-browser:resource-new-flow"
+  },
+  {
+   "@id": "urn:ujg:podos-browser:resource-t16",
+   "@type": "Transition",
+   "label": "Thing created: it is opened",
+   "from": "urn:ujg:podos-browser:resource-new-flow",
+   "to": "urn:ujg:podos-browser:resource-loading",
+   "tags": [
+    "outcome"
+   ]
+  },
+  {
+   "@id": "urn:ujg:podos-browser:resource-t17",
+   "@type": "Transition",
+   "label": "Dialog closed",
+   "from": "urn:ujg:podos-browser:resource-new-flow",
+   "to": "urn:ujg:podos-browser:resource-data-flow",
+   "tags": [
+    "cancel"
+   ]
+  },
+  {
+   "@id": "urn:ujg:podos-browser:resource-t18",
+   "@type": "Transition",
+   "label": "Share button in the header",
+   "from": "urn:ujg:podos-browser:resource-folder-flow",
+   "to": "urn:ujg:podos-browser:resource-share"
+  },
+  {
+   "@id": "urn:ujg:podos-browser:resource-t19",
+   "@type": "Transition",
+   "label": "Share button in the header",
+   "from": "urn:ujg:podos-browser:resource-data-flow",
+   "to": "urn:ujg:podos-browser:resource-share"
+  },
+  {
+   "@id": "urn:ujg:podos-browser:resource-t20",
+   "@type": "Transition",
+   "label": "“Copy URI”, or another app opens in a new tab",
+   "from": "urn:ujg:podos-browser:resource-share",
+   "to": "urn:ujg:podos-browser:resource-data-flow"
+  },
+  {
+   "@id": "urn:ujg:podos-browser:resource-t21",
+   "@type": "Transition",
+   "label": "Header",
+   "from": "urn:ujg:podos-browser:resource-folder-flow",
+   "to": "urn:ujg:podos-browser:resource-leave-exit",
+   "tags": [
+    "back"
+   ]
+  },
+  {
+   "@id": "urn:ujg:podos-browser:resource-t22",
+   "@type": "Transition",
+   "label": "Header",
+   "from": "urn:ujg:podos-browser:resource-data-flow",
+   "to": "urn:ujg:podos-browser:resource-leave-exit",
+   "tags": [
+    "back"
+   ]
+  },
+  {
+   "@id": "urn:ujg:podos-browser:resource-t23",
+   "@type": "Transition",
+   "label": "Header",
+   "from": "urn:ujg:podos-browser:resource-doc-flow",
+   "to": "urn:ujg:podos-browser:resource-leave-exit",
+   "tags": [
+    "back"
+   ]
+  },
+  {
+   "@id": "urn:ujg:podos-browser:resource-journey",
+   "@type": "Journey",
+   "label": "Look at a resource",
+   "defaultEntryRef": "urn:ujg:podos-browser:resource-address-entry",
+   "entryRefs": [
+    "urn:ujg:podos-browser:resource-address-entry"
+   ],
+   "stateRefs": [
+    "urn:ujg:podos-browser:resource-loading",
+    "urn:ujg:podos-browser:resource-error",
+    "urn:ujg:podos-browser:resource-share",
+    "urn:ujg:podos-browser:resource-folder-flow",
+    "urn:ujg:podos-browser:resource-data-flow",
+    "urn:ujg:podos-browser:resource-doc-flow",
+    "urn:ujg:podos-browser:resource-attach-flow",
+    "urn:ujg:podos-browser:resource-new-flow"
+   ],
+   "transitionRefs": [
+    "urn:ujg:podos-browser:resource-t1",
+    "urn:ujg:podos-browser:resource-t2",
+    "urn:ujg:podos-browser:resource-t3",
+    "urn:ujg:podos-browser:resource-t4",
+    "urn:ujg:podos-browser:resource-t5",
+    "urn:ujg:podos-browser:resource-t6",
+    "urn:ujg:podos-browser:resource-t7",
+    "urn:ujg:podos-browser:resource-t8",
+    "urn:ujg:podos-browser:resource-t9",
+    "urn:ujg:podos-browser:resource-t10",
+    "urn:ujg:podos-browser:resource-t11",
+    "urn:ujg:podos-browser:resource-t12",
+    "urn:ujg:podos-browser:resource-t13",
+    "urn:ujg:podos-browser:resource-t14",
+    "urn:ujg:podos-browser:resource-t15",
+    "urn:ujg:podos-browser:resource-t16",
+    "urn:ujg:podos-browser:resource-t17",
+    "urn:ujg:podos-browser:resource-t18",
+    "urn:ujg:podos-browser:resource-t19",
+    "urn:ujg:podos-browser:resource-t20",
+    "urn:ujg:podos-browser:resource-t21",
+    "urn:ujg:podos-browser:resource-t22",
+    "urn:ujg:podos-browser:resource-t23"
+   ],
+   "exitRefs": [
+    "urn:ujg:podos-browser:resource-leave-exit"
+   ]
+  },
+  {
+   "@id": "urn:ujg:podos-browser:folder-open-entry",
+   "@type": "JourneyEntry",
+   "label": "Folder opened",
+   "stateRef": "urn:ujg:podos-browser:folder-list"
+  },
+  {
+   "@id": "urn:ujg:podos-browser:folder-list",
+   "@type": "State",
+   "label": "Files and folders by name, “Create new file”, “Create new folder”; beside them the folder’s own data. No upload, rename, move or delete"
+  },
+  {
+   "@id": "urn:ujg:podos-browser:folder-empty",
+   "@type": "State",
+   "label": "“The container is empty”"
+  },
+  {
+   "@id": "urn:ujg:podos-browser:folder-name",
+   "@type": "State",
+   "label": "Field “Enter file name” or “Enter folder name” at the top of the list"
+  },
+  {
+   "@id": "urn:ujg:podos-browser:folder-failed",
+   "@type": "State",
+   "label": "Message “The file could not be created” or “The folder could not be created” with the status",
+   "tags": [
+    "error"
+   ]
+  },
+  {
+   "@id": "urn:ujg:podos-browser:folder-open-exit",
+   "@type": "JourneyExit",
+   "label": "Something else opened"
+  },
+  {
+   "@id": "urn:ujg:podos-browser:folder-t1",
+   "@type": "Transition",
+   "label": "Click a file or folder",
+   "from": "urn:ujg:podos-browser:folder-list",
+   "to": "urn:ujg:podos-browser:folder-open-exit",
+   "tags": [
+    "primary"
+   ]
+  },
+  {
+   "@id": "urn:ujg:podos-browser:folder-t2",
+   "@type": "Transition",
+   "label": "“Create new file” or “Create new folder”; both are also shown to people without write access",
+   "from": "urn:ujg:podos-browser:folder-list",
+   "to": "urn:ujg:podos-browser:folder-name"
+  },
+  {
+   "@id": "urn:ujg:podos-browser:folder-t3",
+   "@type": "Transition",
+   "label": "“Create new file” or “Create new folder”",
+   "from": "urn:ujg:podos-browser:folder-empty",
+   "to": "urn:ujg:podos-browser:folder-name"
+  },
+  {
+   "@id": "urn:ujg:podos-browser:folder-t4",
+   "@type": "Transition",
+   "label": "Nothing in the folder",
+   "from": "urn:ujg:podos-browser:folder-list",
+   "to": "urn:ujg:podos-browser:folder-empty"
+  },
+  {
+   "@id": "urn:ujg:podos-browser:folder-t5",
+   "@type": "Transition",
+   "label": "Header",
+   "from": "urn:ujg:podos-browser:folder-empty",
+   "to": "urn:ujg:podos-browser:folder-open-exit",
+   "tags": [
+    "back"
+   ]
+  },
+  {
+   "@id": "urn:ujg:podos-browser:folder-t6",
+   "@type": "Transition",
+   "label": "Enter: an empty file, its type guessed from the ending, Turtle without one (PUT with If-None-Match: *); it is opened",
+   "from": "urn:ujg:podos-browser:folder-name",
+   "to": "urn:ujg:podos-browser:folder-open-exit",
+   "tags": [
+    "pod-write",
+    "outcome"
+   ]
+  },
+  {
+   "@id": "urn:ujg:podos-browser:folder-t7",
+   "@type": "Transition",
+   "label": "Enter: a new folder (PUT); it is opened",
+   "from": "urn:ujg:podos-browser:folder-name",
+   "to": "urn:ujg:podos-browser:folder-open-exit",
+   "tags": [
+    "pod-write",
+    "outcome"
+   ]
+  },
+  {
+   "@id": "urn:ujg:podos-browser:folder-t8",
+   "@type": "Transition",
+   "label": "File name in use, or no write access",
+   "from": "urn:ujg:podos-browser:folder-name",
+   "to": "urn:ujg:podos-browser:folder-failed",
+   "tags": [
+    "error"
+   ]
+  },
+  {
+   "@id": "urn:ujg:podos-browser:folder-t9",
+   "@type": "Transition",
+   "label": "The field stays: try another name",
+   "from": "urn:ujg:podos-browser:folder-failed",
+   "to": "urn:ujg:podos-browser:folder-name"
+  },
+  {
+   "@id": "urn:ujg:podos-browser:folder-t10",
+   "@type": "Transition",
+   "label": "Escape",
+   "from": "urn:ujg:podos-browser:folder-name",
+   "to": "urn:ujg:podos-browser:folder-list",
+   "tags": [
+    "cancel"
+   ]
+  },
+  {
+   "@id": "urn:ujg:podos-browser:folder-journey",
+   "@type": "Journey",
+   "label": "Folder (tab “Content”)",
+   "defaultEntryRef": "urn:ujg:podos-browser:folder-open-entry",
+   "entryRefs": [
+    "urn:ujg:podos-browser:folder-open-entry"
+   ],
+   "stateRefs": [
+    "urn:ujg:podos-browser:folder-list",
+    "urn:ujg:podos-browser:folder-empty",
+    "urn:ujg:podos-browser:folder-name",
+    "urn:ujg:podos-browser:folder-failed"
+   ],
+   "transitionRefs": [
+    "urn:ujg:podos-browser:folder-t1",
+    "urn:ujg:podos-browser:folder-t2",
+    "urn:ujg:podos-browser:folder-t3",
+    "urn:ujg:podos-browser:folder-t4",
+    "urn:ujg:podos-browser:folder-t5",
+    "urn:ujg:podos-browser:folder-t6",
+    "urn:ujg:podos-browser:folder-t7",
+    "urn:ujg:podos-browser:folder-t8",
+    "urn:ujg:podos-browser:folder-t9",
+    "urn:ujg:podos-browser:folder-t10"
+   ],
+   "exitRefs": [
+    "urn:ujg:podos-browser:folder-open-exit"
+   ]
+  },
+  {
+   "@id": "urn:ujg:podos-browser:data-open-entry",
+   "@type": "JourneyEntry",
+   "label": "Data opened",
+   "stateRef": "urn:ujg:podos-browser:data-data"
+  },
+  {
+   "@id": "urn:ujg:podos-browser:data-data",
+   "@type": "State",
+   "label": "Picture, name, types, description, values, relations and what links here; with write access every value can be edited in place"
+  },
+  {
+   "@id": "urn:ujg:podos-browser:data-things",
+   "@type": "State",
+   "label": "Tab “Things”: the things described in the document"
+  },
+  {
+   "@id": "urn:ujg:podos-browser:data-typing",
+   "@type": "State",
+   "label": "A value is being changed; it is saved by itself one second after the last key"
+  },
+  {
+   "@id": "urn:ujg:podos-browser:data-saved",
+   "@type": "State",
+   "label": "Tick next to the value"
+  },
+  {
+   "@id": "urn:ujg:podos-browser:data-failed",
+   "@type": "State",
+   "label": "Error mark at the value and a message with the server’s text; the typed text stays",
+   "tags": [
+    "error"
+   ]
+  },
+  {
+   "@id": "urn:ujg:podos-browser:data-add",
+   "@type": "State",
+   "label": "“Add literal” or “Add relation”: property from known terms or as an address, then the value"
+  },
+  {
+   "@id": "urn:ujg:podos-browser:data-picture",
+   "@type": "State",
+   "label": "“Upload picture”: choose a file, camera or drop; then “Upload 1 file”"
+  },
+  {
+   "@id": "urn:ujg:podos-browser:data-findable",
+   "@type": "State",
+   "label": "“Make this findable” done: the thing is in the private label index and can be searched"
+  },
+  {
+   "@id": "urn:ujg:podos-browser:data-lost",
+   "@type": "State",
+   "label": "A value added just before, then the thing’s only older value changed: it is never saved and no message appears, until the page is loaded again",
+   "tags": [
+    "error"
+   ]
+  },
+  {
+   "@id": "urn:ujg:podos-browser:data-leave-exit",
+   "@type": "JourneyExit",
+   "label": "Link or another tab"
+  },
+  {
+   "@id": "urn:ujg:podos-browser:data-t1",
+   "@type": "Transition",
+   "label": "Click a link or another tab",
+   "from": "urn:ujg:podos-browser:data-data",
+   "to": "urn:ujg:podos-browser:data-leave-exit",
+   "tags": [
+    "primary"
+   ]
+  },
+  {
+   "@id": "urn:ujg:podos-browser:data-t2",
+   "@type": "Transition",
+   "label": "Click a thing",
+   "from": "urn:ujg:podos-browser:data-things",
+   "to": "urn:ujg:podos-browser:data-leave-exit",
+   "tags": [
+    "primary"
+   ]
+  },
+  {
+   "@id": "urn:ujg:podos-browser:data-t3",
+   "@type": "Transition",
+   "label": "Tab “Things” (documents)",
+   "from": "urn:ujg:podos-browser:data-data",
+   "to": "urn:ujg:podos-browser:data-things"
+  },
+  {
+   "@id": "urn:ujg:podos-browser:data-t4",
+   "@type": "Transition",
+   "label": "Tab “Data”",
+   "from": "urn:ujg:podos-browser:data-things",
+   "to": "urn:ujg:podos-browser:data-data"
+  },
+  {
+   "@id": "urn:ujg:podos-browser:data-t5",
+   "@type": "Transition",
+   "label": "Click a value and type (with write access)",
+   "from": "urn:ujg:podos-browser:data-data",
+   "to": "urn:ujg:podos-browser:data-typing"
+  },
+  {
+   "@id": "urn:ujg:podos-browser:data-t6",
+   "@type": "Transition",
+   "label": "One second’s pause: change sent (PATCH)",
+   "from": "urn:ujg:podos-browser:data-typing",
+   "to": "urn:ujg:podos-browser:data-saved",
+   "tags": [
+    "pod-write",
+    "outcome"
+   ]
+  },
+  {
+   "@id": "urn:ujg:podos-browser:data-t7",
+   "@type": "Transition",
+   "label": "Server refuses",
+   "from": "urn:ujg:podos-browser:data-typing",
+   "to": "urn:ujg:podos-browser:data-failed",
+   "tags": [
+    "error"
+   ]
+  },
+  {
+   "@id": "urn:ujg:podos-browser:data-t8",
+   "@type": "Transition",
+   "label": "Type again",
+   "from": "urn:ujg:podos-browser:data-failed",
+   "to": "urn:ujg:podos-browser:data-typing"
+  },
+  {
+   "@id": "urn:ujg:podos-browser:data-t9",
+   "@type": "Transition",
+   "label": "Right after “Add literal” (error in the app)",
+   "from": "urn:ujg:podos-browser:data-typing",
+   "to": "urn:ujg:podos-browser:data-lost",
+   "tags": [
+    "error"
+   ]
+  },
+  {
+   "@id": "urn:ujg:podos-browser:data-t10",
+   "@type": "Transition",
+   "label": "Reload the page: the old value is back",
+   "from": "urn:ujg:podos-browser:data-lost",
+   "to": "urn:ujg:podos-browser:data-data"
+  },
+  {
+   "@id": "urn:ujg:podos-browser:data-t11",
+   "@type": "Transition",
+   "label": "Go on",
+   "from": "urn:ujg:podos-browser:data-saved",
+   "to": "urn:ujg:podos-browser:data-data"
+  },
+  {
+   "@id": "urn:ujg:podos-browser:data-t12",
+   "@type": "Transition",
+   "label": "“Add literal” or “Add relation” (with write access)",
+   "from": "urn:ujg:podos-browser:data-data",
+   "to": "urn:ujg:podos-browser:data-add"
+  },
+  {
+   "@id": "urn:ujg:podos-browser:data-t13",
+   "@type": "Transition",
+   "label": "Value typed and field left: saved at once (PATCH)",
+   "from": "urn:ujg:podos-browser:data-add",
+   "to": "urn:ujg:podos-browser:data-data",
+   "tags": [
+    "pod-write",
+    "outcome"
+   ]
+  },
+  {
+   "@id": "urn:ujg:podos-browser:data-t14",
+   "@type": "Transition",
+   "label": "Leave it empty",
+   "from": "urn:ujg:podos-browser:data-add",
+   "to": "urn:ujg:podos-browser:data-data",
+   "tags": [
+    "cancel"
+   ]
+  },
+  {
+   "@id": "urn:ujg:podos-browser:data-t15",
+   "@type": "Transition",
+   "label": "“Upload picture”",
+   "from": "urn:ujg:podos-browser:data-data",
+   "to": "urn:ujg:podos-browser:data-picture"
+  },
+  {
+   "@id": "urn:ujg:podos-browser:data-t16",
+   "@type": "Transition",
+   "label": "Uploaded into the same folder and linked; “Close upload”",
+   "from": "urn:ujg:podos-browser:data-picture",
+   "to": "urn:ujg:podos-browser:data-data",
+   "tags": [
+    "pod-write"
+   ]
+  },
+  {
+   "@id": "urn:ujg:podos-browser:data-t17",
+   "@type": "Transition",
+   "label": "“Close upload” without a file",
+   "from": "urn:ujg:podos-browser:data-picture",
+   "to": "urn:ujg:podos-browser:data-data",
+   "tags": [
+    "cancel"
+   ]
+  },
+  {
+   "@id": "urn:ujg:podos-browser:data-t18",
+   "@type": "Transition",
+   "label": "Button in the header: name and address written to the private label index; without one, it is created next to the preferences or profile document",
+   "from": "urn:ujg:podos-browser:data-data",
+   "to": "urn:ujg:podos-browser:data-findable",
+   "tags": [
+    "pod-write"
+   ]
+  },
+  {
+   "@id": "urn:ujg:podos-browser:data-t19",
+   "@type": "Transition",
+   "label": "Go on; it can’t be taken out again in the app",
+   "from": "urn:ujg:podos-browser:data-findable",
+   "to": "urn:ujg:podos-browser:data-data"
+  },
+  {
+   "@id": "urn:ujg:podos-browser:data-journey",
+   "@type": "Journey",
+   "label": "Data of a thing (tabs “Data” and “Things”)",
+   "defaultEntryRef": "urn:ujg:podos-browser:data-open-entry",
+   "entryRefs": [
+    "urn:ujg:podos-browser:data-open-entry"
+   ],
+   "stateRefs": [
+    "urn:ujg:podos-browser:data-data",
+    "urn:ujg:podos-browser:data-things",
+    "urn:ujg:podos-browser:data-typing",
+    "urn:ujg:podos-browser:data-saved",
+    "urn:ujg:podos-browser:data-failed",
+    "urn:ujg:podos-browser:data-add",
+    "urn:ujg:podos-browser:data-picture",
+    "urn:ujg:podos-browser:data-findable",
+    "urn:ujg:podos-browser:data-lost"
+   ],
+   "transitionRefs": [
+    "urn:ujg:podos-browser:data-t1",
+    "urn:ujg:podos-browser:data-t2",
+    "urn:ujg:podos-browser:data-t3",
+    "urn:ujg:podos-browser:data-t4",
+    "urn:ujg:podos-browser:data-t5",
+    "urn:ujg:podos-browser:data-t6",
+    "urn:ujg:podos-browser:data-t7",
+    "urn:ujg:podos-browser:data-t8",
+    "urn:ujg:podos-browser:data-t9",
+    "urn:ujg:podos-browser:data-t10",
+    "urn:ujg:podos-browser:data-t11",
+    "urn:ujg:podos-browser:data-t12",
+    "urn:ujg:podos-browser:data-t13",
+    "urn:ujg:podos-browser:data-t14",
+    "urn:ujg:podos-browser:data-t15",
+    "urn:ujg:podos-browser:data-t16",
+    "urn:ujg:podos-browser:data-t17",
+    "urn:ujg:podos-browser:data-t18",
+    "urn:ujg:podos-browser:data-t19"
+   ],
+   "exitRefs": [
+    "urn:ujg:podos-browser:data-leave-exit"
+   ]
+  },
+  {
+   "@id": "urn:ujg:podos-browser:doc-open-entry",
+   "@type": "JourneyEntry",
+   "label": "Document opened",
+   "stateRef": "urn:ujg:podos-browser:doc-view"
+  },
+  {
+   "@id": "urn:ujg:podos-browser:doc-view",
+   "@type": "State",
+   "label": "Tab “Doc”: Markdown as formatted text; PDF, text and others in a frame"
+  },
+  {
+   "@id": "urn:ujg:podos-browser:doc-pic",
+   "@type": "State",
+   "label": "Tab “Pic”: the picture and its data"
+  },
+  {
+   "@id": "urn:ujg:podos-browser:doc-edit",
+   "@type": "State",
+   "label": "Markdown, “Edit”: formatted text can be changed, @ mentions a thing; saved by itself after one second (“pending changes”, “saving changes”, “all saved”)"
+  },
+  {
+   "@id": "urn:ujg:podos-browser:doc-edit-failed",
+   "@type": "State",
+   "label": "“saving failed” and an error message; the text stays on the page",
+   "tags": [
+    "error"
+   ]
+  },
+  {
+   "@id": "urn:ujg:podos-browser:doc-source",
+   "@type": "State",
+   "label": "Tab “Src”: source of Markdown, HTML and data documents in a code editor, with “Save” if the person may write"
+  },
+  {
+   "@id": "urn:ujg:podos-browser:doc-pending",
+   "@type": "State",
+   "label": "“pending changes”"
+  },
+  {
+   "@id": "urn:ujg:podos-browser:doc-source-failed",
+   "@type": "State",
+   "label": "“saving failed” and a message with the status; the text stays",
+   "tags": [
+    "error"
+   ]
+  },
+  {
+   "@id": "urn:ujg:podos-browser:doc-broken",
+   "@type": "State",
+   "label": "Opened again after a typo was saved: “⚠ Sorry, something went wrong” and no tabs, so it can’t be repaired here",
+   "tags": [
+    "error"
+   ]
+  },
+  {
+   "@id": "urn:ujg:podos-browser:doc-leave",
+   "@type": "State",
+   "label": "Question: “There are unsaved changes that will be lost, if you proceed.”"
+  },
+  {
+   "@id": "urn:ujg:podos-browser:doc-acl",
+   "@type": "State",
+   "label": "An access control list opened by its address: things and source like any other document; the only way to rights here, and only for people who can write WAC by hand"
+  },
+  {
+   "@id": "urn:ujg:podos-browser:doc-done-exit",
+   "@type": "JourneyExit",
+   "label": "Another tab or resource"
+  },
+  {
+   "@id": "urn:ujg:podos-browser:doc-t1",
+   "@type": "Transition",
+   "label": "“Edit” (Markdown, with write access); the file may already be rewritten before anything is typed",
+   "from": "urn:ujg:podos-browser:doc-view",
+   "to": "urn:ujg:podos-browser:doc-edit"
+  },
+  {
+   "@id": "urn:ujg:podos-browser:doc-t2",
+   "@type": "Transition",
+   "label": "Type: the whole file is rewritten from the editor’s own Markdown, without a check for changes made elsewhere",
+   "from": "urn:ujg:podos-browser:doc-edit",
+   "to": "urn:ujg:podos-browser:doc-edit",
+   "tags": [
+    "pod-write",
+    "outcome"
+   ]
+  },
+  {
+   "@id": "urn:ujg:podos-browser:doc-t3",
+   "@type": "Transition",
+   "label": "Server refuses",
+   "from": "urn:ujg:podos-browser:doc-edit",
+   "to": "urn:ujg:podos-browser:doc-edit-failed",
+   "tags": [
+    "error"
+   ]
+  },
+  {
+   "@id": "urn:ujg:podos-browser:doc-t4",
+   "@type": "Transition",
+   "label": "Type on: saved again",
+   "from": "urn:ujg:podos-browser:doc-edit-failed",
+   "to": "urn:ujg:podos-browser:doc-edit"
+  },
+  {
+   "@id": "urn:ujg:podos-browser:doc-t5",
+   "@type": "Transition",
+   "label": "“View”",
+   "from": "urn:ujg:podos-browser:doc-edit",
+   "to": "urn:ujg:podos-browser:doc-view",
+   "tags": [
+    "back"
+   ]
+  },
+  {
+   "@id": "urn:ujg:podos-browser:doc-t6",
+   "@type": "Transition",
+   "label": "Tab “Src”",
+   "from": "urn:ujg:podos-browser:doc-view",
+   "to": "urn:ujg:podos-browser:doc-source"
+  },
+  {
+   "@id": "urn:ujg:podos-browser:doc-t7",
+   "@type": "Transition",
+   "label": "Type",
+   "from": "urn:ujg:podos-browser:doc-source",
+   "to": "urn:ujg:podos-browser:doc-pending"
+  },
+  {
+   "@id": "urn:ujg:podos-browser:doc-t8",
+   "@type": "Transition",
+   "label": "“Save”: “all saved” (PUT without a check for changes made elsewhere)",
+   "from": "urn:ujg:podos-browser:doc-pending",
+   "to": "urn:ujg:podos-browser:doc-source",
+   "tags": [
+    "pod-write",
+    "outcome"
+   ]
+  },
+  {
+   "@id": "urn:ujg:podos-browser:doc-t9",
+   "@type": "Transition",
+   "label": "Server refuses or fails",
+   "from": "urn:ujg:podos-browser:doc-pending",
+   "to": "urn:ujg:podos-browser:doc-source-failed",
+   "tags": [
+    "error"
+   ]
+  },
+  {
+   "@id": "urn:ujg:podos-browser:doc-t10",
+   "@type": "Transition",
+   "label": "“Save” with a typo that the server accepts: “all saved”",
+   "from": "urn:ujg:podos-browser:doc-pending",
+   "to": "urn:ujg:podos-browser:doc-broken",
+   "tags": [
+    "error",
+    "pod-write"
+   ]
+  },
+  {
+   "@id": "urn:ujg:podos-browser:doc-t11",
+   "@type": "Transition",
+   "label": "Header",
+   "from": "urn:ujg:podos-browser:doc-broken",
+   "to": "urn:ujg:podos-browser:doc-done-exit",
+   "tags": [
+    "back"
+   ]
+  },
+  {
+   "@id": "urn:ujg:podos-browser:doc-t12",
+   "@type": "Transition",
+   "label": "Correct it",
+   "from": "urn:ujg:podos-browser:doc-source-failed",
+   "to": "urn:ujg:podos-browser:doc-pending"
+  },
+  {
+   "@id": "urn:ujg:podos-browser:doc-t13",
+   "@type": "Transition",
+   "label": "Click another tab, link or “Logout”",
+   "from": "urn:ujg:podos-browser:doc-pending",
+   "to": "urn:ujg:podos-browser:doc-leave"
+  },
+  {
+   "@id": "urn:ujg:podos-browser:doc-t14",
+   "@type": "Transition",
+   "label": "“Cancel”",
+   "from": "urn:ujg:podos-browser:doc-leave",
+   "to": "urn:ujg:podos-browser:doc-pending",
+   "tags": [
+    "cancel"
+   ]
+  },
+  {
+   "@id": "urn:ujg:podos-browser:doc-t15",
+   "@type": "Transition",
+   "label": "“OK”: changes lost",
+   "from": "urn:ujg:podos-browser:doc-leave",
+   "to": "urn:ujg:podos-browser:doc-done-exit"
+  },
+  {
+   "@id": "urn:ujg:podos-browser:doc-t16",
+   "@type": "Transition",
+   "label": "Tab “Doc”",
+   "from": "urn:ujg:podos-browser:doc-source",
+   "to": "urn:ujg:podos-browser:doc-view",
+   "tags": [
+    "back"
+   ]
+  },
+  {
+   "@id": "urn:ujg:podos-browser:doc-t17",
+   "@type": "Transition",
+   "label": "The address typed is that of an .acl document",
+   "from": "urn:ujg:podos-browser:doc-source",
+   "to": "urn:ujg:podos-browser:doc-acl"
+  },
+  {
+   "@id": "urn:ujg:podos-browser:doc-t18",
+   "@type": "Transition",
+   "label": "Change a rule in the source",
+   "from": "urn:ujg:podos-browser:doc-acl",
+   "to": "urn:ujg:podos-browser:doc-pending"
+  },
+  {
+   "@id": "urn:ujg:podos-browser:doc-t19",
+   "@type": "Transition",
+   "label": "The file is a picture",
+   "from": "urn:ujg:podos-browser:doc-view",
+   "to": "urn:ujg:podos-browser:doc-pic"
+  },
+  {
+   "@id": "urn:ujg:podos-browser:doc-t20",
+   "@type": "Transition",
+   "label": "Another tab or the header",
+   "from": "urn:ujg:podos-browser:doc-pic",
+   "to": "urn:ujg:podos-browser:doc-done-exit",
+   "tags": [
+    "back"
+   ]
+  },
+  {
+   "@id": "urn:ujg:podos-browser:doc-t21",
+   "@type": "Transition",
+   "label": "Another tab or the header",
+   "from": "urn:ujg:podos-browser:doc-view",
+   "to": "urn:ujg:podos-browser:doc-done-exit",
+   "tags": [
+    "primary"
+   ]
+  },
+  {
+   "@id": "urn:ujg:podos-browser:doc-journey",
+   "@type": "Journey",
+   "label": "Document or picture (tabs “Doc”, “Src”, “Pic”)",
+   "defaultEntryRef": "urn:ujg:podos-browser:doc-open-entry",
+   "entryRefs": [
+    "urn:ujg:podos-browser:doc-open-entry"
+   ],
+   "stateRefs": [
+    "urn:ujg:podos-browser:doc-view",
+    "urn:ujg:podos-browser:doc-pic",
+    "urn:ujg:podos-browser:doc-edit",
+    "urn:ujg:podos-browser:doc-edit-failed",
+    "urn:ujg:podos-browser:doc-source",
+    "urn:ujg:podos-browser:doc-pending",
+    "urn:ujg:podos-browser:doc-source-failed",
+    "urn:ujg:podos-browser:doc-broken",
+    "urn:ujg:podos-browser:doc-leave",
+    "urn:ujg:podos-browser:doc-acl"
+   ],
+   "transitionRefs": [
+    "urn:ujg:podos-browser:doc-t1",
+    "urn:ujg:podos-browser:doc-t2",
+    "urn:ujg:podos-browser:doc-t3",
+    "urn:ujg:podos-browser:doc-t4",
+    "urn:ujg:podos-browser:doc-t5",
+    "urn:ujg:podos-browser:doc-t6",
+    "urn:ujg:podos-browser:doc-t7",
+    "urn:ujg:podos-browser:doc-t8",
+    "urn:ujg:podos-browser:doc-t9",
+    "urn:ujg:podos-browser:doc-t10",
+    "urn:ujg:podos-browser:doc-t11",
+    "urn:ujg:podos-browser:doc-t12",
+    "urn:ujg:podos-browser:doc-t13",
+    "urn:ujg:podos-browser:doc-t14",
+    "urn:ujg:podos-browser:doc-t15",
+    "urn:ujg:podos-browser:doc-t16",
+    "urn:ujg:podos-browser:doc-t17",
+    "urn:ujg:podos-browser:doc-t18",
+    "urn:ujg:podos-browser:doc-t19",
+    "urn:ujg:podos-browser:doc-t20",
+    "urn:ujg:podos-browser:doc-t21"
+   ],
+   "exitRefs": [
+    "urn:ujg:podos-browser:doc-done-exit"
+   ]
+  },
+  {
+   "@id": "urn:ujg:podos-browser:attach-open-entry",
+   "@type": "JourneyEntry",
+   "label": "Tab “Attach”",
+   "stateRef": "urn:ujg:podos-browser:attach-list"
+  },
+  {
+   "@id": "urn:ujg:podos-browser:attach-list",
+   "@type": "State",
+   "label": "“Attachments”: linked files or “No attachments found.”; below them, with write access, an upload area for files of any type"
+  },
+  {
+   "@id": "urn:ujg:podos-browser:attach-chosen",
+   "@type": "State",
+   "label": "Files chosen, “Upload 1 file”"
+  },
+  {
+   "@id": "urn:ujg:podos-browser:attach-done",
+   "@type": "State",
+   "label": "File is in the folder of the document and linked from the thing"
+  },
+  {
+   "@id": "urn:ujg:podos-browser:attach-failed",
+   "@type": "State",
+   "label": "Upload error on the file, for example a name in use",
+   "tags": [
+    "error"
+   ]
+  },
+  {
+   "@id": "urn:ujg:podos-browser:attach-back-exit",
+   "@type": "JourneyExit",
+   "label": "Another tab"
+  },
+  {
+   "@id": "urn:ujg:podos-browser:attach-t1",
+   "@type": "Transition",
+   "label": "Drop files or “browse files”",
+   "from": "urn:ujg:podos-browser:attach-list",
+   "to": "urn:ujg:podos-browser:attach-chosen"
+  },
+  {
+   "@id": "urn:ujg:podos-browser:attach-t2",
+   "@type": "Transition",
+   "label": "“Upload 1 file”: file sent (PUT with If-None-Match: *), then linked",
+   "from": "urn:ujg:podos-browser:attach-chosen",
+   "to": "urn:ujg:podos-browser:attach-done",
+   "tags": [
+    "pod-write",
+    "outcome"
+   ]
+  },
+  {
+   "@id": "urn:ujg:podos-browser:attach-t3",
+   "@type": "Transition",
+   "label": "Name in use or no access: nothing is overwritten",
+   "from": "urn:ujg:podos-browser:attach-chosen",
+   "to": "urn:ujg:podos-browser:attach-failed",
+   "tags": [
+    "error"
+   ]
+  },
+  {
+   "@id": "urn:ujg:podos-browser:attach-t4",
+   "@type": "Transition",
+   "label": "Try again or remove the file",
+   "from": "urn:ujg:podos-browser:attach-failed",
+   "to": "urn:ujg:podos-browser:attach-chosen"
+  },
+  {
+   "@id": "urn:ujg:podos-browser:attach-t5",
+   "@type": "Transition",
+   "label": "The new file is in the list",
+   "from": "urn:ujg:podos-browser:attach-done",
+   "to": "urn:ujg:podos-browser:attach-list"
+  },
+  {
+   "@id": "urn:ujg:podos-browser:attach-t6",
+   "@type": "Transition",
+   "label": "“Cancel”",
+   "from": "urn:ujg:podos-browser:attach-chosen",
+   "to": "urn:ujg:podos-browser:attach-list",
+   "tags": [
+    "cancel"
+   ]
+  },
+  {
+   "@id": "urn:ujg:podos-browser:attach-t7",
+   "@type": "Transition",
+   "label": "Another tab",
+   "from": "urn:ujg:podos-browser:attach-list",
+   "to": "urn:ujg:podos-browser:attach-back-exit",
+   "tags": [
+    "back"
+   ]
+  },
+  {
+   "@id": "urn:ujg:podos-browser:attach-journey",
+   "@type": "Journey",
+   "label": "Attachments (tab “Attach”)",
+   "defaultEntryRef": "urn:ujg:podos-browser:attach-open-entry",
+   "entryRefs": [
+    "urn:ujg:podos-browser:attach-open-entry"
+   ],
+   "stateRefs": [
+    "urn:ujg:podos-browser:attach-list",
+    "urn:ujg:podos-browser:attach-chosen",
+    "urn:ujg:podos-browser:attach-done",
+    "urn:ujg:podos-browser:attach-failed"
+   ],
+   "transitionRefs": [
+    "urn:ujg:podos-browser:attach-t1",
+    "urn:ujg:podos-browser:attach-t2",
+    "urn:ujg:podos-browser:attach-t3",
+    "urn:ujg:podos-browser:attach-t4",
+    "urn:ujg:podos-browser:attach-t5",
+    "urn:ujg:podos-browser:attach-t6",
+    "urn:ujg:podos-browser:attach-t7"
+   ],
+   "exitRefs": [
+    "urn:ujg:podos-browser:attach-back-exit"
+   ]
+  },
+  {
+   "@id": "urn:ujg:podos-browser:new-open-entry",
+   "@type": "JourneyEntry",
+   "label": "⊕ “Add a new thing”",
+   "stateRef": "urn:ujg:podos-browser:new-form"
+  },
+  {
+   "@id": "urn:ujg:podos-browser:new-form",
+   "@type": "State",
+   "label": "“Add a new thing”: “Type” (optional), “Name”, and the address it will get, next to the resource that is open"
+  },
+  {
+   "@id": "urn:ujg:podos-browser:new-failed",
+   "@type": "State",
+   "label": "Error message with the server’s text",
+   "tags": [
+    "error"
+   ]
+  },
+  {
+   "@id": "urn:ujg:podos-browser:new-created-exit",
+   "@type": "JourneyExit",
+   "label": "Thing created"
+  },
+  {
+   "@id": "urn:ujg:podos-browser:new-cancel-exit",
+   "@type": "JourneyExit",
+   "label": "Closed"
+  },
+  {
+   "@id": "urn:ujg:podos-browser:new-t1",
+   "@type": "Transition",
+   "label": "“Create”: a new document with type and name (PATCH)",
+   "from": "urn:ujg:podos-browser:new-form",
+   "to": "urn:ujg:podos-browser:new-created-exit",
+   "tags": [
+    "pod-write",
+    "outcome"
+   ]
+  },
+  {
+   "@id": "urn:ujg:podos-browser:new-t2",
+   "@type": "Transition",
+   "label": "No write access or server error",
+   "from": "urn:ujg:podos-browser:new-form",
+   "to": "urn:ujg:podos-browser:new-failed",
+   "tags": [
+    "error"
+   ]
+  },
+  {
+   "@id": "urn:ujg:podos-browser:new-t3",
+   "@type": "Transition",
+   "label": "Try again",
+   "from": "urn:ujg:podos-browser:new-failed",
+   "to": "urn:ujg:podos-browser:new-form"
+  },
+  {
+   "@id": "urn:ujg:podos-browser:new-t4",
+   "@type": "Transition",
+   "label": "Close the dialog",
+   "from": "urn:ujg:podos-browser:new-form",
+   "to": "urn:ujg:podos-browser:new-cancel-exit",
+   "tags": [
+    "cancel"
+   ]
+  },
+  {
+   "@id": "urn:ujg:podos-browser:new-journey",
+   "@type": "Journey",
+   "label": "Add a new thing",
+   "defaultEntryRef": "urn:ujg:podos-browser:new-open-entry",
+   "entryRefs": [
+    "urn:ujg:podos-browser:new-open-entry"
+   ],
+   "stateRefs": [
+    "urn:ujg:podos-browser:new-form",
+    "urn:ujg:podos-browser:new-failed"
+   ],
+   "transitionRefs": [
+    "urn:ujg:podos-browser:new-t1",
+    "urn:ujg:podos-browser:new-t2",
+    "urn:ujg:podos-browser:new-t3",
+    "urn:ujg:podos-browser:new-t4"
+   ],
+   "exitRefs": [
+    "urn:ujg:podos-browser:new-created-exit",
+    "urn:ujg:podos-browser:new-cancel-exit"
+   ]
+  },
+  {
+   "@id": "urn:ujg:podos-browser:app-starting-surface",
+   "@type": "Surface",
+   "graphNodeRef": "urn:ujg:podos-browser:app-starting"
+  },
+  {
+   "@id": "urn:ujg:podos-browser:app-out-surface",
+   "@type": "Surface",
+   "graphNodeRef": "urn:ujg:podos-browser:app-out"
+  },
+  {
+   "@id": "urn:ujg:podos-browser:app-in-surface",
+   "@type": "Surface",
+   "graphNodeRef": "urn:ujg:podos-browser:app-in"
+  },
+  {
+   "@id": "urn:ujg:podos-browser:app-menu-surface",
+   "@type": "Surface",
+   "graphNodeRef": "urn:ujg:podos-browser:app-menu"
+  },
+  {
+   "@id": "urn:ujg:podos-browser:app-settings-surface",
+   "@type": "Surface",
+   "graphNodeRef": "urn:ujg:podos-browser:app-settings"
+  },
+  {
+   "@id": "urn:ujg:podos-browser:signin-dialog-surface",
+   "@type": "Surface",
+   "graphNodeRef": "urn:ujg:podos-browser:signin-dialog"
+  },
+  {
+   "@id": "urn:ujg:podos-browser:signin-provider-surface",
+   "@type": "Surface",
+   "graphNodeRef": "urn:ujg:podos-browser:signin-provider"
+  },
+  {
+   "@id": "urn:ujg:podos-browser:signin-nothing-surface",
+   "@type": "Surface",
+   "graphNodeRef": "urn:ujg:podos-browser:signin-nothing"
+  },
+  {
+   "@id": "urn:ujg:podos-browser:find-field-surface",
+   "@type": "Surface",
+   "graphNodeRef": "urn:ujg:podos-browser:find-field"
+  },
+  {
+   "@id": "urn:ujg:podos-browser:find-results-surface",
+   "@type": "Surface",
+   "graphNodeRef": "urn:ujg:podos-browser:find-results"
+  },
+  {
+   "@id": "urn:ujg:podos-browser:resource-loading-surface",
+   "@type": "Surface",
+   "graphNodeRef": "urn:ujg:podos-browser:resource-loading"
+  },
+  {
+   "@id": "urn:ujg:podos-browser:resource-error-surface",
+   "@type": "Surface",
+   "graphNodeRef": "urn:ujg:podos-browser:resource-error"
+  },
+  {
+   "@id": "urn:ujg:podos-browser:resource-share-surface",
+   "@type": "Surface",
+   "graphNodeRef": "urn:ujg:podos-browser:resource-share"
+  },
+  {
+   "@id": "urn:ujg:podos-browser:folder-list-surface",
+   "@type": "Surface",
+   "graphNodeRef": "urn:ujg:podos-browser:folder-list"
+  },
+  {
+   "@id": "urn:ujg:podos-browser:folder-empty-surface",
+   "@type": "Surface",
+   "graphNodeRef": "urn:ujg:podos-browser:folder-empty"
+  },
+  {
+   "@id": "urn:ujg:podos-browser:folder-name-surface",
+   "@type": "Surface",
+   "graphNodeRef": "urn:ujg:podos-browser:folder-name"
+  },
+  {
+   "@id": "urn:ujg:podos-browser:folder-failed-surface",
+   "@type": "Surface",
+   "graphNodeRef": "urn:ujg:podos-browser:folder-failed"
+  },
+  {
+   "@id": "urn:ujg:podos-browser:data-data-surface",
+   "@type": "Surface",
+   "graphNodeRef": "urn:ujg:podos-browser:data-data"
+  },
+  {
+   "@id": "urn:ujg:podos-browser:data-things-surface",
+   "@type": "Surface",
+   "graphNodeRef": "urn:ujg:podos-browser:data-things"
+  },
+  {
+   "@id": "urn:ujg:podos-browser:data-typing-surface",
+   "@type": "Surface",
+   "graphNodeRef": "urn:ujg:podos-browser:data-typing"
+  },
+  {
+   "@id": "urn:ujg:podos-browser:data-saved-surface",
+   "@type": "Surface",
+   "graphNodeRef": "urn:ujg:podos-browser:data-saved"
+  },
+  {
+   "@id": "urn:ujg:podos-browser:data-failed-surface",
+   "@type": "Surface",
+   "graphNodeRef": "urn:ujg:podos-browser:data-failed"
+  },
+  {
+   "@id": "urn:ujg:podos-browser:data-add-surface",
+   "@type": "Surface",
+   "graphNodeRef": "urn:ujg:podos-browser:data-add"
+  },
+  {
+   "@id": "urn:ujg:podos-browser:data-picture-surface",
+   "@type": "Surface",
+   "graphNodeRef": "urn:ujg:podos-browser:data-picture"
+  },
+  {
+   "@id": "urn:ujg:podos-browser:data-findable-surface",
+   "@type": "Surface",
+   "graphNodeRef": "urn:ujg:podos-browser:data-findable"
+  },
+  {
+   "@id": "urn:ujg:podos-browser:data-lost-surface",
+   "@type": "Surface",
+   "graphNodeRef": "urn:ujg:podos-browser:data-lost"
+  },
+  {
+   "@id": "urn:ujg:podos-browser:doc-view-surface",
+   "@type": "Surface",
+   "graphNodeRef": "urn:ujg:podos-browser:doc-view"
+  },
+  {
+   "@id": "urn:ujg:podos-browser:doc-pic-surface",
+   "@type": "Surface",
+   "graphNodeRef": "urn:ujg:podos-browser:doc-pic"
+  },
+  {
+   "@id": "urn:ujg:podos-browser:doc-edit-surface",
+   "@type": "Surface",
+   "graphNodeRef": "urn:ujg:podos-browser:doc-edit"
+  },
+  {
+   "@id": "urn:ujg:podos-browser:doc-edit-failed-surface",
+   "@type": "Surface",
+   "graphNodeRef": "urn:ujg:podos-browser:doc-edit-failed"
+  },
+  {
+   "@id": "urn:ujg:podos-browser:doc-source-surface",
+   "@type": "Surface",
+   "graphNodeRef": "urn:ujg:podos-browser:doc-source"
+  },
+  {
+   "@id": "urn:ujg:podos-browser:doc-pending-surface",
+   "@type": "Surface",
+   "graphNodeRef": "urn:ujg:podos-browser:doc-pending"
+  },
+  {
+   "@id": "urn:ujg:podos-browser:doc-source-failed-surface",
+   "@type": "Surface",
+   "graphNodeRef": "urn:ujg:podos-browser:doc-source-failed"
+  },
+  {
+   "@id": "urn:ujg:podos-browser:doc-broken-surface",
+   "@type": "Surface",
+   "graphNodeRef": "urn:ujg:podos-browser:doc-broken"
+  },
+  {
+   "@id": "urn:ujg:podos-browser:doc-leave-surface",
+   "@type": "Surface",
+   "graphNodeRef": "urn:ujg:podos-browser:doc-leave"
+  },
+  {
+   "@id": "urn:ujg:podos-browser:doc-acl-surface",
+   "@type": "Surface",
+   "graphNodeRef": "urn:ujg:podos-browser:doc-acl"
+  },
+  {
+   "@id": "urn:ujg:podos-browser:attach-list-surface",
+   "@type": "Surface",
+   "graphNodeRef": "urn:ujg:podos-browser:attach-list"
+  },
+  {
+   "@id": "urn:ujg:podos-browser:attach-chosen-surface",
+   "@type": "Surface",
+   "graphNodeRef": "urn:ujg:podos-browser:attach-chosen"
+  },
+  {
+   "@id": "urn:ujg:podos-browser:attach-done-surface",
+   "@type": "Surface",
+   "graphNodeRef": "urn:ujg:podos-browser:attach-done"
+  },
+  {
+   "@id": "urn:ujg:podos-browser:attach-failed-surface",
+   "@type": "Surface",
+   "graphNodeRef": "urn:ujg:podos-browser:attach-failed"
+  },
+  {
+   "@id": "urn:ujg:podos-browser:new-form-surface",
+   "@type": "Surface",
+   "graphNodeRef": "urn:ujg:podos-browser:new-form"
+  },
+  {
+   "@id": "urn:ujg:podos-browser:new-failed-surface",
+   "@type": "Surface",
+   "graphNodeRef": "urn:ujg:podos-browser:new-failed"
+  }
+ ]
+}

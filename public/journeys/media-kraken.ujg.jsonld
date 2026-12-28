@@ -1,0 +1,2471 @@
+{
+ "@context": [
+  "https://ujg.specs.openuji.org/ed/ns/core.context.jsonld",
+  "https://ujg.specs.openuji.org/ed/ns/graph.context.jsonld",
+  "https://ujg.specs.openuji.org/ed/ns/surface.context.jsonld",
+  "https://solid-app-gallery.mpeters.dev/journeys/ujg-ref-keys.context.jsonld"
+ ],
+ "@id": "urn:ujg:media-kraken",
+ "@type": "UJGDocument",
+ "nodes": [
+  {
+   "@id": "urn:ujg:media-kraken:web",
+   "@type": "Touchpoint",
+   "label": "Media Kraken (web app, noeldemartin.github.io)",
+   "journeyRefs": [
+    "urn:ujg:media-kraken:app-journey",
+    "urn:ujg:media-kraken:signin-journey",
+    "urn:ujg:media-kraken:import-journey",
+    "urn:ujg:media-kraken:search-journey",
+    "urn:ujg:media-kraken:collection-journey",
+    "urn:ujg:media-kraken:film-journey",
+    "urn:ujg:media-kraken:settings-journey",
+    "urn:ujg:media-kraken:trouble-journey",
+    "urn:ujg:media-kraken:viewer-journey"
+   ]
+  },
+  {
+   "@id": "urn:ujg:media-kraken:idp",
+   "@type": "Touchpoint",
+   "label": "Solid identity provider",
+   "journeyRefs": [
+    "urn:ujg:media-kraken:signin-journey",
+    "urn:ujg:media-kraken:provider-journey"
+   ]
+  },
+  {
+   "@id": "urn:ujg:media-kraken:pod",
+   "@type": "Touchpoint",
+   "label": "Solid pod (film folder, type index) or browser storage",
+   "journeyRefs": [
+    "urn:ujg:media-kraken:signin-journey",
+    "urn:ujg:media-kraken:import-journey",
+    "urn:ujg:media-kraken:search-journey",
+    "urn:ujg:media-kraken:collection-journey",
+    "urn:ujg:media-kraken:film-journey",
+    "urn:ujg:media-kraken:trouble-journey",
+    "urn:ujg:media-kraken:viewer-journey"
+   ]
+  },
+  {
+   "@id": "urn:ujg:media-kraken:tmdb",
+   "@type": "Touchpoint",
+   "label": "The Movie Database (film search, data and posters)",
+   "journeyRefs": [
+    "urn:ujg:media-kraken:search-journey",
+    "urn:ujg:media-kraken:import-journey"
+   ]
+  },
+  {
+   "@id": "urn:ujg:media-kraken:app-open-entry",
+   "@type": "JourneyEntry",
+   "label": "Open Media Kraken",
+   "stateRef": "urn:ujg:media-kraken:app-loading"
+  },
+  {
+   "@id": "urn:ujg:media-kraken:app-loading",
+   "@type": "State",
+   "label": "Loading page: the film collection is read, “Loading movies metadata...”"
+  },
+  {
+   "@id": "urn:ujg:media-kraken:app-signin-flow",
+   "@type": "CompositeState",
+   "label": "Choose where to store the data and sign in",
+   "subjourneyRefs": [
+    "urn:ujg:media-kraken:signin-journey"
+   ]
+  },
+  {
+   "@id": "urn:ujg:media-kraken:app-welcome",
+   "@type": "State",
+   "label": "“Welcome to Media Kraken!”: the collection is empty; “Yes, I have some movies I'd like to import” or “No, just give me something to watch”"
+  },
+  {
+   "@id": "urn:ujg:media-kraken:app-home",
+   "@type": "State",
+   "label": "Home: “Watch next:” with up to ten films from the watch list, “My Collection” and the search"
+  },
+  {
+   "@id": "urn:ujg:media-kraken:app-alldone",
+   "@type": "State",
+   "label": "Home with nothing left on the watch list: “All done!” … “You don't have anything pending to watch!”"
+  },
+  {
+   "@id": "urn:ujg:media-kraken:app-import-flow",
+   "@type": "CompositeState",
+   "label": "Import films",
+   "subjourneyRefs": [
+    "urn:ujg:media-kraken:import-journey"
+   ]
+  },
+  {
+   "@id": "urn:ujg:media-kraken:app-search-flow",
+   "@type": "CompositeState",
+   "label": "Search for a film and add it",
+   "subjourneyRefs": [
+    "urn:ujg:media-kraken:search-journey"
+   ]
+  },
+  {
+   "@id": "urn:ujg:media-kraken:app-collection-flow",
+   "@type": "CompositeState",
+   "label": "My Collection",
+   "subjourneyRefs": [
+    "urn:ujg:media-kraken:collection-journey"
+   ]
+  },
+  {
+   "@id": "urn:ujg:media-kraken:app-film-flow",
+   "@type": "CompositeState",
+   "label": "Look at a film",
+   "subjourneyRefs": [
+    "urn:ujg:media-kraken:film-journey"
+   ]
+  },
+  {
+   "@id": "urn:ujg:media-kraken:app-menu",
+   "@type": "State",
+   "label": "Menu “Application options”: name of the person signed in, “Settings” and “Log out”"
+  },
+  {
+   "@id": "urn:ujg:media-kraken:app-settings-flow",
+   "@type": "CompositeState",
+   "label": "Settings and about",
+   "subjourneyRefs": [
+    "urn:ujg:media-kraken:settings-journey"
+   ]
+  },
+  {
+   "@id": "urn:ujg:media-kraken:app-offlinelogout",
+   "@type": "State",
+   "label": "“Are you sure you want to log out?” (browser storage only): “your data will be deleted”, with the offer to export the collection first"
+  },
+  {
+   "@id": "urn:ujg:media-kraken:app-trouble-flow",
+   "@type": "CompositeState",
+   "label": "The app can't start or read the pod",
+   "subjourneyRefs": [
+    "urn:ujg:media-kraken:trouble-journey"
+   ]
+  },
+  {
+   "@id": "urn:ujg:media-kraken:app-viewer-flow",
+   "@type": "CompositeState",
+   "label": "Look at somebody's public collection",
+   "subjourneyRefs": [
+    "urn:ujg:media-kraken:viewer-journey"
+   ]
+  },
+  {
+   "@id": "urn:ujg:media-kraken:app-notfound",
+   "@type": "State",
+   "label": "“404: Not Found” with “go home”"
+  },
+  {
+   "@id": "urn:ujg:media-kraken:app-t1",
+   "@type": "Transition",
+   "label": "Not signed in; after every reload also with a Solid account: “You were logged in with …”, “Log in again”",
+   "from": "urn:ujg:media-kraken:app-loading",
+   "to": "urn:ujg:media-kraken:app-signin-flow",
+   "tags": [
+    "primary"
+   ]
+  },
+  {
+   "@id": "urn:ujg:media-kraken:app-t2",
+   "@type": "Transition",
+   "label": "Browser storage, films found",
+   "from": "urn:ujg:media-kraken:app-loading",
+   "to": "urn:ujg:media-kraken:app-home"
+  },
+  {
+   "@id": "urn:ujg:media-kraken:app-t3",
+   "@type": "Transition",
+   "label": "Browser storage, no films yet",
+   "from": "urn:ujg:media-kraken:app-loading",
+   "to": "urn:ujg:media-kraken:app-welcome"
+  },
+  {
+   "@id": "urn:ujg:media-kraken:app-t4",
+   "@type": "Transition",
+   "label": "The start fails",
+   "from": "urn:ujg:media-kraken:app-loading",
+   "to": "urn:ujg:media-kraken:app-trouble-flow",
+   "tags": [
+    "error"
+   ]
+  },
+  {
+   "@id": "urn:ujg:media-kraken:app-t5",
+   "@type": "Transition",
+   "label": "Opened the address of the viewer (/viewer)",
+   "from": "urn:ujg:media-kraken:app-loading",
+   "to": "urn:ujg:media-kraken:app-viewer-flow"
+  },
+  {
+   "@id": "urn:ujg:media-kraken:app-t6",
+   "@type": "Transition",
+   "label": "Opened an address that doesn't exist (browser storage)",
+   "from": "urn:ujg:media-kraken:app-loading",
+   "to": "urn:ujg:media-kraken:app-notfound",
+   "tags": [
+    "error"
+   ]
+  },
+  {
+   "@id": "urn:ujg:media-kraken:app-t7",
+   "@type": "Transition",
+   "label": "“go home”",
+   "from": "urn:ujg:media-kraken:app-notfound",
+   "to": "urn:ujg:media-kraken:app-home",
+   "tags": [
+    "back"
+   ]
+  },
+  {
+   "@id": "urn:ujg:media-kraken:app-t8",
+   "@type": "Transition",
+   "label": "Open the app's own address",
+   "from": "urn:ujg:media-kraken:app-viewer-flow",
+   "to": "urn:ujg:media-kraken:app-loading",
+   "tags": [
+    "back"
+   ]
+  },
+  {
+   "@id": "urn:ujg:media-kraken:app-t9",
+   "@type": "Transition",
+   "label": "Signed in, or browser storage chosen: no films yet",
+   "from": "urn:ujg:media-kraken:app-signin-flow",
+   "to": "urn:ujg:media-kraken:app-welcome",
+   "tags": [
+    "primary",
+    "outcome"
+   ]
+  },
+  {
+   "@id": "urn:ujg:media-kraken:app-t10",
+   "@type": "Transition",
+   "label": "Signed in: films found in the pod",
+   "from": "urn:ujg:media-kraken:app-signin-flow",
+   "to": "urn:ujg:media-kraken:app-home",
+   "tags": [
+    "outcome"
+   ]
+  },
+  {
+   "@id": "urn:ujg:media-kraken:app-t11",
+   "@type": "Transition",
+   "label": "The pod can't be read after signing in",
+   "from": "urn:ujg:media-kraken:app-signin-flow",
+   "to": "urn:ujg:media-kraken:app-trouble-flow",
+   "tags": [
+    "error"
+   ]
+  },
+  {
+   "@id": "urn:ujg:media-kraken:app-t12",
+   "@type": "Transition",
+   "label": "Tried again",
+   "from": "urn:ujg:media-kraken:app-trouble-flow",
+   "to": "urn:ujg:media-kraken:app-loading"
+  },
+  {
+   "@id": "urn:ujg:media-kraken:app-t13",
+   "@type": "Transition",
+   "label": "Logged out",
+   "from": "urn:ujg:media-kraken:app-trouble-flow",
+   "to": "urn:ujg:media-kraken:app-signin-flow"
+  },
+  {
+   "@id": "urn:ujg:media-kraken:app-t14",
+   "@type": "Transition",
+   "label": "“Yes, I have some movies I'd like to import”, or “No, just give me something to watch”",
+   "from": "urn:ujg:media-kraken:app-welcome",
+   "to": "urn:ujg:media-kraken:app-import-flow",
+   "tags": [
+    "primary"
+   ]
+  },
+  {
+   "@id": "urn:ujg:media-kraken:app-t15",
+   "@type": "Transition",
+   "label": "Films imported",
+   "from": "urn:ujg:media-kraken:app-import-flow",
+   "to": "urn:ujg:media-kraken:app-home",
+   "tags": [
+    "outcome"
+   ]
+  },
+  {
+   "@id": "urn:ujg:media-kraken:app-t16",
+   "@type": "Transition",
+   "label": "Import closed without films",
+   "from": "urn:ujg:media-kraken:app-import-flow",
+   "to": "urn:ujg:media-kraken:app-welcome",
+   "tags": [
+    "cancel"
+   ]
+  },
+  {
+   "@id": "urn:ujg:media-kraken:app-t17",
+   "@type": "Transition",
+   "label": "Search field, or press “s”",
+   "from": "urn:ujg:media-kraken:app-welcome",
+   "to": "urn:ujg:media-kraken:app-search-flow"
+  },
+  {
+   "@id": "urn:ujg:media-kraken:app-t18",
+   "@type": "Transition",
+   "label": "Search field, or press “s”",
+   "from": "urn:ujg:media-kraken:app-home",
+   "to": "urn:ujg:media-kraken:app-search-flow",
+   "tags": [
+    "primary"
+   ]
+  },
+  {
+   "@id": "urn:ujg:media-kraken:app-t19",
+   "@type": "Transition",
+   "label": "Film added, or search closed (films in the collection)",
+   "from": "urn:ujg:media-kraken:app-search-flow",
+   "to": "urn:ujg:media-kraken:app-home",
+   "tags": [
+    "back"
+   ]
+  },
+  {
+   "@id": "urn:ujg:media-kraken:app-t20",
+   "@type": "Transition",
+   "label": "Search closed without adding anything (empty collection)",
+   "from": "urn:ujg:media-kraken:app-search-flow",
+   "to": "urn:ujg:media-kraken:app-welcome",
+   "tags": [
+    "cancel"
+   ]
+  },
+  {
+   "@id": "urn:ujg:media-kraken:app-t21",
+   "@type": "Transition",
+   "label": "Sort the watch list: “Most recent first” or “Oldest first” (remembered in the browser only)",
+   "from": "urn:ujg:media-kraken:app-home",
+   "to": "urn:ujg:media-kraken:app-home"
+  },
+  {
+   "@id": "urn:ujg:media-kraken:app-t22",
+   "@type": "Transition",
+   "label": "“Mark watched” on a poster: the film is saved as watched and leaves the list",
+   "from": "urn:ujg:media-kraken:app-home",
+   "to": "urn:ujg:media-kraken:app-home",
+   "tags": [
+    "pod-write"
+   ]
+  },
+  {
+   "@id": "urn:ujg:media-kraken:app-t23",
+   "@type": "Transition",
+   "label": "“Mark watched” on the last film of the list",
+   "from": "urn:ujg:media-kraken:app-home",
+   "to": "urn:ujg:media-kraken:app-alldone",
+   "tags": [
+    "pod-write"
+   ]
+  },
+  {
+   "@id": "urn:ujg:media-kraken:app-t24",
+   "@type": "Transition",
+   "label": "Search for the next film",
+   "from": "urn:ujg:media-kraken:app-alldone",
+   "to": "urn:ujg:media-kraken:app-search-flow"
+  },
+  {
+   "@id": "urn:ujg:media-kraken:app-t25",
+   "@type": "Transition",
+   "label": "“My Collection”",
+   "from": "urn:ujg:media-kraken:app-alldone",
+   "to": "urn:ujg:media-kraken:app-collection-flow"
+  },
+  {
+   "@id": "urn:ujg:media-kraken:app-t26",
+   "@type": "Transition",
+   "label": "Click a poster",
+   "from": "urn:ujg:media-kraken:app-home",
+   "to": "urn:ujg:media-kraken:app-film-flow"
+  },
+  {
+   "@id": "urn:ujg:media-kraken:app-t27",
+   "@type": "Transition",
+   "label": "Media Kraken logo",
+   "from": "urn:ujg:media-kraken:app-film-flow",
+   "to": "urn:ujg:media-kraken:app-home",
+   "tags": [
+    "back"
+   ]
+  },
+  {
+   "@id": "urn:ujg:media-kraken:app-t28",
+   "@type": "Transition",
+   "label": "“My Collection”",
+   "from": "urn:ujg:media-kraken:app-home",
+   "to": "urn:ujg:media-kraken:app-collection-flow"
+  },
+  {
+   "@id": "urn:ujg:media-kraken:app-t29",
+   "@type": "Transition",
+   "label": "Media Kraken logo",
+   "from": "urn:ujg:media-kraken:app-collection-flow",
+   "to": "urn:ujg:media-kraken:app-home",
+   "tags": [
+    "back"
+   ]
+  },
+  {
+   "@id": "urn:ujg:media-kraken:app-t30",
+   "@type": "Transition",
+   "label": "Open “Application options” (gear)",
+   "from": "urn:ujg:media-kraken:app-home",
+   "to": "urn:ujg:media-kraken:app-menu"
+  },
+  {
+   "@id": "urn:ujg:media-kraken:app-t31",
+   "@type": "Transition",
+   "label": "Click outside",
+   "from": "urn:ujg:media-kraken:app-menu",
+   "to": "urn:ujg:media-kraken:app-home",
+   "tags": [
+    "back"
+   ]
+  },
+  {
+   "@id": "urn:ujg:media-kraken:app-t32",
+   "@type": "Transition",
+   "label": "“Settings”",
+   "from": "urn:ujg:media-kraken:app-menu",
+   "to": "urn:ujg:media-kraken:app-settings-flow"
+  },
+  {
+   "@id": "urn:ujg:media-kraken:app-t33",
+   "@type": "Transition",
+   "label": "“about” in the footer",
+   "from": "urn:ujg:media-kraken:app-home",
+   "to": "urn:ujg:media-kraken:app-settings-flow"
+  },
+  {
+   "@id": "urn:ujg:media-kraken:app-t34",
+   "@type": "Transition",
+   "label": "Closed",
+   "from": "urn:ujg:media-kraken:app-settings-flow",
+   "to": "urn:ujg:media-kraken:app-home",
+   "tags": [
+    "back"
+   ]
+  },
+  {
+   "@id": "urn:ujg:media-kraken:app-t35",
+   "@type": "Transition",
+   "label": "“Log out” (signed in with Solid): the films stay in the pod",
+   "from": "urn:ujg:media-kraken:app-menu",
+   "to": "urn:ujg:media-kraken:app-signin-flow"
+  },
+  {
+   "@id": "urn:ujg:media-kraken:app-t36",
+   "@type": "Transition",
+   "label": "“Log out” (browser storage)",
+   "from": "urn:ujg:media-kraken:app-menu",
+   "to": "urn:ujg:media-kraken:app-offlinelogout"
+  },
+  {
+   "@id": "urn:ujg:media-kraken:app-t37",
+   "@type": "Transition",
+   "label": "“Log out”: all films on this device are deleted",
+   "from": "urn:ujg:media-kraken:app-offlinelogout",
+   "to": "urn:ujg:media-kraken:app-signin-flow",
+   "tags": [
+    "delete"
+   ]
+  },
+  {
+   "@id": "urn:ujg:media-kraken:app-t38",
+   "@type": "Transition",
+   "label": "“Cancel”",
+   "from": "urn:ujg:media-kraken:app-offlinelogout",
+   "to": "urn:ujg:media-kraken:app-home",
+   "tags": [
+    "cancel"
+   ]
+  },
+  {
+   "@id": "urn:ujg:media-kraken:app-t39",
+   "@type": "Transition",
+   "label": "“export your collection”",
+   "from": "urn:ujg:media-kraken:app-offlinelogout",
+   "to": "urn:ujg:media-kraken:app-collection-flow"
+  },
+  {
+   "@id": "urn:ujg:media-kraken:app-journey",
+   "@type": "Journey",
+   "label": "Media Kraken (start and home)",
+   "defaultEntryRef": "urn:ujg:media-kraken:app-open-entry",
+   "entryRefs": [
+    "urn:ujg:media-kraken:app-open-entry"
+   ],
+   "stateRefs": [
+    "urn:ujg:media-kraken:app-loading",
+    "urn:ujg:media-kraken:app-signin-flow",
+    "urn:ujg:media-kraken:app-welcome",
+    "urn:ujg:media-kraken:app-home",
+    "urn:ujg:media-kraken:app-alldone",
+    "urn:ujg:media-kraken:app-import-flow",
+    "urn:ujg:media-kraken:app-search-flow",
+    "urn:ujg:media-kraken:app-collection-flow",
+    "urn:ujg:media-kraken:app-film-flow",
+    "urn:ujg:media-kraken:app-menu",
+    "urn:ujg:media-kraken:app-settings-flow",
+    "urn:ujg:media-kraken:app-offlinelogout",
+    "urn:ujg:media-kraken:app-trouble-flow",
+    "urn:ujg:media-kraken:app-viewer-flow",
+    "urn:ujg:media-kraken:app-notfound"
+   ],
+   "transitionRefs": [
+    "urn:ujg:media-kraken:app-t1",
+    "urn:ujg:media-kraken:app-t2",
+    "urn:ujg:media-kraken:app-t3",
+    "urn:ujg:media-kraken:app-t4",
+    "urn:ujg:media-kraken:app-t5",
+    "urn:ujg:media-kraken:app-t6",
+    "urn:ujg:media-kraken:app-t7",
+    "urn:ujg:media-kraken:app-t8",
+    "urn:ujg:media-kraken:app-t9",
+    "urn:ujg:media-kraken:app-t10",
+    "urn:ujg:media-kraken:app-t11",
+    "urn:ujg:media-kraken:app-t12",
+    "urn:ujg:media-kraken:app-t13",
+    "urn:ujg:media-kraken:app-t14",
+    "urn:ujg:media-kraken:app-t15",
+    "urn:ujg:media-kraken:app-t16",
+    "urn:ujg:media-kraken:app-t17",
+    "urn:ujg:media-kraken:app-t18",
+    "urn:ujg:media-kraken:app-t19",
+    "urn:ujg:media-kraken:app-t20",
+    "urn:ujg:media-kraken:app-t21",
+    "urn:ujg:media-kraken:app-t22",
+    "urn:ujg:media-kraken:app-t23",
+    "urn:ujg:media-kraken:app-t24",
+    "urn:ujg:media-kraken:app-t25",
+    "urn:ujg:media-kraken:app-t26",
+    "urn:ujg:media-kraken:app-t27",
+    "urn:ujg:media-kraken:app-t28",
+    "urn:ujg:media-kraken:app-t29",
+    "urn:ujg:media-kraken:app-t30",
+    "urn:ujg:media-kraken:app-t31",
+    "urn:ujg:media-kraken:app-t32",
+    "urn:ujg:media-kraken:app-t33",
+    "urn:ujg:media-kraken:app-t34",
+    "urn:ujg:media-kraken:app-t35",
+    "urn:ujg:media-kraken:app-t36",
+    "urn:ujg:media-kraken:app-t37",
+    "urn:ujg:media-kraken:app-t38",
+    "urn:ujg:media-kraken:app-t39"
+   ]
+  },
+  {
+   "@id": "urn:ujg:media-kraken:signin-page-entry",
+   "@type": "JourneyEntry",
+   "label": "Start page, signed out",
+   "stateRef": "urn:ujg:media-kraken:signin-choose"
+  },
+  {
+   "@id": "urn:ujg:media-kraken:signin-again-entry",
+   "@type": "JourneyEntry",
+   "label": "Media Kraken opened again after an earlier sign-in with Solid",
+   "stateRef": "urn:ujg:media-kraken:signin-previous"
+  },
+  {
+   "@id": "urn:ujg:media-kraken:signin-choose",
+   "@type": "State",
+   "label": "“Where do you want to store your data?”: “Use Solid”, “Use browser storage”, “Help me decide what to use”"
+  },
+  {
+   "@id": "urn:ujg:media-kraken:signin-help",
+   "@type": "State",
+   "label": "“Application Storage”: explains “Solid” and “Browser storage (IndexedDB)”"
+  },
+  {
+   "@id": "urn:ujg:media-kraken:signin-form",
+   "@type": "State",
+   "label": "“Solid POD url” (starts with https://) and “Log in with Solid”; takes a WebID, a pod or a provider"
+  },
+  {
+   "@id": "urn:ujg:media-kraken:signin-method",
+   "@type": "State",
+   "label": "Choice of the sign-in library, behind “Can't log in? try using a different authentication method”"
+  },
+  {
+   "@id": "urn:ujg:media-kraken:signin-legacy",
+   "@type": "State",
+   "label": "“The solid.community domain has been moved to solidcommunity.net, do you want to use that instead?”"
+  },
+  {
+   "@id": "urn:ujg:media-kraken:signin-going",
+   "@type": "State",
+   "label": "“Logging in...” while the app looks up the provider; after 10 seconds “This is taking too long...”"
+  },
+  {
+   "@id": "urn:ujg:media-kraken:signin-failed",
+   "@type": "State",
+   "label": "“Log in failed”: “It wasn't possible to log in with this url”"
+  },
+  {
+   "@id": "urn:ujg:media-kraken:signin-provider-flow",
+   "@type": "CompositeState",
+   "label": "Sign in at the provider",
+   "subjourneyRefs": [
+    "urn:ujg:media-kraken:provider-journey"
+   ]
+  },
+  {
+   "@id": "urn:ujg:media-kraken:signin-previous",
+   "@type": "State",
+   "label": "“You were logged in with …”: “Log in again” or “Forget it”"
+  },
+  {
+   "@id": "urn:ujg:media-kraken:signin-setup",
+   "@type": "State",
+   "label": "First time with this pod: private type index if missing, folder movies/ in the first storage, both film types registered; no question and no choice of folder"
+  },
+  {
+   "@id": "urn:ujg:media-kraken:signin-solid-exit",
+   "@type": "JourneyExit",
+   "label": "Signed in with Solid"
+  },
+  {
+   "@id": "urn:ujg:media-kraken:signin-browser-exit",
+   "@type": "JourneyExit",
+   "label": "Using browser storage"
+  },
+  {
+   "@id": "urn:ujg:media-kraken:signin-trouble-exit",
+   "@type": "JourneyExit",
+   "label": "Signed in, but the pod can't be read"
+  },
+  {
+   "@id": "urn:ujg:media-kraken:signin-t1",
+   "@type": "Transition",
+   "label": "“Help me decide what to use”",
+   "from": "urn:ujg:media-kraken:signin-choose",
+   "to": "urn:ujg:media-kraken:signin-help"
+  },
+  {
+   "@id": "urn:ujg:media-kraken:signin-t2",
+   "@type": "Transition",
+   "label": "Closed",
+   "from": "urn:ujg:media-kraken:signin-help",
+   "to": "urn:ujg:media-kraken:signin-choose",
+   "tags": [
+    "back"
+   ]
+  },
+  {
+   "@id": "urn:ujg:media-kraken:signin-t3",
+   "@type": "Transition",
+   "label": "“Use browser storage”: films stay in this browser and never reach a pod by themselves",
+   "from": "urn:ujg:media-kraken:signin-choose",
+   "to": "urn:ujg:media-kraken:signin-browser-exit",
+   "tags": [
+    "outcome"
+   ]
+  },
+  {
+   "@id": "urn:ujg:media-kraken:signin-t4",
+   "@type": "Transition",
+   "label": "“Use Solid”",
+   "from": "urn:ujg:media-kraken:signin-choose",
+   "to": "urn:ujg:media-kraken:signin-form",
+   "tags": [
+    "primary"
+   ]
+  },
+  {
+   "@id": "urn:ujg:media-kraken:signin-t5",
+   "@type": "Transition",
+   "label": "Back to the choice",
+   "from": "urn:ujg:media-kraken:signin-form",
+   "to": "urn:ujg:media-kraken:signin-choose",
+   "tags": [
+    "back"
+   ]
+  },
+  {
+   "@id": "urn:ujg:media-kraken:signin-t6",
+   "@type": "Transition",
+   "label": "“Can't log in? try using a different authentication method”",
+   "from": "urn:ujg:media-kraken:signin-form",
+   "to": "urn:ujg:media-kraken:signin-method"
+  },
+  {
+   "@id": "urn:ujg:media-kraken:signin-t7",
+   "@type": "Transition",
+   "label": "Method picked",
+   "from": "urn:ujg:media-kraken:signin-method",
+   "to": "urn:ujg:media-kraken:signin-form"
+  },
+  {
+   "@id": "urn:ujg:media-kraken:signin-t8",
+   "@type": "Transition",
+   "label": "“Log in with Solid”",
+   "from": "urn:ujg:media-kraken:signin-form",
+   "to": "urn:ujg:media-kraken:signin-going",
+   "tags": [
+    "primary"
+   ]
+  },
+  {
+   "@id": "urn:ujg:media-kraken:signin-t9",
+   "@type": "Transition",
+   "label": "“Log in with Solid” with an address at solid.community",
+   "from": "urn:ujg:media-kraken:signin-form",
+   "to": "urn:ujg:media-kraken:signin-legacy"
+  },
+  {
+   "@id": "urn:ujg:media-kraken:signin-t10",
+   "@type": "Transition",
+   "label": "“OK”: the new address; “Cancel”: the old one",
+   "from": "urn:ujg:media-kraken:signin-legacy",
+   "to": "urn:ujg:media-kraken:signin-going"
+  },
+  {
+   "@id": "urn:ujg:media-kraken:signin-t11",
+   "@type": "Transition",
+   "label": "No provider answers at this address",
+   "from": "urn:ujg:media-kraken:signin-going",
+   "to": "urn:ujg:media-kraken:signin-failed",
+   "tags": [
+    "error"
+   ]
+  },
+  {
+   "@id": "urn:ujg:media-kraken:signin-t12",
+   "@type": "Transition",
+   "label": "“OK”",
+   "from": "urn:ujg:media-kraken:signin-failed",
+   "to": "urn:ujg:media-kraken:signin-form",
+   "tags": [
+    "back"
+   ]
+  },
+  {
+   "@id": "urn:ujg:media-kraken:signin-t13",
+   "@type": "Transition",
+   "label": "Provider found",
+   "from": "urn:ujg:media-kraken:signin-going",
+   "to": "urn:ujg:media-kraken:signin-provider-flow",
+   "tags": [
+    "primary"
+   ]
+  },
+  {
+   "@id": "urn:ujg:media-kraken:signin-t14",
+   "@type": "Transition",
+   "label": "Back in the app, no film folder registered in the pod",
+   "from": "urn:ujg:media-kraken:signin-provider-flow",
+   "to": "urn:ujg:media-kraken:signin-setup",
+   "tags": [
+    "primary"
+   ]
+  },
+  {
+   "@id": "urn:ujg:media-kraken:signin-t15",
+   "@type": "Transition",
+   "label": "Back in the app, film folder found through the type index",
+   "from": "urn:ujg:media-kraken:signin-provider-flow",
+   "to": "urn:ujg:media-kraken:signin-solid-exit",
+   "tags": [
+    "outcome"
+   ]
+  },
+  {
+   "@id": "urn:ujg:media-kraken:signin-t16",
+   "@type": "Transition",
+   "label": "Came back without signing in",
+   "from": "urn:ujg:media-kraken:signin-provider-flow",
+   "to": "urn:ujg:media-kraken:signin-previous",
+   "tags": [
+    "cancel"
+   ]
+  },
+  {
+   "@id": "urn:ujg:media-kraken:signin-t17",
+   "@type": "Transition",
+   "label": "Access refused or pod not reachable",
+   "from": "urn:ujg:media-kraken:signin-provider-flow",
+   "to": "urn:ujg:media-kraken:signin-trouble-exit",
+   "tags": [
+    "error"
+   ]
+  },
+  {
+   "@id": "urn:ujg:media-kraken:signin-t18",
+   "@type": "Transition",
+   "label": "Folder and registrations saved",
+   "from": "urn:ujg:media-kraken:signin-setup",
+   "to": "urn:ujg:media-kraken:signin-solid-exit",
+   "tags": [
+    "outcome",
+    "pod-write"
+   ]
+  },
+  {
+   "@id": "urn:ujg:media-kraken:signin-t19",
+   "@type": "Transition",
+   "label": "The pod refuses the new folder",
+   "from": "urn:ujg:media-kraken:signin-setup",
+   "to": "urn:ujg:media-kraken:signin-trouble-exit",
+   "tags": [
+    "error"
+   ]
+  },
+  {
+   "@id": "urn:ujg:media-kraken:signin-t20",
+   "@type": "Transition",
+   "label": "“Log in again”",
+   "from": "urn:ujg:media-kraken:signin-previous",
+   "to": "urn:ujg:media-kraken:signin-going",
+   "tags": [
+    "primary"
+   ]
+  },
+  {
+   "@id": "urn:ujg:media-kraken:signin-t21",
+   "@type": "Transition",
+   "label": "“Forget it”",
+   "from": "urn:ujg:media-kraken:signin-previous",
+   "to": "urn:ujg:media-kraken:signin-choose"
+  },
+  {
+   "@id": "urn:ujg:media-kraken:signin-journey",
+   "@type": "Journey",
+   "label": "Choose where to store the data and sign in",
+   "defaultEntryRef": "urn:ujg:media-kraken:signin-page-entry",
+   "entryRefs": [
+    "urn:ujg:media-kraken:signin-page-entry",
+    "urn:ujg:media-kraken:signin-again-entry"
+   ],
+   "stateRefs": [
+    "urn:ujg:media-kraken:signin-choose",
+    "urn:ujg:media-kraken:signin-help",
+    "urn:ujg:media-kraken:signin-form",
+    "urn:ujg:media-kraken:signin-method",
+    "urn:ujg:media-kraken:signin-legacy",
+    "urn:ujg:media-kraken:signin-going",
+    "urn:ujg:media-kraken:signin-failed",
+    "urn:ujg:media-kraken:signin-provider-flow",
+    "urn:ujg:media-kraken:signin-previous",
+    "urn:ujg:media-kraken:signin-setup"
+   ],
+   "transitionRefs": [
+    "urn:ujg:media-kraken:signin-t1",
+    "urn:ujg:media-kraken:signin-t2",
+    "urn:ujg:media-kraken:signin-t3",
+    "urn:ujg:media-kraken:signin-t4",
+    "urn:ujg:media-kraken:signin-t5",
+    "urn:ujg:media-kraken:signin-t6",
+    "urn:ujg:media-kraken:signin-t7",
+    "urn:ujg:media-kraken:signin-t8",
+    "urn:ujg:media-kraken:signin-t9",
+    "urn:ujg:media-kraken:signin-t10",
+    "urn:ujg:media-kraken:signin-t11",
+    "urn:ujg:media-kraken:signin-t12",
+    "urn:ujg:media-kraken:signin-t13",
+    "urn:ujg:media-kraken:signin-t14",
+    "urn:ujg:media-kraken:signin-t15",
+    "urn:ujg:media-kraken:signin-t16",
+    "urn:ujg:media-kraken:signin-t17",
+    "urn:ujg:media-kraken:signin-t18",
+    "urn:ujg:media-kraken:signin-t19",
+    "urn:ujg:media-kraken:signin-t20",
+    "urn:ujg:media-kraken:signin-t21"
+   ],
+   "exitRefs": [
+    "urn:ujg:media-kraken:signin-solid-exit",
+    "urn:ujg:media-kraken:signin-browser-exit",
+    "urn:ujg:media-kraken:signin-trouble-exit"
+   ]
+  },
+  {
+   "@id": "urn:ujg:media-kraken:provider-arrive-entry",
+   "@type": "JourneyEntry",
+   "label": "Sent there by Media Kraken",
+   "stateRef": "urn:ujg:media-kraken:provider-page"
+  },
+  {
+   "@id": "urn:ujg:media-kraken:provider-page",
+   "@type": "State",
+   "label": "The provider's own login and consent page"
+  },
+  {
+   "@id": "urn:ujg:media-kraken:provider-ok-exit",
+   "@type": "JourneyExit",
+   "label": "Allowed: back to Media Kraken"
+  },
+  {
+   "@id": "urn:ujg:media-kraken:provider-no-exit",
+   "@type": "JourneyExit",
+   "label": "Not allowed or left"
+  },
+  {
+   "@id": "urn:ujg:media-kraken:provider-t1",
+   "@type": "Transition",
+   "label": "Log in and allow Media Kraken",
+   "from": "urn:ujg:media-kraken:provider-page",
+   "to": "urn:ujg:media-kraken:provider-ok-exit",
+   "tags": [
+    "primary"
+   ]
+  },
+  {
+   "@id": "urn:ujg:media-kraken:provider-t2",
+   "@type": "Transition",
+   "label": "Refuse or go back",
+   "from": "urn:ujg:media-kraken:provider-page",
+   "to": "urn:ujg:media-kraken:provider-no-exit",
+   "tags": [
+    "cancel"
+   ]
+  },
+  {
+   "@id": "urn:ujg:media-kraken:provider-journey",
+   "@type": "Journey",
+   "label": "Sign in at the provider",
+   "defaultEntryRef": "urn:ujg:media-kraken:provider-arrive-entry",
+   "entryRefs": [
+    "urn:ujg:media-kraken:provider-arrive-entry"
+   ],
+   "stateRefs": [
+    "urn:ujg:media-kraken:provider-page"
+   ],
+   "transitionRefs": [
+    "urn:ujg:media-kraken:provider-t1",
+    "urn:ujg:media-kraken:provider-t2"
+   ],
+   "exitRefs": [
+    "urn:ujg:media-kraken:provider-ok-exit",
+    "urn:ujg:media-kraken:provider-no-exit"
+   ]
+  },
+  {
+   "@id": "urn:ujg:media-kraken:import-have-entry",
+   "@type": "JourneyEntry",
+   "label": "“Import to collection”, or “Yes, I have some movies I'd like to import”",
+   "stateRef": "urn:ujg:media-kraken:import-sources"
+  },
+  {
+   "@id": "urn:ujg:media-kraken:import-new-entry",
+   "@type": "JourneyEntry",
+   "label": "“No, just give me something to watch”",
+   "stateRef": "urn:ujg:media-kraken:import-kickstart"
+  },
+  {
+   "@id": "urn:ujg:media-kraken:import-sources",
+   "@type": "State",
+   "label": "“Import Movies”: IMDb, Netflix, JSON-LD, TViso and Good Fil.ms, each with a “?” for help"
+  },
+  {
+   "@id": "urn:ujg:media-kraken:import-imdb",
+   "@type": "State",
+   "label": "Text field for IMDb addresses, one per line"
+  },
+  {
+   "@id": "urn:ujg:media-kraken:import-kickstart",
+   "@type": "State",
+   "label": "“Kickstart”: “Add the top 100 rated movies from IMDb to my collection”"
+  },
+  {
+   "@id": "urn:ujg:media-kraken:import-badfile",
+   "@type": "State",
+   "label": "“Import failed”: the file can't be read"
+  },
+  {
+   "@id": "urn:ujg:media-kraken:import-progress",
+   "@type": "State",
+   "label": "“Importing movies...” with a counter and “Stop”"
+  },
+  {
+   "@id": "urn:ujg:media-kraken:import-result",
+   "@type": "State",
+   "label": "“Import completed”: how many were added, ignored, not processed or failed, with “view details”"
+  },
+  {
+   "@id": "urn:ujg:media-kraken:import-details",
+   "@type": "State",
+   "label": "List behind “view details”"
+  },
+  {
+   "@id": "urn:ujg:media-kraken:import-done-exit",
+   "@type": "JourneyExit",
+   "label": "Films in the collection"
+  },
+  {
+   "@id": "urn:ujg:media-kraken:import-closed-exit",
+   "@type": "JourneyExit",
+   "label": "Closed without importing"
+  },
+  {
+   "@id": "urn:ujg:media-kraken:import-t1",
+   "@type": "Transition",
+   "label": "“?”: how to get the file from that service",
+   "from": "urn:ujg:media-kraken:import-sources",
+   "to": "urn:ujg:media-kraken:import-sources"
+  },
+  {
+   "@id": "urn:ujg:media-kraken:import-t2",
+   "@type": "Transition",
+   "label": "“Import from IMDb”",
+   "from": "urn:ujg:media-kraken:import-sources",
+   "to": "urn:ujg:media-kraken:import-imdb"
+  },
+  {
+   "@id": "urn:ujg:media-kraken:import-t3",
+   "@type": "Transition",
+   "label": "Closed",
+   "from": "urn:ujg:media-kraken:import-imdb",
+   "to": "urn:ujg:media-kraken:import-sources",
+   "tags": [
+    "cancel"
+   ]
+  },
+  {
+   "@id": "urn:ujg:media-kraken:import-t4",
+   "@type": "Transition",
+   "label": "“Import Movies”: each film is looked up at The Movie Database (TMDB)",
+   "from": "urn:ujg:media-kraken:import-imdb",
+   "to": "urn:ujg:media-kraken:import-progress",
+   "tags": [
+    "primary",
+    "pod-write"
+   ]
+  },
+  {
+   "@id": "urn:ujg:media-kraken:import-t5",
+   "@type": "Transition",
+   "label": "Pick a file from Netflix, TViso or Good Fil.ms (films are looked up at TMDB), or JSON-LD exported from Media Kraken",
+   "from": "urn:ujg:media-kraken:import-sources",
+   "to": "urn:ujg:media-kraken:import-progress",
+   "tags": [
+    "pod-write"
+   ]
+  },
+  {
+   "@id": "urn:ujg:media-kraken:import-t6",
+   "@type": "Transition",
+   "label": "Pick a file in the wrong format",
+   "from": "urn:ujg:media-kraken:import-sources",
+   "to": "urn:ujg:media-kraken:import-badfile",
+   "tags": [
+    "error"
+   ]
+  },
+  {
+   "@id": "urn:ujg:media-kraken:import-t7",
+   "@type": "Transition",
+   "label": "“OK”",
+   "from": "urn:ujg:media-kraken:import-badfile",
+   "to": "urn:ujg:media-kraken:import-sources",
+   "tags": [
+    "back"
+   ]
+  },
+  {
+   "@id": "urn:ujg:media-kraken:import-t8",
+   "@type": "Transition",
+   "label": "Click outside",
+   "from": "urn:ujg:media-kraken:import-sources",
+   "to": "urn:ujg:media-kraken:import-closed-exit",
+   "tags": [
+    "cancel"
+   ]
+  },
+  {
+   "@id": "urn:ujg:media-kraken:import-t9",
+   "@type": "Transition",
+   "label": "“Add the top 100 rated movies from IMDb to my collection”",
+   "from": "urn:ujg:media-kraken:import-kickstart",
+   "to": "urn:ujg:media-kraken:import-progress",
+   "tags": [
+    "primary",
+    "pod-write"
+   ]
+  },
+  {
+   "@id": "urn:ujg:media-kraken:import-t10",
+   "@type": "Transition",
+   "label": "Click outside",
+   "from": "urn:ujg:media-kraken:import-kickstart",
+   "to": "urn:ujg:media-kraken:import-closed-exit",
+   "tags": [
+    "cancel"
+   ]
+  },
+  {
+   "@id": "urn:ujg:media-kraken:import-t11",
+   "@type": "Transition",
+   "label": "All films worked through",
+   "from": "urn:ujg:media-kraken:import-progress",
+   "to": "urn:ujg:media-kraken:import-result",
+   "tags": [
+    "primary"
+   ]
+  },
+  {
+   "@id": "urn:ujg:media-kraken:import-t12",
+   "@type": "Transition",
+   "label": "“Stop”: what was imported so far stays",
+   "from": "urn:ujg:media-kraken:import-progress",
+   "to": "urn:ujg:media-kraken:import-result",
+   "tags": [
+    "cancel"
+   ]
+  },
+  {
+   "@id": "urn:ujg:media-kraken:import-t13",
+   "@type": "Transition",
+   "label": "“view details”",
+   "from": "urn:ujg:media-kraken:import-result",
+   "to": "urn:ujg:media-kraken:import-details"
+  },
+  {
+   "@id": "urn:ujg:media-kraken:import-t14",
+   "@type": "Transition",
+   "label": "Closed",
+   "from": "urn:ujg:media-kraken:import-details",
+   "to": "urn:ujg:media-kraken:import-result",
+   "tags": [
+    "back"
+   ]
+  },
+  {
+   "@id": "urn:ujg:media-kraken:import-t15",
+   "@type": "Transition",
+   "label": "“OK”",
+   "from": "urn:ujg:media-kraken:import-result",
+   "to": "urn:ujg:media-kraken:import-done-exit",
+   "tags": [
+    "outcome"
+   ]
+  },
+  {
+   "@id": "urn:ujg:media-kraken:import-journey",
+   "@type": "Journey",
+   "label": "Import films",
+   "defaultEntryRef": "urn:ujg:media-kraken:import-have-entry",
+   "entryRefs": [
+    "urn:ujg:media-kraken:import-have-entry",
+    "urn:ujg:media-kraken:import-new-entry"
+   ],
+   "stateRefs": [
+    "urn:ujg:media-kraken:import-sources",
+    "urn:ujg:media-kraken:import-imdb",
+    "urn:ujg:media-kraken:import-kickstart",
+    "urn:ujg:media-kraken:import-badfile",
+    "urn:ujg:media-kraken:import-progress",
+    "urn:ujg:media-kraken:import-result",
+    "urn:ujg:media-kraken:import-details"
+   ],
+   "transitionRefs": [
+    "urn:ujg:media-kraken:import-t1",
+    "urn:ujg:media-kraken:import-t2",
+    "urn:ujg:media-kraken:import-t3",
+    "urn:ujg:media-kraken:import-t4",
+    "urn:ujg:media-kraken:import-t5",
+    "urn:ujg:media-kraken:import-t6",
+    "urn:ujg:media-kraken:import-t7",
+    "urn:ujg:media-kraken:import-t8",
+    "urn:ujg:media-kraken:import-t9",
+    "urn:ujg:media-kraken:import-t10",
+    "urn:ujg:media-kraken:import-t11",
+    "urn:ujg:media-kraken:import-t12",
+    "urn:ujg:media-kraken:import-t13",
+    "urn:ujg:media-kraken:import-t14",
+    "urn:ujg:media-kraken:import-t15"
+   ],
+   "exitRefs": [
+    "urn:ujg:media-kraken:import-done-exit",
+    "urn:ujg:media-kraken:import-closed-exit"
+   ]
+  },
+  {
+   "@id": "urn:ujg:media-kraken:search-open-entry",
+   "@type": "JourneyEntry",
+   "label": "Search field, or press “s”",
+   "stateRef": "urn:ujg:media-kraken:search-field"
+  },
+  {
+   "@id": "urn:ujg:media-kraken:search-field",
+   "@type": "State",
+   "label": "Empty search field"
+  },
+  {
+   "@id": "urn:ujg:media-kraken:search-searching",
+   "@type": "State",
+   "label": "Searching at The Movie Database (TMDB) while typing"
+  },
+  {
+   "@id": "urn:ujg:media-kraken:search-results",
+   "@type": "State",
+   "label": "Found films with poster and year; own films are marked"
+  },
+  {
+   "@id": "urn:ujg:media-kraken:search-none",
+   "@type": "State",
+   "label": "“Not results found.”"
+  },
+  {
+   "@id": "urn:ujg:media-kraken:search-offline",
+   "@type": "State",
+   "label": "TMDB doesn't answer: the loading dots stay, message “Something went wrong, but it's not your fault. Try again!”"
+  },
+  {
+   "@id": "urn:ujg:media-kraken:search-film",
+   "@type": "State",
+   "label": "Film with description and “Add it to your collection:” “watch later” or “watched”"
+  },
+  {
+   "@id": "urn:ujg:media-kraken:search-added",
+   "@type": "State",
+   "label": "Message “… has been added to your collection!”"
+  },
+  {
+   "@id": "urn:ujg:media-kraken:search-own-flow",
+   "@type": "CompositeState",
+   "label": "Film already in the collection",
+   "subjourneyRefs": [
+    "urn:ujg:media-kraken:film-journey"
+   ]
+  },
+  {
+   "@id": "urn:ujg:media-kraken:search-closed-exit",
+   "@type": "JourneyExit",
+   "label": "Search closed"
+  },
+  {
+   "@id": "urn:ujg:media-kraken:search-t1",
+   "@type": "Transition",
+   "label": "Type a title: it is sent to TMDB",
+   "from": "urn:ujg:media-kraken:search-field",
+   "to": "urn:ujg:media-kraken:search-searching",
+   "tags": [
+    "primary"
+   ]
+  },
+  {
+   "@id": "urn:ujg:media-kraken:search-t2",
+   "@type": "Transition",
+   "label": "Esc",
+   "from": "urn:ujg:media-kraken:search-field",
+   "to": "urn:ujg:media-kraken:search-closed-exit",
+   "tags": [
+    "cancel"
+   ]
+  },
+  {
+   "@id": "urn:ujg:media-kraken:search-t3",
+   "@type": "Transition",
+   "label": "Films found",
+   "from": "urn:ujg:media-kraken:search-searching",
+   "to": "urn:ujg:media-kraken:search-results",
+   "tags": [
+    "primary"
+   ]
+  },
+  {
+   "@id": "urn:ujg:media-kraken:search-t4",
+   "@type": "Transition",
+   "label": "No film found",
+   "from": "urn:ujg:media-kraken:search-searching",
+   "to": "urn:ujg:media-kraken:search-none"
+  },
+  {
+   "@id": "urn:ujg:media-kraken:search-t5",
+   "@type": "Transition",
+   "label": "TMDB not reachable",
+   "from": "urn:ujg:media-kraken:search-searching",
+   "to": "urn:ujg:media-kraken:search-offline",
+   "tags": [
+    "error"
+   ]
+  },
+  {
+   "@id": "urn:ujg:media-kraken:search-t6",
+   "@type": "Transition",
+   "label": "Change the text",
+   "from": "urn:ujg:media-kraken:search-none",
+   "to": "urn:ujg:media-kraken:search-searching"
+  },
+  {
+   "@id": "urn:ujg:media-kraken:search-t7",
+   "@type": "Transition",
+   "label": "Change the text",
+   "from": "urn:ujg:media-kraken:search-offline",
+   "to": "urn:ujg:media-kraken:search-searching"
+  },
+  {
+   "@id": "urn:ujg:media-kraken:search-t8",
+   "@type": "Transition",
+   "label": "Esc",
+   "from": "urn:ujg:media-kraken:search-offline",
+   "to": "urn:ujg:media-kraken:search-closed-exit",
+   "tags": [
+    "cancel"
+   ]
+  },
+  {
+   "@id": "urn:ujg:media-kraken:search-t9",
+   "@type": "Transition",
+   "label": "Pick a film (arrow keys and Enter, or click)",
+   "from": "urn:ujg:media-kraken:search-results",
+   "to": "urn:ujg:media-kraken:search-film",
+   "tags": [
+    "primary"
+   ]
+  },
+  {
+   "@id": "urn:ujg:media-kraken:search-t10",
+   "@type": "Transition",
+   "label": "Pick a film that is already in the collection",
+   "from": "urn:ujg:media-kraken:search-results",
+   "to": "urn:ujg:media-kraken:search-own-flow"
+  },
+  {
+   "@id": "urn:ujg:media-kraken:search-t11",
+   "@type": "Transition",
+   "label": "Done with the film",
+   "from": "urn:ujg:media-kraken:search-own-flow",
+   "to": "urn:ujg:media-kraken:search-closed-exit",
+   "tags": [
+    "back"
+   ]
+  },
+  {
+   "@id": "urn:ujg:media-kraken:search-t12",
+   "@type": "Transition",
+   "label": "Esc",
+   "from": "urn:ujg:media-kraken:search-results",
+   "to": "urn:ujg:media-kraken:search-closed-exit",
+   "tags": [
+    "cancel"
+   ]
+  },
+  {
+   "@id": "urn:ujg:media-kraken:search-t13",
+   "@type": "Transition",
+   "label": "“watch later”",
+   "from": "urn:ujg:media-kraken:search-film",
+   "to": "urn:ujg:media-kraken:search-added",
+   "tags": [
+    "primary",
+    "pod-write"
+   ]
+  },
+  {
+   "@id": "urn:ujg:media-kraken:search-t14",
+   "@type": "Transition",
+   "label": "“watched”",
+   "from": "urn:ujg:media-kraken:search-film",
+   "to": "urn:ujg:media-kraken:search-added",
+   "tags": [
+    "pod-write"
+   ]
+  },
+  {
+   "@id": "urn:ujg:media-kraken:search-t15",
+   "@type": "Transition",
+   "label": "Closed",
+   "from": "urn:ujg:media-kraken:search-film",
+   "to": "urn:ujg:media-kraken:search-closed-exit",
+   "tags": [
+    "cancel"
+   ]
+  },
+  {
+   "@id": "urn:ujg:media-kraken:search-t16",
+   "@type": "Transition",
+   "label": "The message goes away by itself",
+   "from": "urn:ujg:media-kraken:search-added",
+   "to": "urn:ujg:media-kraken:search-closed-exit",
+   "tags": [
+    "outcome"
+   ]
+  },
+  {
+   "@id": "urn:ujg:media-kraken:search-journey",
+   "@type": "Journey",
+   "label": "Search for a film and add it",
+   "defaultEntryRef": "urn:ujg:media-kraken:search-open-entry",
+   "entryRefs": [
+    "urn:ujg:media-kraken:search-open-entry"
+   ],
+   "stateRefs": [
+    "urn:ujg:media-kraken:search-field",
+    "urn:ujg:media-kraken:search-searching",
+    "urn:ujg:media-kraken:search-results",
+    "urn:ujg:media-kraken:search-none",
+    "urn:ujg:media-kraken:search-offline",
+    "urn:ujg:media-kraken:search-film",
+    "urn:ujg:media-kraken:search-added",
+    "urn:ujg:media-kraken:search-own-flow"
+   ],
+   "transitionRefs": [
+    "urn:ujg:media-kraken:search-t1",
+    "urn:ujg:media-kraken:search-t2",
+    "urn:ujg:media-kraken:search-t3",
+    "urn:ujg:media-kraken:search-t4",
+    "urn:ujg:media-kraken:search-t5",
+    "urn:ujg:media-kraken:search-t6",
+    "urn:ujg:media-kraken:search-t7",
+    "urn:ujg:media-kraken:search-t8",
+    "urn:ujg:media-kraken:search-t9",
+    "urn:ujg:media-kraken:search-t10",
+    "urn:ujg:media-kraken:search-t11",
+    "urn:ujg:media-kraken:search-t12",
+    "urn:ujg:media-kraken:search-t13",
+    "urn:ujg:media-kraken:search-t14",
+    "urn:ujg:media-kraken:search-t15",
+    "urn:ujg:media-kraken:search-t16"
+   ],
+   "exitRefs": [
+    "urn:ujg:media-kraken:search-closed-exit"
+   ]
+  },
+  {
+   "@id": "urn:ujg:media-kraken:collection-open-entry",
+   "@type": "JourneyEntry",
+   "label": "“My Collection”",
+   "stateRef": "urn:ujg:media-kraken:collection-grid"
+  },
+  {
+   "@id": "urn:ujg:media-kraken:collection-grid",
+   "@type": "State",
+   "label": "All films as posters; watched ones are marked"
+  },
+  {
+   "@id": "urn:ujg:media-kraken:collection-filter",
+   "@type": "State",
+   "label": "Filter “All movies”, “Watched movies” or the watch list"
+  },
+  {
+   "@id": "urn:ujg:media-kraken:collection-nothing",
+   "@type": "State",
+   "label": "“No movies found matching these filters.”"
+  },
+  {
+   "@id": "urn:ujg:media-kraken:collection-menu",
+   "@type": "State",
+   "label": "Menu “Open actions menu”: “Import to collection”, “Export collection”"
+  },
+  {
+   "@id": "urn:ujg:media-kraken:collection-import-flow",
+   "@type": "CompositeState",
+   "label": "Import films",
+   "subjourneyRefs": [
+    "urn:ujg:media-kraken:import-journey"
+   ]
+  },
+  {
+   "@id": "urn:ujg:media-kraken:collection-film-flow",
+   "@type": "CompositeState",
+   "label": "Look at a film",
+   "subjourneyRefs": [
+    "urn:ujg:media-kraken:film-journey"
+   ]
+  },
+  {
+   "@id": "urn:ujg:media-kraken:collection-home-exit",
+   "@type": "JourneyExit",
+   "label": "Back home"
+  },
+  {
+   "@id": "urn:ujg:media-kraken:collection-t1",
+   "@type": "Transition",
+   "label": "Click “All movies”",
+   "from": "urn:ujg:media-kraken:collection-grid",
+   "to": "urn:ujg:media-kraken:collection-filter"
+  },
+  {
+   "@id": "urn:ujg:media-kraken:collection-t2",
+   "@type": "Transition",
+   "label": "Pick a filter",
+   "from": "urn:ujg:media-kraken:collection-filter",
+   "to": "urn:ujg:media-kraken:collection-grid"
+  },
+  {
+   "@id": "urn:ujg:media-kraken:collection-t3",
+   "@type": "Transition",
+   "label": "Type in “Filter collection” (press “f”)",
+   "from": "urn:ujg:media-kraken:collection-grid",
+   "to": "urn:ujg:media-kraken:collection-grid"
+  },
+  {
+   "@id": "urn:ujg:media-kraken:collection-t4",
+   "@type": "Transition",
+   "label": "No title fits the text",
+   "from": "urn:ujg:media-kraken:collection-grid",
+   "to": "urn:ujg:media-kraken:collection-nothing"
+  },
+  {
+   "@id": "urn:ujg:media-kraken:collection-t5",
+   "@type": "Transition",
+   "label": "Esc or clear the text",
+   "from": "urn:ujg:media-kraken:collection-nothing",
+   "to": "urn:ujg:media-kraken:collection-grid",
+   "tags": [
+    "back"
+   ]
+  },
+  {
+   "@id": "urn:ujg:media-kraken:collection-t6",
+   "@type": "Transition",
+   "label": "Click a film",
+   "from": "urn:ujg:media-kraken:collection-grid",
+   "to": "urn:ujg:media-kraken:collection-film-flow",
+   "tags": [
+    "primary"
+   ]
+  },
+  {
+   "@id": "urn:ujg:media-kraken:collection-t7",
+   "@type": "Transition",
+   "label": "Back to the collection",
+   "from": "urn:ujg:media-kraken:collection-film-flow",
+   "to": "urn:ujg:media-kraken:collection-grid",
+   "tags": [
+    "back"
+   ]
+  },
+  {
+   "@id": "urn:ujg:media-kraken:collection-t8",
+   "@type": "Transition",
+   "label": "“Open actions menu”",
+   "from": "urn:ujg:media-kraken:collection-grid",
+   "to": "urn:ujg:media-kraken:collection-menu"
+  },
+  {
+   "@id": "urn:ujg:media-kraken:collection-t9",
+   "@type": "Transition",
+   "label": "Click outside",
+   "from": "urn:ujg:media-kraken:collection-menu",
+   "to": "urn:ujg:media-kraken:collection-grid",
+   "tags": [
+    "back"
+   ]
+  },
+  {
+   "@id": "urn:ujg:media-kraken:collection-t10",
+   "@type": "Transition",
+   "label": "“Export collection”: all films as a JSON-LD file, the only way from browser storage into a pod",
+   "from": "urn:ujg:media-kraken:collection-menu",
+   "to": "urn:ujg:media-kraken:collection-grid",
+   "tags": [
+    "outcome"
+   ]
+  },
+  {
+   "@id": "urn:ujg:media-kraken:collection-t11",
+   "@type": "Transition",
+   "label": "“Import to collection”",
+   "from": "urn:ujg:media-kraken:collection-menu",
+   "to": "urn:ujg:media-kraken:collection-import-flow"
+  },
+  {
+   "@id": "urn:ujg:media-kraken:collection-t12",
+   "@type": "Transition",
+   "label": "Import finished or closed",
+   "from": "urn:ujg:media-kraken:collection-import-flow",
+   "to": "urn:ujg:media-kraken:collection-grid",
+   "tags": [
+    "back"
+   ]
+  },
+  {
+   "@id": "urn:ujg:media-kraken:collection-t13",
+   "@type": "Transition",
+   "label": "Media Kraken logo",
+   "from": "urn:ujg:media-kraken:collection-grid",
+   "to": "urn:ujg:media-kraken:collection-home-exit"
+  },
+  {
+   "@id": "urn:ujg:media-kraken:collection-journey",
+   "@type": "Journey",
+   "label": "My Collection",
+   "defaultEntryRef": "urn:ujg:media-kraken:collection-open-entry",
+   "entryRefs": [
+    "urn:ujg:media-kraken:collection-open-entry"
+   ],
+   "stateRefs": [
+    "urn:ujg:media-kraken:collection-grid",
+    "urn:ujg:media-kraken:collection-filter",
+    "urn:ujg:media-kraken:collection-nothing",
+    "urn:ujg:media-kraken:collection-menu",
+    "urn:ujg:media-kraken:collection-import-flow",
+    "urn:ujg:media-kraken:collection-film-flow"
+   ],
+   "transitionRefs": [
+    "urn:ujg:media-kraken:collection-t1",
+    "urn:ujg:media-kraken:collection-t2",
+    "urn:ujg:media-kraken:collection-t3",
+    "urn:ujg:media-kraken:collection-t4",
+    "urn:ujg:media-kraken:collection-t5",
+    "urn:ujg:media-kraken:collection-t6",
+    "urn:ujg:media-kraken:collection-t7",
+    "urn:ujg:media-kraken:collection-t8",
+    "urn:ujg:media-kraken:collection-t9",
+    "urn:ujg:media-kraken:collection-t10",
+    "urn:ujg:media-kraken:collection-t11",
+    "urn:ujg:media-kraken:collection-t12",
+    "urn:ujg:media-kraken:collection-t13"
+   ],
+   "exitRefs": [
+    "urn:ujg:media-kraken:collection-home-exit"
+   ]
+  },
+  {
+   "@id": "urn:ujg:media-kraken:film-open-entry",
+   "@type": "JourneyEntry",
+   "label": "Open a film from the collection",
+   "stateRef": "urn:ujg:media-kraken:film-pending"
+  },
+  {
+   "@id": "urn:ujg:media-kraken:film-seen-entry",
+   "@type": "JourneyEntry",
+   "label": "Open a film already watched",
+   "stateRef": "urn:ujg:media-kraken:film-watched"
+  },
+  {
+   "@id": "urn:ujg:media-kraken:film-pending",
+   "@type": "State",
+   "label": "Film to watch: poster, description, year, links, menu “Open actions menu”"
+  },
+  {
+   "@id": "urn:ujg:media-kraken:film-saving",
+   "@type": "State",
+   "label": "“Saving changes...” when the pod takes more than a second"
+  },
+  {
+   "@id": "urn:ujg:media-kraken:film-watched",
+   "@type": "State",
+   "label": "Film marked as watched"
+  },
+  {
+   "@id": "urn:ujg:media-kraken:film-later",
+   "@type": "State",
+   "label": "“Mark this movie to watch later?”: asks because the watch history will be deleted"
+  },
+  {
+   "@id": "urn:ujg:media-kraken:film-failed",
+   "@type": "State",
+   "label": "Saving failed without any message: the film still looks watched"
+  },
+  {
+   "@id": "urn:ujg:media-kraken:film-delete",
+   "@type": "State",
+   "label": "“Delete this movie?”"
+  },
+  {
+   "@id": "urn:ujg:media-kraken:film-deletefailed",
+   "@type": "State",
+   "label": "The film is gone from the collection, but with “Something went wrong, but it's not your fault. Try again!”"
+  },
+  {
+   "@id": "urn:ujg:media-kraken:film-gone-exit",
+   "@type": "JourneyExit",
+   "label": "Film removed"
+  },
+  {
+   "@id": "urn:ujg:media-kraken:film-left-exit",
+   "@type": "JourneyExit",
+   "label": "Left the film"
+  },
+  {
+   "@id": "urn:ujg:media-kraken:film-t1",
+   "@type": "Transition",
+   "label": "Menu → “Watch”: saved in the pod straight away",
+   "from": "urn:ujg:media-kraken:film-pending",
+   "to": "urn:ujg:media-kraken:film-saving",
+   "tags": [
+    "primary",
+    "pod-write"
+   ]
+  },
+  {
+   "@id": "urn:ujg:media-kraken:film-t2",
+   "@type": "Transition",
+   "label": "Pod has saved the change",
+   "from": "urn:ujg:media-kraken:film-saving",
+   "to": "urn:ujg:media-kraken:film-watched",
+   "tags": [
+    "primary",
+    "outcome"
+   ]
+  },
+  {
+   "@id": "urn:ujg:media-kraken:film-t3",
+   "@type": "Transition",
+   "label": "Pod not reachable or refuses",
+   "from": "urn:ujg:media-kraken:film-saving",
+   "to": "urn:ujg:media-kraken:film-failed",
+   "tags": [
+    "error"
+   ]
+  },
+  {
+   "@id": "urn:ujg:media-kraken:film-t4",
+   "@type": "Transition",
+   "label": "Open Media Kraken again: the film is back on the watch list, the change is lost",
+   "from": "urn:ujg:media-kraken:film-failed",
+   "to": "urn:ujg:media-kraken:film-pending",
+   "tags": [
+    "back"
+   ]
+  },
+  {
+   "@id": "urn:ujg:media-kraken:film-t5",
+   "@type": "Transition",
+   "label": "Menu → “Watch later”",
+   "from": "urn:ujg:media-kraken:film-watched",
+   "to": "urn:ujg:media-kraken:film-later"
+  },
+  {
+   "@id": "urn:ujg:media-kraken:film-t6",
+   "@type": "Transition",
+   "label": "“OK”: all watch dates of the film are deleted",
+   "from": "urn:ujg:media-kraken:film-later",
+   "to": "urn:ujg:media-kraken:film-pending",
+   "tags": [
+    "delete",
+    "pod-write"
+   ]
+  },
+  {
+   "@id": "urn:ujg:media-kraken:film-t7",
+   "@type": "Transition",
+   "label": "“Cancel”",
+   "from": "urn:ujg:media-kraken:film-later",
+   "to": "urn:ujg:media-kraken:film-watched",
+   "tags": [
+    "cancel"
+   ]
+  },
+  {
+   "@id": "urn:ujg:media-kraken:film-t8",
+   "@type": "Transition",
+   "label": "Menu → “Delete”",
+   "from": "urn:ujg:media-kraken:film-pending",
+   "to": "urn:ujg:media-kraken:film-delete"
+  },
+  {
+   "@id": "urn:ujg:media-kraken:film-t9",
+   "@type": "Transition",
+   "label": "Menu → “Delete”",
+   "from": "urn:ujg:media-kraken:film-watched",
+   "to": "urn:ujg:media-kraken:film-delete"
+  },
+  {
+   "@id": "urn:ujg:media-kraken:film-t10",
+   "@type": "Transition",
+   "label": "“Cancel” (film to watch)",
+   "from": "urn:ujg:media-kraken:film-delete",
+   "to": "urn:ujg:media-kraken:film-pending",
+   "tags": [
+    "cancel"
+   ]
+  },
+  {
+   "@id": "urn:ujg:media-kraken:film-t11",
+   "@type": "Transition",
+   "label": "“Cancel” (film watched)",
+   "from": "urn:ujg:media-kraken:film-delete",
+   "to": "urn:ujg:media-kraken:film-watched",
+   "tags": [
+    "cancel"
+   ]
+  },
+  {
+   "@id": "urn:ujg:media-kraken:film-t12",
+   "@type": "Transition",
+   "label": "“OK”: “… has been removed from your collection.”",
+   "from": "urn:ujg:media-kraken:film-delete",
+   "to": "urn:ujg:media-kraken:film-gone-exit",
+   "tags": [
+    "delete",
+    "outcome",
+    "pod-write"
+   ]
+  },
+  {
+   "@id": "urn:ujg:media-kraken:film-t13",
+   "@type": "Transition",
+   "label": "“OK” while the pod can't be reached",
+   "from": "urn:ujg:media-kraken:film-delete",
+   "to": "urn:ujg:media-kraken:film-deletefailed",
+   "tags": [
+    "error"
+   ]
+  },
+  {
+   "@id": "urn:ujg:media-kraken:film-t14",
+   "@type": "Transition",
+   "label": "Open Media Kraken again: the film is still in the pod and comes back",
+   "from": "urn:ujg:media-kraken:film-deletefailed",
+   "to": "urn:ujg:media-kraken:film-left-exit"
+  },
+  {
+   "@id": "urn:ujg:media-kraken:film-t15",
+   "@type": "Transition",
+   "label": "Go to another page",
+   "from": "urn:ujg:media-kraken:film-pending",
+   "to": "urn:ujg:media-kraken:film-left-exit",
+   "tags": [
+    "back"
+   ]
+  },
+  {
+   "@id": "urn:ujg:media-kraken:film-t16",
+   "@type": "Transition",
+   "label": "Go to another page",
+   "from": "urn:ujg:media-kraken:film-watched",
+   "to": "urn:ujg:media-kraken:film-left-exit",
+   "tags": [
+    "back"
+   ]
+  },
+  {
+   "@id": "urn:ujg:media-kraken:film-journey",
+   "@type": "Journey",
+   "label": "Look at a film",
+   "defaultEntryRef": "urn:ujg:media-kraken:film-open-entry",
+   "entryRefs": [
+    "urn:ujg:media-kraken:film-open-entry",
+    "urn:ujg:media-kraken:film-seen-entry"
+   ],
+   "stateRefs": [
+    "urn:ujg:media-kraken:film-pending",
+    "urn:ujg:media-kraken:film-saving",
+    "urn:ujg:media-kraken:film-watched",
+    "urn:ujg:media-kraken:film-later",
+    "urn:ujg:media-kraken:film-failed",
+    "urn:ujg:media-kraken:film-delete",
+    "urn:ujg:media-kraken:film-deletefailed"
+   ],
+   "transitionRefs": [
+    "urn:ujg:media-kraken:film-t1",
+    "urn:ujg:media-kraken:film-t2",
+    "urn:ujg:media-kraken:film-t3",
+    "urn:ujg:media-kraken:film-t4",
+    "urn:ujg:media-kraken:film-t5",
+    "urn:ujg:media-kraken:film-t6",
+    "urn:ujg:media-kraken:film-t7",
+    "urn:ujg:media-kraken:film-t8",
+    "urn:ujg:media-kraken:film-t9",
+    "urn:ujg:media-kraken:film-t10",
+    "urn:ujg:media-kraken:film-t11",
+    "urn:ujg:media-kraken:film-t12",
+    "urn:ujg:media-kraken:film-t13",
+    "urn:ujg:media-kraken:film-t14",
+    "urn:ujg:media-kraken:film-t15",
+    "urn:ujg:media-kraken:film-t16"
+   ],
+   "exitRefs": [
+    "urn:ujg:media-kraken:film-gone-exit",
+    "urn:ujg:media-kraken:film-left-exit"
+   ]
+  },
+  {
+   "@id": "urn:ujg:media-kraken:settings-settings-entry",
+   "@type": "JourneyEntry",
+   "label": "“Settings” in the menu",
+   "stateRef": "urn:ujg:media-kraken:settings-dialog"
+  },
+  {
+   "@id": "urn:ujg:media-kraken:settings-about-entry",
+   "@type": "JourneyEntry",
+   "label": "“about” in the footer",
+   "stateRef": "urn:ujg:media-kraken:settings-about"
+  },
+  {
+   "@id": "urn:ujg:media-kraken:settings-dialog",
+   "@type": "State",
+   "label": "“Settings”: switch for animations"
+  },
+  {
+   "@id": "urn:ujg:media-kraken:settings-about",
+   "@type": "State",
+   "label": "About the app: author, source code, and that film data comes from TMDB"
+  },
+  {
+   "@id": "urn:ujg:media-kraken:settings-closed-exit",
+   "@type": "JourneyExit",
+   "label": "Closed"
+  },
+  {
+   "@id": "urn:ujg:media-kraken:settings-t1",
+   "@type": "Transition",
+   "label": "Switch animations on or off (kept in the browser)",
+   "from": "urn:ujg:media-kraken:settings-dialog",
+   "to": "urn:ujg:media-kraken:settings-dialog"
+  },
+  {
+   "@id": "urn:ujg:media-kraken:settings-t2",
+   "@type": "Transition",
+   "label": "Click outside",
+   "from": "urn:ujg:media-kraken:settings-dialog",
+   "to": "urn:ujg:media-kraken:settings-closed-exit",
+   "tags": [
+    "back"
+   ]
+  },
+  {
+   "@id": "urn:ujg:media-kraken:settings-t3",
+   "@type": "Transition",
+   "label": "Click outside",
+   "from": "urn:ujg:media-kraken:settings-about",
+   "to": "urn:ujg:media-kraken:settings-closed-exit",
+   "tags": [
+    "back"
+   ]
+  },
+  {
+   "@id": "urn:ujg:media-kraken:settings-journey",
+   "@type": "Journey",
+   "label": "Settings and about",
+   "defaultEntryRef": "urn:ujg:media-kraken:settings-settings-entry",
+   "entryRefs": [
+    "urn:ujg:media-kraken:settings-settings-entry",
+    "urn:ujg:media-kraken:settings-about-entry"
+   ],
+   "stateRefs": [
+    "urn:ujg:media-kraken:settings-dialog",
+    "urn:ujg:media-kraken:settings-about"
+   ],
+   "transitionRefs": [
+    "urn:ujg:media-kraken:settings-t1",
+    "urn:ujg:media-kraken:settings-t2",
+    "urn:ujg:media-kraken:settings-t3"
+   ],
+   "exitRefs": [
+    "urn:ujg:media-kraken:settings-closed-exit"
+   ]
+  },
+  {
+   "@id": "urn:ujg:media-kraken:trouble-crash-entry",
+   "@type": "JourneyEntry",
+   "label": "Start failed: access refused, sign-in expired or pod not reachable",
+   "stateRef": "urn:ujg:media-kraken:trouble-crash"
+  },
+  {
+   "@id": "urn:ujg:media-kraken:trouble-document-entry",
+   "@type": "JourneyEntry",
+   "label": "A document in the film folder can't be read",
+   "stateRef": "urn:ujg:media-kraken:trouble-malformed"
+  },
+  {
+   "@id": "urn:ujg:media-kraken:trouble-crash",
+   "@type": "State",
+   "label": "“An unexpected problem crashed the application” or “There was an error trying to log in”: “Reload the page”, “View error details”, “Logout”"
+  },
+  {
+   "@id": "urn:ujg:media-kraken:trouble-malformed",
+   "@type": "State",
+   "label": "“There was a problem reading a document from your collection”: “Ignore this document and continue” (from the source, not seen running)"
+  },
+  {
+   "@id": "urn:ujg:media-kraken:trouble-details",
+   "@type": "State",
+   "label": "Error details for a bug report"
+  },
+  {
+   "@id": "urn:ujg:media-kraken:trouble-again-exit",
+   "@type": "JourneyExit",
+   "label": "Tried again"
+  },
+  {
+   "@id": "urn:ujg:media-kraken:trouble-out-exit",
+   "@type": "JourneyExit",
+   "label": "Logged out"
+  },
+  {
+   "@id": "urn:ujg:media-kraken:trouble-t1",
+   "@type": "Transition",
+   "label": "“Reload the page”",
+   "from": "urn:ujg:media-kraken:trouble-crash",
+   "to": "urn:ujg:media-kraken:trouble-again-exit",
+   "tags": [
+    "primary"
+   ]
+  },
+  {
+   "@id": "urn:ujg:media-kraken:trouble-t2",
+   "@type": "Transition",
+   "label": "“View error details”",
+   "from": "urn:ujg:media-kraken:trouble-crash",
+   "to": "urn:ujg:media-kraken:trouble-details"
+  },
+  {
+   "@id": "urn:ujg:media-kraken:trouble-t3",
+   "@type": "Transition",
+   "label": "Closed",
+   "from": "urn:ujg:media-kraken:trouble-details",
+   "to": "urn:ujg:media-kraken:trouble-crash",
+   "tags": [
+    "back"
+   ]
+  },
+  {
+   "@id": "urn:ujg:media-kraken:trouble-t4",
+   "@type": "Transition",
+   "label": "“Logout”",
+   "from": "urn:ujg:media-kraken:trouble-crash",
+   "to": "urn:ujg:media-kraken:trouble-out-exit"
+  },
+  {
+   "@id": "urn:ujg:media-kraken:trouble-t5",
+   "@type": "Transition",
+   "label": "“Ignore this document and continue”",
+   "from": "urn:ujg:media-kraken:trouble-malformed",
+   "to": "urn:ujg:media-kraken:trouble-again-exit",
+   "tags": [
+    "primary"
+   ]
+  },
+  {
+   "@id": "urn:ujg:media-kraken:trouble-journey",
+   "@type": "Journey",
+   "label": "The app can't start or read the pod",
+   "defaultEntryRef": "urn:ujg:media-kraken:trouble-crash-entry",
+   "entryRefs": [
+    "urn:ujg:media-kraken:trouble-crash-entry",
+    "urn:ujg:media-kraken:trouble-document-entry"
+   ],
+   "stateRefs": [
+    "urn:ujg:media-kraken:trouble-crash",
+    "urn:ujg:media-kraken:trouble-malformed",
+    "urn:ujg:media-kraken:trouble-details"
+   ],
+   "transitionRefs": [
+    "urn:ujg:media-kraken:trouble-t1",
+    "urn:ujg:media-kraken:trouble-t2",
+    "urn:ujg:media-kraken:trouble-t3",
+    "urn:ujg:media-kraken:trouble-t4",
+    "urn:ujg:media-kraken:trouble-t5"
+   ],
+   "exitRefs": [
+    "urn:ujg:media-kraken:trouble-again-exit",
+    "urn:ujg:media-kraken:trouble-out-exit"
+   ]
+  },
+  {
+   "@id": "urn:ujg:media-kraken:viewer-open-entry",
+   "@type": "JourneyEntry",
+   "label": "Open /viewer",
+   "stateRef": "urn:ujg:media-kraken:viewer-form"
+  },
+  {
+   "@id": "urn:ujg:media-kraken:viewer-link-entry",
+   "@type": "JourneyEntry",
+   "label": "Open a viewer link with a collection in it",
+   "stateRef": "urn:ujg:media-kraken:viewer-loading"
+  },
+  {
+   "@id": "urn:ujg:media-kraken:viewer-form",
+   "@type": "State",
+   "label": "“Media Kraken Viewer”: “Movies collection url” and “Load collection”; no sign-in"
+  },
+  {
+   "@id": "urn:ujg:media-kraken:viewer-loading",
+   "@type": "State",
+   "label": "Films are read from the folder"
+  },
+  {
+   "@id": "urn:ujg:media-kraken:viewer-missing",
+   "@type": "State",
+   "label": "“I couldn't find any movies at …”: no film there, or the folder isn't public"
+  },
+  {
+   "@id": "urn:ujg:media-kraken:viewer-collection",
+   "@type": "State",
+   "label": "Films of the folder as posters"
+  },
+  {
+   "@id": "urn:ujg:media-kraken:viewer-film",
+   "@type": "State",
+   "label": "One film of the collection"
+  },
+  {
+   "@id": "urn:ujg:media-kraken:viewer-left-exit",
+   "@type": "JourneyExit",
+   "label": "Viewer left"
+  },
+  {
+   "@id": "urn:ujg:media-kraken:viewer-t1",
+   "@type": "Transition",
+   "label": "“Load collection”",
+   "from": "urn:ujg:media-kraken:viewer-form",
+   "to": "urn:ujg:media-kraken:viewer-loading",
+   "tags": [
+    "primary"
+   ]
+  },
+  {
+   "@id": "urn:ujg:media-kraken:viewer-t2",
+   "@type": "Transition",
+   "label": "Films found; the address bar can be shared",
+   "from": "urn:ujg:media-kraken:viewer-loading",
+   "to": "urn:ujg:media-kraken:viewer-collection",
+   "tags": [
+    "primary",
+    "outcome"
+   ]
+  },
+  {
+   "@id": "urn:ujg:media-kraken:viewer-t3",
+   "@type": "Transition",
+   "label": "Nothing readable; Media Kraken itself can't make a collection public, that takes another app",
+   "from": "urn:ujg:media-kraken:viewer-loading",
+   "to": "urn:ujg:media-kraken:viewer-missing",
+   "tags": [
+    "error"
+   ]
+  },
+  {
+   "@id": "urn:ujg:media-kraken:viewer-t4",
+   "@type": "Transition",
+   "label": "“Load collection” with another address",
+   "from": "urn:ujg:media-kraken:viewer-missing",
+   "to": "urn:ujg:media-kraken:viewer-loading"
+  },
+  {
+   "@id": "urn:ujg:media-kraken:viewer-t5",
+   "@type": "Transition",
+   "label": "Leave",
+   "from": "urn:ujg:media-kraken:viewer-missing",
+   "to": "urn:ujg:media-kraken:viewer-left-exit",
+   "tags": [
+    "cancel"
+   ]
+  },
+  {
+   "@id": "urn:ujg:media-kraken:viewer-t6",
+   "@type": "Transition",
+   "label": "Click a film",
+   "from": "urn:ujg:media-kraken:viewer-collection",
+   "to": "urn:ujg:media-kraken:viewer-film"
+  },
+  {
+   "@id": "urn:ujg:media-kraken:viewer-t7",
+   "@type": "Transition",
+   "label": "Closed",
+   "from": "urn:ujg:media-kraken:viewer-film",
+   "to": "urn:ujg:media-kraken:viewer-collection",
+   "tags": [
+    "back"
+   ]
+  },
+  {
+   "@id": "urn:ujg:media-kraken:viewer-t8",
+   "@type": "Transition",
+   "label": "Leave",
+   "from": "urn:ujg:media-kraken:viewer-collection",
+   "to": "urn:ujg:media-kraken:viewer-left-exit",
+   "tags": [
+    "back"
+   ]
+  },
+  {
+   "@id": "urn:ujg:media-kraken:viewer-journey",
+   "@type": "Journey",
+   "label": "Look at somebody's public collection",
+   "defaultEntryRef": "urn:ujg:media-kraken:viewer-open-entry",
+   "entryRefs": [
+    "urn:ujg:media-kraken:viewer-open-entry",
+    "urn:ujg:media-kraken:viewer-link-entry"
+   ],
+   "stateRefs": [
+    "urn:ujg:media-kraken:viewer-form",
+    "urn:ujg:media-kraken:viewer-loading",
+    "urn:ujg:media-kraken:viewer-missing",
+    "urn:ujg:media-kraken:viewer-collection",
+    "urn:ujg:media-kraken:viewer-film"
+   ],
+   "transitionRefs": [
+    "urn:ujg:media-kraken:viewer-t1",
+    "urn:ujg:media-kraken:viewer-t2",
+    "urn:ujg:media-kraken:viewer-t3",
+    "urn:ujg:media-kraken:viewer-t4",
+    "urn:ujg:media-kraken:viewer-t5",
+    "urn:ujg:media-kraken:viewer-t6",
+    "urn:ujg:media-kraken:viewer-t7",
+    "urn:ujg:media-kraken:viewer-t8"
+   ],
+   "exitRefs": [
+    "urn:ujg:media-kraken:viewer-left-exit"
+   ]
+  },
+  {
+   "@id": "urn:ujg:media-kraken:app-loading-surface",
+   "@type": "Surface",
+   "graphNodeRef": "urn:ujg:media-kraken:app-loading"
+  },
+  {
+   "@id": "urn:ujg:media-kraken:app-welcome-surface",
+   "@type": "Surface",
+   "graphNodeRef": "urn:ujg:media-kraken:app-welcome"
+  },
+  {
+   "@id": "urn:ujg:media-kraken:app-home-surface",
+   "@type": "Surface",
+   "graphNodeRef": "urn:ujg:media-kraken:app-home"
+  },
+  {
+   "@id": "urn:ujg:media-kraken:app-alldone-surface",
+   "@type": "Surface",
+   "graphNodeRef": "urn:ujg:media-kraken:app-alldone"
+  },
+  {
+   "@id": "urn:ujg:media-kraken:app-menu-surface",
+   "@type": "Surface",
+   "graphNodeRef": "urn:ujg:media-kraken:app-menu"
+  },
+  {
+   "@id": "urn:ujg:media-kraken:app-offlinelogout-surface",
+   "@type": "Surface",
+   "graphNodeRef": "urn:ujg:media-kraken:app-offlinelogout"
+  },
+  {
+   "@id": "urn:ujg:media-kraken:app-notfound-surface",
+   "@type": "Surface",
+   "graphNodeRef": "urn:ujg:media-kraken:app-notfound"
+  },
+  {
+   "@id": "urn:ujg:media-kraken:signin-choose-surface",
+   "@type": "Surface",
+   "graphNodeRef": "urn:ujg:media-kraken:signin-choose"
+  },
+  {
+   "@id": "urn:ujg:media-kraken:signin-help-surface",
+   "@type": "Surface",
+   "graphNodeRef": "urn:ujg:media-kraken:signin-help"
+  },
+  {
+   "@id": "urn:ujg:media-kraken:signin-form-surface",
+   "@type": "Surface",
+   "graphNodeRef": "urn:ujg:media-kraken:signin-form"
+  },
+  {
+   "@id": "urn:ujg:media-kraken:signin-method-surface",
+   "@type": "Surface",
+   "graphNodeRef": "urn:ujg:media-kraken:signin-method"
+  },
+  {
+   "@id": "urn:ujg:media-kraken:signin-legacy-surface",
+   "@type": "Surface",
+   "graphNodeRef": "urn:ujg:media-kraken:signin-legacy"
+  },
+  {
+   "@id": "urn:ujg:media-kraken:signin-going-surface",
+   "@type": "Surface",
+   "graphNodeRef": "urn:ujg:media-kraken:signin-going"
+  },
+  {
+   "@id": "urn:ujg:media-kraken:signin-failed-surface",
+   "@type": "Surface",
+   "graphNodeRef": "urn:ujg:media-kraken:signin-failed"
+  },
+  {
+   "@id": "urn:ujg:media-kraken:signin-previous-surface",
+   "@type": "Surface",
+   "graphNodeRef": "urn:ujg:media-kraken:signin-previous"
+  },
+  {
+   "@id": "urn:ujg:media-kraken:signin-setup-surface",
+   "@type": "Surface",
+   "graphNodeRef": "urn:ujg:media-kraken:signin-setup"
+  },
+  {
+   "@id": "urn:ujg:media-kraken:provider-page-surface",
+   "@type": "Surface",
+   "graphNodeRef": "urn:ujg:media-kraken:provider-page"
+  },
+  {
+   "@id": "urn:ujg:media-kraken:import-sources-surface",
+   "@type": "Surface",
+   "graphNodeRef": "urn:ujg:media-kraken:import-sources"
+  },
+  {
+   "@id": "urn:ujg:media-kraken:import-imdb-surface",
+   "@type": "Surface",
+   "graphNodeRef": "urn:ujg:media-kraken:import-imdb"
+  },
+  {
+   "@id": "urn:ujg:media-kraken:import-kickstart-surface",
+   "@type": "Surface",
+   "graphNodeRef": "urn:ujg:media-kraken:import-kickstart"
+  },
+  {
+   "@id": "urn:ujg:media-kraken:import-badfile-surface",
+   "@type": "Surface",
+   "graphNodeRef": "urn:ujg:media-kraken:import-badfile"
+  },
+  {
+   "@id": "urn:ujg:media-kraken:import-progress-surface",
+   "@type": "Surface",
+   "graphNodeRef": "urn:ujg:media-kraken:import-progress"
+  },
+  {
+   "@id": "urn:ujg:media-kraken:import-result-surface",
+   "@type": "Surface",
+   "graphNodeRef": "urn:ujg:media-kraken:import-result"
+  },
+  {
+   "@id": "urn:ujg:media-kraken:import-details-surface",
+   "@type": "Surface",
+   "graphNodeRef": "urn:ujg:media-kraken:import-details"
+  },
+  {
+   "@id": "urn:ujg:media-kraken:search-field-surface",
+   "@type": "Surface",
+   "graphNodeRef": "urn:ujg:media-kraken:search-field"
+  },
+  {
+   "@id": "urn:ujg:media-kraken:search-searching-surface",
+   "@type": "Surface",
+   "graphNodeRef": "urn:ujg:media-kraken:search-searching"
+  },
+  {
+   "@id": "urn:ujg:media-kraken:search-results-surface",
+   "@type": "Surface",
+   "graphNodeRef": "urn:ujg:media-kraken:search-results"
+  },
+  {
+   "@id": "urn:ujg:media-kraken:search-none-surface",
+   "@type": "Surface",
+   "graphNodeRef": "urn:ujg:media-kraken:search-none"
+  },
+  {
+   "@id": "urn:ujg:media-kraken:search-offline-surface",
+   "@type": "Surface",
+   "graphNodeRef": "urn:ujg:media-kraken:search-offline"
+  },
+  {
+   "@id": "urn:ujg:media-kraken:search-film-surface",
+   "@type": "Surface",
+   "graphNodeRef": "urn:ujg:media-kraken:search-film"
+  },
+  {
+   "@id": "urn:ujg:media-kraken:search-added-surface",
+   "@type": "Surface",
+   "graphNodeRef": "urn:ujg:media-kraken:search-added"
+  },
+  {
+   "@id": "urn:ujg:media-kraken:collection-grid-surface",
+   "@type": "Surface",
+   "graphNodeRef": "urn:ujg:media-kraken:collection-grid"
+  },
+  {
+   "@id": "urn:ujg:media-kraken:collection-filter-surface",
+   "@type": "Surface",
+   "graphNodeRef": "urn:ujg:media-kraken:collection-filter"
+  },
+  {
+   "@id": "urn:ujg:media-kraken:collection-nothing-surface",
+   "@type": "Surface",
+   "graphNodeRef": "urn:ujg:media-kraken:collection-nothing"
+  },
+  {
+   "@id": "urn:ujg:media-kraken:collection-menu-surface",
+   "@type": "Surface",
+   "graphNodeRef": "urn:ujg:media-kraken:collection-menu"
+  },
+  {
+   "@id": "urn:ujg:media-kraken:film-pending-surface",
+   "@type": "Surface",
+   "graphNodeRef": "urn:ujg:media-kraken:film-pending"
+  },
+  {
+   "@id": "urn:ujg:media-kraken:film-saving-surface",
+   "@type": "Surface",
+   "graphNodeRef": "urn:ujg:media-kraken:film-saving"
+  },
+  {
+   "@id": "urn:ujg:media-kraken:film-watched-surface",
+   "@type": "Surface",
+   "graphNodeRef": "urn:ujg:media-kraken:film-watched"
+  },
+  {
+   "@id": "urn:ujg:media-kraken:film-later-surface",
+   "@type": "Surface",
+   "graphNodeRef": "urn:ujg:media-kraken:film-later"
+  },
+  {
+   "@id": "urn:ujg:media-kraken:film-failed-surface",
+   "@type": "Surface",
+   "graphNodeRef": "urn:ujg:media-kraken:film-failed"
+  },
+  {
+   "@id": "urn:ujg:media-kraken:film-delete-surface",
+   "@type": "Surface",
+   "graphNodeRef": "urn:ujg:media-kraken:film-delete"
+  },
+  {
+   "@id": "urn:ujg:media-kraken:film-deletefailed-surface",
+   "@type": "Surface",
+   "graphNodeRef": "urn:ujg:media-kraken:film-deletefailed"
+  },
+  {
+   "@id": "urn:ujg:media-kraken:settings-dialog-surface",
+   "@type": "Surface",
+   "graphNodeRef": "urn:ujg:media-kraken:settings-dialog"
+  },
+  {
+   "@id": "urn:ujg:media-kraken:settings-about-surface",
+   "@type": "Surface",
+   "graphNodeRef": "urn:ujg:media-kraken:settings-about"
+  },
+  {
+   "@id": "urn:ujg:media-kraken:trouble-crash-surface",
+   "@type": "Surface",
+   "graphNodeRef": "urn:ujg:media-kraken:trouble-crash"
+  },
+  {
+   "@id": "urn:ujg:media-kraken:trouble-malformed-surface",
+   "@type": "Surface",
+   "graphNodeRef": "urn:ujg:media-kraken:trouble-malformed"
+  },
+  {
+   "@id": "urn:ujg:media-kraken:trouble-details-surface",
+   "@type": "Surface",
+   "graphNodeRef": "urn:ujg:media-kraken:trouble-details"
+  },
+  {
+   "@id": "urn:ujg:media-kraken:viewer-form-surface",
+   "@type": "Surface",
+   "graphNodeRef": "urn:ujg:media-kraken:viewer-form"
+  },
+  {
+   "@id": "urn:ujg:media-kraken:viewer-loading-surface",
+   "@type": "Surface",
+   "graphNodeRef": "urn:ujg:media-kraken:viewer-loading"
+  },
+  {
+   "@id": "urn:ujg:media-kraken:viewer-missing-surface",
+   "@type": "Surface",
+   "graphNodeRef": "urn:ujg:media-kraken:viewer-missing"
+  },
+  {
+   "@id": "urn:ujg:media-kraken:viewer-collection-surface",
+   "@type": "Surface",
+   "graphNodeRef": "urn:ujg:media-kraken:viewer-collection"
+  },
+  {
+   "@id": "urn:ujg:media-kraken:viewer-film-surface",
+   "@type": "Surface",
+   "graphNodeRef": "urn:ujg:media-kraken:viewer-film"
+  }
+ ]
+}

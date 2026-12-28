@@ -16,8 +16,6 @@ import { About } from "@/pages/About";
 import { useSolid } from "@/lib/solid-context";
 import { useEffect, useState } from "react";
 import { useDevice, type Device } from "@/lib/device-context";
-import { useShapeLang } from "@/lib/shape-lang-context";
-import { SHAPE_LANGS } from "@/lib/shapes";
 import { subscribeCatalog } from "@/lib/apps";
 import { usePendingSubmissionFlush } from "@/lib/use-pending-flush";
 import { Smartphone, Monitor } from "lucide-react";
@@ -38,11 +36,6 @@ function deviceToggleApplies(pathname: string): boolean {
   return pathname === "/" || pathname === "/screens" || pathname.startsWith("/author/");
 }
 
-// App pages render data shapes; the screen detail carries an inline switch.
-function shapeLangApplies(pathname: string): boolean {
-  return pathname.startsWith("/app/");
-}
-
 function SubNav() {
   const { isAdmin } = useSolid();
   const { pathname } = useLocation();
@@ -59,44 +52,19 @@ function SubNav() {
             end={(s as { end?: boolean }).end}
             className={({ isActive }) =>
               cn(
-                "relative shrink-0 py-3 text-sm font-medium transition-colors",
+                // The ring goes around the word: the row scrolls sideways and would cut off one around the whole link.
+                "group relative shrink-0 py-3 text-sm font-medium outline-none transition-colors",
                 isActive
                   ? "text-foreground after:absolute after:inset-x-0 after:bottom-0 after:h-0.5 after:bg-foreground"
                   : "text-muted-foreground hover:text-foreground"
               )
             }
           >
-            {s.label}
+            <span className="-mx-2 block rounded-md px-2 group-focus-visible:ring-2 group-focus-visible:ring-ring">{s.label}</span>
           </NavLink>
         ))}
-        {shapeLangApplies(pathname) && <ShapeLangToggle className="ml-auto" />}
         {deviceToggleApplies(pathname) && <DeviceToggle />}
       </div>
-    </div>
-  );
-}
-
-// Global shape-notation switch — LinkML / SHACL / ShEx for every shape panel.
-function ShapeLangToggle({ className }: { className?: string }) {
-  const { lang, setLang } = useShapeLang();
-  return (
-    <div className={cn("flex shrink-0 items-center gap-1 rounded-full bg-secondary p-1", className)}>
-      {SHAPE_LANGS.map(({ key, label }) => (
-        <button
-          key={key}
-          onClick={() => setLang(key)}
-          aria-pressed={lang === key}
-          title={`Show shapes as ${label}`}
-          className={cn(
-            "h-7 rounded-full px-2.5 text-xs font-medium transition-colors",
-            lang === key
-              ? "bg-background text-foreground shadow"
-              : "text-muted-foreground hover:text-foreground"
-          )}
-        >
-          {label}
-        </button>
-      ))}
     </div>
   );
 }

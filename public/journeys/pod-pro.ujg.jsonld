@@ -1,0 +1,622 @@
+{
+ "@context": [
+  "https://ujg.specs.openuji.org/ed/ns/core.context.jsonld",
+  "https://ujg.specs.openuji.org/ed/ns/graph.context.jsonld",
+  "https://ujg.specs.openuji.org/ed/ns/surface.context.jsonld",
+  "https://solid-app-gallery.mpeters.dev/journeys/ujg-ref-keys.context.jsonld"
+ ],
+ "@id": "urn:ujg:pod-pro",
+ "@type": "UJGDocument",
+ "nodes": [
+  {
+   "@id": "urn:ujg:pod-pro:web",
+   "@type": "Touchpoint",
+   "label": "PodPro (web)",
+   "journeyRefs": [
+    "urn:ujg:pod-pro:app-journey",
+    "urn:ujg:pod-pro:login-journey",
+    "urn:ujg:pod-pro:connect-journey",
+    "urn:ujg:pod-pro:browse-journey"
+   ]
+  },
+  {
+   "@id": "urn:ujg:pod-pro:provider",
+   "@type": "Touchpoint",
+   "label": "Identity provider (web)",
+   "journeyRefs": [
+    "urn:ujg:pod-pro:login-journey"
+   ]
+  },
+  {
+   "@id": "urn:ujg:pod-pro:app-open-entry",
+   "@type": "JourneyEntry",
+   "label": "Open podpro.dev",
+   "stateRef": "urn:ujg:pod-pro:app-home"
+  },
+  {
+   "@id": "urn:ujg:pod-pro:app-home",
+   "@type": "State",
+   "label": "Signed out: “You have not yet connected a Pod.” with “Connect a Pod” and “Login”; editor with “// Welcome to Pod Pro!”; below it the tabs “HEADERS” and “LINKS” (empty)"
+  },
+  {
+   "@id": "urn:ujg:pod-pro:app-about",
+   "@type": "State",
+   "label": "“About PodPro”: features and the e-mail address for feedback"
+  },
+  {
+   "@id": "urn:ujg:pod-pro:app-login-flow",
+   "@type": "CompositeState",
+   "label": "Log in to your Solid Pod",
+   "subjourneyRefs": [
+    "urn:ujg:pod-pro:login-journey"
+   ]
+  },
+  {
+   "@id": "urn:ujg:pod-pro:app-connect-flow",
+   "@type": "CompositeState",
+   "label": "Connect a pod",
+   "subjourneyRefs": [
+    "urn:ujg:pod-pro:connect-journey"
+   ]
+  },
+  {
+   "@id": "urn:ujg:pod-pro:app-browse-flow",
+   "@type": "CompositeState",
+   "label": "Browse and edit",
+   "subjourneyRefs": [
+    "urn:ujg:pod-pro:browse-journey"
+   ]
+  },
+  {
+   "@id": "urn:ujg:pod-pro:app-closed-exit",
+   "@type": "JourneyExit",
+   "label": "Page closed"
+  },
+  {
+   "@id": "urn:ujg:pod-pro:app-t1",
+   "@type": "Transition",
+   "label": "“About PodPro”",
+   "from": "urn:ujg:pod-pro:app-home",
+   "to": "urn:ujg:pod-pro:app-about"
+  },
+  {
+   "@id": "urn:ujg:pod-pro:app-t2",
+   "@type": "Transition",
+   "label": "“Close”",
+   "from": "urn:ujg:pod-pro:app-about",
+   "to": "urn:ujg:pod-pro:app-home",
+   "tags": [
+    "back"
+   ]
+  },
+  {
+   "@id": "urn:ujg:pod-pro:app-t3",
+   "@type": "Transition",
+   "label": "“Login”: “to make authenticated requests”",
+   "from": "urn:ujg:pod-pro:app-home",
+   "to": "urn:ujg:pod-pro:app-login-flow",
+   "tags": [
+    "primary"
+   ]
+  },
+  {
+   "@id": "urn:ujg:pod-pro:app-t4",
+   "@type": "Transition",
+   "label": "Not logged in",
+   "from": "urn:ujg:pod-pro:app-login-flow",
+   "to": "urn:ujg:pod-pro:app-home",
+   "tags": [
+    "cancel"
+   ]
+  },
+  {
+   "@id": "urn:ujg:pod-pro:app-t5",
+   "@type": "Transition",
+   "label": "Logged in (developer’s post, not tested)",
+   "from": "urn:ujg:pod-pro:app-login-flow",
+   "to": "urn:ujg:pod-pro:app-browse-flow",
+   "tags": [
+    "outcome"
+   ]
+  },
+  {
+   "@id": "urn:ujg:pod-pro:app-t6",
+   "@type": "Transition",
+   "label": "“Connect a Pod”: public data needs no login",
+   "from": "urn:ujg:pod-pro:app-home",
+   "to": "urn:ujg:pod-pro:app-connect-flow"
+  },
+  {
+   "@id": "urn:ujg:pod-pro:app-t7",
+   "@type": "Transition",
+   "label": "“Cancel”",
+   "from": "urn:ujg:pod-pro:app-connect-flow",
+   "to": "urn:ujg:pod-pro:app-home",
+   "tags": [
+    "cancel"
+   ]
+  },
+  {
+   "@id": "urn:ujg:pod-pro:app-t8",
+   "@type": "Transition",
+   "label": "Pod connected (not tested)",
+   "from": "urn:ujg:pod-pro:app-connect-flow",
+   "to": "urn:ujg:pod-pro:app-browse-flow",
+   "tags": [
+    "outcome"
+   ]
+  },
+  {
+   "@id": "urn:ujg:pod-pro:app-t9",
+   "@type": "Transition",
+   "label": "Connect another pod; several can be open at once (About text, not tested)",
+   "from": "urn:ujg:pod-pro:app-browse-flow",
+   "to": "urn:ujg:pod-pro:app-connect-flow"
+  },
+  {
+   "@id": "urn:ujg:pod-pro:app-t10",
+   "@type": "Transition",
+   "label": "Close the page (not tested)",
+   "from": "urn:ujg:pod-pro:app-browse-flow",
+   "to": "urn:ujg:pod-pro:app-closed-exit"
+  },
+  {
+   "@id": "urn:ujg:pod-pro:app-t11",
+   "@type": "Transition",
+   "label": "Close the page",
+   "from": "urn:ujg:pod-pro:app-home",
+   "to": "urn:ujg:pod-pro:app-closed-exit"
+  },
+  {
+   "@id": "urn:ujg:pod-pro:app-journey",
+   "@type": "Journey",
+   "label": "PodPro (editor)",
+   "defaultEntryRef": "urn:ujg:pod-pro:app-open-entry",
+   "entryRefs": [
+    "urn:ujg:pod-pro:app-open-entry"
+   ],
+   "stateRefs": [
+    "urn:ujg:pod-pro:app-home",
+    "urn:ujg:pod-pro:app-about",
+    "urn:ujg:pod-pro:app-login-flow",
+    "urn:ujg:pod-pro:app-connect-flow",
+    "urn:ujg:pod-pro:app-browse-flow"
+   ],
+   "transitionRefs": [
+    "urn:ujg:pod-pro:app-t1",
+    "urn:ujg:pod-pro:app-t2",
+    "urn:ujg:pod-pro:app-t3",
+    "urn:ujg:pod-pro:app-t4",
+    "urn:ujg:pod-pro:app-t5",
+    "urn:ujg:pod-pro:app-t6",
+    "urn:ujg:pod-pro:app-t7",
+    "urn:ujg:pod-pro:app-t8",
+    "urn:ujg:pod-pro:app-t9",
+    "urn:ujg:pod-pro:app-t10",
+    "urn:ujg:pod-pro:app-t11"
+   ],
+   "exitRefs": [
+    "urn:ujg:pod-pro:app-closed-exit"
+   ]
+  },
+  {
+   "@id": "urn:ujg:pod-pro:login-page-entry",
+   "@type": "JourneyEntry",
+   "label": "“Login”",
+   "stateRef": "urn:ujg:pod-pro:login-form"
+  },
+  {
+   "@id": "urn:ujg:pod-pro:login-form",
+   "@type": "State",
+   "label": "“Your ID provider”: any address, three suggestions; “Stay logged in” is ticked: PodPro then asks for a refresh token and renews the access itself"
+  },
+  {
+   "@id": "urn:ujg:pod-pro:login-failed",
+   "@type": "State",
+   "label": "“Could not authenticate with your ID provider”; the address stays in the field",
+   "tags": [
+    "error"
+   ]
+  },
+  {
+   "@id": "urn:ujg:pod-pro:login-provider",
+   "@type": "State",
+   "label": "The provider’s own pages: password and consent (not tested)"
+  },
+  {
+   "@id": "urn:ujg:pod-pro:login-in-exit",
+   "@type": "JourneyExit",
+   "label": "Logged in"
+  },
+  {
+   "@id": "urn:ujg:pod-pro:login-out-exit",
+   "@type": "JourneyExit",
+   "label": "Not logged in"
+  },
+  {
+   "@id": "urn:ujg:pod-pro:login-t1",
+   "@type": "Transition",
+   "label": "“Log in”: PodPro’s server contacts the provider (not tested)",
+   "from": "urn:ujg:pod-pro:login-form",
+   "to": "urn:ujg:pod-pro:login-provider",
+   "tags": [
+    "primary"
+   ]
+  },
+  {
+   "@id": "urn:ujg:pod-pro:login-t2",
+   "@type": "Transition",
+   "label": "PodPro’s server can’t reach a provider there, for example on localhost, or https:// is missing",
+   "from": "urn:ujg:pod-pro:login-form",
+   "to": "urn:ujg:pod-pro:login-failed",
+   "tags": [
+    "error"
+   ]
+  },
+  {
+   "@id": "urn:ujg:pod-pro:login-t3",
+   "@type": "Transition",
+   "label": "Correct the address",
+   "from": "urn:ujg:pod-pro:login-failed",
+   "to": "urn:ujg:pod-pro:login-form"
+  },
+  {
+   "@id": "urn:ujg:pod-pro:login-t4",
+   "@type": "Transition",
+   "label": "Allowed (not tested)",
+   "from": "urn:ujg:pod-pro:login-provider",
+   "to": "urn:ujg:pod-pro:login-in-exit",
+   "tags": [
+    "outcome"
+   ]
+  },
+  {
+   "@id": "urn:ujg:pod-pro:login-t5",
+   "@type": "Transition",
+   "label": "Refused (not tested)",
+   "from": "urn:ujg:pod-pro:login-provider",
+   "to": "urn:ujg:pod-pro:login-out-exit",
+   "tags": [
+    "cancel"
+   ]
+  },
+  {
+   "@id": "urn:ujg:pod-pro:login-t6",
+   "@type": "Transition",
+   "label": "Browser’s back button",
+   "from": "urn:ujg:pod-pro:login-form",
+   "to": "urn:ujg:pod-pro:login-out-exit",
+   "tags": [
+    "back"
+   ]
+  },
+  {
+   "@id": "urn:ujg:pod-pro:login-journey",
+   "@type": "Journey",
+   "label": "Log in to your Solid Pod",
+   "defaultEntryRef": "urn:ujg:pod-pro:login-page-entry",
+   "entryRefs": [
+    "urn:ujg:pod-pro:login-page-entry"
+   ],
+   "stateRefs": [
+    "urn:ujg:pod-pro:login-form",
+    "urn:ujg:pod-pro:login-failed",
+    "urn:ujg:pod-pro:login-provider"
+   ],
+   "transitionRefs": [
+    "urn:ujg:pod-pro:login-t1",
+    "urn:ujg:pod-pro:login-t2",
+    "urn:ujg:pod-pro:login-t3",
+    "urn:ujg:pod-pro:login-t4",
+    "urn:ujg:pod-pro:login-t5",
+    "urn:ujg:pod-pro:login-t6"
+   ],
+   "exitRefs": [
+    "urn:ujg:pod-pro:login-in-exit",
+    "urn:ujg:pod-pro:login-out-exit"
+   ]
+  },
+  {
+   "@id": "urn:ujg:pod-pro:connect-dialog-entry",
+   "@type": "JourneyEntry",
+   "label": "“Connect a Pod”",
+   "stateRef": "urn:ujg:pod-pro:connect-dialog"
+  },
+  {
+   "@id": "urn:ujg:pod-pro:connect-dialog",
+   "@type": "State",
+   "label": "“Connect a Pod”: “Pod’s URI”, for example https://my.pod.com/me/"
+  },
+  {
+   "@id": "urn:ujg:pod-pro:connect-none",
+   "@type": "State",
+   "label": "“no pod found” under the field",
+   "tags": [
+    "error"
+   ]
+  },
+  {
+   "@id": "urn:ujg:pod-pro:connect-done-exit",
+   "@type": "JourneyExit",
+   "label": "Pod connected"
+  },
+  {
+   "@id": "urn:ujg:pod-pro:connect-cancel-exit",
+   "@type": "JourneyExit",
+   "label": "Closed"
+  },
+  {
+   "@id": "urn:ujg:pod-pro:connect-t1",
+   "@type": "Transition",
+   "label": "“Connect Pod”: the pod appears as a tree (not tested)",
+   "from": "urn:ujg:pod-pro:connect-dialog",
+   "to": "urn:ujg:pod-pro:connect-done-exit",
+   "tags": [
+    "primary",
+    "outcome"
+   ]
+  },
+  {
+   "@id": "urn:ujg:pod-pro:connect-t2",
+   "@type": "Transition",
+   "label": "PodPro’s server can’t reach a pod there, for example on localhost",
+   "from": "urn:ujg:pod-pro:connect-dialog",
+   "to": "urn:ujg:pod-pro:connect-none",
+   "tags": [
+    "error"
+   ]
+  },
+  {
+   "@id": "urn:ujg:pod-pro:connect-t3",
+   "@type": "Transition",
+   "label": "Correct the address",
+   "from": "urn:ujg:pod-pro:connect-none",
+   "to": "urn:ujg:pod-pro:connect-dialog"
+  },
+  {
+   "@id": "urn:ujg:pod-pro:connect-t4",
+   "@type": "Transition",
+   "label": "“Cancel”",
+   "from": "urn:ujg:pod-pro:connect-dialog",
+   "to": "urn:ujg:pod-pro:connect-cancel-exit",
+   "tags": [
+    "cancel"
+   ]
+  },
+  {
+   "@id": "urn:ujg:pod-pro:connect-journey",
+   "@type": "Journey",
+   "label": "Connect a pod",
+   "defaultEntryRef": "urn:ujg:pod-pro:connect-dialog-entry",
+   "entryRefs": [
+    "urn:ujg:pod-pro:connect-dialog-entry"
+   ],
+   "stateRefs": [
+    "urn:ujg:pod-pro:connect-dialog",
+    "urn:ujg:pod-pro:connect-none"
+   ],
+   "transitionRefs": [
+    "urn:ujg:pod-pro:connect-t1",
+    "urn:ujg:pod-pro:connect-t2",
+    "urn:ujg:pod-pro:connect-t3",
+    "urn:ujg:pod-pro:connect-t4"
+   ],
+   "exitRefs": [
+    "urn:ujg:pod-pro:connect-done-exit",
+    "urn:ujg:pod-pro:connect-cancel-exit"
+   ]
+  },
+  {
+   "@id": "urn:ujg:pod-pro:browse-tree-entry",
+   "@type": "JourneyEntry",
+   "label": "A pod is connected",
+   "stateRef": "urn:ujg:pod-pro:browse-tree"
+  },
+  {
+   "@id": "urn:ujg:pod-pro:browse-tree",
+   "@type": "State",
+   "label": "The pod as a tree of containers and documents (not tested)"
+  },
+  {
+   "@id": "urn:ujg:pod-pro:browse-content",
+   "@type": "State",
+   "label": "Content in the editor with RDF colours; “HEADERS” shows request and response, “LINKS” the linked resources (not tested)"
+  },
+  {
+   "@id": "urn:ujg:pod-pro:browse-changed",
+   "@type": "State",
+   "label": "Changed text: the page tells PodPro’s server that there is something to save (page’s code, not tested)"
+  },
+  {
+   "@id": "urn:ujg:pod-pro:browse-expired",
+   "@type": "State",
+   "label": "Pop-up when the access token has expired (developer’s post, not tested)",
+   "tags": [
+    "error"
+   ]
+  },
+  {
+   "@id": "urn:ujg:pod-pro:browse-leave-exit",
+   "@type": "JourneyExit",
+   "label": "Another pod, or the page is closed"
+  },
+  {
+   "@id": "urn:ujg:pod-pro:browse-t1",
+   "@type": "Transition",
+   "label": "Click a resource (not tested)",
+   "from": "urn:ujg:pod-pro:browse-tree",
+   "to": "urn:ujg:pod-pro:browse-content",
+   "tags": [
+    "primary"
+   ]
+  },
+  {
+   "@id": "urn:ujg:pod-pro:browse-t2",
+   "@type": "Transition",
+   "label": "Create a resource (About text, not tested)",
+   "from": "urn:ujg:pod-pro:browse-tree",
+   "to": "urn:ujg:pod-pro:browse-tree",
+   "tags": [
+    "pod-write"
+   ]
+  },
+  {
+   "@id": "urn:ujg:pod-pro:browse-t3",
+   "@type": "Transition",
+   "label": "Delete a resource (About text, not tested)",
+   "from": "urn:ujg:pod-pro:browse-tree",
+   "to": "urn:ujg:pod-pro:browse-tree",
+   "tags": [
+    "delete",
+    "pod-write"
+   ]
+  },
+  {
+   "@id": "urn:ujg:pod-pro:browse-t4",
+   "@type": "Transition",
+   "label": "Follow an entry in “LINKS” (About text, not tested)",
+   "from": "urn:ujg:pod-pro:browse-content",
+   "to": "urn:ujg:pod-pro:browse-content"
+  },
+  {
+   "@id": "urn:ujg:pod-pro:browse-t5",
+   "@type": "Transition",
+   "label": "Type (not tested)",
+   "from": "urn:ujg:pod-pro:browse-content",
+   "to": "urn:ujg:pod-pro:browse-changed"
+  },
+  {
+   "@id": "urn:ujg:pod-pro:browse-t6",
+   "@type": "Transition",
+   "label": "Save: the text goes to PodPro’s server, which writes it to the pod (page’s code, not tested)",
+   "from": "urn:ujg:pod-pro:browse-changed",
+   "to": "urn:ujg:pod-pro:browse-content",
+   "tags": [
+    "pod-write",
+    "outcome"
+   ]
+  },
+  {
+   "@id": "urn:ujg:pod-pro:browse-t7",
+   "@type": "Transition",
+   "label": "Choose something else in the tree (not tested)",
+   "from": "urn:ujg:pod-pro:browse-content",
+   "to": "urn:ujg:pod-pro:browse-tree",
+   "tags": [
+    "back"
+   ]
+  },
+  {
+   "@id": "urn:ujg:pod-pro:browse-t8",
+   "@type": "Transition",
+   "label": "“Stay logged in” was not ticked (not tested)",
+   "from": "urn:ujg:pod-pro:browse-content",
+   "to": "urn:ujg:pod-pro:browse-expired",
+   "tags": [
+    "error"
+   ]
+  },
+  {
+   "@id": "urn:ujg:pod-pro:browse-t9",
+   "@type": "Transition",
+   "label": "Log in again (not tested)",
+   "from": "urn:ujg:pod-pro:browse-expired",
+   "to": "urn:ujg:pod-pro:browse-leave-exit"
+  },
+  {
+   "@id": "urn:ujg:pod-pro:browse-t10",
+   "@type": "Transition",
+   "label": "Connect another pod or close the page (not tested)",
+   "from": "urn:ujg:pod-pro:browse-tree",
+   "to": "urn:ujg:pod-pro:browse-leave-exit",
+   "tags": [
+    "back"
+   ]
+  },
+  {
+   "@id": "urn:ujg:pod-pro:browse-journey",
+   "@type": "Journey",
+   "label": "Browse and edit (from the About text, the page’s code and the developer’s posts, not tested)",
+   "defaultEntryRef": "urn:ujg:pod-pro:browse-tree-entry",
+   "entryRefs": [
+    "urn:ujg:pod-pro:browse-tree-entry"
+   ],
+   "stateRefs": [
+    "urn:ujg:pod-pro:browse-tree",
+    "urn:ujg:pod-pro:browse-content",
+    "urn:ujg:pod-pro:browse-changed",
+    "urn:ujg:pod-pro:browse-expired"
+   ],
+   "transitionRefs": [
+    "urn:ujg:pod-pro:browse-t1",
+    "urn:ujg:pod-pro:browse-t2",
+    "urn:ujg:pod-pro:browse-t3",
+    "urn:ujg:pod-pro:browse-t4",
+    "urn:ujg:pod-pro:browse-t5",
+    "urn:ujg:pod-pro:browse-t6",
+    "urn:ujg:pod-pro:browse-t7",
+    "urn:ujg:pod-pro:browse-t8",
+    "urn:ujg:pod-pro:browse-t9",
+    "urn:ujg:pod-pro:browse-t10"
+   ],
+   "exitRefs": [
+    "urn:ujg:pod-pro:browse-leave-exit"
+   ]
+  },
+  {
+   "@id": "urn:ujg:pod-pro:app-home-surface",
+   "@type": "Surface",
+   "graphNodeRef": "urn:ujg:pod-pro:app-home"
+  },
+  {
+   "@id": "urn:ujg:pod-pro:app-about-surface",
+   "@type": "Surface",
+   "graphNodeRef": "urn:ujg:pod-pro:app-about"
+  },
+  {
+   "@id": "urn:ujg:pod-pro:login-form-surface",
+   "@type": "Surface",
+   "graphNodeRef": "urn:ujg:pod-pro:login-form"
+  },
+  {
+   "@id": "urn:ujg:pod-pro:login-failed-surface",
+   "@type": "Surface",
+   "graphNodeRef": "urn:ujg:pod-pro:login-failed"
+  },
+  {
+   "@id": "urn:ujg:pod-pro:login-provider-surface",
+   "@type": "Surface",
+   "graphNodeRef": "urn:ujg:pod-pro:login-provider"
+  },
+  {
+   "@id": "urn:ujg:pod-pro:connect-dialog-surface",
+   "@type": "Surface",
+   "graphNodeRef": "urn:ujg:pod-pro:connect-dialog"
+  },
+  {
+   "@id": "urn:ujg:pod-pro:connect-none-surface",
+   "@type": "Surface",
+   "graphNodeRef": "urn:ujg:pod-pro:connect-none"
+  },
+  {
+   "@id": "urn:ujg:pod-pro:browse-tree-surface",
+   "@type": "Surface",
+   "graphNodeRef": "urn:ujg:pod-pro:browse-tree"
+  },
+  {
+   "@id": "urn:ujg:pod-pro:browse-content-surface",
+   "@type": "Surface",
+   "graphNodeRef": "urn:ujg:pod-pro:browse-content"
+  },
+  {
+   "@id": "urn:ujg:pod-pro:browse-changed-surface",
+   "@type": "Surface",
+   "graphNodeRef": "urn:ujg:pod-pro:browse-changed"
+  },
+  {
+   "@id": "urn:ujg:pod-pro:browse-expired-surface",
+   "@type": "Surface",
+   "graphNodeRef": "urn:ujg:pod-pro:browse-expired"
+  }
+ ]
+}

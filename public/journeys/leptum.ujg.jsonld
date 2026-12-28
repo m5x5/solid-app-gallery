@@ -1,0 +1,4609 @@
+{
+ "@context": [
+  "https://ujg.specs.openuji.org/ed/ns/core.context.jsonld",
+  "https://ujg.specs.openuji.org/ed/ns/graph.context.jsonld",
+  "https://ujg.specs.openuji.org/ed/ns/surface.context.jsonld",
+  "https://solid-app-gallery.mpeters.dev/journeys/ujg-ref-keys.context.jsonld"
+ ],
+ "@id": "urn:ujg:leptum",
+ "@type": "UJGDocument",
+ "nodes": [
+  {
+   "@id": "urn:ujg:leptum:web",
+   "@type": "Touchpoint",
+   "label": "Leptum (web)",
+   "journeyRefs": [
+    "urn:ujg:leptum:app-journey",
+    "urn:ujg:leptum:signin-journey",
+    "urn:ujg:leptum:tutorial-journey",
+    "urn:ujg:leptum:day-journey",
+    "urn:ujg:leptum:capture-journey",
+    "urn:ujg:leptum:track-journey",
+    "urn:ujg:leptum:timeline-journey",
+    "urn:ujg:leptum:import-journey",
+    "urn:ujg:leptum:routines-journey",
+    "urn:ujg:leptum:goals-journey",
+    "urn:ujg:leptum:settings-journey",
+    "urn:ujg:leptum:experiments-journey",
+    "urn:ujg:leptum:insights-journey",
+    "urn:ujg:leptum:signout-journey"
+   ]
+  },
+  {
+   "@id": "urn:ujg:leptum:provider-site",
+   "@type": "Touchpoint",
+   "label": "Pod provider",
+   "journeyRefs": [
+    "urn:ujg:leptum:provider-journey"
+   ]
+  },
+  {
+   "@id": "urn:ujg:leptum:app-open-entry",
+   "@type": "JourneyEntry",
+   "label": "Open Leptum in the browser",
+   "stateRef": "urn:ujg:leptum:app-landing"
+  },
+  {
+   "@id": "urn:ujg:leptum:app-landing",
+   "@type": "State",
+   "label": "Start page: “Your day, structured — with data you own.”, “Get started” and “Login”"
+  },
+  {
+   "@id": "urn:ujg:leptum:app-first-task",
+   "@type": "State",
+   "label": "“What's one thing you want to get done today?” with one text field"
+  },
+  {
+   "@id": "urn:ujg:leptum:app-first-error",
+   "@type": "State",
+   "label": "“No active Solid session”: without a connected pod the task is not saved",
+   "tags": [
+    "error"
+   ]
+  },
+  {
+   "@id": "urn:ujg:leptum:app-gate",
+   "@type": "State",
+   "label": "“Connect Solid Pod”: every page of the app asks for a pod first"
+  },
+  {
+   "@id": "urn:ujg:leptum:app-signin-flow",
+   "@type": "CompositeState",
+   "label": "Log in with a pod",
+   "subjourneyRefs": [
+    "urn:ujg:leptum:signin-journey"
+   ]
+  },
+  {
+   "@id": "urn:ujg:leptum:app-landing-in",
+   "@type": "State",
+   "label": "Start page while logged in: “Open the app” and the account menu"
+  },
+  {
+   "@id": "urn:ujg:leptum:app-tutorial-flow",
+   "@type": "CompositeState",
+   "label": "First visit: the tutorial",
+   "subjourneyRefs": [
+    "urn:ujg:leptum:tutorial-journey"
+   ]
+  },
+  {
+   "@id": "urn:ujg:leptum:app-home",
+   "@type": "State",
+   "label": "Home: days, tasks of today, quick notes, goal progress; side bar with Home, Timeline, Routines, Goals and Settings"
+  },
+  {
+   "@id": "urn:ujg:leptum:app-day-flow",
+   "@type": "CompositeState",
+   "label": "Get through today's tasks",
+   "subjourneyRefs": [
+    "urn:ujg:leptum:day-journey"
+   ]
+  },
+  {
+   "@id": "urn:ujg:leptum:app-capture-flow",
+   "@type": "CompositeState",
+   "label": "Quick capture: text, photo or voice",
+   "subjourneyRefs": [
+    "urn:ujg:leptum:capture-journey"
+   ]
+  },
+  {
+   "@id": "urn:ujg:leptum:app-track-flow",
+   "@type": "CompositeState",
+   "label": "Track time while working",
+   "subjourneyRefs": [
+    "urn:ujg:leptum:track-journey"
+   ]
+  },
+  {
+   "@id": "urn:ujg:leptum:app-timeline-flow",
+   "@type": "CompositeState",
+   "label": "Log and look back in the timeline",
+   "subjourneyRefs": [
+    "urn:ujg:leptum:timeline-journey"
+   ]
+  },
+  {
+   "@id": "urn:ujg:leptum:app-routines-flow",
+   "@type": "CompositeState",
+   "label": "Set up routines",
+   "subjourneyRefs": [
+    "urn:ujg:leptum:routines-journey"
+   ]
+  },
+  {
+   "@id": "urn:ujg:leptum:app-goals-flow",
+   "@type": "CompositeState",
+   "label": "Set goals and milestones",
+   "subjourneyRefs": [
+    "urn:ujg:leptum:goals-journey"
+   ]
+  },
+  {
+   "@id": "urn:ujg:leptum:app-settings-flow",
+   "@type": "CompositeState",
+   "label": "Change settings and take data out",
+   "subjourneyRefs": [
+    "urn:ujg:leptum:settings-journey"
+   ]
+  },
+  {
+   "@id": "urn:ujg:leptum:app-experiments-flow",
+   "@type": "CompositeState",
+   "label": "Try the experiments",
+   "subjourneyRefs": [
+    "urn:ujg:leptum:experiments-journey"
+   ]
+  },
+  {
+   "@id": "urn:ujg:leptum:app-insights-flow",
+   "@type": "CompositeState",
+   "label": "See streaks and what helps",
+   "subjourneyRefs": [
+    "urn:ujg:leptum:insights-journey"
+   ]
+  },
+  {
+   "@id": "urn:ujg:leptum:app-signout-flow",
+   "@type": "CompositeState",
+   "label": "Sign out",
+   "subjourneyRefs": [
+    "urn:ujg:leptum:signout-journey"
+   ]
+  },
+  {
+   "@id": "urn:ujg:leptum:app-closed-exit",
+   "@type": "JourneyExit",
+   "label": "Leptum closed; everything entered stays in the pod"
+  },
+  {
+   "@id": "urn:ujg:leptum:app-t1",
+   "@type": "Transition",
+   "label": "Click “Get started”",
+   "from": "urn:ujg:leptum:app-landing",
+   "to": "urn:ujg:leptum:app-first-task"
+  },
+  {
+   "@id": "urn:ujg:leptum:app-t2",
+   "@type": "Transition",
+   "label": "Type a task and click “Add it & open Leptum”",
+   "from": "urn:ujg:leptum:app-first-task",
+   "to": "urn:ujg:leptum:app-first-error",
+   "tags": [
+    "error"
+   ]
+  },
+  {
+   "@id": "urn:ujg:leptum:app-t3",
+   "@type": "Transition",
+   "label": "Click “Back”",
+   "from": "urn:ujg:leptum:app-first-task",
+   "to": "urn:ujg:leptum:app-landing",
+   "tags": [
+    "back"
+   ]
+  },
+  {
+   "@id": "urn:ujg:leptum:app-t4",
+   "@type": "Transition",
+   "label": "Click “Back”",
+   "from": "urn:ujg:leptum:app-first-error",
+   "to": "urn:ujg:leptum:app-landing",
+   "tags": [
+    "back"
+   ]
+  },
+  {
+   "@id": "urn:ujg:leptum:app-t5",
+   "@type": "Transition",
+   "label": "Click “Login”",
+   "from": "urn:ujg:leptum:app-landing",
+   "to": "urn:ujg:leptum:app-signin-flow",
+   "tags": [
+    "primary"
+   ]
+  },
+  {
+   "@id": "urn:ujg:leptum:app-t6",
+   "@type": "Transition",
+   "label": "Open a page of the app by its address, e.g. /app",
+   "from": "urn:ujg:leptum:app-landing",
+   "to": "urn:ujg:leptum:app-gate"
+  },
+  {
+   "@id": "urn:ujg:leptum:app-t7",
+   "@type": "Transition",
+   "label": "Choose a pod provider",
+   "from": "urn:ujg:leptum:app-gate",
+   "to": "urn:ujg:leptum:app-signin-flow",
+   "tags": [
+    "primary"
+   ]
+  },
+  {
+   "@id": "urn:ujg:leptum:app-t8",
+   "@type": "Transition",
+   "label": "Click “Settings”",
+   "from": "urn:ujg:leptum:app-gate",
+   "to": "urn:ujg:leptum:app-settings-flow"
+  },
+  {
+   "@id": "urn:ujg:leptum:app-t9",
+   "@type": "Transition",
+   "label": "Logged in for the first time, with no data yet",
+   "from": "urn:ujg:leptum:app-signin-flow",
+   "to": "urn:ujg:leptum:app-tutorial-flow",
+   "tags": [
+    "outcome",
+    "primary"
+   ]
+  },
+  {
+   "@id": "urn:ujg:leptum:app-t10",
+   "@type": "Transition",
+   "label": "Logged in, data already in the pod",
+   "from": "urn:ujg:leptum:app-signin-flow",
+   "to": "urn:ujg:leptum:app-home",
+   "tags": [
+    "outcome"
+   ]
+  },
+  {
+   "@id": "urn:ujg:leptum:app-t11",
+   "@type": "Transition",
+   "label": "Logged in from the start page: back on the start page",
+   "from": "urn:ujg:leptum:app-signin-flow",
+   "to": "urn:ujg:leptum:app-landing-in",
+   "tags": [
+    "outcome"
+   ]
+  },
+  {
+   "@id": "urn:ujg:leptum:app-t12",
+   "@type": "Transition",
+   "label": "Give up the login",
+   "from": "urn:ujg:leptum:app-signin-flow",
+   "to": "urn:ujg:leptum:app-landing",
+   "tags": [
+    "cancel"
+   ]
+  },
+  {
+   "@id": "urn:ujg:leptum:app-t13",
+   "@type": "Transition",
+   "label": "Click “Open the app”",
+   "from": "urn:ujg:leptum:app-landing-in",
+   "to": "urn:ujg:leptum:app-home",
+   "tags": [
+    "primary"
+   ]
+  },
+  {
+   "@id": "urn:ujg:leptum:app-t14",
+   "@type": "Transition",
+   "label": "Open the account menu",
+   "from": "urn:ujg:leptum:app-landing-in",
+   "to": "urn:ujg:leptum:app-signout-flow"
+  },
+  {
+   "@id": "urn:ujg:leptum:app-t15",
+   "@type": "Transition",
+   "label": "Tutorial finished or skipped",
+   "from": "urn:ujg:leptum:app-tutorial-flow",
+   "to": "urn:ujg:leptum:app-home",
+   "tags": [
+    "primary"
+   ]
+  },
+  {
+   "@id": "urn:ujg:leptum:app-t16",
+   "@type": "Transition",
+   "label": "Work on the task list",
+   "from": "urn:ujg:leptum:app-home",
+   "to": "urn:ujg:leptum:app-day-flow",
+   "tags": [
+    "primary"
+   ]
+  },
+  {
+   "@id": "urn:ujg:leptum:app-t17",
+   "@type": "Transition",
+   "label": "Click “Text”, “Photo” or “Voice”",
+   "from": "urn:ujg:leptum:app-home",
+   "to": "urn:ujg:leptum:app-capture-flow"
+  },
+  {
+   "@id": "urn:ujg:leptum:app-t18",
+   "@type": "Transition",
+   "label": "Start tracking a task or the focus timer",
+   "from": "urn:ujg:leptum:app-home",
+   "to": "urn:ujg:leptum:app-track-flow"
+  },
+  {
+   "@id": "urn:ujg:leptum:app-t19",
+   "@type": "Transition",
+   "label": "Click “Timeline”",
+   "from": "urn:ujg:leptum:app-home",
+   "to": "urn:ujg:leptum:app-timeline-flow"
+  },
+  {
+   "@id": "urn:ujg:leptum:app-t20",
+   "@type": "Transition",
+   "label": "Click “Routines”",
+   "from": "urn:ujg:leptum:app-home",
+   "to": "urn:ujg:leptum:app-routines-flow"
+  },
+  {
+   "@id": "urn:ujg:leptum:app-t21",
+   "@type": "Transition",
+   "label": "Click “Goals”",
+   "from": "urn:ujg:leptum:app-home",
+   "to": "urn:ujg:leptum:app-goals-flow"
+  },
+  {
+   "@id": "urn:ujg:leptum:app-t22",
+   "@type": "Transition",
+   "label": "Click “Settings”",
+   "from": "urn:ujg:leptum:app-home",
+   "to": "urn:ujg:leptum:app-settings-flow"
+  },
+  {
+   "@id": "urn:ujg:leptum:app-t23",
+   "@type": "Transition",
+   "label": "Open Wellbeing, Day View or Health",
+   "from": "urn:ujg:leptum:app-home",
+   "to": "urn:ujg:leptum:app-experiments-flow"
+  },
+  {
+   "@id": "urn:ujg:leptum:app-t24",
+   "@type": "Transition",
+   "label": "Open /insights (not in the navigation)",
+   "from": "urn:ujg:leptum:app-home",
+   "to": "urn:ujg:leptum:app-insights-flow"
+  },
+  {
+   "@id": "urn:ujg:leptum:app-t25",
+   "@type": "Transition",
+   "label": "Open the start page",
+   "from": "urn:ujg:leptum:app-home",
+   "to": "urn:ujg:leptum:app-landing-in"
+  },
+  {
+   "@id": "urn:ujg:leptum:app-t26",
+   "@type": "Transition",
+   "label": "Back on Home",
+   "from": "urn:ujg:leptum:app-day-flow",
+   "to": "urn:ujg:leptum:app-home"
+  },
+  {
+   "@id": "urn:ujg:leptum:app-t27",
+   "@type": "Transition",
+   "label": "Back on Home",
+   "from": "urn:ujg:leptum:app-capture-flow",
+   "to": "urn:ujg:leptum:app-home"
+  },
+  {
+   "@id": "urn:ujg:leptum:app-t28",
+   "@type": "Transition",
+   "label": "Back on Home",
+   "from": "urn:ujg:leptum:app-track-flow",
+   "to": "urn:ujg:leptum:app-home"
+  },
+  {
+   "@id": "urn:ujg:leptum:app-t29",
+   "@type": "Transition",
+   "label": "Click “Home”",
+   "from": "urn:ujg:leptum:app-timeline-flow",
+   "to": "urn:ujg:leptum:app-home"
+  },
+  {
+   "@id": "urn:ujg:leptum:app-t30",
+   "@type": "Transition",
+   "label": "Click “Home”",
+   "from": "urn:ujg:leptum:app-routines-flow",
+   "to": "urn:ujg:leptum:app-home"
+  },
+  {
+   "@id": "urn:ujg:leptum:app-t31",
+   "@type": "Transition",
+   "label": "Click “Home”",
+   "from": "urn:ujg:leptum:app-goals-flow",
+   "to": "urn:ujg:leptum:app-home"
+  },
+  {
+   "@id": "urn:ujg:leptum:app-t32",
+   "@type": "Transition",
+   "label": "Click “Home”",
+   "from": "urn:ujg:leptum:app-settings-flow",
+   "to": "urn:ujg:leptum:app-home"
+  },
+  {
+   "@id": "urn:ujg:leptum:app-t33",
+   "@type": "Transition",
+   "label": "“Disconnect”, or settings opened without a pod",
+   "from": "urn:ujg:leptum:app-settings-flow",
+   "to": "urn:ujg:leptum:app-gate"
+  },
+  {
+   "@id": "urn:ujg:leptum:app-t34",
+   "@type": "Transition",
+   "label": "Click “Home”",
+   "from": "urn:ujg:leptum:app-experiments-flow",
+   "to": "urn:ujg:leptum:app-home"
+  },
+  {
+   "@id": "urn:ujg:leptum:app-t35",
+   "@type": "Transition",
+   "label": "Click “Home”",
+   "from": "urn:ujg:leptum:app-insights-flow",
+   "to": "urn:ujg:leptum:app-home"
+  },
+  {
+   "@id": "urn:ujg:leptum:app-t36",
+   "@type": "Transition",
+   "label": "Signed out",
+   "from": "urn:ujg:leptum:app-signout-flow",
+   "to": "urn:ujg:leptum:app-landing",
+   "tags": [
+    "outcome"
+   ]
+  },
+  {
+   "@id": "urn:ujg:leptum:app-t37",
+   "@type": "Transition",
+   "label": "Close the account menu",
+   "from": "urn:ujg:leptum:app-signout-flow",
+   "to": "urn:ujg:leptum:app-landing-in",
+   "tags": [
+    "cancel"
+   ]
+  },
+  {
+   "@id": "urn:ujg:leptum:app-t38",
+   "@type": "Transition",
+   "label": "Close the tab",
+   "from": "urn:ujg:leptum:app-home",
+   "to": "urn:ujg:leptum:app-closed-exit"
+  },
+  {
+   "@id": "urn:ujg:leptum:app-journey",
+   "@type": "Journey",
+   "label": "Leptum: plan the day, log what you did, keep it in your own pod",
+   "defaultEntryRef": "urn:ujg:leptum:app-open-entry",
+   "entryRefs": [
+    "urn:ujg:leptum:app-open-entry"
+   ],
+   "stateRefs": [
+    "urn:ujg:leptum:app-landing",
+    "urn:ujg:leptum:app-first-task",
+    "urn:ujg:leptum:app-first-error",
+    "urn:ujg:leptum:app-gate",
+    "urn:ujg:leptum:app-signin-flow",
+    "urn:ujg:leptum:app-landing-in",
+    "urn:ujg:leptum:app-tutorial-flow",
+    "urn:ujg:leptum:app-home",
+    "urn:ujg:leptum:app-day-flow",
+    "urn:ujg:leptum:app-capture-flow",
+    "urn:ujg:leptum:app-track-flow",
+    "urn:ujg:leptum:app-timeline-flow",
+    "urn:ujg:leptum:app-routines-flow",
+    "urn:ujg:leptum:app-goals-flow",
+    "urn:ujg:leptum:app-settings-flow",
+    "urn:ujg:leptum:app-experiments-flow",
+    "urn:ujg:leptum:app-insights-flow",
+    "urn:ujg:leptum:app-signout-flow"
+   ],
+   "transitionRefs": [
+    "urn:ujg:leptum:app-t1",
+    "urn:ujg:leptum:app-t2",
+    "urn:ujg:leptum:app-t3",
+    "urn:ujg:leptum:app-t4",
+    "urn:ujg:leptum:app-t5",
+    "urn:ujg:leptum:app-t6",
+    "urn:ujg:leptum:app-t7",
+    "urn:ujg:leptum:app-t8",
+    "urn:ujg:leptum:app-t9",
+    "urn:ujg:leptum:app-t10",
+    "urn:ujg:leptum:app-t11",
+    "urn:ujg:leptum:app-t12",
+    "urn:ujg:leptum:app-t13",
+    "urn:ujg:leptum:app-t14",
+    "urn:ujg:leptum:app-t15",
+    "urn:ujg:leptum:app-t16",
+    "urn:ujg:leptum:app-t17",
+    "urn:ujg:leptum:app-t18",
+    "urn:ujg:leptum:app-t19",
+    "urn:ujg:leptum:app-t20",
+    "urn:ujg:leptum:app-t21",
+    "urn:ujg:leptum:app-t22",
+    "urn:ujg:leptum:app-t23",
+    "urn:ujg:leptum:app-t24",
+    "urn:ujg:leptum:app-t25",
+    "urn:ujg:leptum:app-t26",
+    "urn:ujg:leptum:app-t27",
+    "urn:ujg:leptum:app-t28",
+    "urn:ujg:leptum:app-t29",
+    "urn:ujg:leptum:app-t30",
+    "urn:ujg:leptum:app-t31",
+    "urn:ujg:leptum:app-t32",
+    "urn:ujg:leptum:app-t33",
+    "urn:ujg:leptum:app-t34",
+    "urn:ujg:leptum:app-t35",
+    "urn:ujg:leptum:app-t36",
+    "urn:ujg:leptum:app-t37",
+    "urn:ujg:leptum:app-t38"
+   ],
+   "exitRefs": [
+    "urn:ujg:leptum:app-closed-exit"
+   ]
+  },
+  {
+   "@id": "urn:ujg:leptum:signin-start-entry",
+   "@type": "JourneyEntry",
+   "label": "“Login” on the start page",
+   "stateRef": "urn:ujg:leptum:signin-dialog"
+  },
+  {
+   "@id": "urn:ujg:leptum:signin-page-entry",
+   "@type": "JourneyEntry",
+   "label": "The /login page",
+   "stateRef": "urn:ujg:leptum:signin-page"
+  },
+  {
+   "@id": "urn:ujg:leptum:signin-dialog",
+   "@type": "State",
+   "label": "Dialog “Log in with Solid”: address field and Solid Community, solidweb.org, Inrupt PodSpaces"
+  },
+  {
+   "@id": "urn:ujg:leptum:signin-page",
+   "@type": "State",
+   "label": "Page “Log in with Solid”: “Choose where your pod lives.”"
+  },
+  {
+   "@id": "urn:ujg:leptum:signin-last",
+   "@type": "State",
+   "label": "The provider used last is offered first: “Last used on this device”"
+  },
+  {
+   "@id": "urn:ujg:leptum:signin-address",
+   "@type": "State",
+   "label": "An address is typed in; the row below says “Use this provider”"
+  },
+  {
+   "@id": "urn:ujg:leptum:signin-failed",
+   "@type": "State",
+   "label": "The address does not lead to a login: a technical message (“RFC 9207 - iss !== idp …”) appears in red",
+   "tags": [
+    "error"
+   ]
+  },
+  {
+   "@id": "urn:ujg:leptum:signin-provider-flow",
+   "@type": "CompositeState",
+   "label": "Log in and allow access at the pod provider",
+   "subjourneyRefs": [
+    "urn:ujg:leptum:provider-journey"
+   ]
+  },
+  {
+   "@id": "urn:ujg:leptum:signin-denied",
+   "@type": "State",
+   "label": "Back in Leptum without a login: “Log in with Solid” again, without a message"
+  },
+  {
+   "@id": "urn:ujg:leptum:signin-expired",
+   "@type": "State",
+   "label": "“The login didn't finish: this sign-in link expired or was already used. Try again.”",
+   "tags": [
+    "error"
+   ]
+  },
+  {
+   "@id": "urn:ujg:leptum:signin-containers",
+   "@type": "State",
+   "label": "Leptum looks for its folders in the pod and creates and registers the missing ones"
+  },
+  {
+   "@id": "urn:ujg:leptum:signin-in-exit",
+   "@type": "JourneyExit",
+   "label": "Logged in, back on the page where the login started"
+  },
+  {
+   "@id": "urn:ujg:leptum:signin-cancel-exit",
+   "@type": "JourneyExit",
+   "label": "Login given up"
+  },
+  {
+   "@id": "urn:ujg:leptum:signin-t1",
+   "@type": "Transition",
+   "label": "Type a provider address or WebID",
+   "from": "urn:ujg:leptum:signin-dialog",
+   "to": "urn:ujg:leptum:signin-address"
+  },
+  {
+   "@id": "urn:ujg:leptum:signin-t2",
+   "@type": "Transition",
+   "label": "Click a provider in the list",
+   "from": "urn:ujg:leptum:signin-dialog",
+   "to": "urn:ujg:leptum:signin-provider-flow",
+   "tags": [
+    "primary"
+   ]
+  },
+  {
+   "@id": "urn:ujg:leptum:signin-t3",
+   "@type": "Transition",
+   "label": "Close the dialog",
+   "from": "urn:ujg:leptum:signin-dialog",
+   "to": "urn:ujg:leptum:signin-cancel-exit",
+   "tags": [
+    "cancel"
+   ]
+  },
+  {
+   "@id": "urn:ujg:leptum:signin-t4",
+   "@type": "Transition",
+   "label": "Type a provider address or WebID",
+   "from": "urn:ujg:leptum:signin-page",
+   "to": "urn:ujg:leptum:signin-address"
+  },
+  {
+   "@id": "urn:ujg:leptum:signin-t5",
+   "@type": "Transition",
+   "label": "Click a provider in the list",
+   "from": "urn:ujg:leptum:signin-page",
+   "to": "urn:ujg:leptum:signin-provider-flow",
+   "tags": [
+    "primary"
+   ]
+  },
+  {
+   "@id": "urn:ujg:leptum:signin-t6",
+   "@type": "Transition",
+   "label": "Come back later on the same device",
+   "from": "urn:ujg:leptum:signin-page",
+   "to": "urn:ujg:leptum:signin-last"
+  },
+  {
+   "@id": "urn:ujg:leptum:signin-t7",
+   "@type": "Transition",
+   "label": "Click the provider used last",
+   "from": "urn:ujg:leptum:signin-last",
+   "to": "urn:ujg:leptum:signin-provider-flow",
+   "tags": [
+    "primary"
+   ]
+  },
+  {
+   "@id": "urn:ujg:leptum:signin-t8",
+   "@type": "Transition",
+   "label": "Leave the page",
+   "from": "urn:ujg:leptum:signin-last",
+   "to": "urn:ujg:leptum:signin-cancel-exit",
+   "tags": [
+    "cancel"
+   ]
+  },
+  {
+   "@id": "urn:ujg:leptum:signin-t9",
+   "@type": "Transition",
+   "label": "Click “Use this provider”",
+   "from": "urn:ujg:leptum:signin-address",
+   "to": "urn:ujg:leptum:signin-provider-flow",
+   "tags": [
+    "primary"
+   ]
+  },
+  {
+   "@id": "urn:ujg:leptum:signin-t10",
+   "@type": "Transition",
+   "label": "The address is not a login server",
+   "from": "urn:ujg:leptum:signin-address",
+   "to": "urn:ujg:leptum:signin-failed",
+   "tags": [
+    "error"
+   ]
+  },
+  {
+   "@id": "urn:ujg:leptum:signin-t11",
+   "@type": "Transition",
+   "label": "Clear the field",
+   "from": "urn:ujg:leptum:signin-address",
+   "to": "urn:ujg:leptum:signin-page",
+   "tags": [
+    "back"
+   ]
+  },
+  {
+   "@id": "urn:ujg:leptum:signin-t12",
+   "@type": "Transition",
+   "label": "Correct the address",
+   "from": "urn:ujg:leptum:signin-failed",
+   "to": "urn:ujg:leptum:signin-address"
+  },
+  {
+   "@id": "urn:ujg:leptum:signin-t13",
+   "@type": "Transition",
+   "label": "Leave the page",
+   "from": "urn:ujg:leptum:signin-failed",
+   "to": "urn:ujg:leptum:signin-cancel-exit",
+   "tags": [
+    "cancel"
+   ]
+  },
+  {
+   "@id": "urn:ujg:leptum:signin-t14",
+   "@type": "Transition",
+   "label": "Access allowed",
+   "from": "urn:ujg:leptum:signin-provider-flow",
+   "to": "urn:ujg:leptum:signin-containers",
+   "tags": [
+    "outcome",
+    "pod-write",
+    "primary"
+   ]
+  },
+  {
+   "@id": "urn:ujg:leptum:signin-t15",
+   "@type": "Transition",
+   "label": "Access refused",
+   "from": "urn:ujg:leptum:signin-provider-flow",
+   "to": "urn:ujg:leptum:signin-denied",
+   "tags": [
+    "cancel"
+   ]
+  },
+  {
+   "@id": "urn:ujg:leptum:signin-t16",
+   "@type": "Transition",
+   "label": "The link back expired or was used before",
+   "from": "urn:ujg:leptum:signin-provider-flow",
+   "to": "urn:ujg:leptum:signin-expired",
+   "tags": [
+    "error"
+   ]
+  },
+  {
+   "@id": "urn:ujg:leptum:signin-t17",
+   "@type": "Transition",
+   "label": "Choose the provider again",
+   "from": "urn:ujg:leptum:signin-expired",
+   "to": "urn:ujg:leptum:signin-provider-flow"
+  },
+  {
+   "@id": "urn:ujg:leptum:signin-t18",
+   "@type": "Transition",
+   "label": "Leave the page",
+   "from": "urn:ujg:leptum:signin-expired",
+   "to": "urn:ujg:leptum:signin-cancel-exit",
+   "tags": [
+    "cancel"
+   ]
+  },
+  {
+   "@id": "urn:ujg:leptum:signin-t19",
+   "@type": "Transition",
+   "label": "Choose the provider again",
+   "from": "urn:ujg:leptum:signin-denied",
+   "to": "urn:ujg:leptum:signin-provider-flow"
+  },
+  {
+   "@id": "urn:ujg:leptum:signin-t20",
+   "@type": "Transition",
+   "label": "Leave the page",
+   "from": "urn:ujg:leptum:signin-denied",
+   "to": "urn:ujg:leptum:signin-cancel-exit",
+   "tags": [
+    "cancel"
+   ]
+  },
+  {
+   "@id": "urn:ujg:leptum:signin-t21",
+   "@type": "Transition",
+   "label": "Folders are ready",
+   "from": "urn:ujg:leptum:signin-containers",
+   "to": "urn:ujg:leptum:signin-in-exit",
+   "tags": [
+    "primary"
+   ]
+  },
+  {
+   "@id": "urn:ujg:leptum:signin-journey",
+   "@type": "Journey",
+   "label": "Log in with a Solid pod",
+   "defaultEntryRef": "urn:ujg:leptum:signin-start-entry",
+   "entryRefs": [
+    "urn:ujg:leptum:signin-start-entry",
+    "urn:ujg:leptum:signin-page-entry"
+   ],
+   "stateRefs": [
+    "urn:ujg:leptum:signin-dialog",
+    "urn:ujg:leptum:signin-page",
+    "urn:ujg:leptum:signin-last",
+    "urn:ujg:leptum:signin-address",
+    "urn:ujg:leptum:signin-failed",
+    "urn:ujg:leptum:signin-provider-flow",
+    "urn:ujg:leptum:signin-denied",
+    "urn:ujg:leptum:signin-expired",
+    "urn:ujg:leptum:signin-containers"
+   ],
+   "transitionRefs": [
+    "urn:ujg:leptum:signin-t1",
+    "urn:ujg:leptum:signin-t2",
+    "urn:ujg:leptum:signin-t3",
+    "urn:ujg:leptum:signin-t4",
+    "urn:ujg:leptum:signin-t5",
+    "urn:ujg:leptum:signin-t6",
+    "urn:ujg:leptum:signin-t7",
+    "urn:ujg:leptum:signin-t8",
+    "urn:ujg:leptum:signin-t9",
+    "urn:ujg:leptum:signin-t10",
+    "urn:ujg:leptum:signin-t11",
+    "urn:ujg:leptum:signin-t12",
+    "urn:ujg:leptum:signin-t13",
+    "urn:ujg:leptum:signin-t14",
+    "urn:ujg:leptum:signin-t15",
+    "urn:ujg:leptum:signin-t16",
+    "urn:ujg:leptum:signin-t17",
+    "urn:ujg:leptum:signin-t18",
+    "urn:ujg:leptum:signin-t19",
+    "urn:ujg:leptum:signin-t20",
+    "urn:ujg:leptum:signin-t21"
+   ],
+   "exitRefs": [
+    "urn:ujg:leptum:signin-in-exit",
+    "urn:ujg:leptum:signin-cancel-exit"
+   ]
+  },
+  {
+   "@id": "urn:ujg:leptum:provider-arrive-entry",
+   "@type": "JourneyEntry",
+   "label": "Sent over from Leptum",
+   "stateRef": "urn:ujg:leptum:provider-login"
+  },
+  {
+   "@id": "urn:ujg:leptum:provider-login",
+   "@type": "State",
+   "label": "Login page of the pod provider (here a Community Solid Server)"
+  },
+  {
+   "@id": "urn:ujg:leptum:provider-consent",
+   "@type": "State",
+   "label": "“An application is requesting access”: Leptum, the WebID, “Authorize” and “Cancel”"
+  },
+  {
+   "@id": "urn:ujg:leptum:provider-allowed-exit",
+   "@type": "JourneyExit",
+   "label": "Access allowed, back to Leptum"
+  },
+  {
+   "@id": "urn:ujg:leptum:provider-refused-exit",
+   "@type": "JourneyExit",
+   "label": "Access refused, back to Leptum"
+  },
+  {
+   "@id": "urn:ujg:leptum:provider-t1",
+   "@type": "Transition",
+   "label": "Enter email and password and click “Log in”",
+   "from": "urn:ujg:leptum:provider-login",
+   "to": "urn:ujg:leptum:provider-consent",
+   "tags": [
+    "primary"
+   ]
+  },
+  {
+   "@id": "urn:ujg:leptum:provider-t2",
+   "@type": "Transition",
+   "label": "Click “Cancel”",
+   "from": "urn:ujg:leptum:provider-login",
+   "to": "urn:ujg:leptum:provider-refused-exit",
+   "tags": [
+    "cancel"
+   ]
+  },
+  {
+   "@id": "urn:ujg:leptum:provider-t3",
+   "@type": "Transition",
+   "label": "Click “Use a different account”",
+   "from": "urn:ujg:leptum:provider-consent",
+   "to": "urn:ujg:leptum:provider-login"
+  },
+  {
+   "@id": "urn:ujg:leptum:provider-t4",
+   "@type": "Transition",
+   "label": "Click “Authorize”",
+   "from": "urn:ujg:leptum:provider-consent",
+   "to": "urn:ujg:leptum:provider-allowed-exit",
+   "tags": [
+    "primary"
+   ]
+  },
+  {
+   "@id": "urn:ujg:leptum:provider-t5",
+   "@type": "Transition",
+   "label": "Click “Cancel”",
+   "from": "urn:ujg:leptum:provider-consent",
+   "to": "urn:ujg:leptum:provider-refused-exit",
+   "tags": [
+    "cancel"
+   ]
+  },
+  {
+   "@id": "urn:ujg:leptum:provider-journey",
+   "@type": "Journey",
+   "label": "At the pod provider: log in and allow access",
+   "defaultEntryRef": "urn:ujg:leptum:provider-arrive-entry",
+   "entryRefs": [
+    "urn:ujg:leptum:provider-arrive-entry"
+   ],
+   "stateRefs": [
+    "urn:ujg:leptum:provider-login",
+    "urn:ujg:leptum:provider-consent"
+   ],
+   "transitionRefs": [
+    "urn:ujg:leptum:provider-t1",
+    "urn:ujg:leptum:provider-t2",
+    "urn:ujg:leptum:provider-t3",
+    "urn:ujg:leptum:provider-t4",
+    "urn:ujg:leptum:provider-t5"
+   ],
+   "exitRefs": [
+    "urn:ujg:leptum:provider-allowed-exit",
+    "urn:ujg:leptum:provider-refused-exit"
+   ]
+  },
+  {
+   "@id": "urn:ujg:leptum:tutorial-first-entry",
+   "@type": "JourneyEntry",
+   "label": "First time on Home",
+   "stateRef": "urn:ujg:leptum:tutorial-welcome"
+  },
+  {
+   "@id": "urn:ujg:leptum:tutorial-welcome",
+   "@type": "State",
+   "label": "“Welcome to Leptum!”: what goals, tasks, routines and the timeline are for"
+  },
+  {
+   "@id": "urn:ujg:leptum:tutorial-goal",
+   "@type": "State",
+   "label": "“Step 1: Create Your First Goal”: name, description and colour, filled in with an example"
+  },
+  {
+   "@id": "urn:ujg:leptum:tutorial-task",
+   "@type": "State",
+   "label": "“Step 2: Add Your First Task”, filled in with “Read for 30 minutes”"
+  },
+  {
+   "@id": "urn:ujg:leptum:tutorial-routine",
+   "@type": "State",
+   "label": "“Step 3: Set Up a Routine”: name, schedule as a CRON expression and three tasks"
+  },
+  {
+   "@id": "urn:ujg:leptum:tutorial-activity",
+   "@type": "State",
+   "label": "“Step 4: Log Your First Activity”"
+  },
+  {
+   "@id": "urn:ujg:leptum:tutorial-done",
+   "@type": "State",
+   "label": "“You're All Set!” with what to do next"
+  },
+  {
+   "@id": "urn:ujg:leptum:tutorial-sample",
+   "@type": "State",
+   "label": "Home with the first goal, task, routine and activity in place"
+  },
+  {
+   "@id": "urn:ujg:leptum:tutorial-home-exit",
+   "@type": "JourneyExit",
+   "label": "On Home, ready to go"
+  },
+  {
+   "@id": "urn:ujg:leptum:tutorial-t1",
+   "@type": "Transition",
+   "label": "Click “Next”",
+   "from": "urn:ujg:leptum:tutorial-welcome",
+   "to": "urn:ujg:leptum:tutorial-goal",
+   "tags": [
+    "primary"
+   ]
+  },
+  {
+   "@id": "urn:ujg:leptum:tutorial-t2",
+   "@type": "Transition",
+   "label": "Click “Next”",
+   "from": "urn:ujg:leptum:tutorial-goal",
+   "to": "urn:ujg:leptum:tutorial-task",
+   "tags": [
+    "primary"
+   ]
+  },
+  {
+   "@id": "urn:ujg:leptum:tutorial-t3",
+   "@type": "Transition",
+   "label": "Click “Next”",
+   "from": "urn:ujg:leptum:tutorial-task",
+   "to": "urn:ujg:leptum:tutorial-routine",
+   "tags": [
+    "primary"
+   ]
+  },
+  {
+   "@id": "urn:ujg:leptum:tutorial-t4",
+   "@type": "Transition",
+   "label": "Click “Next”",
+   "from": "urn:ujg:leptum:tutorial-routine",
+   "to": "urn:ujg:leptum:tutorial-activity",
+   "tags": [
+    "primary"
+   ]
+  },
+  {
+   "@id": "urn:ujg:leptum:tutorial-t5",
+   "@type": "Transition",
+   "label": "Click “Next”",
+   "from": "urn:ujg:leptum:tutorial-activity",
+   "to": "urn:ujg:leptum:tutorial-done",
+   "tags": [
+    "primary"
+   ]
+  },
+  {
+   "@id": "urn:ujg:leptum:tutorial-t6",
+   "@type": "Transition",
+   "label": "Click “Back”",
+   "from": "urn:ujg:leptum:tutorial-goal",
+   "to": "urn:ujg:leptum:tutorial-welcome",
+   "tags": [
+    "back"
+   ]
+  },
+  {
+   "@id": "urn:ujg:leptum:tutorial-t7",
+   "@type": "Transition",
+   "label": "Click “Back”",
+   "from": "urn:ujg:leptum:tutorial-task",
+   "to": "urn:ujg:leptum:tutorial-goal",
+   "tags": [
+    "back"
+   ]
+  },
+  {
+   "@id": "urn:ujg:leptum:tutorial-t8",
+   "@type": "Transition",
+   "label": "Click “Back”",
+   "from": "urn:ujg:leptum:tutorial-routine",
+   "to": "urn:ujg:leptum:tutorial-task",
+   "tags": [
+    "back"
+   ]
+  },
+  {
+   "@id": "urn:ujg:leptum:tutorial-t9",
+   "@type": "Transition",
+   "label": "Click “Back”",
+   "from": "urn:ujg:leptum:tutorial-activity",
+   "to": "urn:ujg:leptum:tutorial-routine",
+   "tags": [
+    "back"
+   ]
+  },
+  {
+   "@id": "urn:ujg:leptum:tutorial-t10",
+   "@type": "Transition",
+   "label": "Click “Back”",
+   "from": "urn:ujg:leptum:tutorial-done",
+   "to": "urn:ujg:leptum:tutorial-activity",
+   "tags": [
+    "back"
+   ]
+  },
+  {
+   "@id": "urn:ujg:leptum:tutorial-t11",
+   "@type": "Transition",
+   "label": "Click “Skip tutorial”; nothing is created",
+   "from": "urn:ujg:leptum:tutorial-welcome",
+   "to": "urn:ujg:leptum:tutorial-home-exit",
+   "tags": [
+    "cancel"
+   ]
+  },
+  {
+   "@id": "urn:ujg:leptum:tutorial-t12",
+   "@type": "Transition",
+   "label": "Click “Skip tutorial”; nothing is created",
+   "from": "urn:ujg:leptum:tutorial-goal",
+   "to": "urn:ujg:leptum:tutorial-home-exit",
+   "tags": [
+    "cancel"
+   ]
+  },
+  {
+   "@id": "urn:ujg:leptum:tutorial-t13",
+   "@type": "Transition",
+   "label": "Click “Skip tutorial”; nothing is created",
+   "from": "urn:ujg:leptum:tutorial-task",
+   "to": "urn:ujg:leptum:tutorial-home-exit",
+   "tags": [
+    "cancel"
+   ]
+  },
+  {
+   "@id": "urn:ujg:leptum:tutorial-t14",
+   "@type": "Transition",
+   "label": "Click “Skip tutorial”; nothing is created",
+   "from": "urn:ujg:leptum:tutorial-routine",
+   "to": "urn:ujg:leptum:tutorial-home-exit",
+   "tags": [
+    "cancel"
+   ]
+  },
+  {
+   "@id": "urn:ujg:leptum:tutorial-t15",
+   "@type": "Transition",
+   "label": "Click “Skip tutorial”; nothing is created",
+   "from": "urn:ujg:leptum:tutorial-activity",
+   "to": "urn:ujg:leptum:tutorial-home-exit",
+   "tags": [
+    "cancel"
+   ]
+  },
+  {
+   "@id": "urn:ujg:leptum:tutorial-t16",
+   "@type": "Transition",
+   "label": "Click “Get Started”",
+   "from": "urn:ujg:leptum:tutorial-done",
+   "to": "urn:ujg:leptum:tutorial-sample",
+   "tags": [
+    "primary",
+    "pod-write"
+   ]
+  },
+  {
+   "@id": "urn:ujg:leptum:tutorial-t17",
+   "@type": "Transition",
+   "label": "Look around",
+   "from": "urn:ujg:leptum:tutorial-sample",
+   "to": "urn:ujg:leptum:tutorial-home-exit",
+   "tags": [
+    "primary"
+   ]
+  },
+  {
+   "@id": "urn:ujg:leptum:tutorial-journey",
+   "@type": "Journey",
+   "label": "First visit: the six-step tutorial",
+   "defaultEntryRef": "urn:ujg:leptum:tutorial-first-entry",
+   "entryRefs": [
+    "urn:ujg:leptum:tutorial-first-entry"
+   ],
+   "stateRefs": [
+    "urn:ujg:leptum:tutorial-welcome",
+    "urn:ujg:leptum:tutorial-goal",
+    "urn:ujg:leptum:tutorial-task",
+    "urn:ujg:leptum:tutorial-routine",
+    "urn:ujg:leptum:tutorial-activity",
+    "urn:ujg:leptum:tutorial-done",
+    "urn:ujg:leptum:tutorial-sample"
+   ],
+   "transitionRefs": [
+    "urn:ujg:leptum:tutorial-t1",
+    "urn:ujg:leptum:tutorial-t2",
+    "urn:ujg:leptum:tutorial-t3",
+    "urn:ujg:leptum:tutorial-t4",
+    "urn:ujg:leptum:tutorial-t5",
+    "urn:ujg:leptum:tutorial-t6",
+    "urn:ujg:leptum:tutorial-t7",
+    "urn:ujg:leptum:tutorial-t8",
+    "urn:ujg:leptum:tutorial-t9",
+    "urn:ujg:leptum:tutorial-t10",
+    "urn:ujg:leptum:tutorial-t11",
+    "urn:ujg:leptum:tutorial-t12",
+    "urn:ujg:leptum:tutorial-t13",
+    "urn:ujg:leptum:tutorial-t14",
+    "urn:ujg:leptum:tutorial-t15",
+    "urn:ujg:leptum:tutorial-t16",
+    "urn:ujg:leptum:tutorial-t17"
+   ],
+   "exitRefs": [
+    "urn:ujg:leptum:tutorial-home-exit"
+   ]
+  },
+  {
+   "@id": "urn:ujg:leptum:day-list-entry",
+   "@type": "JourneyEntry",
+   "label": "Open Home",
+   "stateRef": "urn:ujg:leptum:day-list"
+  },
+  {
+   "@id": "urn:ujg:leptum:day-list",
+   "@type": "State",
+   "label": "Home with today's tasks: own tasks and those planned by routines"
+  },
+  {
+   "@id": "urn:ujg:leptum:day-new",
+   "@type": "State",
+   "label": "A row “Add a task...” on top of the list, with “+ Description” and “+ Effort”"
+  },
+  {
+   "@id": "urn:ujg:leptum:day-more",
+   "@type": "State",
+   "label": "Description, size (XS to XL) and points are filled in"
+  },
+  {
+   "@id": "urn:ujg:leptum:day-added",
+   "@type": "State",
+   "label": "The new task is at the top of the list"
+  },
+  {
+   "@id": "urn:ujg:leptum:day-lost",
+   "@type": "State",
+   "label": "The pod did not accept the new task: it is missing from the list, and there is no message",
+   "tags": [
+    "error"
+   ]
+  },
+  {
+   "@id": "urn:ujg:leptum:day-menu",
+   "@type": "State",
+   "label": "Menu of a task: “Start tracking”, “Open RDF resource”, “Edit”, “Delete”"
+  },
+  {
+   "@id": "urn:ujg:leptum:day-edit",
+   "@type": "State",
+   "label": "“Edit Task”: name, description, effort and points"
+  },
+  {
+   "@id": "urn:ujg:leptum:day-edited",
+   "@type": "State",
+   "label": "The list with the changed name"
+  },
+  {
+   "@id": "urn:ujg:leptum:day-done",
+   "@type": "State",
+   "label": "Task ticked off: “… completed” with “Undo” and “Add feeling”"
+  },
+  {
+   "@id": "urn:ujg:leptum:day-feeling",
+   "@type": "State",
+   "label": "“Task Completed!”, “How did this make you feel?” with ten feelings"
+  },
+  {
+   "@id": "urn:ujg:leptum:day-past-list",
+   "@type": "State",
+   "label": "“Past Activity” opened: the finished task with its feeling"
+  },
+  {
+   "@id": "urn:ujg:leptum:day-delete",
+   "@type": "State",
+   "label": "“Delete Task”: “Are you sure you want to delete …?”"
+  },
+  {
+   "@id": "urn:ujg:leptum:day-deleted",
+   "@type": "State",
+   "label": "“Deleted …” with “Undo”; the task's file stays in the pod, marked as removed"
+  },
+  {
+   "@id": "urn:ujg:leptum:day-sort",
+   "@type": "State",
+   "label": "Sort menu of the list: “Recency” or “Priority”"
+  },
+  {
+   "@id": "urn:ujg:leptum:day-tomorrow",
+   "@type": "State",
+   "label": "Tomorrow chosen in the row of days: the tasks routines have planned"
+  },
+  {
+   "@id": "urn:ujg:leptum:day-yesterday",
+   "@type": "State",
+   "label": "A past day chosen: “Nothing for this day yet.”"
+  },
+  {
+   "@id": "urn:ujg:leptum:day-streak",
+   "@type": "State",
+   "label": "“Show up streak”: current and longest streak of days with a visit"
+  },
+  {
+   "@id": "urn:ujg:leptum:day-home-exit",
+   "@type": "JourneyExit",
+   "label": "Done with the list for now"
+  },
+  {
+   "@id": "urn:ujg:leptum:day-t1",
+   "@type": "Transition",
+   "label": "Click “Add Task”",
+   "from": "urn:ujg:leptum:day-list",
+   "to": "urn:ujg:leptum:day-new",
+   "tags": [
+    "primary"
+   ]
+  },
+  {
+   "@id": "urn:ujg:leptum:day-t2",
+   "@type": "Transition",
+   "label": "Type the task, click “+ Description” and “+ Effort”",
+   "from": "urn:ujg:leptum:day-new",
+   "to": "urn:ujg:leptum:day-more"
+  },
+  {
+   "@id": "urn:ujg:leptum:day-t3",
+   "@type": "Transition",
+   "label": "Type the task and press Enter",
+   "from": "urn:ujg:leptum:day-new",
+   "to": "urn:ujg:leptum:day-added",
+   "tags": [
+    "primary",
+    "pod-write"
+   ]
+  },
+  {
+   "@id": "urn:ujg:leptum:day-t4",
+   "@type": "Transition",
+   "label": "Click elsewhere with an empty name",
+   "from": "urn:ujg:leptum:day-new",
+   "to": "urn:ujg:leptum:day-list",
+   "tags": [
+    "cancel"
+   ]
+  },
+  {
+   "@id": "urn:ujg:leptum:day-t5",
+   "@type": "Transition",
+   "label": "Press Enter in the name, or click elsewhere",
+   "from": "urn:ujg:leptum:day-more",
+   "to": "urn:ujg:leptum:day-added",
+   "tags": [
+    "primary",
+    "pod-write"
+   ]
+  },
+  {
+   "@id": "urn:ujg:leptum:day-t6",
+   "@type": "Transition",
+   "label": "The pod answers with an error",
+   "from": "urn:ujg:leptum:day-more",
+   "to": "urn:ujg:leptum:day-lost",
+   "tags": [
+    "error"
+   ]
+  },
+  {
+   "@id": "urn:ujg:leptum:day-t7",
+   "@type": "Transition",
+   "label": "Add the task again",
+   "from": "urn:ujg:leptum:day-lost",
+   "to": "urn:ujg:leptum:day-new"
+  },
+  {
+   "@id": "urn:ujg:leptum:day-t8",
+   "@type": "Transition",
+   "label": "Go on with the list",
+   "from": "urn:ujg:leptum:day-added",
+   "to": "urn:ujg:leptum:day-list"
+  },
+  {
+   "@id": "urn:ujg:leptum:day-t9",
+   "@type": "Transition",
+   "label": "Open ⋮ at the task",
+   "from": "urn:ujg:leptum:day-added",
+   "to": "urn:ujg:leptum:day-menu"
+  },
+  {
+   "@id": "urn:ujg:leptum:day-t10",
+   "@type": "Transition",
+   "label": "Open ⋮ at a task",
+   "from": "urn:ujg:leptum:day-list",
+   "to": "urn:ujg:leptum:day-menu"
+  },
+  {
+   "@id": "urn:ujg:leptum:day-t11",
+   "@type": "Transition",
+   "label": "Click “Edit”",
+   "from": "urn:ujg:leptum:day-menu",
+   "to": "urn:ujg:leptum:day-edit"
+  },
+  {
+   "@id": "urn:ujg:leptum:day-t12",
+   "@type": "Transition",
+   "label": "Click “Delete”",
+   "from": "urn:ujg:leptum:day-menu",
+   "to": "urn:ujg:leptum:day-delete",
+   "tags": [
+    "delete"
+   ]
+  },
+  {
+   "@id": "urn:ujg:leptum:day-t13",
+   "@type": "Transition",
+   "label": "Close the menu",
+   "from": "urn:ujg:leptum:day-menu",
+   "to": "urn:ujg:leptum:day-list",
+   "tags": [
+    "cancel"
+   ]
+  },
+  {
+   "@id": "urn:ujg:leptum:day-t14",
+   "@type": "Transition",
+   "label": "Click “Save”",
+   "from": "urn:ujg:leptum:day-edit",
+   "to": "urn:ujg:leptum:day-edited",
+   "tags": [
+    "primary",
+    "pod-write"
+   ]
+  },
+  {
+   "@id": "urn:ujg:leptum:day-t15",
+   "@type": "Transition",
+   "label": "Click “Cancel”",
+   "from": "urn:ujg:leptum:day-edit",
+   "to": "urn:ujg:leptum:day-list",
+   "tags": [
+    "cancel"
+   ]
+  },
+  {
+   "@id": "urn:ujg:leptum:day-t16",
+   "@type": "Transition",
+   "label": "Go on with the list",
+   "from": "urn:ujg:leptum:day-edited",
+   "to": "urn:ujg:leptum:day-list"
+  },
+  {
+   "@id": "urn:ujg:leptum:day-t17",
+   "@type": "Transition",
+   "label": "Click the circle in front of a task",
+   "from": "urn:ujg:leptum:day-list",
+   "to": "urn:ujg:leptum:day-done",
+   "tags": [
+    "primary",
+    "pod-write"
+   ]
+  },
+  {
+   "@id": "urn:ujg:leptum:day-t18",
+   "@type": "Transition",
+   "label": "Click “Undo”",
+   "from": "urn:ujg:leptum:day-done",
+   "to": "urn:ujg:leptum:day-list",
+   "tags": [
+    "back",
+    "pod-write"
+   ]
+  },
+  {
+   "@id": "urn:ujg:leptum:day-t19",
+   "@type": "Transition",
+   "label": "Click “Add feeling”",
+   "from": "urn:ujg:leptum:day-done",
+   "to": "urn:ujg:leptum:day-feeling"
+  },
+  {
+   "@id": "urn:ujg:leptum:day-t20",
+   "@type": "Transition",
+   "label": "Open “Past Activity”",
+   "from": "urn:ujg:leptum:day-done",
+   "to": "urn:ujg:leptum:day-past-list"
+  },
+  {
+   "@id": "urn:ujg:leptum:day-t21",
+   "@type": "Transition",
+   "label": "Pick a feeling, click “Complete”, open “Past Activity”",
+   "from": "urn:ujg:leptum:day-feeling",
+   "to": "urn:ujg:leptum:day-past-list",
+   "tags": [
+    "primary",
+    "pod-write"
+   ]
+  },
+  {
+   "@id": "urn:ujg:leptum:day-t22",
+   "@type": "Transition",
+   "label": "Click “Skip”",
+   "from": "urn:ujg:leptum:day-feeling",
+   "to": "urn:ujg:leptum:day-list",
+   "tags": [
+    "cancel"
+   ]
+  },
+  {
+   "@id": "urn:ujg:leptum:day-t23",
+   "@type": "Transition",
+   "label": "Close “Past Activity”",
+   "from": "urn:ujg:leptum:day-past-list",
+   "to": "urn:ujg:leptum:day-list",
+   "tags": [
+    "back"
+   ]
+  },
+  {
+   "@id": "urn:ujg:leptum:day-t24",
+   "@type": "Transition",
+   "label": "Click “Delete”",
+   "from": "urn:ujg:leptum:day-delete",
+   "to": "urn:ujg:leptum:day-deleted",
+   "tags": [
+    "delete",
+    "pod-write"
+   ]
+  },
+  {
+   "@id": "urn:ujg:leptum:day-t25",
+   "@type": "Transition",
+   "label": "Click “Cancel”",
+   "from": "urn:ujg:leptum:day-delete",
+   "to": "urn:ujg:leptum:day-list",
+   "tags": [
+    "cancel"
+   ]
+  },
+  {
+   "@id": "urn:ujg:leptum:day-t26",
+   "@type": "Transition",
+   "label": "Click “Undo”, or let the message go",
+   "from": "urn:ujg:leptum:day-deleted",
+   "to": "urn:ujg:leptum:day-list",
+   "tags": [
+    "back"
+   ]
+  },
+  {
+   "@id": "urn:ujg:leptum:day-t27",
+   "@type": "Transition",
+   "label": "Click “Recency” above the list",
+   "from": "urn:ujg:leptum:day-list",
+   "to": "urn:ujg:leptum:day-sort"
+  },
+  {
+   "@id": "urn:ujg:leptum:day-t28",
+   "@type": "Transition",
+   "label": "Pick “Recency” or “Priority”",
+   "from": "urn:ujg:leptum:day-sort",
+   "to": "urn:ujg:leptum:day-list"
+  },
+  {
+   "@id": "urn:ujg:leptum:day-t29",
+   "@type": "Transition",
+   "label": "Click “Tmrw”",
+   "from": "urn:ujg:leptum:day-list",
+   "to": "urn:ujg:leptum:day-tomorrow"
+  },
+  {
+   "@id": "urn:ujg:leptum:day-t30",
+   "@type": "Transition",
+   "label": "Click “Today”",
+   "from": "urn:ujg:leptum:day-tomorrow",
+   "to": "urn:ujg:leptum:day-list",
+   "tags": [
+    "back"
+   ]
+  },
+  {
+   "@id": "urn:ujg:leptum:day-t31",
+   "@type": "Transition",
+   "label": "Click a past day",
+   "from": "urn:ujg:leptum:day-list",
+   "to": "urn:ujg:leptum:day-yesterday"
+  },
+  {
+   "@id": "urn:ujg:leptum:day-t32",
+   "@type": "Transition",
+   "label": "Click “Today”",
+   "from": "urn:ujg:leptum:day-yesterday",
+   "to": "urn:ujg:leptum:day-list",
+   "tags": [
+    "back"
+   ]
+  },
+  {
+   "@id": "urn:ujg:leptum:day-t33",
+   "@type": "Transition",
+   "label": "Click the flame at the top",
+   "from": "urn:ujg:leptum:day-list",
+   "to": "urn:ujg:leptum:day-streak"
+  },
+  {
+   "@id": "urn:ujg:leptum:day-t34",
+   "@type": "Transition",
+   "label": "Click ×",
+   "from": "urn:ujg:leptum:day-streak",
+   "to": "urn:ujg:leptum:day-list",
+   "tags": [
+    "back"
+   ]
+  },
+  {
+   "@id": "urn:ujg:leptum:day-t35",
+   "@type": "Transition",
+   "label": "Go to something else",
+   "from": "urn:ujg:leptum:day-list",
+   "to": "urn:ujg:leptum:day-home-exit"
+  },
+  {
+   "@id": "urn:ujg:leptum:day-journey",
+   "@type": "Journey",
+   "label": "Get through today's tasks",
+   "defaultEntryRef": "urn:ujg:leptum:day-list-entry",
+   "entryRefs": [
+    "urn:ujg:leptum:day-list-entry"
+   ],
+   "stateRefs": [
+    "urn:ujg:leptum:day-list",
+    "urn:ujg:leptum:day-new",
+    "urn:ujg:leptum:day-more",
+    "urn:ujg:leptum:day-added",
+    "urn:ujg:leptum:day-lost",
+    "urn:ujg:leptum:day-menu",
+    "urn:ujg:leptum:day-edit",
+    "urn:ujg:leptum:day-edited",
+    "urn:ujg:leptum:day-done",
+    "urn:ujg:leptum:day-feeling",
+    "urn:ujg:leptum:day-past-list",
+    "urn:ujg:leptum:day-delete",
+    "urn:ujg:leptum:day-deleted",
+    "urn:ujg:leptum:day-sort",
+    "urn:ujg:leptum:day-tomorrow",
+    "urn:ujg:leptum:day-yesterday",
+    "urn:ujg:leptum:day-streak"
+   ],
+   "transitionRefs": [
+    "urn:ujg:leptum:day-t1",
+    "urn:ujg:leptum:day-t2",
+    "urn:ujg:leptum:day-t3",
+    "urn:ujg:leptum:day-t4",
+    "urn:ujg:leptum:day-t5",
+    "urn:ujg:leptum:day-t6",
+    "urn:ujg:leptum:day-t7",
+    "urn:ujg:leptum:day-t8",
+    "urn:ujg:leptum:day-t9",
+    "urn:ujg:leptum:day-t10",
+    "urn:ujg:leptum:day-t11",
+    "urn:ujg:leptum:day-t12",
+    "urn:ujg:leptum:day-t13",
+    "urn:ujg:leptum:day-t14",
+    "urn:ujg:leptum:day-t15",
+    "urn:ujg:leptum:day-t16",
+    "urn:ujg:leptum:day-t17",
+    "urn:ujg:leptum:day-t18",
+    "urn:ujg:leptum:day-t19",
+    "urn:ujg:leptum:day-t20",
+    "urn:ujg:leptum:day-t21",
+    "urn:ujg:leptum:day-t22",
+    "urn:ujg:leptum:day-t23",
+    "urn:ujg:leptum:day-t24",
+    "urn:ujg:leptum:day-t25",
+    "urn:ujg:leptum:day-t26",
+    "urn:ujg:leptum:day-t27",
+    "urn:ujg:leptum:day-t28",
+    "urn:ujg:leptum:day-t29",
+    "urn:ujg:leptum:day-t30",
+    "urn:ujg:leptum:day-t31",
+    "urn:ujg:leptum:day-t32",
+    "urn:ujg:leptum:day-t33",
+    "urn:ujg:leptum:day-t34",
+    "urn:ujg:leptum:day-t35"
+   ],
+   "exitRefs": [
+    "urn:ujg:leptum:day-home-exit"
+   ]
+  },
+  {
+   "@id": "urn:ujg:leptum:capture-buttons-entry",
+   "@type": "JourneyEntry",
+   "label": "The three buttons under the task list",
+   "stateRef": "urn:ujg:leptum:capture-choose"
+  },
+  {
+   "@id": "urn:ujg:leptum:capture-choose",
+   "@type": "State",
+   "label": "Home with “Text”, “Photo” and “Voice” under the tasks"
+  },
+  {
+   "@id": "urn:ujg:leptum:capture-text",
+   "@type": "State",
+   "label": "“Quick Text Note” with one text field"
+  },
+  {
+   "@id": "urn:ujg:leptum:capture-saved",
+   "@type": "State",
+   "label": "The note is listed under “Notes” on Home"
+  },
+  {
+   "@id": "urn:ujg:leptum:capture-edit",
+   "@type": "State",
+   "label": "“Edit note” with the text of the note"
+  },
+  {
+   "@id": "urn:ujg:leptum:capture-photo",
+   "@type": "State",
+   "label": "“Take Photo”: “Choose from Gallery”, on a phone also the camera"
+  },
+  {
+   "@id": "urn:ujg:leptum:capture-photo-preview",
+   "@type": "State",
+   "label": "The chosen photo with “Cancel” and “Save”"
+  },
+  {
+   "@id": "urn:ujg:leptum:capture-photo-saved",
+   "@type": "State",
+   "label": "The photo note under “Notes”; in a private pod only an empty frame “Note photo” shows",
+   "tags": [
+    "error"
+   ]
+  },
+  {
+   "@id": "urn:ujg:leptum:capture-voice",
+   "@type": "State",
+   "label": "Microphone with “Start Recording”"
+  },
+  {
+   "@id": "urn:ujg:leptum:capture-recording",
+   "@type": "State",
+   "label": "Recording runs, with the time and “Stop Recording”"
+  },
+  {
+   "@id": "urn:ujg:leptum:capture-preview",
+   "@type": "State",
+   "label": "“Preview” to listen to, “Record Again” and “Save”"
+  },
+  {
+   "@id": "urn:ujg:leptum:capture-voice-saved",
+   "@type": "State",
+   "label": "The recording under “Notes”, ready to play"
+  },
+  {
+   "@id": "urn:ujg:leptum:capture-home-exit",
+   "@type": "JourneyExit",
+   "label": "Note kept, back on Home"
+  },
+  {
+   "@id": "urn:ujg:leptum:capture-t1",
+   "@type": "Transition",
+   "label": "Click “Text”",
+   "from": "urn:ujg:leptum:capture-choose",
+   "to": "urn:ujg:leptum:capture-text",
+   "tags": [
+    "primary"
+   ]
+  },
+  {
+   "@id": "urn:ujg:leptum:capture-t2",
+   "@type": "Transition",
+   "label": "Click “Photo”",
+   "from": "urn:ujg:leptum:capture-choose",
+   "to": "urn:ujg:leptum:capture-photo"
+  },
+  {
+   "@id": "urn:ujg:leptum:capture-t3",
+   "@type": "Transition",
+   "label": "Click “Voice”",
+   "from": "urn:ujg:leptum:capture-choose",
+   "to": "urn:ujg:leptum:capture-voice"
+  },
+  {
+   "@id": "urn:ujg:leptum:capture-t4",
+   "@type": "Transition",
+   "label": "Leave it",
+   "from": "urn:ujg:leptum:capture-choose",
+   "to": "urn:ujg:leptum:capture-home-exit",
+   "tags": [
+    "cancel"
+   ]
+  },
+  {
+   "@id": "urn:ujg:leptum:capture-t5",
+   "@type": "Transition",
+   "label": "Write and click “Save”",
+   "from": "urn:ujg:leptum:capture-text",
+   "to": "urn:ujg:leptum:capture-saved",
+   "tags": [
+    "primary",
+    "pod-write"
+   ]
+  },
+  {
+   "@id": "urn:ujg:leptum:capture-t6",
+   "@type": "Transition",
+   "label": "Click “Cancel”",
+   "from": "urn:ujg:leptum:capture-text",
+   "to": "urn:ujg:leptum:capture-choose",
+   "tags": [
+    "cancel"
+   ]
+  },
+  {
+   "@id": "urn:ujg:leptum:capture-t7",
+   "@type": "Transition",
+   "label": "Click the note",
+   "from": "urn:ujg:leptum:capture-saved",
+   "to": "urn:ujg:leptum:capture-edit"
+  },
+  {
+   "@id": "urn:ujg:leptum:capture-t8",
+   "@type": "Transition",
+   "label": "Click “Done” or “Cancel”",
+   "from": "urn:ujg:leptum:capture-edit",
+   "to": "urn:ujg:leptum:capture-saved"
+  },
+  {
+   "@id": "urn:ujg:leptum:capture-t9",
+   "@type": "Transition",
+   "label": "Click × at the note and confirm “Delete this note?”",
+   "from": "urn:ujg:leptum:capture-saved",
+   "to": "urn:ujg:leptum:capture-choose",
+   "tags": [
+    "delete",
+    "pod-write"
+   ]
+  },
+  {
+   "@id": "urn:ujg:leptum:capture-t10",
+   "@type": "Transition",
+   "label": "Go on",
+   "from": "urn:ujg:leptum:capture-saved",
+   "to": "urn:ujg:leptum:capture-home-exit",
+   "tags": [
+    "primary"
+   ]
+  },
+  {
+   "@id": "urn:ujg:leptum:capture-t11",
+   "@type": "Transition",
+   "label": "Choose a picture",
+   "from": "urn:ujg:leptum:capture-photo",
+   "to": "urn:ujg:leptum:capture-photo-preview"
+  },
+  {
+   "@id": "urn:ujg:leptum:capture-t12",
+   "@type": "Transition",
+   "label": "Click ×",
+   "from": "urn:ujg:leptum:capture-photo",
+   "to": "urn:ujg:leptum:capture-choose",
+   "tags": [
+    "cancel"
+   ]
+  },
+  {
+   "@id": "urn:ujg:leptum:capture-t13",
+   "@type": "Transition",
+   "label": "Click “Save”",
+   "from": "urn:ujg:leptum:capture-photo-preview",
+   "to": "urn:ujg:leptum:capture-photo-saved",
+   "tags": [
+    "primary",
+    "pod-write"
+   ]
+  },
+  {
+   "@id": "urn:ujg:leptum:capture-t14",
+   "@type": "Transition",
+   "label": "Click “Cancel”",
+   "from": "urn:ujg:leptum:capture-photo-preview",
+   "to": "urn:ujg:leptum:capture-choose",
+   "tags": [
+    "cancel"
+   ]
+  },
+  {
+   "@id": "urn:ujg:leptum:capture-t15",
+   "@type": "Transition",
+   "label": "Go on",
+   "from": "urn:ujg:leptum:capture-photo-saved",
+   "to": "urn:ujg:leptum:capture-home-exit"
+  },
+  {
+   "@id": "urn:ujg:leptum:capture-t16",
+   "@type": "Transition",
+   "label": "Click “Start Recording” and allow the microphone",
+   "from": "urn:ujg:leptum:capture-voice",
+   "to": "urn:ujg:leptum:capture-recording",
+   "tags": [
+    "primary"
+   ]
+  },
+  {
+   "@id": "urn:ujg:leptum:capture-t17",
+   "@type": "Transition",
+   "label": "Click ×",
+   "from": "urn:ujg:leptum:capture-voice",
+   "to": "urn:ujg:leptum:capture-choose",
+   "tags": [
+    "cancel"
+   ]
+  },
+  {
+   "@id": "urn:ujg:leptum:capture-t18",
+   "@type": "Transition",
+   "label": "Click “Stop Recording”",
+   "from": "urn:ujg:leptum:capture-recording",
+   "to": "urn:ujg:leptum:capture-preview",
+   "tags": [
+    "primary"
+   ]
+  },
+  {
+   "@id": "urn:ujg:leptum:capture-t19",
+   "@type": "Transition",
+   "label": "Click “Record Again”",
+   "from": "urn:ujg:leptum:capture-preview",
+   "to": "urn:ujg:leptum:capture-recording"
+  },
+  {
+   "@id": "urn:ujg:leptum:capture-t20",
+   "@type": "Transition",
+   "label": "Click “Save”",
+   "from": "urn:ujg:leptum:capture-preview",
+   "to": "urn:ujg:leptum:capture-voice-saved",
+   "tags": [
+    "primary",
+    "pod-write"
+   ]
+  },
+  {
+   "@id": "urn:ujg:leptum:capture-t21",
+   "@type": "Transition",
+   "label": "Click ×",
+   "from": "urn:ujg:leptum:capture-preview",
+   "to": "urn:ujg:leptum:capture-choose",
+   "tags": [
+    "cancel"
+   ]
+  },
+  {
+   "@id": "urn:ujg:leptum:capture-t22",
+   "@type": "Transition",
+   "label": "Go on",
+   "from": "urn:ujg:leptum:capture-voice-saved",
+   "to": "urn:ujg:leptum:capture-home-exit"
+  },
+  {
+   "@id": "urn:ujg:leptum:capture-journey",
+   "@type": "Journey",
+   "label": "Quick capture: keep a thought as text, photo or voice",
+   "defaultEntryRef": "urn:ujg:leptum:capture-buttons-entry",
+   "entryRefs": [
+    "urn:ujg:leptum:capture-buttons-entry"
+   ],
+   "stateRefs": [
+    "urn:ujg:leptum:capture-choose",
+    "urn:ujg:leptum:capture-text",
+    "urn:ujg:leptum:capture-saved",
+    "urn:ujg:leptum:capture-edit",
+    "urn:ujg:leptum:capture-photo",
+    "urn:ujg:leptum:capture-photo-preview",
+    "urn:ujg:leptum:capture-photo-saved",
+    "urn:ujg:leptum:capture-voice",
+    "urn:ujg:leptum:capture-recording",
+    "urn:ujg:leptum:capture-preview",
+    "urn:ujg:leptum:capture-voice-saved"
+   ],
+   "transitionRefs": [
+    "urn:ujg:leptum:capture-t1",
+    "urn:ujg:leptum:capture-t2",
+    "urn:ujg:leptum:capture-t3",
+    "urn:ujg:leptum:capture-t4",
+    "urn:ujg:leptum:capture-t5",
+    "urn:ujg:leptum:capture-t6",
+    "urn:ujg:leptum:capture-t7",
+    "urn:ujg:leptum:capture-t8",
+    "urn:ujg:leptum:capture-t9",
+    "urn:ujg:leptum:capture-t10",
+    "urn:ujg:leptum:capture-t11",
+    "urn:ujg:leptum:capture-t12",
+    "urn:ujg:leptum:capture-t13",
+    "urn:ujg:leptum:capture-t14",
+    "urn:ujg:leptum:capture-t15",
+    "urn:ujg:leptum:capture-t16",
+    "urn:ujg:leptum:capture-t17",
+    "urn:ujg:leptum:capture-t18",
+    "urn:ujg:leptum:capture-t19",
+    "urn:ujg:leptum:capture-t20",
+    "urn:ujg:leptum:capture-t21",
+    "urn:ujg:leptum:capture-t22"
+   ],
+   "exitRefs": [
+    "urn:ujg:leptum:capture-home-exit"
+   ]
+  },
+  {
+   "@id": "urn:ujg:leptum:track-menu-entry",
+   "@type": "JourneyEntry",
+   "label": "“Start tracking” in the menu of a task",
+   "stateRef": "urn:ujg:leptum:track-start"
+  },
+  {
+   "@id": "urn:ujg:leptum:track-focus-entry",
+   "@type": "JourneyEntry",
+   "label": "“Focus time” in the side bar",
+   "stateRef": "urn:ujg:leptum:track-timer"
+  },
+  {
+   "@id": "urn:ujg:leptum:track-start",
+   "@type": "State",
+   "label": "“Start Activity”: the task's name and an optional “Related Goal”"
+  },
+  {
+   "@id": "urn:ujg:leptum:track-running",
+   "@type": "State",
+   "label": "The task is marked in the list and counts up; the side bar shows it too"
+  },
+  {
+   "@id": "urn:ujg:leptum:track-timer",
+   "@type": "State",
+   "label": "“Focus time” runs down from 25:00 with “Pause” and “Reset”"
+  },
+  {
+   "@id": "urn:ujg:leptum:track-live",
+   "@type": "State",
+   "label": "Timeline: the running activity as a block that ends now"
+  },
+  {
+   "@id": "urn:ujg:leptum:track-home-exit",
+   "@type": "JourneyExit",
+   "label": "Tracking goes on until another activity starts"
+  },
+  {
+   "@id": "urn:ujg:leptum:track-t1",
+   "@type": "Transition",
+   "label": "Click “Start”",
+   "from": "urn:ujg:leptum:track-start",
+   "to": "urn:ujg:leptum:track-running",
+   "tags": [
+    "primary",
+    "pod-write"
+   ]
+  },
+  {
+   "@id": "urn:ujg:leptum:track-t2",
+   "@type": "Transition",
+   "label": "Click “Cancel”",
+   "from": "urn:ujg:leptum:track-start",
+   "to": "urn:ujg:leptum:track-home-exit",
+   "tags": [
+    "cancel"
+   ]
+  },
+  {
+   "@id": "urn:ujg:leptum:track-t3",
+   "@type": "Transition",
+   "label": "Click “Timeline”",
+   "from": "urn:ujg:leptum:track-running",
+   "to": "urn:ujg:leptum:track-live"
+  },
+  {
+   "@id": "urn:ujg:leptum:track-t4",
+   "@type": "Transition",
+   "label": "Start tracking another task; the first one ends",
+   "from": "urn:ujg:leptum:track-running",
+   "to": "urn:ujg:leptum:track-start"
+  },
+  {
+   "@id": "urn:ujg:leptum:track-t5",
+   "@type": "Transition",
+   "label": "Click “Start” under “Focus time”",
+   "from": "urn:ujg:leptum:track-running",
+   "to": "urn:ujg:leptum:track-timer"
+  },
+  {
+   "@id": "urn:ujg:leptum:track-t6",
+   "@type": "Transition",
+   "label": "Go on working",
+   "from": "urn:ujg:leptum:track-running",
+   "to": "urn:ujg:leptum:track-home-exit"
+  },
+  {
+   "@id": "urn:ujg:leptum:track-t7",
+   "@type": "Transition",
+   "label": "Go back to Home",
+   "from": "urn:ujg:leptum:track-live",
+   "to": "urn:ujg:leptum:track-home-exit",
+   "tags": [
+    "primary"
+   ]
+  },
+  {
+   "@id": "urn:ujg:leptum:track-t8",
+   "@type": "Transition",
+   "label": "Click “Pause”, “Start” or “Reset”",
+   "from": "urn:ujg:leptum:track-timer",
+   "to": "urn:ujg:leptum:track-timer"
+  },
+  {
+   "@id": "urn:ujg:leptum:track-t9",
+   "@type": "Transition",
+   "label": "Go on working",
+   "from": "urn:ujg:leptum:track-timer",
+   "to": "urn:ujg:leptum:track-home-exit",
+   "tags": [
+    "primary"
+   ]
+  },
+  {
+   "@id": "urn:ujg:leptum:track-journey",
+   "@type": "Journey",
+   "label": "Track time while working",
+   "defaultEntryRef": "urn:ujg:leptum:track-menu-entry",
+   "entryRefs": [
+    "urn:ujg:leptum:track-menu-entry",
+    "urn:ujg:leptum:track-focus-entry"
+   ],
+   "stateRefs": [
+    "urn:ujg:leptum:track-start",
+    "urn:ujg:leptum:track-running",
+    "urn:ujg:leptum:track-timer",
+    "urn:ujg:leptum:track-live"
+   ],
+   "transitionRefs": [
+    "urn:ujg:leptum:track-t1",
+    "urn:ujg:leptum:track-t2",
+    "urn:ujg:leptum:track-t3",
+    "urn:ujg:leptum:track-t4",
+    "urn:ujg:leptum:track-t5",
+    "urn:ujg:leptum:track-t6",
+    "urn:ujg:leptum:track-t7",
+    "urn:ujg:leptum:track-t8",
+    "urn:ujg:leptum:track-t9"
+   ],
+   "exitRefs": [
+    "urn:ujg:leptum:track-home-exit"
+   ]
+  },
+  {
+   "@id": "urn:ujg:leptum:timeline-open-entry",
+   "@type": "JourneyEntry",
+   "label": "Click “Timeline”",
+   "stateRef": "urn:ujg:leptum:timeline-day"
+  },
+  {
+   "@id": "urn:ujg:leptum:timeline-day",
+   "@type": "State",
+   "label": "“Day”: one column per day with the hours"
+  },
+  {
+   "@id": "urn:ujg:leptum:timeline-new",
+   "@type": "State",
+   "label": "“Add Missing Activity”: name, start, end, related goal, “Requires online time”"
+  },
+  {
+   "@id": "urn:ujg:leptum:timeline-filled",
+   "@type": "State",
+   "label": "Name, start and end are filled in"
+  },
+  {
+   "@id": "urn:ujg:leptum:timeline-saved",
+   "@type": "State",
+   "label": "The activity as a block in the calendar"
+  },
+  {
+   "@id": "urn:ujg:leptum:timeline-edit",
+   "@type": "State",
+   "label": "Click on a block: its details open beside it"
+  },
+  {
+   "@id": "urn:ujg:leptum:timeline-changed",
+   "@type": "State",
+   "label": "A new end time; the block grows at once"
+  },
+  {
+   "@id": "urn:ujg:leptum:timeline-delete",
+   "@type": "State",
+   "label": "“Delete Activity”: “Are you sure you want to delete …?”"
+  },
+  {
+   "@id": "urn:ujg:leptum:timeline-notes",
+   "@type": "State",
+   "label": "The notes of a day: “No notes for this day.”"
+  },
+  {
+   "@id": "urn:ujg:leptum:timeline-schedule",
+   "@type": "State",
+   "label": "“Schedule”: the activities of each day as a list"
+  },
+  {
+   "@id": "urn:ujg:leptum:timeline-week",
+   "@type": "State",
+   "label": "“Week”: time per goal and what filled each day"
+  },
+  {
+   "@id": "urn:ujg:leptum:timeline-month",
+   "@type": "State",
+   "label": "“Month”: time per goal and a bar for every day"
+  },
+  {
+   "@id": "urn:ujg:leptum:timeline-life",
+   "@type": "State",
+   "label": "“Life”: “Date of Birth Required”, with “Go to Settings”"
+  },
+  {
+   "@id": "urn:ujg:leptum:timeline-import-flow",
+   "@type": "CompositeState",
+   "label": "Import from ActivityWatch or Google Calendar",
+   "subjourneyRefs": [
+    "urn:ujg:leptum:import-journey"
+   ]
+  },
+  {
+   "@id": "urn:ujg:leptum:timeline-home-exit",
+   "@type": "JourneyExit",
+   "label": "Leave the timeline"
+  },
+  {
+   "@id": "urn:ujg:leptum:timeline-settings-exit",
+   "@type": "JourneyExit",
+   "label": "To the settings"
+  },
+  {
+   "@id": "urn:ujg:leptum:timeline-t1",
+   "@type": "Transition",
+   "label": "Click “Add Activity”",
+   "from": "urn:ujg:leptum:timeline-day",
+   "to": "urn:ujg:leptum:timeline-new",
+   "tags": [
+    "primary"
+   ]
+  },
+  {
+   "@id": "urn:ujg:leptum:timeline-t2",
+   "@type": "Transition",
+   "label": "Type a name, set start and end",
+   "from": "urn:ujg:leptum:timeline-new",
+   "to": "urn:ujg:leptum:timeline-filled",
+   "tags": [
+    "primary"
+   ]
+  },
+  {
+   "@id": "urn:ujg:leptum:timeline-t3",
+   "@type": "Transition",
+   "label": "Click ×",
+   "from": "urn:ujg:leptum:timeline-new",
+   "to": "urn:ujg:leptum:timeline-day",
+   "tags": [
+    "cancel"
+   ]
+  },
+  {
+   "@id": "urn:ujg:leptum:timeline-t4",
+   "@type": "Transition",
+   "label": "Click “Add Activity”",
+   "from": "urn:ujg:leptum:timeline-filled",
+   "to": "urn:ujg:leptum:timeline-saved",
+   "tags": [
+    "primary",
+    "pod-write"
+   ]
+  },
+  {
+   "@id": "urn:ujg:leptum:timeline-t5",
+   "@type": "Transition",
+   "label": "Click ×",
+   "from": "urn:ujg:leptum:timeline-filled",
+   "to": "urn:ujg:leptum:timeline-day",
+   "tags": [
+    "cancel"
+   ]
+  },
+  {
+   "@id": "urn:ujg:leptum:timeline-t6",
+   "@type": "Transition",
+   "label": "Click the block",
+   "from": "urn:ujg:leptum:timeline-saved",
+   "to": "urn:ujg:leptum:timeline-edit"
+  },
+  {
+   "@id": "urn:ujg:leptum:timeline-t7",
+   "@type": "Transition",
+   "label": "Go on",
+   "from": "urn:ujg:leptum:timeline-saved",
+   "to": "urn:ujg:leptum:timeline-day"
+  },
+  {
+   "@id": "urn:ujg:leptum:timeline-t8",
+   "@type": "Transition",
+   "label": "Change start, end, name or goal",
+   "from": "urn:ujg:leptum:timeline-edit",
+   "to": "urn:ujg:leptum:timeline-changed",
+   "tags": [
+    "primary",
+    "pod-write"
+   ]
+  },
+  {
+   "@id": "urn:ujg:leptum:timeline-t9",
+   "@type": "Transition",
+   "label": "Click “Delete”",
+   "from": "urn:ujg:leptum:timeline-edit",
+   "to": "urn:ujg:leptum:timeline-delete",
+   "tags": [
+    "delete"
+   ]
+  },
+  {
+   "@id": "urn:ujg:leptum:timeline-t10",
+   "@type": "Transition",
+   "label": "Click ×",
+   "from": "urn:ujg:leptum:timeline-edit",
+   "to": "urn:ujg:leptum:timeline-saved",
+   "tags": [
+    "back"
+   ]
+  },
+  {
+   "@id": "urn:ujg:leptum:timeline-t11",
+   "@type": "Transition",
+   "label": "Click ×",
+   "from": "urn:ujg:leptum:timeline-changed",
+   "to": "urn:ujg:leptum:timeline-saved"
+  },
+  {
+   "@id": "urn:ujg:leptum:timeline-t12",
+   "@type": "Transition",
+   "label": "Click “Delete”: the activity's file is removed",
+   "from": "urn:ujg:leptum:timeline-delete",
+   "to": "urn:ujg:leptum:timeline-day",
+   "tags": [
+    "delete",
+    "pod-write"
+   ]
+  },
+  {
+   "@id": "urn:ujg:leptum:timeline-t13",
+   "@type": "Transition",
+   "label": "Click “Cancel”",
+   "from": "urn:ujg:leptum:timeline-delete",
+   "to": "urn:ujg:leptum:timeline-saved",
+   "tags": [
+    "cancel"
+   ]
+  },
+  {
+   "@id": "urn:ujg:leptum:timeline-t14",
+   "@type": "Transition",
+   "label": "Click the note symbol at a day",
+   "from": "urn:ujg:leptum:timeline-day",
+   "to": "urn:ujg:leptum:timeline-notes"
+  },
+  {
+   "@id": "urn:ujg:leptum:timeline-t15",
+   "@type": "Transition",
+   "label": "Click elsewhere",
+   "from": "urn:ujg:leptum:timeline-notes",
+   "to": "urn:ujg:leptum:timeline-day",
+   "tags": [
+    "back"
+   ]
+  },
+  {
+   "@id": "urn:ujg:leptum:timeline-t16",
+   "@type": "Transition",
+   "label": "Click ‹ or › to change the dates",
+   "from": "urn:ujg:leptum:timeline-day",
+   "to": "urn:ujg:leptum:timeline-day"
+  },
+  {
+   "@id": "urn:ujg:leptum:timeline-t17",
+   "@type": "Transition",
+   "label": "Pick “Schedule”",
+   "from": "urn:ujg:leptum:timeline-day",
+   "to": "urn:ujg:leptum:timeline-schedule"
+  },
+  {
+   "@id": "urn:ujg:leptum:timeline-t18",
+   "@type": "Transition",
+   "label": "Click + at a day",
+   "from": "urn:ujg:leptum:timeline-schedule",
+   "to": "urn:ujg:leptum:timeline-new"
+  },
+  {
+   "@id": "urn:ujg:leptum:timeline-t19",
+   "@type": "Transition",
+   "label": "Pick “Week”",
+   "from": "urn:ujg:leptum:timeline-schedule",
+   "to": "urn:ujg:leptum:timeline-week"
+  },
+  {
+   "@id": "urn:ujg:leptum:timeline-t20",
+   "@type": "Transition",
+   "label": "Pick “Month”",
+   "from": "urn:ujg:leptum:timeline-week",
+   "to": "urn:ujg:leptum:timeline-month"
+  },
+  {
+   "@id": "urn:ujg:leptum:timeline-t21",
+   "@type": "Transition",
+   "label": "Pick “Life”",
+   "from": "urn:ujg:leptum:timeline-month",
+   "to": "urn:ujg:leptum:timeline-life"
+  },
+  {
+   "@id": "urn:ujg:leptum:timeline-t22",
+   "@type": "Transition",
+   "label": "Pick “Day”",
+   "from": "urn:ujg:leptum:timeline-schedule",
+   "to": "urn:ujg:leptum:timeline-day",
+   "tags": [
+    "back"
+   ]
+  },
+  {
+   "@id": "urn:ujg:leptum:timeline-t23",
+   "@type": "Transition",
+   "label": "Pick “Day”",
+   "from": "urn:ujg:leptum:timeline-week",
+   "to": "urn:ujg:leptum:timeline-day",
+   "tags": [
+    "back"
+   ]
+  },
+  {
+   "@id": "urn:ujg:leptum:timeline-t24",
+   "@type": "Transition",
+   "label": "Pick “Day”",
+   "from": "urn:ujg:leptum:timeline-month",
+   "to": "urn:ujg:leptum:timeline-day",
+   "tags": [
+    "back"
+   ]
+  },
+  {
+   "@id": "urn:ujg:leptum:timeline-t25",
+   "@type": "Transition",
+   "label": "Pick “Day”",
+   "from": "urn:ujg:leptum:timeline-life",
+   "to": "urn:ujg:leptum:timeline-day",
+   "tags": [
+    "back"
+   ]
+  },
+  {
+   "@id": "urn:ujg:leptum:timeline-t26",
+   "@type": "Transition",
+   "label": "Click “Go to Settings”",
+   "from": "urn:ujg:leptum:timeline-life",
+   "to": "urn:ujg:leptum:timeline-settings-exit"
+  },
+  {
+   "@id": "urn:ujg:leptum:timeline-t27",
+   "@type": "Transition",
+   "label": "Click “Import”",
+   "from": "urn:ujg:leptum:timeline-day",
+   "to": "urn:ujg:leptum:timeline-import-flow"
+  },
+  {
+   "@id": "urn:ujg:leptum:timeline-t28",
+   "@type": "Transition",
+   "label": "Import done or cancelled",
+   "from": "urn:ujg:leptum:timeline-import-flow",
+   "to": "urn:ujg:leptum:timeline-day"
+  },
+  {
+   "@id": "urn:ujg:leptum:timeline-t29",
+   "@type": "Transition",
+   "label": "Go to the settings to add a Google Client ID",
+   "from": "urn:ujg:leptum:timeline-import-flow",
+   "to": "urn:ujg:leptum:timeline-settings-exit"
+  },
+  {
+   "@id": "urn:ujg:leptum:timeline-t30",
+   "@type": "Transition",
+   "label": "Click “Home”",
+   "from": "urn:ujg:leptum:timeline-day",
+   "to": "urn:ujg:leptum:timeline-home-exit"
+  },
+  {
+   "@id": "urn:ujg:leptum:timeline-journey",
+   "@type": "Journey",
+   "label": "Log activities and look back in the timeline",
+   "defaultEntryRef": "urn:ujg:leptum:timeline-open-entry",
+   "entryRefs": [
+    "urn:ujg:leptum:timeline-open-entry"
+   ],
+   "stateRefs": [
+    "urn:ujg:leptum:timeline-day",
+    "urn:ujg:leptum:timeline-new",
+    "urn:ujg:leptum:timeline-filled",
+    "urn:ujg:leptum:timeline-saved",
+    "urn:ujg:leptum:timeline-edit",
+    "urn:ujg:leptum:timeline-changed",
+    "urn:ujg:leptum:timeline-delete",
+    "urn:ujg:leptum:timeline-notes",
+    "urn:ujg:leptum:timeline-schedule",
+    "urn:ujg:leptum:timeline-week",
+    "urn:ujg:leptum:timeline-month",
+    "urn:ujg:leptum:timeline-life",
+    "urn:ujg:leptum:timeline-import-flow"
+   ],
+   "transitionRefs": [
+    "urn:ujg:leptum:timeline-t1",
+    "urn:ujg:leptum:timeline-t2",
+    "urn:ujg:leptum:timeline-t3",
+    "urn:ujg:leptum:timeline-t4",
+    "urn:ujg:leptum:timeline-t5",
+    "urn:ujg:leptum:timeline-t6",
+    "urn:ujg:leptum:timeline-t7",
+    "urn:ujg:leptum:timeline-t8",
+    "urn:ujg:leptum:timeline-t9",
+    "urn:ujg:leptum:timeline-t10",
+    "urn:ujg:leptum:timeline-t11",
+    "urn:ujg:leptum:timeline-t12",
+    "urn:ujg:leptum:timeline-t13",
+    "urn:ujg:leptum:timeline-t14",
+    "urn:ujg:leptum:timeline-t15",
+    "urn:ujg:leptum:timeline-t16",
+    "urn:ujg:leptum:timeline-t17",
+    "urn:ujg:leptum:timeline-t18",
+    "urn:ujg:leptum:timeline-t19",
+    "urn:ujg:leptum:timeline-t20",
+    "urn:ujg:leptum:timeline-t21",
+    "urn:ujg:leptum:timeline-t22",
+    "urn:ujg:leptum:timeline-t23",
+    "urn:ujg:leptum:timeline-t24",
+    "urn:ujg:leptum:timeline-t25",
+    "urn:ujg:leptum:timeline-t26",
+    "urn:ujg:leptum:timeline-t27",
+    "urn:ujg:leptum:timeline-t28",
+    "urn:ujg:leptum:timeline-t29",
+    "urn:ujg:leptum:timeline-t30"
+   ],
+   "exitRefs": [
+    "urn:ujg:leptum:timeline-home-exit",
+    "urn:ujg:leptum:timeline-settings-exit"
+   ]
+  },
+  {
+   "@id": "urn:ujg:leptum:import-menu-entry",
+   "@type": "JourneyEntry",
+   "label": "Click “Import”",
+   "stateRef": "urn:ujg:leptum:import-menu"
+  },
+  {
+   "@id": "urn:ujg:leptum:import-menu",
+   "@type": "State",
+   "label": "Import menu: “ActivityWatch” and “Google Calendar”"
+  },
+  {
+   "@id": "urn:ujg:leptum:import-aw",
+   "@type": "State",
+   "label": "“Import ActivityWatch Data”: file, days to import, minimum duration"
+  },
+  {
+   "@id": "urn:ujg:leptum:import-aw-done",
+   "@type": "State",
+   "label": "The recorded computer use beside the own activities"
+  },
+  {
+   "@id": "urn:ujg:leptum:import-gcal",
+   "@type": "State",
+   "label": "“Import from Google Calendar”: “No Google Client ID configured.”",
+   "tags": [
+    "error"
+   ]
+  },
+  {
+   "@id": "urn:ujg:leptum:import-timeline-exit",
+   "@type": "JourneyExit",
+   "label": "Back in the timeline"
+  },
+  {
+   "@id": "urn:ujg:leptum:import-settings-exit",
+   "@type": "JourneyExit",
+   "label": "To Settings → Integrations"
+  },
+  {
+   "@id": "urn:ujg:leptum:import-t1",
+   "@type": "Transition",
+   "label": "Click “ActivityWatch”",
+   "from": "urn:ujg:leptum:import-menu",
+   "to": "urn:ujg:leptum:import-aw",
+   "tags": [
+    "primary"
+   ]
+  },
+  {
+   "@id": "urn:ujg:leptum:import-t2",
+   "@type": "Transition",
+   "label": "Click “Google Calendar”",
+   "from": "urn:ujg:leptum:import-menu",
+   "to": "urn:ujg:leptum:import-gcal"
+  },
+  {
+   "@id": "urn:ujg:leptum:import-t3",
+   "@type": "Transition",
+   "label": "Close the menu",
+   "from": "urn:ujg:leptum:import-menu",
+   "to": "urn:ujg:leptum:import-timeline-exit",
+   "tags": [
+    "cancel"
+   ]
+  },
+  {
+   "@id": "urn:ujg:leptum:import-t4",
+   "@type": "Transition",
+   "label": "Choose the JSON file and click “Import”",
+   "from": "urn:ujg:leptum:import-aw",
+   "to": "urn:ujg:leptum:import-aw-done",
+   "tags": [
+    "primary",
+    "pod-write"
+   ]
+  },
+  {
+   "@id": "urn:ujg:leptum:import-t5",
+   "@type": "Transition",
+   "label": "Click “Cancel”",
+   "from": "urn:ujg:leptum:import-aw",
+   "to": "urn:ujg:leptum:import-timeline-exit",
+   "tags": [
+    "cancel"
+   ]
+  },
+  {
+   "@id": "urn:ujg:leptum:import-t6",
+   "@type": "Transition",
+   "label": "Go on in the timeline",
+   "from": "urn:ujg:leptum:import-aw-done",
+   "to": "urn:ujg:leptum:import-timeline-exit",
+   "tags": [
+    "primary"
+   ]
+  },
+  {
+   "@id": "urn:ujg:leptum:import-t7",
+   "@type": "Transition",
+   "label": "Click “Settings → Integrations”",
+   "from": "urn:ujg:leptum:import-gcal",
+   "to": "urn:ujg:leptum:import-settings-exit"
+  },
+  {
+   "@id": "urn:ujg:leptum:import-t8",
+   "@type": "Transition",
+   "label": "Click ×",
+   "from": "urn:ujg:leptum:import-gcal",
+   "to": "urn:ujg:leptum:import-timeline-exit",
+   "tags": [
+    "cancel"
+   ]
+  },
+  {
+   "@id": "urn:ujg:leptum:import-journey",
+   "@type": "Journey",
+   "label": "Import from ActivityWatch or Google Calendar",
+   "defaultEntryRef": "urn:ujg:leptum:import-menu-entry",
+   "entryRefs": [
+    "urn:ujg:leptum:import-menu-entry"
+   ],
+   "stateRefs": [
+    "urn:ujg:leptum:import-menu",
+    "urn:ujg:leptum:import-aw",
+    "urn:ujg:leptum:import-aw-done",
+    "urn:ujg:leptum:import-gcal"
+   ],
+   "transitionRefs": [
+    "urn:ujg:leptum:import-t1",
+    "urn:ujg:leptum:import-t2",
+    "urn:ujg:leptum:import-t3",
+    "urn:ujg:leptum:import-t4",
+    "urn:ujg:leptum:import-t5",
+    "urn:ujg:leptum:import-t6",
+    "urn:ujg:leptum:import-t7",
+    "urn:ujg:leptum:import-t8"
+   ],
+   "exitRefs": [
+    "urn:ujg:leptum:import-timeline-exit",
+    "urn:ujg:leptum:import-settings-exit"
+   ]
+  },
+  {
+   "@id": "urn:ujg:leptum:routines-open-entry",
+   "@type": "JourneyEntry",
+   "label": "Click “Routines”",
+   "stateRef": "urn:ujg:leptum:routines-list"
+  },
+  {
+   "@id": "urn:ujg:leptum:routines-list",
+   "@type": "State",
+   "label": "“Scheduled Routines” as cards with their time and number of tasks"
+  },
+  {
+   "@id": "urn:ujg:leptum:routines-new",
+   "@type": "State",
+   "label": "“Create Routine”: name, description, schedule, place, goals and tasks"
+  },
+  {
+   "@id": "urn:ujg:leptum:routines-noname",
+   "@type": "State",
+   "label": "“Give the routine a name first”",
+   "tags": [
+    "error"
+   ]
+  },
+  {
+   "@id": "urn:ujg:leptum:routines-filled",
+   "@type": "State",
+   "label": "A daily routine with two tasks"
+  },
+  {
+   "@id": "urn:ujg:leptum:routines-created",
+   "@type": "State",
+   "label": "The new routine as a card; its tasks appear on Home on the planned days"
+  },
+  {
+   "@id": "urn:ujg:leptum:routines-menu",
+   "@type": "State",
+   "label": "Menu of a routine: “Edit” and “Delete”"
+  },
+  {
+   "@id": "urn:ujg:leptum:routines-edit",
+   "@type": "State",
+   "label": "“Edit Routine” with all its details"
+  },
+  {
+   "@id": "urn:ujg:leptum:routines-time",
+   "@type": "State",
+   "label": "The time is changed to 21:30"
+  },
+  {
+   "@id": "urn:ujg:leptum:routines-saved",
+   "@type": "State",
+   "label": "The card shows the new time"
+  },
+  {
+   "@id": "urn:ujg:leptum:routines-delete",
+   "@type": "State",
+   "label": "“Delete Routine”: tasks are kept, completions are removed"
+  },
+  {
+   "@id": "urn:ujg:leptum:routines-home-exit",
+   "@type": "JourneyExit",
+   "label": "Leave the routines"
+  },
+  {
+   "@id": "urn:ujg:leptum:routines-t1",
+   "@type": "Transition",
+   "label": "Click “New Routine”",
+   "from": "urn:ujg:leptum:routines-list",
+   "to": "urn:ujg:leptum:routines-new",
+   "tags": [
+    "primary"
+   ]
+  },
+  {
+   "@id": "urn:ujg:leptum:routines-t2",
+   "@type": "Transition",
+   "label": "Click “Create Routine” without a name",
+   "from": "urn:ujg:leptum:routines-new",
+   "to": "urn:ujg:leptum:routines-noname",
+   "tags": [
+    "error"
+   ]
+  },
+  {
+   "@id": "urn:ujg:leptum:routines-t3",
+   "@type": "Transition",
+   "label": "Fill in name, “Repeat”, time and tasks",
+   "from": "urn:ujg:leptum:routines-new",
+   "to": "urn:ujg:leptum:routines-filled",
+   "tags": [
+    "primary"
+   ]
+  },
+  {
+   "@id": "urn:ujg:leptum:routines-t4",
+   "@type": "Transition",
+   "label": "Click “Cancel”",
+   "from": "urn:ujg:leptum:routines-new",
+   "to": "urn:ujg:leptum:routines-list",
+   "tags": [
+    "cancel"
+   ]
+  },
+  {
+   "@id": "urn:ujg:leptum:routines-t5",
+   "@type": "Transition",
+   "label": "Add the name",
+   "from": "urn:ujg:leptum:routines-noname",
+   "to": "urn:ujg:leptum:routines-filled"
+  },
+  {
+   "@id": "urn:ujg:leptum:routines-t6",
+   "@type": "Transition",
+   "label": "Click “Cancel”",
+   "from": "urn:ujg:leptum:routines-noname",
+   "to": "urn:ujg:leptum:routines-list",
+   "tags": [
+    "cancel"
+   ]
+  },
+  {
+   "@id": "urn:ujg:leptum:routines-t7",
+   "@type": "Transition",
+   "label": "Click “Create Routine”",
+   "from": "urn:ujg:leptum:routines-filled",
+   "to": "urn:ujg:leptum:routines-created",
+   "tags": [
+    "primary",
+    "pod-write"
+   ]
+  },
+  {
+   "@id": "urn:ujg:leptum:routines-t8",
+   "@type": "Transition",
+   "label": "Click “Cancel”",
+   "from": "urn:ujg:leptum:routines-filled",
+   "to": "urn:ujg:leptum:routines-list",
+   "tags": [
+    "cancel"
+   ]
+  },
+  {
+   "@id": "urn:ujg:leptum:routines-t9",
+   "@type": "Transition",
+   "label": "Open ⋮ at the routine",
+   "from": "urn:ujg:leptum:routines-created",
+   "to": "urn:ujg:leptum:routines-menu"
+  },
+  {
+   "@id": "urn:ujg:leptum:routines-t10",
+   "@type": "Transition",
+   "label": "Click “Home”",
+   "from": "urn:ujg:leptum:routines-created",
+   "to": "urn:ujg:leptum:routines-home-exit"
+  },
+  {
+   "@id": "urn:ujg:leptum:routines-t11",
+   "@type": "Transition",
+   "label": "Open ⋮ at a routine",
+   "from": "urn:ujg:leptum:routines-list",
+   "to": "urn:ujg:leptum:routines-menu"
+  },
+  {
+   "@id": "urn:ujg:leptum:routines-t12",
+   "@type": "Transition",
+   "label": "Click a routine's card",
+   "from": "urn:ujg:leptum:routines-list",
+   "to": "urn:ujg:leptum:routines-edit"
+  },
+  {
+   "@id": "urn:ujg:leptum:routines-t13",
+   "@type": "Transition",
+   "label": "Click “Edit”",
+   "from": "urn:ujg:leptum:routines-menu",
+   "to": "urn:ujg:leptum:routines-edit"
+  },
+  {
+   "@id": "urn:ujg:leptum:routines-t14",
+   "@type": "Transition",
+   "label": "Click “Delete”",
+   "from": "urn:ujg:leptum:routines-menu",
+   "to": "urn:ujg:leptum:routines-delete",
+   "tags": [
+    "delete"
+   ]
+  },
+  {
+   "@id": "urn:ujg:leptum:routines-t15",
+   "@type": "Transition",
+   "label": "Close the menu",
+   "from": "urn:ujg:leptum:routines-menu",
+   "to": "urn:ujg:leptum:routines-list",
+   "tags": [
+    "cancel"
+   ]
+  },
+  {
+   "@id": "urn:ujg:leptum:routines-t16",
+   "@type": "Transition",
+   "label": "Change the time",
+   "from": "urn:ujg:leptum:routines-edit",
+   "to": "urn:ujg:leptum:routines-time",
+   "tags": [
+    "primary"
+   ]
+  },
+  {
+   "@id": "urn:ujg:leptum:routines-t17",
+   "@type": "Transition",
+   "label": "Click “Delete”",
+   "from": "urn:ujg:leptum:routines-edit",
+   "to": "urn:ujg:leptum:routines-delete",
+   "tags": [
+    "delete"
+   ]
+  },
+  {
+   "@id": "urn:ujg:leptum:routines-t18",
+   "@type": "Transition",
+   "label": "Click “Cancel”",
+   "from": "urn:ujg:leptum:routines-edit",
+   "to": "urn:ujg:leptum:routines-list",
+   "tags": [
+    "cancel"
+   ]
+  },
+  {
+   "@id": "urn:ujg:leptum:routines-t19",
+   "@type": "Transition",
+   "label": "Click “Save Changes”",
+   "from": "urn:ujg:leptum:routines-time",
+   "to": "urn:ujg:leptum:routines-saved",
+   "tags": [
+    "primary",
+    "pod-write"
+   ]
+  },
+  {
+   "@id": "urn:ujg:leptum:routines-t20",
+   "@type": "Transition",
+   "label": "Click “Cancel”",
+   "from": "urn:ujg:leptum:routines-time",
+   "to": "urn:ujg:leptum:routines-list",
+   "tags": [
+    "cancel"
+   ]
+  },
+  {
+   "@id": "urn:ujg:leptum:routines-t21",
+   "@type": "Transition",
+   "label": "Click “Home”",
+   "from": "urn:ujg:leptum:routines-saved",
+   "to": "urn:ujg:leptum:routines-home-exit"
+  },
+  {
+   "@id": "urn:ujg:leptum:routines-t22",
+   "@type": "Transition",
+   "label": "Stay with the routines",
+   "from": "urn:ujg:leptum:routines-saved",
+   "to": "urn:ujg:leptum:routines-list"
+  },
+  {
+   "@id": "urn:ujg:leptum:routines-t23",
+   "@type": "Transition",
+   "label": "Click “Delete”",
+   "from": "urn:ujg:leptum:routines-delete",
+   "to": "urn:ujg:leptum:routines-list",
+   "tags": [
+    "delete",
+    "pod-write"
+   ]
+  },
+  {
+   "@id": "urn:ujg:leptum:routines-t24",
+   "@type": "Transition",
+   "label": "Click “Cancel”",
+   "from": "urn:ujg:leptum:routines-delete",
+   "to": "urn:ujg:leptum:routines-created",
+   "tags": [
+    "cancel"
+   ]
+  },
+  {
+   "@id": "urn:ujg:leptum:routines-t25",
+   "@type": "Transition",
+   "label": "Click “Home”",
+   "from": "urn:ujg:leptum:routines-list",
+   "to": "urn:ujg:leptum:routines-home-exit"
+  },
+  {
+   "@id": "urn:ujg:leptum:routines-journey",
+   "@type": "Journey",
+   "label": "Set up routines that fill the task list",
+   "defaultEntryRef": "urn:ujg:leptum:routines-open-entry",
+   "entryRefs": [
+    "urn:ujg:leptum:routines-open-entry"
+   ],
+   "stateRefs": [
+    "urn:ujg:leptum:routines-list",
+    "urn:ujg:leptum:routines-new",
+    "urn:ujg:leptum:routines-noname",
+    "urn:ujg:leptum:routines-filled",
+    "urn:ujg:leptum:routines-created",
+    "urn:ujg:leptum:routines-menu",
+    "urn:ujg:leptum:routines-edit",
+    "urn:ujg:leptum:routines-time",
+    "urn:ujg:leptum:routines-saved",
+    "urn:ujg:leptum:routines-delete"
+   ],
+   "transitionRefs": [
+    "urn:ujg:leptum:routines-t1",
+    "urn:ujg:leptum:routines-t2",
+    "urn:ujg:leptum:routines-t3",
+    "urn:ujg:leptum:routines-t4",
+    "urn:ujg:leptum:routines-t5",
+    "urn:ujg:leptum:routines-t6",
+    "urn:ujg:leptum:routines-t7",
+    "urn:ujg:leptum:routines-t8",
+    "urn:ujg:leptum:routines-t9",
+    "urn:ujg:leptum:routines-t10",
+    "urn:ujg:leptum:routines-t11",
+    "urn:ujg:leptum:routines-t12",
+    "urn:ujg:leptum:routines-t13",
+    "urn:ujg:leptum:routines-t14",
+    "urn:ujg:leptum:routines-t15",
+    "urn:ujg:leptum:routines-t16",
+    "urn:ujg:leptum:routines-t17",
+    "urn:ujg:leptum:routines-t18",
+    "urn:ujg:leptum:routines-t19",
+    "urn:ujg:leptum:routines-t20",
+    "urn:ujg:leptum:routines-t21",
+    "urn:ujg:leptum:routines-t22",
+    "urn:ujg:leptum:routines-t23",
+    "urn:ujg:leptum:routines-t24",
+    "urn:ujg:leptum:routines-t25"
+   ],
+   "exitRefs": [
+    "urn:ujg:leptum:routines-home-exit"
+   ]
+  },
+  {
+   "@id": "urn:ujg:leptum:goals-open-entry",
+   "@type": "JourneyEntry",
+   "label": "Click “Goals”",
+   "stateRef": "urn:ujg:leptum:goals-list"
+  },
+  {
+   "@id": "urn:ujg:leptum:goals-list",
+   "@type": "State",
+   "label": "Goals sorted into categories"
+  },
+  {
+   "@id": "urn:ujg:leptum:goals-cat",
+   "@type": "State",
+   "label": "“Add Goal Category”: name and description"
+  },
+  {
+   "@id": "urn:ujg:leptum:goals-cat-saved",
+   "@type": "State",
+   "label": "The new, still empty category: “No goals yet in this category.”"
+  },
+  {
+   "@id": "urn:ujg:leptum:goals-choice",
+   "@type": "State",
+   "label": "“Add Goal to …”: “Select Predefined Template” or “Create Custom Goal”"
+  },
+  {
+   "@id": "urn:ujg:leptum:goals-templates",
+   "@type": "State",
+   "label": "“Select Goal Template”: Stay Hydrated, Track Nutrition, Run a 5K and more"
+  },
+  {
+   "@id": "urn:ujg:leptum:goals-custom",
+   "@type": "State",
+   "label": "Own goal: name, description, target date, colour and milestones"
+  },
+  {
+   "@id": "urn:ujg:leptum:goals-saved",
+   "@type": "State",
+   "label": "The goal in its category with 0 of 1 milestones"
+  },
+  {
+   "@id": "urn:ujg:leptum:goals-opened",
+   "@type": "State",
+   "label": "The goal opened: progress, milestones and “Add milestone”"
+  },
+  {
+   "@id": "urn:ujg:leptum:goals-menu",
+   "@type": "State",
+   "label": "Menu of a goal: “Edit”, “Use template”, “Archive”, “Delete”"
+  },
+  {
+   "@id": "urn:ujg:leptum:goals-archived",
+   "@type": "State",
+   "label": "The goal is put away; the category says “1 archived”"
+  },
+  {
+   "@id": "urn:ujg:leptum:goals-home-exit",
+   "@type": "JourneyExit",
+   "label": "Leave the goals"
+  },
+  {
+   "@id": "urn:ujg:leptum:goals-t1",
+   "@type": "Transition",
+   "label": "Click “Add Goal Category”",
+   "from": "urn:ujg:leptum:goals-list",
+   "to": "urn:ujg:leptum:goals-cat"
+  },
+  {
+   "@id": "urn:ujg:leptum:goals-t2",
+   "@type": "Transition",
+   "label": "Type a name and click “Add Category”",
+   "from": "urn:ujg:leptum:goals-cat",
+   "to": "urn:ujg:leptum:goals-cat-saved",
+   "tags": [
+    "primary",
+    "pod-write"
+   ]
+  },
+  {
+   "@id": "urn:ujg:leptum:goals-t3",
+   "@type": "Transition",
+   "label": "Click “Cancel”",
+   "from": "urn:ujg:leptum:goals-cat",
+   "to": "urn:ujg:leptum:goals-list",
+   "tags": [
+    "cancel"
+   ]
+  },
+  {
+   "@id": "urn:ujg:leptum:goals-t4",
+   "@type": "Transition",
+   "label": "Click “Browse Goal Templates”",
+   "from": "urn:ujg:leptum:goals-cat-saved",
+   "to": "urn:ujg:leptum:goals-templates"
+  },
+  {
+   "@id": "urn:ujg:leptum:goals-t5",
+   "@type": "Transition",
+   "label": "Click + at a category",
+   "from": "urn:ujg:leptum:goals-cat-saved",
+   "to": "urn:ujg:leptum:goals-choice",
+   "tags": [
+    "primary"
+   ]
+  },
+  {
+   "@id": "urn:ujg:leptum:goals-t6",
+   "@type": "Transition",
+   "label": "Click + at a category",
+   "from": "urn:ujg:leptum:goals-list",
+   "to": "urn:ujg:leptum:goals-choice",
+   "tags": [
+    "primary"
+   ]
+  },
+  {
+   "@id": "urn:ujg:leptum:goals-t7",
+   "@type": "Transition",
+   "label": "Click “Select Predefined Template”",
+   "from": "urn:ujg:leptum:goals-choice",
+   "to": "urn:ujg:leptum:goals-templates"
+  },
+  {
+   "@id": "urn:ujg:leptum:goals-t8",
+   "@type": "Transition",
+   "label": "Click “Create Custom Goal”",
+   "from": "urn:ujg:leptum:goals-choice",
+   "to": "urn:ujg:leptum:goals-custom",
+   "tags": [
+    "primary"
+   ]
+  },
+  {
+   "@id": "urn:ujg:leptum:goals-t9",
+   "@type": "Transition",
+   "label": "Click “Cancel”",
+   "from": "urn:ujg:leptum:goals-choice",
+   "to": "urn:ujg:leptum:goals-list",
+   "tags": [
+    "cancel"
+   ]
+  },
+  {
+   "@id": "urn:ujg:leptum:goals-t10",
+   "@type": "Transition",
+   "label": "Click “Back”",
+   "from": "urn:ujg:leptum:goals-templates",
+   "to": "urn:ujg:leptum:goals-choice",
+   "tags": [
+    "back"
+   ]
+  },
+  {
+   "@id": "urn:ujg:leptum:goals-t11",
+   "@type": "Transition",
+   "label": "Choose a template and save the goal",
+   "from": "urn:ujg:leptum:goals-templates",
+   "to": "urn:ujg:leptum:goals-saved",
+   "tags": [
+    "pod-write"
+   ]
+  },
+  {
+   "@id": "urn:ujg:leptum:goals-t12",
+   "@type": "Transition",
+   "label": "Click “← Back to selection”",
+   "from": "urn:ujg:leptum:goals-custom",
+   "to": "urn:ujg:leptum:goals-choice",
+   "tags": [
+    "back"
+   ]
+  },
+  {
+   "@id": "urn:ujg:leptum:goals-t13",
+   "@type": "Transition",
+   "label": "Click “Add Goal”",
+   "from": "urn:ujg:leptum:goals-custom",
+   "to": "urn:ujg:leptum:goals-saved",
+   "tags": [
+    "primary",
+    "pod-write"
+   ]
+  },
+  {
+   "@id": "urn:ujg:leptum:goals-t14",
+   "@type": "Transition",
+   "label": "Click “Cancel”",
+   "from": "urn:ujg:leptum:goals-custom",
+   "to": "urn:ujg:leptum:goals-list",
+   "tags": [
+    "cancel"
+   ]
+  },
+  {
+   "@id": "urn:ujg:leptum:goals-t15",
+   "@type": "Transition",
+   "label": "Open the goal with the arrow",
+   "from": "urn:ujg:leptum:goals-saved",
+   "to": "urn:ujg:leptum:goals-opened",
+   "tags": [
+    "primary"
+   ]
+  },
+  {
+   "@id": "urn:ujg:leptum:goals-t16",
+   "@type": "Transition",
+   "label": "Click “Home”",
+   "from": "urn:ujg:leptum:goals-saved",
+   "to": "urn:ujg:leptum:goals-home-exit"
+  },
+  {
+   "@id": "urn:ujg:leptum:goals-t17",
+   "@type": "Transition",
+   "label": "Tick a milestone or add one",
+   "from": "urn:ujg:leptum:goals-opened",
+   "to": "urn:ujg:leptum:goals-opened",
+   "tags": [
+    "pod-write"
+   ]
+  },
+  {
+   "@id": "urn:ujg:leptum:goals-t18",
+   "@type": "Transition",
+   "label": "Open ⋮ at the goal",
+   "from": "urn:ujg:leptum:goals-opened",
+   "to": "urn:ujg:leptum:goals-menu"
+  },
+  {
+   "@id": "urn:ujg:leptum:goals-t19",
+   "@type": "Transition",
+   "label": "Click “Home”",
+   "from": "urn:ujg:leptum:goals-opened",
+   "to": "urn:ujg:leptum:goals-home-exit",
+   "tags": [
+    "primary"
+   ]
+  },
+  {
+   "@id": "urn:ujg:leptum:goals-t20",
+   "@type": "Transition",
+   "label": "Click “Edit”",
+   "from": "urn:ujg:leptum:goals-menu",
+   "to": "urn:ujg:leptum:goals-custom"
+  },
+  {
+   "@id": "urn:ujg:leptum:goals-t21",
+   "@type": "Transition",
+   "label": "Click “Archive”",
+   "from": "urn:ujg:leptum:goals-menu",
+   "to": "urn:ujg:leptum:goals-archived",
+   "tags": [
+    "pod-write"
+   ]
+  },
+  {
+   "@id": "urn:ujg:leptum:goals-t22",
+   "@type": "Transition",
+   "label": "Click “Delete”: the goal is gone without a question",
+   "from": "urn:ujg:leptum:goals-menu",
+   "to": "urn:ujg:leptum:goals-list",
+   "tags": [
+    "delete",
+    "pod-write"
+   ]
+  },
+  {
+   "@id": "urn:ujg:leptum:goals-t23",
+   "@type": "Transition",
+   "label": "Close the menu",
+   "from": "urn:ujg:leptum:goals-menu",
+   "to": "urn:ujg:leptum:goals-opened",
+   "tags": [
+    "cancel"
+   ]
+  },
+  {
+   "@id": "urn:ujg:leptum:goals-t24",
+   "@type": "Transition",
+   "label": "Show the archived goals and click “Unarchive”",
+   "from": "urn:ujg:leptum:goals-archived",
+   "to": "urn:ujg:leptum:goals-opened",
+   "tags": [
+    "back",
+    "pod-write"
+   ]
+  },
+  {
+   "@id": "urn:ujg:leptum:goals-t25",
+   "@type": "Transition",
+   "label": "Click “Home”",
+   "from": "urn:ujg:leptum:goals-archived",
+   "to": "urn:ujg:leptum:goals-home-exit"
+  },
+  {
+   "@id": "urn:ujg:leptum:goals-t26",
+   "@type": "Transition",
+   "label": "Click “Home”",
+   "from": "urn:ujg:leptum:goals-list",
+   "to": "urn:ujg:leptum:goals-home-exit"
+  },
+  {
+   "@id": "urn:ujg:leptum:goals-journey",
+   "@type": "Journey",
+   "label": "Set goals and tick off milestones",
+   "defaultEntryRef": "urn:ujg:leptum:goals-open-entry",
+   "entryRefs": [
+    "urn:ujg:leptum:goals-open-entry"
+   ],
+   "stateRefs": [
+    "urn:ujg:leptum:goals-list",
+    "urn:ujg:leptum:goals-cat",
+    "urn:ujg:leptum:goals-cat-saved",
+    "urn:ujg:leptum:goals-choice",
+    "urn:ujg:leptum:goals-templates",
+    "urn:ujg:leptum:goals-custom",
+    "urn:ujg:leptum:goals-saved",
+    "urn:ujg:leptum:goals-opened",
+    "urn:ujg:leptum:goals-menu",
+    "urn:ujg:leptum:goals-archived"
+   ],
+   "transitionRefs": [
+    "urn:ujg:leptum:goals-t1",
+    "urn:ujg:leptum:goals-t2",
+    "urn:ujg:leptum:goals-t3",
+    "urn:ujg:leptum:goals-t4",
+    "urn:ujg:leptum:goals-t5",
+    "urn:ujg:leptum:goals-t6",
+    "urn:ujg:leptum:goals-t7",
+    "urn:ujg:leptum:goals-t8",
+    "urn:ujg:leptum:goals-t9",
+    "urn:ujg:leptum:goals-t10",
+    "urn:ujg:leptum:goals-t11",
+    "urn:ujg:leptum:goals-t12",
+    "urn:ujg:leptum:goals-t13",
+    "urn:ujg:leptum:goals-t14",
+    "urn:ujg:leptum:goals-t15",
+    "urn:ujg:leptum:goals-t16",
+    "urn:ujg:leptum:goals-t17",
+    "urn:ujg:leptum:goals-t18",
+    "urn:ujg:leptum:goals-t19",
+    "urn:ujg:leptum:goals-t20",
+    "urn:ujg:leptum:goals-t21",
+    "urn:ujg:leptum:goals-t22",
+    "urn:ujg:leptum:goals-t23",
+    "urn:ujg:leptum:goals-t24",
+    "urn:ujg:leptum:goals-t25",
+    "urn:ujg:leptum:goals-t26"
+   ],
+   "exitRefs": [
+    "urn:ujg:leptum:goals-home-exit"
+   ]
+  },
+  {
+   "@id": "urn:ujg:leptum:settings-open-entry",
+   "@type": "JourneyEntry",
+   "label": "Click “Settings”",
+   "stateRef": "urn:ujg:leptum:settings-storage"
+  },
+  {
+   "@id": "urn:ujg:leptum:settings-storage",
+   "@type": "State",
+   "label": "“Storage”: the connected person, “Todo container”, “Export Data”, “Save backup to Pod”"
+  },
+  {
+   "@id": "urn:ujg:leptum:settings-exported",
+   "@type": "State",
+   "label": "“Export Data” has downloaded everything as one JSON file"
+  },
+  {
+   "@id": "urn:ujg:leptum:settings-backup",
+   "@type": "State",
+   "label": "“Saved … bytes to …/leptum/backup.json”: the backup is in the pod"
+  },
+  {
+   "@id": "urn:ujg:leptum:settings-app",
+   "@type": "State",
+   "label": "“Application”: theme, time format, haptic feedback, offline use, updates"
+  },
+  {
+   "@id": "urn:ujg:leptum:settings-experiments",
+   "@type": "State",
+   "label": "“Experiments”: switches for Wellbeing, Day View and Health"
+  },
+  {
+   "@id": "urn:ujg:leptum:settings-integrations",
+   "@type": "State",
+   "label": "“Integrations”: Google Calendar client ID; “Entity Management” below"
+  },
+  {
+   "@id": "urn:ujg:leptum:settings-entity",
+   "@type": "State",
+   "label": "“Add Entity”: name, type, description and tags of a person, project or context"
+  },
+  {
+   "@id": "urn:ujg:leptum:settings-entity-saved",
+   "@type": "State",
+   "label": "The person is listed and can be mentioned with @"
+  },
+  {
+   "@id": "urn:ujg:leptum:settings-about",
+   "@type": "State",
+   "label": "“About Leptum”: how much there is and where each kind of data lives in the pod"
+  },
+  {
+   "@id": "urn:ujg:leptum:settings-home-exit",
+   "@type": "JourneyExit",
+   "label": "Leave the settings"
+  },
+  {
+   "@id": "urn:ujg:leptum:settings-out-exit",
+   "@type": "JourneyExit",
+   "label": "Pod disconnected"
+  },
+  {
+   "@id": "urn:ujg:leptum:settings-t1",
+   "@type": "Transition",
+   "label": "Click “Export Data”",
+   "from": "urn:ujg:leptum:settings-storage",
+   "to": "urn:ujg:leptum:settings-exported"
+  },
+  {
+   "@id": "urn:ujg:leptum:settings-t2",
+   "@type": "Transition",
+   "label": "Click “Save backup to Pod”",
+   "from": "urn:ujg:leptum:settings-storage",
+   "to": "urn:ujg:leptum:settings-backup",
+   "tags": [
+    "pod-write"
+   ]
+  },
+  {
+   "@id": "urn:ujg:leptum:settings-t3",
+   "@type": "Transition",
+   "label": "Choose another “Todo container”",
+   "from": "urn:ujg:leptum:settings-storage",
+   "to": "urn:ujg:leptum:settings-storage",
+   "tags": [
+    "pod-write"
+   ]
+  },
+  {
+   "@id": "urn:ujg:leptum:settings-t4",
+   "@type": "Transition",
+   "label": "Scroll down",
+   "from": "urn:ujg:leptum:settings-storage",
+   "to": "urn:ujg:leptum:settings-app",
+   "tags": [
+    "primary"
+   ]
+  },
+  {
+   "@id": "urn:ujg:leptum:settings-t5",
+   "@type": "Transition",
+   "label": "Click the “Disconnect” button",
+   "from": "urn:ujg:leptum:settings-storage",
+   "to": "urn:ujg:leptum:settings-out-exit"
+  },
+  {
+   "@id": "urn:ujg:leptum:settings-t6",
+   "@type": "Transition",
+   "label": "Click “Home”",
+   "from": "urn:ujg:leptum:settings-storage",
+   "to": "urn:ujg:leptum:settings-home-exit"
+  },
+  {
+   "@id": "urn:ujg:leptum:settings-t7",
+   "@type": "Transition",
+   "label": "Stay in the settings",
+   "from": "urn:ujg:leptum:settings-exported",
+   "to": "urn:ujg:leptum:settings-storage"
+  },
+  {
+   "@id": "urn:ujg:leptum:settings-t8",
+   "@type": "Transition",
+   "label": "Stay in the settings",
+   "from": "urn:ujg:leptum:settings-backup",
+   "to": "urn:ujg:leptum:settings-storage"
+  },
+  {
+   "@id": "urn:ujg:leptum:settings-t9",
+   "@type": "Transition",
+   "label": "Change the theme, time format or a switch",
+   "from": "urn:ujg:leptum:settings-app",
+   "to": "urn:ujg:leptum:settings-app"
+  },
+  {
+   "@id": "urn:ujg:leptum:settings-t10",
+   "@type": "Transition",
+   "label": "Scroll down",
+   "from": "urn:ujg:leptum:settings-app",
+   "to": "urn:ujg:leptum:settings-experiments",
+   "tags": [
+    "primary"
+   ]
+  },
+  {
+   "@id": "urn:ujg:leptum:settings-t11",
+   "@type": "Transition",
+   "label": "Switch an experiment on or off",
+   "from": "urn:ujg:leptum:settings-experiments",
+   "to": "urn:ujg:leptum:settings-experiments",
+   "tags": [
+    "pod-write"
+   ]
+  },
+  {
+   "@id": "urn:ujg:leptum:settings-t12",
+   "@type": "Transition",
+   "label": "Scroll down",
+   "from": "urn:ujg:leptum:settings-experiments",
+   "to": "urn:ujg:leptum:settings-integrations",
+   "tags": [
+    "primary"
+   ]
+  },
+  {
+   "@id": "urn:ujg:leptum:settings-t13",
+   "@type": "Transition",
+   "label": "Click “Home”",
+   "from": "urn:ujg:leptum:settings-experiments",
+   "to": "urn:ujg:leptum:settings-home-exit"
+  },
+  {
+   "@id": "urn:ujg:leptum:settings-t14",
+   "@type": "Transition",
+   "label": "Click “Add Entity”",
+   "from": "urn:ujg:leptum:settings-integrations",
+   "to": "urn:ujg:leptum:settings-entity"
+  },
+  {
+   "@id": "urn:ujg:leptum:settings-t15",
+   "@type": "Transition",
+   "label": "Type a name and click “Add”",
+   "from": "urn:ujg:leptum:settings-entity",
+   "to": "urn:ujg:leptum:settings-entity-saved",
+   "tags": [
+    "primary",
+    "pod-write"
+   ]
+  },
+  {
+   "@id": "urn:ujg:leptum:settings-t16",
+   "@type": "Transition",
+   "label": "Click “Cancel”",
+   "from": "urn:ujg:leptum:settings-entity",
+   "to": "urn:ujg:leptum:settings-integrations",
+   "tags": [
+    "cancel"
+   ]
+  },
+  {
+   "@id": "urn:ujg:leptum:settings-t17",
+   "@type": "Transition",
+   "label": "Click “Home”",
+   "from": "urn:ujg:leptum:settings-entity-saved",
+   "to": "urn:ujg:leptum:settings-home-exit"
+  },
+  {
+   "@id": "urn:ujg:leptum:settings-t18",
+   "@type": "Transition",
+   "label": "Click “Where your data lives”",
+   "from": "urn:ujg:leptum:settings-integrations",
+   "to": "urn:ujg:leptum:settings-about"
+  },
+  {
+   "@id": "urn:ujg:leptum:settings-t19",
+   "@type": "Transition",
+   "label": "Go back to the app",
+   "from": "urn:ujg:leptum:settings-about",
+   "to": "urn:ujg:leptum:settings-home-exit"
+  },
+  {
+   "@id": "urn:ujg:leptum:settings-t20",
+   "@type": "Transition",
+   "label": "Click “Home”",
+   "from": "urn:ujg:leptum:settings-integrations",
+   "to": "urn:ujg:leptum:settings-home-exit",
+   "tags": [
+    "primary"
+   ]
+  },
+  {
+   "@id": "urn:ujg:leptum:settings-journey",
+   "@type": "Journey",
+   "label": "Change settings and take data out",
+   "defaultEntryRef": "urn:ujg:leptum:settings-open-entry",
+   "entryRefs": [
+    "urn:ujg:leptum:settings-open-entry"
+   ],
+   "stateRefs": [
+    "urn:ujg:leptum:settings-storage",
+    "urn:ujg:leptum:settings-exported",
+    "urn:ujg:leptum:settings-backup",
+    "urn:ujg:leptum:settings-app",
+    "urn:ujg:leptum:settings-experiments",
+    "urn:ujg:leptum:settings-integrations",
+    "urn:ujg:leptum:settings-entity",
+    "urn:ujg:leptum:settings-entity-saved",
+    "urn:ujg:leptum:settings-about"
+   ],
+   "transitionRefs": [
+    "urn:ujg:leptum:settings-t1",
+    "urn:ujg:leptum:settings-t2",
+    "urn:ujg:leptum:settings-t3",
+    "urn:ujg:leptum:settings-t4",
+    "urn:ujg:leptum:settings-t5",
+    "urn:ujg:leptum:settings-t6",
+    "urn:ujg:leptum:settings-t7",
+    "urn:ujg:leptum:settings-t8",
+    "urn:ujg:leptum:settings-t9",
+    "urn:ujg:leptum:settings-t10",
+    "urn:ujg:leptum:settings-t11",
+    "urn:ujg:leptum:settings-t12",
+    "urn:ujg:leptum:settings-t13",
+    "urn:ujg:leptum:settings-t14",
+    "urn:ujg:leptum:settings-t15",
+    "urn:ujg:leptum:settings-t16",
+    "urn:ujg:leptum:settings-t17",
+    "urn:ujg:leptum:settings-t18",
+    "urn:ujg:leptum:settings-t19",
+    "urn:ujg:leptum:settings-t20"
+   ],
+   "exitRefs": [
+    "urn:ujg:leptum:settings-home-exit",
+    "urn:ujg:leptum:settings-out-exit"
+   ]
+  },
+  {
+   "@id": "urn:ujg:leptum:experiments-open-entry",
+   "@type": "JourneyEntry",
+   "label": "Open an experiment's page",
+   "stateRef": "urn:ujg:leptum:experiments-off"
+  },
+  {
+   "@id": "urn:ujg:leptum:experiments-off",
+   "@type": "State",
+   "label": "“Wellbeing is an experiment”: off by default, with “Open Settings”"
+  },
+  {
+   "@id": "urn:ujg:leptum:experiments-on",
+   "@type": "State",
+   "label": "Settings with the three switches on; the pages appear in the side bar"
+  },
+  {
+   "@id": "urn:ujg:leptum:experiments-wellbeing",
+   "@type": "State",
+   "label": "“Wellbeing”: how activities felt, with a chart, a diary entry and feelings"
+  },
+  {
+   "@id": "urn:ujg:leptum:experiments-day",
+   "@type": "State",
+   "label": "“Day View”: one day at a glance with time left, streak, activities and notes"
+  },
+  {
+   "@id": "urn:ujg:leptum:experiments-health",
+   "@type": "State",
+   "label": "“Health”: “No health data” until the Android app has synced some"
+  },
+  {
+   "@id": "urn:ujg:leptum:experiments-home-exit",
+   "@type": "JourneyExit",
+   "label": "Leave the experiments"
+  },
+  {
+   "@id": "urn:ujg:leptum:experiments-t1",
+   "@type": "Transition",
+   "label": "Click “Open Settings” and switch the experiments on",
+   "from": "urn:ujg:leptum:experiments-off",
+   "to": "urn:ujg:leptum:experiments-on",
+   "tags": [
+    "primary",
+    "pod-write"
+   ]
+  },
+  {
+   "@id": "urn:ujg:leptum:experiments-t2",
+   "@type": "Transition",
+   "label": "Click “Home”",
+   "from": "urn:ujg:leptum:experiments-off",
+   "to": "urn:ujg:leptum:experiments-home-exit",
+   "tags": [
+    "cancel"
+   ]
+  },
+  {
+   "@id": "urn:ujg:leptum:experiments-t3",
+   "@type": "Transition",
+   "label": "Click “Wellbeing”",
+   "from": "urn:ujg:leptum:experiments-on",
+   "to": "urn:ujg:leptum:experiments-wellbeing",
+   "tags": [
+    "primary"
+   ]
+  },
+  {
+   "@id": "urn:ujg:leptum:experiments-t4",
+   "@type": "Transition",
+   "label": "Click “Day View”",
+   "from": "urn:ujg:leptum:experiments-on",
+   "to": "urn:ujg:leptum:experiments-day"
+  },
+  {
+   "@id": "urn:ujg:leptum:experiments-t5",
+   "@type": "Transition",
+   "label": "Click “Health”",
+   "from": "urn:ujg:leptum:experiments-on",
+   "to": "urn:ujg:leptum:experiments-health"
+  },
+  {
+   "@id": "urn:ujg:leptum:experiments-t6",
+   "@type": "Transition",
+   "label": "Switch it off again",
+   "from": "urn:ujg:leptum:experiments-on",
+   "to": "urn:ujg:leptum:experiments-off",
+   "tags": [
+    "back",
+    "pod-write"
+   ]
+  },
+  {
+   "@id": "urn:ujg:leptum:experiments-t7",
+   "@type": "Transition",
+   "label": "Rate an activity, pick feelings or write a diary entry",
+   "from": "urn:ujg:leptum:experiments-wellbeing",
+   "to": "urn:ujg:leptum:experiments-wellbeing",
+   "tags": [
+    "pod-write"
+   ]
+  },
+  {
+   "@id": "urn:ujg:leptum:experiments-t8",
+   "@type": "Transition",
+   "label": "Click “Day View”",
+   "from": "urn:ujg:leptum:experiments-wellbeing",
+   "to": "urn:ujg:leptum:experiments-day"
+  },
+  {
+   "@id": "urn:ujg:leptum:experiments-t9",
+   "@type": "Transition",
+   "label": "Click “Home”",
+   "from": "urn:ujg:leptum:experiments-wellbeing",
+   "to": "urn:ujg:leptum:experiments-home-exit",
+   "tags": [
+    "primary"
+   ]
+  },
+  {
+   "@id": "urn:ujg:leptum:experiments-t10",
+   "@type": "Transition",
+   "label": "Pick another day",
+   "from": "urn:ujg:leptum:experiments-day",
+   "to": "urn:ujg:leptum:experiments-day"
+  },
+  {
+   "@id": "urn:ujg:leptum:experiments-t11",
+   "@type": "Transition",
+   "label": "Click “Health”",
+   "from": "urn:ujg:leptum:experiments-day",
+   "to": "urn:ujg:leptum:experiments-health"
+  },
+  {
+   "@id": "urn:ujg:leptum:experiments-t12",
+   "@type": "Transition",
+   "label": "Click “Home”",
+   "from": "urn:ujg:leptum:experiments-day",
+   "to": "urn:ujg:leptum:experiments-home-exit",
+   "tags": [
+    "primary"
+   ]
+  },
+  {
+   "@id": "urn:ujg:leptum:experiments-t13",
+   "@type": "Transition",
+   "label": "Click “Home”",
+   "from": "urn:ujg:leptum:experiments-health",
+   "to": "urn:ujg:leptum:experiments-home-exit",
+   "tags": [
+    "primary"
+   ]
+  },
+  {
+   "@id": "urn:ujg:leptum:experiments-journey",
+   "@type": "Journey",
+   "label": "Try the experiments: Wellbeing, Day View, Health",
+   "defaultEntryRef": "urn:ujg:leptum:experiments-open-entry",
+   "entryRefs": [
+    "urn:ujg:leptum:experiments-open-entry"
+   ],
+   "stateRefs": [
+    "urn:ujg:leptum:experiments-off",
+    "urn:ujg:leptum:experiments-on",
+    "urn:ujg:leptum:experiments-wellbeing",
+    "urn:ujg:leptum:experiments-day",
+    "urn:ujg:leptum:experiments-health"
+   ],
+   "transitionRefs": [
+    "urn:ujg:leptum:experiments-t1",
+    "urn:ujg:leptum:experiments-t2",
+    "urn:ujg:leptum:experiments-t3",
+    "urn:ujg:leptum:experiments-t4",
+    "urn:ujg:leptum:experiments-t5",
+    "urn:ujg:leptum:experiments-t6",
+    "urn:ujg:leptum:experiments-t7",
+    "urn:ujg:leptum:experiments-t8",
+    "urn:ujg:leptum:experiments-t9",
+    "urn:ujg:leptum:experiments-t10",
+    "urn:ujg:leptum:experiments-t11",
+    "urn:ujg:leptum:experiments-t12",
+    "urn:ujg:leptum:experiments-t13"
+   ],
+   "exitRefs": [
+    "urn:ujg:leptum:experiments-home-exit"
+   ]
+  },
+  {
+   "@id": "urn:ujg:leptum:insights-open-entry",
+   "@type": "JourneyEntry",
+   "label": "Open /insights",
+   "stateRef": "urn:ujg:leptum:insights-top"
+  },
+  {
+   "@id": "urn:ujg:leptum:insights-top",
+   "@type": "State",
+   "label": "“Year View”: every routine's days of the year, “Streaks” below"
+  },
+  {
+   "@id": "urn:ujg:leptum:insights-bottom",
+   "@type": "State",
+   "label": "“Velocity” with points and tasks per week, and “What Helps”"
+  },
+  {
+   "@id": "urn:ujg:leptum:insights-add",
+   "@type": "State",
+   "label": "“Add Insight”: what it is and which of ten feelings it lifts or lowers"
+  },
+  {
+   "@id": "urn:ujg:leptum:insights-home-exit",
+   "@type": "JourneyExit",
+   "label": "Leave the insights"
+  },
+  {
+   "@id": "urn:ujg:leptum:insights-t1",
+   "@type": "Transition",
+   "label": "Scroll down",
+   "from": "urn:ujg:leptum:insights-top",
+   "to": "urn:ujg:leptum:insights-bottom",
+   "tags": [
+    "primary"
+   ]
+  },
+  {
+   "@id": "urn:ujg:leptum:insights-t2",
+   "@type": "Transition",
+   "label": "Click “Home”",
+   "from": "urn:ujg:leptum:insights-top",
+   "to": "urn:ujg:leptum:insights-home-exit"
+  },
+  {
+   "@id": "urn:ujg:leptum:insights-t3",
+   "@type": "Transition",
+   "label": "Click “Add Your First Insight”",
+   "from": "urn:ujg:leptum:insights-bottom",
+   "to": "urn:ujg:leptum:insights-add",
+   "tags": [
+    "primary"
+   ]
+  },
+  {
+   "@id": "urn:ujg:leptum:insights-t4",
+   "@type": "Transition",
+   "label": "Click “Add Insight”",
+   "from": "urn:ujg:leptum:insights-add",
+   "to": "urn:ujg:leptum:insights-bottom",
+   "tags": [
+    "primary",
+    "pod-write"
+   ]
+  },
+  {
+   "@id": "urn:ujg:leptum:insights-t5",
+   "@type": "Transition",
+   "label": "Click “Cancel”",
+   "from": "urn:ujg:leptum:insights-add",
+   "to": "urn:ujg:leptum:insights-bottom",
+   "tags": [
+    "cancel"
+   ]
+  },
+  {
+   "@id": "urn:ujg:leptum:insights-t6",
+   "@type": "Transition",
+   "label": "Click “Home”",
+   "from": "urn:ujg:leptum:insights-bottom",
+   "to": "urn:ujg:leptum:insights-home-exit"
+  },
+  {
+   "@id": "urn:ujg:leptum:insights-journey",
+   "@type": "Journey",
+   "label": "See streaks and what helps",
+   "defaultEntryRef": "urn:ujg:leptum:insights-open-entry",
+   "entryRefs": [
+    "urn:ujg:leptum:insights-open-entry"
+   ],
+   "stateRefs": [
+    "urn:ujg:leptum:insights-top",
+    "urn:ujg:leptum:insights-bottom",
+    "urn:ujg:leptum:insights-add"
+   ],
+   "transitionRefs": [
+    "urn:ujg:leptum:insights-t1",
+    "urn:ujg:leptum:insights-t2",
+    "urn:ujg:leptum:insights-t3",
+    "urn:ujg:leptum:insights-t4",
+    "urn:ujg:leptum:insights-t5",
+    "urn:ujg:leptum:insights-t6"
+   ],
+   "exitRefs": [
+    "urn:ujg:leptum:insights-home-exit"
+   ]
+  },
+  {
+   "@id": "urn:ujg:leptum:signout-menu-entry",
+   "@type": "JourneyEntry",
+   "label": "Click the own name on the start page",
+   "stateRef": "urn:ujg:leptum:signout-menu"
+  },
+  {
+   "@id": "urn:ujg:leptum:signout-menu",
+   "@type": "State",
+   "label": "Account menu: “Signed in with Solid”, the WebID, “Open the app”, “Settings”, “Sign out”"
+  },
+  {
+   "@id": "urn:ujg:leptum:signout-out",
+   "@type": "State",
+   "label": "Start page with “Get started” and “Login” again"
+  },
+  {
+   "@id": "urn:ujg:leptum:signout-out-exit",
+   "@type": "JourneyExit",
+   "label": "Signed out; the data stays in the pod"
+  },
+  {
+   "@id": "urn:ujg:leptum:signout-stay-exit",
+   "@type": "JourneyExit",
+   "label": "Still logged in"
+  },
+  {
+   "@id": "urn:ujg:leptum:signout-t1",
+   "@type": "Transition",
+   "label": "Click “Sign out”",
+   "from": "urn:ujg:leptum:signout-menu",
+   "to": "urn:ujg:leptum:signout-out",
+   "tags": [
+    "primary"
+   ]
+  },
+  {
+   "@id": "urn:ujg:leptum:signout-t2",
+   "@type": "Transition",
+   "label": "Close the menu",
+   "from": "urn:ujg:leptum:signout-menu",
+   "to": "urn:ujg:leptum:signout-stay-exit",
+   "tags": [
+    "cancel"
+   ]
+  },
+  {
+   "@id": "urn:ujg:leptum:signout-t3",
+   "@type": "Transition",
+   "label": "Leave",
+   "from": "urn:ujg:leptum:signout-out",
+   "to": "urn:ujg:leptum:signout-out-exit",
+   "tags": [
+    "primary"
+   ]
+  },
+  {
+   "@id": "urn:ujg:leptum:signout-journey",
+   "@type": "Journey",
+   "label": "Sign out",
+   "defaultEntryRef": "urn:ujg:leptum:signout-menu-entry",
+   "entryRefs": [
+    "urn:ujg:leptum:signout-menu-entry"
+   ],
+   "stateRefs": [
+    "urn:ujg:leptum:signout-menu",
+    "urn:ujg:leptum:signout-out"
+   ],
+   "transitionRefs": [
+    "urn:ujg:leptum:signout-t1",
+    "urn:ujg:leptum:signout-t2",
+    "urn:ujg:leptum:signout-t3"
+   ],
+   "exitRefs": [
+    "urn:ujg:leptum:signout-out-exit",
+    "urn:ujg:leptum:signout-stay-exit"
+   ]
+  },
+  {
+   "@id": "urn:ujg:leptum:app-landing-surface",
+   "@type": "Surface",
+   "graphNodeRef": "urn:ujg:leptum:app-landing"
+  },
+  {
+   "@id": "urn:ujg:leptum:app-first-task-surface",
+   "@type": "Surface",
+   "graphNodeRef": "urn:ujg:leptum:app-first-task"
+  },
+  {
+   "@id": "urn:ujg:leptum:app-first-error-surface",
+   "@type": "Surface",
+   "graphNodeRef": "urn:ujg:leptum:app-first-error"
+  },
+  {
+   "@id": "urn:ujg:leptum:app-gate-surface",
+   "@type": "Surface",
+   "graphNodeRef": "urn:ujg:leptum:app-gate"
+  },
+  {
+   "@id": "urn:ujg:leptum:app-landing-in-surface",
+   "@type": "Surface",
+   "graphNodeRef": "urn:ujg:leptum:app-landing-in"
+  },
+  {
+   "@id": "urn:ujg:leptum:app-home-surface",
+   "@type": "Surface",
+   "graphNodeRef": "urn:ujg:leptum:app-home"
+  },
+  {
+   "@id": "urn:ujg:leptum:signin-dialog-surface",
+   "@type": "Surface",
+   "graphNodeRef": "urn:ujg:leptum:signin-dialog"
+  },
+  {
+   "@id": "urn:ujg:leptum:signin-page-surface",
+   "@type": "Surface",
+   "graphNodeRef": "urn:ujg:leptum:signin-page"
+  },
+  {
+   "@id": "urn:ujg:leptum:signin-last-surface",
+   "@type": "Surface",
+   "graphNodeRef": "urn:ujg:leptum:signin-last"
+  },
+  {
+   "@id": "urn:ujg:leptum:signin-address-surface",
+   "@type": "Surface",
+   "graphNodeRef": "urn:ujg:leptum:signin-address"
+  },
+  {
+   "@id": "urn:ujg:leptum:signin-failed-surface",
+   "@type": "Surface",
+   "graphNodeRef": "urn:ujg:leptum:signin-failed"
+  },
+  {
+   "@id": "urn:ujg:leptum:signin-denied-surface",
+   "@type": "Surface",
+   "graphNodeRef": "urn:ujg:leptum:signin-denied"
+  },
+  {
+   "@id": "urn:ujg:leptum:signin-expired-surface",
+   "@type": "Surface",
+   "graphNodeRef": "urn:ujg:leptum:signin-expired"
+  },
+  {
+   "@id": "urn:ujg:leptum:signin-containers-surface",
+   "@type": "Surface",
+   "graphNodeRef": "urn:ujg:leptum:signin-containers"
+  },
+  {
+   "@id": "urn:ujg:leptum:provider-login-surface",
+   "@type": "Surface",
+   "graphNodeRef": "urn:ujg:leptum:provider-login"
+  },
+  {
+   "@id": "urn:ujg:leptum:provider-consent-surface",
+   "@type": "Surface",
+   "graphNodeRef": "urn:ujg:leptum:provider-consent"
+  },
+  {
+   "@id": "urn:ujg:leptum:tutorial-welcome-surface",
+   "@type": "Surface",
+   "graphNodeRef": "urn:ujg:leptum:tutorial-welcome"
+  },
+  {
+   "@id": "urn:ujg:leptum:tutorial-goal-surface",
+   "@type": "Surface",
+   "graphNodeRef": "urn:ujg:leptum:tutorial-goal"
+  },
+  {
+   "@id": "urn:ujg:leptum:tutorial-task-surface",
+   "@type": "Surface",
+   "graphNodeRef": "urn:ujg:leptum:tutorial-task"
+  },
+  {
+   "@id": "urn:ujg:leptum:tutorial-routine-surface",
+   "@type": "Surface",
+   "graphNodeRef": "urn:ujg:leptum:tutorial-routine"
+  },
+  {
+   "@id": "urn:ujg:leptum:tutorial-activity-surface",
+   "@type": "Surface",
+   "graphNodeRef": "urn:ujg:leptum:tutorial-activity"
+  },
+  {
+   "@id": "urn:ujg:leptum:tutorial-done-surface",
+   "@type": "Surface",
+   "graphNodeRef": "urn:ujg:leptum:tutorial-done"
+  },
+  {
+   "@id": "urn:ujg:leptum:tutorial-sample-surface",
+   "@type": "Surface",
+   "graphNodeRef": "urn:ujg:leptum:tutorial-sample"
+  },
+  {
+   "@id": "urn:ujg:leptum:day-list-surface",
+   "@type": "Surface",
+   "graphNodeRef": "urn:ujg:leptum:day-list"
+  },
+  {
+   "@id": "urn:ujg:leptum:day-new-surface",
+   "@type": "Surface",
+   "graphNodeRef": "urn:ujg:leptum:day-new"
+  },
+  {
+   "@id": "urn:ujg:leptum:day-more-surface",
+   "@type": "Surface",
+   "graphNodeRef": "urn:ujg:leptum:day-more"
+  },
+  {
+   "@id": "urn:ujg:leptum:day-added-surface",
+   "@type": "Surface",
+   "graphNodeRef": "urn:ujg:leptum:day-added"
+  },
+  {
+   "@id": "urn:ujg:leptum:day-lost-surface",
+   "@type": "Surface",
+   "graphNodeRef": "urn:ujg:leptum:day-lost"
+  },
+  {
+   "@id": "urn:ujg:leptum:day-menu-surface",
+   "@type": "Surface",
+   "graphNodeRef": "urn:ujg:leptum:day-menu"
+  },
+  {
+   "@id": "urn:ujg:leptum:day-edit-surface",
+   "@type": "Surface",
+   "graphNodeRef": "urn:ujg:leptum:day-edit"
+  },
+  {
+   "@id": "urn:ujg:leptum:day-edited-surface",
+   "@type": "Surface",
+   "graphNodeRef": "urn:ujg:leptum:day-edited"
+  },
+  {
+   "@id": "urn:ujg:leptum:day-done-surface",
+   "@type": "Surface",
+   "graphNodeRef": "urn:ujg:leptum:day-done"
+  },
+  {
+   "@id": "urn:ujg:leptum:day-feeling-surface",
+   "@type": "Surface",
+   "graphNodeRef": "urn:ujg:leptum:day-feeling"
+  },
+  {
+   "@id": "urn:ujg:leptum:day-past-list-surface",
+   "@type": "Surface",
+   "graphNodeRef": "urn:ujg:leptum:day-past-list"
+  },
+  {
+   "@id": "urn:ujg:leptum:day-delete-surface",
+   "@type": "Surface",
+   "graphNodeRef": "urn:ujg:leptum:day-delete"
+  },
+  {
+   "@id": "urn:ujg:leptum:day-deleted-surface",
+   "@type": "Surface",
+   "graphNodeRef": "urn:ujg:leptum:day-deleted"
+  },
+  {
+   "@id": "urn:ujg:leptum:day-sort-surface",
+   "@type": "Surface",
+   "graphNodeRef": "urn:ujg:leptum:day-sort"
+  },
+  {
+   "@id": "urn:ujg:leptum:day-tomorrow-surface",
+   "@type": "Surface",
+   "graphNodeRef": "urn:ujg:leptum:day-tomorrow"
+  },
+  {
+   "@id": "urn:ujg:leptum:day-yesterday-surface",
+   "@type": "Surface",
+   "graphNodeRef": "urn:ujg:leptum:day-yesterday"
+  },
+  {
+   "@id": "urn:ujg:leptum:day-streak-surface",
+   "@type": "Surface",
+   "graphNodeRef": "urn:ujg:leptum:day-streak"
+  },
+  {
+   "@id": "urn:ujg:leptum:capture-choose-surface",
+   "@type": "Surface",
+   "graphNodeRef": "urn:ujg:leptum:capture-choose"
+  },
+  {
+   "@id": "urn:ujg:leptum:capture-text-surface",
+   "@type": "Surface",
+   "graphNodeRef": "urn:ujg:leptum:capture-text"
+  },
+  {
+   "@id": "urn:ujg:leptum:capture-saved-surface",
+   "@type": "Surface",
+   "graphNodeRef": "urn:ujg:leptum:capture-saved"
+  },
+  {
+   "@id": "urn:ujg:leptum:capture-edit-surface",
+   "@type": "Surface",
+   "graphNodeRef": "urn:ujg:leptum:capture-edit"
+  },
+  {
+   "@id": "urn:ujg:leptum:capture-photo-surface",
+   "@type": "Surface",
+   "graphNodeRef": "urn:ujg:leptum:capture-photo"
+  },
+  {
+   "@id": "urn:ujg:leptum:capture-photo-preview-surface",
+   "@type": "Surface",
+   "graphNodeRef": "urn:ujg:leptum:capture-photo-preview"
+  },
+  {
+   "@id": "urn:ujg:leptum:capture-photo-saved-surface",
+   "@type": "Surface",
+   "graphNodeRef": "urn:ujg:leptum:capture-photo-saved"
+  },
+  {
+   "@id": "urn:ujg:leptum:capture-voice-surface",
+   "@type": "Surface",
+   "graphNodeRef": "urn:ujg:leptum:capture-voice"
+  },
+  {
+   "@id": "urn:ujg:leptum:capture-recording-surface",
+   "@type": "Surface",
+   "graphNodeRef": "urn:ujg:leptum:capture-recording"
+  },
+  {
+   "@id": "urn:ujg:leptum:capture-preview-surface",
+   "@type": "Surface",
+   "graphNodeRef": "urn:ujg:leptum:capture-preview"
+  },
+  {
+   "@id": "urn:ujg:leptum:capture-voice-saved-surface",
+   "@type": "Surface",
+   "graphNodeRef": "urn:ujg:leptum:capture-voice-saved"
+  },
+  {
+   "@id": "urn:ujg:leptum:track-start-surface",
+   "@type": "Surface",
+   "graphNodeRef": "urn:ujg:leptum:track-start"
+  },
+  {
+   "@id": "urn:ujg:leptum:track-running-surface",
+   "@type": "Surface",
+   "graphNodeRef": "urn:ujg:leptum:track-running"
+  },
+  {
+   "@id": "urn:ujg:leptum:track-timer-surface",
+   "@type": "Surface",
+   "graphNodeRef": "urn:ujg:leptum:track-timer"
+  },
+  {
+   "@id": "urn:ujg:leptum:track-live-surface",
+   "@type": "Surface",
+   "graphNodeRef": "urn:ujg:leptum:track-live"
+  },
+  {
+   "@id": "urn:ujg:leptum:timeline-day-surface",
+   "@type": "Surface",
+   "graphNodeRef": "urn:ujg:leptum:timeline-day"
+  },
+  {
+   "@id": "urn:ujg:leptum:timeline-new-surface",
+   "@type": "Surface",
+   "graphNodeRef": "urn:ujg:leptum:timeline-new"
+  },
+  {
+   "@id": "urn:ujg:leptum:timeline-filled-surface",
+   "@type": "Surface",
+   "graphNodeRef": "urn:ujg:leptum:timeline-filled"
+  },
+  {
+   "@id": "urn:ujg:leptum:timeline-saved-surface",
+   "@type": "Surface",
+   "graphNodeRef": "urn:ujg:leptum:timeline-saved"
+  },
+  {
+   "@id": "urn:ujg:leptum:timeline-edit-surface",
+   "@type": "Surface",
+   "graphNodeRef": "urn:ujg:leptum:timeline-edit"
+  },
+  {
+   "@id": "urn:ujg:leptum:timeline-changed-surface",
+   "@type": "Surface",
+   "graphNodeRef": "urn:ujg:leptum:timeline-changed"
+  },
+  {
+   "@id": "urn:ujg:leptum:timeline-delete-surface",
+   "@type": "Surface",
+   "graphNodeRef": "urn:ujg:leptum:timeline-delete"
+  },
+  {
+   "@id": "urn:ujg:leptum:timeline-notes-surface",
+   "@type": "Surface",
+   "graphNodeRef": "urn:ujg:leptum:timeline-notes"
+  },
+  {
+   "@id": "urn:ujg:leptum:timeline-schedule-surface",
+   "@type": "Surface",
+   "graphNodeRef": "urn:ujg:leptum:timeline-schedule"
+  },
+  {
+   "@id": "urn:ujg:leptum:timeline-week-surface",
+   "@type": "Surface",
+   "graphNodeRef": "urn:ujg:leptum:timeline-week"
+  },
+  {
+   "@id": "urn:ujg:leptum:timeline-month-surface",
+   "@type": "Surface",
+   "graphNodeRef": "urn:ujg:leptum:timeline-month"
+  },
+  {
+   "@id": "urn:ujg:leptum:timeline-life-surface",
+   "@type": "Surface",
+   "graphNodeRef": "urn:ujg:leptum:timeline-life"
+  },
+  {
+   "@id": "urn:ujg:leptum:import-menu-surface",
+   "@type": "Surface",
+   "graphNodeRef": "urn:ujg:leptum:import-menu"
+  },
+  {
+   "@id": "urn:ujg:leptum:import-aw-surface",
+   "@type": "Surface",
+   "graphNodeRef": "urn:ujg:leptum:import-aw"
+  },
+  {
+   "@id": "urn:ujg:leptum:import-aw-done-surface",
+   "@type": "Surface",
+   "graphNodeRef": "urn:ujg:leptum:import-aw-done"
+  },
+  {
+   "@id": "urn:ujg:leptum:import-gcal-surface",
+   "@type": "Surface",
+   "graphNodeRef": "urn:ujg:leptum:import-gcal"
+  },
+  {
+   "@id": "urn:ujg:leptum:routines-list-surface",
+   "@type": "Surface",
+   "graphNodeRef": "urn:ujg:leptum:routines-list"
+  },
+  {
+   "@id": "urn:ujg:leptum:routines-new-surface",
+   "@type": "Surface",
+   "graphNodeRef": "urn:ujg:leptum:routines-new"
+  },
+  {
+   "@id": "urn:ujg:leptum:routines-noname-surface",
+   "@type": "Surface",
+   "graphNodeRef": "urn:ujg:leptum:routines-noname"
+  },
+  {
+   "@id": "urn:ujg:leptum:routines-filled-surface",
+   "@type": "Surface",
+   "graphNodeRef": "urn:ujg:leptum:routines-filled"
+  },
+  {
+   "@id": "urn:ujg:leptum:routines-created-surface",
+   "@type": "Surface",
+   "graphNodeRef": "urn:ujg:leptum:routines-created"
+  },
+  {
+   "@id": "urn:ujg:leptum:routines-menu-surface",
+   "@type": "Surface",
+   "graphNodeRef": "urn:ujg:leptum:routines-menu"
+  },
+  {
+   "@id": "urn:ujg:leptum:routines-edit-surface",
+   "@type": "Surface",
+   "graphNodeRef": "urn:ujg:leptum:routines-edit"
+  },
+  {
+   "@id": "urn:ujg:leptum:routines-time-surface",
+   "@type": "Surface",
+   "graphNodeRef": "urn:ujg:leptum:routines-time"
+  },
+  {
+   "@id": "urn:ujg:leptum:routines-saved-surface",
+   "@type": "Surface",
+   "graphNodeRef": "urn:ujg:leptum:routines-saved"
+  },
+  {
+   "@id": "urn:ujg:leptum:routines-delete-surface",
+   "@type": "Surface",
+   "graphNodeRef": "urn:ujg:leptum:routines-delete"
+  },
+  {
+   "@id": "urn:ujg:leptum:goals-list-surface",
+   "@type": "Surface",
+   "graphNodeRef": "urn:ujg:leptum:goals-list"
+  },
+  {
+   "@id": "urn:ujg:leptum:goals-cat-surface",
+   "@type": "Surface",
+   "graphNodeRef": "urn:ujg:leptum:goals-cat"
+  },
+  {
+   "@id": "urn:ujg:leptum:goals-cat-saved-surface",
+   "@type": "Surface",
+   "graphNodeRef": "urn:ujg:leptum:goals-cat-saved"
+  },
+  {
+   "@id": "urn:ujg:leptum:goals-choice-surface",
+   "@type": "Surface",
+   "graphNodeRef": "urn:ujg:leptum:goals-choice"
+  },
+  {
+   "@id": "urn:ujg:leptum:goals-templates-surface",
+   "@type": "Surface",
+   "graphNodeRef": "urn:ujg:leptum:goals-templates"
+  },
+  {
+   "@id": "urn:ujg:leptum:goals-custom-surface",
+   "@type": "Surface",
+   "graphNodeRef": "urn:ujg:leptum:goals-custom"
+  },
+  {
+   "@id": "urn:ujg:leptum:goals-saved-surface",
+   "@type": "Surface",
+   "graphNodeRef": "urn:ujg:leptum:goals-saved"
+  },
+  {
+   "@id": "urn:ujg:leptum:goals-opened-surface",
+   "@type": "Surface",
+   "graphNodeRef": "urn:ujg:leptum:goals-opened"
+  },
+  {
+   "@id": "urn:ujg:leptum:goals-menu-surface",
+   "@type": "Surface",
+   "graphNodeRef": "urn:ujg:leptum:goals-menu"
+  },
+  {
+   "@id": "urn:ujg:leptum:goals-archived-surface",
+   "@type": "Surface",
+   "graphNodeRef": "urn:ujg:leptum:goals-archived"
+  },
+  {
+   "@id": "urn:ujg:leptum:settings-storage-surface",
+   "@type": "Surface",
+   "graphNodeRef": "urn:ujg:leptum:settings-storage"
+  },
+  {
+   "@id": "urn:ujg:leptum:settings-exported-surface",
+   "@type": "Surface",
+   "graphNodeRef": "urn:ujg:leptum:settings-exported"
+  },
+  {
+   "@id": "urn:ujg:leptum:settings-backup-surface",
+   "@type": "Surface",
+   "graphNodeRef": "urn:ujg:leptum:settings-backup"
+  },
+  {
+   "@id": "urn:ujg:leptum:settings-app-surface",
+   "@type": "Surface",
+   "graphNodeRef": "urn:ujg:leptum:settings-app"
+  },
+  {
+   "@id": "urn:ujg:leptum:settings-experiments-surface",
+   "@type": "Surface",
+   "graphNodeRef": "urn:ujg:leptum:settings-experiments"
+  },
+  {
+   "@id": "urn:ujg:leptum:settings-integrations-surface",
+   "@type": "Surface",
+   "graphNodeRef": "urn:ujg:leptum:settings-integrations"
+  },
+  {
+   "@id": "urn:ujg:leptum:settings-entity-surface",
+   "@type": "Surface",
+   "graphNodeRef": "urn:ujg:leptum:settings-entity"
+  },
+  {
+   "@id": "urn:ujg:leptum:settings-entity-saved-surface",
+   "@type": "Surface",
+   "graphNodeRef": "urn:ujg:leptum:settings-entity-saved"
+  },
+  {
+   "@id": "urn:ujg:leptum:settings-about-surface",
+   "@type": "Surface",
+   "graphNodeRef": "urn:ujg:leptum:settings-about"
+  },
+  {
+   "@id": "urn:ujg:leptum:experiments-off-surface",
+   "@type": "Surface",
+   "graphNodeRef": "urn:ujg:leptum:experiments-off"
+  },
+  {
+   "@id": "urn:ujg:leptum:experiments-on-surface",
+   "@type": "Surface",
+   "graphNodeRef": "urn:ujg:leptum:experiments-on"
+  },
+  {
+   "@id": "urn:ujg:leptum:experiments-wellbeing-surface",
+   "@type": "Surface",
+   "graphNodeRef": "urn:ujg:leptum:experiments-wellbeing"
+  },
+  {
+   "@id": "urn:ujg:leptum:experiments-day-surface",
+   "@type": "Surface",
+   "graphNodeRef": "urn:ujg:leptum:experiments-day"
+  },
+  {
+   "@id": "urn:ujg:leptum:experiments-health-surface",
+   "@type": "Surface",
+   "graphNodeRef": "urn:ujg:leptum:experiments-health"
+  },
+  {
+   "@id": "urn:ujg:leptum:insights-top-surface",
+   "@type": "Surface",
+   "graphNodeRef": "urn:ujg:leptum:insights-top"
+  },
+  {
+   "@id": "urn:ujg:leptum:insights-bottom-surface",
+   "@type": "Surface",
+   "graphNodeRef": "urn:ujg:leptum:insights-bottom"
+  },
+  {
+   "@id": "urn:ujg:leptum:insights-add-surface",
+   "@type": "Surface",
+   "graphNodeRef": "urn:ujg:leptum:insights-add"
+  },
+  {
+   "@id": "urn:ujg:leptum:signout-menu-surface",
+   "@type": "Surface",
+   "graphNodeRef": "urn:ujg:leptum:signout-menu"
+  },
+  {
+   "@id": "urn:ujg:leptum:signout-out-surface",
+   "@type": "Surface",
+   "graphNodeRef": "urn:ujg:leptum:signout-out"
+  }
+ ]
+}

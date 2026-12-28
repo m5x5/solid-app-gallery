@@ -1,0 +1,711 @@
+@prefix acl: <http://www.w3.org/ns/auth/acl#>.
+@prefix dc: <http://purl.org/dc/elements/1.1/>.
+@prefix dcterms: <http://purl.org/dc/terms/>.
+@prefix foaf: <http://xmlns.com/foaf/0.1/>.
+@prefix ldp: <http://www.w3.org/ns/ldp#>.
+@prefix meeting: <http://www.w3.org/ns/pim/meeting#>.
+@prefix oa: <http://www.w3.org/ns/oa#>.
+@prefix pim: <http://www.w3.org/ns/pim/space#>.
+@prefix px: <https://proxion.dev/vocab/v1#>.
+@prefix schema: <https://schema.org/>.
+@prefix sdo: <http://schema.org/>.
+@prefix sec: <https://w3id.org/security#>.
+@prefix sh: <http://www.w3.org/ns/shacl#>.
+@prefix sioc: <http://rdfs.org/sioc/ns#>.
+@prefix solid: <http://www.w3.org/ns/solid/terms#>.
+@prefix vcard: <http://www.w3.org/2006/vcard/ns#>.
+@prefix wf: <http://www.w3.org/2005/01/wf/flow#>.
+@prefix xsd: <http://www.w3.org/2001/XMLSchema#>.
+
+# What Proxion asks the pod for at each step of its journey. A step or transition has actions
+# (sdo:potentialAction); each names method, address and the shape of the data. Web annotations on a step
+# (oa:Annotation) say which terms its screen shows or lets you change.
+<> dcterms:title "Proxion: requests to the pod"@en;
+  dcterms:source <https://github.com/cafeTechne/proxion-messenger/tree/a0f895fb4fc518eb45603eb2de5f8a0e334cd41c>;
+  dcterms:requires <proxion.ujg.jsonld>.
+
+<#app-home-shown> a oa:Annotation; oa:motivatedBy oa:describing; oa:hasTarget <urn:ujg:proxion:app-home>;
+  oa:hasBody foaf:name, px:ids.
+<#room-form-edited> a oa:Annotation; oa:motivatedBy oa:editing; oa:hasTarget <urn:ujg:proxion:room-form>;
+  oa:hasBody dc:title.
+<#room-plain-edited> a oa:Annotation; oa:motivatedBy oa:editing; oa:hasTarget <urn:ujg:proxion:room-plain>;
+  oa:hasBody dc:title.
+<#room-invite-shown> a oa:Annotation; oa:motivatedBy oa:describing; oa:hasTarget <urn:ujg:proxion:room-invite>;
+  oa:hasBody dc:title.
+<#room-request-shown> a oa:Annotation; oa:motivatedBy oa:describing; oa:hasTarget <urn:ujg:proxion:room-request>;
+  oa:hasBody dc:title.
+<#talk-feed-shown> a oa:Annotation; oa:motivatedBy oa:describing; oa:hasTarget <urn:ujg:proxion:talk-feed>;
+  oa:hasBody dc:title, px:changePayload, dcterms:created, px:fromName.
+<#talk-feed-edited> a oa:Annotation; oa:motivatedBy oa:editing; oa:hasTarget <urn:ujg:proxion:talk-feed>;
+  oa:hasBody sioc:content.
+<#talk-edit-shown> a oa:Annotation; oa:motivatedBy oa:describing; oa:hasTarget <urn:ujg:proxion:talk-edit>;
+  oa:hasBody dc:title, sioc:content, dcterms:created, px:fromName.
+<#talk-edit-edited> a oa:Annotation; oa:motivatedBy oa:editing; oa:hasTarget <urn:ujg:proxion:talk-edit>;
+  oa:hasBody px:changePayload.
+<#talk-poll-edited> a oa:Annotation; oa:motivatedBy oa:editing; oa:hasTarget <urn:ujg:proxion:talk-poll>;
+  oa:hasBody sioc:content.
+<#talk-delete-edited> a oa:Annotation; oa:motivatedBy oa:editing; oa:hasTarget <urn:ujg:proxion:talk-delete>;
+  oa:hasBody px:changePayload.
+<#talk-file-shown> a oa:Annotation; oa:motivatedBy oa:describing; oa:hasTarget <urn:ujg:proxion:talk-file>;
+  oa:hasBody dc:title.
+<#talk-file-edited> a oa:Annotation; oa:motivatedBy oa:editing; oa:hasTarget <urn:ujg:proxion:talk-file>;
+  oa:hasBody sioc:content.
+<#talk-serving-shown> a oa:Annotation; oa:motivatedBy oa:describing; oa:hasTarget <urn:ujg:proxion:talk-serving>;
+  oa:hasBody dc:title, sioc:content, dcterms:created, px:fromName.
+<#talk-offered-shown> a oa:Annotation; oa:motivatedBy oa:describing; oa:hasTarget <urn:ujg:proxion:talk-offered>;
+  oa:hasBody dc:title, sioc:content, dcterms:created, px:fromName.
+<#talk-members-shown> a oa:Annotation; oa:motivatedBy oa:describing; oa:hasTarget <urn:ujg:proxion:talk-members>;
+  oa:hasBody foaf:name.
+<#dm-address-edited> a oa:Annotation; oa:motivatedBy oa:editing; oa:hasTarget <urn:ujg:proxion:dm-address>;
+  oa:hasBody px:ids.
+<#dm-thread-shown> a oa:Annotation; oa:motivatedBy oa:describing; oa:hasTarget <urn:ujg:proxion:dm-thread>;
+  oa:hasBody foaf:name.
+<#dm-no-key-shown> a oa:Annotation; oa:motivatedBy oa:describing; oa:hasTarget <urn:ujg:proxion:dm-no-key>;
+  oa:hasBody foaf:name.
+<#solidchat-dialog-shown> a oa:Annotation; oa:motivatedBy oa:describing; oa:hasTarget <urn:ujg:proxion:solidchat-dialog>;
+  oa:hasBody foaf:knows.
+<#solidchat-dialog-edited> a oa:Annotation; oa:motivatedBy oa:editing; oa:hasTarget <urn:ujg:proxion:solidchat-dialog>;
+  oa:hasBody dc:title, acl:agent.
+<#solidchat-chat-shown> a oa:Annotation; oa:motivatedBy oa:describing; oa:hasTarget <urn:ujg:proxion:solidchat-chat>;
+  oa:hasBody foaf:maker.
+<#solidchat-chat-edited> a oa:Annotation; oa:motivatedBy oa:editing; oa:hasTarget <urn:ujg:proxion:solidchat-chat>;
+  oa:hasBody sioc:content.
+
+<urn:ujg:proxion:app-setup> sdo:potentialAction <#app-setup-1>, <#app-setup-2>, <#app-setup-3>, <#app-setup-4>, <#app-setup-5>, <#app-setup-6>, <#app-setup-7>, <#app-setup-8>, <#app-setup-9>, <#app-setup-10>, <#app-setup-11>, <#app-setup-12>, <#app-setup-13>, <#app-setup-14>, <#app-setup-15>, <#app-setup-16>, <#app-setup-17>, <#app-setup-18>.
+<#app-setup-1> a sdo:ReadAction; sdo:position 1; sdo:description "Where the pod is, and the person’s name."@en;
+  sdo:target [ a sdo:EntryPoint; sdo:httpMethod "GET"; sdo:urlTemplate "{webid}" ];
+  dcterms:conformsTo <#ProfileShape>;
+  dcterms:source <https://github.com/cafeTechne/proxion-messenger/blob/a0f895fb4fc518eb45603eb2de5f8a0e334cd41c/web/auth.js#L267>.
+<#app-setup-2> a sdo:ReadAction; sdo:position 2; sdo:description "Is there a backup of the keys from another browser? Not at a first sign-in."@en;
+  sdo:target [ a sdo:EntryPoint; sdo:httpMethod "GET"; sdo:urlTemplate "{pod}proxion/recovery/key-backup.json" ];
+  dcterms:source <https://github.com/cafeTechne/proxion-messenger/blob/a0f895fb4fc518eb45603eb2de5f8a0e334cd41c/web/key-backup-pod.js#L120>.
+<#app-setup-3> a sdo:UpdateAction; sdo:position 3; sdo:description "Creates the app’s folder, without asking."@en;
+  sdo:target [ a sdo:EntryPoint; sdo:httpMethod "PUT"; sdo:urlTemplate "{pod}proxion/" ];
+  dcterms:source <https://github.com/cafeTechne/proxion-messenger/blob/a0f895fb4fc518eb45603eb2de5f8a0e334cd41c/web/pod.js#L272>.
+<#app-setup-4> a sdo:UpdateAction; sdo:position 4; sdo:description "Only the owner may use the folder and what is in it."@en;
+  sdo:target [ a sdo:EntryPoint; sdo:httpMethod "PUT"; sdo:urlTemplate "{pod}proxion/.acl" ];
+  dcterms:conformsTo <#AuthorizationShape>;
+  dcterms:source <https://github.com/cafeTechne/proxion-messenger/blob/a0f895fb4fc518eb45603eb2de5f8a0e334cd41c/web/pod.js#L272>.
+<#app-setup-5> a sdo:UpdateAction; sdo:position 5; sdo:description "Creates the drop box for direct messages."@en;
+  sdo:target [ a sdo:EntryPoint; sdo:httpMethod "PUT"; sdo:urlTemplate "{pod}proxion/dm-inbox/" ];
+  dcterms:source <https://github.com/cafeTechne/proxion-messenger/blob/a0f895fb4fc518eb45603eb2de5f8a0e334cd41c/web/podio.js#L187>.
+<#app-setup-6> a sdo:UpdateAction; sdo:position 6; sdo:description "Anyone may add to it; only the owner can read it."@en;
+  sdo:target [ a sdo:EntryPoint; sdo:httpMethod "PUT"; sdo:urlTemplate "{pod}proxion/dm-inbox/.acl" ];
+  dcterms:conformsTo <#AuthorizationShape>;
+  dcterms:source <https://github.com/cafeTechne/proxion-messenger/blob/a0f895fb4fc518eb45603eb2de5f8a0e334cd41c/web/podio.js#L54>.
+<#app-setup-7> a sdo:UpdateAction; sdo:position 7; sdo:description "Creates the drop box for calls and file transfers."@en;
+  sdo:target [ a sdo:EntryPoint; sdo:httpMethod "PUT"; sdo:urlTemplate "{pod}proxion/call-inbox/" ];
+  dcterms:source <https://github.com/cafeTechne/proxion-messenger/blob/a0f895fb4fc518eb45603eb2de5f8a0e334cd41c/web/podio.js#L187>.
+<#app-setup-8> a sdo:UpdateAction; sdo:position 8; sdo:description "Anyone may add to it; only the owner can read it."@en;
+  sdo:target [ a sdo:EntryPoint; sdo:httpMethod "PUT"; sdo:urlTemplate "{pod}proxion/call-inbox/.acl" ];
+  dcterms:conformsTo <#AuthorizationShape>;
+  dcterms:source <https://github.com/cafeTechne/proxion-messenger/blob/a0f895fb4fc518eb45603eb2de5f8a0e334cd41c/web/podio.js#L54>.
+<#app-setup-9> a sdo:UpdateAction; sdo:position 9; sdo:description "Creates the drop box for requests to join a room, and the answers."@en;
+  sdo:target [ a sdo:EntryPoint; sdo:httpMethod "PUT"; sdo:urlTemplate "{pod}proxion/join-inbox/" ];
+  dcterms:source <https://github.com/cafeTechne/proxion-messenger/blob/a0f895fb4fc518eb45603eb2de5f8a0e334cd41c/web/podio.js#L187>.
+<#app-setup-10> a sdo:UpdateAction; sdo:position 10; sdo:description "Anyone may add to it; only the owner can read it."@en;
+  sdo:target [ a sdo:EntryPoint; sdo:httpMethod "PUT"; sdo:urlTemplate "{pod}proxion/join-inbox/.acl" ];
+  dcterms:conformsTo <#AuthorizationShape>;
+  dcterms:source <https://github.com/cafeTechne/proxion-messenger/blob/a0f895fb4fc518eb45603eb2de5f8a0e334cd41c/web/podio.js#L54>.
+<#app-setup-11> a sdo:UpdateAction; sdo:position 11; sdo:description "Creates the drop box for friend requests."@en;
+  sdo:target [ a sdo:EntryPoint; sdo:httpMethod "PUT"; sdo:urlTemplate "{pod}proxion/friend-inbox/" ];
+  dcterms:source <https://github.com/cafeTechne/proxion-messenger/blob/a0f895fb4fc518eb45603eb2de5f8a0e334cd41c/web/podio.js#L187>.
+<#app-setup-12> a sdo:UpdateAction; sdo:position 12; sdo:description "Anyone may add to it; only the owner can read it."@en;
+  sdo:target [ a sdo:EntryPoint; sdo:httpMethod "PUT"; sdo:urlTemplate "{pod}proxion/friend-inbox/.acl" ];
+  dcterms:conformsTo <#AuthorizationShape>;
+  dcterms:source <https://github.com/cafeTechne/proxion-messenger/blob/a0f895fb4fc518eb45603eb2de5f8a0e334cd41c/web/podio.js#L54>.
+<#app-setup-13> a sdo:UpdateAction; sdo:position 13; sdo:description "Creates the folder for friends, and peers/ inside it. Only the owner may use them."@en;
+  sdo:target [ a sdo:EntryPoint; sdo:httpMethod "PUT"; sdo:urlTemplate "{pod}proxion/friends/" ];
+  dcterms:source <https://github.com/cafeTechne/proxion-messenger/blob/a0f895fb4fc518eb45603eb2de5f8a0e334cd41c/web/friendio.js#L83>.
+<#app-setup-14> a sdo:UpdateAction; sdo:position 14; sdo:description "The public key that proves which messages are from this person. JSON, not RDF."@en;
+  sdo:target [ a sdo:EntryPoint; sdo:httpMethod "PUT"; sdo:urlTemplate "{pod}proxion/identity/signer.json" ];
+  dcterms:source <https://github.com/cafeTechne/proxion-messenger/blob/a0f895fb4fc518eb45603eb2de5f8a0e334cd41c/web/podio.js#L330>.
+<#app-setup-15> a sdo:UpdateAction; sdo:position 15; sdo:description "The public key others need to encrypt messages for this person. JSON, not RDF."@en;
+  sdo:target [ a sdo:EntryPoint; sdo:httpMethod "PUT"; sdo:urlTemplate "{pod}proxion/identity/x25519-pub.json" ];
+  dcterms:source <https://github.com/cafeTechne/proxion-messenger/blob/a0f895fb4fc518eb45603eb2de5f8a0e334cd41c/web/e2e.js#L910>.
+<#app-setup-16> a sdo:UpdateAction; sdo:position 16; sdo:description "Anyone may read the two public keys."@en;
+  sdo:target [ a sdo:EntryPoint; sdo:httpMethod "PUT"; sdo:urlTemplate "{pod}proxion/identity/{file}.acl" ];
+  dcterms:conformsTo <#AuthorizationShape>;
+  dcterms:source <https://github.com/cafeTechne/proxion-messenger/blob/a0f895fb4fc518eb45603eb2de5f8a0e334cd41c/web/podio.js#L301>.
+<#app-setup-17> a sdo:UpdateAction; sdo:position 17; sdo:description "“Online”, with the time. JSON, not RDF."@en;
+  sdo:target [ a sdo:EntryPoint; sdo:httpMethod "PUT"; sdo:urlTemplate "{pod}proxion/presence.json" ];
+  dcterms:source <https://github.com/cafeTechne/proxion-messenger/blob/a0f895fb4fc518eb45603eb2de5f8a0e334cd41c/web/podio.js#L583>.
+<#app-setup-18> a sdo:UpdateAction; sdo:position 18; sdo:description "Anyone may read the online status."@en;
+  sdo:target [ a sdo:EntryPoint; sdo:httpMethod "PUT"; sdo:urlTemplate "{pod}proxion/presence.json.acl" ];
+  dcterms:conformsTo <#AuthorizationShape>;
+  dcterms:source <https://github.com/cafeTechne/proxion-messenger/blob/a0f895fb4fc518eb45603eb2de5f8a0e334cd41c/web/podio.js#L583>.
+
+<urn:ujg:proxion:app-home> sdo:potentialAction <#app-home-1>, <#app-home-2>, <#app-home-3>, <#app-home-4>, <#app-home-5>, <#app-home-6>, <#app-home-7>, <#app-home-8>, <#app-home-9>, <#app-home-10>, <#app-home-11>, <#app-home-12>, <#app-home-13>, <#app-home-14>, <#app-home-15>.
+<#app-home-1> a sdo:ReadAction; sdo:position 1; sdo:description "Which chats this pod holds."@en;
+  sdo:target [ a sdo:EntryPoint; sdo:httpMethod "GET"; sdo:urlTemplate "{pod}settings/publicTypeIndex.ttl" ];
+  dcterms:conformsTo <#TypeRegistrationShape>;
+  dcterms:source <https://github.com/cafeTechne/proxion-messenger/blob/a0f895fb4fc518eb45603eb2de5f8a0e334cd41c/web/podroomio.js#L309>.
+<#app-home-2> a sdo:ReadAction; sdo:position 2; sdo:description "Which rooms of one’s own there are, in case one is missing from that list."@en;
+  sdo:target [ a sdo:EntryPoint; sdo:httpMethod "GET"; sdo:urlTemplate "{pod}rooms/" ];
+  dcterms:source <https://github.com/cafeTechne/proxion-messenger/blob/a0f895fb4fc518eb45603eb2de5f8a0e334cd41c/web/podroomio.js#L441>.
+<#app-home-3> a sdo:ReadAction; sdo:position 3; sdo:description "Name, owner and members of each room of one’s own. JSON, not RDF."@en;
+  sdo:target [ a sdo:EntryPoint; sdo:httpMethod "GET"; sdo:urlTemplate "{pod}rooms/{room}/room.json" ];
+  dcterms:source <https://github.com/cafeTechne/proxion-messenger/blob/a0f895fb4fc518eb45603eb2de5f8a0e334cd41c/web/podroomio.js#L358>.
+<#app-home-4> a sdo:ReadAction; sdo:position 4; sdo:description "Rooms of other people one has joined. JSON, not RDF."@en;
+  sdo:target [ a sdo:EntryPoint; sdo:httpMethod "GET"; sdo:urlTemplate "{pod}proxion/joined-rooms.json" ];
+  dcterms:source <https://github.com/cafeTechne/proxion-messenger/blob/a0f895fb4fc518eb45603eb2de5f8a0e334cd41c/web/podio.js#L478>.
+<#app-home-5> a sdo:ReadAction; sdo:position 5; sdo:description "With whom there are conversations. Only the people, not the messages."@en;
+  sdo:target [ a sdo:EntryPoint; sdo:httpMethod "GET"; sdo:urlTemplate "{pod}proxion/dm/index.jsonld" ];
+  dcterms:conformsTo <#ConversationsShape>;
+  dcterms:source <https://github.com/cafeTechne/proxion-messenger/blob/a0f895fb4fc518eb45603eb2de5f8a0e334cd41c/web/pod.js#L1494>.
+<#app-home-6> a sdo:ReadAction; sdo:position 6; sdo:description "Who is a friend. JSON, not RDF."@en;
+  sdo:target [ a sdo:EntryPoint; sdo:httpMethod "GET"; sdo:urlTemplate "{pod}proxion/friends/index.json" ];
+  dcterms:source <https://github.com/cafeTechne/proxion-messenger/blob/a0f895fb4fc518eb45603eb2de5f8a0e334cd41c/web/friendio.js#L103>.
+<#app-home-7> a sdo:ReadAction; sdo:position 7; sdo:description "For each friend: what one has asked or answered."@en;
+  sdo:target [ a sdo:EntryPoint; sdo:httpMethod "GET"; sdo:urlTemplate "{pod}proxion/friends/peers/{person}.json" ];
+  dcterms:source <https://github.com/cafeTechne/proxion-messenger/blob/a0f895fb4fc518eb45603eb2de5f8a0e334cd41c/web/friendio.js#L150>.
+<#app-home-8> a sdo:ReadAction; sdo:position 8; sdo:description "The same from the friend’s pod. Two people are friends only if both files say so."@en;
+  sdo:target [ a sdo:EntryPoint; sdo:httpMethod "GET"; sdo:urlTemplate "{ownerPod}proxion/friends/peers/{person}.json" ];
+  dcterms:source <https://github.com/cafeTechne/proxion-messenger/blob/a0f895fb4fc518eb45603eb2de5f8a0e334cd41c/web/friendio.js#L150>.
+<#app-home-9> a sdo:ReadAction; sdo:position 9; sdo:description "Whether each contact is online. Refused for people who have never opened Proxion."@en;
+  sdo:target [ a sdo:EntryPoint; sdo:httpMethod "GET"; sdo:urlTemplate "{ownerPod}proxion/presence.json" ];
+  dcterms:source <https://github.com/cafeTechne/proxion-messenger/blob/a0f895fb4fc518eb45603eb2de5f8a0e334cd41c/web/podio.js#L622>.
+<#app-home-10> a sdo:ReadAction; sdo:position 10; sdo:description "The newest messages of each room, one file per day."@en;
+  sdo:target [ a sdo:EntryPoint; sdo:httpMethod "GET"; sdo:urlTemplate "{ownerPod}proxion/rooms/{room}/{year}/{month}/{day}/chat.ttl" ];
+  dcterms:conformsTo <#MessageShape>;
+  dcterms:source <https://github.com/cafeTechne/proxion-messenger/blob/a0f895fb4fc518eb45603eb2de5f8a0e334cd41c/web/podroomio.js#L594>.
+<#app-home-11> a sdo:ReadAction; sdo:position 11; sdo:description "New direct messages? Looked through again and again while Proxion is open."@en;
+  sdo:target [ a sdo:EntryPoint; sdo:httpMethod "GET"; sdo:urlTemplate "{pod}proxion/dm-inbox/" ];
+  dcterms:source <https://github.com/cafeTechne/proxion-messenger/blob/a0f895fb4fc518eb45603eb2de5f8a0e334cd41c/web/podio.js#L237>.
+<#app-home-12> a sdo:ReadAction; sdo:position 12; sdo:description "Someone who wants to join a room, or an answer? Looked through again and again while Proxion is open."@en;
+  sdo:target [ a sdo:EntryPoint; sdo:httpMethod "GET"; sdo:urlTemplate "{pod}proxion/join-inbox/" ];
+  dcterms:source <https://github.com/cafeTechne/proxion-messenger/blob/a0f895fb4fc518eb45603eb2de5f8a0e334cd41c/web/podio.js#L237>.
+<#app-home-13> a sdo:ReadAction; sdo:position 13; sdo:description "New friend requests? Looked through again and again while Proxion is open."@en;
+  sdo:target [ a sdo:EntryPoint; sdo:httpMethod "GET"; sdo:urlTemplate "{pod}proxion/friend-inbox/" ];
+  dcterms:source <https://github.com/cafeTechne/proxion-messenger/blob/a0f895fb4fc518eb45603eb2de5f8a0e334cd41c/web/podio.js#L237>.
+<#app-home-14> a sdo:ReadAction; sdo:position 14; sdo:description "A call or a file transfer? Looked through again and again while Proxion is open."@en;
+  sdo:target [ a sdo:EntryPoint; sdo:httpMethod "GET"; sdo:urlTemplate "{pod}proxion/call-inbox/" ];
+  dcterms:source <https://github.com/cafeTechne/proxion-messenger/blob/a0f895fb4fc518eb45603eb2de5f8a0e334cd41c/web/podio.js#L237>.
+<#app-home-15> a sdo:UpdateAction; sdo:position 15; sdo:description "Every 30 seconds: still online."@en;
+  sdo:target [ a sdo:EntryPoint; sdo:httpMethod "PUT"; sdo:urlTemplate "{pod}proxion/presence.json" ];
+  dcterms:source <https://github.com/cafeTechne/proxion-messenger/blob/a0f895fb4fc518eb45603eb2de5f8a0e334cd41c/web/webpresence.js#L13>.
+
+<urn:ujg:proxion:room-t1> sdo:potentialAction <#room-t1-1>, <#room-t1-2>, <#room-t1-3>, <#room-t1-4>, <#room-t1-5>, <#room-t1-6>, <#room-t1-7>, <#room-t1-8>, <#room-t1-9>, <#room-t1-10>, <#room-t1-11>.
+<#room-t1-1> a sdo:UpdateAction; sdo:position 1; sdo:description "Name, owner and members of the new room. JSON, not RDF."@en;
+  sdo:target [ a sdo:EntryPoint; sdo:httpMethod "PUT"; sdo:urlTemplate "{pod}rooms/{room}/room.json" ];
+  dcterms:source <https://github.com/cafeTechne/proxion-messenger/blob/a0f895fb4fc518eb45603eb2de5f8a0e334cd41c/web/podroomio.js#L337>.
+<#room-t1-2> a sdo:UpdateAction; sdo:position 2; sdo:description "Only the owner may use this folder."@en;
+  sdo:target [ a sdo:EntryPoint; sdo:httpMethod "PUT"; sdo:urlTemplate "{pod}rooms/{room}/.acl" ];
+  dcterms:conformsTo <#AuthorizationShape>;
+  dcterms:source <https://github.com/cafeTechne/proxion-messenger/blob/a0f895fb4fc518eb45603eb2de5f8a0e334cd41c/web/podroomio.js#L475>.
+<#room-t1-3> a sdo:UpdateAction; sdo:position 3; sdo:description "The room’s key, locked so that only its members can open it. JSON, not RDF."@en;
+  sdo:target [ a sdo:EntryPoint; sdo:httpMethod "PUT"; sdo:urlTemplate "{pod}proxion/rooms/{room}/keys/0.json" ];
+  dcterms:source <https://github.com/cafeTechne/proxion-messenger/blob/a0f895fb4fc518eb45603eb2de5f8a0e334cd41c/web/room-e2e-keys.js#L78>.
+<#room-t1-4> a sdo:UpdateAction; sdo:position 4; sdo:description "Which key is in use, and whether new members may read older messages. JSON, not RDF."@en;
+  sdo:target [ a sdo:EntryPoint; sdo:httpMethod "PUT"; sdo:urlTemplate "{pod}proxion/rooms/{room}/keys/current.json" ];
+  dcterms:source <https://github.com/cafeTechne/proxion-messenger/blob/a0f895fb4fc518eb45603eb2de5f8a0e334cd41c/web/room-e2e-keys.js#L78>.
+<#room-t1-5> a sdo:UpdateAction; sdo:position 5; sdo:description "The list of members, so far only the owner. Stored as JSON."@en;
+  sdo:target [ a sdo:EntryPoint; sdo:httpMethod "PUT"; sdo:urlTemplate "{pod}proxion/rooms/{room}/members.jsonld" ];
+  dcterms:source <https://github.com/cafeTechne/proxion-messenger/blob/a0f895fb4fc518eb45603eb2de5f8a0e334cd41c/web/podroomio.js#L819>.
+<#room-t1-6> a sdo:UpdateAction; sdo:position 6; sdo:description "A folder for voice chat, made even if nobody ever talks."@en;
+  sdo:target [ a sdo:EntryPoint; sdo:httpMethod "PUT"; sdo:urlTemplate "{pod}proxion/rooms/{room}/voice/" ];
+  dcterms:source <https://github.com/cafeTechne/proxion-messenger/blob/a0f895fb4fc518eb45603eb2de5f8a0e334cd41c/web/room-voice-io.js#L104>.
+<#room-t1-7> a sdo:UpdateAction; sdo:position 7; sdo:description "Who may join the voice chat. JSON, not RDF."@en;
+  sdo:target [ a sdo:EntryPoint; sdo:httpMethod "PUT"; sdo:urlTemplate "{pod}rooms/{room}/voice.json" ];
+  dcterms:source <https://github.com/cafeTechne/proxion-messenger/blob/a0f895fb4fc518eb45603eb2de5f8a0e334cd41c/web/room-voice-io.js#L104>.
+<#room-t1-8> a sdo:UpdateAction; sdo:position 8; sdo:description "Only if the pod has no public list of its data yet."@en;
+  sdo:target [ a sdo:EntryPoint; sdo:httpMethod "PUT"; sdo:urlTemplate "{pod}settings/publicTypeIndex.ttl" ];
+  dcterms:conformsTo <#TypeRegistrationShape>;
+  dcterms:source <https://github.com/cafeTechne/proxion-messenger/blob/a0f895fb4fc518eb45603eb2de5f8a0e334cd41c/web/podroomio.js#L224>.
+<#room-t1-9> a sdo:UpdateAction; sdo:position 9; sdo:description "Only then: anyone may read this list."@en;
+  sdo:target [ a sdo:EntryPoint; sdo:httpMethod "PUT"; sdo:urlTemplate "{pod}settings/publicTypeIndex.ttl.acl" ];
+  dcterms:conformsTo <#AuthorizationShape>;
+  dcterms:source <https://github.com/cafeTechne/proxion-messenger/blob/a0f895fb4fc518eb45603eb2de5f8a0e334cd41c/web/podroomio.js#L224>.
+<#room-t1-10> a sdo:UpdateAction; sdo:position 10; sdo:description "Only then: links the list from the profile."@en;
+  sdo:target [ a sdo:EntryPoint; sdo:httpMethod "PATCH"; sdo:urlTemplate "{webid}" ];
+  dcterms:conformsTo <#ProfileShape>;
+  dcterms:source <https://github.com/cafeTechne/proxion-messenger/blob/a0f895fb4fc518eb45603eb2de5f8a0e334cd41c/web/podroomio.js#L224>.
+<#room-t1-11> a sdo:UpdateAction; sdo:position 11; sdo:description "Adds the room to the pod’s public list, so other Solid apps can find it. The room itself stays closed to others."@en;
+  sdo:target [ a sdo:EntryPoint; sdo:httpMethod "PATCH"; sdo:urlTemplate "{pod}settings/publicTypeIndex.ttl" ];
+  dcterms:conformsTo <#TypeRegistrationShape>;
+  dcterms:source <https://github.com/cafeTechne/proxion-messenger/blob/a0f895fb4fc518eb45603eb2de5f8a0e334cd41c/web/podroomio.js#L273>.
+
+<urn:ujg:proxion:room-t3> sdo:potentialAction <#room-t3-1>, <#room-t3-2>, <#room-t3-3>, <#room-t3-4>, <#room-t3-5>, <#room-t3-6>, <#room-t3-7>, <#room-t3-8>, <#room-t3-9>.
+<#room-t3-1> a sdo:UpdateAction; sdo:position 1; sdo:description "Name, owner and members of the new room. JSON, not RDF."@en;
+  sdo:target [ a sdo:EntryPoint; sdo:httpMethod "PUT"; sdo:urlTemplate "{pod}rooms/{room}/room.json" ];
+  dcterms:source <https://github.com/cafeTechne/proxion-messenger/blob/a0f895fb4fc518eb45603eb2de5f8a0e334cd41c/web/podroomio.js#L337>.
+<#room-t3-2> a sdo:UpdateAction; sdo:position 2; sdo:description "Only the owner may use this folder."@en;
+  sdo:target [ a sdo:EntryPoint; sdo:httpMethod "PUT"; sdo:urlTemplate "{pod}rooms/{room}/.acl" ];
+  dcterms:conformsTo <#AuthorizationShape>;
+  dcterms:source <https://github.com/cafeTechne/proxion-messenger/blob/a0f895fb4fc518eb45603eb2de5f8a0e334cd41c/web/podroomio.js#L475>.
+<#room-t3-3> a sdo:UpdateAction; sdo:position 3; sdo:description "The list of members, so far only the owner. Stored as JSON."@en;
+  sdo:target [ a sdo:EntryPoint; sdo:httpMethod "PUT"; sdo:urlTemplate "{pod}proxion/rooms/{room}/members.jsonld" ];
+  dcterms:source <https://github.com/cafeTechne/proxion-messenger/blob/a0f895fb4fc518eb45603eb2de5f8a0e334cd41c/web/podroomio.js#L819>.
+<#room-t3-4> a sdo:UpdateAction; sdo:position 4; sdo:description "A folder for voice chat, made even if nobody ever talks."@en;
+  sdo:target [ a sdo:EntryPoint; sdo:httpMethod "PUT"; sdo:urlTemplate "{pod}proxion/rooms/{room}/voice/" ];
+  dcterms:source <https://github.com/cafeTechne/proxion-messenger/blob/a0f895fb4fc518eb45603eb2de5f8a0e334cd41c/web/room-voice-io.js#L104>.
+<#room-t3-5> a sdo:UpdateAction; sdo:position 5; sdo:description "Who may join the voice chat. JSON, not RDF."@en;
+  sdo:target [ a sdo:EntryPoint; sdo:httpMethod "PUT"; sdo:urlTemplate "{pod}rooms/{room}/voice.json" ];
+  dcterms:source <https://github.com/cafeTechne/proxion-messenger/blob/a0f895fb4fc518eb45603eb2de5f8a0e334cd41c/web/room-voice-io.js#L104>.
+<#room-t3-6> a sdo:UpdateAction; sdo:position 6; sdo:description "Only if the pod has no public list of its data yet."@en;
+  sdo:target [ a sdo:EntryPoint; sdo:httpMethod "PUT"; sdo:urlTemplate "{pod}settings/publicTypeIndex.ttl" ];
+  dcterms:conformsTo <#TypeRegistrationShape>;
+  dcterms:source <https://github.com/cafeTechne/proxion-messenger/blob/a0f895fb4fc518eb45603eb2de5f8a0e334cd41c/web/podroomio.js#L224>.
+<#room-t3-7> a sdo:UpdateAction; sdo:position 7; sdo:description "Only then: anyone may read this list."@en;
+  sdo:target [ a sdo:EntryPoint; sdo:httpMethod "PUT"; sdo:urlTemplate "{pod}settings/publicTypeIndex.ttl.acl" ];
+  dcterms:conformsTo <#AuthorizationShape>;
+  dcterms:source <https://github.com/cafeTechne/proxion-messenger/blob/a0f895fb4fc518eb45603eb2de5f8a0e334cd41c/web/podroomio.js#L224>.
+<#room-t3-8> a sdo:UpdateAction; sdo:position 8; sdo:description "Only then: links the list from the profile."@en;
+  sdo:target [ a sdo:EntryPoint; sdo:httpMethod "PATCH"; sdo:urlTemplate "{webid}" ];
+  dcterms:conformsTo <#ProfileShape>;
+  dcterms:source <https://github.com/cafeTechne/proxion-messenger/blob/a0f895fb4fc518eb45603eb2de5f8a0e334cd41c/web/podroomio.js#L224>.
+<#room-t3-9> a sdo:UpdateAction; sdo:position 9; sdo:description "Adds the room to the pod’s public list, so other Solid apps can find it. The room itself stays closed to others."@en;
+  sdo:target [ a sdo:EntryPoint; sdo:httpMethod "PATCH"; sdo:urlTemplate "{pod}settings/publicTypeIndex.ttl" ];
+  dcterms:conformsTo <#TypeRegistrationShape>;
+  dcterms:source <https://github.com/cafeTechne/proxion-messenger/blob/a0f895fb4fc518eb45603eb2de5f8a0e334cd41c/web/podroomio.js#L273>.
+
+<urn:ujg:proxion:room-request> sdo:potentialAction <#room-request-1>.
+<#room-request-1> a sdo:ReadAction; sdo:position 1; sdo:description "The request: who asks, and for which room. JSON, not RDF."@en;
+  sdo:target [ a sdo:EntryPoint; sdo:httpMethod "GET"; sdo:urlTemplate "{pod}proxion/join-inbox/{request}" ];
+  dcterms:source <https://github.com/cafeTechne/proxion-messenger/blob/a0f895fb4fc518eb45603eb2de5f8a0e334cd41c/web/podio.js#L237>.
+
+<urn:ujg:proxion:room-t10> sdo:potentialAction <#room-t10-1>, <#room-t10-2>, <#room-t10-3>, <#room-t10-4>, <#room-t10-5>, <#room-t10-6>, <#room-t10-7>, <#room-t10-8>, <#room-t10-9>.
+<#room-t10-1> a sdo:UpdateAction; sdo:position 1; sdo:description "The members, now with the new person."@en;
+  sdo:target [ a sdo:EntryPoint; sdo:httpMethod "PUT"; sdo:urlTemplate "{pod}rooms/{room}/room.json" ];
+  dcterms:source <https://github.com/cafeTechne/proxion-messenger/blob/a0f895fb4fc518eb45603eb2de5f8a0e334cd41c/web/podroomio.js#L398>.
+<#room-t10-2> a sdo:UpdateAction; sdo:position 2; sdo:description "The new person may read the room and add to it, but not change or delete anything in it."@en;
+  sdo:target [ a sdo:EntryPoint; sdo:httpMethod "PUT"; sdo:urlTemplate "{pod}proxion/rooms/{room}/.acl" ];
+  dcterms:conformsTo <#AuthorizationShape>;
+  dcterms:source <https://github.com/cafeTechne/proxion-messenger/blob/a0f895fb4fc518eb45603eb2de5f8a0e334cd41c/web/podroomio.js#L755>.
+<#room-t10-3> a sdo:ReadAction; sdo:position 3; sdo:description "The person’s name."@en;
+  sdo:target [ a sdo:EntryPoint; sdo:httpMethod "GET"; sdo:urlTemplate "{theirWebid}" ];
+  dcterms:conformsTo <#ProfileShape>;
+  dcterms:source <https://github.com/cafeTechne/proxion-messenger/blob/a0f895fb4fc518eb45603eb2de5f8a0e334cd41c/web/pod.js#L1130>.
+<#room-t10-4> a sdo:ReadAction; sdo:position 4; sdo:description "The new person’s public key, from their pod."@en;
+  sdo:target [ a sdo:EntryPoint; sdo:httpMethod "GET"; sdo:urlTemplate "{ownerPod}proxion/identity/x25519-pub.json" ];
+  dcterms:source <https://github.com/cafeTechne/proxion-messenger/blob/a0f895fb4fc518eb45603eb2de5f8a0e334cd41c/web/e2e.js#L1062>.
+<#room-t10-5> a sdo:UpdateAction; sdo:position 5; sdo:description "The room’s key, now locked for the new person too. Only in an encrypted room."@en;
+  sdo:target [ a sdo:EntryPoint; sdo:httpMethod "PUT"; sdo:urlTemplate "{pod}proxion/rooms/{room}/keys/0.json" ];
+  dcterms:source <https://github.com/cafeTechne/proxion-messenger/blob/a0f895fb4fc518eb45603eb2de5f8a0e334cd41c/web/room-e2e-keys.js#L78>.
+<#room-t10-6> a sdo:UpdateAction; sdo:position 6; sdo:description "Adds the person to the voice chat, along with its access rules."@en;
+  sdo:target [ a sdo:EntryPoint; sdo:httpMethod "PUT"; sdo:urlTemplate "{pod}rooms/{room}/voice.json" ];
+  dcterms:source <https://github.com/cafeTechne/proxion-messenger/blob/a0f895fb4fc518eb45603eb2de5f8a0e334cd41c/web/room-voice-io.js#L104>.
+<#room-t10-7> a sdo:UpdateAction; sdo:position 7; sdo:description "The new list of members."@en;
+  sdo:target [ a sdo:EntryPoint; sdo:httpMethod "PUT"; sdo:urlTemplate "{pod}proxion/rooms/{room}/members.jsonld" ];
+  dcterms:source <https://github.com/cafeTechne/proxion-messenger/blob/a0f895fb4fc518eb45603eb2de5f8a0e334cd41c/web/podroomio.js#L819>.
+<#room-t10-8> a sdo:CreateAction; sdo:position 8; sdo:description "Puts the answer into the new person’s drop box."@en;
+  sdo:target [ a sdo:EntryPoint; sdo:httpMethod "POST"; sdo:urlTemplate "{ownerPod}proxion/join-inbox/" ];
+  dcterms:source <https://github.com/cafeTechne/proxion-messenger/blob/a0f895fb4fc518eb45603eb2de5f8a0e334cd41c/web/podio.js#L218>.
+<#room-t10-9> a sdo:DeleteAction; sdo:position 9; sdo:description "The request is dealt with."@en;
+  sdo:target [ a sdo:EntryPoint; sdo:httpMethod "DELETE"; sdo:urlTemplate "{pod}proxion/join-inbox/{request}" ];
+  dcterms:source <https://github.com/cafeTechne/proxion-messenger/blob/a0f895fb4fc518eb45603eb2de5f8a0e334cd41c/web/podio.js#L275>.
+
+<urn:ujg:proxion:room-t11> sdo:potentialAction <#room-t11-1>, <#room-t11-2>.
+<#room-t11-1> a sdo:CreateAction; sdo:position 1; sdo:description "Tells the person, through their drop box, that they were declined."@en;
+  sdo:target [ a sdo:EntryPoint; sdo:httpMethod "POST"; sdo:urlTemplate "{ownerPod}proxion/join-inbox/" ];
+  dcterms:source <https://github.com/cafeTechne/proxion-messenger/blob/a0f895fb4fc518eb45603eb2de5f8a0e334cd41c/web/podio.js#L218>.
+<#room-t11-2> a sdo:DeleteAction; sdo:position 2; sdo:description "The request is dealt with."@en;
+  sdo:target [ a sdo:EntryPoint; sdo:httpMethod "DELETE"; sdo:urlTemplate "{pod}proxion/join-inbox/{request}" ];
+  dcterms:source <https://github.com/cafeTechne/proxion-messenger/blob/a0f895fb4fc518eb45603eb2de5f8a0e334cd41c/web/podio.js#L275>.
+
+<urn:ujg:proxion:join-t1> sdo:potentialAction <#join-t1-1>, <#join-t1-2>.
+<#join-t1-1> a sdo:UpdateAction; sdo:position 1; sdo:description "Notes in one’s own pod what was asked, so that only expected answers count. Stored as JSON."@en;
+  sdo:target [ a sdo:EntryPoint; sdo:httpMethod "PUT"; sdo:urlTemplate "{pod}proxion/join-requests/{request}.jsonld" ];
+  dcterms:source <https://github.com/cafeTechne/proxion-messenger/blob/a0f895fb4fc518eb45603eb2de5f8a0e334cd41c/web/podio.js#L391>.
+<#join-t1-2> a sdo:CreateAction; sdo:position 2; sdo:description "The request with WebID and name, put into the drop box of the room’s owner. JSON, not RDF."@en;
+  sdo:target [ a sdo:EntryPoint; sdo:httpMethod "POST"; sdo:urlTemplate "{ownerPod}proxion/join-inbox/" ];
+  dcterms:source <https://github.com/cafeTechne/proxion-messenger/blob/a0f895fb4fc518eb45603eb2de5f8a0e334cd41c/web/podio.js#L218>.
+
+<urn:ujg:proxion:join-waiting> sdo:potentialAction <#join-waiting-1>.
+<#join-waiting-1> a sdo:ReadAction; sdo:position 1; sdo:description "Is there an answer yet? When the pod reports a change, and every 15 seconds."@en;
+  sdo:target [ a sdo:EntryPoint; sdo:httpMethod "GET"; sdo:urlTemplate "{pod}proxion/join-inbox/" ];
+  dcterms:source <https://github.com/cafeTechne/proxion-messenger/blob/a0f895fb4fc518eb45603eb2de5f8a0e334cd41c/web/webjoin.js#L65>.
+
+<urn:ujg:proxion:join-t6> sdo:potentialAction <#join-t6-1>, <#join-t6-2>, <#join-t6-3>, <#join-t6-4>, <#join-t6-5>.
+<#join-t6-1> a sdo:ReadAction; sdo:position 1; sdo:description "The owner’s answer."@en;
+  sdo:target [ a sdo:EntryPoint; sdo:httpMethod "GET"; sdo:urlTemplate "{pod}proxion/join-inbox/{answer}" ];
+  dcterms:source <https://github.com/cafeTechne/proxion-messenger/blob/a0f895fb4fc518eb45603eb2de5f8a0e334cd41c/web/podio.js#L237>.
+<#join-t6-2> a sdo:ReadAction; sdo:position 2; sdo:description "Was this really asked for?"@en;
+  sdo:target [ a sdo:EntryPoint; sdo:httpMethod "GET"; sdo:urlTemplate "{pod}proxion/join-requests/{request}.jsonld" ];
+  dcterms:source <https://github.com/cafeTechne/proxion-messenger/blob/a0f895fb4fc518eb45603eb2de5f8a0e334cd41c/web/podio.js#L432>.
+<#join-t6-3> a sdo:UpdateAction; sdo:position 3; sdo:description "Remembers the room in one’s own pod. The messages stay in the owner’s pod. JSON, not RDF."@en;
+  sdo:target [ a sdo:EntryPoint; sdo:httpMethod "PUT"; sdo:urlTemplate "{pod}proxion/joined-rooms.json" ];
+  dcterms:source <https://github.com/cafeTechne/proxion-messenger/blob/a0f895fb4fc518eb45603eb2de5f8a0e334cd41c/web/podio.js#L536>.
+<#join-t6-4> a sdo:DeleteAction; sdo:position 4; sdo:description "The note is no longer needed."@en;
+  sdo:target [ a sdo:EntryPoint; sdo:httpMethod "DELETE"; sdo:urlTemplate "{pod}proxion/join-requests/{request}.jsonld" ];
+  dcterms:source <https://github.com/cafeTechne/proxion-messenger/blob/a0f895fb4fc518eb45603eb2de5f8a0e334cd41c/web/podio.js#L461>.
+<#join-t6-5> a sdo:DeleteAction; sdo:position 5; sdo:description "The answer is dealt with."@en;
+  sdo:target [ a sdo:EntryPoint; sdo:httpMethod "DELETE"; sdo:urlTemplate "{pod}proxion/join-inbox/{answer}" ];
+  dcterms:source <https://github.com/cafeTechne/proxion-messenger/blob/a0f895fb4fc518eb45603eb2de5f8a0e334cd41c/web/podio.js#L275>.
+
+<urn:ujg:proxion:join-t7> sdo:potentialAction <#join-t7-1>, <#join-t7-2>, <#join-t7-3>.
+<#join-t7-1> a sdo:ReadAction; sdo:position 1; sdo:description "The owner’s answer."@en;
+  sdo:target [ a sdo:EntryPoint; sdo:httpMethod "GET"; sdo:urlTemplate "{pod}proxion/join-inbox/{answer}" ];
+  dcterms:source <https://github.com/cafeTechne/proxion-messenger/blob/a0f895fb4fc518eb45603eb2de5f8a0e334cd41c/web/podio.js#L237>.
+<#join-t7-2> a sdo:DeleteAction; sdo:position 2; sdo:description "The note is no longer needed."@en;
+  sdo:target [ a sdo:EntryPoint; sdo:httpMethod "DELETE"; sdo:urlTemplate "{pod}proxion/join-requests/{request}.jsonld" ];
+  dcterms:source <https://github.com/cafeTechne/proxion-messenger/blob/a0f895fb4fc518eb45603eb2de5f8a0e334cd41c/web/podio.js#L461>.
+<#join-t7-3> a sdo:DeleteAction; sdo:position 3; sdo:description "The answer is dealt with."@en;
+  sdo:target [ a sdo:EntryPoint; sdo:httpMethod "DELETE"; sdo:urlTemplate "{pod}proxion/join-inbox/{answer}" ];
+  dcterms:source <https://github.com/cafeTechne/proxion-messenger/blob/a0f895fb4fc518eb45603eb2de5f8a0e334cd41c/web/podio.js#L275>.
+
+<urn:ujg:proxion:talk-feed> sdo:potentialAction <#talk-feed-1>, <#talk-feed-2>, <#talk-feed-3>, <#talk-feed-4>, <#talk-feed-5>, <#talk-feed-6>.
+<#talk-feed-1> a sdo:ReadAction; sdo:position 1; sdo:description "The messages of the last seven days, one file per day. Days without messages have no file. Read again when the pod reports a change, and every 15 seconds."@en;
+  sdo:target [ a sdo:EntryPoint; sdo:httpMethod "GET"; sdo:urlTemplate "{ownerPod}proxion/rooms/{room}/{year}/{month}/{day}/chat.ttl" ];
+  dcterms:conformsTo <#MessageShape>;
+  dcterms:source <https://github.com/cafeTechne/proxion-messenger/blob/a0f895fb4fc518eb45603eb2de5f8a0e334cd41c/web/podroomio.js#L594>.
+<#talk-feed-2> a sdo:ReadAction; sdo:position 2; sdo:description "The room’s key, to read the messages. Only in an encrypted room."@en;
+  sdo:target [ a sdo:EntryPoint; sdo:httpMethod "GET"; sdo:urlTemplate "{ownerPod}proxion/rooms/{room}/keys/{number}.json" ];
+  dcterms:source <https://github.com/cafeTechne/proxion-messenger/blob/a0f895fb4fc518eb45603eb2de5f8a0e334cd41c/web/room-e2e-keys.js#L58>.
+<#talk-feed-3> a sdo:ReadAction; sdo:position 3; sdo:description "For each sender, from their own pod: is the signature really theirs?"@en;
+  sdo:target [ a sdo:EntryPoint; sdo:httpMethod "GET"; sdo:urlTemplate "{ownerPod}proxion/identity/signer.json" ];
+  dcterms:source <https://github.com/cafeTechne/proxion-messenger/blob/a0f895fb4fc518eb45603eb2de5f8a0e334cd41c/web/podio.js#L360>.
+<#talk-feed-4> a sdo:ReadAction; sdo:position 4; sdo:description "Who is in the room. Later only checked: if it is refused, one has been removed."@en;
+  sdo:target [ a sdo:EntryPoint; sdo:httpMethod "GET"; sdo:urlTemplate "{ownerPod}proxion/rooms/{room}/members.jsonld" ];
+  dcterms:source <https://github.com/cafeTechne/proxion-messenger/blob/a0f895fb4fc518eb45603eb2de5f8a0e334cd41c/web/podroomio.js#L799>.
+<#talk-feed-5> a sdo:ReadAction; sdo:position 5; sdo:description "Again and again: who may join the voice chat."@en;
+  sdo:target [ a sdo:EntryPoint; sdo:httpMethod "GET"; sdo:urlTemplate "{ownerPod}rooms/{room}/voice.json" ];
+  dcterms:source <https://github.com/cafeTechne/proxion-messenger/blob/a0f895fb4fc518eb45603eb2de5f8a0e334cd41c/web/room-voice-io.js#L133>.
+<#talk-feed-6> a sdo:ReadAction; sdo:position 6; sdo:description "Again and again: is somebody talking?"@en;
+  sdo:target [ a sdo:EntryPoint; sdo:httpMethod "GET"; sdo:urlTemplate "{ownerPod}proxion/rooms/{room}/voice/" ];
+  dcterms:source <https://github.com/cafeTechne/proxion-messenger/blob/a0f895fb4fc518eb45603eb2de5f8a0e334cd41c/web/room-voice-io.js#L14>.
+
+<urn:ujg:proxion:talk-no-key> sdo:potentialAction <#talk-no-key-1>.
+<#talk-no-key-1> a sdo:ReadAction; sdo:position 1; sdo:description "Which key is needed. This device can’t open it yet."@en;
+  sdo:target [ a sdo:EntryPoint; sdo:httpMethod "GET"; sdo:urlTemplate "{ownerPod}proxion/rooms/{room}/keys/current.json" ];
+  dcterms:source <https://github.com/cafeTechne/proxion-messenger/blob/a0f895fb4fc518eb45603eb2de5f8a0e334cd41c/web/room-e2e-keys.js#L58>.
+
+<urn:ujg:proxion:talk-t1> sdo:potentialAction <#talk-t1-1>, <#talk-t1-2>, <#talk-t1-3>, <#talk-t1-4>, <#talk-t1-5>, <#talk-t1-6>.
+<#talk-t1-1> a sdo:ReadAction; sdo:position 1; sdo:description "Is the room encrypted, and with which key?"@en;
+  sdo:target [ a sdo:EntryPoint; sdo:httpMethod "GET"; sdo:urlTemplate "{ownerPod}proxion/rooms/{room}/keys/current.json" ];
+  dcterms:source <https://github.com/cafeTechne/proxion-messenger/blob/a0f895fb4fc518eb45603eb2de5f8a0e334cd41c/web/room-e2e-keys.js#L58>.
+<#talk-t1-2> a sdo:UpdateAction; sdo:position 2; sdo:description "Only with the first message: the room as a chat that other Solid chat apps know."@en;
+  sdo:target [ a sdo:EntryPoint; sdo:httpMethod "PUT"; sdo:urlTemplate "{ownerPod}proxion/rooms/{room}/index.ttl" ];
+  dcterms:conformsTo <#RoomShape>;
+  dcterms:source <https://github.com/cafeTechne/proxion-messenger/blob/a0f895fb4fc518eb45603eb2de5f8a0e334cd41c/web/podroomio.js#L503>.
+<#talk-t1-3> a sdo:UpdateAction; sdo:position 3; sdo:description "Adds the message, with name, time and signature. Encrypted in an encrypted room, otherwise as plain text."@en;
+  sdo:target [ a sdo:EntryPoint; sdo:httpMethod "PATCH"; sdo:urlTemplate "{ownerPod}proxion/rooms/{room}/{year}/{month}/{day}/chat.ttl" ];
+  dcterms:conformsTo <#MessageShape>;
+  dcterms:source <https://github.com/cafeTechne/proxion-messenger/blob/a0f895fb4fc518eb45603eb2de5f8a0e334cd41c/web/podroomio.js#L537>.
+<#talk-t1-4> a sdo:UpdateAction; sdo:position 4; sdo:description "Only in a room of one’s own without encryption: a second copy of the message."@en;
+  sdo:target [ a sdo:EntryPoint; sdo:httpMethod "PUT"; sdo:urlTemplate "{pod}proxion/rooms/{room}/messages/{message}.jsonld" ];
+  dcterms:conformsTo <#PlainMessageShape>;
+  dcterms:source <https://github.com/cafeTechne/proxion-messenger/blob/a0f895fb4fc518eb45603eb2de5f8a0e334cd41c/web/pod.js#L344>.
+<#talk-t1-5> a sdo:UpdateAction; sdo:position 5; sdo:description "Only there too: a third copy. JSON, not RDF."@en;
+  sdo:target [ a sdo:EntryPoint; sdo:httpMethod "PUT"; sdo:urlTemplate "{pod}rooms/{room}/messages/{message}.json" ];
+  dcterms:source <https://github.com/cafeTechne/proxion-messenger/blob/a0f895fb4fc518eb45603eb2de5f8a0e334cd41c/web/pod.js#L125>.
+<#talk-t1-6> a sdo:UpdateAction; sdo:position 6; sdo:description "Only there too: the list of these copies."@en;
+  sdo:target [ a sdo:EntryPoint; sdo:httpMethod "PUT"; sdo:urlTemplate "{pod}rooms/{room}/messages/index.json" ];
+  dcterms:source <https://github.com/cafeTechne/proxion-messenger/blob/a0f895fb4fc518eb45603eb2de5f8a0e334cd41c/web/pod.js#L146>.
+
+<urn:ujg:proxion:talk-t4> sdo:potentialAction <#talk-t4-1>.
+<#talk-t4-1> a sdo:UpdateAction; sdo:position 1; sdo:description "Refused, or the pod doesn’t answer. The message waits in this browser."@en;
+  sdo:target [ a sdo:EntryPoint; sdo:httpMethod "PATCH"; sdo:urlTemplate "{ownerPod}proxion/rooms/{room}/{year}/{month}/{day}/chat.ttl" ];
+  dcterms:conformsTo <#MessageShape>;
+  dcterms:source <https://github.com/cafeTechne/proxion-messenger/blob/a0f895fb4fc518eb45603eb2de5f8a0e334cd41c/web/podroomio.js#L537>.
+
+<urn:ujg:proxion:talk-t5> sdo:potentialAction <#talk-t5-1>.
+<#talk-t5-1> a sdo:UpdateAction; sdo:position 1; sdo:description "The same message once more."@en;
+  sdo:target [ a sdo:EntryPoint; sdo:httpMethod "PATCH"; sdo:urlTemplate "{ownerPod}proxion/rooms/{room}/{year}/{month}/{day}/chat.ttl" ];
+  dcterms:conformsTo <#MessageShape>;
+  dcterms:source <https://github.com/cafeTechne/proxion-messenger/blob/a0f895fb4fc518eb45603eb2de5f8a0e334cd41c/web/podroomio.js#L537>.
+
+<urn:ujg:proxion:talk-t7> sdo:potentialAction <#talk-t7-1>.
+<#talk-t7-1> a sdo:UpdateAction; sdo:position 1; sdo:description "Adds the reaction or the new text after the message. The first version stays in the file."@en;
+  sdo:target [ a sdo:EntryPoint; sdo:httpMethod "PATCH"; sdo:urlTemplate "{ownerPod}proxion/rooms/{room}/{year}/{month}/{day}/chat.ttl" ];
+  dcterms:conformsTo <#MessageChangeShape>;
+  dcterms:source <https://github.com/cafeTechne/proxion-messenger/blob/a0f895fb4fc518eb45603eb2de5f8a0e334cd41c/web/podroomio.js#L659>.
+
+<urn:ujg:proxion:talk-t9> sdo:potentialAction <#talk-t9-1>.
+<#talk-t9-1> a sdo:UpdateAction; sdo:position 1; sdo:description "Nothing is removed: a note that the message is deleted is added, and its text stays in the file."@en;
+  sdo:target [ a sdo:EntryPoint; sdo:httpMethod "PATCH"; sdo:urlTemplate "{ownerPod}proxion/rooms/{room}/{year}/{month}/{day}/chat.ttl" ];
+  dcterms:conformsTo <#MessageChangeShape>;
+  dcterms:source <https://github.com/cafeTechne/proxion-messenger/blob/a0f895fb4fc518eb45603eb2de5f8a0e334cd41c/web/podroomio.js#L659>.
+
+<urn:ujg:proxion:talk-t11> sdo:potentialAction <#talk-t11-1>.
+<#talk-t11-1> a sdo:UpdateAction; sdo:position 1; sdo:description "The poll is an ordinary message; question and options are its text."@en;
+  sdo:target [ a sdo:EntryPoint; sdo:httpMethod "PATCH"; sdo:urlTemplate "{ownerPod}proxion/rooms/{room}/{year}/{month}/{day}/chat.ttl" ];
+  dcterms:conformsTo <#MessageShape>;
+  dcterms:source <https://github.com/cafeTechne/proxion-messenger/blob/a0f895fb4fc518eb45603eb2de5f8a0e334cd41c/web/podroomio.js#L537>.
+
+<urn:ujg:proxion:talk-t13> sdo:potentialAction <#talk-t13-1>.
+<#talk-t13-1> a sdo:UpdateAction; sdo:position 1; sdo:description "Only a message that offers the file. The file itself stays on this device."@en;
+  sdo:target [ a sdo:EntryPoint; sdo:httpMethod "PATCH"; sdo:urlTemplate "{ownerPod}proxion/rooms/{room}/{year}/{month}/{day}/chat.ttl" ];
+  dcterms:conformsTo <#MessageShape>;
+  dcterms:source <https://github.com/cafeTechne/proxion-messenger/blob/a0f895fb4fc518eb45603eb2de5f8a0e334cd41c/web/podroomio.js#L537>.
+
+<urn:ujg:proxion:talk-t17> sdo:potentialAction <#talk-t17-1>, <#talk-t17-2>, <#talk-t17-3>.
+<#talk-t17-1> a sdo:CreateAction; sdo:position 1; sdo:description "The two devices find each other through their drop boxes. The file then goes directly from one to the other. JSON, not RDF."@en;
+  sdo:target [ a sdo:EntryPoint; sdo:httpMethod "POST"; sdo:urlTemplate "{ownerPod}proxion/call-inbox/" ];
+  dcterms:source <https://github.com/cafeTechne/proxion-messenger/blob/a0f895fb4fc518eb45603eb2de5f8a0e334cd41c/web/podio.js#L218>.
+<#talk-t17-2> a sdo:ReadAction; sdo:position 2; sdo:description "The other device’s answers."@en;
+  sdo:target [ a sdo:EntryPoint; sdo:httpMethod "GET"; sdo:urlTemplate "{pod}proxion/call-inbox/{signal}" ];
+  dcterms:source <https://github.com/cafeTechne/proxion-messenger/blob/a0f895fb4fc518eb45603eb2de5f8a0e334cd41c/web/podio.js#L237>.
+<#talk-t17-3> a sdo:DeleteAction; sdo:position 3; sdo:description "Each one is deleted once it is read."@en;
+  sdo:target [ a sdo:EntryPoint; sdo:httpMethod "DELETE"; sdo:urlTemplate "{pod}proxion/call-inbox/{signal}" ];
+  dcterms:source <https://github.com/cafeTechne/proxion-messenger/blob/a0f895fb4fc518eb45603eb2de5f8a0e334cd41c/web/podio.js#L275>.
+
+<urn:ujg:proxion:talk-members> sdo:potentialAction <#talk-members-1>.
+<#talk-members-1> a sdo:ReadAction; sdo:position 1; sdo:description "The members, in a room of one’s own."@en;
+  sdo:target [ a sdo:EntryPoint; sdo:httpMethod "GET"; sdo:urlTemplate "{pod}rooms/{room}/room.json" ];
+  dcterms:source <https://github.com/cafeTechne/proxion-messenger/blob/a0f895fb4fc518eb45603eb2de5f8a0e334cd41c/web/podroomio.js#L358>.
+
+<urn:ujg:proxion:talk-t21> sdo:potentialAction <#talk-t21-1>, <#talk-t21-2>, <#talk-t21-3>.
+<#talk-t21-1> a sdo:UpdateAction; sdo:position 1; sdo:description "Marks the room as closed, with no members but the owner. Nothing is deleted."@en;
+  sdo:target [ a sdo:EntryPoint; sdo:httpMethod "PUT"; sdo:urlTemplate "{pod}rooms/{room}/room.json" ];
+  dcterms:source <https://github.com/cafeTechne/proxion-messenger/blob/a0f895fb4fc518eb45603eb2de5f8a0e334cd41c/web/roomdesc.js#L66>.
+<#talk-t21-2> a sdo:UpdateAction; sdo:position 2; sdo:description "Only the owner may use the room now."@en;
+  sdo:target [ a sdo:EntryPoint; sdo:httpMethod "PUT"; sdo:urlTemplate "{pod}proxion/rooms/{room}/.acl" ];
+  dcterms:conformsTo <#AuthorizationShape>;
+  dcterms:source <https://github.com/cafeTechne/proxion-messenger/blob/a0f895fb4fc518eb45603eb2de5f8a0e334cd41c/web/podroomio.js#L755>.
+<#talk-t21-3> a sdo:UpdateAction; sdo:position 3; sdo:description "Takes the room off the pod’s public list."@en;
+  sdo:target [ a sdo:EntryPoint; sdo:httpMethod "PATCH"; sdo:urlTemplate "{pod}settings/publicTypeIndex.ttl" ];
+  dcterms:conformsTo <#TypeRegistrationShape>;
+  dcterms:source <https://github.com/cafeTechne/proxion-messenger/blob/a0f895fb4fc518eb45603eb2de5f8a0e334cd41c/web/podroomio.js#L291>.
+
+<urn:ujg:proxion:talk-t23> sdo:potentialAction <#talk-t23-1>.
+<#talk-t23-1> a sdo:UpdateAction; sdo:position 1; sdo:description "Takes the room off one’s own list. The owner’s pod isn’t told, and one’s own messages stay there."@en;
+  sdo:target [ a sdo:EntryPoint; sdo:httpMethod "PUT"; sdo:urlTemplate "{pod}proxion/joined-rooms.json" ];
+  dcterms:source <https://github.com/cafeTechne/proxion-messenger/blob/a0f895fb4fc518eb45603eb2de5f8a0e334cd41c/web/podio.js#L536>.
+
+<urn:ujg:proxion:dm-t1> sdo:potentialAction <#dm-t1-1>, <#dm-t1-2>, <#dm-t1-3>, <#dm-t1-4>.
+<#dm-t1-1> a sdo:ReadAction; sdo:position 1; sdo:description "The person’s name."@en;
+  sdo:target [ a sdo:EntryPoint; sdo:httpMethod "GET"; sdo:urlTemplate "{theirWebid}" ];
+  dcterms:conformsTo <#ProfileShape>;
+  dcterms:source <https://github.com/cafeTechne/proxion-messenger/blob/a0f895fb4fc518eb45603eb2de5f8a0e334cd41c/web/pod.js#L1130>.
+<#dm-t1-2> a sdo:ReadAction; sdo:position 2; sdo:description "The people so far."@en;
+  sdo:target [ a sdo:EntryPoint; sdo:httpMethod "GET"; sdo:urlTemplate "{pod}proxion/dm/index.jsonld" ];
+  dcterms:conformsTo <#ConversationsShape>;
+  dcterms:source <https://github.com/cafeTechne/proxion-messenger/blob/a0f895fb4fc518eb45603eb2de5f8a0e334cd41c/web/pod.js#L1500>.
+<#dm-t1-3> a sdo:UpdateAction; sdo:position 3; sdo:description "The same list with the new person."@en;
+  sdo:target [ a sdo:EntryPoint; sdo:httpMethod "PUT"; sdo:urlTemplate "{pod}proxion/dm/index.jsonld" ];
+  dcterms:conformsTo <#ConversationsShape>;
+  dcterms:source <https://github.com/cafeTechne/proxion-messenger/blob/a0f895fb4fc518eb45603eb2de5f8a0e334cd41c/web/pod.js#L1500>.
+<#dm-t1-4> a sdo:ReadAction; sdo:position 4; sdo:description "Their public key. Refused if they have never opened Proxion."@en;
+  sdo:target [ a sdo:EntryPoint; sdo:httpMethod "GET"; sdo:urlTemplate "{ownerPod}proxion/identity/x25519-pub.json" ];
+  dcterms:source <https://github.com/cafeTechne/proxion-messenger/blob/a0f895fb4fc518eb45603eb2de5f8a0e334cd41c/web/e2e.js#L1062>.
+
+<urn:ujg:proxion:dm-thread> sdo:potentialAction <#dm-thread-1>, <#dm-thread-2>, <#dm-thread-3>, <#dm-thread-4>, <#dm-thread-5>, <#dm-thread-6>.
+<#dm-thread-1> a sdo:ReadAction; sdo:position 1; sdo:description "New messages? When the pod reports a change, and at intervals."@en;
+  sdo:target [ a sdo:EntryPoint; sdo:httpMethod "GET"; sdo:urlTemplate "{pod}proxion/dm-inbox/" ];
+  dcterms:source <https://github.com/cafeTechne/proxion-messenger/blob/a0f895fb4fc518eb45603eb2de5f8a0e334cd41c/web/podio.js#L237>.
+<#dm-thread-2> a sdo:ReadAction; sdo:position 2; sdo:description "Each new message. Encrypted JSON, not RDF."@en;
+  sdo:target [ a sdo:EntryPoint; sdo:httpMethod "GET"; sdo:urlTemplate "{pod}proxion/dm-inbox/{message}" ];
+  dcterms:source <https://github.com/cafeTechne/proxion-messenger/blob/a0f895fb4fc518eb45603eb2de5f8a0e334cd41c/web/podio.js#L237>.
+<#dm-thread-3> a sdo:ReadAction; sdo:position 3; sdo:description "Is the message really from this person?"@en;
+  sdo:target [ a sdo:EntryPoint; sdo:httpMethod "GET"; sdo:urlTemplate "{ownerPod}proxion/identity/signer.json" ];
+  dcterms:source <https://github.com/cafeTechne/proxion-messenger/blob/a0f895fb4fc518eb45603eb2de5f8a0e334cd41c/web/podio.js#L360>.
+<#dm-thread-4> a sdo:ReadAction; sdo:position 4; sdo:description "Whether the person is online."@en;
+  sdo:target [ a sdo:EntryPoint; sdo:httpMethod "GET"; sdo:urlTemplate "{ownerPod}proxion/presence.json" ];
+  dcterms:source <https://github.com/cafeTechne/proxion-messenger/blob/a0f895fb4fc518eb45603eb2de5f8a0e334cd41c/web/podio.js#L622>.
+<#dm-thread-5> a sdo:UpdateAction; sdo:position 5; sdo:description "Where the encryption of this conversation stands, itself encrypted."@en;
+  sdo:target [ a sdo:EntryPoint; sdo:httpMethod "PUT"; sdo:urlTemplate "{pod}proxion/e2e/{person}/state-{key}.enc" ];
+  dcterms:source <https://github.com/cafeTechne/proxion-messenger/blob/a0f895fb4fc518eb45603eb2de5f8a0e334cd41c/web/e2e.js#L1138>.
+<#dm-thread-6> a sdo:DeleteAction; sdo:position 6; sdo:description "The message leaves the pod once this browser has it. The browser keeps the only copy."@en;
+  sdo:target [ a sdo:EntryPoint; sdo:httpMethod "DELETE"; sdo:urlTemplate "{pod}proxion/dm-inbox/{message}" ];
+  dcterms:source <https://github.com/cafeTechne/proxion-messenger/blob/a0f895fb4fc518eb45603eb2de5f8a0e334cd41c/web/podio.js#L275>.
+
+<urn:ujg:proxion:dm-t5> sdo:potentialAction <#dm-t5-1>, <#dm-t5-2>.
+<#dm-t5-1> a sdo:CreateAction; sdo:position 1; sdo:description "The encrypted message, put into the other person’s drop box. No copy goes into one’s own pod."@en;
+  sdo:target [ a sdo:EntryPoint; sdo:httpMethod "POST"; sdo:urlTemplate "{ownerPod}proxion/dm-inbox/" ];
+  dcterms:source <https://github.com/cafeTechne/proxion-messenger/blob/a0f895fb4fc518eb45603eb2de5f8a0e334cd41c/web/podio.js#L218>.
+<#dm-t5-2> a sdo:UpdateAction; sdo:position 2; sdo:description "Where the encryption of this conversation stands, itself encrypted."@en;
+  sdo:target [ a sdo:EntryPoint; sdo:httpMethod "PUT"; sdo:urlTemplate "{pod}proxion/e2e/{person}/state-{key}.enc" ];
+  dcterms:source <https://github.com/cafeTechne/proxion-messenger/blob/a0f895fb4fc518eb45603eb2de5f8a0e334cd41c/web/e2e.js#L1138>.
+
+<urn:ujg:proxion:dm-t6> sdo:potentialAction <#dm-t6-1>.
+<#dm-t6-1> a sdo:ReadAction; sdo:position 1; sdo:description "Refused by the other pod: there is no key yet, so nothing is sent."@en;
+  sdo:target [ a sdo:EntryPoint; sdo:httpMethod "GET"; sdo:urlTemplate "{ownerPod}proxion/identity/x25519-pub.json" ];
+  dcterms:source <https://github.com/cafeTechne/proxion-messenger/blob/a0f895fb4fc518eb45603eb2de5f8a0e334cd41c/web/e2e.js#L1062>.
+
+<urn:ujg:proxion:dm-t8> sdo:potentialAction <#dm-t8-1>.
+<#dm-t8-1> a sdo:CreateAction; sdo:position 1; sdo:description "The message as plain text, put into the other person’s drop box."@en;
+  sdo:target [ a sdo:EntryPoint; sdo:httpMethod "POST"; sdo:urlTemplate "{ownerPod}proxion/dm-inbox/" ];
+  dcterms:source <https://github.com/cafeTechne/proxion-messenger/blob/a0f895fb4fc518eb45603eb2de5f8a0e334cd41c/web/podio.js#L218>.
+
+<urn:ujg:proxion:dm-t14> sdo:potentialAction <#dm-t14-1>, <#dm-t14-2>, <#dm-t14-3>, <#dm-t14-4>.
+<#dm-t14-1> a sdo:UpdateAction; sdo:position 1; sdo:description "The person goes on the list of friends and requests. JSON, not RDF."@en;
+  sdo:target [ a sdo:EntryPoint; sdo:httpMethod "PUT"; sdo:urlTemplate "{pod}proxion/friends/index.json" ];
+  dcterms:source <https://github.com/cafeTechne/proxion-messenger/blob/a0f895fb4fc518eb45603eb2de5f8a0e334cd41c/web/friendio.js#L128>.
+<#dm-t14-2> a sdo:UpdateAction; sdo:position 2; sdo:description "The request. Signed, and kept in one’s own pod."@en;
+  sdo:target [ a sdo:EntryPoint; sdo:httpMethod "PUT"; sdo:urlTemplate "{pod}proxion/friends/peers/{person}.json" ];
+  dcterms:source <https://github.com/cafeTechne/proxion-messenger/blob/a0f895fb4fc518eb45603eb2de5f8a0e334cd41c/web/friendio.js#L161>.
+<#dm-t14-3> a sdo:UpdateAction; sdo:position 3; sdo:description "The other person may read this one file."@en;
+  sdo:target [ a sdo:EntryPoint; sdo:httpMethod "PUT"; sdo:urlTemplate "{pod}proxion/friends/peers/{person}.json.acl" ];
+  dcterms:conformsTo <#AuthorizationShape>;
+  dcterms:source <https://github.com/cafeTechne/proxion-messenger/blob/a0f895fb4fc518eb45603eb2de5f8a0e334cd41c/web/friendio.js#L65>.
+<#dm-t14-4> a sdo:CreateAction; sdo:position 4; sdo:description "A copy goes into the other person’s drop box."@en;
+  sdo:target [ a sdo:EntryPoint; sdo:httpMethod "POST"; sdo:urlTemplate "{ownerPod}proxion/friend-inbox/" ];
+  dcterms:source <https://github.com/cafeTechne/proxion-messenger/blob/a0f895fb4fc518eb45603eb2de5f8a0e334cd41c/web/podio.js#L218>.
+
+<urn:ujg:proxion:dm-request> sdo:potentialAction <#dm-request-1>, <#dm-request-2>, <#dm-request-3>.
+<#dm-request-1> a sdo:ReadAction; sdo:position 1; sdo:description "The request. JSON, not RDF."@en;
+  sdo:target [ a sdo:EntryPoint; sdo:httpMethod "GET"; sdo:urlTemplate "{pod}proxion/friend-inbox/{request}" ];
+  dcterms:source <https://github.com/cafeTechne/proxion-messenger/blob/a0f895fb4fc518eb45603eb2de5f8a0e334cd41c/web/podio.js#L237>.
+<#dm-request-2> a sdo:UpdateAction; sdo:position 2; sdo:description "Remembers who asked."@en;
+  sdo:target [ a sdo:EntryPoint; sdo:httpMethod "PUT"; sdo:urlTemplate "{pod}proxion/friends/index.json" ];
+  dcterms:source <https://github.com/cafeTechne/proxion-messenger/blob/a0f895fb4fc518eb45603eb2de5f8a0e334cd41c/web/friendio.js#L128>.
+<#dm-request-3> a sdo:DeleteAction; sdo:position 3; sdo:description "The copy in the drop box is no longer needed."@en;
+  sdo:target [ a sdo:EntryPoint; sdo:httpMethod "DELETE"; sdo:urlTemplate "{pod}proxion/friend-inbox/{request}" ];
+  dcterms:source <https://github.com/cafeTechne/proxion-messenger/blob/a0f895fb4fc518eb45603eb2de5f8a0e334cd41c/web/podio.js#L275>.
+
+<urn:ujg:proxion:dm-t18> sdo:potentialAction <#dm-t18-1>, <#dm-t18-2>, <#dm-t18-3>, <#dm-t18-4>.
+<#dm-t18-1> a sdo:UpdateAction; sdo:position 1; sdo:description "The person goes on the list of friends and requests. JSON, not RDF."@en;
+  sdo:target [ a sdo:EntryPoint; sdo:httpMethod "PUT"; sdo:urlTemplate "{pod}proxion/friends/index.json" ];
+  dcterms:source <https://github.com/cafeTechne/proxion-messenger/blob/a0f895fb4fc518eb45603eb2de5f8a0e334cd41c/web/friendio.js#L128>.
+<#dm-t18-2> a sdo:UpdateAction; sdo:position 2; sdo:description "The answer. Signed, and kept in one’s own pod."@en;
+  sdo:target [ a sdo:EntryPoint; sdo:httpMethod "PUT"; sdo:urlTemplate "{pod}proxion/friends/peers/{person}.json" ];
+  dcterms:source <https://github.com/cafeTechne/proxion-messenger/blob/a0f895fb4fc518eb45603eb2de5f8a0e334cd41c/web/friendio.js#L161>.
+<#dm-t18-3> a sdo:UpdateAction; sdo:position 3; sdo:description "The other person may read this one file."@en;
+  sdo:target [ a sdo:EntryPoint; sdo:httpMethod "PUT"; sdo:urlTemplate "{pod}proxion/friends/peers/{person}.json.acl" ];
+  dcterms:conformsTo <#AuthorizationShape>;
+  dcterms:source <https://github.com/cafeTechne/proxion-messenger/blob/a0f895fb4fc518eb45603eb2de5f8a0e334cd41c/web/friendio.js#L65>.
+<#dm-t18-4> a sdo:CreateAction; sdo:position 4; sdo:description "A copy goes into the other person’s drop box."@en;
+  sdo:target [ a sdo:EntryPoint; sdo:httpMethod "POST"; sdo:urlTemplate "{ownerPod}proxion/friend-inbox/" ];
+  dcterms:source <https://github.com/cafeTechne/proxion-messenger/blob/a0f895fb4fc518eb45603eb2de5f8a0e334cd41c/web/podio.js#L218>.
+
+<urn:ujg:proxion:solidchat-dialog> sdo:potentialAction <#solidchat-dialog-1>, <#solidchat-dialog-2>.
+<#solidchat-dialog-1> a sdo:ReadAction; sdo:position 1; sdo:description "Whom one knows, as suggestions, and where one’s inbox is."@en;
+  sdo:target [ a sdo:EntryPoint; sdo:httpMethod "GET"; sdo:urlTemplate "{webid}" ];
+  dcterms:conformsTo <#ProfileShape>;
+  dcterms:source <https://github.com/cafeTechne/proxion-messenger/blob/a0f895fb4fc518eb45603eb2de5f8a0e334cd41c/web/pod.js#L1153>.
+<#solidchat-dialog-2> a sdo:ReadAction; sdo:position 2; sdo:description "Invitations to chats."@en;
+  sdo:target [ a sdo:EntryPoint; sdo:httpMethod "GET"; sdo:urlTemplate "{pod}inbox/" ];
+  dcterms:source <https://github.com/cafeTechne/proxion-messenger/blob/a0f895fb4fc518eb45603eb2de5f8a0e334cd41c/web/pod.js#L890>.
+
+<urn:ujg:proxion:solidchat-t1> sdo:potentialAction <#solidchat-t1-1>, <#solidchat-t1-2>, <#solidchat-t1-3>, <#solidchat-t1-4>.
+<#solidchat-t1-1> a sdo:UpdateAction; sdo:position 1; sdo:description "Hosting a chat starts with its access rules: the invited people may read and add to it."@en;
+  sdo:target [ a sdo:EntryPoint; sdo:httpMethod "PUT"; sdo:urlTemplate "{pod}proxion/rooms/sc-{chat}/.acl" ];
+  dcterms:conformsTo <#AuthorizationShape>;
+  dcterms:source <https://github.com/cafeTechne/proxion-messenger/blob/a0f895fb4fc518eb45603eb2de5f8a0e334cd41c/web/podroomio.js#L755>.
+<#solidchat-t1-2> a sdo:ReadAction; sdo:position 2; sdo:description "Where the invited person’s inbox is."@en;
+  sdo:target [ a sdo:EntryPoint; sdo:httpMethod "GET"; sdo:urlTemplate "{theirWebid}" ];
+  dcterms:conformsTo <#ProfileShape>;
+  dcterms:source <https://github.com/cafeTechne/proxion-messenger/blob/a0f895fb4fc518eb45603eb2de5f8a0e334cd41c/web/pod.js#L737>.
+<#solidchat-t1-3> a sdo:CreateAction; sdo:position 3; sdo:description "An invitation for the inbox that any Solid app can read. JSON-LD."@en;
+  sdo:target [ a sdo:EntryPoint; sdo:httpMethod "POST"; sdo:urlTemplate "{ownerPod}inbox/" ];
+  dcterms:source <https://github.com/cafeTechne/proxion-messenger/blob/a0f895fb4fc518eb45603eb2de5f8a0e334cd41c/web/pod.js#L854>.
+<#solidchat-t1-4> a sdo:ReadAction; sdo:position 4; sdo:description "Joining by link only reads the chat. Nothing is noted in one’s own pod; this browser remembers the chat."@en;
+  sdo:target [ a sdo:EntryPoint; sdo:httpMethod "GET"; sdo:urlTemplate "{ownerPod}proxion/rooms/sc-{chat}/{year}/{month}/{day}/chat.ttl" ];
+  dcterms:conformsTo <#MessageShape>;
+  dcterms:source <https://github.com/cafeTechne/proxion-messenger/blob/a0f895fb4fc518eb45603eb2de5f8a0e334cd41c/web/solidchat.js#L123>.
+
+<urn:ujg:proxion:solidchat-t2> sdo:potentialAction <#solidchat-t2-1>, <#solidchat-t2-2>, <#solidchat-t2-3>.
+<#solidchat-t2-1> a sdo:UpdateAction; sdo:position 1; sdo:description "Hosting a chat starts with its access rules: the invited people may read and add to it."@en;
+  sdo:target [ a sdo:EntryPoint; sdo:httpMethod "PUT"; sdo:urlTemplate "{pod}proxion/rooms/sc-{chat}/.acl" ];
+  dcterms:conformsTo <#AuthorizationShape>;
+  dcterms:source <https://github.com/cafeTechne/proxion-messenger/blob/a0f895fb4fc518eb45603eb2de5f8a0e334cd41c/web/podroomio.js#L755>.
+<#solidchat-t2-2> a sdo:ReadAction; sdo:position 2; sdo:description "Where the invited person’s inbox is."@en;
+  sdo:target [ a sdo:EntryPoint; sdo:httpMethod "GET"; sdo:urlTemplate "{theirWebid}" ];
+  dcterms:conformsTo <#ProfileShape>;
+  dcterms:source <https://github.com/cafeTechne/proxion-messenger/blob/a0f895fb4fc518eb45603eb2de5f8a0e334cd41c/web/pod.js#L737>.
+<#solidchat-t2-3> a sdo:CreateAction; sdo:position 3; sdo:description "Refused: this inbox takes nothing from others. The person has access all the same."@en;
+  sdo:target [ a sdo:EntryPoint; sdo:httpMethod "POST"; sdo:urlTemplate "{ownerPod}inbox/" ];
+  dcterms:source <https://github.com/cafeTechne/proxion-messenger/blob/a0f895fb4fc518eb45603eb2de5f8a0e334cd41c/web/pod.js#L854>.
+
+<urn:ujg:proxion:solidchat-chat> sdo:potentialAction <#solidchat-chat-1>.
+<#solidchat-chat-1> a sdo:ReadAction; sdo:position 1; sdo:description "The messages of the last days, as plain text. Read again when the pod reports a change, otherwise every 5 seconds."@en;
+  sdo:target [ a sdo:EntryPoint; sdo:httpMethod "GET"; sdo:urlTemplate "{ownerPod}proxion/rooms/sc-{chat}/{year}/{month}/{day}/chat.ttl" ];
+  dcterms:conformsTo <#MessageShape>;
+  dcterms:source <https://github.com/cafeTechne/proxion-messenger/blob/a0f895fb4fc518eb45603eb2de5f8a0e334cd41c/web/solidchat.js#L179>.
+
+<urn:ujg:proxion:solidchat-t7> sdo:potentialAction <#solidchat-t7-1>, <#solidchat-t7-2>, <#solidchat-t7-3>.
+<#solidchat-t7-1> a sdo:UpdateAction; sdo:position 1; sdo:description "Only with the first message: the chat and its title."@en;
+  sdo:target [ a sdo:EntryPoint; sdo:httpMethod "PUT"; sdo:urlTemplate "{ownerPod}proxion/rooms/sc-{chat}/index.ttl" ];
+  dcterms:conformsTo <#RoomShape>;
+  dcterms:source <https://github.com/cafeTechne/proxion-messenger/blob/a0f895fb4fc518eb45603eb2de5f8a0e334cd41c/web/podroomio.js#L503>.
+<#solidchat-t7-2> a sdo:UpdateAction; sdo:position 2; sdo:description "Only then, and only by the host: adds the chat to the pod’s public list."@en;
+  sdo:target [ a sdo:EntryPoint; sdo:httpMethod "PATCH"; sdo:urlTemplate "{pod}settings/publicTypeIndex.ttl" ];
+  dcterms:conformsTo <#TypeRegistrationShape>;
+  dcterms:source <https://github.com/cafeTechne/proxion-messenger/blob/a0f895fb4fc518eb45603eb2de5f8a0e334cd41c/web/podroomio.js#L273>.
+<#solidchat-t7-3> a sdo:UpdateAction; sdo:position 3; sdo:description "Adds the message as plain text."@en;
+  sdo:target [ a sdo:EntryPoint; sdo:httpMethod "PATCH"; sdo:urlTemplate "{ownerPod}proxion/rooms/sc-{chat}/{year}/{month}/{day}/chat.ttl" ];
+  dcterms:conformsTo <#MessageShape>;
+  dcterms:source <https://github.com/cafeTechne/proxion-messenger/blob/a0f895fb4fc518eb45603eb2de5f8a0e334cd41c/web/podroomio.js#L537>.
+
+<urn:ujg:proxion:keys-t2> sdo:potentialAction <#keys-t2-1>, <#keys-t2-2>, <#keys-t2-3>.
+<#keys-t2-1> a sdo:UpdateAction; sdo:position 1; sdo:description "Creates the folder for the backup."@en;
+  sdo:target [ a sdo:EntryPoint; sdo:httpMethod "PUT"; sdo:urlTemplate "{pod}proxion/recovery/" ];
+  dcterms:source <https://github.com/cafeTechne/proxion-messenger/blob/a0f895fb4fc518eb45603eb2de5f8a0e334cd41c/web/key-backup-pod.js#L83>.
+<#keys-t2-2> a sdo:UpdateAction; sdo:position 2; sdo:description "Only the owner may use it."@en;
+  sdo:target [ a sdo:EntryPoint; sdo:httpMethod "PUT"; sdo:urlTemplate "{pod}proxion/recovery/.acl" ];
+  dcterms:conformsTo <#AuthorizationShape>;
+  dcterms:source <https://github.com/cafeTechne/proxion-messenger/blob/a0f895fb4fc518eb45603eb2de5f8a0e334cd41c/web/key-backup-pod.js#L83>.
+<#keys-t2-3> a sdo:UpdateAction; sdo:position 3; sdo:description "The keys, encrypted with the recovery code or passphrase. “Download file” sends nothing to the pod."@en;
+  sdo:target [ a sdo:EntryPoint; sdo:httpMethod "PUT"; sdo:urlTemplate "{pod}proxion/recovery/key-backup.json" ];
+  dcterms:source <https://github.com/cafeTechne/proxion-messenger/blob/a0f895fb4fc518eb45603eb2de5f8a0e334cd41c/web/key-backup-pod.js#L102>.
+
+<urn:ujg:proxion:keys-restore> sdo:potentialAction <#keys-restore-1>.
+<#keys-restore-1> a sdo:ReadAction; sdo:position 1; sdo:description "Found at sign-in: that is why this question appears."@en;
+  sdo:target [ a sdo:EntryPoint; sdo:httpMethod "GET"; sdo:urlTemplate "{pod}proxion/recovery/key-backup.json" ];
+  dcterms:source <https://github.com/cafeTechne/proxion-messenger/blob/a0f895fb4fc518eb45603eb2de5f8a0e334cd41c/web/key-backup-pod.js#L120>.
+
+<urn:ujg:proxion:keys-t11> sdo:potentialAction <#keys-t11-1>, <#keys-t11-2>, <#keys-t11-3>, <#keys-t11-4>.
+<#keys-t11-1> a sdo:UpdateAction; sdo:position 1; sdo:description "Publishes the restored public key again."@en;
+  sdo:target [ a sdo:EntryPoint; sdo:httpMethod "PUT"; sdo:urlTemplate "{pod}proxion/identity/signer.json" ];
+  dcterms:source <https://github.com/cafeTechne/proxion-messenger/blob/a0f895fb4fc518eb45603eb2de5f8a0e334cd41c/web/podio.js#L330>.
+<#keys-t11-2> a sdo:UpdateAction; sdo:position 2; sdo:description "The same for the key others encrypt with."@en;
+  sdo:target [ a sdo:EntryPoint; sdo:httpMethod "PUT"; sdo:urlTemplate "{pod}proxion/identity/x25519-pub.json" ];
+  dcterms:source <https://github.com/cafeTechne/proxion-messenger/blob/a0f895fb4fc518eb45603eb2de5f8a0e334cd41c/web/e2e.js#L910>.
+<#keys-t11-3> a sdo:ReadAction; sdo:position 3; sdo:description "The rooms’ keys can be opened again, so old messages are readable."@en;
+  sdo:target [ a sdo:EntryPoint; sdo:httpMethod "GET"; sdo:urlTemplate "{pod}proxion/rooms/{room}/keys/{number}.json" ];
+  dcterms:source <https://github.com/cafeTechne/proxion-messenger/blob/a0f895fb4fc518eb45603eb2de5f8a0e334cd41c/web/room-e2e-keys.js#L58>.
+<#keys-t11-4> a sdo:ReadAction; sdo:position 4; sdo:description "Where the encryption of each conversation stood. The direct messages themselves are in no pod and don’t come back."@en;
+  sdo:target [ a sdo:EntryPoint; sdo:httpMethod "GET"; sdo:urlTemplate "{pod}proxion/e2e/{person}/state-{key}.enc" ];
+  dcterms:source <https://github.com/cafeTechne/proxion-messenger/blob/a0f895fb4fc518eb45603eb2de5f8a0e334cd41c/web/e2e.js#L1138>.
+
+<#ProfileShape> a sh:NodeShape; sh:name "Profile";
+  sh:property [ sh:path foaf:name; sh:order 0; sh:datatype xsd:string; sh:maxCount 1 ];
+  sh:property [ sh:path vcard:fn; sh:order 1; sh:datatype xsd:string; sh:maxCount 1 ];
+  sh:property [ sh:path pim:storage; sh:order 2; sh:nodeKind sh:IRI ];
+  sh:property [ sh:path solid:publicTypeIndex; sh:order 3; sh:nodeKind sh:IRI ];
+  sh:property [ sh:path ldp:inbox; sh:order 4; sh:nodeKind sh:IRI; sh:maxCount 1 ];
+  sh:property [ sh:path foaf:knows; sh:order 5; sh:nodeKind sh:IRI ].
+
+<#AuthorizationShape> a sh:NodeShape; sh:name "Authorization";
+  sh:targetClass acl:Authorization;
+  sh:property [ sh:path acl:accessTo; sh:order 0; sh:nodeKind sh:IRI ];
+  sh:property [ sh:path acl:default; sh:order 1; sh:nodeKind sh:IRI ];
+  sh:property [ sh:path acl:agent; sh:order 2; sh:nodeKind sh:IRI ];
+  sh:property [ sh:path acl:agentClass; sh:order 3; sh:nodeKind sh:IRI ];
+  sh:property [ sh:path acl:mode; sh:order 4; sh:nodeKind sh:IRI; sh:minCount 1 ].
+
+<#ConversationsShape> a sh:NodeShape; sh:name "Conversations";
+  sh:targetClass px:Index;
+  sh:property [ sh:path px:ids; sh:order 0; sh:datatype xsd:string; sh:description "One WebID per person."@en ];
+  sh:property [ sh:path px:updatedAt; sh:order 1; sh:datatype xsd:string; sh:minCount 1; sh:maxCount 1 ].
+
+<#RoomShape> a sh:NodeShape; sh:name "Room";
+  sh:targetClass meeting:LongChat;
+  sh:property [ sh:path dc:title; sh:order 0; sh:datatype xsd:string; sh:minCount 1; sh:maxCount 1 ];
+  sh:property [ sh:path meeting:message; sh:order 1; sh:node <#MessageShape> ];
+  sh:property [ sh:path wf:message; sh:order 2; sh:node <#MessageShape>; sh:description "The same messages again, because the SolidOS databrowser looks for this term."@en ].
+
+<#MessageShape> a sh:NodeShape; sh:name "Message";
+  sh:property [ sh:path sioc:content; sh:order 0; sh:datatype xsd:string; sh:minCount 1; sh:maxCount 1; sh:description "Encrypted text, unless encryption is off for the room."@en ];
+  sh:property [ sh:path dcterms:created; sh:order 1; sh:datatype xsd:dateTime; sh:minCount 1; sh:maxCount 1 ];
+  sh:property [ sh:path foaf:maker; sh:order 2; sh:nodeKind sh:IRI; sh:maxCount 1 ];
+  sh:property [ sh:path px:fromName; sh:order 3; sh:datatype xsd:string; sh:maxCount 1 ];
+  sh:property [ sh:path sec:proofValue; sh:order 4; sh:datatype xsd:string; sh:maxCount 1; sh:description "The sender’s signature."@en ];
+  sh:property [ sh:path sioc:has_reply; sh:order 5; sh:node <#MessageShape> ].
+
+<#MessageChangeShape> a sh:NodeShape; sh:name "MessageChange";
+  sh:targetClass px:MessageChange;
+  sh:property [ sh:path px:changePayload; sh:order 0; sh:datatype xsd:string; sh:minCount 1; sh:maxCount 1; sh:description "JSON in a text: what kind of change (edit, delete, react, unreact, vote), which message, who, when, the new content and a signature."@en ].
+
+<#PlainMessageShape> a sh:NodeShape; sh:name "PlainMessage";
+  sh:targetClass px:Message;
+  sh:property [ sh:path px:messageId; sh:order 0; sh:datatype xsd:string; sh:minCount 1; sh:maxCount 1 ];
+  sh:property [ sh:path px:threadId; sh:order 1; sh:datatype xsd:string; sh:minCount 1; sh:maxCount 1 ];
+  sh:property [ sh:path px:content; sh:order 2; sh:datatype xsd:string; sh:minCount 1; sh:maxCount 1 ];
+  sh:property [ sh:path px:contentType; sh:order 3; sh:datatype xsd:string; sh:minCount 1; sh:maxCount 1 ];
+  sh:property [ sh:path px:fromWebid; sh:order 4; sh:datatype xsd:string; sh:minCount 1; sh:maxCount 1 ];
+  sh:property [ sh:path px:fromName; sh:order 5; sh:datatype xsd:string; sh:minCount 1; sh:maxCount 1 ];
+  sh:property [ sh:path px:timestamp; sh:order 6; sh:datatype xsd:string; sh:minCount 1; sh:maxCount 1 ];
+  sh:property [ sh:path px:replyToId; sh:order 7; sh:datatype xsd:string; sh:maxCount 1 ];
+  sh:property [ sh:path px:replyToSnippet; sh:order 8; sh:datatype xsd:string; sh:maxCount 1 ];
+  sh:property [ sh:path px:forwarded; sh:order 9; sh:datatype xsd:boolean; sh:minCount 1; sh:maxCount 1 ];
+  sh:property [ sh:path px:forwardedFromName; sh:order 10; sh:datatype xsd:string; sh:maxCount 1 ];
+  sh:property [ sh:path sioc:content; sh:order 11; sh:datatype xsd:string; sh:maxCount 1 ];
+  sh:property [ sh:path dcterms:created; sh:order 12; sh:datatype xsd:dateTime; sh:maxCount 1 ];
+  sh:property [ sh:path foaf:maker; sh:order 13; sh:nodeKind sh:IRI; sh:maxCount 1 ].
+
+<#TypeRegistrationShape> a sh:NodeShape; sh:name "TypeRegistration";
+  sh:targetClass solid:TypeRegistration;
+  sh:property [ sh:path solid:forClass; sh:order 0; sh:nodeKind sh:IRI; sh:minCount 1; sh:maxCount 1 ];
+  sh:property [ sh:path solid:instanceContainer; sh:order 1; sh:nodeKind sh:IRI; sh:minCount 1; sh:maxCount 1 ].

@@ -1,0 +1,3096 @@
+{
+ "@context": [
+  "https://ujg.specs.openuji.org/ed/ns/core.context.jsonld",
+  "https://ujg.specs.openuji.org/ed/ns/graph.context.jsonld",
+  "https://ujg.specs.openuji.org/ed/ns/surface.context.jsonld",
+  "https://solid-app-gallery.mpeters.dev/journeys/ujg-ref-keys.context.jsonld"
+ ],
+ "@id": "urn:ujg:solid-memo",
+ "@type": "UJGDocument",
+ "nodes": [
+  {
+   "@id": "urn:ujg:solid-memo:web",
+   "@type": "Touchpoint",
+   "label": "Solid Memo (web)",
+   "journeyRefs": [
+    "urn:ujg:solid-memo:app-journey",
+    "urn:ujg:solid-memo:signin-journey",
+    "urn:ujg:solid-memo:connect-journey",
+    "urn:ujg:solid-memo:course-journey",
+    "urn:ujg:solid-memo:library-journey",
+    "urn:ujg:solid-memo:deck-journey",
+    "urn:ujg:solid-memo:study-journey",
+    "urn:ujg:solid-memo:statistics-journey",
+    "urn:ujg:solid-memo:settings-journey",
+    "urn:ujg:solid-memo:instances-journey",
+    "urn:ujg:solid-memo:studio-journey"
+   ]
+  },
+  {
+   "@id": "urn:ujg:solid-memo:provider",
+   "@type": "Touchpoint",
+   "label": "Pod provider",
+   "journeyRefs": [
+    "urn:ujg:solid-memo:provider-journey"
+   ]
+  },
+  {
+   "@id": "urn:ujg:solid-memo:app-open-entry",
+   "@type": "JourneyEntry",
+   "label": "Open Solid Memo",
+   "stateRef": "urn:ujg:solid-memo:app-start"
+  },
+  {
+   "@id": "urn:ujg:solid-memo:app-return-entry",
+   "@type": "JourneyEntry",
+   "label": "Open it again, still logged in",
+   "stateRef": "urn:ujg:solid-memo:app-signedin"
+  },
+  {
+   "@id": "urn:ujg:solid-memo:app-start",
+   "@type": "State",
+   "label": "“Try it right away” with “Try it without logging in”; below it “Log in with your Pod” and “No Pod yet?”"
+  },
+  {
+   "@id": "urn:ujg:solid-memo:app-empty",
+   "@type": "State",
+   "label": "Guest without decks: “You are trying Solid Memo as a guest: your study is kept in this browser only.” and a course for newcomers"
+  },
+  {
+   "@id": "urn:ujg:solid-memo:app-decks",
+   "@type": "State",
+   "label": "Guest with decks: days in a row, courses to go on with and the decks"
+  },
+  {
+   "@id": "urn:ujg:solid-memo:app-studied",
+   "@type": "State",
+   "label": "“All done for today!”: every deck says “Done for today”"
+  },
+  {
+   "@id": "urn:ujg:solid-memo:app-discard",
+   "@type": "State",
+   "label": "“Delete everything you studied as a guest? This cannot be undone.”"
+  },
+  {
+   "@id": "urn:ujg:solid-memo:app-signedin",
+   "@type": "State",
+   "label": "Logged in: the decks from the pod"
+  },
+  {
+   "@id": "urn:ujg:solid-memo:app-menu",
+   "@type": "State",
+   "label": "“Menu”: “Preferences”, “Open in your Pod”, “Switch instance”, “Log out”"
+  },
+  {
+   "@id": "urn:ujg:solid-memo:app-deckmenu",
+   "@type": "State",
+   "label": "Menu of a deck: “Preferences”, “Open in Studio”, “Pause”, “Rename”, “Delete deck”"
+  },
+  {
+   "@id": "urn:ujg:solid-memo:app-offline",
+   "@type": "State",
+   "label": "Logged in without a connection: a page that is already open goes on showing the decks"
+  },
+  {
+   "@id": "urn:ujg:solid-memo:app-loggedout",
+   "@type": "State",
+   "label": "Logged out: the start page again"
+  },
+  {
+   "@id": "urn:ujg:solid-memo:app-signin-flow",
+   "@type": "CompositeState",
+   "label": "Log in with a pod",
+   "subjourneyRefs": [
+    "urn:ujg:solid-memo:signin-journey"
+   ]
+  },
+  {
+   "@id": "urn:ujg:solid-memo:app-course-flow",
+   "@type": "CompositeState",
+   "label": "Take a course",
+   "subjourneyRefs": [
+    "urn:ujg:solid-memo:course-journey"
+   ]
+  },
+  {
+   "@id": "urn:ujg:solid-memo:app-library-flow",
+   "@type": "CompositeState",
+   "label": "Deck library",
+   "subjourneyRefs": [
+    "urn:ujg:solid-memo:library-journey"
+   ]
+  },
+  {
+   "@id": "urn:ujg:solid-memo:app-deck-flow",
+   "@type": "CompositeState",
+   "label": "Own decks and cards",
+   "subjourneyRefs": [
+    "urn:ujg:solid-memo:deck-journey"
+   ]
+  },
+  {
+   "@id": "urn:ujg:solid-memo:app-study-flow",
+   "@type": "CompositeState",
+   "label": "Study",
+   "subjourneyRefs": [
+    "urn:ujg:solid-memo:study-journey"
+   ]
+  },
+  {
+   "@id": "urn:ujg:solid-memo:app-statistics-flow",
+   "@type": "CompositeState",
+   "label": "Statistics",
+   "subjourneyRefs": [
+    "urn:ujg:solid-memo:statistics-journey"
+   ]
+  },
+  {
+   "@id": "urn:ujg:solid-memo:app-settings-flow",
+   "@type": "CompositeState",
+   "label": "Preferences",
+   "subjourneyRefs": [
+    "urn:ujg:solid-memo:settings-journey"
+   ]
+  },
+  {
+   "@id": "urn:ujg:solid-memo:app-instances-flow",
+   "@type": "CompositeState",
+   "label": "Instances",
+   "subjourneyRefs": [
+    "urn:ujg:solid-memo:instances-journey"
+   ]
+  },
+  {
+   "@id": "urn:ujg:solid-memo:app-studio-flow",
+   "@type": "CompositeState",
+   "label": "Solid Memo Studio",
+   "subjourneyRefs": [
+    "urn:ujg:solid-memo:studio-journey"
+   ]
+  },
+  {
+   "@id": "urn:ujg:solid-memo:app-closed-exit",
+   "@type": "JourneyExit",
+   "label": "Browser tab closed"
+  },
+  {
+   "@id": "urn:ujg:solid-memo:app-t1",
+   "@type": "Transition",
+   "label": "“Try it without logging in”",
+   "from": "urn:ujg:solid-memo:app-start",
+   "to": "urn:ujg:solid-memo:app-empty",
+   "tags": [
+    "primary"
+   ]
+  },
+  {
+   "@id": "urn:ujg:solid-memo:app-t2",
+   "@type": "Transition",
+   "label": "Pick a provider or enter a WebID",
+   "from": "urn:ujg:solid-memo:app-start",
+   "to": "urn:ujg:solid-memo:app-signin-flow"
+  },
+  {
+   "@id": "urn:ujg:solid-memo:app-t3",
+   "@type": "Transition",
+   "label": "“Start the course”",
+   "from": "urn:ujg:solid-memo:app-empty",
+   "to": "urn:ujg:solid-memo:app-course-flow",
+   "tags": [
+    "primary"
+   ]
+  },
+  {
+   "@id": "urn:ujg:solid-memo:app-t4",
+   "@type": "Transition",
+   "label": "“Deck library”",
+   "from": "urn:ujg:solid-memo:app-empty",
+   "to": "urn:ujg:solid-memo:app-library-flow"
+  },
+  {
+   "@id": "urn:ujg:solid-memo:app-t5",
+   "@type": "Transition",
+   "label": "“Add deck” → “Create deck”",
+   "from": "urn:ujg:solid-memo:app-empty",
+   "to": "urn:ujg:solid-memo:app-deck-flow"
+  },
+  {
+   "@id": "urn:ujg:solid-memo:app-t6",
+   "@type": "Transition",
+   "label": "“Decks” (guest)",
+   "from": "urn:ujg:solid-memo:app-course-flow",
+   "to": "urn:ujg:solid-memo:app-decks",
+   "tags": [
+    "back"
+   ]
+  },
+  {
+   "@id": "urn:ujg:solid-memo:app-t7",
+   "@type": "Transition",
+   "label": "“Decks” (logged in)",
+   "from": "urn:ujg:solid-memo:app-course-flow",
+   "to": "urn:ujg:solid-memo:app-signedin",
+   "tags": [
+    "back"
+   ]
+  },
+  {
+   "@id": "urn:ujg:solid-memo:app-t8",
+   "@type": "Transition",
+   "label": "Deck added (guest)",
+   "from": "urn:ujg:solid-memo:app-library-flow",
+   "to": "urn:ujg:solid-memo:app-decks",
+   "tags": [
+    "outcome"
+   ]
+  },
+  {
+   "@id": "urn:ujg:solid-memo:app-t9",
+   "@type": "Transition",
+   "label": "Deck added (logged in)",
+   "from": "urn:ujg:solid-memo:app-library-flow",
+   "to": "urn:ujg:solid-memo:app-signedin",
+   "tags": [
+    "outcome"
+   ]
+  },
+  {
+   "@id": "urn:ujg:solid-memo:app-t10",
+   "@type": "Transition",
+   "label": "“Study”",
+   "from": "urn:ujg:solid-memo:app-decks",
+   "to": "urn:ujg:solid-memo:app-study-flow",
+   "tags": [
+    "primary"
+   ]
+  },
+  {
+   "@id": "urn:ujg:solid-memo:app-t11",
+   "@type": "Transition",
+   "label": "“End session” (guest)",
+   "from": "urn:ujg:solid-memo:app-study-flow",
+   "to": "urn:ujg:solid-memo:app-studied",
+   "tags": [
+    "outcome"
+   ]
+  },
+  {
+   "@id": "urn:ujg:solid-memo:app-t12",
+   "@type": "Transition",
+   "label": "“End session” (logged in)",
+   "from": "urn:ujg:solid-memo:app-study-flow",
+   "to": "urn:ujg:solid-memo:app-signedin",
+   "tags": [
+    "outcome"
+   ]
+  },
+  {
+   "@id": "urn:ujg:solid-memo:app-t13",
+   "@type": "Transition",
+   "label": "“Deck library”",
+   "from": "urn:ujg:solid-memo:app-decks",
+   "to": "urn:ujg:solid-memo:app-library-flow"
+  },
+  {
+   "@id": "urn:ujg:solid-memo:app-t14",
+   "@type": "Transition",
+   "label": "“Keep my study: log in”",
+   "from": "urn:ujg:solid-memo:app-studied",
+   "to": "urn:ujg:solid-memo:app-signin-flow",
+   "tags": [
+    "primary"
+   ]
+  },
+  {
+   "@id": "urn:ujg:solid-memo:app-t15",
+   "@type": "Transition",
+   "label": "“Statistics”",
+   "from": "urn:ujg:solid-memo:app-studied",
+   "to": "urn:ujg:solid-memo:app-statistics-flow"
+  },
+  {
+   "@id": "urn:ujg:solid-memo:app-t16",
+   "@type": "Transition",
+   "label": "Close the page; the study stays in this browser",
+   "from": "urn:ujg:solid-memo:app-studied",
+   "to": "urn:ujg:solid-memo:app-closed-exit"
+  },
+  {
+   "@id": "urn:ujg:solid-memo:app-t17",
+   "@type": "Transition",
+   "label": "“Menu” → “Discard”",
+   "from": "urn:ujg:solid-memo:app-decks",
+   "to": "urn:ujg:solid-memo:app-discard"
+  },
+  {
+   "@id": "urn:ujg:solid-memo:app-t18",
+   "@type": "Transition",
+   "label": "“Delete it”",
+   "from": "urn:ujg:solid-memo:app-discard",
+   "to": "urn:ujg:solid-memo:app-start",
+   "tags": [
+    "delete"
+   ]
+  },
+  {
+   "@id": "urn:ujg:solid-memo:app-t19",
+   "@type": "Transition",
+   "label": "“Cancel”",
+   "from": "urn:ujg:solid-memo:app-discard",
+   "to": "urn:ujg:solid-memo:app-decks",
+   "tags": [
+    "cancel"
+   ]
+  },
+  {
+   "@id": "urn:ujg:solid-memo:app-t20",
+   "@type": "Transition",
+   "label": "Logged in and set up",
+   "from": "urn:ujg:solid-memo:app-signin-flow",
+   "to": "urn:ujg:solid-memo:app-signedin",
+   "tags": [
+    "outcome"
+   ]
+  },
+  {
+   "@id": "urn:ujg:solid-memo:app-t21",
+   "@type": "Transition",
+   "label": "“Back to my study”",
+   "from": "urn:ujg:solid-memo:app-signin-flow",
+   "to": "urn:ujg:solid-memo:app-decks",
+   "tags": [
+    "cancel"
+   ]
+  },
+  {
+   "@id": "urn:ujg:solid-memo:app-t22",
+   "@type": "Transition",
+   "label": "“Study”",
+   "from": "urn:ujg:solid-memo:app-signedin",
+   "to": "urn:ujg:solid-memo:app-study-flow",
+   "tags": [
+    "primary"
+   ]
+  },
+  {
+   "@id": "urn:ujg:solid-memo:app-t23",
+   "@type": "Transition",
+   "label": "“Continue” a course",
+   "from": "urn:ujg:solid-memo:app-signedin",
+   "to": "urn:ujg:solid-memo:app-course-flow"
+  },
+  {
+   "@id": "urn:ujg:solid-memo:app-t24",
+   "@type": "Transition",
+   "label": "“Deck library”, or “Add deck” → “Add from a link”",
+   "from": "urn:ujg:solid-memo:app-signedin",
+   "to": "urn:ujg:solid-memo:app-library-flow"
+  },
+  {
+   "@id": "urn:ujg:solid-memo:app-t25",
+   "@type": "Transition",
+   "label": "Click a deck, or “Add deck” → “Create deck”",
+   "from": "urn:ujg:solid-memo:app-signedin",
+   "to": "urn:ujg:solid-memo:app-deck-flow"
+  },
+  {
+   "@id": "urn:ujg:solid-memo:app-t26",
+   "@type": "Transition",
+   "label": "“Decks”",
+   "from": "urn:ujg:solid-memo:app-deck-flow",
+   "to": "urn:ujg:solid-memo:app-signedin",
+   "tags": [
+    "back"
+   ]
+  },
+  {
+   "@id": "urn:ujg:solid-memo:app-t27",
+   "@type": "Transition",
+   "label": "“Study”",
+   "from": "urn:ujg:solid-memo:app-deck-flow",
+   "to": "urn:ujg:solid-memo:app-study-flow"
+  },
+  {
+   "@id": "urn:ujg:solid-memo:app-t28",
+   "@type": "Transition",
+   "label": "⋮ on a deck",
+   "from": "urn:ujg:solid-memo:app-signedin",
+   "to": "urn:ujg:solid-memo:app-deckmenu"
+  },
+  {
+   "@id": "urn:ujg:solid-memo:app-t29",
+   "@type": "Transition",
+   "label": "“Pause” or “Preferences”",
+   "from": "urn:ujg:solid-memo:app-deckmenu",
+   "to": "urn:ujg:solid-memo:app-deck-flow"
+  },
+  {
+   "@id": "urn:ujg:solid-memo:app-t30",
+   "@type": "Transition",
+   "label": "“Rename”, “Move up”, “Move down”, group or “Delete deck”",
+   "from": "urn:ujg:solid-memo:app-deckmenu",
+   "to": "urn:ujg:solid-memo:app-signedin",
+   "tags": [
+    "pod-write"
+   ]
+  },
+  {
+   "@id": "urn:ujg:solid-memo:app-t31",
+   "@type": "Transition",
+   "label": "“Statistics”",
+   "from": "urn:ujg:solid-memo:app-signedin",
+   "to": "urn:ujg:solid-memo:app-statistics-flow"
+  },
+  {
+   "@id": "urn:ujg:solid-memo:app-t32",
+   "@type": "Transition",
+   "label": "“Decks”",
+   "from": "urn:ujg:solid-memo:app-statistics-flow",
+   "to": "urn:ujg:solid-memo:app-signedin",
+   "tags": [
+    "back"
+   ]
+  },
+  {
+   "@id": "urn:ujg:solid-memo:app-t33",
+   "@type": "Transition",
+   "label": "“Studio”",
+   "from": "urn:ujg:solid-memo:app-signedin",
+   "to": "urn:ujg:solid-memo:app-studio-flow"
+  },
+  {
+   "@id": "urn:ujg:solid-memo:app-t34",
+   "@type": "Transition",
+   "label": "“Back to Solid Memo”",
+   "from": "urn:ujg:solid-memo:app-studio-flow",
+   "to": "urn:ujg:solid-memo:app-signedin",
+   "tags": [
+    "back"
+   ]
+  },
+  {
+   "@id": "urn:ujg:solid-memo:app-t35",
+   "@type": "Transition",
+   "label": "“Menu”",
+   "from": "urn:ujg:solid-memo:app-signedin",
+   "to": "urn:ujg:solid-memo:app-menu"
+  },
+  {
+   "@id": "urn:ujg:solid-memo:app-t36",
+   "@type": "Transition",
+   "label": "“Preferences”",
+   "from": "urn:ujg:solid-memo:app-menu",
+   "to": "urn:ujg:solid-memo:app-settings-flow"
+  },
+  {
+   "@id": "urn:ujg:solid-memo:app-t37",
+   "@type": "Transition",
+   "label": "“Save” or “Decks”",
+   "from": "urn:ujg:solid-memo:app-settings-flow",
+   "to": "urn:ujg:solid-memo:app-signedin",
+   "tags": [
+    "back"
+   ]
+  },
+  {
+   "@id": "urn:ujg:solid-memo:app-t38",
+   "@type": "Transition",
+   "label": "“Switch instance”",
+   "from": "urn:ujg:solid-memo:app-menu",
+   "to": "urn:ujg:solid-memo:app-instances-flow"
+  },
+  {
+   "@id": "urn:ujg:solid-memo:app-t39",
+   "@type": "Transition",
+   "label": "Instance chosen",
+   "from": "urn:ujg:solid-memo:app-instances-flow",
+   "to": "urn:ujg:solid-memo:app-signedin"
+  },
+  {
+   "@id": "urn:ujg:solid-memo:app-t40",
+   "@type": "Transition",
+   "label": "“Log out”",
+   "from": "urn:ujg:solid-memo:app-menu",
+   "to": "urn:ujg:solid-memo:app-loggedout"
+  },
+  {
+   "@id": "urn:ujg:solid-memo:app-t41",
+   "@type": "Transition",
+   "label": "Log in again",
+   "from": "urn:ujg:solid-memo:app-loggedout",
+   "to": "urn:ujg:solid-memo:app-signin-flow"
+  },
+  {
+   "@id": "urn:ujg:solid-memo:app-t42",
+   "@type": "Transition",
+   "label": "Close the page",
+   "from": "urn:ujg:solid-memo:app-loggedout",
+   "to": "urn:ujg:solid-memo:app-closed-exit"
+  },
+  {
+   "@id": "urn:ujg:solid-memo:app-t43",
+   "@type": "Transition",
+   "label": "The connection is lost",
+   "from": "urn:ujg:solid-memo:app-signedin",
+   "to": "urn:ujg:solid-memo:app-offline"
+  },
+  {
+   "@id": "urn:ujg:solid-memo:app-t44",
+   "@type": "Transition",
+   "label": "Back online: open the page again",
+   "from": "urn:ujg:solid-memo:app-offline",
+   "to": "urn:ujg:solid-memo:app-signedin"
+  },
+  {
+   "@id": "urn:ujg:solid-memo:app-t45",
+   "@type": "Transition",
+   "label": "Close the page",
+   "from": "urn:ujg:solid-memo:app-signedin",
+   "to": "urn:ujg:solid-memo:app-closed-exit"
+  },
+  {
+   "@id": "urn:ujg:solid-memo:app-journey",
+   "@type": "Journey",
+   "label": "Solid Memo (start and decks)",
+   "defaultEntryRef": "urn:ujg:solid-memo:app-open-entry",
+   "entryRefs": [
+    "urn:ujg:solid-memo:app-open-entry",
+    "urn:ujg:solid-memo:app-return-entry"
+   ],
+   "stateRefs": [
+    "urn:ujg:solid-memo:app-start",
+    "urn:ujg:solid-memo:app-empty",
+    "urn:ujg:solid-memo:app-decks",
+    "urn:ujg:solid-memo:app-studied",
+    "urn:ujg:solid-memo:app-discard",
+    "urn:ujg:solid-memo:app-signedin",
+    "urn:ujg:solid-memo:app-menu",
+    "urn:ujg:solid-memo:app-deckmenu",
+    "urn:ujg:solid-memo:app-offline",
+    "urn:ujg:solid-memo:app-loggedout",
+    "urn:ujg:solid-memo:app-signin-flow",
+    "urn:ujg:solid-memo:app-course-flow",
+    "urn:ujg:solid-memo:app-library-flow",
+    "urn:ujg:solid-memo:app-deck-flow",
+    "urn:ujg:solid-memo:app-study-flow",
+    "urn:ujg:solid-memo:app-statistics-flow",
+    "urn:ujg:solid-memo:app-settings-flow",
+    "urn:ujg:solid-memo:app-instances-flow",
+    "urn:ujg:solid-memo:app-studio-flow"
+   ],
+   "transitionRefs": [
+    "urn:ujg:solid-memo:app-t1",
+    "urn:ujg:solid-memo:app-t2",
+    "urn:ujg:solid-memo:app-t3",
+    "urn:ujg:solid-memo:app-t4",
+    "urn:ujg:solid-memo:app-t5",
+    "urn:ujg:solid-memo:app-t6",
+    "urn:ujg:solid-memo:app-t7",
+    "urn:ujg:solid-memo:app-t8",
+    "urn:ujg:solid-memo:app-t9",
+    "urn:ujg:solid-memo:app-t10",
+    "urn:ujg:solid-memo:app-t11",
+    "urn:ujg:solid-memo:app-t12",
+    "urn:ujg:solid-memo:app-t13",
+    "urn:ujg:solid-memo:app-t14",
+    "urn:ujg:solid-memo:app-t15",
+    "urn:ujg:solid-memo:app-t16",
+    "urn:ujg:solid-memo:app-t17",
+    "urn:ujg:solid-memo:app-t18",
+    "urn:ujg:solid-memo:app-t19",
+    "urn:ujg:solid-memo:app-t20",
+    "urn:ujg:solid-memo:app-t21",
+    "urn:ujg:solid-memo:app-t22",
+    "urn:ujg:solid-memo:app-t23",
+    "urn:ujg:solid-memo:app-t24",
+    "urn:ujg:solid-memo:app-t25",
+    "urn:ujg:solid-memo:app-t26",
+    "urn:ujg:solid-memo:app-t27",
+    "urn:ujg:solid-memo:app-t28",
+    "urn:ujg:solid-memo:app-t29",
+    "urn:ujg:solid-memo:app-t30",
+    "urn:ujg:solid-memo:app-t31",
+    "urn:ujg:solid-memo:app-t32",
+    "urn:ujg:solid-memo:app-t33",
+    "urn:ujg:solid-memo:app-t34",
+    "urn:ujg:solid-memo:app-t35",
+    "urn:ujg:solid-memo:app-t36",
+    "urn:ujg:solid-memo:app-t37",
+    "urn:ujg:solid-memo:app-t38",
+    "urn:ujg:solid-memo:app-t39",
+    "urn:ujg:solid-memo:app-t40",
+    "urn:ujg:solid-memo:app-t41",
+    "urn:ujg:solid-memo:app-t42",
+    "urn:ujg:solid-memo:app-t43",
+    "urn:ujg:solid-memo:app-t44",
+    "urn:ujg:solid-memo:app-t45"
+   ],
+   "exitRefs": [
+    "urn:ujg:solid-memo:app-closed-exit"
+   ]
+  },
+  {
+   "@id": "urn:ujg:solid-memo:signin-start-entry",
+   "@type": "JourneyEntry",
+   "label": "“Log in with your Pod” on the start page",
+   "stateRef": "urn:ujg:solid-memo:signin-form"
+  },
+  {
+   "@id": "urn:ujg:solid-memo:signin-keep-entry",
+   "@type": "JourneyEntry",
+   "label": "“Keep my study: log in”",
+   "stateRef": "urn:ujg:solid-memo:signin-form"
+  },
+  {
+   "@id": "urn:ujg:solid-memo:signin-form",
+   "@type": "State",
+   "label": "“Log in with your Pod”: solidcommunity.net, Inrupt PodSpaces, or “Or use your WebID”"
+  },
+  {
+   "@id": "urn:ujg:solid-memo:signin-invalid",
+   "@type": "State",
+   "label": "“That is not a valid URL. A WebID looks like https://you.example/profile/card#me.”",
+   "tags": [
+    "error"
+   ]
+  },
+  {
+   "@id": "urn:ujg:solid-memo:signin-error",
+   "@type": "State",
+   "label": "The WebID can't be read: “Something went wrong. Try again, or reload the page. Details: …” with the raw answer of the server",
+   "tags": [
+    "error"
+   ]
+  },
+  {
+   "@id": "urn:ujg:solid-memo:signin-provider-flow",
+   "@type": "CompositeState",
+   "label": "Log in at the pod provider",
+   "subjourneyRefs": [
+    "urn:ujg:solid-memo:provider-journey"
+   ]
+  },
+  {
+   "@id": "urn:ujg:solid-memo:signin-connect-flow",
+   "@type": "CompositeState",
+   "label": "Connect the pod",
+   "subjourneyRefs": [
+    "urn:ujg:solid-memo:connect-journey"
+   ]
+  },
+  {
+   "@id": "urn:ujg:solid-memo:signin-done-exit",
+   "@type": "JourneyExit",
+   "label": "Logged in and set up"
+  },
+  {
+   "@id": "urn:ujg:solid-memo:signin-back-exit",
+   "@type": "JourneyExit",
+   "label": "Back to the study as a guest"
+  },
+  {
+   "@id": "urn:ujg:solid-memo:signin-t1",
+   "@type": "Transition",
+   "label": "Enter the WebID and “Log in with Solid”, or pick a provider",
+   "from": "urn:ujg:solid-memo:signin-form",
+   "to": "urn:ujg:solid-memo:signin-provider-flow",
+   "tags": [
+    "primary"
+   ]
+  },
+  {
+   "@id": "urn:ujg:solid-memo:signin-t2",
+   "@type": "Transition",
+   "label": "The text is no address",
+   "from": "urn:ujg:solid-memo:signin-form",
+   "to": "urn:ujg:solid-memo:signin-invalid",
+   "tags": [
+    "error"
+   ]
+  },
+  {
+   "@id": "urn:ujg:solid-memo:signin-t3",
+   "@type": "Transition",
+   "label": "Correct the WebID",
+   "from": "urn:ujg:solid-memo:signin-invalid",
+   "to": "urn:ujg:solid-memo:signin-provider-flow"
+  },
+  {
+   "@id": "urn:ujg:solid-memo:signin-t4",
+   "@type": "Transition",
+   "label": "Nobody is found at the address",
+   "from": "urn:ujg:solid-memo:signin-form",
+   "to": "urn:ujg:solid-memo:signin-error",
+   "tags": [
+    "error"
+   ]
+  },
+  {
+   "@id": "urn:ujg:solid-memo:signin-t5",
+   "@type": "Transition",
+   "label": "Correct the WebID",
+   "from": "urn:ujg:solid-memo:signin-error",
+   "to": "urn:ujg:solid-memo:signin-provider-flow"
+  },
+  {
+   "@id": "urn:ujg:solid-memo:signin-t6",
+   "@type": "Transition",
+   "label": "“Back to my study”",
+   "from": "urn:ujg:solid-memo:signin-form",
+   "to": "urn:ujg:solid-memo:signin-back-exit",
+   "tags": [
+    "cancel"
+   ]
+  },
+  {
+   "@id": "urn:ujg:solid-memo:signin-t7",
+   "@type": "Transition",
+   "label": "Access allowed",
+   "from": "urn:ujg:solid-memo:signin-provider-flow",
+   "to": "urn:ujg:solid-memo:signin-connect-flow",
+   "tags": [
+    "outcome"
+   ]
+  },
+  {
+   "@id": "urn:ujg:solid-memo:signin-t8",
+   "@type": "Transition",
+   "label": "Login cancelled at the provider",
+   "from": "urn:ujg:solid-memo:signin-provider-flow",
+   "to": "urn:ujg:solid-memo:signin-form",
+   "tags": [
+    "cancel"
+   ]
+  },
+  {
+   "@id": "urn:ujg:solid-memo:signin-t9",
+   "@type": "Transition",
+   "label": "Set up",
+   "from": "urn:ujg:solid-memo:signin-connect-flow",
+   "to": "urn:ujg:solid-memo:signin-done-exit",
+   "tags": [
+    "outcome"
+   ]
+  },
+  {
+   "@id": "urn:ujg:solid-memo:signin-journey",
+   "@type": "Journey",
+   "label": "Log in with a pod",
+   "defaultEntryRef": "urn:ujg:solid-memo:signin-start-entry",
+   "entryRefs": [
+    "urn:ujg:solid-memo:signin-start-entry",
+    "urn:ujg:solid-memo:signin-keep-entry"
+   ],
+   "stateRefs": [
+    "urn:ujg:solid-memo:signin-form",
+    "urn:ujg:solid-memo:signin-invalid",
+    "urn:ujg:solid-memo:signin-error",
+    "urn:ujg:solid-memo:signin-provider-flow",
+    "urn:ujg:solid-memo:signin-connect-flow"
+   ],
+   "transitionRefs": [
+    "urn:ujg:solid-memo:signin-t1",
+    "urn:ujg:solid-memo:signin-t2",
+    "urn:ujg:solid-memo:signin-t3",
+    "urn:ujg:solid-memo:signin-t4",
+    "urn:ujg:solid-memo:signin-t5",
+    "urn:ujg:solid-memo:signin-t6",
+    "urn:ujg:solid-memo:signin-t7",
+    "urn:ujg:solid-memo:signin-t8",
+    "urn:ujg:solid-memo:signin-t9"
+   ],
+   "exitRefs": [
+    "urn:ujg:solid-memo:signin-done-exit",
+    "urn:ujg:solid-memo:signin-back-exit"
+   ]
+  },
+  {
+   "@id": "urn:ujg:solid-memo:provider-open-entry",
+   "@type": "JourneyEntry",
+   "label": "Sent to the provider's page",
+   "stateRef": "urn:ujg:solid-memo:provider-login"
+  },
+  {
+   "@id": "urn:ujg:solid-memo:provider-login",
+   "@type": "State",
+   "label": "Login page of the provider (here a Community Solid Server)"
+  },
+  {
+   "@id": "urn:ujg:solid-memo:provider-consent",
+   "@type": "State",
+   "label": "“An application is requesting access”: Solid Memo and its clientid.jsonld address"
+  },
+  {
+   "@id": "urn:ujg:solid-memo:provider-allowed-exit",
+   "@type": "JourneyExit",
+   "label": "Access allowed"
+  },
+  {
+   "@id": "urn:ujg:solid-memo:provider-cancel-exit",
+   "@type": "JourneyExit",
+   "label": "Cancelled"
+  },
+  {
+   "@id": "urn:ujg:solid-memo:provider-t1",
+   "@type": "Transition",
+   "label": "“Log in”",
+   "from": "urn:ujg:solid-memo:provider-login",
+   "to": "urn:ujg:solid-memo:provider-consent",
+   "tags": [
+    "primary"
+   ]
+  },
+  {
+   "@id": "urn:ujg:solid-memo:provider-t2",
+   "@type": "Transition",
+   "label": "“Cancel”",
+   "from": "urn:ujg:solid-memo:provider-login",
+   "to": "urn:ujg:solid-memo:provider-cancel-exit",
+   "tags": [
+    "cancel"
+   ]
+  },
+  {
+   "@id": "urn:ujg:solid-memo:provider-t3",
+   "@type": "Transition",
+   "label": "“Authorize”",
+   "from": "urn:ujg:solid-memo:provider-consent",
+   "to": "urn:ujg:solid-memo:provider-allowed-exit",
+   "tags": [
+    "primary",
+    "outcome"
+   ]
+  },
+  {
+   "@id": "urn:ujg:solid-memo:provider-t4",
+   "@type": "Transition",
+   "label": "“Cancel”",
+   "from": "urn:ujg:solid-memo:provider-consent",
+   "to": "urn:ujg:solid-memo:provider-cancel-exit",
+   "tags": [
+    "cancel"
+   ]
+  },
+  {
+   "@id": "urn:ujg:solid-memo:provider-journey",
+   "@type": "Journey",
+   "label": "Log in at the pod provider",
+   "defaultEntryRef": "urn:ujg:solid-memo:provider-open-entry",
+   "entryRefs": [
+    "urn:ujg:solid-memo:provider-open-entry"
+   ],
+   "stateRefs": [
+    "urn:ujg:solid-memo:provider-login",
+    "urn:ujg:solid-memo:provider-consent"
+   ],
+   "transitionRefs": [
+    "urn:ujg:solid-memo:provider-t1",
+    "urn:ujg:solid-memo:provider-t2",
+    "urn:ujg:solid-memo:provider-t3",
+    "urn:ujg:solid-memo:provider-t4"
+   ],
+   "exitRefs": [
+    "urn:ujg:solid-memo:provider-allowed-exit",
+    "urn:ujg:solid-memo:provider-cancel-exit"
+   ]
+  },
+  {
+   "@id": "urn:ujg:solid-memo:connect-back-entry",
+   "@type": "JourneyEntry",
+   "label": "Back from the provider",
+   "stateRef": "urn:ujg:solid-memo:connect-connected"
+  },
+  {
+   "@id": "urn:ujg:solid-memo:connect-connected",
+   "@type": "State",
+   "label": "“Your Pod is connected.” with WebID, pod and identity provider"
+  },
+  {
+   "@id": "urn:ujg:solid-memo:connect-first",
+   "@type": "State",
+   "label": "First time: “New Solid Memo instance” with name, folder in the pod and the type index to register it in"
+  },
+  {
+   "@id": "urn:ujg:solid-memo:connect-created",
+   "@type": "State",
+   "label": "The new instance is open, without decks"
+  },
+  {
+   "@id": "urn:ujg:solid-memo:connect-offer",
+   "@type": "State",
+   "label": "“You studied as a guest in this browser.”: “Move it into my Pod”, “Discard it” or “Not now”"
+  },
+  {
+   "@id": "urn:ujg:solid-memo:connect-form",
+   "@type": "State",
+   "label": "“Move your study into your Pod”: folder and type index; the copy is checked before anything is removed from the browser"
+  },
+  {
+   "@id": "urn:ujg:solid-memo:connect-moved",
+   "@type": "State",
+   "label": "“Your study is in your Pod now.” Decks, answers and progress are there, and the browser no longer keeps them"
+  },
+  {
+   "@id": "urn:ujg:solid-memo:connect-merge",
+   "@type": "State",
+   "label": "The pod already has an instance: choose the instance and the decks to add"
+  },
+  {
+   "@id": "urn:ujg:solid-memo:connect-merged",
+   "@type": "State",
+   "label": "“Your study is in … now.”: the guest's decks stand beside the ones that were there"
+  },
+  {
+   "@id": "urn:ujg:solid-memo:connect-done-exit",
+   "@type": "JourneyExit",
+   "label": "Set up"
+  },
+  {
+   "@id": "urn:ujg:solid-memo:connect-t1",
+   "@type": "Transition",
+   "label": "“Continue”, nothing in the pod yet",
+   "from": "urn:ujg:solid-memo:connect-connected",
+   "to": "urn:ujg:solid-memo:connect-first",
+   "tags": [
+    "primary"
+   ]
+  },
+  {
+   "@id": "urn:ujg:solid-memo:connect-t2",
+   "@type": "Transition",
+   "label": "“Create instance”",
+   "from": "urn:ujg:solid-memo:connect-first",
+   "to": "urn:ujg:solid-memo:connect-created",
+   "tags": [
+    "primary",
+    "pod-write"
+   ]
+  },
+  {
+   "@id": "urn:ujg:solid-memo:connect-t3",
+   "@type": "Transition",
+   "label": "Go on",
+   "from": "urn:ujg:solid-memo:connect-created",
+   "to": "urn:ujg:solid-memo:connect-done-exit",
+   "tags": [
+    "outcome"
+   ]
+  },
+  {
+   "@id": "urn:ujg:solid-memo:connect-t4",
+   "@type": "Transition",
+   "label": "“Continue”, an instance exists and there is no guest study",
+   "from": "urn:ujg:solid-memo:connect-connected",
+   "to": "urn:ujg:solid-memo:connect-done-exit"
+  },
+  {
+   "@id": "urn:ujg:solid-memo:connect-t5",
+   "@type": "Transition",
+   "label": "“Continue”, there is a guest study in this browser",
+   "from": "urn:ujg:solid-memo:connect-connected",
+   "to": "urn:ujg:solid-memo:connect-offer"
+  },
+  {
+   "@id": "urn:ujg:solid-memo:connect-t6",
+   "@type": "Transition",
+   "label": "“Move it into my Pod”, no instance in the pod yet",
+   "from": "urn:ujg:solid-memo:connect-offer",
+   "to": "urn:ujg:solid-memo:connect-form",
+   "tags": [
+    "primary"
+   ]
+  },
+  {
+   "@id": "urn:ujg:solid-memo:connect-t7",
+   "@type": "Transition",
+   "label": "“Move it into my Pod”, an instance exists",
+   "from": "urn:ujg:solid-memo:connect-offer",
+   "to": "urn:ujg:solid-memo:connect-merge"
+  },
+  {
+   "@id": "urn:ujg:solid-memo:connect-t8",
+   "@type": "Transition",
+   "label": "“Not now”: the study stays in the browser",
+   "from": "urn:ujg:solid-memo:connect-offer",
+   "to": "urn:ujg:solid-memo:connect-done-exit",
+   "tags": [
+    "cancel"
+   ]
+  },
+  {
+   "@id": "urn:ujg:solid-memo:connect-t9",
+   "@type": "Transition",
+   "label": "“Discard it” and “Delete it”",
+   "from": "urn:ujg:solid-memo:connect-offer",
+   "to": "urn:ujg:solid-memo:connect-done-exit",
+   "tags": [
+    "delete"
+   ]
+  },
+  {
+   "@id": "urn:ujg:solid-memo:connect-t10",
+   "@type": "Transition",
+   "label": "“Move it”",
+   "from": "urn:ujg:solid-memo:connect-form",
+   "to": "urn:ujg:solid-memo:connect-moved",
+   "tags": [
+    "primary",
+    "pod-write"
+   ]
+  },
+  {
+   "@id": "urn:ujg:solid-memo:connect-t11",
+   "@type": "Transition",
+   "label": "“Back”",
+   "from": "urn:ujg:solid-memo:connect-form",
+   "to": "urn:ujg:solid-memo:connect-offer",
+   "tags": [
+    "back"
+   ]
+  },
+  {
+   "@id": "urn:ujg:solid-memo:connect-t12",
+   "@type": "Transition",
+   "label": "Go on",
+   "from": "urn:ujg:solid-memo:connect-moved",
+   "to": "urn:ujg:solid-memo:connect-done-exit",
+   "tags": [
+    "outcome"
+   ]
+  },
+  {
+   "@id": "urn:ujg:solid-memo:connect-t13",
+   "@type": "Transition",
+   "label": "“Add to …”",
+   "from": "urn:ujg:solid-memo:connect-merge",
+   "to": "urn:ujg:solid-memo:connect-merged",
+   "tags": [
+    "primary",
+    "pod-write"
+   ]
+  },
+  {
+   "@id": "urn:ujg:solid-memo:connect-t14",
+   "@type": "Transition",
+   "label": "“Back”",
+   "from": "urn:ujg:solid-memo:connect-merge",
+   "to": "urn:ujg:solid-memo:connect-offer",
+   "tags": [
+    "back"
+   ]
+  },
+  {
+   "@id": "urn:ujg:solid-memo:connect-t15",
+   "@type": "Transition",
+   "label": "Go on",
+   "from": "urn:ujg:solid-memo:connect-merged",
+   "to": "urn:ujg:solid-memo:connect-done-exit",
+   "tags": [
+    "outcome"
+   ]
+  },
+  {
+   "@id": "urn:ujg:solid-memo:connect-journey",
+   "@type": "Journey",
+   "label": "Connect the pod and keep the guest study",
+   "defaultEntryRef": "urn:ujg:solid-memo:connect-back-entry",
+   "entryRefs": [
+    "urn:ujg:solid-memo:connect-back-entry"
+   ],
+   "stateRefs": [
+    "urn:ujg:solid-memo:connect-connected",
+    "urn:ujg:solid-memo:connect-first",
+    "urn:ujg:solid-memo:connect-created",
+    "urn:ujg:solid-memo:connect-offer",
+    "urn:ujg:solid-memo:connect-form",
+    "urn:ujg:solid-memo:connect-moved",
+    "urn:ujg:solid-memo:connect-merge",
+    "urn:ujg:solid-memo:connect-merged"
+   ],
+   "transitionRefs": [
+    "urn:ujg:solid-memo:connect-t1",
+    "urn:ujg:solid-memo:connect-t2",
+    "urn:ujg:solid-memo:connect-t3",
+    "urn:ujg:solid-memo:connect-t4",
+    "urn:ujg:solid-memo:connect-t5",
+    "urn:ujg:solid-memo:connect-t6",
+    "urn:ujg:solid-memo:connect-t7",
+    "urn:ujg:solid-memo:connect-t8",
+    "urn:ujg:solid-memo:connect-t9",
+    "urn:ujg:solid-memo:connect-t10",
+    "urn:ujg:solid-memo:connect-t11",
+    "urn:ujg:solid-memo:connect-t12",
+    "urn:ujg:solid-memo:connect-t13",
+    "urn:ujg:solid-memo:connect-t14",
+    "urn:ujg:solid-memo:connect-t15"
+   ],
+   "exitRefs": [
+    "urn:ujg:solid-memo:connect-done-exit"
+   ]
+  },
+  {
+   "@id": "urn:ujg:solid-memo:course-open-entry",
+   "@type": "JourneyEntry",
+   "label": "“Start the course” or “Continue”",
+   "stateRef": "urn:ujg:solid-memo:course-chapters"
+  },
+  {
+   "@id": "urn:ujg:solid-memo:course-chapters",
+   "@type": "State",
+   "label": "The course with its chapters: open, locked or done"
+  },
+  {
+   "@id": "urn:ujg:solid-memo:course-theory",
+   "@type": "State",
+   "label": "A step's theory, in parts"
+  },
+  {
+   "@id": "urn:ujg:solid-memo:course-question",
+   "@type": "State",
+   "label": "“Check your understanding” with the theory hidden"
+  },
+  {
+   "@id": "urn:ujg:solid-memo:course-wrong",
+   "@type": "State",
+   "label": "“Not quite. Added to your deck.” with the reason and the right answer"
+  },
+  {
+   "@id": "urn:ujg:solid-memo:course-left-exit",
+   "@type": "JourneyExit",
+   "label": "Back to the decks"
+  },
+  {
+   "@id": "urn:ujg:solid-memo:course-t1",
+   "@type": "Transition",
+   "label": "“Start the course” or “Continue”",
+   "from": "urn:ujg:solid-memo:course-chapters",
+   "to": "urn:ujg:solid-memo:course-theory",
+   "tags": [
+    "primary"
+   ]
+  },
+  {
+   "@id": "urn:ujg:solid-memo:course-t2",
+   "@type": "Transition",
+   "label": "“Continue” through the parts, then “On to the questions”",
+   "from": "urn:ujg:solid-memo:course-theory",
+   "to": "urn:ujg:solid-memo:course-question",
+   "tags": [
+    "primary"
+   ]
+  },
+  {
+   "@id": "urn:ujg:solid-memo:course-t3",
+   "@type": "Transition",
+   "label": "Choose a wrong answer and “Check”: it becomes a card all the same",
+   "from": "urn:ujg:solid-memo:course-question",
+   "to": "urn:ujg:solid-memo:course-wrong",
+   "tags": [
+    "pod-write"
+   ]
+  },
+  {
+   "@id": "urn:ujg:solid-memo:course-t4",
+   "@type": "Transition",
+   "label": "Right answer, “Next”: next question or next step",
+   "from": "urn:ujg:solid-memo:course-question",
+   "to": "urn:ujg:solid-memo:course-theory",
+   "tags": [
+    "outcome",
+    "pod-write"
+   ]
+  },
+  {
+   "@id": "urn:ujg:solid-memo:course-t5",
+   "@type": "Transition",
+   "label": "“Next”",
+   "from": "urn:ujg:solid-memo:course-wrong",
+   "to": "urn:ujg:solid-memo:course-question"
+  },
+  {
+   "@id": "urn:ujg:solid-memo:course-t6",
+   "@type": "Transition",
+   "label": "“Decks”; the progress is kept",
+   "from": "urn:ujg:solid-memo:course-wrong",
+   "to": "urn:ujg:solid-memo:course-left-exit",
+   "tags": [
+    "back"
+   ]
+  },
+  {
+   "@id": "urn:ujg:solid-memo:course-t7",
+   "@type": "Transition",
+   "label": "“Decks”",
+   "from": "urn:ujg:solid-memo:course-chapters",
+   "to": "urn:ujg:solid-memo:course-left-exit",
+   "tags": [
+    "back"
+   ]
+  },
+  {
+   "@id": "urn:ujg:solid-memo:course-journey",
+   "@type": "Journey",
+   "label": "Take a course",
+   "defaultEntryRef": "urn:ujg:solid-memo:course-open-entry",
+   "entryRefs": [
+    "urn:ujg:solid-memo:course-open-entry"
+   ],
+   "stateRefs": [
+    "urn:ujg:solid-memo:course-chapters",
+    "urn:ujg:solid-memo:course-theory",
+    "urn:ujg:solid-memo:course-question",
+    "urn:ujg:solid-memo:course-wrong"
+   ],
+   "transitionRefs": [
+    "urn:ujg:solid-memo:course-t1",
+    "urn:ujg:solid-memo:course-t2",
+    "urn:ujg:solid-memo:course-t3",
+    "urn:ujg:solid-memo:course-t4",
+    "urn:ujg:solid-memo:course-t5",
+    "urn:ujg:solid-memo:course-t6",
+    "urn:ujg:solid-memo:course-t7"
+   ],
+   "exitRefs": [
+    "urn:ujg:solid-memo:course-left-exit"
+   ]
+  },
+  {
+   "@id": "urn:ujg:solid-memo:library-open-entry",
+   "@type": "JourneyEntry",
+   "label": "“Deck library”",
+   "stateRef": "urn:ujg:solid-memo:library-list"
+  },
+  {
+   "@id": "urn:ujg:solid-memo:library-link-entry",
+   "@type": "JourneyEntry",
+   "label": "“Add from a link”",
+   "stateRef": "urn:ujg:solid-memo:library-link"
+  },
+  {
+   "@id": "urn:ujg:solid-memo:library-try-entry",
+   "@type": "JourneyEntry",
+   "label": "Open a link somebody sent",
+   "stateRef": "urn:ujg:solid-memo:library-try"
+  },
+  {
+   "@id": "urn:ujg:solid-memo:library-list",
+   "@type": "State",
+   "label": "119 ready-made decks and courses, with topics, card languages and search"
+  },
+  {
+   "@id": "urn:ujg:solid-memo:library-search",
+   "@type": "State",
+   "label": "Decks that match the search, with “Preview” and “Import”"
+  },
+  {
+   "@id": "urn:ujg:solid-memo:library-nomatch",
+   "@type": "State",
+   "label": "“No deck matches.”"
+  },
+  {
+   "@id": "urn:ujg:solid-memo:library-deck",
+   "@type": "State",
+   "label": "A library deck: description, size, languages, release, authors, license and sources"
+  },
+  {
+   "@id": "urn:ujg:solid-memo:library-cards",
+   "@type": "State",
+   "label": "The cards of the deck, to browse"
+  },
+  {
+   "@id": "urn:ujg:solid-memo:library-preview",
+   "@type": "State",
+   "label": "“Preview”: random cards, nothing is recorded"
+  },
+  {
+   "@id": "urn:ujg:solid-memo:library-link",
+   "@type": "State",
+   "label": "“Add from a link”: the address of a release somebody published in a pod"
+  },
+  {
+   "@id": "urn:ujg:solid-memo:library-try",
+   "@type": "State",
+   "label": "Opened from “a link to try it”, without an account: what the deck is and where it is published"
+  },
+  {
+   "@id": "urn:ujg:solid-memo:library-linkerror",
+   "@type": "State",
+   "label": "“That is not a Solid Memo deck, so it cannot be added. Choose another deck.”",
+   "tags": [
+    "error"
+   ]
+  },
+  {
+   "@id": "urn:ujg:solid-memo:library-linked",
+   "@type": "State",
+   "label": "What the link leads to and where it is published; pictures stay hidden until asked for"
+  },
+  {
+   "@id": "urn:ujg:solid-memo:library-imported",
+   "@type": "State",
+   "label": "The deck is among the own decks, as a copy to edit"
+  },
+  {
+   "@id": "urn:ujg:solid-memo:library-added-exit",
+   "@type": "JourneyExit",
+   "label": "Deck added"
+  },
+  {
+   "@id": "urn:ujg:solid-memo:library-left-exit",
+   "@type": "JourneyExit",
+   "label": "Back to the decks"
+  },
+  {
+   "@id": "urn:ujg:solid-memo:library-t1",
+   "@type": "Transition",
+   "label": "Type a word",
+   "from": "urn:ujg:solid-memo:library-list",
+   "to": "urn:ujg:solid-memo:library-search",
+   "tags": [
+    "primary"
+   ]
+  },
+  {
+   "@id": "urn:ujg:solid-memo:library-t2",
+   "@type": "Transition",
+   "label": "Nothing fits the search",
+   "from": "urn:ujg:solid-memo:library-list",
+   "to": "urn:ujg:solid-memo:library-nomatch"
+  },
+  {
+   "@id": "urn:ujg:solid-memo:library-t3",
+   "@type": "Transition",
+   "label": "Type another word",
+   "from": "urn:ujg:solid-memo:library-nomatch",
+   "to": "urn:ujg:solid-memo:library-search"
+  },
+  {
+   "@id": "urn:ujg:solid-memo:library-t4",
+   "@type": "Transition",
+   "label": "Click a deck",
+   "from": "urn:ujg:solid-memo:library-list",
+   "to": "urn:ujg:solid-memo:library-deck"
+  },
+  {
+   "@id": "urn:ujg:solid-memo:library-t5",
+   "@type": "Transition",
+   "label": "Click a deck",
+   "from": "urn:ujg:solid-memo:library-search",
+   "to": "urn:ujg:solid-memo:library-deck",
+   "tags": [
+    "primary"
+   ]
+  },
+  {
+   "@id": "urn:ujg:solid-memo:library-t6",
+   "@type": "Transition",
+   "label": "“Browse cards”",
+   "from": "urn:ujg:solid-memo:library-deck",
+   "to": "urn:ujg:solid-memo:library-cards"
+  },
+  {
+   "@id": "urn:ujg:solid-memo:library-t7",
+   "@type": "Transition",
+   "label": "Back",
+   "from": "urn:ujg:solid-memo:library-cards",
+   "to": "urn:ujg:solid-memo:library-deck",
+   "tags": [
+    "back"
+   ]
+  },
+  {
+   "@id": "urn:ujg:solid-memo:library-t8",
+   "@type": "Transition",
+   "label": "“Preview”",
+   "from": "urn:ujg:solid-memo:library-deck",
+   "to": "urn:ujg:solid-memo:library-preview"
+  },
+  {
+   "@id": "urn:ujg:solid-memo:library-t9",
+   "@type": "Transition",
+   "label": "“Back to library”",
+   "from": "urn:ujg:solid-memo:library-preview",
+   "to": "urn:ujg:solid-memo:library-list",
+   "tags": [
+    "back"
+   ]
+  },
+  {
+   "@id": "urn:ujg:solid-memo:library-t10",
+   "@type": "Transition",
+   "label": "“Copy link”: anyone can open it, without an account",
+   "from": "urn:ujg:solid-memo:library-deck",
+   "to": "urn:ujg:solid-memo:library-deck"
+  },
+  {
+   "@id": "urn:ujg:solid-memo:library-t11",
+   "@type": "Transition",
+   "label": "“Import this deck”",
+   "from": "urn:ujg:solid-memo:library-deck",
+   "to": "urn:ujg:solid-memo:library-imported",
+   "tags": [
+    "primary",
+    "pod-write"
+   ]
+  },
+  {
+   "@id": "urn:ujg:solid-memo:library-t12",
+   "@type": "Transition",
+   "label": "Go on",
+   "from": "urn:ujg:solid-memo:library-imported",
+   "to": "urn:ujg:solid-memo:library-added-exit",
+   "tags": [
+    "outcome"
+   ]
+  },
+  {
+   "@id": "urn:ujg:solid-memo:library-t13",
+   "@type": "Transition",
+   "label": "“Add from a link”",
+   "from": "urn:ujg:solid-memo:library-list",
+   "to": "urn:ujg:solid-memo:library-link"
+  },
+  {
+   "@id": "urn:ujg:solid-memo:library-t14",
+   "@type": "Transition",
+   "label": "“Show”: the address is no deck",
+   "from": "urn:ujg:solid-memo:library-link",
+   "to": "urn:ujg:solid-memo:library-linkerror",
+   "tags": [
+    "error"
+   ]
+  },
+  {
+   "@id": "urn:ujg:solid-memo:library-t15",
+   "@type": "Transition",
+   "label": "“Show” with another address",
+   "from": "urn:ujg:solid-memo:library-linkerror",
+   "to": "urn:ujg:solid-memo:library-linked"
+  },
+  {
+   "@id": "urn:ujg:solid-memo:library-t16",
+   "@type": "Transition",
+   "label": "“Show”",
+   "from": "urn:ujg:solid-memo:library-link",
+   "to": "urn:ujg:solid-memo:library-linked",
+   "tags": [
+    "primary"
+   ]
+  },
+  {
+   "@id": "urn:ujg:solid-memo:library-t17",
+   "@type": "Transition",
+   "label": "“Import this deck”",
+   "from": "urn:ujg:solid-memo:library-try",
+   "to": "urn:ujg:solid-memo:library-imported",
+   "tags": [
+    "primary"
+   ]
+  },
+  {
+   "@id": "urn:ujg:solid-memo:library-t18",
+   "@type": "Transition",
+   "label": "“Import this deck”",
+   "from": "urn:ujg:solid-memo:library-linked",
+   "to": "urn:ujg:solid-memo:library-imported",
+   "tags": [
+    "pod-write"
+   ]
+  },
+  {
+   "@id": "urn:ujg:solid-memo:library-t19",
+   "@type": "Transition",
+   "label": "“Decks”",
+   "from": "urn:ujg:solid-memo:library-list",
+   "to": "urn:ujg:solid-memo:library-left-exit",
+   "tags": [
+    "back"
+   ]
+  },
+  {
+   "@id": "urn:ujg:solid-memo:library-journey",
+   "@type": "Journey",
+   "label": "Deck library",
+   "defaultEntryRef": "urn:ujg:solid-memo:library-open-entry",
+   "entryRefs": [
+    "urn:ujg:solid-memo:library-open-entry",
+    "urn:ujg:solid-memo:library-link-entry",
+    "urn:ujg:solid-memo:library-try-entry"
+   ],
+   "stateRefs": [
+    "urn:ujg:solid-memo:library-list",
+    "urn:ujg:solid-memo:library-search",
+    "urn:ujg:solid-memo:library-nomatch",
+    "urn:ujg:solid-memo:library-deck",
+    "urn:ujg:solid-memo:library-cards",
+    "urn:ujg:solid-memo:library-preview",
+    "urn:ujg:solid-memo:library-link",
+    "urn:ujg:solid-memo:library-try",
+    "urn:ujg:solid-memo:library-linkerror",
+    "urn:ujg:solid-memo:library-linked",
+    "urn:ujg:solid-memo:library-imported"
+   ],
+   "transitionRefs": [
+    "urn:ujg:solid-memo:library-t1",
+    "urn:ujg:solid-memo:library-t2",
+    "urn:ujg:solid-memo:library-t3",
+    "urn:ujg:solid-memo:library-t4",
+    "urn:ujg:solid-memo:library-t5",
+    "urn:ujg:solid-memo:library-t6",
+    "urn:ujg:solid-memo:library-t7",
+    "urn:ujg:solid-memo:library-t8",
+    "urn:ujg:solid-memo:library-t9",
+    "urn:ujg:solid-memo:library-t10",
+    "urn:ujg:solid-memo:library-t11",
+    "urn:ujg:solid-memo:library-t12",
+    "urn:ujg:solid-memo:library-t13",
+    "urn:ujg:solid-memo:library-t14",
+    "urn:ujg:solid-memo:library-t15",
+    "urn:ujg:solid-memo:library-t16",
+    "urn:ujg:solid-memo:library-t17",
+    "urn:ujg:solid-memo:library-t18",
+    "urn:ujg:solid-memo:library-t19"
+   ],
+   "exitRefs": [
+    "urn:ujg:solid-memo:library-added-exit",
+    "urn:ujg:solid-memo:library-left-exit"
+   ]
+  },
+  {
+   "@id": "urn:ujg:solid-memo:deck-new-entry",
+   "@type": "JourneyEntry",
+   "label": "“Create deck”",
+   "stateRef": "urn:ujg:solid-memo:deck-create"
+  },
+  {
+   "@id": "urn:ujg:solid-memo:deck-open-entry",
+   "@type": "JourneyEntry",
+   "label": "Click a deck",
+   "stateRef": "urn:ujg:solid-memo:deck-page"
+  },
+  {
+   "@id": "urn:ujg:solid-memo:deck-pause-entry",
+   "@type": "JourneyEntry",
+   "label": "“Pause” in the menu of a deck",
+   "stateRef": "urn:ujg:solid-memo:deck-pause"
+  },
+  {
+   "@id": "urn:ujg:solid-memo:deck-create",
+   "@type": "State",
+   "label": "“New deck”: name and its language"
+  },
+  {
+   "@id": "urn:ujg:solid-memo:deck-nolanguage",
+   "@type": "State",
+   "label": "“Choose the language of the deck's name.”",
+   "tags": [
+    "error"
+   ]
+  },
+  {
+   "@id": "urn:ujg:solid-memo:deck-createfailed",
+   "@type": "State",
+   "label": "The pod refuses the new deck: “Something went wrong. Try again, or reload the page. Details: …” with a long technical text; the form stays",
+   "tags": [
+    "error"
+   ]
+  },
+  {
+   "@id": "urn:ujg:solid-memo:deck-page",
+   "@type": "State",
+   "label": "A deck's page: what is due today, “Study”, “Preferences”, “Browser”, “Open in Studio”"
+  },
+  {
+   "@id": "urn:ujg:solid-memo:deck-browser",
+   "@type": "State",
+   "label": "“Browser”: study direction, description and the cards of the deck"
+  },
+  {
+   "@id": "urn:ujg:solid-memo:deck-newcard",
+   "@type": "State",
+   "label": "“New card”: front and back, each with its language"
+  },
+  {
+   "@id": "urn:ujg:solid-memo:deck-cardadded",
+   "@type": "State",
+   "label": "The card is added and the form is ready for the next one"
+  },
+  {
+   "@id": "urn:ujg:solid-memo:deck-cards",
+   "@type": "State",
+   "label": "The deck's cards in the “Browser”"
+  },
+  {
+   "@id": "urn:ujg:solid-memo:deck-card",
+   "@type": "State",
+   "label": "One card: edit it, see its history"
+  },
+  {
+   "@id": "urn:ujg:solid-memo:deck-cardremoved",
+   "@type": "State",
+   "label": "“Browser”: the removed card is gone from the list"
+  },
+  {
+   "@id": "urn:ujg:solid-memo:deck-studied",
+   "@type": "State",
+   "label": "The deck's page after studying, with “Reset today's study”"
+  },
+  {
+   "@id": "urn:ujg:solid-memo:deck-preferences",
+   "@type": "State",
+   "label": "“Preferences” of the deck: name, daily limits, card language"
+  },
+  {
+   "@id": "urn:ujg:solid-memo:deck-pause",
+   "@type": "State",
+   "label": "“Pause …”: “Until I resume it” or “Until a day”"
+  },
+  {
+   "@id": "urn:ujg:solid-memo:deck-study-exit",
+   "@type": "JourneyExit",
+   "label": "To studying"
+  },
+  {
+   "@id": "urn:ujg:solid-memo:deck-left-exit",
+   "@type": "JourneyExit",
+   "label": "Back to the decks"
+  },
+  {
+   "@id": "urn:ujg:solid-memo:deck-t1",
+   "@type": "Transition",
+   "label": "“Create deck” without a language",
+   "from": "urn:ujg:solid-memo:deck-create",
+   "to": "urn:ujg:solid-memo:deck-nolanguage",
+   "tags": [
+    "error"
+   ]
+  },
+  {
+   "@id": "urn:ujg:solid-memo:deck-t2",
+   "@type": "Transition",
+   "label": "Choose the language",
+   "from": "urn:ujg:solid-memo:deck-nolanguage",
+   "to": "urn:ujg:solid-memo:deck-create"
+  },
+  {
+   "@id": "urn:ujg:solid-memo:deck-t3",
+   "@type": "Transition",
+   "label": "The pod answers with an error",
+   "from": "urn:ujg:solid-memo:deck-create",
+   "to": "urn:ujg:solid-memo:deck-createfailed",
+   "tags": [
+    "error"
+   ]
+  },
+  {
+   "@id": "urn:ujg:solid-memo:deck-t4",
+   "@type": "Transition",
+   "label": "Try again",
+   "from": "urn:ujg:solid-memo:deck-createfailed",
+   "to": "urn:ujg:solid-memo:deck-create"
+  },
+  {
+   "@id": "urn:ujg:solid-memo:deck-t5",
+   "@type": "Transition",
+   "label": "“Create deck”, then open the deck",
+   "from": "urn:ujg:solid-memo:deck-create",
+   "to": "urn:ujg:solid-memo:deck-page",
+   "tags": [
+    "primary",
+    "pod-write"
+   ]
+  },
+  {
+   "@id": "urn:ujg:solid-memo:deck-t6",
+   "@type": "Transition",
+   "label": "“Study”",
+   "from": "urn:ujg:solid-memo:deck-page",
+   "to": "urn:ujg:solid-memo:deck-study-exit",
+   "tags": [
+    "primary"
+   ]
+  },
+  {
+   "@id": "urn:ujg:solid-memo:deck-t7",
+   "@type": "Transition",
+   "label": "“Browser”",
+   "from": "urn:ujg:solid-memo:deck-page",
+   "to": "urn:ujg:solid-memo:deck-browser"
+  },
+  {
+   "@id": "urn:ujg:solid-memo:deck-t8",
+   "@type": "Transition",
+   "label": "“Add card”",
+   "from": "urn:ujg:solid-memo:deck-browser",
+   "to": "urn:ujg:solid-memo:deck-newcard",
+   "tags": [
+    "primary"
+   ]
+  },
+  {
+   "@id": "urn:ujg:solid-memo:deck-t9",
+   "@type": "Transition",
+   "label": "“Add card”",
+   "from": "urn:ujg:solid-memo:deck-newcard",
+   "to": "urn:ujg:solid-memo:deck-cardadded",
+   "tags": [
+    "primary",
+    "pod-write"
+   ]
+  },
+  {
+   "@id": "urn:ujg:solid-memo:deck-t10",
+   "@type": "Transition",
+   "label": "Fill in the next card",
+   "from": "urn:ujg:solid-memo:deck-cardadded",
+   "to": "urn:ujg:solid-memo:deck-newcard"
+  },
+  {
+   "@id": "urn:ujg:solid-memo:deck-t11",
+   "@type": "Transition",
+   "label": "“Browser”",
+   "from": "urn:ujg:solid-memo:deck-cardadded",
+   "to": "urn:ujg:solid-memo:deck-cards",
+   "tags": [
+    "back"
+   ]
+  },
+  {
+   "@id": "urn:ujg:solid-memo:deck-t12",
+   "@type": "Transition",
+   "label": "Click a card",
+   "from": "urn:ujg:solid-memo:deck-cards",
+   "to": "urn:ujg:solid-memo:deck-card"
+  },
+  {
+   "@id": "urn:ujg:solid-memo:deck-t13",
+   "@type": "Transition",
+   "label": "“Save”",
+   "from": "urn:ujg:solid-memo:deck-card",
+   "to": "urn:ujg:solid-memo:deck-cards",
+   "tags": [
+    "pod-write"
+   ]
+  },
+  {
+   "@id": "urn:ujg:solid-memo:deck-t14",
+   "@type": "Transition",
+   "label": "“Remove card” and confirm “Remove the card …? This cannot be undone.”",
+   "from": "urn:ujg:solid-memo:deck-card",
+   "to": "urn:ujg:solid-memo:deck-cardremoved",
+   "tags": [
+    "delete",
+    "pod-write"
+   ]
+  },
+  {
+   "@id": "urn:ujg:solid-memo:deck-t15",
+   "@type": "Transition",
+   "label": "The deck's name in the path",
+   "from": "urn:ujg:solid-memo:deck-cardremoved",
+   "to": "urn:ujg:solid-memo:deck-page",
+   "tags": [
+    "back"
+   ]
+  },
+  {
+   "@id": "urn:ujg:solid-memo:deck-t16",
+   "@type": "Transition",
+   "label": "The deck has been studied today",
+   "from": "urn:ujg:solid-memo:deck-page",
+   "to": "urn:ujg:solid-memo:deck-studied"
+  },
+  {
+   "@id": "urn:ujg:solid-memo:deck-t17",
+   "@type": "Transition",
+   "label": "“Reset today's study” and confirm: today's answers are taken back",
+   "from": "urn:ujg:solid-memo:deck-studied",
+   "to": "urn:ujg:solid-memo:deck-page",
+   "tags": [
+    "delete",
+    "pod-write"
+   ]
+  },
+  {
+   "@id": "urn:ujg:solid-memo:deck-t18",
+   "@type": "Transition",
+   "label": "“Preferences”",
+   "from": "urn:ujg:solid-memo:deck-page",
+   "to": "urn:ujg:solid-memo:deck-preferences"
+  },
+  {
+   "@id": "urn:ujg:solid-memo:deck-t19",
+   "@type": "Transition",
+   "label": "“Save preferences”",
+   "from": "urn:ujg:solid-memo:deck-preferences",
+   "to": "urn:ujg:solid-memo:deck-page",
+   "tags": [
+    "pod-write"
+   ]
+  },
+  {
+   "@id": "urn:ujg:solid-memo:deck-t20",
+   "@type": "Transition",
+   "label": "“Pause”: the deck stays in the list, dimmed, until “Resume”",
+   "from": "urn:ujg:solid-memo:deck-pause",
+   "to": "urn:ujg:solid-memo:deck-left-exit",
+   "tags": [
+    "pod-write"
+   ]
+  },
+  {
+   "@id": "urn:ujg:solid-memo:deck-t21",
+   "@type": "Transition",
+   "label": "“Decks”",
+   "from": "urn:ujg:solid-memo:deck-page",
+   "to": "urn:ujg:solid-memo:deck-left-exit",
+   "tags": [
+    "back"
+   ]
+  },
+  {
+   "@id": "urn:ujg:solid-memo:deck-journey",
+   "@type": "Journey",
+   "label": "Own decks and cards",
+   "defaultEntryRef": "urn:ujg:solid-memo:deck-new-entry",
+   "entryRefs": [
+    "urn:ujg:solid-memo:deck-new-entry",
+    "urn:ujg:solid-memo:deck-open-entry",
+    "urn:ujg:solid-memo:deck-pause-entry"
+   ],
+   "stateRefs": [
+    "urn:ujg:solid-memo:deck-create",
+    "urn:ujg:solid-memo:deck-nolanguage",
+    "urn:ujg:solid-memo:deck-createfailed",
+    "urn:ujg:solid-memo:deck-page",
+    "urn:ujg:solid-memo:deck-browser",
+    "urn:ujg:solid-memo:deck-newcard",
+    "urn:ujg:solid-memo:deck-cardadded",
+    "urn:ujg:solid-memo:deck-cards",
+    "urn:ujg:solid-memo:deck-card",
+    "urn:ujg:solid-memo:deck-cardremoved",
+    "urn:ujg:solid-memo:deck-studied",
+    "urn:ujg:solid-memo:deck-preferences",
+    "urn:ujg:solid-memo:deck-pause"
+   ],
+   "transitionRefs": [
+    "urn:ujg:solid-memo:deck-t1",
+    "urn:ujg:solid-memo:deck-t2",
+    "urn:ujg:solid-memo:deck-t3",
+    "urn:ujg:solid-memo:deck-t4",
+    "urn:ujg:solid-memo:deck-t5",
+    "urn:ujg:solid-memo:deck-t6",
+    "urn:ujg:solid-memo:deck-t7",
+    "urn:ujg:solid-memo:deck-t8",
+    "urn:ujg:solid-memo:deck-t9",
+    "urn:ujg:solid-memo:deck-t10",
+    "urn:ujg:solid-memo:deck-t11",
+    "urn:ujg:solid-memo:deck-t12",
+    "urn:ujg:solid-memo:deck-t13",
+    "urn:ujg:solid-memo:deck-t14",
+    "urn:ujg:solid-memo:deck-t15",
+    "urn:ujg:solid-memo:deck-t16",
+    "urn:ujg:solid-memo:deck-t17",
+    "urn:ujg:solid-memo:deck-t18",
+    "urn:ujg:solid-memo:deck-t19",
+    "urn:ujg:solid-memo:deck-t20",
+    "urn:ujg:solid-memo:deck-t21"
+   ],
+   "exitRefs": [
+    "urn:ujg:solid-memo:deck-study-exit",
+    "urn:ujg:solid-memo:deck-left-exit"
+   ]
+  },
+  {
+   "@id": "urn:ujg:solid-memo:study-open-entry",
+   "@type": "JourneyEntry",
+   "label": "“Study”",
+   "stateRef": "urn:ujg:solid-memo:study-front"
+  },
+  {
+   "@id": "urn:ujg:solid-memo:study-front",
+   "@type": "State",
+   "label": "The front of a card with “Reveal”"
+  },
+  {
+   "@id": "urn:ujg:solid-memo:study-back",
+   "@type": "State",
+   "label": "The answer and “How well did you remember it?”: “Again”, “Hard”, “Good”, “Easy”, each with the days until it comes back"
+  },
+  {
+   "@id": "urn:ujg:solid-memo:study-again",
+   "@type": "State",
+   "label": "“You'll see the last card again later in this session.”"
+  },
+  {
+   "@id": "urn:ujg:solid-memo:study-undone",
+   "@type": "State",
+   "label": "“Your last answer was undone.”"
+  },
+  {
+   "@id": "urn:ujg:solid-memo:study-finished",
+   "@type": "State",
+   "label": "“Session finished — all cards reviewed.”"
+  },
+  {
+   "@id": "urn:ujg:solid-memo:study-ended-exit",
+   "@type": "JourneyExit",
+   "label": "Session ended"
+  },
+  {
+   "@id": "urn:ujg:solid-memo:study-t1",
+   "@type": "Transition",
+   "label": "“Reveal” or Space",
+   "from": "urn:ujg:solid-memo:study-front",
+   "to": "urn:ujg:solid-memo:study-back",
+   "tags": [
+    "primary"
+   ]
+  },
+  {
+   "@id": "urn:ujg:solid-memo:study-t2",
+   "@type": "Transition",
+   "label": "“Hard”, “Good” or “Easy”",
+   "from": "urn:ujg:solid-memo:study-back",
+   "to": "urn:ujg:solid-memo:study-front",
+   "tags": [
+    "primary",
+    "pod-write"
+   ]
+  },
+  {
+   "@id": "urn:ujg:solid-memo:study-t3",
+   "@type": "Transition",
+   "label": "“Again”",
+   "from": "urn:ujg:solid-memo:study-back",
+   "to": "urn:ujg:solid-memo:study-again",
+   "tags": [
+    "pod-write"
+   ]
+  },
+  {
+   "@id": "urn:ujg:solid-memo:study-t4",
+   "@type": "Transition",
+   "label": "“Undo last answer”",
+   "from": "urn:ujg:solid-memo:study-again",
+   "to": "urn:ujg:solid-memo:study-undone",
+   "tags": [
+    "pod-write"
+   ]
+  },
+  {
+   "@id": "urn:ujg:solid-memo:study-t5",
+   "@type": "Transition",
+   "label": "“Reveal”",
+   "from": "urn:ujg:solid-memo:study-undone",
+   "to": "urn:ujg:solid-memo:study-back"
+  },
+  {
+   "@id": "urn:ujg:solid-memo:study-t6",
+   "@type": "Transition",
+   "label": "“Reveal”",
+   "from": "urn:ujg:solid-memo:study-again",
+   "to": "urn:ujg:solid-memo:study-back"
+  },
+  {
+   "@id": "urn:ujg:solid-memo:study-t7",
+   "@type": "Transition",
+   "label": "Last card answered",
+   "from": "urn:ujg:solid-memo:study-back",
+   "to": "urn:ujg:solid-memo:study-finished",
+   "tags": [
+    "outcome",
+    "pod-write"
+   ]
+  },
+  {
+   "@id": "urn:ujg:solid-memo:study-t8",
+   "@type": "Transition",
+   "label": "“End session”",
+   "from": "urn:ujg:solid-memo:study-finished",
+   "to": "urn:ujg:solid-memo:study-ended-exit",
+   "tags": [
+    "primary"
+   ]
+  },
+  {
+   "@id": "urn:ujg:solid-memo:study-t9",
+   "@type": "Transition",
+   "label": "“End session” at any time; nothing answered is lost",
+   "from": "urn:ujg:solid-memo:study-front",
+   "to": "urn:ujg:solid-memo:study-ended-exit",
+   "tags": [
+    "cancel"
+   ]
+  },
+  {
+   "@id": "urn:ujg:solid-memo:study-journey",
+   "@type": "Journey",
+   "label": "Study",
+   "defaultEntryRef": "urn:ujg:solid-memo:study-open-entry",
+   "entryRefs": [
+    "urn:ujg:solid-memo:study-open-entry"
+   ],
+   "stateRefs": [
+    "urn:ujg:solid-memo:study-front",
+    "urn:ujg:solid-memo:study-back",
+    "urn:ujg:solid-memo:study-again",
+    "urn:ujg:solid-memo:study-undone",
+    "urn:ujg:solid-memo:study-finished"
+   ],
+   "transitionRefs": [
+    "urn:ujg:solid-memo:study-t1",
+    "urn:ujg:solid-memo:study-t2",
+    "urn:ujg:solid-memo:study-t3",
+    "urn:ujg:solid-memo:study-t4",
+    "urn:ujg:solid-memo:study-t5",
+    "urn:ujg:solid-memo:study-t6",
+    "urn:ujg:solid-memo:study-t7",
+    "urn:ujg:solid-memo:study-t8",
+    "urn:ujg:solid-memo:study-t9"
+   ],
+   "exitRefs": [
+    "urn:ujg:solid-memo:study-ended-exit"
+   ]
+  },
+  {
+   "@id": "urn:ujg:solid-memo:statistics-open-entry",
+   "@type": "JourneyEntry",
+   "label": "“Statistics”",
+   "stateRef": "urn:ujg:solid-memo:statistics-overview"
+  },
+  {
+   "@id": "urn:ujg:solid-memo:statistics-empty",
+   "@type": "State",
+   "label": "“No answers yet: the statistics begin with your next study session.”"
+  },
+  {
+   "@id": "urn:ujg:solid-memo:statistics-overview",
+   "@type": "State",
+   "label": "“Overview”: answers, study days, cards known, streaks, activity"
+  },
+  {
+   "@id": "urn:ujg:solid-memo:statistics-cards",
+   "@type": "State",
+   "label": "“Cards”: new, relearning, young, mature, and what is due next"
+  },
+  {
+   "@id": "urn:ujg:solid-memo:statistics-left-exit",
+   "@type": "JourneyExit",
+   "label": "Back to the decks"
+  },
+  {
+   "@id": "urn:ujg:solid-memo:statistics-t1",
+   "@type": "Transition",
+   "label": "Nothing has been studied yet",
+   "from": "urn:ujg:solid-memo:statistics-overview",
+   "to": "urn:ujg:solid-memo:statistics-empty"
+  },
+  {
+   "@id": "urn:ujg:solid-memo:statistics-t2",
+   "@type": "Transition",
+   "label": "“Decks”",
+   "from": "urn:ujg:solid-memo:statistics-empty",
+   "to": "urn:ujg:solid-memo:statistics-left-exit",
+   "tags": [
+    "back"
+   ]
+  },
+  {
+   "@id": "urn:ujg:solid-memo:statistics-t3",
+   "@type": "Transition",
+   "label": "“Activity”, “Memory” or “Cards”",
+   "from": "urn:ujg:solid-memo:statistics-overview",
+   "to": "urn:ujg:solid-memo:statistics-cards"
+  },
+  {
+   "@id": "urn:ujg:solid-memo:statistics-t4",
+   "@type": "Transition",
+   "label": "“Overview”",
+   "from": "urn:ujg:solid-memo:statistics-cards",
+   "to": "urn:ujg:solid-memo:statistics-overview",
+   "tags": [
+    "back"
+   ]
+  },
+  {
+   "@id": "urn:ujg:solid-memo:statistics-t5",
+   "@type": "Transition",
+   "label": "Another range, or “Download my answers (CSV)”",
+   "from": "urn:ujg:solid-memo:statistics-overview",
+   "to": "urn:ujg:solid-memo:statistics-overview"
+  },
+  {
+   "@id": "urn:ujg:solid-memo:statistics-t6",
+   "@type": "Transition",
+   "label": "“Decks”",
+   "from": "urn:ujg:solid-memo:statistics-overview",
+   "to": "urn:ujg:solid-memo:statistics-left-exit",
+   "tags": [
+    "back"
+   ]
+  },
+  {
+   "@id": "urn:ujg:solid-memo:statistics-journey",
+   "@type": "Journey",
+   "label": "Statistics",
+   "defaultEntryRef": "urn:ujg:solid-memo:statistics-open-entry",
+   "entryRefs": [
+    "urn:ujg:solid-memo:statistics-open-entry"
+   ],
+   "stateRefs": [
+    "urn:ujg:solid-memo:statistics-empty",
+    "urn:ujg:solid-memo:statistics-overview",
+    "urn:ujg:solid-memo:statistics-cards"
+   ],
+   "transitionRefs": [
+    "urn:ujg:solid-memo:statistics-t1",
+    "urn:ujg:solid-memo:statistics-t2",
+    "urn:ujg:solid-memo:statistics-t3",
+    "urn:ujg:solid-memo:statistics-t4",
+    "urn:ujg:solid-memo:statistics-t5",
+    "urn:ujg:solid-memo:statistics-t6"
+   ],
+   "exitRefs": [
+    "urn:ujg:solid-memo:statistics-left-exit"
+   ]
+  },
+  {
+   "@id": "urn:ujg:solid-memo:settings-open-entry",
+   "@type": "JourneyEntry",
+   "label": "“Preferences” in the menu",
+   "stateRef": "urn:ujg:solid-memo:settings-page"
+  },
+  {
+   "@id": "urn:ujg:solid-memo:settings-page",
+   "@type": "State",
+   "label": "“Study preferences”: language, appearance, colors, text size, daily limits, scheduler, answer buttons"
+  },
+  {
+   "@id": "urn:ujg:solid-memo:settings-contrast",
+   "@type": "State",
+   "label": "“High contrast” takes effect at once"
+  },
+  {
+   "@id": "urn:ujg:solid-memo:settings-left-exit",
+   "@type": "JourneyExit",
+   "label": "Back to the decks"
+  },
+  {
+   "@id": "urn:ujg:solid-memo:settings-t1",
+   "@type": "Transition",
+   "label": "Choose “High contrast”",
+   "from": "urn:ujg:solid-memo:settings-page",
+   "to": "urn:ujg:solid-memo:settings-contrast"
+  },
+  {
+   "@id": "urn:ujg:solid-memo:settings-t2",
+   "@type": "Transition",
+   "label": "Choose “Standard”",
+   "from": "urn:ujg:solid-memo:settings-contrast",
+   "to": "urn:ujg:solid-memo:settings-page"
+  },
+  {
+   "@id": "urn:ujg:solid-memo:settings-t3",
+   "@type": "Transition",
+   "label": "“Save”: kept in the pod for every device",
+   "from": "urn:ujg:solid-memo:settings-contrast",
+   "to": "urn:ujg:solid-memo:settings-left-exit",
+   "tags": [
+    "outcome",
+    "pod-write"
+   ]
+  },
+  {
+   "@id": "urn:ujg:solid-memo:settings-t4",
+   "@type": "Transition",
+   "label": "“Save”",
+   "from": "urn:ujg:solid-memo:settings-page",
+   "to": "urn:ujg:solid-memo:settings-left-exit",
+   "tags": [
+    "primary",
+    "pod-write"
+   ]
+  },
+  {
+   "@id": "urn:ujg:solid-memo:settings-journey",
+   "@type": "Journey",
+   "label": "Preferences",
+   "defaultEntryRef": "urn:ujg:solid-memo:settings-open-entry",
+   "entryRefs": [
+    "urn:ujg:solid-memo:settings-open-entry"
+   ],
+   "stateRefs": [
+    "urn:ujg:solid-memo:settings-page",
+    "urn:ujg:solid-memo:settings-contrast"
+   ],
+   "transitionRefs": [
+    "urn:ujg:solid-memo:settings-t1",
+    "urn:ujg:solid-memo:settings-t2",
+    "urn:ujg:solid-memo:settings-t3",
+    "urn:ujg:solid-memo:settings-t4"
+   ],
+   "exitRefs": [
+    "urn:ujg:solid-memo:settings-left-exit"
+   ]
+  },
+  {
+   "@id": "urn:ujg:solid-memo:instances-open-entry",
+   "@type": "JourneyEntry",
+   "label": "“Switch instance”",
+   "stateRef": "urn:ujg:solid-memo:instances-list"
+  },
+  {
+   "@id": "urn:ujg:solid-memo:instances-list",
+   "@type": "State",
+   "label": "“Choose a Solid Memo instance”: open, “Remove from my list…”, “Delete…”, “New instance…”, or attach one by its address"
+  },
+  {
+   "@id": "urn:ujg:solid-memo:instances-create",
+   "@type": "State",
+   "label": "“New Solid Memo instance”: name, folder and type index"
+  },
+  {
+   "@id": "urn:ujg:solid-memo:instances-taken",
+   "@type": "State",
+   "label": "“An instance is already in this folder, so nothing was saved.”; the form had suggested this folder",
+   "tags": [
+    "error"
+   ]
+  },
+  {
+   "@id": "urn:ujg:solid-memo:instances-created",
+   "@type": "State",
+   "label": "The new instance is open, without decks"
+  },
+  {
+   "@id": "urn:ujg:solid-memo:instances-two",
+   "@type": "State",
+   "label": "Two instances to choose from"
+  },
+  {
+   "@id": "urn:ujg:solid-memo:instances-deleted",
+   "@type": "State",
+   "label": "The deleted instance is gone from the list"
+  },
+  {
+   "@id": "urn:ujg:solid-memo:instances-chosen-exit",
+   "@type": "JourneyExit",
+   "label": "Instance open"
+  },
+  {
+   "@id": "urn:ujg:solid-memo:instances-t1",
+   "@type": "Transition",
+   "label": "Click an instance",
+   "from": "urn:ujg:solid-memo:instances-list",
+   "to": "urn:ujg:solid-memo:instances-chosen-exit",
+   "tags": [
+    "primary"
+   ]
+  },
+  {
+   "@id": "urn:ujg:solid-memo:instances-t2",
+   "@type": "Transition",
+   "label": "“New instance…”",
+   "from": "urn:ujg:solid-memo:instances-list",
+   "to": "urn:ujg:solid-memo:instances-create"
+  },
+  {
+   "@id": "urn:ujg:solid-memo:instances-t3",
+   "@type": "Transition",
+   "label": "“Create instance” in the suggested folder",
+   "from": "urn:ujg:solid-memo:instances-create",
+   "to": "urn:ujg:solid-memo:instances-taken",
+   "tags": [
+    "error"
+   ]
+  },
+  {
+   "@id": "urn:ujg:solid-memo:instances-t4",
+   "@type": "Transition",
+   "label": "Enter another folder and “Create instance”",
+   "from": "urn:ujg:solid-memo:instances-taken",
+   "to": "urn:ujg:solid-memo:instances-created",
+   "tags": [
+    "pod-write"
+   ]
+  },
+  {
+   "@id": "urn:ujg:solid-memo:instances-t5",
+   "@type": "Transition",
+   "label": "“Back”",
+   "from": "urn:ujg:solid-memo:instances-create",
+   "to": "urn:ujg:solid-memo:instances-list",
+   "tags": [
+    "back"
+   ]
+  },
+  {
+   "@id": "urn:ujg:solid-memo:instances-t6",
+   "@type": "Transition",
+   "label": "“Switch instance”",
+   "from": "urn:ujg:solid-memo:instances-created",
+   "to": "urn:ujg:solid-memo:instances-two"
+  },
+  {
+   "@id": "urn:ujg:solid-memo:instances-t7",
+   "@type": "Transition",
+   "label": "Click an instance",
+   "from": "urn:ujg:solid-memo:instances-two",
+   "to": "urn:ujg:solid-memo:instances-chosen-exit"
+  },
+  {
+   "@id": "urn:ujg:solid-memo:instances-t8",
+   "@type": "Transition",
+   "label": "“Delete…” and confirm: its folder is gone from the pod",
+   "from": "urn:ujg:solid-memo:instances-two",
+   "to": "urn:ujg:solid-memo:instances-deleted",
+   "tags": [
+    "delete",
+    "pod-write"
+   ]
+  },
+  {
+   "@id": "urn:ujg:solid-memo:instances-t9",
+   "@type": "Transition",
+   "label": "Click the other instance",
+   "from": "urn:ujg:solid-memo:instances-deleted",
+   "to": "urn:ujg:solid-memo:instances-chosen-exit"
+  },
+  {
+   "@id": "urn:ujg:solid-memo:instances-journey",
+   "@type": "Journey",
+   "label": "Instances",
+   "defaultEntryRef": "urn:ujg:solid-memo:instances-open-entry",
+   "entryRefs": [
+    "urn:ujg:solid-memo:instances-open-entry"
+   ],
+   "stateRefs": [
+    "urn:ujg:solid-memo:instances-list",
+    "urn:ujg:solid-memo:instances-create",
+    "urn:ujg:solid-memo:instances-taken",
+    "urn:ujg:solid-memo:instances-created",
+    "urn:ujg:solid-memo:instances-two",
+    "urn:ujg:solid-memo:instances-deleted"
+   ],
+   "transitionRefs": [
+    "urn:ujg:solid-memo:instances-t1",
+    "urn:ujg:solid-memo:instances-t2",
+    "urn:ujg:solid-memo:instances-t3",
+    "urn:ujg:solid-memo:instances-t4",
+    "urn:ujg:solid-memo:instances-t5",
+    "urn:ujg:solid-memo:instances-t6",
+    "urn:ujg:solid-memo:instances-t7",
+    "urn:ujg:solid-memo:instances-t8",
+    "urn:ujg:solid-memo:instances-t9"
+   ],
+   "exitRefs": [
+    "urn:ujg:solid-memo:instances-chosen-exit"
+   ]
+  },
+  {
+   "@id": "urn:ujg:solid-memo:studio-open-entry",
+   "@type": "JourneyEntry",
+   "label": "“Studio”",
+   "stateRef": "urn:ujg:solid-memo:studio-home"
+  },
+  {
+   "@id": "urn:ujg:solid-memo:studio-home",
+   "@type": "State",
+   "label": "Table of all decks with filters, daily limits and what is due"
+  },
+  {
+   "@id": "urn:ujg:solid-memo:studio-drafts",
+   "@type": "State",
+   "label": "“Drafts of releases”: write a deck or a course before publishing it"
+  },
+  {
+   "@id": "urn:ujg:solid-memo:studio-newdraft",
+   "@type": "State",
+   "label": "“New draft”: from a blank deck or course, a deck of this instance, the next version of a release, or a file"
+  },
+  {
+   "@id": "urn:ujg:solid-memo:studio-draft",
+   "@type": "State",
+   "label": "A draft: “Overview”, “Cards”, “Check”, “Preview”, “Trial”, “Release”"
+  },
+  {
+   "@id": "urn:ujg:solid-memo:studio-release",
+   "@type": "State",
+   "label": "“Release metadata and provenance”: languages, license, authors, sources and how it was made"
+  },
+  {
+   "@id": "urn:ujg:solid-memo:studio-publish",
+   "@type": "State",
+   "label": "“Publish”: the address and “I understand that this release will be public: anyone with its address can read it.”"
+  },
+  {
+   "@id": "urn:ujg:solid-memo:studio-published",
+   "@type": "State",
+   "label": "“Anyone with its address can read it.”, “Copy a link to try it” and “Start the next version”"
+  },
+  {
+   "@id": "urn:ujg:solid-memo:studio-health",
+   "@type": "State",
+   "label": "“Health”: data and decks checked for problems"
+  },
+  {
+   "@id": "urn:ujg:solid-memo:studio-graph",
+   "@type": "State",
+   "label": "“Graph”: folders, documents, decks and cards as a drawing"
+  },
+  {
+   "@id": "urn:ujg:solid-memo:studio-transfer",
+   "@type": "State",
+   "label": "“Import and export”: decks as files, with or without the progress"
+  },
+  {
+   "@id": "urn:ujg:solid-memo:studio-releases",
+   "@type": "State",
+   "label": "“Releases”: what has been published from this instance, none yet"
+  },
+  {
+   "@id": "urn:ujg:solid-memo:studio-releaselist",
+   "@type": "State",
+   "label": "“Releases” with the published deck"
+  },
+  {
+   "@id": "urn:ujg:solid-memo:studio-left-exit",
+   "@type": "JourneyExit",
+   "label": "Back to Solid Memo"
+  },
+  {
+   "@id": "urn:ujg:solid-memo:studio-t1",
+   "@type": "Transition",
+   "label": "“Drafts”",
+   "from": "urn:ujg:solid-memo:studio-home",
+   "to": "urn:ujg:solid-memo:studio-drafts"
+  },
+  {
+   "@id": "urn:ujg:solid-memo:studio-t2",
+   "@type": "Transition",
+   "label": "Choose “A deck of this instance”",
+   "from": "urn:ujg:solid-memo:studio-drafts",
+   "to": "urn:ujg:solid-memo:studio-newdraft"
+  },
+  {
+   "@id": "urn:ujg:solid-memo:studio-t3",
+   "@type": "Transition",
+   "label": "“Create the draft”",
+   "from": "urn:ujg:solid-memo:studio-newdraft",
+   "to": "urn:ujg:solid-memo:studio-draft",
+   "tags": [
+    "primary",
+    "pod-write"
+   ]
+  },
+  {
+   "@id": "urn:ujg:solid-memo:studio-t4",
+   "@type": "Transition",
+   "label": "“Drafts”",
+   "from": "urn:ujg:solid-memo:studio-draft",
+   "to": "urn:ujg:solid-memo:studio-drafts",
+   "tags": [
+    "back"
+   ]
+  },
+  {
+   "@id": "urn:ujg:solid-memo:studio-t5",
+   "@type": "Transition",
+   "label": "“Release”",
+   "from": "urn:ujg:solid-memo:studio-draft",
+   "to": "urn:ujg:solid-memo:studio-release",
+   "tags": [
+    "primary"
+   ]
+  },
+  {
+   "@id": "urn:ujg:solid-memo:studio-t6",
+   "@type": "Transition",
+   "label": "“Overview”",
+   "from": "urn:ujg:solid-memo:studio-release",
+   "to": "urn:ujg:solid-memo:studio-draft",
+   "tags": [
+    "back"
+   ]
+  },
+  {
+   "@id": "urn:ujg:solid-memo:studio-t7",
+   "@type": "Transition",
+   "label": "Name an author and a license, then scroll to “Publish”",
+   "from": "urn:ujg:solid-memo:studio-release",
+   "to": "urn:ujg:solid-memo:studio-publish"
+  },
+  {
+   "@id": "urn:ujg:solid-memo:studio-t8",
+   "@type": "Transition",
+   "label": "Tick the box and “Publish to my Pod”: the file is made readable by everyone",
+   "from": "urn:ujg:solid-memo:studio-publish",
+   "to": "urn:ujg:solid-memo:studio-published",
+   "tags": [
+    "primary",
+    "outcome",
+    "pod-write"
+   ]
+  },
+  {
+   "@id": "urn:ujg:solid-memo:studio-t9",
+   "@type": "Transition",
+   "label": "“Releases”",
+   "from": "urn:ujg:solid-memo:studio-published",
+   "to": "urn:ujg:solid-memo:studio-releaselist"
+  },
+  {
+   "@id": "urn:ujg:solid-memo:studio-t10",
+   "@type": "Transition",
+   "label": "“Decks”",
+   "from": "urn:ujg:solid-memo:studio-releaselist",
+   "to": "urn:ujg:solid-memo:studio-home",
+   "tags": [
+    "back"
+   ]
+  },
+  {
+   "@id": "urn:ujg:solid-memo:studio-t11",
+   "@type": "Transition",
+   "label": "“Releases”",
+   "from": "urn:ujg:solid-memo:studio-drafts",
+   "to": "urn:ujg:solid-memo:studio-releases"
+  },
+  {
+   "@id": "urn:ujg:solid-memo:studio-t12",
+   "@type": "Transition",
+   "label": "“Decks”",
+   "from": "urn:ujg:solid-memo:studio-releases",
+   "to": "urn:ujg:solid-memo:studio-home",
+   "tags": [
+    "back"
+   ]
+  },
+  {
+   "@id": "urn:ujg:solid-memo:studio-t13",
+   "@type": "Transition",
+   "label": "“Decks”",
+   "from": "urn:ujg:solid-memo:studio-drafts",
+   "to": "urn:ujg:solid-memo:studio-home",
+   "tags": [
+    "back"
+   ]
+  },
+  {
+   "@id": "urn:ujg:solid-memo:studio-t14",
+   "@type": "Transition",
+   "label": "“Health”",
+   "from": "urn:ujg:solid-memo:studio-home",
+   "to": "urn:ujg:solid-memo:studio-health"
+  },
+  {
+   "@id": "urn:ujg:solid-memo:studio-t15",
+   "@type": "Transition",
+   "label": "“Decks”",
+   "from": "urn:ujg:solid-memo:studio-health",
+   "to": "urn:ujg:solid-memo:studio-home",
+   "tags": [
+    "back"
+   ]
+  },
+  {
+   "@id": "urn:ujg:solid-memo:studio-t16",
+   "@type": "Transition",
+   "label": "“Graph”",
+   "from": "urn:ujg:solid-memo:studio-home",
+   "to": "urn:ujg:solid-memo:studio-graph"
+  },
+  {
+   "@id": "urn:ujg:solid-memo:studio-t17",
+   "@type": "Transition",
+   "label": "“Decks”",
+   "from": "urn:ujg:solid-memo:studio-graph",
+   "to": "urn:ujg:solid-memo:studio-home",
+   "tags": [
+    "back"
+   ]
+  },
+  {
+   "@id": "urn:ujg:solid-memo:studio-t18",
+   "@type": "Transition",
+   "label": "“Import and export”",
+   "from": "urn:ujg:solid-memo:studio-home",
+   "to": "urn:ujg:solid-memo:studio-transfer"
+  },
+  {
+   "@id": "urn:ujg:solid-memo:studio-t19",
+   "@type": "Transition",
+   "label": "“Decks”",
+   "from": "urn:ujg:solid-memo:studio-transfer",
+   "to": "urn:ujg:solid-memo:studio-home",
+   "tags": [
+    "back"
+   ]
+  },
+  {
+   "@id": "urn:ujg:solid-memo:studio-t20",
+   "@type": "Transition",
+   "label": "Select decks and change group, daily limits or direction together",
+   "from": "urn:ujg:solid-memo:studio-home",
+   "to": "urn:ujg:solid-memo:studio-home",
+   "tags": [
+    "pod-write"
+   ]
+  },
+  {
+   "@id": "urn:ujg:solid-memo:studio-t21",
+   "@type": "Transition",
+   "label": "“Back to Solid Memo”",
+   "from": "urn:ujg:solid-memo:studio-home",
+   "to": "urn:ujg:solid-memo:studio-left-exit",
+   "tags": [
+    "back"
+   ]
+  },
+  {
+   "@id": "urn:ujg:solid-memo:studio-journey",
+   "@type": "Journey",
+   "label": "Solid Memo Studio",
+   "defaultEntryRef": "urn:ujg:solid-memo:studio-open-entry",
+   "entryRefs": [
+    "urn:ujg:solid-memo:studio-open-entry"
+   ],
+   "stateRefs": [
+    "urn:ujg:solid-memo:studio-home",
+    "urn:ujg:solid-memo:studio-drafts",
+    "urn:ujg:solid-memo:studio-newdraft",
+    "urn:ujg:solid-memo:studio-draft",
+    "urn:ujg:solid-memo:studio-release",
+    "urn:ujg:solid-memo:studio-publish",
+    "urn:ujg:solid-memo:studio-published",
+    "urn:ujg:solid-memo:studio-health",
+    "urn:ujg:solid-memo:studio-graph",
+    "urn:ujg:solid-memo:studio-transfer",
+    "urn:ujg:solid-memo:studio-releases",
+    "urn:ujg:solid-memo:studio-releaselist"
+   ],
+   "transitionRefs": [
+    "urn:ujg:solid-memo:studio-t1",
+    "urn:ujg:solid-memo:studio-t2",
+    "urn:ujg:solid-memo:studio-t3",
+    "urn:ujg:solid-memo:studio-t4",
+    "urn:ujg:solid-memo:studio-t5",
+    "urn:ujg:solid-memo:studio-t6",
+    "urn:ujg:solid-memo:studio-t7",
+    "urn:ujg:solid-memo:studio-t8",
+    "urn:ujg:solid-memo:studio-t9",
+    "urn:ujg:solid-memo:studio-t10",
+    "urn:ujg:solid-memo:studio-t11",
+    "urn:ujg:solid-memo:studio-t12",
+    "urn:ujg:solid-memo:studio-t13",
+    "urn:ujg:solid-memo:studio-t14",
+    "urn:ujg:solid-memo:studio-t15",
+    "urn:ujg:solid-memo:studio-t16",
+    "urn:ujg:solid-memo:studio-t17",
+    "urn:ujg:solid-memo:studio-t18",
+    "urn:ujg:solid-memo:studio-t19",
+    "urn:ujg:solid-memo:studio-t20",
+    "urn:ujg:solid-memo:studio-t21"
+   ],
+   "exitRefs": [
+    "urn:ujg:solid-memo:studio-left-exit"
+   ]
+  },
+  {
+   "@id": "urn:ujg:solid-memo:app-start-surface",
+   "@type": "Surface",
+   "graphNodeRef": "urn:ujg:solid-memo:app-start"
+  },
+  {
+   "@id": "urn:ujg:solid-memo:app-empty-surface",
+   "@type": "Surface",
+   "graphNodeRef": "urn:ujg:solid-memo:app-empty"
+  },
+  {
+   "@id": "urn:ujg:solid-memo:app-decks-surface",
+   "@type": "Surface",
+   "graphNodeRef": "urn:ujg:solid-memo:app-decks"
+  },
+  {
+   "@id": "urn:ujg:solid-memo:app-studied-surface",
+   "@type": "Surface",
+   "graphNodeRef": "urn:ujg:solid-memo:app-studied"
+  },
+  {
+   "@id": "urn:ujg:solid-memo:app-discard-surface",
+   "@type": "Surface",
+   "graphNodeRef": "urn:ujg:solid-memo:app-discard"
+  },
+  {
+   "@id": "urn:ujg:solid-memo:app-signedin-surface",
+   "@type": "Surface",
+   "graphNodeRef": "urn:ujg:solid-memo:app-signedin"
+  },
+  {
+   "@id": "urn:ujg:solid-memo:app-menu-surface",
+   "@type": "Surface",
+   "graphNodeRef": "urn:ujg:solid-memo:app-menu"
+  },
+  {
+   "@id": "urn:ujg:solid-memo:app-deckmenu-surface",
+   "@type": "Surface",
+   "graphNodeRef": "urn:ujg:solid-memo:app-deckmenu"
+  },
+  {
+   "@id": "urn:ujg:solid-memo:app-offline-surface",
+   "@type": "Surface",
+   "graphNodeRef": "urn:ujg:solid-memo:app-offline"
+  },
+  {
+   "@id": "urn:ujg:solid-memo:app-loggedout-surface",
+   "@type": "Surface",
+   "graphNodeRef": "urn:ujg:solid-memo:app-loggedout"
+  },
+  {
+   "@id": "urn:ujg:solid-memo:signin-form-surface",
+   "@type": "Surface",
+   "graphNodeRef": "urn:ujg:solid-memo:signin-form"
+  },
+  {
+   "@id": "urn:ujg:solid-memo:signin-invalid-surface",
+   "@type": "Surface",
+   "graphNodeRef": "urn:ujg:solid-memo:signin-invalid"
+  },
+  {
+   "@id": "urn:ujg:solid-memo:signin-error-surface",
+   "@type": "Surface",
+   "graphNodeRef": "urn:ujg:solid-memo:signin-error"
+  },
+  {
+   "@id": "urn:ujg:solid-memo:provider-login-surface",
+   "@type": "Surface",
+   "graphNodeRef": "urn:ujg:solid-memo:provider-login"
+  },
+  {
+   "@id": "urn:ujg:solid-memo:provider-consent-surface",
+   "@type": "Surface",
+   "graphNodeRef": "urn:ujg:solid-memo:provider-consent"
+  },
+  {
+   "@id": "urn:ujg:solid-memo:connect-connected-surface",
+   "@type": "Surface",
+   "graphNodeRef": "urn:ujg:solid-memo:connect-connected"
+  },
+  {
+   "@id": "urn:ujg:solid-memo:connect-first-surface",
+   "@type": "Surface",
+   "graphNodeRef": "urn:ujg:solid-memo:connect-first"
+  },
+  {
+   "@id": "urn:ujg:solid-memo:connect-created-surface",
+   "@type": "Surface",
+   "graphNodeRef": "urn:ujg:solid-memo:connect-created"
+  },
+  {
+   "@id": "urn:ujg:solid-memo:connect-offer-surface",
+   "@type": "Surface",
+   "graphNodeRef": "urn:ujg:solid-memo:connect-offer"
+  },
+  {
+   "@id": "urn:ujg:solid-memo:connect-form-surface",
+   "@type": "Surface",
+   "graphNodeRef": "urn:ujg:solid-memo:connect-form"
+  },
+  {
+   "@id": "urn:ujg:solid-memo:connect-moved-surface",
+   "@type": "Surface",
+   "graphNodeRef": "urn:ujg:solid-memo:connect-moved"
+  },
+  {
+   "@id": "urn:ujg:solid-memo:connect-merge-surface",
+   "@type": "Surface",
+   "graphNodeRef": "urn:ujg:solid-memo:connect-merge"
+  },
+  {
+   "@id": "urn:ujg:solid-memo:connect-merged-surface",
+   "@type": "Surface",
+   "graphNodeRef": "urn:ujg:solid-memo:connect-merged"
+  },
+  {
+   "@id": "urn:ujg:solid-memo:course-chapters-surface",
+   "@type": "Surface",
+   "graphNodeRef": "urn:ujg:solid-memo:course-chapters"
+  },
+  {
+   "@id": "urn:ujg:solid-memo:course-theory-surface",
+   "@type": "Surface",
+   "graphNodeRef": "urn:ujg:solid-memo:course-theory"
+  },
+  {
+   "@id": "urn:ujg:solid-memo:course-question-surface",
+   "@type": "Surface",
+   "graphNodeRef": "urn:ujg:solid-memo:course-question"
+  },
+  {
+   "@id": "urn:ujg:solid-memo:course-wrong-surface",
+   "@type": "Surface",
+   "graphNodeRef": "urn:ujg:solid-memo:course-wrong"
+  },
+  {
+   "@id": "urn:ujg:solid-memo:library-list-surface",
+   "@type": "Surface",
+   "graphNodeRef": "urn:ujg:solid-memo:library-list"
+  },
+  {
+   "@id": "urn:ujg:solid-memo:library-search-surface",
+   "@type": "Surface",
+   "graphNodeRef": "urn:ujg:solid-memo:library-search"
+  },
+  {
+   "@id": "urn:ujg:solid-memo:library-nomatch-surface",
+   "@type": "Surface",
+   "graphNodeRef": "urn:ujg:solid-memo:library-nomatch"
+  },
+  {
+   "@id": "urn:ujg:solid-memo:library-deck-surface",
+   "@type": "Surface",
+   "graphNodeRef": "urn:ujg:solid-memo:library-deck"
+  },
+  {
+   "@id": "urn:ujg:solid-memo:library-cards-surface",
+   "@type": "Surface",
+   "graphNodeRef": "urn:ujg:solid-memo:library-cards"
+  },
+  {
+   "@id": "urn:ujg:solid-memo:library-preview-surface",
+   "@type": "Surface",
+   "graphNodeRef": "urn:ujg:solid-memo:library-preview"
+  },
+  {
+   "@id": "urn:ujg:solid-memo:library-link-surface",
+   "@type": "Surface",
+   "graphNodeRef": "urn:ujg:solid-memo:library-link"
+  },
+  {
+   "@id": "urn:ujg:solid-memo:library-try-surface",
+   "@type": "Surface",
+   "graphNodeRef": "urn:ujg:solid-memo:library-try"
+  },
+  {
+   "@id": "urn:ujg:solid-memo:library-linkerror-surface",
+   "@type": "Surface",
+   "graphNodeRef": "urn:ujg:solid-memo:library-linkerror"
+  },
+  {
+   "@id": "urn:ujg:solid-memo:library-linked-surface",
+   "@type": "Surface",
+   "graphNodeRef": "urn:ujg:solid-memo:library-linked"
+  },
+  {
+   "@id": "urn:ujg:solid-memo:library-imported-surface",
+   "@type": "Surface",
+   "graphNodeRef": "urn:ujg:solid-memo:library-imported"
+  },
+  {
+   "@id": "urn:ujg:solid-memo:deck-create-surface",
+   "@type": "Surface",
+   "graphNodeRef": "urn:ujg:solid-memo:deck-create"
+  },
+  {
+   "@id": "urn:ujg:solid-memo:deck-nolanguage-surface",
+   "@type": "Surface",
+   "graphNodeRef": "urn:ujg:solid-memo:deck-nolanguage"
+  },
+  {
+   "@id": "urn:ujg:solid-memo:deck-createfailed-surface",
+   "@type": "Surface",
+   "graphNodeRef": "urn:ujg:solid-memo:deck-createfailed"
+  },
+  {
+   "@id": "urn:ujg:solid-memo:deck-page-surface",
+   "@type": "Surface",
+   "graphNodeRef": "urn:ujg:solid-memo:deck-page"
+  },
+  {
+   "@id": "urn:ujg:solid-memo:deck-browser-surface",
+   "@type": "Surface",
+   "graphNodeRef": "urn:ujg:solid-memo:deck-browser"
+  },
+  {
+   "@id": "urn:ujg:solid-memo:deck-newcard-surface",
+   "@type": "Surface",
+   "graphNodeRef": "urn:ujg:solid-memo:deck-newcard"
+  },
+  {
+   "@id": "urn:ujg:solid-memo:deck-cardadded-surface",
+   "@type": "Surface",
+   "graphNodeRef": "urn:ujg:solid-memo:deck-cardadded"
+  },
+  {
+   "@id": "urn:ujg:solid-memo:deck-cards-surface",
+   "@type": "Surface",
+   "graphNodeRef": "urn:ujg:solid-memo:deck-cards"
+  },
+  {
+   "@id": "urn:ujg:solid-memo:deck-card-surface",
+   "@type": "Surface",
+   "graphNodeRef": "urn:ujg:solid-memo:deck-card"
+  },
+  {
+   "@id": "urn:ujg:solid-memo:deck-cardremoved-surface",
+   "@type": "Surface",
+   "graphNodeRef": "urn:ujg:solid-memo:deck-cardremoved"
+  },
+  {
+   "@id": "urn:ujg:solid-memo:deck-studied-surface",
+   "@type": "Surface",
+   "graphNodeRef": "urn:ujg:solid-memo:deck-studied"
+  },
+  {
+   "@id": "urn:ujg:solid-memo:deck-preferences-surface",
+   "@type": "Surface",
+   "graphNodeRef": "urn:ujg:solid-memo:deck-preferences"
+  },
+  {
+   "@id": "urn:ujg:solid-memo:deck-pause-surface",
+   "@type": "Surface",
+   "graphNodeRef": "urn:ujg:solid-memo:deck-pause"
+  },
+  {
+   "@id": "urn:ujg:solid-memo:study-front-surface",
+   "@type": "Surface",
+   "graphNodeRef": "urn:ujg:solid-memo:study-front"
+  },
+  {
+   "@id": "urn:ujg:solid-memo:study-back-surface",
+   "@type": "Surface",
+   "graphNodeRef": "urn:ujg:solid-memo:study-back"
+  },
+  {
+   "@id": "urn:ujg:solid-memo:study-again-surface",
+   "@type": "Surface",
+   "graphNodeRef": "urn:ujg:solid-memo:study-again"
+  },
+  {
+   "@id": "urn:ujg:solid-memo:study-undone-surface",
+   "@type": "Surface",
+   "graphNodeRef": "urn:ujg:solid-memo:study-undone"
+  },
+  {
+   "@id": "urn:ujg:solid-memo:study-finished-surface",
+   "@type": "Surface",
+   "graphNodeRef": "urn:ujg:solid-memo:study-finished"
+  },
+  {
+   "@id": "urn:ujg:solid-memo:statistics-empty-surface",
+   "@type": "Surface",
+   "graphNodeRef": "urn:ujg:solid-memo:statistics-empty"
+  },
+  {
+   "@id": "urn:ujg:solid-memo:statistics-overview-surface",
+   "@type": "Surface",
+   "graphNodeRef": "urn:ujg:solid-memo:statistics-overview"
+  },
+  {
+   "@id": "urn:ujg:solid-memo:statistics-cards-surface",
+   "@type": "Surface",
+   "graphNodeRef": "urn:ujg:solid-memo:statistics-cards"
+  },
+  {
+   "@id": "urn:ujg:solid-memo:settings-page-surface",
+   "@type": "Surface",
+   "graphNodeRef": "urn:ujg:solid-memo:settings-page"
+  },
+  {
+   "@id": "urn:ujg:solid-memo:settings-contrast-surface",
+   "@type": "Surface",
+   "graphNodeRef": "urn:ujg:solid-memo:settings-contrast"
+  },
+  {
+   "@id": "urn:ujg:solid-memo:instances-list-surface",
+   "@type": "Surface",
+   "graphNodeRef": "urn:ujg:solid-memo:instances-list"
+  },
+  {
+   "@id": "urn:ujg:solid-memo:instances-create-surface",
+   "@type": "Surface",
+   "graphNodeRef": "urn:ujg:solid-memo:instances-create"
+  },
+  {
+   "@id": "urn:ujg:solid-memo:instances-taken-surface",
+   "@type": "Surface",
+   "graphNodeRef": "urn:ujg:solid-memo:instances-taken"
+  },
+  {
+   "@id": "urn:ujg:solid-memo:instances-created-surface",
+   "@type": "Surface",
+   "graphNodeRef": "urn:ujg:solid-memo:instances-created"
+  },
+  {
+   "@id": "urn:ujg:solid-memo:instances-two-surface",
+   "@type": "Surface",
+   "graphNodeRef": "urn:ujg:solid-memo:instances-two"
+  },
+  {
+   "@id": "urn:ujg:solid-memo:instances-deleted-surface",
+   "@type": "Surface",
+   "graphNodeRef": "urn:ujg:solid-memo:instances-deleted"
+  },
+  {
+   "@id": "urn:ujg:solid-memo:studio-home-surface",
+   "@type": "Surface",
+   "graphNodeRef": "urn:ujg:solid-memo:studio-home"
+  },
+  {
+   "@id": "urn:ujg:solid-memo:studio-drafts-surface",
+   "@type": "Surface",
+   "graphNodeRef": "urn:ujg:solid-memo:studio-drafts"
+  },
+  {
+   "@id": "urn:ujg:solid-memo:studio-newdraft-surface",
+   "@type": "Surface",
+   "graphNodeRef": "urn:ujg:solid-memo:studio-newdraft"
+  },
+  {
+   "@id": "urn:ujg:solid-memo:studio-draft-surface",
+   "@type": "Surface",
+   "graphNodeRef": "urn:ujg:solid-memo:studio-draft"
+  },
+  {
+   "@id": "urn:ujg:solid-memo:studio-release-surface",
+   "@type": "Surface",
+   "graphNodeRef": "urn:ujg:solid-memo:studio-release"
+  },
+  {
+   "@id": "urn:ujg:solid-memo:studio-publish-surface",
+   "@type": "Surface",
+   "graphNodeRef": "urn:ujg:solid-memo:studio-publish"
+  },
+  {
+   "@id": "urn:ujg:solid-memo:studio-published-surface",
+   "@type": "Surface",
+   "graphNodeRef": "urn:ujg:solid-memo:studio-published"
+  },
+  {
+   "@id": "urn:ujg:solid-memo:studio-health-surface",
+   "@type": "Surface",
+   "graphNodeRef": "urn:ujg:solid-memo:studio-health"
+  },
+  {
+   "@id": "urn:ujg:solid-memo:studio-graph-surface",
+   "@type": "Surface",
+   "graphNodeRef": "urn:ujg:solid-memo:studio-graph"
+  },
+  {
+   "@id": "urn:ujg:solid-memo:studio-transfer-surface",
+   "@type": "Surface",
+   "graphNodeRef": "urn:ujg:solid-memo:studio-transfer"
+  },
+  {
+   "@id": "urn:ujg:solid-memo:studio-releases-surface",
+   "@type": "Surface",
+   "graphNodeRef": "urn:ujg:solid-memo:studio-releases"
+  },
+  {
+   "@id": "urn:ujg:solid-memo:studio-releaselist-surface",
+   "@type": "Surface",
+   "graphNodeRef": "urn:ujg:solid-memo:studio-releaselist"
+  }
+ ]
+}

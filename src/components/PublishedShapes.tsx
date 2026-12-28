@@ -43,7 +43,7 @@ export function PublishedShapes({ app, className }: { app: App; className?: stri
       <h2 className="mb-1 text-lg font-semibold">Published shapes</h2>
       <p className="mb-4 text-sm text-muted-foreground">
         The shapes {app.name} declares on its own site (Application Capability RDFa) for the data it
-        reads and writes. Switch the notation in the bar above.
+        reads and writes.
       </p>
       {data.shapes.length > 0 && (
         <>

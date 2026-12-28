@@ -1,0 +1,288 @@
+@prefix acl: <http://www.w3.org/ns/auth/acl#>.
+@prefix dcterms: <http://purl.org/dc/terms/>.
+@prefix foaf: <http://xmlns.com/foaf/0.1/>.
+@prefix ldp: <http://www.w3.org/ns/ldp#>.
+@prefix oa: <http://www.w3.org/ns/oa#>.
+@prefix pim: <http://www.w3.org/ns/pim/space#>.
+@prefix rdf: <http://www.w3.org/1999/02/22-rdf-syntax-ns#>.
+@prefix schema: <https://schema.org/>.
+@prefix sdo: <http://schema.org/>.
+@prefix sh: <http://www.w3.org/ns/shacl#>.
+@prefix solid: <http://www.w3.org/ns/solid/terms#>.
+@prefix vcard: <http://www.w3.org/2006/vcard/ns#>.
+@prefix xsd: <http://www.w3.org/2001/XMLSchema#>.
+
+# What Solid Filemanager asks the pod for at each step of its journey. A step or transition has actions
+# (sdo:potentialAction); each names method, address and the shape of the data. Web annotations on a step
+# (oa:Annotation) say which terms its screen shows or lets you change.
+<> dcterms:title "Solid Filemanager: requests to the pod"@en;
+  dcterms:source <https://github.com/Otto-AA/solid-filemanager/tree/dcfb3e17ed8b28c92b63c5d010621e16bf6e0c06>;
+  dcterms:requires <solid-filemanager.ujg.jsonld>.
+
+<#app-list-shown> a oa:Annotation; oa:motivatedBy oa:describing; oa:hasTarget <urn:ujg:solid-filemanager:app-list>;
+  oa:hasBody ldp:contains, rdf:type.
+<#app-filtered-shown> a oa:Annotation; oa:motivatedBy oa:describing; oa:hasTarget <urn:ujg:solid-filemanager:app-filtered>;
+  oa:hasBody ldp:contains, rdf:type.
+<#app-selected-shown> a oa:Annotation; oa:motivatedBy oa:describing; oa:hasTarget <urn:ujg:solid-filemanager:app-selected>;
+  oa:hasBody ldp:contains, rdf:type.
+<#received-shown-shown> a oa:Annotation; oa:motivatedBy oa:describing; oa:hasTarget <urn:ujg:solid-filemanager:received-shown>;
+  oa:hasBody ldp:contains, rdf:type.
+<#copy-picker-shown> a oa:Annotation; oa:motivatedBy oa:describing; oa:hasTarget <urn:ujg:solid-filemanager:copy-picker>;
+  oa:hasBody ldp:contains, rdf:type.
+<#move-picker-shown> a oa:Annotation; oa:motivatedBy oa:describing; oa:hasTarget <urn:ujg:solid-filemanager:move-picker>;
+  oa:hasBody ldp:contains, rdf:type.
+
+<urn:ujg:solid-filemanager:app-loading> sdo:potentialAction <#app-loading-1>.
+<#app-loading-1> a sdo:ReadAction; sdo:position 1; sdo:description "One request per folder. Read again after every change and with Refresh, otherwise kept in memory."@en;
+  sdo:target [ a sdo:EntryPoint; sdo:httpMethod "GET"; sdo:urlTemplate "{pod}{folder}/" ];
+  dcterms:conformsTo <#FolderShape>;
+  dcterms:source <https://github.com/Otto-AA/solid-filemanager/blob/dcfb3e17ed8b28c92b63c5d010621e16bf6e0c06/src/Api/ApiHandler.ts#L78>.
+
+<urn:ujg:solid-filemanager:received-shown> sdo:potentialAction <#received-shown-1>.
+<#received-shown-1> a sdo:ReadAction; sdo:position 1; sdo:description "The folder behind the link, in the other person’s pod."@en;
+  sdo:target [ a sdo:EntryPoint; sdo:httpMethod "GET"; sdo:urlTemplate "{ownerPod}{folder}/" ];
+  dcterms:conformsTo <#FolderShape>;
+  dcterms:source <https://github.com/Otto-AA/solid-filemanager/blob/dcfb3e17ed8b28c92b63c5d010621e16bf6e0c06/src/Api/ApiHandler.ts#L78>.
+
+<urn:ujg:solid-filemanager:received-refused> sdo:potentialAction <#received-refused-1>.
+<#received-refused-1> a sdo:ReadAction; sdo:position 1; sdo:description "Refused: this person may not read the folder."@en;
+  sdo:target [ a sdo:EntryPoint; sdo:httpMethod "GET"; sdo:urlTemplate "{ownerPod}{folder}/" ];
+  dcterms:conformsTo <#FolderShape>;
+  dcterms:source <https://github.com/Otto-AA/solid-filemanager/blob/dcfb3e17ed8b28c92b63c5d010621e16bf6e0c06/src/Api/ApiHandler.ts#L78>.
+
+<urn:ujg:solid-filemanager:edit-loading> sdo:potentialAction <#edit-loading-1>.
+<#edit-loading-1> a sdo:ReadAction; sdo:position 1; sdo:description "The whole file as text, whatever its type."@en;
+  sdo:target [ a sdo:EntryPoint; sdo:httpMethod "GET"; sdo:urlTemplate "{pod}{folder}/{file}" ];
+  dcterms:source <https://github.com/Otto-AA/solid-filemanager/blob/dcfb3e17ed8b28c92b63c5d010621e16bf6e0c06/src/Api/ApiHandler.ts#L99>.
+
+<urn:ujg:solid-filemanager:edit-saving> sdo:potentialAction <#edit-saving-1>.
+<#edit-saving-1> a sdo:UpdateAction; sdo:position 1; sdo:description "The whole file is replaced. A change made elsewhere in the meantime is lost, because the app doesn’t check for one."@en;
+  sdo:target [ a sdo:EntryPoint; sdo:httpMethod "PUT"; sdo:urlTemplate "{pod}{folder}/{file}" ];
+  dcterms:source <https://github.com/Otto-AA/solid-filemanager/blob/dcfb3e17ed8b28c92b63c5d010621e16bf6e0c06/src/Api/ApiHandler.ts#L256>.
+
+<urn:ujg:solid-filemanager:preview-image-loading> sdo:potentialAction <#preview-image-loading-1>.
+<#preview-image-loading-1> a sdo:ReadAction; sdo:position 1; sdo:description "The whole image."@en;
+  sdo:target [ a sdo:EntryPoint; sdo:httpMethod "GET"; sdo:urlTemplate "{pod}{folder}/{file}" ];
+  dcterms:source <https://github.com/Otto-AA/solid-filemanager/blob/dcfb3e17ed8b28c92b63c5d010621e16bf6e0c06/src/Api/ApiHandler.ts#L99>.
+
+<urn:ujg:solid-filemanager:preview-media> sdo:potentialAction <#preview-media-1>.
+<#preview-media-1> a sdo:ReadAction; sdo:position 1; sdo:description "The player asks for the file itself, without the login. So only public files play."@en;
+  sdo:target [ a sdo:EntryPoint; sdo:httpMethod "GET"; sdo:urlTemplate "{pod}{folder}/{file}" ].
+
+<urn:ujg:solid-filemanager:download-file> sdo:potentialAction <#download-file-1>.
+<#download-file-1> a sdo:ReadAction; sdo:position 1; sdo:description "The whole file, then the browser saves it."@en;
+  sdo:target [ a sdo:EntryPoint; sdo:httpMethod "GET"; sdo:urlTemplate "{pod}{folder}/{file}" ];
+  dcterms:source <https://github.com/Otto-AA/solid-filemanager/blob/dcfb3e17ed8b28c92b63c5d010621e16bf6e0c06/src/Api/ApiHandler.ts#L99>.
+
+<urn:ujg:solid-filemanager:download-zip> sdo:potentialAction <#download-zip-1>, <#download-zip-2>.
+<#download-zip-1> a sdo:ReadAction; sdo:position 1; sdo:description "Every folder inside is listed."@en;
+  sdo:target [ a sdo:EntryPoint; sdo:httpMethod "GET"; sdo:urlTemplate "{pod}{folder}/" ];
+  dcterms:conformsTo <#FolderShape>;
+  dcterms:source <https://github.com/Otto-AA/solid-filemanager/blob/dcfb3e17ed8b28c92b63c5d010621e16bf6e0c06/src/Api/ApiHandler.ts#L298>.
+<#download-zip-2> a sdo:ReadAction; sdo:position 2; sdo:description "Every file is read, one request each. The zip is made in the browser."@en;
+  sdo:target [ a sdo:EntryPoint; sdo:httpMethod "GET"; sdo:urlTemplate "{pod}{folder}/{file}" ];
+  dcterms:source <https://github.com/Otto-AA/solid-filemanager/blob/dcfb3e17ed8b28c92b63c5d010621e16bf6e0c06/src/Api/ApiHandler.ts#L302>.
+
+<urn:ujg:solid-filemanager:upload-uploading> sdo:potentialAction <#upload-uploading-1>.
+<#upload-uploading-1> a sdo:UpdateAction; sdo:position 1; sdo:description "One request per file. A file with the same name is replaced without a question."@en;
+  sdo:target [ a sdo:EntryPoint; sdo:httpMethod "PUT"; sdo:urlTemplate "{pod}{folder}/{file}" ];
+  dcterms:source <https://github.com/Otto-AA/solid-filemanager/blob/dcfb3e17ed8b28c92b63c5d010621e16bf6e0c06/src/Api/ApiHandler.ts#L245>.
+
+<urn:ujg:solid-filemanager:create-folder-saving> sdo:potentialAction <#create-folder-saving-1>, <#create-folder-saving-2>, <#create-folder-saving-3>.
+<#create-folder-saving-1> a sdo:ReadAction; sdo:position 1; sdo:description "Is there already a folder with this name? If so, it is kept and nothing is created."@en;
+  sdo:target [ a sdo:EntryPoint; sdo:httpMethod "HEAD"; sdo:urlTemplate "{pod}{folder}/{subfolder}/" ];
+  dcterms:source <https://github.com/Otto-AA/solid-filemanager/blob/dcfb3e17ed8b28c92b63c5d010621e16bf6e0c06/src/Api/ApiHandler.ts#L139>.
+<#create-folder-saving-2> a sdo:ReadAction; sdo:position 2; sdo:description "Is the folder around it there? If not, it would be created first."@en;
+  sdo:target [ a sdo:EntryPoint; sdo:httpMethod "HEAD"; sdo:urlTemplate "{pod}{folder}/" ];
+  dcterms:source <https://github.com/Otto-AA/solid-filemanager/blob/dcfb3e17ed8b28c92b63c5d010621e16bf6e0c06/src/Api/ApiHandler.ts#L139>.
+<#create-folder-saving-3> a sdo:CreateAction; sdo:position 3; sdo:description "The name is only a suggestion to the pod."@en;
+  sdo:target [ a sdo:EntryPoint; sdo:httpMethod "POST"; sdo:urlTemplate "{pod}{folder}/" ];
+  dcterms:source <https://github.com/Otto-AA/solid-filemanager/blob/dcfb3e17ed8b28c92b63c5d010621e16bf6e0c06/src/Api/ApiHandler.ts#L139>.
+
+<urn:ujg:solid-filemanager:create-file-creating> sdo:potentialAction <#create-file-creating-1>.
+<#create-file-creating-1> a sdo:UpdateAction; sdo:position 1; sdo:description "An empty file. It replaces a file with the same name, without a warning."@en;
+  sdo:target [ a sdo:EntryPoint; sdo:httpMethod "PUT"; sdo:urlTemplate "{pod}{folder}/{file}" ];
+  dcterms:source <https://github.com/Otto-AA/solid-filemanager/blob/dcfb3e17ed8b28c92b63c5d010621e16bf6e0c06/src/Actions/Actions.ts#L95>.
+
+<urn:ujg:solid-filemanager:copy-picker> sdo:potentialAction <#copy-picker-1>.
+<#copy-picker-1> a sdo:ReadAction; sdo:position 1; sdo:description "Lists each folder on the way to the target."@en;
+  sdo:target [ a sdo:EntryPoint; sdo:httpMethod "GET"; sdo:urlTemplate "{pod}{target}/" ];
+  dcterms:conformsTo <#FolderShape>;
+  dcterms:source <https://github.com/Otto-AA/solid-filemanager/blob/dcfb3e17ed8b28c92b63c5d010621e16bf6e0c06/src/Components/Dialogs/ChooseLocation/ChooseLocation.tsx#L56>.
+
+<urn:ujg:solid-filemanager:move-picker> sdo:potentialAction <#move-picker-1>.
+<#move-picker-1> a sdo:ReadAction; sdo:position 1; sdo:description "Lists each folder on the way to the target."@en;
+  sdo:target [ a sdo:EntryPoint; sdo:httpMethod "GET"; sdo:urlTemplate "{pod}{target}/" ];
+  dcterms:conformsTo <#FolderShape>;
+  dcterms:source <https://github.com/Otto-AA/solid-filemanager/blob/dcfb3e17ed8b28c92b63c5d010621e16bf6e0c06/src/Components/Dialogs/ChooseLocation/ChooseLocation.tsx#L56>.
+
+<urn:ujg:solid-filemanager:copy-working> sdo:potentialAction <#copy-working-1>, <#copy-working-2>, <#copy-working-3>, <#copy-working-4>, <#copy-working-5>, <#copy-working-6>, <#copy-working-7>, <#copy-working-8>.
+<#copy-working-1> a sdo:ReadAction; sdo:position 1; sdo:description "The original is read into the browser first."@en;
+  sdo:target [ a sdo:EntryPoint; sdo:httpMethod "GET"; sdo:urlTemplate "{pod}{folder}/{file}" ];
+  dcterms:source <https://github.com/Otto-AA/solid-filemanager/blob/dcfb3e17ed8b28c92b63c5d010621e16bf6e0c06/src/Api/ApiHandler.ts#L219>.
+<#copy-working-2> a sdo:UpdateAction; sdo:position 2; sdo:description "The copy. A file with the same name is replaced."@en;
+  sdo:target [ a sdo:EntryPoint; sdo:httpMethod "PUT"; sdo:urlTemplate "{pod}{target}/{file}" ];
+  dcterms:source <https://github.com/Otto-AA/solid-filemanager/blob/dcfb3e17ed8b28c92b63c5d010621e16bf6e0c06/src/Api/ApiHandler.ts#L219>.
+<#copy-working-3> a sdo:ReadAction; sdo:position 3; sdo:description "Where is the file with extra data (.meta) of the original?"@en;
+  sdo:target [ a sdo:EntryPoint; sdo:httpMethod "HEAD"; sdo:urlTemplate "{pod}{folder}/{file}" ];
+  dcterms:source <https://github.com/Otto-AA/solid-filemanager/blob/dcfb3e17ed8b28c92b63c5d010621e16bf6e0c06/src/Api/ApiHandler.ts#L219>.
+<#copy-working-4> a sdo:ReadAction; sdo:position 4; sdo:description "And where would it be for the copy?"@en;
+  sdo:target [ a sdo:EntryPoint; sdo:httpMethod "HEAD"; sdo:urlTemplate "{pod}{target}/{file}" ];
+  dcterms:source <https://github.com/Otto-AA/solid-filemanager/blob/dcfb3e17ed8b28c92b63c5d010621e16bf6e0c06/src/Api/ApiHandler.ts#L219>.
+<#copy-working-5> a sdo:ReadAction; sdo:position 5; sdo:description "Reads the extra data."@en;
+  sdo:target [ a sdo:EntryPoint; sdo:httpMethod "GET"; sdo:urlTemplate "{pod}{folder}/{file}.meta" ];
+  dcterms:source <https://github.com/Otto-AA/solid-filemanager/blob/dcfb3e17ed8b28c92b63c5d010621e16bf6e0c06/src/Api/ApiHandler.ts#L219>.
+<#copy-working-6> a sdo:UpdateAction; sdo:position 6; sdo:description "Some servers refuse this (405). Then everything stops here: the copy exists already, but the app shows an error."@en;
+  sdo:target [ a sdo:EntryPoint; sdo:httpMethod "PUT"; sdo:urlTemplate "{pod}{target}/{file}.meta" ];
+  dcterms:source <https://github.com/Otto-AA/solid-filemanager/blob/dcfb3e17ed8b28c92b63c5d010621e16bf6e0c06/src/Api/ApiHandler.ts#L219>.
+<#copy-working-7> a sdo:ReadAction; sdo:position 7; sdo:description "For a folder: what is in it. Everything inside is copied one by one."@en;
+  sdo:target [ a sdo:EntryPoint; sdo:httpMethod "GET"; sdo:urlTemplate "{pod}{folder}/{subfolder}/" ];
+  dcterms:conformsTo <#FolderShape>;
+  dcterms:source <https://github.com/Otto-AA/solid-filemanager/blob/dcfb3e17ed8b28c92b63c5d010621e16bf6e0c06/src/Api/ApiHandler.ts#L212>.
+<#copy-working-8> a sdo:CreateAction; sdo:position 8; sdo:description "For a folder: makes the new one, unless it is there."@en;
+  sdo:target [ a sdo:EntryPoint; sdo:httpMethod "POST"; sdo:urlTemplate "{pod}{target}/" ];
+  dcterms:source <https://github.com/Otto-AA/solid-filemanager/blob/dcfb3e17ed8b28c92b63c5d010621e16bf6e0c06/src/Api/ApiHandler.ts#L212>.
+
+<urn:ujg:solid-filemanager:move-working> sdo:potentialAction <#move-working-1>, <#move-working-2>, <#move-working-3>, <#move-working-4>, <#move-working-5>, <#move-working-6>, <#move-working-7>, <#move-working-8>, <#move-working-9>.
+<#move-working-1> a sdo:ReadAction; sdo:position 1; sdo:description "The original is read into the browser first."@en;
+  sdo:target [ a sdo:EntryPoint; sdo:httpMethod "GET"; sdo:urlTemplate "{pod}{folder}/{file}" ];
+  dcterms:source <https://github.com/Otto-AA/solid-filemanager/blob/dcfb3e17ed8b28c92b63c5d010621e16bf6e0c06/src/Api/ApiHandler.ts#L219>.
+<#move-working-2> a sdo:UpdateAction; sdo:position 2; sdo:description "A pod can’t move files, so the app copies. A file with the same name is replaced, and own access rules aren’t taken along."@en;
+  sdo:target [ a sdo:EntryPoint; sdo:httpMethod "PUT"; sdo:urlTemplate "{pod}{target}/{file}" ];
+  dcterms:source <https://github.com/Otto-AA/solid-filemanager/blob/dcfb3e17ed8b28c92b63c5d010621e16bf6e0c06/src/Api/ApiHandler.ts#L219>.
+<#move-working-3> a sdo:ReadAction; sdo:position 3; sdo:description "Where is the file with extra data (.meta) of the original?"@en;
+  sdo:target [ a sdo:EntryPoint; sdo:httpMethod "HEAD"; sdo:urlTemplate "{pod}{folder}/{file}" ];
+  dcterms:source <https://github.com/Otto-AA/solid-filemanager/blob/dcfb3e17ed8b28c92b63c5d010621e16bf6e0c06/src/Api/ApiHandler.ts#L219>.
+<#move-working-4> a sdo:ReadAction; sdo:position 4; sdo:description "And where would it be for the copy?"@en;
+  sdo:target [ a sdo:EntryPoint; sdo:httpMethod "HEAD"; sdo:urlTemplate "{pod}{target}/{file}" ];
+  dcterms:source <https://github.com/Otto-AA/solid-filemanager/blob/dcfb3e17ed8b28c92b63c5d010621e16bf6e0c06/src/Api/ApiHandler.ts#L219>.
+<#move-working-5> a sdo:ReadAction; sdo:position 5; sdo:description "Reads the extra data."@en;
+  sdo:target [ a sdo:EntryPoint; sdo:httpMethod "GET"; sdo:urlTemplate "{pod}{folder}/{file}.meta" ];
+  dcterms:source <https://github.com/Otto-AA/solid-filemanager/blob/dcfb3e17ed8b28c92b63c5d010621e16bf6e0c06/src/Api/ApiHandler.ts#L219>.
+<#move-working-6> a sdo:UpdateAction; sdo:position 6; sdo:description "Some servers refuse this (405). Then everything stops here: the copy exists already, and the original stays too, and the app shows an error."@en;
+  sdo:target [ a sdo:EntryPoint; sdo:httpMethod "PUT"; sdo:urlTemplate "{pod}{target}/{file}.meta" ];
+  dcterms:source <https://github.com/Otto-AA/solid-filemanager/blob/dcfb3e17ed8b28c92b63c5d010621e16bf6e0c06/src/Api/ApiHandler.ts#L219>.
+<#move-working-7> a sdo:ReadAction; sdo:position 7; sdo:description "For a folder: what is in it. Everything inside is copied one by one."@en;
+  sdo:target [ a sdo:EntryPoint; sdo:httpMethod "GET"; sdo:urlTemplate "{pod}{folder}/{subfolder}/" ];
+  dcterms:conformsTo <#FolderShape>;
+  dcterms:source <https://github.com/Otto-AA/solid-filemanager/blob/dcfb3e17ed8b28c92b63c5d010621e16bf6e0c06/src/Api/ApiHandler.ts#L212>.
+<#move-working-8> a sdo:CreateAction; sdo:position 8; sdo:description "For a folder: makes the new one, unless it is there."@en;
+  sdo:target [ a sdo:EntryPoint; sdo:httpMethod "POST"; sdo:urlTemplate "{pod}{target}/" ];
+  dcterms:source <https://github.com/Otto-AA/solid-filemanager/blob/dcfb3e17ed8b28c92b63c5d010621e16bf6e0c06/src/Api/ApiHandler.ts#L212>.
+<#move-working-9> a sdo:DeleteAction; sdo:position 9; sdo:description "The original, once everything is copied."@en;
+  sdo:target [ a sdo:EntryPoint; sdo:httpMethod "DELETE"; sdo:urlTemplate "{pod}{folder}/{file}" ];
+  dcterms:source <https://github.com/Otto-AA/solid-filemanager/blob/dcfb3e17ed8b28c92b63c5d010621e16bf6e0c06/src/Api/ApiHandler.ts#L192>.
+
+<urn:ujg:solid-filemanager:move-same-folder> sdo:potentialAction <#move-same-folder-1>, <#move-same-folder-2>, <#move-same-folder-3>.
+<#move-same-folder-1> a sdo:ReadAction; sdo:position 1; sdo:description "Target and original are the same file here."@en;
+  sdo:target [ a sdo:EntryPoint; sdo:httpMethod "GET"; sdo:urlTemplate "{pod}{folder}/{file}" ];
+  dcterms:source <https://github.com/Otto-AA/solid-filemanager/blob/dcfb3e17ed8b28c92b63c5d010621e16bf6e0c06/src/Api/ApiHandler.ts#L219>.
+<#move-same-folder-2> a sdo:UpdateAction; sdo:position 2; sdo:description "The file is written onto itself."@en;
+  sdo:target [ a sdo:EntryPoint; sdo:httpMethod "PUT"; sdo:urlTemplate "{pod}{folder}/{file}" ];
+  dcterms:source <https://github.com/Otto-AA/solid-filemanager/blob/dcfb3e17ed8b28c92b63c5d010621e16bf6e0c06/src/Api/ApiHandler.ts#L219>.
+<#move-same-folder-3> a sdo:DeleteAction; sdo:position 3; sdo:description "Then the “original” is removed: the file is gone. A server that refuses .meta files stops the app before this."@en;
+  sdo:target [ a sdo:EntryPoint; sdo:httpMethod "DELETE"; sdo:urlTemplate "{pod}{folder}/{file}" ];
+  dcterms:source <https://github.com/Otto-AA/solid-filemanager/blob/dcfb3e17ed8b28c92b63c5d010621e16bf6e0c06/src/Api/ApiHandler.ts#L192>.
+
+<urn:ujg:solid-filemanager:rename-saving> sdo:potentialAction <#rename-saving-1>, <#rename-saving-2>, <#rename-saving-3>, <#rename-saving-4>, <#rename-saving-5>, <#rename-saving-6>, <#rename-saving-7>, <#rename-saving-8>, <#rename-saving-9>.
+<#rename-saving-1> a sdo:ReadAction; sdo:position 1; sdo:description "The original is read into the browser first."@en;
+  sdo:target [ a sdo:EntryPoint; sdo:httpMethod "GET"; sdo:urlTemplate "{pod}{folder}/{file}" ];
+  dcterms:source <https://github.com/Otto-AA/solid-filemanager/blob/dcfb3e17ed8b28c92b63c5d010621e16bf6e0c06/src/Api/ApiHandler.ts#L113>.
+<#rename-saving-2> a sdo:UpdateAction; sdo:position 2; sdo:description "A pod can’t rename, so the app makes a copy with the new name. A file that has this name already is replaced."@en;
+  sdo:target [ a sdo:EntryPoint; sdo:httpMethod "PUT"; sdo:urlTemplate "{pod}{folder}/{newName}" ];
+  dcterms:source <https://github.com/Otto-AA/solid-filemanager/blob/dcfb3e17ed8b28c92b63c5d010621e16bf6e0c06/src/Api/ApiHandler.ts#L113>.
+<#rename-saving-3> a sdo:ReadAction; sdo:position 3; sdo:description "Where is the file with extra data (.meta) of the original?"@en;
+  sdo:target [ a sdo:EntryPoint; sdo:httpMethod "HEAD"; sdo:urlTemplate "{pod}{folder}/{file}" ];
+  dcterms:source <https://github.com/Otto-AA/solid-filemanager/blob/dcfb3e17ed8b28c92b63c5d010621e16bf6e0c06/src/Api/ApiHandler.ts#L113>.
+<#rename-saving-4> a sdo:ReadAction; sdo:position 4; sdo:description "And where would it be for the copy?"@en;
+  sdo:target [ a sdo:EntryPoint; sdo:httpMethod "HEAD"; sdo:urlTemplate "{pod}{folder}/{newName}" ];
+  dcterms:source <https://github.com/Otto-AA/solid-filemanager/blob/dcfb3e17ed8b28c92b63c5d010621e16bf6e0c06/src/Api/ApiHandler.ts#L113>.
+<#rename-saving-5> a sdo:ReadAction; sdo:position 5; sdo:description "Reads the extra data."@en;
+  sdo:target [ a sdo:EntryPoint; sdo:httpMethod "GET"; sdo:urlTemplate "{pod}{folder}/{file}.meta" ];
+  dcterms:source <https://github.com/Otto-AA/solid-filemanager/blob/dcfb3e17ed8b28c92b63c5d010621e16bf6e0c06/src/Api/ApiHandler.ts#L113>.
+<#rename-saving-6> a sdo:UpdateAction; sdo:position 6; sdo:description "Some servers refuse this (405). Then everything stops here: the copy exists already, and the original stays too, and the app shows an error."@en;
+  sdo:target [ a sdo:EntryPoint; sdo:httpMethod "PUT"; sdo:urlTemplate "{pod}{folder}/{newName}.meta" ];
+  dcterms:source <https://github.com/Otto-AA/solid-filemanager/blob/dcfb3e17ed8b28c92b63c5d010621e16bf6e0c06/src/Api/ApiHandler.ts#L113>.
+<#rename-saving-7> a sdo:ReadAction; sdo:position 7; sdo:description "Its own access rules, if it has any."@en;
+  sdo:target [ a sdo:EntryPoint; sdo:httpMethod "GET"; sdo:urlTemplate "{pod}{folder}/{file}.acl" ];
+  dcterms:conformsTo <#AuthorizationShape>;
+  dcterms:source <https://github.com/Otto-AA/solid-filemanager/blob/dcfb3e17ed8b28c92b63c5d010621e16bf6e0c06/src/Api/ApiHandler.ts#L113>.
+<#rename-saving-8> a sdo:UpdateAction; sdo:position 8; sdo:description "The same rules for the new address."@en;
+  sdo:target [ a sdo:EntryPoint; sdo:httpMethod "PUT"; sdo:urlTemplate "{pod}{folder}/{newName}.acl" ];
+  dcterms:conformsTo <#AuthorizationShape>;
+  dcterms:source <https://github.com/Otto-AA/solid-filemanager/blob/dcfb3e17ed8b28c92b63c5d010621e16bf6e0c06/src/Api/ApiHandler.ts#L113>.
+<#rename-saving-9> a sdo:DeleteAction; sdo:position 9; sdo:description "The file with the old name, once everything is copied."@en;
+  sdo:target [ a sdo:EntryPoint; sdo:httpMethod "DELETE"; sdo:urlTemplate "{pod}{folder}/{file}" ];
+  dcterms:source <https://github.com/Otto-AA/solid-filemanager/blob/dcfb3e17ed8b28c92b63c5d010621e16bf6e0c06/src/Api/ApiHandler.ts#L113>.
+
+<urn:ujg:solid-filemanager:remove-removing> sdo:potentialAction <#remove-removing-1>, <#remove-removing-2>, <#remove-removing-3>.
+<#remove-removing-1> a sdo:DeleteAction; sdo:position 1; sdo:description "At once, one request per item."@en;
+  sdo:target [ a sdo:EntryPoint; sdo:httpMethod "DELETE"; sdo:urlTemplate "{pod}{folder}/{file}" ];
+  dcterms:source <https://github.com/Otto-AA/solid-filemanager/blob/dcfb3e17ed8b28c92b63c5d010621e16bf6e0c06/src/Api/ApiHandler.ts#L151>.
+<#remove-removing-2> a sdo:DeleteAction; sdo:position 2; sdo:description "A folder, but asked for without the slash at the end. Some servers answer “not found” (404)."@en;
+  sdo:target [ a sdo:EntryPoint; sdo:httpMethod "DELETE"; sdo:urlTemplate "{pod}{folder}/{subfolder}" ];
+  dcterms:source <https://github.com/Otto-AA/solid-filemanager/blob/dcfb3e17ed8b28c92b63c5d010621e16bf6e0c06/src/Api/ApiHandler.ts#L151>.
+<#remove-removing-3> a sdo:DeleteAction; sdo:position 3; sdo:description "Only on servers that answer 301 or 409 to that: the folder with everything in it, item by item."@en;
+  sdo:target [ a sdo:EntryPoint; sdo:httpMethod "DELETE"; sdo:urlTemplate "{pod}{folder}/{subfolder}/" ];
+  dcterms:source <https://github.com/Otto-AA/solid-filemanager/blob/dcfb3e17ed8b28c92b63c5d010621e16bf6e0c06/src/Api/ApiHandler.ts#L156>.
+
+<urn:ujg:solid-filemanager:remove-silent> sdo:potentialAction <#remove-silent-1>.
+<#remove-silent-1> a sdo:DeleteAction; sdo:position 1; sdo:description "“Not found” counts as removed, so no message appears, and the folder is still there."@en;
+  sdo:target [ a sdo:EntryPoint; sdo:httpMethod "DELETE"; sdo:urlTemplate "{pod}{folder}/{subfolder}" ];
+  dcterms:source <https://github.com/Otto-AA/solid-filemanager/blob/dcfb3e17ed8b28c92b63c5d010621e16bf6e0c06/src/Api/ApiHandler.ts#L158>.
+
+<urn:ujg:solid-filemanager:zip-zipping> sdo:potentialAction <#zip-zipping-1>, <#zip-zipping-2>, <#zip-zipping-3>.
+<#zip-zipping-1> a sdo:ReadAction; sdo:position 1; sdo:description "Every folder inside is listed."@en;
+  sdo:target [ a sdo:EntryPoint; sdo:httpMethod "GET"; sdo:urlTemplate "{pod}{folder}/" ];
+  dcterms:conformsTo <#FolderShape>;
+  dcterms:source <https://github.com/Otto-AA/solid-filemanager/blob/dcfb3e17ed8b28c92b63c5d010621e16bf6e0c06/src/Api/ApiHandler.ts#L298>.
+<#zip-zipping-2> a sdo:ReadAction; sdo:position 2; sdo:description "Every file is read, one request each."@en;
+  sdo:target [ a sdo:EntryPoint; sdo:httpMethod "GET"; sdo:urlTemplate "{pod}{folder}/{file}" ];
+  dcterms:source <https://github.com/Otto-AA/solid-filemanager/blob/dcfb3e17ed8b28c92b63c5d010621e16bf6e0c06/src/Api/ApiHandler.ts#L302>.
+<#zip-zipping-3> a sdo:UpdateAction; sdo:position 3; sdo:description "The zip is made in the browser and then uploaded."@en;
+  sdo:target [ a sdo:EntryPoint; sdo:httpMethod "PUT"; sdo:urlTemplate "{pod}{folder}/{name}.zip" ];
+  dcterms:source <https://github.com/Otto-AA/solid-filemanager/blob/dcfb3e17ed8b28c92b63c5d010621e16bf6e0c06/src/Actions/Actions.ts#L225>.
+
+<urn:ujg:solid-filemanager:extract-plain> sdo:potentialAction <#extract-plain-1>, <#extract-plain-2>, <#extract-plain-3>.
+<#extract-plain-1> a sdo:ReadAction; sdo:position 1; sdo:description "The whole zip is read and unpacked in the browser."@en;
+  sdo:target [ a sdo:EntryPoint; sdo:httpMethod "GET"; sdo:urlTemplate "{pod}{folder}/{name}.zip" ];
+  dcterms:source <https://github.com/Otto-AA/solid-filemanager/blob/dcfb3e17ed8b28c92b63c5d010621e16bf6e0c06/src/Api/ApiHandler.ts#L325>.
+<#extract-plain-2> a sdo:CreateAction; sdo:position 2; sdo:description "Each folder in the zip, unless it is there."@en;
+  sdo:target [ a sdo:EntryPoint; sdo:httpMethod "POST"; sdo:urlTemplate "{pod}{folder}/" ];
+  dcterms:source <https://github.com/Otto-AA/solid-filemanager/blob/dcfb3e17ed8b28c92b63c5d010621e16bf6e0c06/src/Api/ApiHandler.ts#L344>.
+<#extract-plain-3> a sdo:UpdateAction; sdo:position 3; sdo:description "Each file in the zip. A file with the same name is replaced."@en;
+  sdo:target [ a sdo:EntryPoint; sdo:httpMethod "PUT"; sdo:urlTemplate "{pod}{folder}/{file}" ];
+  dcterms:source <https://github.com/Otto-AA/solid-filemanager/blob/dcfb3e17ed8b28c92b63c5d010621e16bf6e0c06/src/Api/ApiHandler.ts#L350>.
+
+<urn:ujg:solid-filemanager:extract-with-rules> sdo:potentialAction <#extract-with-rules-1>, <#extract-with-rules-2>, <#extract-with-rules-3>, <#extract-with-rules-4>, <#extract-with-rules-5>.
+<#extract-with-rules-1> a sdo:ReadAction; sdo:position 1; sdo:description "The whole zip is read and unpacked in the browser."@en;
+  sdo:target [ a sdo:EntryPoint; sdo:httpMethod "GET"; sdo:urlTemplate "{pod}{folder}/{name}.zip" ];
+  dcterms:source <https://github.com/Otto-AA/solid-filemanager/blob/dcfb3e17ed8b28c92b63c5d010621e16bf6e0c06/src/Api/ApiHandler.ts#L319>.
+<#extract-with-rules-2> a sdo:CreateAction; sdo:position 2; sdo:description "Each folder in the zip, unless it is there."@en;
+  sdo:target [ a sdo:EntryPoint; sdo:httpMethod "POST"; sdo:urlTemplate "{pod}{folder}/" ];
+  dcterms:source <https://github.com/Otto-AA/solid-filemanager/blob/dcfb3e17ed8b28c92b63c5d010621e16bf6e0c06/src/Api/ApiHandler.ts#L319>.
+<#extract-with-rules-3> a sdo:UpdateAction; sdo:position 3; sdo:description "Each file in the zip. A file with the same name is replaced."@en;
+  sdo:target [ a sdo:EntryPoint; sdo:httpMethod "PUT"; sdo:urlTemplate "{pod}{folder}/{file}" ];
+  dcterms:source <https://github.com/Otto-AA/solid-filemanager/blob/dcfb3e17ed8b28c92b63c5d010621e16bf6e0c06/src/Api/ApiHandler.ts#L319>.
+<#extract-with-rules-4> a sdo:UpdateAction; sdo:position 4; sdo:description "Access rules from the zip, if that setting is on."@en;
+  sdo:target [ a sdo:EntryPoint; sdo:httpMethod "PUT"; sdo:urlTemplate "{pod}{folder}/{file}.acl" ];
+  dcterms:conformsTo <#AuthorizationShape>;
+  dcterms:source <https://github.com/Otto-AA/solid-filemanager/blob/dcfb3e17ed8b28c92b63c5d010621e16bf6e0c06/src/Api/ApiHandler.ts#L319>.
+<#extract-with-rules-5> a sdo:UpdateAction; sdo:position 5; sdo:description "Extra data from the zip, if that setting is on."@en;
+  sdo:target [ a sdo:EntryPoint; sdo:httpMethod "PUT"; sdo:urlTemplate "{pod}{folder}/{file}.meta" ];
+  dcterms:source <https://github.com/Otto-AA/solid-filemanager/blob/dcfb3e17ed8b28c92b63c5d010621e16bf6e0c06/src/Api/ApiHandler.ts#L319>.
+
+<#FolderShape> a sh:NodeShape; sh:name "Folder";
+  sh:targetClass ldp:Container;
+  sh:property [ sh:path ldp:contains; sh:order 0; sh:node <#ItemShape>; sh:description "The name on the screen is taken from the address."@en ].
+
+<#ItemShape> a sh:NodeShape; sh:name "Item";
+  sh:property [ sh:path rdf:type; sh:order 0; sh:nodeKind sh:IRI; sh:minCount 1; sh:description "Tells folders (ldp:BasicContainer) from files."@en ].
+
+<#AuthorizationShape> a sh:NodeShape; sh:name "Authorization";
+  sh:targetClass acl:Authorization;
+  sh:property [ sh:path acl:accessTo; sh:order 0; sh:nodeKind sh:IRI ];
+  sh:property [ sh:path acl:default; sh:order 1; sh:nodeKind sh:IRI ];
+  sh:property [ sh:path acl:agent; sh:order 2; sh:nodeKind sh:IRI ];
+  sh:property [ sh:path acl:agentClass; sh:order 3; sh:nodeKind sh:IRI ];
+  sh:property [ sh:path acl:mode; sh:order 4; sh:nodeKind sh:IRI; sh:minCount 1 ].

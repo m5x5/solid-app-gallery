@@ -1,0 +1,1759 @@
+{
+ "@context": [
+  "https://ujg.specs.openuji.org/ed/ns/core.context.jsonld",
+  "https://ujg.specs.openuji.org/ed/ns/graph.context.jsonld",
+  "https://ujg.specs.openuji.org/ed/ns/surface.context.jsonld",
+  "https://solid-app-gallery.mpeters.dev/journeys/ujg-ref-keys.context.jsonld"
+ ],
+ "@id": "urn:ujg:happy-track",
+ "@type": "UJGDocument",
+ "nodes": [
+  {
+   "@id": "urn:ujg:happy-track:web",
+   "@type": "Touchpoint",
+   "label": "Happy Track (web)",
+   "journeyRefs": [
+    "urn:ujg:happy-track:app-journey",
+    "urn:ujg:happy-track:write-journey",
+    "urn:ujg:happy-track:journal-journey",
+    "urn:ujg:happy-track:insights-journey",
+    "urn:ujg:happy-track:signin-journey",
+    "urn:ujg:happy-track:connect-journey",
+    "urn:ujg:happy-track:settings-journey",
+    "urn:ujg:happy-track:data-journey"
+   ]
+  },
+  {
+   "@id": "urn:ujg:happy-track:provider",
+   "@type": "Touchpoint",
+   "label": "Pod provider",
+   "journeyRefs": [
+    "urn:ujg:happy-track:provider-journey"
+   ]
+  },
+  {
+   "@id": "urn:ujg:happy-track:app-open-entry",
+   "@type": "JourneyEntry",
+   "label": "Open Happy Track",
+   "stateRef": "urn:ujg:happy-track:app-landing"
+  },
+  {
+   "@id": "urn:ujg:happy-track:app-return-entry",
+   "@type": "JourneyEntry",
+   "label": "Open it again",
+   "stateRef": "urn:ujg:happy-track:app-written"
+  },
+  {
+   "@id": "urn:ujg:happy-track:app-landing",
+   "@type": "State",
+   "label": "Start page: “Write down one happy thing every day”, “Start writing — no account needed”"
+  },
+  {
+   "@id": "urn:ujg:happy-track:app-today",
+   "@type": "State",
+   "label": "“Today” without an entry: “What made you happy today?” with a prompt, five mood faces and tags"
+  },
+  {
+   "@id": "urn:ujg:happy-track:app-written",
+   "@type": "State",
+   "label": "“Today” with entries, the days in a row and, as a guest, “Sync across devices — sign in to pick your happies up on your phone or laptop, …”"
+  },
+  {
+   "@id": "urn:ujg:happy-track:app-offlineguest",
+   "@type": "State",
+   "label": "Offline as a guest: the page opens and saves as usual"
+  },
+  {
+   "@id": "urn:ujg:happy-track:app-signedin",
+   "@type": "State",
+   "label": "“Today”, signed in: the name from the WebID profile at the top right"
+  },
+  {
+   "@id": "urn:ujg:happy-track:app-offline",
+   "@type": "State",
+   "label": "“You're offline. Your lists are on this device and stay editable — anything you change will sync once you're back.”"
+  },
+  {
+   "@id": "urn:ujg:happy-track:app-actions",
+   "@type": "State",
+   "label": "Menu of an entry: “Edit”, “Delete”"
+  },
+  {
+   "@id": "urn:ujg:happy-track:app-delete",
+   "@type": "State",
+   "label": "“Delete this happy?”"
+  },
+  {
+   "@id": "urn:ujg:happy-track:app-deleted",
+   "@type": "State",
+   "label": "“Happy deleted” with “Undo”"
+  },
+  {
+   "@id": "urn:ujg:happy-track:app-menu",
+   "@type": "State",
+   "label": "Account menu: “Signed in as” with the WebID, “Backups”, “Settings”, “Logout”"
+  },
+  {
+   "@id": "urn:ujg:happy-track:app-expired",
+   "@type": "State",
+   "label": "“Your session has expired. Your data is saved locally.” “Today” looks empty until the next login",
+   "tags": [
+    "error"
+   ]
+  },
+  {
+   "@id": "urn:ujg:happy-track:app-loggedout",
+   "@type": "State",
+   "label": "Signed out: only what was written as a guest on this device is shown"
+  },
+  {
+   "@id": "urn:ujg:happy-track:app-cannotopen",
+   "@type": "State",
+   "label": "“Sorry, we can't open that”: the file is not a month of happies",
+   "tags": [
+    "error"
+   ]
+  },
+  {
+   "@id": "urn:ujg:happy-track:app-write-flow",
+   "@type": "CompositeState",
+   "label": "Write a happy",
+   "subjourneyRefs": [
+    "urn:ujg:happy-track:write-journey"
+   ]
+  },
+  {
+   "@id": "urn:ujg:happy-track:app-journal-flow",
+   "@type": "CompositeState",
+   "label": "Journal",
+   "subjourneyRefs": [
+    "urn:ujg:happy-track:journal-journey"
+   ]
+  },
+  {
+   "@id": "urn:ujg:happy-track:app-insights-flow",
+   "@type": "CompositeState",
+   "label": "Insights",
+   "subjourneyRefs": [
+    "urn:ujg:happy-track:insights-journey"
+   ]
+  },
+  {
+   "@id": "urn:ujg:happy-track:app-signin-flow",
+   "@type": "CompositeState",
+   "label": "Sync my happies: sign in with a pod",
+   "subjourneyRefs": [
+    "urn:ujg:happy-track:signin-journey"
+   ]
+  },
+  {
+   "@id": "urn:ujg:happy-track:app-settings-flow",
+   "@type": "CompositeState",
+   "label": "Settings",
+   "subjourneyRefs": [
+    "urn:ujg:happy-track:settings-journey"
+   ]
+  },
+  {
+   "@id": "urn:ujg:happy-track:app-data-flow",
+   "@type": "CompositeState",
+   "label": "Your data",
+   "subjourneyRefs": [
+    "urn:ujg:happy-track:data-journey"
+   ]
+  },
+  {
+   "@id": "urn:ujg:happy-track:app-closed-exit",
+   "@type": "JourneyExit",
+   "label": "Browser tab closed"
+  },
+  {
+   "@id": "urn:ujg:happy-track:app-t1",
+   "@type": "Transition",
+   "label": "“Start writing — no account needed”",
+   "from": "urn:ujg:happy-track:app-landing",
+   "to": "urn:ujg:happy-track:app-today",
+   "tags": [
+    "primary"
+   ]
+  },
+  {
+   "@id": "urn:ujg:happy-track:app-t2",
+   "@type": "Transition",
+   "label": "“Sign in to sync across your devices”",
+   "from": "urn:ujg:happy-track:app-landing",
+   "to": "urn:ujg:happy-track:app-signin-flow"
+  },
+  {
+   "@id": "urn:ujg:happy-track:app-t3",
+   "@type": "Transition",
+   "label": "Click into the box",
+   "from": "urn:ujg:happy-track:app-today",
+   "to": "urn:ujg:happy-track:app-write-flow",
+   "tags": [
+    "primary"
+   ]
+  },
+  {
+   "@id": "urn:ujg:happy-track:app-t4",
+   "@type": "Transition",
+   "label": "Saved on this device",
+   "from": "urn:ujg:happy-track:app-write-flow",
+   "to": "urn:ujg:happy-track:app-written",
+   "tags": [
+    "outcome"
+   ]
+  },
+  {
+   "@id": "urn:ujg:happy-track:app-t5",
+   "@type": "Transition",
+   "label": "Saved on this device and in the pod",
+   "from": "urn:ujg:happy-track:app-write-flow",
+   "to": "urn:ujg:happy-track:app-signedin",
+   "tags": [
+    "outcome"
+   ]
+  },
+  {
+   "@id": "urn:ujg:happy-track:app-t6",
+   "@type": "Transition",
+   "label": "“Add another happy”",
+   "from": "urn:ujg:happy-track:app-written",
+   "to": "urn:ujg:happy-track:app-write-flow"
+  },
+  {
+   "@id": "urn:ujg:happy-track:app-t7",
+   "@type": "Transition",
+   "label": "“Read back through your journal”",
+   "from": "urn:ujg:happy-track:app-written",
+   "to": "urn:ujg:happy-track:app-journal-flow"
+  },
+  {
+   "@id": "urn:ujg:happy-track:app-t8",
+   "@type": "Transition",
+   "label": "“Insights”",
+   "from": "urn:ujg:happy-track:app-written",
+   "to": "urn:ujg:happy-track:app-insights-flow"
+  },
+  {
+   "@id": "urn:ujg:happy-track:app-t9",
+   "@type": "Transition",
+   "label": "“Sync my happies” or “Sign in”",
+   "from": "urn:ujg:happy-track:app-written",
+   "to": "urn:ujg:happy-track:app-signin-flow"
+  },
+  {
+   "@id": "urn:ujg:happy-track:app-t10",
+   "@type": "Transition",
+   "label": "The connection is lost",
+   "from": "urn:ujg:happy-track:app-written",
+   "to": "urn:ujg:happy-track:app-offlineguest"
+  },
+  {
+   "@id": "urn:ujg:happy-track:app-t11",
+   "@type": "Transition",
+   "label": "Go on; nothing has to be sent",
+   "from": "urn:ujg:happy-track:app-offlineguest",
+   "to": "urn:ujg:happy-track:app-written"
+  },
+  {
+   "@id": "urn:ujg:happy-track:app-t12",
+   "@type": "Transition",
+   "label": "⋮ on an entry",
+   "from": "urn:ujg:happy-track:app-written",
+   "to": "urn:ujg:happy-track:app-actions"
+  },
+  {
+   "@id": "urn:ujg:happy-track:app-t13",
+   "@type": "Transition",
+   "label": "⋮ on an entry",
+   "from": "urn:ujg:happy-track:app-signedin",
+   "to": "urn:ujg:happy-track:app-actions"
+  },
+  {
+   "@id": "urn:ujg:happy-track:app-t14",
+   "@type": "Transition",
+   "label": "“Edit”",
+   "from": "urn:ujg:happy-track:app-actions",
+   "to": "urn:ujg:happy-track:app-write-flow"
+  },
+  {
+   "@id": "urn:ujg:happy-track:app-t15",
+   "@type": "Transition",
+   "label": "“Delete”",
+   "from": "urn:ujg:happy-track:app-actions",
+   "to": "urn:ujg:happy-track:app-delete"
+  },
+  {
+   "@id": "urn:ujg:happy-track:app-t16",
+   "@type": "Transition",
+   "label": "“Delete”",
+   "from": "urn:ujg:happy-track:app-delete",
+   "to": "urn:ujg:happy-track:app-deleted",
+   "tags": [
+    "delete",
+    "pod-write"
+   ]
+  },
+  {
+   "@id": "urn:ujg:happy-track:app-t17",
+   "@type": "Transition",
+   "label": "“Keep it”",
+   "from": "urn:ujg:happy-track:app-delete",
+   "to": "urn:ujg:happy-track:app-written",
+   "tags": [
+    "cancel"
+   ]
+  },
+  {
+   "@id": "urn:ujg:happy-track:app-t18",
+   "@type": "Transition",
+   "label": "“Undo”: the entry is back",
+   "from": "urn:ujg:happy-track:app-deleted",
+   "to": "urn:ujg:happy-track:app-written",
+   "tags": [
+    "pod-write"
+   ]
+  },
+  {
+   "@id": "urn:ujg:happy-track:app-t19",
+   "@type": "Transition",
+   "label": "It was the only entry of the day",
+   "from": "urn:ujg:happy-track:app-deleted",
+   "to": "urn:ujg:happy-track:app-today"
+  },
+  {
+   "@id": "urn:ujg:happy-track:app-t20",
+   "@type": "Transition",
+   "label": "“Your data” in the footer",
+   "from": "urn:ujg:happy-track:app-written",
+   "to": "urn:ujg:happy-track:app-data-flow"
+  },
+  {
+   "@id": "urn:ujg:happy-track:app-t21",
+   "@type": "Transition",
+   "label": "“Settings” in the footer",
+   "from": "urn:ujg:happy-track:app-written",
+   "to": "urn:ujg:happy-track:app-settings-flow"
+  },
+  {
+   "@id": "urn:ujg:happy-track:app-t22",
+   "@type": "Transition",
+   "label": "Signed in",
+   "from": "urn:ujg:happy-track:app-signin-flow",
+   "to": "urn:ujg:happy-track:app-signedin",
+   "tags": [
+    "outcome"
+   ]
+  },
+  {
+   "@id": "urn:ujg:happy-track:app-t23",
+   "@type": "Transition",
+   "label": "Dialog closed: go on without a pod",
+   "from": "urn:ujg:happy-track:app-signin-flow",
+   "to": "urn:ujg:happy-track:app-written",
+   "tags": [
+    "cancel"
+   ]
+  },
+  {
+   "@id": "urn:ujg:happy-track:app-t24",
+   "@type": "Transition",
+   "label": "“Add another happy”",
+   "from": "urn:ujg:happy-track:app-signedin",
+   "to": "urn:ujg:happy-track:app-write-flow",
+   "tags": [
+    "primary"
+   ]
+  },
+  {
+   "@id": "urn:ujg:happy-track:app-t25",
+   "@type": "Transition",
+   "label": "“Journal”",
+   "from": "urn:ujg:happy-track:app-signedin",
+   "to": "urn:ujg:happy-track:app-journal-flow"
+  },
+  {
+   "@id": "urn:ujg:happy-track:app-t26",
+   "@type": "Transition",
+   "label": "“Insights”",
+   "from": "urn:ujg:happy-track:app-signedin",
+   "to": "urn:ujg:happy-track:app-insights-flow"
+  },
+  {
+   "@id": "urn:ujg:happy-track:app-t27",
+   "@type": "Transition",
+   "label": "“Your data” in the footer",
+   "from": "urn:ujg:happy-track:app-signedin",
+   "to": "urn:ujg:happy-track:app-data-flow"
+  },
+  {
+   "@id": "urn:ujg:happy-track:app-t28",
+   "@type": "Transition",
+   "label": "The connection is lost",
+   "from": "urn:ujg:happy-track:app-signedin",
+   "to": "urn:ujg:happy-track:app-offline"
+  },
+  {
+   "@id": "urn:ujg:happy-track:app-t29",
+   "@type": "Transition",
+   "label": "Write offline",
+   "from": "urn:ujg:happy-track:app-offline",
+   "to": "urn:ujg:happy-track:app-write-flow"
+  },
+  {
+   "@id": "urn:ujg:happy-track:app-t30",
+   "@type": "Transition",
+   "label": "Back online: the entry reached the pod within 20 seconds",
+   "from": "urn:ujg:happy-track:app-offline",
+   "to": "urn:ujg:happy-track:app-signedin",
+   "tags": [
+    "pod-write"
+   ]
+  },
+  {
+   "@id": "urn:ujg:happy-track:app-t31",
+   "@type": "Transition",
+   "label": "Click the name",
+   "from": "urn:ujg:happy-track:app-signedin",
+   "to": "urn:ujg:happy-track:app-menu"
+  },
+  {
+   "@id": "urn:ujg:happy-track:app-t32",
+   "@type": "Transition",
+   "label": "“Backups”: there is no such page, “Today” opens instead",
+   "from": "urn:ujg:happy-track:app-menu",
+   "to": "urn:ujg:happy-track:app-signedin",
+   "tags": [
+    "error"
+   ]
+  },
+  {
+   "@id": "urn:ujg:happy-track:app-t33",
+   "@type": "Transition",
+   "label": "“Settings”",
+   "from": "urn:ujg:happy-track:app-menu",
+   "to": "urn:ujg:happy-track:app-settings-flow"
+  },
+  {
+   "@id": "urn:ujg:happy-track:app-t34",
+   "@type": "Transition",
+   "label": "“Logout”",
+   "from": "urn:ujg:happy-track:app-menu",
+   "to": "urn:ujg:happy-track:app-loggedout"
+  },
+  {
+   "@id": "urn:ujg:happy-track:app-t35",
+   "@type": "Transition",
+   "label": "“Sync my happies”",
+   "from": "urn:ujg:happy-track:app-loggedout",
+   "to": "urn:ujg:happy-track:app-signin-flow"
+  },
+  {
+   "@id": "urn:ujg:happy-track:app-t36",
+   "@type": "Transition",
+   "label": "Close the page",
+   "from": "urn:ujg:happy-track:app-loggedout",
+   "to": "urn:ujg:happy-track:app-closed-exit"
+  },
+  {
+   "@id": "urn:ujg:happy-track:app-t37",
+   "@type": "Transition",
+   "label": "The provider no longer renews the login",
+   "from": "urn:ujg:happy-track:app-signedin",
+   "to": "urn:ujg:happy-track:app-expired",
+   "tags": [
+    "error"
+   ]
+  },
+  {
+   "@id": "urn:ujg:happy-track:app-t38",
+   "@type": "Transition",
+   "label": "“Log in again”",
+   "from": "urn:ujg:happy-track:app-expired",
+   "to": "urn:ujg:happy-track:app-signin-flow",
+   "tags": [
+    "primary"
+   ]
+  },
+  {
+   "@id": "urn:ujg:happy-track:app-t39",
+   "@type": "Transition",
+   "label": "Another app opens Happy Track with a file it can't read",
+   "from": "urn:ujg:happy-track:app-signedin",
+   "to": "urn:ujg:happy-track:app-cannotopen",
+   "tags": [
+    "error"
+   ]
+  },
+  {
+   "@id": "urn:ujg:happy-track:app-t40",
+   "@type": "Transition",
+   "label": "“Go to today”",
+   "from": "urn:ujg:happy-track:app-cannotopen",
+   "to": "urn:ujg:happy-track:app-signedin",
+   "tags": [
+    "back"
+   ]
+  },
+  {
+   "@id": "urn:ujg:happy-track:app-t41",
+   "@type": "Transition",
+   "label": "“Today”",
+   "from": "urn:ujg:happy-track:app-journal-flow",
+   "to": "urn:ujg:happy-track:app-written",
+   "tags": [
+    "back"
+   ]
+  },
+  {
+   "@id": "urn:ujg:happy-track:app-t42",
+   "@type": "Transition",
+   "label": "“Today”",
+   "from": "urn:ujg:happy-track:app-insights-flow",
+   "to": "urn:ujg:happy-track:app-written",
+   "tags": [
+    "back"
+   ]
+  },
+  {
+   "@id": "urn:ujg:happy-track:app-t43",
+   "@type": "Transition",
+   "label": "Pick a tag to see its happies",
+   "from": "urn:ujg:happy-track:app-insights-flow",
+   "to": "urn:ujg:happy-track:app-journal-flow"
+  },
+  {
+   "@id": "urn:ujg:happy-track:app-t44",
+   "@type": "Transition",
+   "label": "“Today”",
+   "from": "urn:ujg:happy-track:app-settings-flow",
+   "to": "urn:ujg:happy-track:app-written",
+   "tags": [
+    "back"
+   ]
+  },
+  {
+   "@id": "urn:ujg:happy-track:app-t45",
+   "@type": "Transition",
+   "label": "“Export or delete your data”",
+   "from": "urn:ujg:happy-track:app-settings-flow",
+   "to": "urn:ujg:happy-track:app-data-flow"
+  },
+  {
+   "@id": "urn:ujg:happy-track:app-t46",
+   "@type": "Transition",
+   "label": "“Today”",
+   "from": "urn:ujg:happy-track:app-data-flow",
+   "to": "urn:ujg:happy-track:app-written",
+   "tags": [
+    "back"
+   ]
+  },
+  {
+   "@id": "urn:ujg:happy-track:app-t47",
+   "@type": "Transition",
+   "label": "Everything deleted, signed out",
+   "from": "urn:ujg:happy-track:app-data-flow",
+   "to": "urn:ujg:happy-track:app-landing",
+   "tags": [
+    "outcome"
+   ]
+  },
+  {
+   "@id": "urn:ujg:happy-track:app-t48",
+   "@type": "Transition",
+   "label": "Close the page",
+   "from": "urn:ujg:happy-track:app-signedin",
+   "to": "urn:ujg:happy-track:app-closed-exit"
+  },
+  {
+   "@id": "urn:ujg:happy-track:app-journey",
+   "@type": "Journey",
+   "label": "Happy Track (start and today)",
+   "defaultEntryRef": "urn:ujg:happy-track:app-open-entry",
+   "entryRefs": [
+    "urn:ujg:happy-track:app-open-entry",
+    "urn:ujg:happy-track:app-return-entry"
+   ],
+   "stateRefs": [
+    "urn:ujg:happy-track:app-landing",
+    "urn:ujg:happy-track:app-today",
+    "urn:ujg:happy-track:app-written",
+    "urn:ujg:happy-track:app-offlineguest",
+    "urn:ujg:happy-track:app-signedin",
+    "urn:ujg:happy-track:app-offline",
+    "urn:ujg:happy-track:app-actions",
+    "urn:ujg:happy-track:app-delete",
+    "urn:ujg:happy-track:app-deleted",
+    "urn:ujg:happy-track:app-menu",
+    "urn:ujg:happy-track:app-expired",
+    "urn:ujg:happy-track:app-loggedout",
+    "urn:ujg:happy-track:app-cannotopen",
+    "urn:ujg:happy-track:app-write-flow",
+    "urn:ujg:happy-track:app-journal-flow",
+    "urn:ujg:happy-track:app-insights-flow",
+    "urn:ujg:happy-track:app-signin-flow",
+    "urn:ujg:happy-track:app-settings-flow",
+    "urn:ujg:happy-track:app-data-flow"
+   ],
+   "transitionRefs": [
+    "urn:ujg:happy-track:app-t1",
+    "urn:ujg:happy-track:app-t2",
+    "urn:ujg:happy-track:app-t3",
+    "urn:ujg:happy-track:app-t4",
+    "urn:ujg:happy-track:app-t5",
+    "urn:ujg:happy-track:app-t6",
+    "urn:ujg:happy-track:app-t7",
+    "urn:ujg:happy-track:app-t8",
+    "urn:ujg:happy-track:app-t9",
+    "urn:ujg:happy-track:app-t10",
+    "urn:ujg:happy-track:app-t11",
+    "urn:ujg:happy-track:app-t12",
+    "urn:ujg:happy-track:app-t13",
+    "urn:ujg:happy-track:app-t14",
+    "urn:ujg:happy-track:app-t15",
+    "urn:ujg:happy-track:app-t16",
+    "urn:ujg:happy-track:app-t17",
+    "urn:ujg:happy-track:app-t18",
+    "urn:ujg:happy-track:app-t19",
+    "urn:ujg:happy-track:app-t20",
+    "urn:ujg:happy-track:app-t21",
+    "urn:ujg:happy-track:app-t22",
+    "urn:ujg:happy-track:app-t23",
+    "urn:ujg:happy-track:app-t24",
+    "urn:ujg:happy-track:app-t25",
+    "urn:ujg:happy-track:app-t26",
+    "urn:ujg:happy-track:app-t27",
+    "urn:ujg:happy-track:app-t28",
+    "urn:ujg:happy-track:app-t29",
+    "urn:ujg:happy-track:app-t30",
+    "urn:ujg:happy-track:app-t31",
+    "urn:ujg:happy-track:app-t32",
+    "urn:ujg:happy-track:app-t33",
+    "urn:ujg:happy-track:app-t34",
+    "urn:ujg:happy-track:app-t35",
+    "urn:ujg:happy-track:app-t36",
+    "urn:ujg:happy-track:app-t37",
+    "urn:ujg:happy-track:app-t38",
+    "urn:ujg:happy-track:app-t39",
+    "urn:ujg:happy-track:app-t40",
+    "urn:ujg:happy-track:app-t41",
+    "urn:ujg:happy-track:app-t42",
+    "urn:ujg:happy-track:app-t43",
+    "urn:ujg:happy-track:app-t44",
+    "urn:ujg:happy-track:app-t45",
+    "urn:ujg:happy-track:app-t46",
+    "urn:ujg:happy-track:app-t47",
+    "urn:ujg:happy-track:app-t48"
+   ],
+   "exitRefs": [
+    "urn:ujg:happy-track:app-closed-exit"
+   ]
+  },
+  {
+   "@id": "urn:ujg:happy-track:write-new-entry",
+   "@type": "JourneyEntry",
+   "label": "“What made you happy today?”",
+   "stateRef": "urn:ujg:happy-track:write-filled"
+  },
+  {
+   "@id": "urn:ujg:happy-track:write-edit-entry",
+   "@type": "JourneyEntry",
+   "label": "“Edit”",
+   "stateRef": "urn:ujg:happy-track:write-edit"
+  },
+  {
+   "@id": "urn:ujg:happy-track:write-filled",
+   "@type": "State",
+   "label": "Text, mood (“Delighted”) and a tag are entered"
+  },
+  {
+   "@id": "urn:ujg:happy-track:write-edit",
+   "@type": "State",
+   "label": "“Edit this happy” with “Save changes”"
+  },
+  {
+   "@id": "urn:ujg:happy-track:write-savefailed",
+   "@type": "State",
+   "label": "The pod refused the entry, but nothing says so: it is listed like any other. It was sent again later",
+   "tags": [
+    "error"
+   ]
+  },
+  {
+   "@id": "urn:ujg:happy-track:write-saved-exit",
+   "@type": "JourneyExit",
+   "label": "Entry saved"
+  },
+  {
+   "@id": "urn:ujg:happy-track:write-cancel-exit",
+   "@type": "JourneyExit",
+   "label": "Nothing changed"
+  },
+  {
+   "@id": "urn:ujg:happy-track:write-t1",
+   "@type": "Transition",
+   "label": "“Another idea”, choose a mood, add a tag",
+   "from": "urn:ujg:happy-track:write-filled",
+   "to": "urn:ujg:happy-track:write-filled"
+  },
+  {
+   "@id": "urn:ujg:happy-track:write-t2",
+   "@type": "Transition",
+   "label": "“Save this happy”",
+   "from": "urn:ujg:happy-track:write-filled",
+   "to": "urn:ujg:happy-track:write-saved-exit",
+   "tags": [
+    "primary",
+    "outcome",
+    "pod-write"
+   ]
+  },
+  {
+   "@id": "urn:ujg:happy-track:write-t3",
+   "@type": "Transition",
+   "label": "“Save this happy”, and the pod answers with an error",
+   "from": "urn:ujg:happy-track:write-filled",
+   "to": "urn:ujg:happy-track:write-savefailed",
+   "tags": [
+    "error"
+   ]
+  },
+  {
+   "@id": "urn:ujg:happy-track:write-t4",
+   "@type": "Transition",
+   "label": "Go on; the app tries again by itself",
+   "from": "urn:ujg:happy-track:write-savefailed",
+   "to": "urn:ujg:happy-track:write-saved-exit"
+  },
+  {
+   "@id": "urn:ujg:happy-track:write-t5",
+   "@type": "Transition",
+   "label": "“Save changes”",
+   "from": "urn:ujg:happy-track:write-edit",
+   "to": "urn:ujg:happy-track:write-saved-exit",
+   "tags": [
+    "primary",
+    "outcome",
+    "pod-write"
+   ]
+  },
+  {
+   "@id": "urn:ujg:happy-track:write-t6",
+   "@type": "Transition",
+   "label": "“Cancel”",
+   "from": "urn:ujg:happy-track:write-edit",
+   "to": "urn:ujg:happy-track:write-cancel-exit",
+   "tags": [
+    "cancel"
+   ]
+  },
+  {
+   "@id": "urn:ujg:happy-track:write-journey",
+   "@type": "Journey",
+   "label": "Write a happy",
+   "defaultEntryRef": "urn:ujg:happy-track:write-new-entry",
+   "entryRefs": [
+    "urn:ujg:happy-track:write-new-entry",
+    "urn:ujg:happy-track:write-edit-entry"
+   ],
+   "stateRefs": [
+    "urn:ujg:happy-track:write-filled",
+    "urn:ujg:happy-track:write-edit",
+    "urn:ujg:happy-track:write-savefailed"
+   ],
+   "transitionRefs": [
+    "urn:ujg:happy-track:write-t1",
+    "urn:ujg:happy-track:write-t2",
+    "urn:ujg:happy-track:write-t3",
+    "urn:ujg:happy-track:write-t4",
+    "urn:ujg:happy-track:write-t5",
+    "urn:ujg:happy-track:write-t6"
+   ],
+   "exitRefs": [
+    "urn:ujg:happy-track:write-saved-exit",
+    "urn:ujg:happy-track:write-cancel-exit"
+   ]
+  },
+  {
+   "@id": "urn:ujg:happy-track:journal-open-entry",
+   "@type": "JourneyEntry",
+   "label": "“Journal”",
+   "stateRef": "urn:ujg:happy-track:journal-month"
+  },
+  {
+   "@id": "urn:ujg:happy-track:journal-empty",
+   "@type": "State",
+   "label": "“Your journal starts here”: “Nothing written down yet.”"
+  },
+  {
+   "@id": "urn:ujg:happy-track:journal-month",
+   "@type": "State",
+   "label": "One month: a dot for each day, tags to filter, the entries by day"
+  },
+  {
+   "@id": "urn:ujg:happy-track:journal-search",
+   "@type": "State",
+   "label": "Matches from the whole journal, with “Clear”"
+  },
+  {
+   "@id": "urn:ujg:happy-track:journal-nothing",
+   "@type": "State",
+   "label": "“Nothing matched”"
+  },
+  {
+   "@id": "urn:ujg:happy-track:journal-left-exit",
+   "@type": "JourneyExit",
+   "label": "Another page"
+  },
+  {
+   "@id": "urn:ujg:happy-track:journal-t1",
+   "@type": "Transition",
+   "label": "Nothing has been written yet",
+   "from": "urn:ujg:happy-track:journal-month",
+   "to": "urn:ujg:happy-track:journal-empty"
+  },
+  {
+   "@id": "urn:ujg:happy-track:journal-t2",
+   "@type": "Transition",
+   "label": "“write today's happy”",
+   "from": "urn:ujg:happy-track:journal-empty",
+   "to": "urn:ujg:happy-track:journal-left-exit",
+   "tags": [
+    "primary"
+   ]
+  },
+  {
+   "@id": "urn:ujg:happy-track:journal-t3",
+   "@type": "Transition",
+   "label": "Arrows: another month",
+   "from": "urn:ujg:happy-track:journal-month",
+   "to": "urn:ujg:happy-track:journal-month"
+  },
+  {
+   "@id": "urn:ujg:happy-track:journal-t4",
+   "@type": "Transition",
+   "label": "Type into “Search everything you have written…” or choose a tag",
+   "from": "urn:ujg:happy-track:journal-month",
+   "to": "urn:ujg:happy-track:journal-search",
+   "tags": [
+    "primary"
+   ]
+  },
+  {
+   "@id": "urn:ujg:happy-track:journal-t5",
+   "@type": "Transition",
+   "label": "No entry fits",
+   "from": "urn:ujg:happy-track:journal-search",
+   "to": "urn:ujg:happy-track:journal-nothing"
+  },
+  {
+   "@id": "urn:ujg:happy-track:journal-t6",
+   "@type": "Transition",
+   "label": "“Clear”",
+   "from": "urn:ujg:happy-track:journal-search",
+   "to": "urn:ujg:happy-track:journal-month",
+   "tags": [
+    "back"
+   ]
+  },
+  {
+   "@id": "urn:ujg:happy-track:journal-t7",
+   "@type": "Transition",
+   "label": "“clear the search”",
+   "from": "urn:ujg:happy-track:journal-nothing",
+   "to": "urn:ujg:happy-track:journal-month",
+   "tags": [
+    "back"
+   ]
+  },
+  {
+   "@id": "urn:ujg:happy-track:journal-t8",
+   "@type": "Transition",
+   "label": "Another menu item",
+   "from": "urn:ujg:happy-track:journal-month",
+   "to": "urn:ujg:happy-track:journal-left-exit",
+   "tags": [
+    "back"
+   ]
+  },
+  {
+   "@id": "urn:ujg:happy-track:journal-journey",
+   "@type": "Journey",
+   "label": "Journal",
+   "defaultEntryRef": "urn:ujg:happy-track:journal-open-entry",
+   "entryRefs": [
+    "urn:ujg:happy-track:journal-open-entry"
+   ],
+   "stateRefs": [
+    "urn:ujg:happy-track:journal-empty",
+    "urn:ujg:happy-track:journal-month",
+    "urn:ujg:happy-track:journal-search",
+    "urn:ujg:happy-track:journal-nothing"
+   ],
+   "transitionRefs": [
+    "urn:ujg:happy-track:journal-t1",
+    "urn:ujg:happy-track:journal-t2",
+    "urn:ujg:happy-track:journal-t3",
+    "urn:ujg:happy-track:journal-t4",
+    "urn:ujg:happy-track:journal-t5",
+    "urn:ujg:happy-track:journal-t6",
+    "urn:ujg:happy-track:journal-t7",
+    "urn:ujg:happy-track:journal-t8"
+   ],
+   "exitRefs": [
+    "urn:ujg:happy-track:journal-left-exit"
+   ]
+  },
+  {
+   "@id": "urn:ujg:happy-track:insights-open-entry",
+   "@type": "JourneyEntry",
+   "label": "“Insights”",
+   "stateRef": "urn:ujg:happy-track:insights-page"
+  },
+  {
+   "@id": "urn:ujg:happy-track:insights-empty",
+   "@type": "State",
+   "label": "“Nothing to add up yet”"
+  },
+  {
+   "@id": "urn:ujg:happy-track:insights-page",
+   "@type": "State",
+   "label": "Number of happies, days written, streaks, moods and tags as bars"
+  },
+  {
+   "@id": "urn:ujg:happy-track:insights-left-exit",
+   "@type": "JourneyExit",
+   "label": "Another page"
+  },
+  {
+   "@id": "urn:ujg:happy-track:insights-tag-exit",
+   "@type": "JourneyExit",
+   "label": "To the happies of a tag"
+  },
+  {
+   "@id": "urn:ujg:happy-track:insights-t1",
+   "@type": "Transition",
+   "label": "Nothing has been written yet",
+   "from": "urn:ujg:happy-track:insights-page",
+   "to": "urn:ujg:happy-track:insights-empty"
+  },
+  {
+   "@id": "urn:ujg:happy-track:insights-t2",
+   "@type": "Transition",
+   "label": "“Write today's happy”",
+   "from": "urn:ujg:happy-track:insights-empty",
+   "to": "urn:ujg:happy-track:insights-left-exit",
+   "tags": [
+    "primary"
+   ]
+  },
+  {
+   "@id": "urn:ujg:happy-track:insights-t3",
+   "@type": "Transition",
+   "label": "“See the numbers”",
+   "from": "urn:ujg:happy-track:insights-page",
+   "to": "urn:ujg:happy-track:insights-page"
+  },
+  {
+   "@id": "urn:ujg:happy-track:insights-t4",
+   "@type": "Transition",
+   "label": "Click a tag",
+   "from": "urn:ujg:happy-track:insights-page",
+   "to": "urn:ujg:happy-track:insights-tag-exit"
+  },
+  {
+   "@id": "urn:ujg:happy-track:insights-t5",
+   "@type": "Transition",
+   "label": "Another menu item",
+   "from": "urn:ujg:happy-track:insights-page",
+   "to": "urn:ujg:happy-track:insights-left-exit",
+   "tags": [
+    "back"
+   ]
+  },
+  {
+   "@id": "urn:ujg:happy-track:insights-journey",
+   "@type": "Journey",
+   "label": "Insights",
+   "defaultEntryRef": "urn:ujg:happy-track:insights-open-entry",
+   "entryRefs": [
+    "urn:ujg:happy-track:insights-open-entry"
+   ],
+   "stateRefs": [
+    "urn:ujg:happy-track:insights-empty",
+    "urn:ujg:happy-track:insights-page"
+   ],
+   "transitionRefs": [
+    "urn:ujg:happy-track:insights-t1",
+    "urn:ujg:happy-track:insights-t2",
+    "urn:ujg:happy-track:insights-t3",
+    "urn:ujg:happy-track:insights-t4",
+    "urn:ujg:happy-track:insights-t5"
+   ],
+   "exitRefs": [
+    "urn:ujg:happy-track:insights-left-exit",
+    "urn:ujg:happy-track:insights-tag-exit"
+   ]
+  },
+  {
+   "@id": "urn:ujg:happy-track:signin-open-entry",
+   "@type": "JourneyEntry",
+   "label": "“Sync my happies”, “Sign in” or “Log in again”",
+   "stateRef": "urn:ujg:happy-track:signin-choose"
+  },
+  {
+   "@id": "urn:ujg:happy-track:signin-choose",
+   "@type": "State",
+   "label": "“Sync your happies”: three suggested providers, or search or paste a pod address"
+  },
+  {
+   "@id": "urn:ujg:happy-track:signin-error",
+   "@type": "State",
+   "label": "“Couldn't connect to …. Check the address and try again.”",
+   "tags": [
+    "error"
+   ]
+  },
+  {
+   "@id": "urn:ujg:happy-track:signin-provider-flow",
+   "@type": "CompositeState",
+   "label": "Log in at the pod provider",
+   "subjourneyRefs": [
+    "urn:ujg:happy-track:provider-journey"
+   ]
+  },
+  {
+   "@id": "urn:ujg:happy-track:signin-connect-flow",
+   "@type": "CompositeState",
+   "label": "Guest entries meet the pod",
+   "subjourneyRefs": [
+    "urn:ujg:happy-track:connect-journey"
+   ]
+  },
+  {
+   "@id": "urn:ujg:happy-track:signin-done-exit",
+   "@type": "JourneyExit",
+   "label": "Signed in"
+  },
+  {
+   "@id": "urn:ujg:happy-track:signin-cancel-exit",
+   "@type": "JourneyExit",
+   "label": "Go on without a pod"
+  },
+  {
+   "@id": "urn:ujg:happy-track:signin-t1",
+   "@type": "Transition",
+   "label": "Choose a provider, or type an address and “Use this Pod URL”",
+   "from": "urn:ujg:happy-track:signin-choose",
+   "to": "urn:ujg:happy-track:signin-provider-flow",
+   "tags": [
+    "primary"
+   ]
+  },
+  {
+   "@id": "urn:ujg:happy-track:signin-t2",
+   "@type": "Transition",
+   "label": "The address does not answer",
+   "from": "urn:ujg:happy-track:signin-choose",
+   "to": "urn:ujg:happy-track:signin-error",
+   "tags": [
+    "error"
+   ]
+  },
+  {
+   "@id": "urn:ujg:happy-track:signin-t3",
+   "@type": "Transition",
+   "label": "Correct the address and connect",
+   "from": "urn:ujg:happy-track:signin-error",
+   "to": "urn:ujg:happy-track:signin-provider-flow"
+  },
+  {
+   "@id": "urn:ujg:happy-track:signin-t4",
+   "@type": "Transition",
+   "label": "×: “No Pod? No problem — your data saves locally in your browser automatically.”",
+   "from": "urn:ujg:happy-track:signin-choose",
+   "to": "urn:ujg:happy-track:signin-cancel-exit",
+   "tags": [
+    "cancel"
+   ]
+  },
+  {
+   "@id": "urn:ujg:happy-track:signin-t5",
+   "@type": "Transition",
+   "label": "Access allowed and there are entries on this device",
+   "from": "urn:ujg:happy-track:signin-provider-flow",
+   "to": "urn:ujg:happy-track:signin-connect-flow"
+  },
+  {
+   "@id": "urn:ujg:happy-track:signin-t6",
+   "@type": "Transition",
+   "label": "Access allowed, nothing on this device",
+   "from": "urn:ujg:happy-track:signin-provider-flow",
+   "to": "urn:ujg:happy-track:signin-done-exit",
+   "tags": [
+    "outcome"
+   ]
+  },
+  {
+   "@id": "urn:ujg:happy-track:signin-t7",
+   "@type": "Transition",
+   "label": "Login cancelled at the provider",
+   "from": "urn:ujg:happy-track:signin-provider-flow",
+   "to": "urn:ujg:happy-track:signin-cancel-exit",
+   "tags": [
+    "cancel"
+   ]
+  },
+  {
+   "@id": "urn:ujg:happy-track:signin-t8",
+   "@type": "Transition",
+   "label": "Signed in",
+   "from": "urn:ujg:happy-track:signin-connect-flow",
+   "to": "urn:ujg:happy-track:signin-done-exit",
+   "tags": [
+    "outcome"
+   ]
+  },
+  {
+   "@id": "urn:ujg:happy-track:signin-journey",
+   "@type": "Journey",
+   "label": "Sync my happies: sign in with a pod",
+   "defaultEntryRef": "urn:ujg:happy-track:signin-open-entry",
+   "entryRefs": [
+    "urn:ujg:happy-track:signin-open-entry"
+   ],
+   "stateRefs": [
+    "urn:ujg:happy-track:signin-choose",
+    "urn:ujg:happy-track:signin-error",
+    "urn:ujg:happy-track:signin-provider-flow",
+    "urn:ujg:happy-track:signin-connect-flow"
+   ],
+   "transitionRefs": [
+    "urn:ujg:happy-track:signin-t1",
+    "urn:ujg:happy-track:signin-t2",
+    "urn:ujg:happy-track:signin-t3",
+    "urn:ujg:happy-track:signin-t4",
+    "urn:ujg:happy-track:signin-t5",
+    "urn:ujg:happy-track:signin-t6",
+    "urn:ujg:happy-track:signin-t7",
+    "urn:ujg:happy-track:signin-t8"
+   ],
+   "exitRefs": [
+    "urn:ujg:happy-track:signin-done-exit",
+    "urn:ujg:happy-track:signin-cancel-exit"
+   ]
+  },
+  {
+   "@id": "urn:ujg:happy-track:provider-open-entry",
+   "@type": "JourneyEntry",
+   "label": "Sent to the provider's page",
+   "stateRef": "urn:ujg:happy-track:provider-login"
+  },
+  {
+   "@id": "urn:ujg:happy-track:provider-login",
+   "@type": "State",
+   "label": "Login page of the provider (here a Community Solid Server)"
+  },
+  {
+   "@id": "urn:ujg:happy-track:provider-consent",
+   "@type": "State",
+   "label": "“An application is requesting access”: Happy Track and its client-id.json address"
+  },
+  {
+   "@id": "urn:ujg:happy-track:provider-allowed-exit",
+   "@type": "JourneyExit",
+   "label": "Access allowed"
+  },
+  {
+   "@id": "urn:ujg:happy-track:provider-cancel-exit",
+   "@type": "JourneyExit",
+   "label": "Cancelled"
+  },
+  {
+   "@id": "urn:ujg:happy-track:provider-t1",
+   "@type": "Transition",
+   "label": "“Log in”",
+   "from": "urn:ujg:happy-track:provider-login",
+   "to": "urn:ujg:happy-track:provider-consent",
+   "tags": [
+    "primary"
+   ]
+  },
+  {
+   "@id": "urn:ujg:happy-track:provider-t2",
+   "@type": "Transition",
+   "label": "“Cancel”",
+   "from": "urn:ujg:happy-track:provider-login",
+   "to": "urn:ujg:happy-track:provider-cancel-exit",
+   "tags": [
+    "cancel"
+   ]
+  },
+  {
+   "@id": "urn:ujg:happy-track:provider-t3",
+   "@type": "Transition",
+   "label": "“Authorize”",
+   "from": "urn:ujg:happy-track:provider-consent",
+   "to": "urn:ujg:happy-track:provider-allowed-exit",
+   "tags": [
+    "primary",
+    "outcome"
+   ]
+  },
+  {
+   "@id": "urn:ujg:happy-track:provider-t4",
+   "@type": "Transition",
+   "label": "“Cancel”",
+   "from": "urn:ujg:happy-track:provider-consent",
+   "to": "urn:ujg:happy-track:provider-cancel-exit",
+   "tags": [
+    "cancel"
+   ]
+  },
+  {
+   "@id": "urn:ujg:happy-track:provider-journey",
+   "@type": "Journey",
+   "label": "Log in at the pod provider",
+   "defaultEntryRef": "urn:ujg:happy-track:provider-open-entry",
+   "entryRefs": [
+    "urn:ujg:happy-track:provider-open-entry"
+   ],
+   "stateRefs": [
+    "urn:ujg:happy-track:provider-login",
+    "urn:ujg:happy-track:provider-consent"
+   ],
+   "transitionRefs": [
+    "urn:ujg:happy-track:provider-t1",
+    "urn:ujg:happy-track:provider-t2",
+    "urn:ujg:happy-track:provider-t3",
+    "urn:ujg:happy-track:provider-t4"
+   ],
+   "exitRefs": [
+    "urn:ujg:happy-track:provider-allowed-exit",
+    "urn:ujg:happy-track:provider-cancel-exit"
+   ]
+  },
+  {
+   "@id": "urn:ujg:happy-track:connect-empty-entry",
+   "@type": "JourneyEntry",
+   "label": "The pod holds no happies yet",
+   "stateRef": "urn:ujg:happy-track:connect-ask"
+  },
+  {
+   "@id": "urn:ujg:happy-track:connect-filled-entry",
+   "@type": "JourneyEntry",
+   "label": "The pod already holds happies",
+   "stateRef": "urn:ujg:happy-track:connect-both"
+  },
+  {
+   "@id": "urn:ujg:happy-track:connect-ask",
+   "@type": "State",
+   "label": "“You have happies saved on this device”: “Would you like to move them into your Pod, so they are on all your devices?”"
+  },
+  {
+   "@id": "urn:ujg:happy-track:connect-after",
+   "@type": "State",
+   "label": "The entries are shown, but 12 seconds later the pod was still empty; they got there together with the next entry"
+  },
+  {
+   "@id": "urn:ujg:happy-track:connect-both",
+   "@type": "State",
+   "label": "No question is asked: only the happies of the pod are shown. What was written as a guest stays in this browser"
+  },
+  {
+   "@id": "urn:ujg:happy-track:connect-done-exit",
+   "@type": "JourneyExit",
+   "label": "Go on, signed in"
+  },
+  {
+   "@id": "urn:ujg:happy-track:connect-t1",
+   "@type": "Transition",
+   "label": "“Move them to my Pod”",
+   "from": "urn:ujg:happy-track:connect-ask",
+   "to": "urn:ujg:happy-track:connect-after",
+   "tags": [
+    "primary"
+   ]
+  },
+  {
+   "@id": "urn:ujg:happy-track:connect-t2",
+   "@type": "Transition",
+   "label": "“Start fresh”: the entries stay in this browser only",
+   "from": "urn:ujg:happy-track:connect-ask",
+   "to": "urn:ujg:happy-track:connect-done-exit"
+  },
+  {
+   "@id": "urn:ujg:happy-track:connect-t3",
+   "@type": "Transition",
+   "label": "Write the next happy",
+   "from": "urn:ujg:happy-track:connect-after",
+   "to": "urn:ujg:happy-track:connect-done-exit",
+   "tags": [
+    "outcome",
+    "pod-write"
+   ]
+  },
+  {
+   "@id": "urn:ujg:happy-track:connect-t4",
+   "@type": "Transition",
+   "label": "Go on with the happies of the pod",
+   "from": "urn:ujg:happy-track:connect-both",
+   "to": "urn:ujg:happy-track:connect-done-exit",
+   "tags": [
+    "outcome"
+   ]
+  },
+  {
+   "@id": "urn:ujg:happy-track:connect-journey",
+   "@type": "Journey",
+   "label": "Guest entries meet the pod",
+   "defaultEntryRef": "urn:ujg:happy-track:connect-empty-entry",
+   "entryRefs": [
+    "urn:ujg:happy-track:connect-empty-entry",
+    "urn:ujg:happy-track:connect-filled-entry"
+   ],
+   "stateRefs": [
+    "urn:ujg:happy-track:connect-ask",
+    "urn:ujg:happy-track:connect-after",
+    "urn:ujg:happy-track:connect-both"
+   ],
+   "transitionRefs": [
+    "urn:ujg:happy-track:connect-t1",
+    "urn:ujg:happy-track:connect-t2",
+    "urn:ujg:happy-track:connect-t3",
+    "urn:ujg:happy-track:connect-t4"
+   ],
+   "exitRefs": [
+    "urn:ujg:happy-track:connect-done-exit"
+   ]
+  },
+  {
+   "@id": "urn:ujg:happy-track:settings-open-entry",
+   "@type": "JourneyEntry",
+   "label": "“Settings”",
+   "stateRef": "urn:ujg:happy-track:settings-page"
+  },
+  {
+   "@id": "urn:ujg:happy-track:settings-page",
+   "@type": "State",
+   "label": "As a guest: “Suggest a prompt”, “Ask how it felt”, “Show me “on this day””, saved on this device; appearance and sign-in history"
+  },
+  {
+   "@id": "urn:ujg:happy-track:settings-signedin",
+   "@type": "State",
+   "label": "Signed in: “These three are saved to your Pod, so they follow you to your other devices.”"
+  },
+  {
+   "@id": "urn:ujg:happy-track:settings-left-exit",
+   "@type": "JourneyExit",
+   "label": "Another page"
+  },
+  {
+   "@id": "urn:ujg:happy-track:settings-data-exit",
+   "@type": "JourneyExit",
+   "label": "To “Your data”"
+  },
+  {
+   "@id": "urn:ujg:happy-track:settings-t1",
+   "@type": "Transition",
+   "label": "Switch a setting or choose “Light”, “Dark” or “System”",
+   "from": "urn:ujg:happy-track:settings-page",
+   "to": "urn:ujg:happy-track:settings-page"
+  },
+  {
+   "@id": "urn:ujg:happy-track:settings-t2",
+   "@type": "Transition",
+   "label": "Signed in",
+   "from": "urn:ujg:happy-track:settings-page",
+   "to": "urn:ujg:happy-track:settings-signedin"
+  },
+  {
+   "@id": "urn:ujg:happy-track:settings-t3",
+   "@type": "Transition",
+   "label": "Switch a writing setting",
+   "from": "urn:ujg:happy-track:settings-signedin",
+   "to": "urn:ujg:happy-track:settings-signedin",
+   "tags": [
+    "pod-write"
+   ]
+  },
+  {
+   "@id": "urn:ujg:happy-track:settings-t4",
+   "@type": "Transition",
+   "label": "“Export or delete your data”",
+   "from": "urn:ujg:happy-track:settings-page",
+   "to": "urn:ujg:happy-track:settings-data-exit"
+  },
+  {
+   "@id": "urn:ujg:happy-track:settings-t5",
+   "@type": "Transition",
+   "label": "Another menu item",
+   "from": "urn:ujg:happy-track:settings-page",
+   "to": "urn:ujg:happy-track:settings-left-exit",
+   "tags": [
+    "back"
+   ]
+  },
+  {
+   "@id": "urn:ujg:happy-track:settings-t6",
+   "@type": "Transition",
+   "label": "Another menu item",
+   "from": "urn:ujg:happy-track:settings-signedin",
+   "to": "urn:ujg:happy-track:settings-left-exit",
+   "tags": [
+    "back"
+   ]
+  },
+  {
+   "@id": "urn:ujg:happy-track:settings-journey",
+   "@type": "Journey",
+   "label": "Settings",
+   "defaultEntryRef": "urn:ujg:happy-track:settings-open-entry",
+   "entryRefs": [
+    "urn:ujg:happy-track:settings-open-entry"
+   ],
+   "stateRefs": [
+    "urn:ujg:happy-track:settings-page",
+    "urn:ujg:happy-track:settings-signedin"
+   ],
+   "transitionRefs": [
+    "urn:ujg:happy-track:settings-t1",
+    "urn:ujg:happy-track:settings-t2",
+    "urn:ujg:happy-track:settings-t3",
+    "urn:ujg:happy-track:settings-t4",
+    "urn:ujg:happy-track:settings-t5",
+    "urn:ujg:happy-track:settings-t6"
+   ],
+   "exitRefs": [
+    "urn:ujg:happy-track:settings-left-exit",
+    "urn:ujg:happy-track:settings-data-exit"
+   ]
+  },
+  {
+   "@id": "urn:ujg:happy-track:data-open-entry",
+   "@type": "JourneyEntry",
+   "label": "“Your data”",
+   "stateRef": "urn:ujg:happy-track:data-page"
+  },
+  {
+   "@id": "urn:ujg:happy-track:data-page",
+   "@type": "State",
+   "label": "“Where it lives”, “Take a copy”, “Delete it”"
+  },
+  {
+   "@id": "urn:ujg:happy-track:data-signedin",
+   "@type": "State",
+   "label": "Signed in: also “Delete everywhere, Pod included”"
+  },
+  {
+   "@id": "urn:ujg:happy-track:data-device",
+   "@type": "State",
+   "label": "“Delete from this device?”"
+  },
+  {
+   "@id": "urn:ujg:happy-track:data-everywhere",
+   "@type": "State",
+   "label": "“Delete everything, everywhere?”: “…, and you will be signed out. This cannot be undone.”"
+  },
+  {
+   "@id": "urn:ujg:happy-track:data-left-exit",
+   "@type": "JourneyExit",
+   "label": "Another page"
+  },
+  {
+   "@id": "urn:ujg:happy-track:data-gone-exit",
+   "@type": "JourneyExit",
+   "label": "Everything deleted, start page"
+  },
+  {
+   "@id": "urn:ujg:happy-track:data-t1",
+   "@type": "Transition",
+   "label": "“Download JSON” or “Download as text”",
+   "from": "urn:ujg:happy-track:data-page",
+   "to": "urn:ujg:happy-track:data-page",
+   "tags": [
+    "outcome"
+   ]
+  },
+  {
+   "@id": "urn:ujg:happy-track:data-t2",
+   "@type": "Transition",
+   "label": "Signed in",
+   "from": "urn:ujg:happy-track:data-page",
+   "to": "urn:ujg:happy-track:data-signedin"
+  },
+  {
+   "@id": "urn:ujg:happy-track:data-t3",
+   "@type": "Transition",
+   "label": "“Delete from this device”",
+   "from": "urn:ujg:happy-track:data-page",
+   "to": "urn:ujg:happy-track:data-device"
+  },
+  {
+   "@id": "urn:ujg:happy-track:data-t4",
+   "@type": "Transition",
+   "label": "“Yes, delete”: a copy in the pod stays",
+   "from": "urn:ujg:happy-track:data-device",
+   "to": "urn:ujg:happy-track:data-gone-exit",
+   "tags": [
+    "delete"
+   ]
+  },
+  {
+   "@id": "urn:ujg:happy-track:data-t5",
+   "@type": "Transition",
+   "label": "“Keep my data”",
+   "from": "urn:ujg:happy-track:data-device",
+   "to": "urn:ujg:happy-track:data-page",
+   "tags": [
+    "cancel"
+   ]
+  },
+  {
+   "@id": "urn:ujg:happy-track:data-t6",
+   "@type": "Transition",
+   "label": "“Delete everywhere, Pod included”",
+   "from": "urn:ujg:happy-track:data-signedin",
+   "to": "urn:ujg:happy-track:data-everywhere"
+  },
+  {
+   "@id": "urn:ujg:happy-track:data-t7",
+   "@type": "Transition",
+   "label": "“Yes, delete”",
+   "from": "urn:ujg:happy-track:data-everywhere",
+   "to": "urn:ujg:happy-track:data-gone-exit",
+   "tags": [
+    "delete",
+    "outcome",
+    "pod-write"
+   ]
+  },
+  {
+   "@id": "urn:ujg:happy-track:data-t8",
+   "@type": "Transition",
+   "label": "“Keep my data”",
+   "from": "urn:ujg:happy-track:data-everywhere",
+   "to": "urn:ujg:happy-track:data-signedin",
+   "tags": [
+    "cancel"
+   ]
+  },
+  {
+   "@id": "urn:ujg:happy-track:data-t9",
+   "@type": "Transition",
+   "label": "Another menu item",
+   "from": "urn:ujg:happy-track:data-page",
+   "to": "urn:ujg:happy-track:data-left-exit",
+   "tags": [
+    "back"
+   ]
+  },
+  {
+   "@id": "urn:ujg:happy-track:data-journey",
+   "@type": "Journey",
+   "label": "Your data",
+   "defaultEntryRef": "urn:ujg:happy-track:data-open-entry",
+   "entryRefs": [
+    "urn:ujg:happy-track:data-open-entry"
+   ],
+   "stateRefs": [
+    "urn:ujg:happy-track:data-page",
+    "urn:ujg:happy-track:data-signedin",
+    "urn:ujg:happy-track:data-device",
+    "urn:ujg:happy-track:data-everywhere"
+   ],
+   "transitionRefs": [
+    "urn:ujg:happy-track:data-t1",
+    "urn:ujg:happy-track:data-t2",
+    "urn:ujg:happy-track:data-t3",
+    "urn:ujg:happy-track:data-t4",
+    "urn:ujg:happy-track:data-t5",
+    "urn:ujg:happy-track:data-t6",
+    "urn:ujg:happy-track:data-t7",
+    "urn:ujg:happy-track:data-t8",
+    "urn:ujg:happy-track:data-t9"
+   ],
+   "exitRefs": [
+    "urn:ujg:happy-track:data-left-exit",
+    "urn:ujg:happy-track:data-gone-exit"
+   ]
+  },
+  {
+   "@id": "urn:ujg:happy-track:app-landing-surface",
+   "@type": "Surface",
+   "graphNodeRef": "urn:ujg:happy-track:app-landing"
+  },
+  {
+   "@id": "urn:ujg:happy-track:app-today-surface",
+   "@type": "Surface",
+   "graphNodeRef": "urn:ujg:happy-track:app-today"
+  },
+  {
+   "@id": "urn:ujg:happy-track:app-written-surface",
+   "@type": "Surface",
+   "graphNodeRef": "urn:ujg:happy-track:app-written"
+  },
+  {
+   "@id": "urn:ujg:happy-track:app-offlineguest-surface",
+   "@type": "Surface",
+   "graphNodeRef": "urn:ujg:happy-track:app-offlineguest"
+  },
+  {
+   "@id": "urn:ujg:happy-track:app-signedin-surface",
+   "@type": "Surface",
+   "graphNodeRef": "urn:ujg:happy-track:app-signedin"
+  },
+  {
+   "@id": "urn:ujg:happy-track:app-offline-surface",
+   "@type": "Surface",
+   "graphNodeRef": "urn:ujg:happy-track:app-offline"
+  },
+  {
+   "@id": "urn:ujg:happy-track:app-actions-surface",
+   "@type": "Surface",
+   "graphNodeRef": "urn:ujg:happy-track:app-actions"
+  },
+  {
+   "@id": "urn:ujg:happy-track:app-delete-surface",
+   "@type": "Surface",
+   "graphNodeRef": "urn:ujg:happy-track:app-delete"
+  },
+  {
+   "@id": "urn:ujg:happy-track:app-deleted-surface",
+   "@type": "Surface",
+   "graphNodeRef": "urn:ujg:happy-track:app-deleted"
+  },
+  {
+   "@id": "urn:ujg:happy-track:app-menu-surface",
+   "@type": "Surface",
+   "graphNodeRef": "urn:ujg:happy-track:app-menu"
+  },
+  {
+   "@id": "urn:ujg:happy-track:app-expired-surface",
+   "@type": "Surface",
+   "graphNodeRef": "urn:ujg:happy-track:app-expired"
+  },
+  {
+   "@id": "urn:ujg:happy-track:app-loggedout-surface",
+   "@type": "Surface",
+   "graphNodeRef": "urn:ujg:happy-track:app-loggedout"
+  },
+  {
+   "@id": "urn:ujg:happy-track:app-cannotopen-surface",
+   "@type": "Surface",
+   "graphNodeRef": "urn:ujg:happy-track:app-cannotopen"
+  },
+  {
+   "@id": "urn:ujg:happy-track:write-filled-surface",
+   "@type": "Surface",
+   "graphNodeRef": "urn:ujg:happy-track:write-filled"
+  },
+  {
+   "@id": "urn:ujg:happy-track:write-edit-surface",
+   "@type": "Surface",
+   "graphNodeRef": "urn:ujg:happy-track:write-edit"
+  },
+  {
+   "@id": "urn:ujg:happy-track:write-savefailed-surface",
+   "@type": "Surface",
+   "graphNodeRef": "urn:ujg:happy-track:write-savefailed"
+  },
+  {
+   "@id": "urn:ujg:happy-track:journal-empty-surface",
+   "@type": "Surface",
+   "graphNodeRef": "urn:ujg:happy-track:journal-empty"
+  },
+  {
+   "@id": "urn:ujg:happy-track:journal-month-surface",
+   "@type": "Surface",
+   "graphNodeRef": "urn:ujg:happy-track:journal-month"
+  },
+  {
+   "@id": "urn:ujg:happy-track:journal-search-surface",
+   "@type": "Surface",
+   "graphNodeRef": "urn:ujg:happy-track:journal-search"
+  },
+  {
+   "@id": "urn:ujg:happy-track:journal-nothing-surface",
+   "@type": "Surface",
+   "graphNodeRef": "urn:ujg:happy-track:journal-nothing"
+  },
+  {
+   "@id": "urn:ujg:happy-track:insights-empty-surface",
+   "@type": "Surface",
+   "graphNodeRef": "urn:ujg:happy-track:insights-empty"
+  },
+  {
+   "@id": "urn:ujg:happy-track:insights-page-surface",
+   "@type": "Surface",
+   "graphNodeRef": "urn:ujg:happy-track:insights-page"
+  },
+  {
+   "@id": "urn:ujg:happy-track:signin-choose-surface",
+   "@type": "Surface",
+   "graphNodeRef": "urn:ujg:happy-track:signin-choose"
+  },
+  {
+   "@id": "urn:ujg:happy-track:signin-error-surface",
+   "@type": "Surface",
+   "graphNodeRef": "urn:ujg:happy-track:signin-error"
+  },
+  {
+   "@id": "urn:ujg:happy-track:provider-login-surface",
+   "@type": "Surface",
+   "graphNodeRef": "urn:ujg:happy-track:provider-login"
+  },
+  {
+   "@id": "urn:ujg:happy-track:provider-consent-surface",
+   "@type": "Surface",
+   "graphNodeRef": "urn:ujg:happy-track:provider-consent"
+  },
+  {
+   "@id": "urn:ujg:happy-track:connect-ask-surface",
+   "@type": "Surface",
+   "graphNodeRef": "urn:ujg:happy-track:connect-ask"
+  },
+  {
+   "@id": "urn:ujg:happy-track:connect-after-surface",
+   "@type": "Surface",
+   "graphNodeRef": "urn:ujg:happy-track:connect-after"
+  },
+  {
+   "@id": "urn:ujg:happy-track:connect-both-surface",
+   "@type": "Surface",
+   "graphNodeRef": "urn:ujg:happy-track:connect-both"
+  },
+  {
+   "@id": "urn:ujg:happy-track:settings-page-surface",
+   "@type": "Surface",
+   "graphNodeRef": "urn:ujg:happy-track:settings-page"
+  },
+  {
+   "@id": "urn:ujg:happy-track:settings-signedin-surface",
+   "@type": "Surface",
+   "graphNodeRef": "urn:ujg:happy-track:settings-signedin"
+  },
+  {
+   "@id": "urn:ujg:happy-track:data-page-surface",
+   "@type": "Surface",
+   "graphNodeRef": "urn:ujg:happy-track:data-page"
+  },
+  {
+   "@id": "urn:ujg:happy-track:data-signedin-surface",
+   "@type": "Surface",
+   "graphNodeRef": "urn:ujg:happy-track:data-signedin"
+  },
+  {
+   "@id": "urn:ujg:happy-track:data-device-surface",
+   "@type": "Surface",
+   "graphNodeRef": "urn:ujg:happy-track:data-device"
+  },
+  {
+   "@id": "urn:ujg:happy-track:data-everywhere-surface",
+   "@type": "Surface",
+   "graphNodeRef": "urn:ujg:happy-track:data-everywhere"
+  }
+ ]
+}

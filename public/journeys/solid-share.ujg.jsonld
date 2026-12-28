@@ -1,0 +1,6045 @@
+{
+ "@context": [
+  "https://ujg.specs.openuji.org/ed/ns/core.context.jsonld",
+  "https://ujg.specs.openuji.org/ed/ns/graph.context.jsonld",
+  "https://ujg.specs.openuji.org/ed/ns/surface.context.jsonld",
+  "https://solid-app-gallery.mpeters.dev/journeys/ujg-ref-keys.context.jsonld"
+ ],
+ "@id": "urn:ujg:solid-share",
+ "@type": "UJGDocument",
+ "nodes": [
+  {
+   "@id": "urn:ujg:solid-share:android",
+   "@type": "Touchpoint",
+   "label": "Solid Share for Android",
+   "journeyRefs": [
+    "urn:ujg:solid-share:app-journey",
+    "urn:ujg:solid-share:signin-journey",
+    "urn:ujg:solid-share:files-journey",
+    "urn:ujg:solid-share:add-journey",
+    "urn:ujg:solid-share:item-journey",
+    "urn:ujg:solid-share:viewer-journey",
+    "urn:ujg:solid-share:details-journey",
+    "urn:ujg:solid-share:share-journey",
+    "urn:ujg:solid-share:link-journey",
+    "urn:ujg:solid-share:manage-journey",
+    "urn:ujg:solid-share:sharetab-journey",
+    "urn:ujg:solid-share:claim-journey",
+    "urn:ujg:solid-share:open-journey",
+    "urn:ujg:solid-share:shared-journey",
+    "urn:ujg:solid-share:scan-journey",
+    "urn:ujg:solid-share:inbox-journey",
+    "urn:ujg:solid-share:person-journey",
+    "urn:ujg:solid-share:save-journey",
+    "urn:ujg:solid-share:profile-journey",
+    "urn:ujg:solid-share:contacts-journey",
+    "urn:ujg:solid-share:wallet-journey",
+    "urn:ujg:solid-share:apps-journey",
+    "urn:ujg:solid-share:authorize-journey"
+   ]
+  },
+  {
+   "@id": "urn:ujg:solid-share:provider-page",
+   "@type": "Touchpoint",
+   "label": "Pod provider's sign-in page (browser)",
+   "journeyRefs": [
+    "urn:ujg:solid-share:idp-journey"
+   ]
+  },
+  {
+   "@id": "urn:ujg:solid-share:pod",
+   "@type": "Touchpoint",
+   "label": "The user's Solid pod (files, permissions, share lists, inbox, contacts, tickets)",
+   "journeyRefs": [
+    "urn:ujg:solid-share:files-journey",
+    "urn:ujg:solid-share:add-journey",
+    "urn:ujg:solid-share:item-journey",
+    "urn:ujg:solid-share:share-journey",
+    "urn:ujg:solid-share:manage-journey",
+    "urn:ujg:solid-share:sharetab-journey",
+    "urn:ujg:solid-share:inbox-journey",
+    "urn:ujg:solid-share:save-journey",
+    "urn:ujg:solid-share:profile-journey",
+    "urn:ujg:solid-share:contacts-journey",
+    "urn:ujg:solid-share:wallet-journey"
+   ]
+  },
+  {
+   "@id": "urn:ujg:solid-share:recipient-app",
+   "@type": "Touchpoint",
+   "label": "Recipient with Solid Share (needs an own WebID)",
+   "journeyRefs": [
+    "urn:ujg:solid-share:claim-journey",
+    "urn:ujg:solid-share:scan-journey",
+    "urn:ujg:solid-share:open-journey",
+    "urn:ujg:solid-share:shared-journey",
+    "urn:ujg:solid-share:inbox-journey"
+   ]
+  },
+  {
+   "@id": "urn:ujg:solid-share:recipient-browser",
+   "@type": "Touchpoint",
+   "label": "Recipient with only a browser (public links)",
+   "journeyRefs": [
+    "urn:ujg:solid-share:public-journey"
+   ]
+  },
+  {
+   "@id": "urn:ujg:solid-share:app-open-entry",
+   "@type": "JourneyEntry",
+   "label": "Open the app",
+   "stateRef": "urn:ujg:solid-share:app-starting"
+  },
+  {
+   "@id": "urn:ujg:solid-share:app-link-entry",
+   "@type": "JourneyEntry",
+   "label": "Tap a Solid Share link (https://solidshare.app/s… or solidshare://share…) on a phone with the app",
+   "stateRef": "urn:ujg:solid-share:app-link-wait"
+  },
+  {
+   "@id": "urn:ujg:solid-share:app-send-entry",
+   "@type": "JourneyEntry",
+   "label": "Choose Solid Share in another app's Android share sheet",
+   "stateRef": "urn:ujg:solid-share:app-send-wait"
+  },
+  {
+   "@id": "urn:ujg:solid-share:app-public-entry",
+   "@type": "JourneyEntry",
+   "label": "Open a public link in a browser, no app needed",
+   "stateRef": "urn:ujg:solid-share:app-public-flow"
+  },
+  {
+   "@id": "urn:ujg:solid-share:app-authorize-entry",
+   "@type": "JourneyEntry",
+   "label": "Another Android app asks Solid Share for access to the pod",
+   "stateRef": "urn:ujg:solid-share:app-authorize-flow"
+  },
+  {
+   "@id": "urn:ujg:solid-share:app-starting",
+   "@type": "State",
+   "label": "Spinner while the app looks for a signed-in account"
+  },
+  {
+   "@id": "urn:ujg:solid-share:app-onboarding",
+   "@type": "State",
+   "label": "Three slides: “About Solid”, “Files, contacts and tickets”, “Getting Started”"
+  },
+  {
+   "@id": "urn:ujg:solid-share:app-notif-prompt",
+   "@type": "State",
+   "label": "“Turn on notifications” (Android 13 and later, once after sign-in): “Allow” or “Not now”"
+  },
+  {
+   "@id": "urn:ujg:solid-share:app-home",
+   "@type": "State",
+   "label": "Home tab: greeting, “Upload”, “New folder”, “Scan”, “Add ticket”, “Inbox”, “Recent files”, contacts and wallet cards, “Sharing”; “+” in the bottom bar opens the scanner"
+  },
+  {
+   "@id": "urn:ujg:solid-share:app-sync-strip",
+   "@type": "State",
+   "label": "Strip on Home: “You're offline. Showing saved data.”, “… waiting to upload” or “… failed to sync” with “Retry”"
+  },
+  {
+   "@id": "urn:ujg:solid-share:app-link-wait",
+   "@type": "State",
+   "label": "The link is kept until an account is signed in and the main screen is open"
+  },
+  {
+   "@id": "urn:ujg:solid-share:app-send-wait",
+   "@type": "State",
+   "label": "The app reads the names of the files, up to 25 when several are sent; plain text is ignored"
+  },
+  {
+   "@id": "urn:ujg:solid-share:app-signin-flow",
+   "@type": "CompositeState",
+   "label": "Sign in with a pod provider",
+   "subjourneyRefs": [
+    "urn:ujg:solid-share:signin-journey"
+   ]
+  },
+  {
+   "@id": "urn:ujg:solid-share:app-files-flow",
+   "@type": "CompositeState",
+   "label": "Files tab: browse the pod",
+   "subjourneyRefs": [
+    "urn:ujg:solid-share:files-journey"
+   ]
+  },
+  {
+   "@id": "urn:ujg:solid-share:app-add-flow",
+   "@type": "CompositeState",
+   "label": "Upload a file or create a folder",
+   "subjourneyRefs": [
+    "urn:ujg:solid-share:add-journey"
+   ]
+  },
+  {
+   "@id": "urn:ujg:solid-share:app-viewer-flow",
+   "@type": "CompositeState",
+   "label": "Preview a file",
+   "subjourneyRefs": [
+    "urn:ujg:solid-share:viewer-journey"
+   ]
+  },
+  {
+   "@id": "urn:ujg:solid-share:app-sharetab-flow",
+   "@type": "CompositeState",
+   "label": "Share tab: “Shared by me”, “Shared with me”, “Apps”",
+   "subjourneyRefs": [
+    "urn:ujg:solid-share:sharetab-journey"
+   ]
+  },
+  {
+   "@id": "urn:ujg:solid-share:app-open-flow",
+   "@type": "CompositeState",
+   "label": "Open something shared with me",
+   "subjourneyRefs": [
+    "urn:ujg:solid-share:open-journey"
+   ]
+  },
+  {
+   "@id": "urn:ujg:solid-share:app-manage-flow",
+   "@type": "CompositeState",
+   "label": "Manage access",
+   "subjourneyRefs": [
+    "urn:ujg:solid-share:manage-journey"
+   ]
+  },
+  {
+   "@id": "urn:ujg:solid-share:app-scan-flow",
+   "@type": "CompositeState",
+   "label": "Scan a QR code or paste a link",
+   "subjourneyRefs": [
+    "urn:ujg:solid-share:scan-journey"
+   ]
+  },
+  {
+   "@id": "urn:ujg:solid-share:app-claim-flow",
+   "@type": "CompositeState",
+   "label": "Receive a share",
+   "subjourneyRefs": [
+    "urn:ujg:solid-share:claim-journey"
+   ]
+  },
+  {
+   "@id": "urn:ujg:solid-share:app-inbox-flow",
+   "@type": "CompositeState",
+   "label": "Notifications (the pod's inbox)",
+   "subjourneyRefs": [
+    "urn:ujg:solid-share:inbox-journey"
+   ]
+  },
+  {
+   "@id": "urn:ujg:solid-share:app-profile-flow",
+   "@type": "CompositeState",
+   "label": "Profile tab: accounts and settings",
+   "subjourneyRefs": [
+    "urn:ujg:solid-share:profile-journey"
+   ]
+  },
+  {
+   "@id": "urn:ujg:solid-share:app-save-flow",
+   "@type": "CompositeState",
+   "label": "Save files from another app to the pod",
+   "subjourneyRefs": [
+    "urn:ujg:solid-share:save-journey"
+   ]
+  },
+  {
+   "@id": "urn:ujg:solid-share:app-contacts-flow",
+   "@type": "CompositeState",
+   "label": "Contacts",
+   "subjourneyRefs": [
+    "urn:ujg:solid-share:contacts-journey"
+   ]
+  },
+  {
+   "@id": "urn:ujg:solid-share:app-wallet-flow",
+   "@type": "CompositeState",
+   "label": "Wallet: tickets and passes",
+   "subjourneyRefs": [
+    "urn:ujg:solid-share:wallet-journey"
+   ]
+  },
+  {
+   "@id": "urn:ujg:solid-share:app-public-flow",
+   "@type": "CompositeState",
+   "label": "A public link in a browser",
+   "subjourneyRefs": [
+    "urn:ujg:solid-share:public-journey"
+   ]
+  },
+  {
+   "@id": "urn:ujg:solid-share:app-authorize-flow",
+   "@type": "CompositeState",
+   "label": "Give another Android app access",
+   "subjourneyRefs": [
+    "urn:ujg:solid-share:authorize-journey"
+   ]
+  },
+  {
+   "@id": "urn:ujg:solid-share:app-closed-exit",
+   "@type": "JourneyExit",
+   "label": "App closed"
+  },
+  {
+   "@id": "urn:ujg:solid-share:app-elsewhere-exit",
+   "@type": "JourneyExit",
+   "label": "Back in the browser or the other app"
+  },
+  {
+   "@id": "urn:ujg:solid-share:app-t1",
+   "@type": "Transition",
+   "label": "An account is still signed in",
+   "from": "urn:ujg:solid-share:app-starting",
+   "to": "urn:ujg:solid-share:app-home",
+   "tags": [
+    "primary"
+   ]
+  },
+  {
+   "@id": "urn:ujg:solid-share:app-t2",
+   "@type": "Transition",
+   "label": "No account, first start",
+   "from": "urn:ujg:solid-share:app-starting",
+   "to": "urn:ujg:solid-share:app-onboarding"
+  },
+  {
+   "@id": "urn:ujg:solid-share:app-t3",
+   "@type": "Transition",
+   "label": "No account, slides already seen",
+   "from": "urn:ujg:solid-share:app-starting",
+   "to": "urn:ujg:solid-share:app-signin-flow"
+  },
+  {
+   "@id": "urn:ujg:solid-share:app-t4",
+   "@type": "Transition",
+   "label": "Arrow through the slides, then “Log in”",
+   "from": "urn:ujg:solid-share:app-onboarding",
+   "to": "urn:ujg:solid-share:app-signin-flow",
+   "tags": [
+    "primary"
+   ]
+  },
+  {
+   "@id": "urn:ujg:solid-share:app-t5",
+   "@type": "Transition",
+   "label": "Back on the first slide",
+   "from": "urn:ujg:solid-share:app-onboarding",
+   "to": "urn:ujg:solid-share:app-closed-exit",
+   "tags": [
+    "back"
+   ]
+  },
+  {
+   "@id": "urn:ujg:solid-share:app-t6",
+   "@type": "Transition",
+   "label": "Signed in for the first time",
+   "from": "urn:ujg:solid-share:app-signin-flow",
+   "to": "urn:ujg:solid-share:app-notif-prompt",
+   "tags": [
+    "primary",
+    "outcome"
+   ]
+  },
+  {
+   "@id": "urn:ujg:solid-share:app-t7",
+   "@type": "Transition",
+   "label": "Signed in; notifications already allowed or asked about",
+   "from": "urn:ujg:solid-share:app-signin-flow",
+   "to": "urn:ujg:solid-share:app-home",
+   "tags": [
+    "outcome"
+   ]
+  },
+  {
+   "@id": "urn:ujg:solid-share:app-t8",
+   "@type": "Transition",
+   "label": "Leave without signing in",
+   "from": "urn:ujg:solid-share:app-signin-flow",
+   "to": "urn:ujg:solid-share:app-closed-exit",
+   "tags": [
+    "cancel"
+   ]
+  },
+  {
+   "@id": "urn:ujg:solid-share:app-t9",
+   "@type": "Transition",
+   "label": "“Allow”, “Not now” or tap outside",
+   "from": "urn:ujg:solid-share:app-notif-prompt",
+   "to": "urn:ujg:solid-share:app-home",
+   "tags": [
+    "primary"
+   ]
+  },
+  {
+   "@id": "urn:ujg:solid-share:app-t10",
+   "@type": "Transition",
+   "label": "Tap “Files”, or “See all” at “Recent files”",
+   "from": "urn:ujg:solid-share:app-home",
+   "to": "urn:ujg:solid-share:app-files-flow",
+   "tags": [
+    "primary"
+   ]
+  },
+  {
+   "@id": "urn:ujg:solid-share:app-t11",
+   "@type": "Transition",
+   "label": "Tap “Home” or press Back",
+   "from": "urn:ujg:solid-share:app-files-flow",
+   "to": "urn:ujg:solid-share:app-home",
+   "tags": [
+    "back"
+   ]
+  },
+  {
+   "@id": "urn:ujg:solid-share:app-t12",
+   "@type": "Transition",
+   "label": "Tap “Upload” or “New folder”: goes to the top folder of the pod",
+   "from": "urn:ujg:solid-share:app-home",
+   "to": "urn:ujg:solid-share:app-add-flow"
+  },
+  {
+   "@id": "urn:ujg:solid-share:app-t13",
+   "@type": "Transition",
+   "label": "“Upload queued” or “Folder queued” with “View”; or cancelled",
+   "from": "urn:ujg:solid-share:app-add-flow",
+   "to": "urn:ujg:solid-share:app-home"
+  },
+  {
+   "@id": "urn:ujg:solid-share:app-t14",
+   "@type": "Transition",
+   "label": "Tap “View” in the message",
+   "from": "urn:ujg:solid-share:app-add-flow",
+   "to": "urn:ujg:solid-share:app-files-flow"
+  },
+  {
+   "@id": "urn:ujg:solid-share:app-t15",
+   "@type": "Transition",
+   "label": "Tap an image, PDF or text file under “Recent files”; other types open in another app",
+   "from": "urn:ujg:solid-share:app-home",
+   "to": "urn:ujg:solid-share:app-viewer-flow"
+  },
+  {
+   "@id": "urn:ujg:solid-share:app-t16",
+   "@type": "Transition",
+   "label": "Back",
+   "from": "urn:ujg:solid-share:app-viewer-flow",
+   "to": "urn:ujg:solid-share:app-home",
+   "tags": [
+    "back"
+   ]
+  },
+  {
+   "@id": "urn:ujg:solid-share:app-t17",
+   "@type": "Transition",
+   "label": "Tap “Share”, or “See all” at “Sharing”",
+   "from": "urn:ujg:solid-share:app-home",
+   "to": "urn:ujg:solid-share:app-sharetab-flow",
+   "tags": [
+    "primary"
+   ]
+  },
+  {
+   "@id": "urn:ujg:solid-share:app-t18",
+   "@type": "Transition",
+   "label": "Tap “Home” or press Back",
+   "from": "urn:ujg:solid-share:app-sharetab-flow",
+   "to": "urn:ujg:solid-share:app-home",
+   "tags": [
+    "back"
+   ]
+  },
+  {
+   "@id": "urn:ujg:solid-share:app-t19",
+   "@type": "Transition",
+   "label": "“Open in container” shows the folder in the Files tab",
+   "from": "urn:ujg:solid-share:app-sharetab-flow",
+   "to": "urn:ujg:solid-share:app-files-flow"
+  },
+  {
+   "@id": "urn:ujg:solid-share:app-t20",
+   "@type": "Transition",
+   "label": "Tap an item under “Shared with you”",
+   "from": "urn:ujg:solid-share:app-home",
+   "to": "urn:ujg:solid-share:app-open-flow"
+  },
+  {
+   "@id": "urn:ujg:solid-share:app-t21",
+   "@type": "Transition",
+   "label": "Closed, or could not be opened",
+   "from": "urn:ujg:solid-share:app-open-flow",
+   "to": "urn:ujg:solid-share:app-home",
+   "tags": [
+    "back"
+   ]
+  },
+  {
+   "@id": "urn:ujg:solid-share:app-t22",
+   "@type": "Transition",
+   "label": "Tap a file or folder under “Shared by you”",
+   "from": "urn:ujg:solid-share:app-home",
+   "to": "urn:ujg:solid-share:app-manage-flow"
+  },
+  {
+   "@id": "urn:ujg:solid-share:app-t23",
+   "@type": "Transition",
+   "label": "Back",
+   "from": "urn:ujg:solid-share:app-manage-flow",
+   "to": "urn:ujg:solid-share:app-home",
+   "tags": [
+    "back"
+   ]
+  },
+  {
+   "@id": "urn:ujg:solid-share:app-t24",
+   "@type": "Transition",
+   "label": "Tap “Scan” or the “+” in the bottom bar",
+   "from": "urn:ujg:solid-share:app-home",
+   "to": "urn:ujg:solid-share:app-scan-flow"
+  },
+  {
+   "@id": "urn:ujg:solid-share:app-t25",
+   "@type": "Transition",
+   "label": "Tap “Scan” while offline: “You're offline — connect to scan”",
+   "from": "urn:ujg:solid-share:app-home",
+   "to": "urn:ujg:solid-share:app-home",
+   "tags": [
+    "error"
+   ]
+  },
+  {
+   "@id": "urn:ujg:solid-share:app-t26",
+   "@type": "Transition",
+   "label": "Closed, or done with a message such as “Added to your shares”",
+   "from": "urn:ujg:solid-share:app-scan-flow",
+   "to": "urn:ujg:solid-share:app-home"
+  },
+  {
+   "@id": "urn:ujg:solid-share:app-t27",
+   "@type": "Transition",
+   "label": "Tap the bell, “Inbox” or “Review”; also reached by tapping an Android notification",
+   "from": "urn:ujg:solid-share:app-home",
+   "to": "urn:ujg:solid-share:app-inbox-flow"
+  },
+  {
+   "@id": "urn:ujg:solid-share:app-t28",
+   "@type": "Transition",
+   "label": "Back",
+   "from": "urn:ujg:solid-share:app-inbox-flow",
+   "to": "urn:ujg:solid-share:app-home",
+   "tags": [
+    "back"
+   ]
+  },
+  {
+   "@id": "urn:ujg:solid-share:app-t29",
+   "@type": "Transition",
+   "label": "Tap “Profile”",
+   "from": "urn:ujg:solid-share:app-home",
+   "to": "urn:ujg:solid-share:app-profile-flow"
+  },
+  {
+   "@id": "urn:ujg:solid-share:app-t30",
+   "@type": "Transition",
+   "label": "Tap “Home” or press Back",
+   "from": "urn:ujg:solid-share:app-profile-flow",
+   "to": "urn:ujg:solid-share:app-home",
+   "tags": [
+    "back"
+   ]
+  },
+  {
+   "@id": "urn:ujg:solid-share:app-t31",
+   "@type": "Transition",
+   "label": "Last account logged out: back to the sign-in page",
+   "from": "urn:ujg:solid-share:app-profile-flow",
+   "to": "urn:ujg:solid-share:app-signin-flow"
+  },
+  {
+   "@id": "urn:ujg:solid-share:app-t32",
+   "@type": "Transition",
+   "label": "Tap the “Contacts” card",
+   "from": "urn:ujg:solid-share:app-home",
+   "to": "urn:ujg:solid-share:app-contacts-flow"
+  },
+  {
+   "@id": "urn:ujg:solid-share:app-t33",
+   "@type": "Transition",
+   "label": "Back",
+   "from": "urn:ujg:solid-share:app-contacts-flow",
+   "to": "urn:ujg:solid-share:app-home",
+   "tags": [
+    "back"
+   ]
+  },
+  {
+   "@id": "urn:ujg:solid-share:app-t34",
+   "@type": "Transition",
+   "label": "Tap the “Wallet” card or “Add ticket”",
+   "from": "urn:ujg:solid-share:app-home",
+   "to": "urn:ujg:solid-share:app-wallet-flow"
+  },
+  {
+   "@id": "urn:ujg:solid-share:app-t35",
+   "@type": "Transition",
+   "label": "Back",
+   "from": "urn:ujg:solid-share:app-wallet-flow",
+   "to": "urn:ujg:solid-share:app-home",
+   "tags": [
+    "back"
+   ]
+  },
+  {
+   "@id": "urn:ujg:solid-share:app-t36",
+   "@type": "Transition",
+   "label": "Offline, or changes are waiting or failed",
+   "from": "urn:ujg:solid-share:app-home",
+   "to": "urn:ujg:solid-share:app-sync-strip"
+  },
+  {
+   "@id": "urn:ujg:solid-share:app-t37",
+   "@type": "Transition",
+   "label": "Everything is uploaded: the strip disappears",
+   "from": "urn:ujg:solid-share:app-sync-strip",
+   "to": "urn:ujg:solid-share:app-home"
+  },
+  {
+   "@id": "urn:ujg:solid-share:app-t38",
+   "@type": "Transition",
+   "label": "Tap “Retry”: restarts waiting uploads, but not those the server refused for good, which are the ones counted as failed",
+   "from": "urn:ujg:solid-share:app-sync-strip",
+   "to": "urn:ujg:solid-share:app-sync-strip",
+   "tags": [
+    "error"
+   ]
+  },
+  {
+   "@id": "urn:ujg:solid-share:app-t39",
+   "@type": "Transition",
+   "label": "Leave the app",
+   "from": "urn:ujg:solid-share:app-home",
+   "to": "urn:ujg:solid-share:app-closed-exit"
+  },
+  {
+   "@id": "urn:ujg:solid-share:app-t40",
+   "@type": "Transition",
+   "label": "An account is signed in",
+   "from": "urn:ujg:solid-share:app-link-wait",
+   "to": "urn:ujg:solid-share:app-claim-flow",
+   "tags": [
+    "primary"
+   ]
+  },
+  {
+   "@id": "urn:ujg:solid-share:app-t41",
+   "@type": "Transition",
+   "label": "Not signed in yet: the app starts normally first",
+   "from": "urn:ujg:solid-share:app-link-wait",
+   "to": "urn:ujg:solid-share:app-starting"
+  },
+  {
+   "@id": "urn:ujg:solid-share:app-t42",
+   "@type": "Transition",
+   "label": "Added, requested or closed",
+   "from": "urn:ujg:solid-share:app-claim-flow",
+   "to": "urn:ujg:solid-share:app-home"
+  },
+  {
+   "@id": "urn:ujg:solid-share:app-t43",
+   "@type": "Transition",
+   "label": "Signed in; any file except a pass",
+   "from": "urn:ujg:solid-share:app-send-wait",
+   "to": "urn:ujg:solid-share:app-save-flow",
+   "tags": [
+    "primary"
+   ]
+  },
+  {
+   "@id": "urn:ujg:solid-share:app-t44",
+   "@type": "Transition",
+   "label": "A single Apple Wallet pass file: offered as a ticket instead",
+   "from": "urn:ujg:solid-share:app-send-wait",
+   "to": "urn:ujg:solid-share:app-wallet-flow"
+  },
+  {
+   "@id": "urn:ujg:solid-share:app-t45",
+   "@type": "Transition",
+   "label": "Plain text, or no readable file: nothing is offered",
+   "from": "urn:ujg:solid-share:app-send-wait",
+   "to": "urn:ujg:solid-share:app-home",
+   "tags": [
+    "error"
+   ]
+  },
+  {
+   "@id": "urn:ujg:solid-share:app-t46",
+   "@type": "Transition",
+   "label": "Not signed in yet: the app starts normally first",
+   "from": "urn:ujg:solid-share:app-send-wait",
+   "to": "urn:ujg:solid-share:app-starting"
+  },
+  {
+   "@id": "urn:ujg:solid-share:app-t47",
+   "@type": "Transition",
+   "label": "“… queued” with “View”, or dismissed",
+   "from": "urn:ujg:solid-share:app-save-flow",
+   "to": "urn:ujg:solid-share:app-home"
+  },
+  {
+   "@id": "urn:ujg:solid-share:app-t48",
+   "@type": "Transition",
+   "label": "Done in the browser",
+   "from": "urn:ujg:solid-share:app-public-flow",
+   "to": "urn:ujg:solid-share:app-elsewhere-exit"
+  },
+  {
+   "@id": "urn:ujg:solid-share:app-t49",
+   "@type": "Transition",
+   "label": "Allowed or cancelled: back to the asking app",
+   "from": "urn:ujg:solid-share:app-authorize-flow",
+   "to": "urn:ujg:solid-share:app-elsewhere-exit"
+  },
+  {
+   "@id": "urn:ujg:solid-share:app-journey",
+   "@type": "Journey",
+   "label": "Solid Share (Android): start and the main tabs",
+   "defaultEntryRef": "urn:ujg:solid-share:app-open-entry",
+   "entryRefs": [
+    "urn:ujg:solid-share:app-open-entry",
+    "urn:ujg:solid-share:app-link-entry",
+    "urn:ujg:solid-share:app-send-entry",
+    "urn:ujg:solid-share:app-public-entry",
+    "urn:ujg:solid-share:app-authorize-entry"
+   ],
+   "stateRefs": [
+    "urn:ujg:solid-share:app-starting",
+    "urn:ujg:solid-share:app-onboarding",
+    "urn:ujg:solid-share:app-notif-prompt",
+    "urn:ujg:solid-share:app-home",
+    "urn:ujg:solid-share:app-sync-strip",
+    "urn:ujg:solid-share:app-link-wait",
+    "urn:ujg:solid-share:app-send-wait",
+    "urn:ujg:solid-share:app-signin-flow",
+    "urn:ujg:solid-share:app-files-flow",
+    "urn:ujg:solid-share:app-add-flow",
+    "urn:ujg:solid-share:app-viewer-flow",
+    "urn:ujg:solid-share:app-sharetab-flow",
+    "urn:ujg:solid-share:app-open-flow",
+    "urn:ujg:solid-share:app-manage-flow",
+    "urn:ujg:solid-share:app-scan-flow",
+    "urn:ujg:solid-share:app-claim-flow",
+    "urn:ujg:solid-share:app-inbox-flow",
+    "urn:ujg:solid-share:app-profile-flow",
+    "urn:ujg:solid-share:app-save-flow",
+    "urn:ujg:solid-share:app-contacts-flow",
+    "urn:ujg:solid-share:app-wallet-flow",
+    "urn:ujg:solid-share:app-public-flow",
+    "urn:ujg:solid-share:app-authorize-flow"
+   ],
+   "transitionRefs": [
+    "urn:ujg:solid-share:app-t1",
+    "urn:ujg:solid-share:app-t2",
+    "urn:ujg:solid-share:app-t3",
+    "urn:ujg:solid-share:app-t4",
+    "urn:ujg:solid-share:app-t5",
+    "urn:ujg:solid-share:app-t6",
+    "urn:ujg:solid-share:app-t7",
+    "urn:ujg:solid-share:app-t8",
+    "urn:ujg:solid-share:app-t9",
+    "urn:ujg:solid-share:app-t10",
+    "urn:ujg:solid-share:app-t11",
+    "urn:ujg:solid-share:app-t12",
+    "urn:ujg:solid-share:app-t13",
+    "urn:ujg:solid-share:app-t14",
+    "urn:ujg:solid-share:app-t15",
+    "urn:ujg:solid-share:app-t16",
+    "urn:ujg:solid-share:app-t17",
+    "urn:ujg:solid-share:app-t18",
+    "urn:ujg:solid-share:app-t19",
+    "urn:ujg:solid-share:app-t20",
+    "urn:ujg:solid-share:app-t21",
+    "urn:ujg:solid-share:app-t22",
+    "urn:ujg:solid-share:app-t23",
+    "urn:ujg:solid-share:app-t24",
+    "urn:ujg:solid-share:app-t25",
+    "urn:ujg:solid-share:app-t26",
+    "urn:ujg:solid-share:app-t27",
+    "urn:ujg:solid-share:app-t28",
+    "urn:ujg:solid-share:app-t29",
+    "urn:ujg:solid-share:app-t30",
+    "urn:ujg:solid-share:app-t31",
+    "urn:ujg:solid-share:app-t32",
+    "urn:ujg:solid-share:app-t33",
+    "urn:ujg:solid-share:app-t34",
+    "urn:ujg:solid-share:app-t35",
+    "urn:ujg:solid-share:app-t36",
+    "urn:ujg:solid-share:app-t37",
+    "urn:ujg:solid-share:app-t38",
+    "urn:ujg:solid-share:app-t39",
+    "urn:ujg:solid-share:app-t40",
+    "urn:ujg:solid-share:app-t41",
+    "urn:ujg:solid-share:app-t42",
+    "urn:ujg:solid-share:app-t43",
+    "urn:ujg:solid-share:app-t44",
+    "urn:ujg:solid-share:app-t45",
+    "urn:ujg:solid-share:app-t46",
+    "urn:ujg:solid-share:app-t47",
+    "urn:ujg:solid-share:app-t48",
+    "urn:ujg:solid-share:app-t49"
+   ],
+   "exitRefs": [
+    "urn:ujg:solid-share:app-closed-exit",
+    "urn:ujg:solid-share:app-elsewhere-exit"
+   ]
+  },
+  {
+   "@id": "urn:ujg:solid-share:signin-start-entry",
+   "@type": "JourneyEntry",
+   "label": "The app needs an account, or “Add account”",
+   "stateRef": "urn:ujg:solid-share:signin-form"
+  },
+  {
+   "@id": "urn:ujg:solid-share:signin-form",
+   "@type": "State",
+   "label": "“Login”: “Choose Server” or “Pod provider URL” with “Continue”; accounts used before are listed under “Welcome Back”"
+  },
+  {
+   "@id": "urn:ujg:solid-share:signin-providers",
+   "@type": "State",
+   "label": "“Select your server”: SolidCommunity.net, Inrupt PodSpaces, Data Pod, SolidWeb.org, SolidWeb.me, Redpencil"
+  },
+  {
+   "@id": "urn:ujg:solid-share:signin-redirecting",
+   "@type": "State",
+   "label": "“Redirecting…”, “Connecting to …”; for a server from the list it names “Solid Share”, not the provider"
+  },
+  {
+   "@id": "urn:ujg:solid-share:signin-idp-flow",
+   "@type": "CompositeState",
+   "label": "Provider's sign-in page in the browser",
+   "subjourneyRefs": [
+    "urn:ujg:solid-share:idp-journey"
+   ]
+  },
+  {
+   "@id": "urn:ujg:solid-share:signin-failed",
+   "@type": "State",
+   "label": "“Couldn't sign in.” with the reason, for example “Sign-in didn't complete. Try again.” or “That pod provider couldn't be found…”",
+   "tags": [
+    "error"
+   ]
+  },
+  {
+   "@id": "urn:ujg:solid-share:signin-limited",
+   "@type": "State",
+   "label": "“Signed in for a limited time”: the provider gave no refresh token, so the session usually ends within an hour"
+  },
+  {
+   "@id": "urn:ujg:solid-share:signin-get-pod",
+   "@type": "State",
+   "label": "“I don't have a server”: solidproject.org/get_a_pod opens in the browser"
+  },
+  {
+   "@id": "urn:ujg:solid-share:signin-done-exit",
+   "@type": "JourneyExit",
+   "label": "Signed in; back where the account was needed"
+  },
+  {
+   "@id": "urn:ujg:solid-share:signin-cancel-exit",
+   "@type": "JourneyExit",
+   "label": "Not signed in"
+  },
+  {
+   "@id": "urn:ujg:solid-share:signin-t1",
+   "@type": "Transition",
+   "label": "Tap “Choose Server” (needs a connection)",
+   "from": "urn:ujg:solid-share:signin-form",
+   "to": "urn:ujg:solid-share:signin-providers",
+   "tags": [
+    "primary"
+   ]
+  },
+  {
+   "@id": "urn:ujg:solid-share:signin-t2",
+   "@type": "Transition",
+   "label": "Pick a server",
+   "from": "urn:ujg:solid-share:signin-providers",
+   "to": "urn:ujg:solid-share:signin-redirecting",
+   "tags": [
+    "primary"
+   ]
+  },
+  {
+   "@id": "urn:ujg:solid-share:signin-t3",
+   "@type": "Transition",
+   "label": "Close the list",
+   "from": "urn:ujg:solid-share:signin-providers",
+   "to": "urn:ujg:solid-share:signin-form",
+   "tags": [
+    "cancel"
+   ]
+  },
+  {
+   "@id": "urn:ujg:solid-share:signin-t4",
+   "@type": "Transition",
+   "label": "Type a provider URL and tap “Continue”, or tap an account used before",
+   "from": "urn:ujg:solid-share:signin-form",
+   "to": "urn:ujg:solid-share:signin-redirecting"
+  },
+  {
+   "@id": "urn:ujg:solid-share:signin-t5",
+   "@type": "Transition",
+   "label": "“URL is not valid” or “URL must use HTTPS”",
+   "from": "urn:ujg:solid-share:signin-form",
+   "to": "urn:ujg:solid-share:signin-form",
+   "tags": [
+    "error"
+   ]
+  },
+  {
+   "@id": "urn:ujg:solid-share:signin-t6",
+   "@type": "Transition",
+   "label": "Tap “I don't have a server” or “What is a Pod, and how do I get one?”",
+   "from": "urn:ujg:solid-share:signin-form",
+   "to": "urn:ujg:solid-share:signin-get-pod"
+  },
+  {
+   "@id": "urn:ujg:solid-share:signin-t7",
+   "@type": "Transition",
+   "label": "Come back to the app",
+   "from": "urn:ujg:solid-share:signin-get-pod",
+   "to": "urn:ujg:solid-share:signin-form",
+   "tags": [
+    "back"
+   ]
+  },
+  {
+   "@id": "urn:ujg:solid-share:signin-t8",
+   "@type": "Transition",
+   "label": "Back",
+   "from": "urn:ujg:solid-share:signin-form",
+   "to": "urn:ujg:solid-share:signin-cancel-exit",
+   "tags": [
+    "back"
+   ]
+  },
+  {
+   "@id": "urn:ujg:solid-share:signin-t9",
+   "@type": "Transition",
+   "label": "Provider found: its page opens in the browser",
+   "from": "urn:ujg:solid-share:signin-redirecting",
+   "to": "urn:ujg:solid-share:signin-idp-flow",
+   "tags": [
+    "primary"
+   ]
+  },
+  {
+   "@id": "urn:ujg:solid-share:signin-t10",
+   "@type": "Transition",
+   "label": "Provider not found, not a Solid provider, or offline",
+   "from": "urn:ujg:solid-share:signin-redirecting",
+   "to": "urn:ujg:solid-share:signin-failed",
+   "tags": [
+    "error"
+   ]
+  },
+  {
+   "@id": "urn:ujg:solid-share:signin-t11",
+   "@type": "Transition",
+   "label": "Back; the only way out if the browser comes back without any answer",
+   "from": "urn:ujg:solid-share:signin-redirecting",
+   "to": "urn:ujg:solid-share:signin-cancel-exit",
+   "tags": [
+    "back"
+   ]
+  },
+  {
+   "@id": "urn:ujg:solid-share:signin-t12",
+   "@type": "Transition",
+   "label": "Signed in and can stay signed in",
+   "from": "urn:ujg:solid-share:signin-idp-flow",
+   "to": "urn:ujg:solid-share:signin-done-exit",
+   "tags": [
+    "primary",
+    "outcome"
+   ]
+  },
+  {
+   "@id": "urn:ujg:solid-share:signin-t13",
+   "@type": "Transition",
+   "label": "Signed in without a refresh token",
+   "from": "urn:ujg:solid-share:signin-idp-flow",
+   "to": "urn:ujg:solid-share:signin-limited"
+  },
+  {
+   "@id": "urn:ujg:solid-share:signin-t14",
+   "@type": "Transition",
+   "label": "Cancelled, denied or the answer could not be used",
+   "from": "urn:ujg:solid-share:signin-idp-flow",
+   "to": "urn:ujg:solid-share:signin-failed",
+   "tags": [
+    "error"
+   ]
+  },
+  {
+   "@id": "urn:ujg:solid-share:signin-t15",
+   "@type": "Transition",
+   "label": "“Got it”",
+   "from": "urn:ujg:solid-share:signin-limited",
+   "to": "urn:ujg:solid-share:signin-done-exit",
+   "tags": [
+    "outcome"
+   ]
+  },
+  {
+   "@id": "urn:ujg:solid-share:signin-t16",
+   "@type": "Transition",
+   "label": "Try again",
+   "from": "urn:ujg:solid-share:signin-failed",
+   "to": "urn:ujg:solid-share:signin-form"
+  },
+  {
+   "@id": "urn:ujg:solid-share:signin-journey",
+   "@type": "Journey",
+   "label": "Sign in with a pod provider",
+   "defaultEntryRef": "urn:ujg:solid-share:signin-start-entry",
+   "entryRefs": [
+    "urn:ujg:solid-share:signin-start-entry"
+   ],
+   "stateRefs": [
+    "urn:ujg:solid-share:signin-form",
+    "urn:ujg:solid-share:signin-providers",
+    "urn:ujg:solid-share:signin-redirecting",
+    "urn:ujg:solid-share:signin-idp-flow",
+    "urn:ujg:solid-share:signin-failed",
+    "urn:ujg:solid-share:signin-limited",
+    "urn:ujg:solid-share:signin-get-pod"
+   ],
+   "transitionRefs": [
+    "urn:ujg:solid-share:signin-t1",
+    "urn:ujg:solid-share:signin-t2",
+    "urn:ujg:solid-share:signin-t3",
+    "urn:ujg:solid-share:signin-t4",
+    "urn:ujg:solid-share:signin-t5",
+    "urn:ujg:solid-share:signin-t6",
+    "urn:ujg:solid-share:signin-t7",
+    "urn:ujg:solid-share:signin-t8",
+    "urn:ujg:solid-share:signin-t9",
+    "urn:ujg:solid-share:signin-t10",
+    "urn:ujg:solid-share:signin-t11",
+    "urn:ujg:solid-share:signin-t12",
+    "urn:ujg:solid-share:signin-t13",
+    "urn:ujg:solid-share:signin-t14",
+    "urn:ujg:solid-share:signin-t15",
+    "urn:ujg:solid-share:signin-t16"
+   ],
+   "exitRefs": [
+    "urn:ujg:solid-share:signin-done-exit",
+    "urn:ujg:solid-share:signin-cancel-exit"
+   ]
+  },
+  {
+   "@id": "urn:ujg:solid-share:idp-arrive-entry",
+   "@type": "JourneyEntry",
+   "label": "The app opens the provider in the browser",
+   "stateRef": "urn:ujg:solid-share:idp-login"
+  },
+  {
+   "@id": "urn:ujg:solid-share:idp-login",
+   "@type": "State",
+   "label": "Provider's own page: sign in and allow Solid Share; the app advises ticking “Remember this client”"
+  },
+  {
+   "@id": "urn:ujg:solid-share:idp-ok-exit",
+   "@type": "JourneyExit",
+   "label": "Allowed: back to solidshare.app/oauth2redirect, which opens the app"
+  },
+  {
+   "@id": "urn:ujg:solid-share:idp-no-exit",
+   "@type": "JourneyExit",
+   "label": "Cancelled or denied"
+  },
+  {
+   "@id": "urn:ujg:solid-share:idp-t1",
+   "@type": "Transition",
+   "label": "Sign in and allow access",
+   "from": "urn:ujg:solid-share:idp-login",
+   "to": "urn:ujg:solid-share:idp-ok-exit",
+   "tags": [
+    "primary",
+    "outcome"
+   ]
+  },
+  {
+   "@id": "urn:ujg:solid-share:idp-t2",
+   "@type": "Transition",
+   "label": "Cancel or close the browser",
+   "from": "urn:ujg:solid-share:idp-login",
+   "to": "urn:ujg:solid-share:idp-no-exit",
+   "tags": [
+    "cancel"
+   ]
+  },
+  {
+   "@id": "urn:ujg:solid-share:idp-journey",
+   "@type": "Journey",
+   "label": "Pod provider's sign-in page (outside the app)",
+   "defaultEntryRef": "urn:ujg:solid-share:idp-arrive-entry",
+   "entryRefs": [
+    "urn:ujg:solid-share:idp-arrive-entry"
+   ],
+   "stateRefs": [
+    "urn:ujg:solid-share:idp-login"
+   ],
+   "transitionRefs": [
+    "urn:ujg:solid-share:idp-t1",
+    "urn:ujg:solid-share:idp-t2"
+   ],
+   "exitRefs": [
+    "urn:ujg:solid-share:idp-ok-exit",
+    "urn:ujg:solid-share:idp-no-exit"
+   ]
+  },
+  {
+   "@id": "urn:ujg:solid-share:files-tab-entry",
+   "@type": "JourneyEntry",
+   "label": "Open the Files tab",
+   "stateRef": "urn:ujg:solid-share:files-loading"
+  },
+  {
+   "@id": "urn:ujg:solid-share:files-container-entry",
+   "@type": "JourneyEntry",
+   "label": "“Open in container” or “Open folder”: a given folder",
+   "stateRef": "urn:ujg:solid-share:files-loading"
+  },
+  {
+   "@id": "urn:ujg:solid-share:files-loading",
+   "@type": "State",
+   "label": "The saved copy of the folder is shown first if there is one, then the pod is read"
+  },
+  {
+   "@id": "urn:ujg:solid-share:files-list",
+   "@type": "State",
+   "label": "Folder as a list or grid, sorted by “Default”, “Name”, “Last modified” or “Size”, with sync marks (“Waiting to sync”, “Sync failed”, “Available offline”) and “+”; the top level is the first storage named in the profile"
+  },
+  {
+   "@id": "urn:ujg:solid-share:files-empty",
+   "@type": "State",
+   "label": "“This folder is empty”"
+  },
+  {
+   "@id": "urn:ujg:solid-share:files-offline",
+   "@type": "State",
+   "label": "“You're offline. Last synced …”: the saved copy; also shown when the pod can't be read for another reason"
+  },
+  {
+   "@id": "urn:ujg:solid-share:files-error",
+   "@type": "State",
+   "label": "“Couldn't load your files” or “Couldn't open this folder” with the reason, for example no storage in the WebID profile; “Retry” where it can help",
+   "tags": [
+    "error"
+   ]
+  },
+  {
+   "@id": "urn:ujg:solid-share:files-external",
+   "@type": "State",
+   "label": "“Opening…”, then “Open with…” hands the file to another app"
+  },
+  {
+   "@id": "urn:ujg:solid-share:files-add-flow",
+   "@type": "CompositeState",
+   "label": "Upload a file or create a folder",
+   "subjourneyRefs": [
+    "urn:ujg:solid-share:add-journey"
+   ]
+  },
+  {
+   "@id": "urn:ujg:solid-share:files-item-flow",
+   "@type": "CompositeState",
+   "label": "Actions for one file or folder",
+   "subjourneyRefs": [
+    "urn:ujg:solid-share:item-journey"
+   ]
+  },
+  {
+   "@id": "urn:ujg:solid-share:files-viewer-flow",
+   "@type": "CompositeState",
+   "label": "Preview a file",
+   "subjourneyRefs": [
+    "urn:ujg:solid-share:viewer-journey"
+   ]
+  },
+  {
+   "@id": "urn:ujg:solid-share:files-leave-exit",
+   "@type": "JourneyExit",
+   "label": "Another tab, or back"
+  },
+  {
+   "@id": "urn:ujg:solid-share:files-t1",
+   "@type": "Transition",
+   "label": "Loaded",
+   "from": "urn:ujg:solid-share:files-loading",
+   "to": "urn:ujg:solid-share:files-list",
+   "tags": [
+    "primary"
+   ]
+  },
+  {
+   "@id": "urn:ujg:solid-share:files-t2",
+   "@type": "Transition",
+   "label": "Nothing in it",
+   "from": "urn:ujg:solid-share:files-loading",
+   "to": "urn:ujg:solid-share:files-empty"
+  },
+  {
+   "@id": "urn:ujg:solid-share:files-t3",
+   "@type": "Transition",
+   "label": "Not reachable, but a saved copy exists",
+   "from": "urn:ujg:solid-share:files-loading",
+   "to": "urn:ujg:solid-share:files-offline",
+   "tags": [
+    "error"
+   ]
+  },
+  {
+   "@id": "urn:ujg:solid-share:files-t4",
+   "@type": "Transition",
+   "label": "Not reachable and no saved copy",
+   "from": "urn:ujg:solid-share:files-loading",
+   "to": "urn:ujg:solid-share:files-error",
+   "tags": [
+    "error"
+   ]
+  },
+  {
+   "@id": "urn:ujg:solid-share:files-t5",
+   "@type": "Transition",
+   "label": "“Retry”",
+   "from": "urn:ujg:solid-share:files-error",
+   "to": "urn:ujg:solid-share:files-loading"
+  },
+  {
+   "@id": "urn:ujg:solid-share:files-t6",
+   "@type": "Transition",
+   "label": "Back or another tab",
+   "from": "urn:ujg:solid-share:files-error",
+   "to": "urn:ujg:solid-share:files-leave-exit",
+   "tags": [
+    "back"
+   ]
+  },
+  {
+   "@id": "urn:ujg:solid-share:files-t7",
+   "@type": "Transition",
+   "label": "Pull down to refresh, or come back to the app",
+   "from": "urn:ujg:solid-share:files-offline",
+   "to": "urn:ujg:solid-share:files-loading"
+  },
+  {
+   "@id": "urn:ujg:solid-share:files-t8",
+   "@type": "Transition",
+   "label": "Go on with the saved copy; new uploads wait for a connection",
+   "from": "urn:ujg:solid-share:files-offline",
+   "to": "urn:ujg:solid-share:files-list"
+  },
+  {
+   "@id": "urn:ujg:solid-share:files-t9",
+   "@type": "Transition",
+   "label": "Tap a folder, or pull down to refresh",
+   "from": "urn:ujg:solid-share:files-list",
+   "to": "urn:ujg:solid-share:files-loading",
+   "tags": [
+    "primary"
+   ]
+  },
+  {
+   "@id": "urn:ujg:solid-share:files-t10",
+   "@type": "Transition",
+   "label": "Back arrow to the folder above",
+   "from": "urn:ujg:solid-share:files-list",
+   "to": "urn:ujg:solid-share:files-loading",
+   "tags": [
+    "back"
+   ]
+  },
+  {
+   "@id": "urn:ujg:solid-share:files-t11",
+   "@type": "Transition",
+   "label": "Tap an image, PDF or text file",
+   "from": "urn:ujg:solid-share:files-list",
+   "to": "urn:ujg:solid-share:files-viewer-flow",
+   "tags": [
+    "primary"
+   ]
+  },
+  {
+   "@id": "urn:ujg:solid-share:files-t12",
+   "@type": "Transition",
+   "label": "Back",
+   "from": "urn:ujg:solid-share:files-viewer-flow",
+   "to": "urn:ujg:solid-share:files-list",
+   "tags": [
+    "back"
+   ]
+  },
+  {
+   "@id": "urn:ujg:solid-share:files-t13",
+   "@type": "Transition",
+   "label": "Tap any other file",
+   "from": "urn:ujg:solid-share:files-list",
+   "to": "urn:ujg:solid-share:files-external"
+  },
+  {
+   "@id": "urn:ujg:solid-share:files-t14",
+   "@type": "Transition",
+   "label": "Come back",
+   "from": "urn:ujg:solid-share:files-external",
+   "to": "urn:ujg:solid-share:files-list",
+   "tags": [
+    "back"
+   ]
+  },
+  {
+   "@id": "urn:ujg:solid-share:files-t15",
+   "@type": "Transition",
+   "label": "“No app available to open this file type” or “Couldn't open this file.” with the reason",
+   "from": "urn:ujg:solid-share:files-external",
+   "to": "urn:ujg:solid-share:files-list",
+   "tags": [
+    "error"
+   ]
+  },
+  {
+   "@id": "urn:ujg:solid-share:files-t16",
+   "@type": "Transition",
+   "label": "Tap “+”",
+   "from": "urn:ujg:solid-share:files-list",
+   "to": "urn:ujg:solid-share:files-add-flow"
+  },
+  {
+   "@id": "urn:ujg:solid-share:files-t17",
+   "@type": "Transition",
+   "label": "Tap “+”",
+   "from": "urn:ujg:solid-share:files-empty",
+   "to": "urn:ujg:solid-share:files-add-flow",
+   "tags": [
+    "primary"
+   ]
+  },
+  {
+   "@id": "urn:ujg:solid-share:files-t18",
+   "@type": "Transition",
+   "label": "Back or another tab",
+   "from": "urn:ujg:solid-share:files-empty",
+   "to": "urn:ujg:solid-share:files-leave-exit",
+   "tags": [
+    "back"
+   ]
+  },
+  {
+   "@id": "urn:ujg:solid-share:files-t19",
+   "@type": "Transition",
+   "label": "The new item appears at once, marked “Waiting to sync”",
+   "from": "urn:ujg:solid-share:files-add-flow",
+   "to": "urn:ujg:solid-share:files-list",
+   "tags": [
+    "outcome"
+   ]
+  },
+  {
+   "@id": "urn:ujg:solid-share:files-t20",
+   "@type": "Transition",
+   "label": "Cancelled in an empty folder",
+   "from": "urn:ujg:solid-share:files-add-flow",
+   "to": "urn:ujg:solid-share:files-empty",
+   "tags": [
+    "cancel"
+   ]
+  },
+  {
+   "@id": "urn:ujg:solid-share:files-t21",
+   "@type": "Transition",
+   "label": "Tap the three dots at an item",
+   "from": "urn:ujg:solid-share:files-list",
+   "to": "urn:ujg:solid-share:files-item-flow"
+  },
+  {
+   "@id": "urn:ujg:solid-share:files-t22",
+   "@type": "Transition",
+   "label": "Done or closed",
+   "from": "urn:ujg:solid-share:files-item-flow",
+   "to": "urn:ujg:solid-share:files-list"
+  },
+  {
+   "@id": "urn:ujg:solid-share:files-t23",
+   "@type": "Transition",
+   "label": "Back at the top level, or another tab",
+   "from": "urn:ujg:solid-share:files-list",
+   "to": "urn:ujg:solid-share:files-leave-exit"
+  },
+  {
+   "@id": "urn:ujg:solid-share:files-journey",
+   "@type": "Journey",
+   "label": "Files tab: browse the pod",
+   "defaultEntryRef": "urn:ujg:solid-share:files-tab-entry",
+   "entryRefs": [
+    "urn:ujg:solid-share:files-tab-entry",
+    "urn:ujg:solid-share:files-container-entry"
+   ],
+   "stateRefs": [
+    "urn:ujg:solid-share:files-loading",
+    "urn:ujg:solid-share:files-list",
+    "urn:ujg:solid-share:files-empty",
+    "urn:ujg:solid-share:files-offline",
+    "urn:ujg:solid-share:files-error",
+    "urn:ujg:solid-share:files-external",
+    "urn:ujg:solid-share:files-add-flow",
+    "urn:ujg:solid-share:files-item-flow",
+    "urn:ujg:solid-share:files-viewer-flow"
+   ],
+   "transitionRefs": [
+    "urn:ujg:solid-share:files-t1",
+    "urn:ujg:solid-share:files-t2",
+    "urn:ujg:solid-share:files-t3",
+    "urn:ujg:solid-share:files-t4",
+    "urn:ujg:solid-share:files-t5",
+    "urn:ujg:solid-share:files-t6",
+    "urn:ujg:solid-share:files-t7",
+    "urn:ujg:solid-share:files-t8",
+    "urn:ujg:solid-share:files-t9",
+    "urn:ujg:solid-share:files-t10",
+    "urn:ujg:solid-share:files-t11",
+    "urn:ujg:solid-share:files-t12",
+    "urn:ujg:solid-share:files-t13",
+    "urn:ujg:solid-share:files-t14",
+    "urn:ujg:solid-share:files-t15",
+    "urn:ujg:solid-share:files-t16",
+    "urn:ujg:solid-share:files-t17",
+    "urn:ujg:solid-share:files-t18",
+    "urn:ujg:solid-share:files-t19",
+    "urn:ujg:solid-share:files-t20",
+    "urn:ujg:solid-share:files-t21",
+    "urn:ujg:solid-share:files-t22",
+    "urn:ujg:solid-share:files-t23"
+   ],
+   "exitRefs": [
+    "urn:ujg:solid-share:files-leave-exit"
+   ]
+  },
+  {
+   "@id": "urn:ujg:solid-share:add-plus-entry",
+   "@type": "JourneyEntry",
+   "label": "“+” in a folder",
+   "stateRef": "urn:ujg:solid-share:add-sheet"
+  },
+  {
+   "@id": "urn:ujg:solid-share:add-home-upload-entry",
+   "@type": "JourneyEntry",
+   "label": "“Upload” on Home (top folder)",
+   "stateRef": "urn:ujg:solid-share:add-picker"
+  },
+  {
+   "@id": "urn:ujg:solid-share:add-home-folder-entry",
+   "@type": "JourneyEntry",
+   "label": "“New folder” on Home (top folder)",
+   "stateRef": "urn:ujg:solid-share:add-folder"
+  },
+  {
+   "@id": "urn:ujg:solid-share:add-sheet",
+   "@type": "State",
+   "label": "“Add Resource”: “Upload file”, “Take photo”, “Record video”, “Choose from gallery”, “Create new folder”"
+  },
+  {
+   "@id": "urn:ujg:solid-share:add-picker",
+   "@type": "State",
+   "label": "Android's file picker or gallery: one file at a time"
+  },
+  {
+   "@id": "urn:ujg:solid-share:add-permission",
+   "@type": "State",
+   "label": "“Camera access needed”: “Allow” or “Not now”; after a final refusal “Open settings”"
+  },
+  {
+   "@id": "urn:ujg:solid-share:add-camera",
+   "@type": "State",
+   "label": "Camera app takes a photo or records a video"
+  },
+  {
+   "@id": "urn:ujg:solid-share:add-folder",
+   "@type": "State",
+   "label": "“Create new folder”: “Folder name”"
+  },
+  {
+   "@id": "urn:ujg:solid-share:add-queued",
+   "@type": "State",
+   "label": "In the upload queue, encrypted on the phone; sent when online. An upload with the name of an existing file is not warned about"
+  },
+  {
+   "@id": "urn:ujg:solid-share:add-sync-failed",
+   "@type": "State",
+   "label": "Item marked “Sync failed”: the server refused it, for example no permission or a name conflict; no reason is shown",
+   "tags": [
+    "error"
+   ]
+  },
+  {
+   "@id": "urn:ujg:solid-share:add-done-exit",
+   "@type": "JourneyExit",
+   "label": "On the pod"
+  },
+  {
+   "@id": "urn:ujg:solid-share:add-closed-exit",
+   "@type": "JourneyExit",
+   "label": "Left the add screen; anything queued goes on in the background"
+  },
+  {
+   "@id": "urn:ujg:solid-share:add-t1",
+   "@type": "Transition",
+   "label": "“Upload file” or “Choose from gallery”",
+   "from": "urn:ujg:solid-share:add-sheet",
+   "to": "urn:ujg:solid-share:add-picker",
+   "tags": [
+    "primary"
+   ]
+  },
+  {
+   "@id": "urn:ujg:solid-share:add-t2",
+   "@type": "Transition",
+   "label": "“Take photo” or “Record video”, camera allowed",
+   "from": "urn:ujg:solid-share:add-sheet",
+   "to": "urn:ujg:solid-share:add-camera"
+  },
+  {
+   "@id": "urn:ujg:solid-share:add-t3",
+   "@type": "Transition",
+   "label": "“Take photo” or “Record video”, camera not allowed yet",
+   "from": "urn:ujg:solid-share:add-sheet",
+   "to": "urn:ujg:solid-share:add-permission"
+  },
+  {
+   "@id": "urn:ujg:solid-share:add-t4",
+   "@type": "Transition",
+   "label": "“Couldn't start the camera. Check available storage and try again.”",
+   "from": "urn:ujg:solid-share:add-sheet",
+   "to": "urn:ujg:solid-share:add-closed-exit",
+   "tags": [
+    "error"
+   ]
+  },
+  {
+   "@id": "urn:ujg:solid-share:add-t5",
+   "@type": "Transition",
+   "label": "“Create new folder”",
+   "from": "urn:ujg:solid-share:add-sheet",
+   "to": "urn:ujg:solid-share:add-folder"
+  },
+  {
+   "@id": "urn:ujg:solid-share:add-t6",
+   "@type": "Transition",
+   "label": "Close the sheet",
+   "from": "urn:ujg:solid-share:add-sheet",
+   "to": "urn:ujg:solid-share:add-closed-exit",
+   "tags": [
+    "cancel"
+   ]
+  },
+  {
+   "@id": "urn:ujg:solid-share:add-t7",
+   "@type": "Transition",
+   "label": "Allowed",
+   "from": "urn:ujg:solid-share:add-permission",
+   "to": "urn:ujg:solid-share:add-camera"
+  },
+  {
+   "@id": "urn:ujg:solid-share:add-t8",
+   "@type": "Transition",
+   "label": "Android's question refused: “Camera permission is needed to take photos and videos”; “Not now” just closes",
+   "from": "urn:ujg:solid-share:add-permission",
+   "to": "urn:ujg:solid-share:add-closed-exit",
+   "tags": [
+    "error"
+   ]
+  },
+  {
+   "@id": "urn:ujg:solid-share:add-t9",
+   "@type": "Transition",
+   "label": "Photo or video taken",
+   "from": "urn:ujg:solid-share:add-camera",
+   "to": "urn:ujg:solid-share:add-queued"
+  },
+  {
+   "@id": "urn:ujg:solid-share:add-t10",
+   "@type": "Transition",
+   "label": "Cancelled",
+   "from": "urn:ujg:solid-share:add-camera",
+   "to": "urn:ujg:solid-share:add-closed-exit",
+   "tags": [
+    "cancel"
+   ]
+  },
+  {
+   "@id": "urn:ujg:solid-share:add-t11",
+   "@type": "Transition",
+   "label": "Pick a file",
+   "from": "urn:ujg:solid-share:add-picker",
+   "to": "urn:ujg:solid-share:add-queued",
+   "tags": [
+    "primary"
+   ]
+  },
+  {
+   "@id": "urn:ujg:solid-share:add-t12",
+   "@type": "Transition",
+   "label": "Nothing picked",
+   "from": "urn:ujg:solid-share:add-picker",
+   "to": "urn:ujg:solid-share:add-closed-exit",
+   "tags": [
+    "cancel"
+   ]
+  },
+  {
+   "@id": "urn:ujg:solid-share:add-t13",
+   "@type": "Transition",
+   "label": "“Couldn't upload.” with the reason: the file can't be read or the phone is full",
+   "from": "urn:ujg:solid-share:add-picker",
+   "to": "urn:ujg:solid-share:add-closed-exit",
+   "tags": [
+    "error"
+   ]
+  },
+  {
+   "@id": "urn:ujg:solid-share:add-t14",
+   "@type": "Transition",
+   "label": "The name has a slash, or “A folder or file with this name already exists”",
+   "from": "urn:ujg:solid-share:add-folder",
+   "to": "urn:ujg:solid-share:add-folder",
+   "tags": [
+    "error"
+   ]
+  },
+  {
+   "@id": "urn:ujg:solid-share:add-t15",
+   "@type": "Transition",
+   "label": "“Create”",
+   "from": "urn:ujg:solid-share:add-folder",
+   "to": "urn:ujg:solid-share:add-queued"
+  },
+  {
+   "@id": "urn:ujg:solid-share:add-t16",
+   "@type": "Transition",
+   "label": "“Cancel”",
+   "from": "urn:ujg:solid-share:add-folder",
+   "to": "urn:ujg:solid-share:add-closed-exit",
+   "tags": [
+    "cancel"
+   ]
+  },
+  {
+   "@id": "urn:ujg:solid-share:add-t17",
+   "@type": "Transition",
+   "label": "Written to the pod",
+   "from": "urn:ujg:solid-share:add-queued",
+   "to": "urn:ujg:solid-share:add-done-exit",
+   "tags": [
+    "primary",
+    "outcome",
+    "pod-write"
+   ]
+  },
+  {
+   "@id": "urn:ujg:solid-share:add-t18",
+   "@type": "Transition",
+   "label": "Offline or the server has a problem: tried again later, waiting longer each time",
+   "from": "urn:ujg:solid-share:add-queued",
+   "to": "urn:ujg:solid-share:add-queued"
+  },
+  {
+   "@id": "urn:ujg:solid-share:add-t19",
+   "@type": "Transition",
+   "label": "Refused by the server",
+   "from": "urn:ujg:solid-share:add-queued",
+   "to": "urn:ujg:solid-share:add-sync-failed",
+   "tags": [
+    "error"
+   ]
+  },
+  {
+   "@id": "urn:ujg:solid-share:add-t20",
+   "@type": "Transition",
+   "label": "Go on using the app meanwhile",
+   "from": "urn:ujg:solid-share:add-queued",
+   "to": "urn:ujg:solid-share:add-closed-exit"
+  },
+  {
+   "@id": "urn:ujg:solid-share:add-t21",
+   "@type": "Transition",
+   "label": "It stays marked; delete the item to get rid of it",
+   "from": "urn:ujg:solid-share:add-sync-failed",
+   "to": "urn:ujg:solid-share:add-closed-exit"
+  },
+  {
+   "@id": "urn:ujg:solid-share:add-journey",
+   "@type": "Journey",
+   "label": "Upload a file or create a folder",
+   "defaultEntryRef": "urn:ujg:solid-share:add-plus-entry",
+   "entryRefs": [
+    "urn:ujg:solid-share:add-plus-entry",
+    "urn:ujg:solid-share:add-home-upload-entry",
+    "urn:ujg:solid-share:add-home-folder-entry"
+   ],
+   "stateRefs": [
+    "urn:ujg:solid-share:add-sheet",
+    "urn:ujg:solid-share:add-picker",
+    "urn:ujg:solid-share:add-permission",
+    "urn:ujg:solid-share:add-camera",
+    "urn:ujg:solid-share:add-folder",
+    "urn:ujg:solid-share:add-queued",
+    "urn:ujg:solid-share:add-sync-failed"
+   ],
+   "transitionRefs": [
+    "urn:ujg:solid-share:add-t1",
+    "urn:ujg:solid-share:add-t2",
+    "urn:ujg:solid-share:add-t3",
+    "urn:ujg:solid-share:add-t4",
+    "urn:ujg:solid-share:add-t5",
+    "urn:ujg:solid-share:add-t6",
+    "urn:ujg:solid-share:add-t7",
+    "urn:ujg:solid-share:add-t8",
+    "urn:ujg:solid-share:add-t9",
+    "urn:ujg:solid-share:add-t10",
+    "urn:ujg:solid-share:add-t11",
+    "urn:ujg:solid-share:add-t12",
+    "urn:ujg:solid-share:add-t13",
+    "urn:ujg:solid-share:add-t14",
+    "urn:ujg:solid-share:add-t15",
+    "urn:ujg:solid-share:add-t16",
+    "urn:ujg:solid-share:add-t17",
+    "urn:ujg:solid-share:add-t18",
+    "urn:ujg:solid-share:add-t19",
+    "urn:ujg:solid-share:add-t20",
+    "urn:ujg:solid-share:add-t21"
+   ],
+   "exitRefs": [
+    "urn:ujg:solid-share:add-done-exit",
+    "urn:ujg:solid-share:add-closed-exit"
+   ]
+  },
+  {
+   "@id": "urn:ujg:solid-share:item-dots-entry",
+   "@type": "JourneyEntry",
+   "label": "Three dots at an item",
+   "stateRef": "urn:ujg:solid-share:item-sheet"
+  },
+  {
+   "@id": "urn:ujg:solid-share:item-sheet",
+   "@type": "State",
+   "label": "Files: “Share”, “Manage access”, “Duplicate”, “Download to device”, “Make available offline”, “Copy link”, “Send a copy”, “Info”, “Delete”. Folders: “Share”, “Manage access”, “Copy link”, “Info”, “Delete”. There is no renaming or moving"
+  },
+  {
+   "@id": "urn:ujg:solid-share:item-downloading",
+   "@type": "State",
+   "label": "Android notification “Downloading …”"
+  },
+  {
+   "@id": "urn:ujg:solid-share:item-delete",
+   "@type": "State",
+   "label": "“Delete resource”: “… will be permanently deleted. This action cannot be undone.”"
+  },
+  {
+   "@id": "urn:ujg:solid-share:item-deleting",
+   "@type": "State",
+   "label": "Gone from the list at once; deleted on the pod when online"
+  },
+  {
+   "@id": "urn:ujg:solid-share:item-send",
+   "@type": "State",
+   "label": "The file is fetched, then “Send a copy…” passes the file itself to another app"
+  },
+  {
+   "@id": "urn:ujg:solid-share:item-share-flow",
+   "@type": "CompositeState",
+   "label": "Share a file or folder",
+   "subjourneyRefs": [
+    "urn:ujg:solid-share:share-journey"
+   ]
+  },
+  {
+   "@id": "urn:ujg:solid-share:item-manage-flow",
+   "@type": "CompositeState",
+   "label": "Manage access",
+   "subjourneyRefs": [
+    "urn:ujg:solid-share:manage-journey"
+   ]
+  },
+  {
+   "@id": "urn:ujg:solid-share:item-details-flow",
+   "@type": "CompositeState",
+   "label": "Details",
+   "subjourneyRefs": [
+    "urn:ujg:solid-share:details-journey"
+   ]
+  },
+  {
+   "@id": "urn:ujg:solid-share:item-done-exit",
+   "@type": "JourneyExit",
+   "label": "Back in the folder"
+  },
+  {
+   "@id": "urn:ujg:solid-share:item-t1",
+   "@type": "Transition",
+   "label": "“Share” (needs a connection)",
+   "from": "urn:ujg:solid-share:item-sheet",
+   "to": "urn:ujg:solid-share:item-share-flow",
+   "tags": [
+    "primary"
+   ]
+  },
+  {
+   "@id": "urn:ujg:solid-share:item-t2",
+   "@type": "Transition",
+   "label": "Shared or closed",
+   "from": "urn:ujg:solid-share:item-share-flow",
+   "to": "urn:ujg:solid-share:item-done-exit"
+  },
+  {
+   "@id": "urn:ujg:solid-share:item-t3",
+   "@type": "Transition",
+   "label": "“Manage access” (needs a connection)",
+   "from": "urn:ujg:solid-share:item-sheet",
+   "to": "urn:ujg:solid-share:item-manage-flow"
+  },
+  {
+   "@id": "urn:ujg:solid-share:item-t4",
+   "@type": "Transition",
+   "label": "Back",
+   "from": "urn:ujg:solid-share:item-manage-flow",
+   "to": "urn:ujg:solid-share:item-done-exit",
+   "tags": [
+    "back"
+   ]
+  },
+  {
+   "@id": "urn:ujg:solid-share:item-t5",
+   "@type": "Transition",
+   "label": "“Info”",
+   "from": "urn:ujg:solid-share:item-sheet",
+   "to": "urn:ujg:solid-share:item-details-flow"
+  },
+  {
+   "@id": "urn:ujg:solid-share:item-t6",
+   "@type": "Transition",
+   "label": "Back",
+   "from": "urn:ujg:solid-share:item-details-flow",
+   "to": "urn:ujg:solid-share:item-done-exit",
+   "tags": [
+    "back"
+   ]
+  },
+  {
+   "@id": "urn:ujg:solid-share:item-t7",
+   "@type": "Transition",
+   "label": "“Copy link”: “Link copied”, the plain address on the pod; it gives nobody access",
+   "from": "urn:ujg:solid-share:item-sheet",
+   "to": "urn:ujg:solid-share:item-done-exit"
+  },
+  {
+   "@id": "urn:ujg:solid-share:item-t8",
+   "@type": "Transition",
+   "label": "“Duplicate”: “Copy created” shows as soon as the copy is queued; name with “_copy”, private",
+   "from": "urn:ujg:solid-share:item-sheet",
+   "to": "urn:ujg:solid-share:item-done-exit",
+   "tags": [
+    "pod-write"
+   ]
+  },
+  {
+   "@id": "urn:ujg:solid-share:item-t9",
+   "@type": "Transition",
+   "label": "“Make available offline”: “Saved for offline use”; later “Remove offline copy”",
+   "from": "urn:ujg:solid-share:item-sheet",
+   "to": "urn:ujg:solid-share:item-done-exit"
+  },
+  {
+   "@id": "urn:ujg:solid-share:item-t10",
+   "@type": "Transition",
+   "label": "“Make available offline” fails: “Couldn't save to your device.” with the reason",
+   "from": "urn:ujg:solid-share:item-sheet",
+   "to": "urn:ujg:solid-share:item-done-exit",
+   "tags": [
+    "error"
+   ]
+  },
+  {
+   "@id": "urn:ujg:solid-share:item-t11",
+   "@type": "Transition",
+   "label": "“Download to device” (needs a connection; on Android 9 and older a storage permission)",
+   "from": "urn:ujg:solid-share:item-sheet",
+   "to": "urn:ujg:solid-share:item-downloading"
+  },
+  {
+   "@id": "urn:ujg:solid-share:item-t12",
+   "@type": "Transition",
+   "label": "“Download complete”: tap the notification to open the file",
+   "from": "urn:ujg:solid-share:item-downloading",
+   "to": "urn:ujg:solid-share:item-done-exit",
+   "tags": [
+    "outcome"
+   ]
+  },
+  {
+   "@id": "urn:ujg:solid-share:item-t13",
+   "@type": "Transition",
+   "label": "Notification “Couldn't download” with the reason",
+   "from": "urn:ujg:solid-share:item-downloading",
+   "to": "urn:ujg:solid-share:item-done-exit",
+   "tags": [
+    "error"
+   ]
+  },
+  {
+   "@id": "urn:ujg:solid-share:item-t14",
+   "@type": "Transition",
+   "label": "“Send a copy”",
+   "from": "urn:ujg:solid-share:item-sheet",
+   "to": "urn:ujg:solid-share:item-send"
+  },
+  {
+   "@id": "urn:ujg:solid-share:item-t15",
+   "@type": "Transition",
+   "label": "Sent, closed, or “Couldn't send a copy.” with the reason",
+   "from": "urn:ujg:solid-share:item-send",
+   "to": "urn:ujg:solid-share:item-done-exit"
+  },
+  {
+   "@id": "urn:ujg:solid-share:item-t16",
+   "@type": "Transition",
+   "label": "“Delete”",
+   "from": "urn:ujg:solid-share:item-sheet",
+   "to": "urn:ujg:solid-share:item-delete",
+   "tags": [
+    "delete"
+   ]
+  },
+  {
+   "@id": "urn:ujg:solid-share:item-t17",
+   "@type": "Transition",
+   "label": "“Cancel”",
+   "from": "urn:ujg:solid-share:item-delete",
+   "to": "urn:ujg:solid-share:item-done-exit",
+   "tags": [
+    "cancel"
+   ]
+  },
+  {
+   "@id": "urn:ujg:solid-share:item-t18",
+   "@type": "Transition",
+   "label": "“Delete”",
+   "from": "urn:ujg:solid-share:item-delete",
+   "to": "urn:ujg:solid-share:item-deleting",
+   "tags": [
+    "delete"
+   ]
+  },
+  {
+   "@id": "urn:ujg:solid-share:item-t19",
+   "@type": "Transition",
+   "label": "Deleted on the pod; its shares are removed too and the people notified",
+   "from": "urn:ujg:solid-share:item-deleting",
+   "to": "urn:ujg:solid-share:item-done-exit",
+   "tags": [
+    "delete",
+    "pod-write",
+    "outcome"
+   ]
+  },
+  {
+   "@id": "urn:ujg:solid-share:item-t20",
+   "@type": "Transition",
+   "label": "Refused by the server: the item comes back, marked “Sync failed”",
+   "from": "urn:ujg:solid-share:item-deleting",
+   "to": "urn:ujg:solid-share:item-done-exit",
+   "tags": [
+    "error"
+   ]
+  },
+  {
+   "@id": "urn:ujg:solid-share:item-t21",
+   "@type": "Transition",
+   "label": "Close the sheet",
+   "from": "urn:ujg:solid-share:item-sheet",
+   "to": "urn:ujg:solid-share:item-done-exit",
+   "tags": [
+    "cancel"
+   ]
+  },
+  {
+   "@id": "urn:ujg:solid-share:item-journey",
+   "@type": "Journey",
+   "label": "Actions for one of my files or folders",
+   "defaultEntryRef": "urn:ujg:solid-share:item-dots-entry",
+   "entryRefs": [
+    "urn:ujg:solid-share:item-dots-entry"
+   ],
+   "stateRefs": [
+    "urn:ujg:solid-share:item-sheet",
+    "urn:ujg:solid-share:item-downloading",
+    "urn:ujg:solid-share:item-delete",
+    "urn:ujg:solid-share:item-deleting",
+    "urn:ujg:solid-share:item-send",
+    "urn:ujg:solid-share:item-share-flow",
+    "urn:ujg:solid-share:item-manage-flow",
+    "urn:ujg:solid-share:item-details-flow"
+   ],
+   "transitionRefs": [
+    "urn:ujg:solid-share:item-t1",
+    "urn:ujg:solid-share:item-t2",
+    "urn:ujg:solid-share:item-t3",
+    "urn:ujg:solid-share:item-t4",
+    "urn:ujg:solid-share:item-t5",
+    "urn:ujg:solid-share:item-t6",
+    "urn:ujg:solid-share:item-t7",
+    "urn:ujg:solid-share:item-t8",
+    "urn:ujg:solid-share:item-t9",
+    "urn:ujg:solid-share:item-t10",
+    "urn:ujg:solid-share:item-t11",
+    "urn:ujg:solid-share:item-t12",
+    "urn:ujg:solid-share:item-t13",
+    "urn:ujg:solid-share:item-t14",
+    "urn:ujg:solid-share:item-t15",
+    "urn:ujg:solid-share:item-t16",
+    "urn:ujg:solid-share:item-t17",
+    "urn:ujg:solid-share:item-t18",
+    "urn:ujg:solid-share:item-t19",
+    "urn:ujg:solid-share:item-t20",
+    "urn:ujg:solid-share:item-t21"
+   ],
+   "exitRefs": [
+    "urn:ujg:solid-share:item-done-exit"
+   ]
+  },
+  {
+   "@id": "urn:ujg:solid-share:viewer-tap-entry",
+   "@type": "JourneyEntry",
+   "label": "Tap an image, PDF or text file",
+   "stateRef": "urn:ujg:solid-share:viewer-loading"
+  },
+  {
+   "@id": "urn:ujg:solid-share:viewer-loading",
+   "@type": "State",
+   "label": "“Opening…”"
+  },
+  {
+   "@id": "urn:ujg:solid-share:viewer-shown",
+   "@type": "State",
+   "label": "Image (pinch to zoom), PDF pages or text (over 512 KB only the beginning); “Open with” at the top right; no editing"
+  },
+  {
+   "@id": "urn:ujg:solid-share:viewer-failed",
+   "@type": "State",
+   "label": "“Couldn't open this file” with the reason; “Retry” where it can help",
+   "tags": [
+    "error"
+   ]
+  },
+  {
+   "@id": "urn:ujg:solid-share:viewer-back-exit",
+   "@type": "JourneyExit",
+   "label": "Back to the list"
+  },
+  {
+   "@id": "urn:ujg:solid-share:viewer-t1",
+   "@type": "Transition",
+   "label": "File loaded from the pod or from the encrypted copy on the phone",
+   "from": "urn:ujg:solid-share:viewer-loading",
+   "to": "urn:ujg:solid-share:viewer-shown",
+   "tags": [
+    "primary",
+    "outcome"
+   ]
+  },
+  {
+   "@id": "urn:ujg:solid-share:viewer-t2",
+   "@type": "Transition",
+   "label": "No access, not reachable or not readable",
+   "from": "urn:ujg:solid-share:viewer-loading",
+   "to": "urn:ujg:solid-share:viewer-failed",
+   "tags": [
+    "error"
+   ]
+  },
+  {
+   "@id": "urn:ujg:solid-share:viewer-t3",
+   "@type": "Transition",
+   "label": "“Retry”",
+   "from": "urn:ujg:solid-share:viewer-failed",
+   "to": "urn:ujg:solid-share:viewer-loading"
+  },
+  {
+   "@id": "urn:ujg:solid-share:viewer-t4",
+   "@type": "Transition",
+   "label": "Back",
+   "from": "urn:ujg:solid-share:viewer-failed",
+   "to": "urn:ujg:solid-share:viewer-back-exit",
+   "tags": [
+    "back"
+   ]
+  },
+  {
+   "@id": "urn:ujg:solid-share:viewer-t5",
+   "@type": "Transition",
+   "label": "“Open with”: pass it to another app, or “No app available to open this file type”",
+   "from": "urn:ujg:solid-share:viewer-shown",
+   "to": "urn:ujg:solid-share:viewer-shown"
+  },
+  {
+   "@id": "urn:ujg:solid-share:viewer-t6",
+   "@type": "Transition",
+   "label": "Back",
+   "from": "urn:ujg:solid-share:viewer-shown",
+   "to": "urn:ujg:solid-share:viewer-back-exit",
+   "tags": [
+    "back"
+   ]
+  },
+  {
+   "@id": "urn:ujg:solid-share:viewer-journey",
+   "@type": "Journey",
+   "label": "Preview a file",
+   "defaultEntryRef": "urn:ujg:solid-share:viewer-tap-entry",
+   "entryRefs": [
+    "urn:ujg:solid-share:viewer-tap-entry"
+   ],
+   "stateRefs": [
+    "urn:ujg:solid-share:viewer-loading",
+    "urn:ujg:solid-share:viewer-shown",
+    "urn:ujg:solid-share:viewer-failed"
+   ],
+   "transitionRefs": [
+    "urn:ujg:solid-share:viewer-t1",
+    "urn:ujg:solid-share:viewer-t2",
+    "urn:ujg:solid-share:viewer-t3",
+    "urn:ujg:solid-share:viewer-t4",
+    "urn:ujg:solid-share:viewer-t5",
+    "urn:ujg:solid-share:viewer-t6"
+   ],
+   "exitRefs": [
+    "urn:ujg:solid-share:viewer-back-exit"
+   ]
+  },
+  {
+   "@id": "urn:ujg:solid-share:details-info-entry",
+   "@type": "JourneyEntry",
+   "label": "“Info”",
+   "stateRef": "urn:ujg:solid-share:details-page"
+  },
+  {
+   "@id": "urn:ujg:solid-share:details-page",
+   "@type": "State",
+   "label": "“Details”: name, type, size, dates, location, access, URL; “Shared with” and “Manage” if I own it; “Share” if I own it or it is public"
+  },
+  {
+   "@id": "urn:ujg:solid-share:details-shares-error",
+   "@type": "State",
+   "label": "“Shared with” shows “You're offline. Connect to see who has access.” or “Couldn't load sharing.” with the reason",
+   "tags": [
+    "error"
+   ]
+  },
+  {
+   "@id": "urn:ujg:solid-share:details-share-flow",
+   "@type": "CompositeState",
+   "label": "Share a file or folder",
+   "subjourneyRefs": [
+    "urn:ujg:solid-share:share-journey"
+   ]
+  },
+  {
+   "@id": "urn:ujg:solid-share:details-manage-flow",
+   "@type": "CompositeState",
+   "label": "Manage access",
+   "subjourneyRefs": [
+    "urn:ujg:solid-share:manage-journey"
+   ]
+  },
+  {
+   "@id": "urn:ujg:solid-share:details-back-exit",
+   "@type": "JourneyExit",
+   "label": "Back"
+  },
+  {
+   "@id": "urn:ujg:solid-share:details-t1",
+   "@type": "Transition",
+   "label": "Tap the URL: “Link copied”",
+   "from": "urn:ujg:solid-share:details-page",
+   "to": "urn:ujg:solid-share:details-page"
+  },
+  {
+   "@id": "urn:ujg:solid-share:details-t2",
+   "@type": "Transition",
+   "label": "“Manage”",
+   "from": "urn:ujg:solid-share:details-page",
+   "to": "urn:ujg:solid-share:details-manage-flow"
+  },
+  {
+   "@id": "urn:ujg:solid-share:details-t3",
+   "@type": "Transition",
+   "label": "Back",
+   "from": "urn:ujg:solid-share:details-manage-flow",
+   "to": "urn:ujg:solid-share:details-page",
+   "tags": [
+    "back"
+   ]
+  },
+  {
+   "@id": "urn:ujg:solid-share:details-t4",
+   "@type": "Transition",
+   "label": "“Share”",
+   "from": "urn:ujg:solid-share:details-page",
+   "to": "urn:ujg:solid-share:details-share-flow",
+   "tags": [
+    "primary"
+   ]
+  },
+  {
+   "@id": "urn:ujg:solid-share:details-t5",
+   "@type": "Transition",
+   "label": "Shared or closed",
+   "from": "urn:ujg:solid-share:details-share-flow",
+   "to": "urn:ujg:solid-share:details-page"
+  },
+  {
+   "@id": "urn:ujg:solid-share:details-t6",
+   "@type": "Transition",
+   "label": "The list of people can't be read",
+   "from": "urn:ujg:solid-share:details-page",
+   "to": "urn:ujg:solid-share:details-shares-error",
+   "tags": [
+    "error"
+   ]
+  },
+  {
+   "@id": "urn:ujg:solid-share:details-t7",
+   "@type": "Transition",
+   "label": "Come back to the page: it is read again",
+   "from": "urn:ujg:solid-share:details-shares-error",
+   "to": "urn:ujg:solid-share:details-page"
+  },
+  {
+   "@id": "urn:ujg:solid-share:details-t8",
+   "@type": "Transition",
+   "label": "Back arrow",
+   "from": "urn:ujg:solid-share:details-page",
+   "to": "urn:ujg:solid-share:details-back-exit",
+   "tags": [
+    "back"
+   ]
+  },
+  {
+   "@id": "urn:ujg:solid-share:details-journey",
+   "@type": "Journey",
+   "label": "Details of a file or folder",
+   "defaultEntryRef": "urn:ujg:solid-share:details-info-entry",
+   "entryRefs": [
+    "urn:ujg:solid-share:details-info-entry"
+   ],
+   "stateRefs": [
+    "urn:ujg:solid-share:details-page",
+    "urn:ujg:solid-share:details-shares-error",
+    "urn:ujg:solid-share:details-share-flow",
+    "urn:ujg:solid-share:details-manage-flow"
+   ],
+   "transitionRefs": [
+    "urn:ujg:solid-share:details-t1",
+    "urn:ujg:solid-share:details-t2",
+    "urn:ujg:solid-share:details-t3",
+    "urn:ujg:solid-share:details-t4",
+    "urn:ujg:solid-share:details-t5",
+    "urn:ujg:solid-share:details-t6",
+    "urn:ujg:solid-share:details-t7",
+    "urn:ujg:solid-share:details-t8"
+   ],
+   "exitRefs": [
+    "urn:ujg:solid-share:details-back-exit"
+   ]
+  },
+  {
+   "@id": "urn:ujg:solid-share:share-form-entry",
+   "@type": "JourneyEntry",
+   "label": "“Share” or “Add people”",
+   "stateRef": "urn:ujg:solid-share:share-form"
+  },
+  {
+   "@id": "urn:ujg:solid-share:share-form",
+   "@type": "State",
+   "label": "“Who can access”: “Receiver WebID” with the field “Type or paste receiver WebID…”, and “Access mode”: “View” (at first), “Add” or “Edit”. Any text is accepted as WebID; groups can't be chosen"
+  },
+  {
+   "@id": "urn:ujg:solid-share:share-contacts",
+   "@type": "State",
+   "label": "“Choose from contacts”: contacts that have a WebID, or “No contacts with a WebID”"
+  },
+  {
+   "@id": "urn:ujg:solid-share:share-anyone",
+   "@type": "State",
+   "label": "“Who can access”: “Anyone with the link”, no receiver needed; “Add” and “Edit” can be chosen here too"
+  },
+  {
+   "@id": "urn:ujg:solid-share:share-creating",
+   "@type": "State",
+   "label": "“Creating share…”: a Solid library writes the permission. The project's docs say WAC (.acl) by default and ACP on Inrupt's servers, chosen per file; the app doesn't show which"
+  },
+  {
+   "@id": "urn:ujg:solid-share:share-failed",
+   "@type": "State",
+   "label": "“Couldn't create share” with the reason, for example “Only the owner of this item can change who has access to it.”",
+   "tags": [
+    "error"
+   ]
+  },
+  {
+   "@id": "urn:ujg:solid-share:share-link-flow",
+   "@type": "CompositeState",
+   "label": "Pass on the link",
+   "subjourneyRefs": [
+    "urn:ujg:solid-share:link-journey"
+   ]
+  },
+  {
+   "@id": "urn:ujg:solid-share:share-done-exit",
+   "@type": "JourneyExit",
+   "label": "Shared"
+  },
+  {
+   "@id": "urn:ujg:solid-share:share-cancel-exit",
+   "@type": "JourneyExit",
+   "label": "Not shared"
+  },
+  {
+   "@id": "urn:ujg:solid-share:share-t1",
+   "@type": "Transition",
+   "label": "Tap the contacts icon",
+   "from": "urn:ujg:solid-share:share-form",
+   "to": "urn:ujg:solid-share:share-contacts"
+  },
+  {
+   "@id": "urn:ujg:solid-share:share-t2",
+   "@type": "Transition",
+   "label": "Pick a contact, or close",
+   "from": "urn:ujg:solid-share:share-contacts",
+   "to": "urn:ujg:solid-share:share-form"
+  },
+  {
+   "@id": "urn:ujg:solid-share:share-t3",
+   "@type": "Transition",
+   "label": "Tap “Who can access”, then “Anyone with the link”",
+   "from": "urn:ujg:solid-share:share-form",
+   "to": "urn:ujg:solid-share:share-anyone"
+  },
+  {
+   "@id": "urn:ujg:solid-share:share-t4",
+   "@type": "Transition",
+   "label": "Tap “Who can access”, then “Receiver WebID”",
+   "from": "urn:ujg:solid-share:share-anyone",
+   "to": "urn:ujg:solid-share:share-form"
+  },
+  {
+   "@id": "urn:ujg:solid-share:share-t5",
+   "@type": "Transition",
+   "label": "Enter a WebID, choose the access mode, “Share” (needs a connection)",
+   "from": "urn:ujg:solid-share:share-form",
+   "to": "urn:ujg:solid-share:share-creating",
+   "tags": [
+    "primary"
+   ]
+  },
+  {
+   "@id": "urn:ujg:solid-share:share-t6",
+   "@type": "Transition",
+   "label": "Choose the access mode, “Share” (needs a connection)",
+   "from": "urn:ujg:solid-share:share-anyone",
+   "to": "urn:ujg:solid-share:share-creating"
+  },
+  {
+   "@id": "urn:ujg:solid-share:share-t7",
+   "@type": "Transition",
+   "label": "One person: access given, their inbox notified, app link shown",
+   "from": "urn:ujg:solid-share:share-creating",
+   "to": "urn:ujg:solid-share:share-link-flow",
+   "tags": [
+    "primary",
+    "outcome",
+    "pod-write"
+   ]
+  },
+  {
+   "@id": "urn:ujg:solid-share:share-t8",
+   "@type": "Transition",
+   "label": "Anyone: public on the pod, app link and public link shown",
+   "from": "urn:ujg:solid-share:share-creating",
+   "to": "urn:ujg:solid-share:share-link-flow",
+   "tags": [
+    "outcome",
+    "pod-write"
+   ]
+  },
+  {
+   "@id": "urn:ujg:solid-share:share-t9",
+   "@type": "Transition",
+   "label": "Not the owner, offline, or changed by someone else at the same time",
+   "from": "urn:ujg:solid-share:share-creating",
+   "to": "urn:ujg:solid-share:share-failed",
+   "tags": [
+    "error"
+   ]
+  },
+  {
+   "@id": "urn:ujg:solid-share:share-t10",
+   "@type": "Transition",
+   "label": "The person “hasn't set up an inbox”, or the inbox refuses the message",
+   "from": "urn:ujg:solid-share:share-creating",
+   "to": "urn:ujg:solid-share:share-failed",
+   "tags": [
+    "error"
+   ]
+  },
+  {
+   "@id": "urn:ujg:solid-share:share-t11",
+   "@type": "Transition",
+   "label": "Permission system not supported: “… controls access in a way SolidShare doesn't support yet, so sharing isn't available there.”",
+   "from": "urn:ujg:solid-share:share-creating",
+   "to": "urn:ujg:solid-share:share-failed",
+   "tags": [
+    "error"
+   ]
+  },
+  {
+   "@id": "urn:ujg:solid-share:share-t12",
+   "@type": "Transition",
+   "label": "“Try again”: the form starts empty",
+   "from": "urn:ujg:solid-share:share-failed",
+   "to": "urn:ujg:solid-share:share-form"
+  },
+  {
+   "@id": "urn:ujg:solid-share:share-t13",
+   "@type": "Transition",
+   "label": "“Close”",
+   "from": "urn:ujg:solid-share:share-failed",
+   "to": "urn:ujg:solid-share:share-cancel-exit",
+   "tags": [
+    "cancel"
+   ]
+  },
+  {
+   "@id": "urn:ujg:solid-share:share-t14",
+   "@type": "Transition",
+   "label": "Close the sheet",
+   "from": "urn:ujg:solid-share:share-form",
+   "to": "urn:ujg:solid-share:share-cancel-exit",
+   "tags": [
+    "cancel"
+   ]
+  },
+  {
+   "@id": "urn:ujg:solid-share:share-t15",
+   "@type": "Transition",
+   "label": "Close the sheet",
+   "from": "urn:ujg:solid-share:share-link-flow",
+   "to": "urn:ujg:solid-share:share-done-exit"
+  },
+  {
+   "@id": "urn:ujg:solid-share:share-journey",
+   "@type": "Journey",
+   "label": "Share a file or folder",
+   "defaultEntryRef": "urn:ujg:solid-share:share-form-entry",
+   "entryRefs": [
+    "urn:ujg:solid-share:share-form-entry"
+   ],
+   "stateRefs": [
+    "urn:ujg:solid-share:share-form",
+    "urn:ujg:solid-share:share-contacts",
+    "urn:ujg:solid-share:share-anyone",
+    "urn:ujg:solid-share:share-creating",
+    "urn:ujg:solid-share:share-failed",
+    "urn:ujg:solid-share:share-link-flow"
+   ],
+   "transitionRefs": [
+    "urn:ujg:solid-share:share-t1",
+    "urn:ujg:solid-share:share-t2",
+    "urn:ujg:solid-share:share-t3",
+    "urn:ujg:solid-share:share-t4",
+    "urn:ujg:solid-share:share-t5",
+    "urn:ujg:solid-share:share-t6",
+    "urn:ujg:solid-share:share-t7",
+    "urn:ujg:solid-share:share-t8",
+    "urn:ujg:solid-share:share-t9",
+    "urn:ujg:solid-share:share-t10",
+    "urn:ujg:solid-share:share-t11",
+    "urn:ujg:solid-share:share-t12",
+    "urn:ujg:solid-share:share-t13",
+    "urn:ujg:solid-share:share-t14",
+    "urn:ujg:solid-share:share-t15"
+   ],
+   "exitRefs": [
+    "urn:ujg:solid-share:share-done-exit",
+    "urn:ujg:solid-share:share-cancel-exit"
+   ]
+  },
+  {
+   "@id": "urn:ujg:solid-share:link-panel-entry",
+   "@type": "JourneyEntry",
+   "label": "Share created, or “Show share link” / “Reshare”",
+   "stateRef": "urn:ujg:solid-share:link-app-link"
+  },
+  {
+   "@id": "urn:ujg:solid-share:link-app-link",
+   "@type": "State",
+   "label": "QR code “Open directly in the app”: a Solid Share link; the link alone gives no access"
+  },
+  {
+   "@id": "urn:ujg:solid-share:link-public-link",
+   "@type": "State",
+   "label": "Tab “Public link”: QR code with the plain address on the pod, “opens the file directly in your browser”"
+  },
+  {
+   "@id": "urn:ujg:solid-share:link-public-flow",
+   "@type": "CompositeState",
+   "label": "A public link in a browser",
+   "subjourneyRefs": [
+    "urn:ujg:solid-share:public-journey"
+   ]
+  },
+  {
+   "@id": "urn:ujg:solid-share:link-closed-exit",
+   "@type": "JourneyExit",
+   "label": "Panel closed"
+  },
+  {
+   "@id": "urn:ujg:solid-share:link-t1",
+   "@type": "Transition",
+   "label": "“Public link”: offered for a new public share, but in “Shared by me” and “Reshare” for private shares too, where it won't open for others",
+   "from": "urn:ujg:solid-share:link-app-link",
+   "to": "urn:ujg:solid-share:link-public-link"
+  },
+  {
+   "@id": "urn:ujg:solid-share:link-t2",
+   "@type": "Transition",
+   "label": "“Solid Share link”",
+   "from": "urn:ujg:solid-share:link-public-link",
+   "to": "urn:ujg:solid-share:link-app-link"
+  },
+  {
+   "@id": "urn:ujg:solid-share:link-t3",
+   "@type": "Transition",
+   "label": "“Share link”: send it with another app",
+   "from": "urn:ujg:solid-share:link-app-link",
+   "to": "urn:ujg:solid-share:link-closed-exit",
+   "tags": [
+    "primary",
+    "outcome"
+   ]
+  },
+  {
+   "@id": "urn:ujg:solid-share:link-t4",
+   "@type": "Transition",
+   "label": "“Copy link”, or “Save image”: “Image saved to your gallery” / “Couldn't save the image”",
+   "from": "urn:ujg:solid-share:link-app-link",
+   "to": "urn:ujg:solid-share:link-app-link"
+  },
+  {
+   "@id": "urn:ujg:solid-share:link-t5",
+   "@type": "Transition",
+   "label": "“Share link”, “Copy link” or show the QR code: someone opens it",
+   "from": "urn:ujg:solid-share:link-public-link",
+   "to": "urn:ujg:solid-share:link-public-flow"
+  },
+  {
+   "@id": "urn:ujg:solid-share:link-t6",
+   "@type": "Transition",
+   "label": "They are done",
+   "from": "urn:ujg:solid-share:link-public-flow",
+   "to": "urn:ujg:solid-share:link-closed-exit"
+  },
+  {
+   "@id": "urn:ujg:solid-share:link-t7",
+   "@type": "Transition",
+   "label": "Close the panel",
+   "from": "urn:ujg:solid-share:link-public-link",
+   "to": "urn:ujg:solid-share:link-closed-exit"
+  },
+  {
+   "@id": "urn:ujg:solid-share:link-t8",
+   "@type": "Transition",
+   "label": "Close the panel",
+   "from": "urn:ujg:solid-share:link-app-link",
+   "to": "urn:ujg:solid-share:link-closed-exit"
+  },
+  {
+   "@id": "urn:ujg:solid-share:link-journey",
+   "@type": "Journey",
+   "label": "Pass on the link (QR code)",
+   "defaultEntryRef": "urn:ujg:solid-share:link-panel-entry",
+   "entryRefs": [
+    "urn:ujg:solid-share:link-panel-entry"
+   ],
+   "stateRefs": [
+    "urn:ujg:solid-share:link-app-link",
+    "urn:ujg:solid-share:link-public-link",
+    "urn:ujg:solid-share:link-public-flow"
+   ],
+   "transitionRefs": [
+    "urn:ujg:solid-share:link-t1",
+    "urn:ujg:solid-share:link-t2",
+    "urn:ujg:solid-share:link-t3",
+    "urn:ujg:solid-share:link-t4",
+    "urn:ujg:solid-share:link-t5",
+    "urn:ujg:solid-share:link-t6",
+    "urn:ujg:solid-share:link-t7",
+    "urn:ujg:solid-share:link-t8"
+   ],
+   "exitRefs": [
+    "urn:ujg:solid-share:link-closed-exit"
+   ]
+  },
+  {
+   "@id": "urn:ujg:solid-share:public-open-entry",
+   "@type": "JourneyEntry",
+   "label": "Open the plain address of the file",
+   "stateRef": "urn:ujg:solid-share:public-request"
+  },
+  {
+   "@id": "urn:ujg:solid-share:public-request",
+   "@type": "State",
+   "label": "The browser asks the pod server directly; Solid Share has no page of its own here"
+  },
+  {
+   "@id": "urn:ujg:solid-share:public-served",
+   "@type": "State",
+   "label": "The file as the pod server and browser show it; a folder looks however the server shows folders"
+  },
+  {
+   "@id": "urn:ujg:solid-share:public-refused",
+   "@type": "State",
+   "label": "The pod server's own refusal, because the file is not public or no longer",
+   "tags": [
+    "error"
+   ]
+  },
+  {
+   "@id": "urn:ujg:solid-share:public-done-exit",
+   "@type": "JourneyExit",
+   "label": "Browser closed"
+  },
+  {
+   "@id": "urn:ujg:solid-share:public-t1",
+   "@type": "Transition",
+   "label": "The file is shared with “Anyone with the link”",
+   "from": "urn:ujg:solid-share:public-request",
+   "to": "urn:ujg:solid-share:public-served",
+   "tags": [
+    "primary",
+    "outcome"
+   ]
+  },
+  {
+   "@id": "urn:ujg:solid-share:public-t2",
+   "@type": "Transition",
+   "label": "Shared with one person only, or public access was removed",
+   "from": "urn:ujg:solid-share:public-request",
+   "to": "urn:ujg:solid-share:public-refused",
+   "tags": [
+    "error"
+   ]
+  },
+  {
+   "@id": "urn:ujg:solid-share:public-t3",
+   "@type": "Transition",
+   "label": "Close",
+   "from": "urn:ujg:solid-share:public-served",
+   "to": "urn:ujg:solid-share:public-done-exit"
+  },
+  {
+   "@id": "urn:ujg:solid-share:public-t4",
+   "@type": "Transition",
+   "label": "Close",
+   "from": "urn:ujg:solid-share:public-refused",
+   "to": "urn:ujg:solid-share:public-done-exit"
+  },
+  {
+   "@id": "urn:ujg:solid-share:public-journey",
+   "@type": "Journey",
+   "label": "A public link in a browser (no app, no sign-in by Solid Share)",
+   "defaultEntryRef": "urn:ujg:solid-share:public-open-entry",
+   "entryRefs": [
+    "urn:ujg:solid-share:public-open-entry"
+   ],
+   "stateRefs": [
+    "urn:ujg:solid-share:public-request",
+    "urn:ujg:solid-share:public-served",
+    "urn:ujg:solid-share:public-refused"
+   ],
+   "transitionRefs": [
+    "urn:ujg:solid-share:public-t1",
+    "urn:ujg:solid-share:public-t2",
+    "urn:ujg:solid-share:public-t3",
+    "urn:ujg:solid-share:public-t4"
+   ],
+   "exitRefs": [
+    "urn:ujg:solid-share:public-done-exit"
+   ]
+  },
+  {
+   "@id": "urn:ujg:solid-share:manage-open-entry",
+   "@type": "JourneyEntry",
+   "label": "“Manage access”",
+   "stateRef": "urn:ujg:solid-share:manage-loading"
+  },
+  {
+   "@id": "urn:ujg:solid-share:manage-loading",
+   "@type": "State",
+   "label": "The permissions are read from the pod itself, not from the app's own list"
+  },
+  {
+   "@id": "urn:ujg:solid-share:manage-people",
+   "@type": "State",
+   "label": "“People with access”: the owner, then people, groups and “Anyone with the link”, each with “View”, “Add” or “Edit”; “Add people”"
+  },
+  {
+   "@id": "urn:ujg:solid-share:manage-sheet",
+   "@type": "State",
+   "label": "“View”, “Add”, “Edit” and “Remove access”"
+  },
+  {
+   "@id": "urn:ujg:solid-share:manage-offline",
+   "@type": "State",
+   "label": "“You're offline. Connect to see who has access.” with “Retry”",
+   "tags": [
+    "error"
+   ]
+  },
+  {
+   "@id": "urn:ujg:solid-share:manage-error",
+   "@type": "State",
+   "label": "“Couldn't load sharing” with the reason, for example a server whose permission system isn't supported",
+   "tags": [
+    "error"
+   ]
+  },
+  {
+   "@id": "urn:ujg:solid-share:manage-share-flow",
+   "@type": "CompositeState",
+   "label": "Share a file or folder",
+   "subjourneyRefs": [
+    "urn:ujg:solid-share:share-journey"
+   ]
+  },
+  {
+   "@id": "urn:ujg:solid-share:manage-person-flow",
+   "@type": "CompositeState",
+   "label": "Someone's profile",
+   "subjourneyRefs": [
+    "urn:ujg:solid-share:person-journey"
+   ]
+  },
+  {
+   "@id": "urn:ujg:solid-share:manage-back-exit",
+   "@type": "JourneyExit",
+   "label": "Back"
+  },
+  {
+   "@id": "urn:ujg:solid-share:manage-t1",
+   "@type": "Transition",
+   "label": "Loaded",
+   "from": "urn:ujg:solid-share:manage-loading",
+   "to": "urn:ujg:solid-share:manage-people",
+   "tags": [
+    "primary"
+   ]
+  },
+  {
+   "@id": "urn:ujg:solid-share:manage-t2",
+   "@type": "Transition",
+   "label": "No connection",
+   "from": "urn:ujg:solid-share:manage-loading",
+   "to": "urn:ujg:solid-share:manage-offline",
+   "tags": [
+    "error"
+   ]
+  },
+  {
+   "@id": "urn:ujg:solid-share:manage-t3",
+   "@type": "Transition",
+   "label": "Not readable",
+   "from": "urn:ujg:solid-share:manage-loading",
+   "to": "urn:ujg:solid-share:manage-error",
+   "tags": [
+    "error"
+   ]
+  },
+  {
+   "@id": "urn:ujg:solid-share:manage-t4",
+   "@type": "Transition",
+   "label": "“Retry”",
+   "from": "urn:ujg:solid-share:manage-offline",
+   "to": "urn:ujg:solid-share:manage-loading"
+  },
+  {
+   "@id": "urn:ujg:solid-share:manage-t5",
+   "@type": "Transition",
+   "label": "“Retry”, where it can help",
+   "from": "urn:ujg:solid-share:manage-error",
+   "to": "urn:ujg:solid-share:manage-loading"
+  },
+  {
+   "@id": "urn:ujg:solid-share:manage-t6",
+   "@type": "Transition",
+   "label": "Back",
+   "from": "urn:ujg:solid-share:manage-offline",
+   "to": "urn:ujg:solid-share:manage-back-exit",
+   "tags": [
+    "back"
+   ]
+  },
+  {
+   "@id": "urn:ujg:solid-share:manage-t7",
+   "@type": "Transition",
+   "label": "Back",
+   "from": "urn:ujg:solid-share:manage-error",
+   "to": "urn:ujg:solid-share:manage-back-exit",
+   "tags": [
+    "back"
+   ]
+  },
+  {
+   "@id": "urn:ujg:solid-share:manage-t8",
+   "@type": "Transition",
+   "label": "Tap the access level at a person or at “Anyone with the link”",
+   "from": "urn:ujg:solid-share:manage-people",
+   "to": "urn:ujg:solid-share:manage-sheet",
+   "tags": [
+    "primary"
+   ]
+  },
+  {
+   "@id": "urn:ujg:solid-share:manage-t9",
+   "@type": "Transition",
+   "label": "Close, or choose the same level",
+   "from": "urn:ujg:solid-share:manage-sheet",
+   "to": "urn:ujg:solid-share:manage-people",
+   "tags": [
+    "cancel"
+   ]
+  },
+  {
+   "@id": "urn:ujg:solid-share:manage-t10",
+   "@type": "Transition",
+   "label": "Choose another level: “Access updated”; the person is notified",
+   "from": "urn:ujg:solid-share:manage-sheet",
+   "to": "urn:ujg:solid-share:manage-loading",
+   "tags": [
+    "outcome",
+    "pod-write"
+   ]
+  },
+  {
+   "@id": "urn:ujg:solid-share:manage-t11",
+   "@type": "Transition",
+   "label": "“Remove access”: “Access revoked”, without asking first",
+   "from": "urn:ujg:solid-share:manage-sheet",
+   "to": "urn:ujg:solid-share:manage-loading",
+   "tags": [
+    "delete",
+    "outcome",
+    "pod-write"
+   ]
+  },
+  {
+   "@id": "urn:ujg:solid-share:manage-t12",
+   "@type": "Transition",
+   "label": "“Couldn't change access.” or “Couldn't revoke access.” with the reason; the list is read again",
+   "from": "urn:ujg:solid-share:manage-sheet",
+   "to": "urn:ujg:solid-share:manage-loading",
+   "tags": [
+    "error"
+   ]
+  },
+  {
+   "@id": "urn:ujg:solid-share:manage-t13",
+   "@type": "Transition",
+   "label": "“Add people”",
+   "from": "urn:ujg:solid-share:manage-people",
+   "to": "urn:ujg:solid-share:manage-share-flow"
+  },
+  {
+   "@id": "urn:ujg:solid-share:manage-t14",
+   "@type": "Transition",
+   "label": "Shared or closed",
+   "from": "urn:ujg:solid-share:manage-share-flow",
+   "to": "urn:ujg:solid-share:manage-loading"
+  },
+  {
+   "@id": "urn:ujg:solid-share:manage-t15",
+   "@type": "Transition",
+   "label": "Tap a picture",
+   "from": "urn:ujg:solid-share:manage-people",
+   "to": "urn:ujg:solid-share:manage-person-flow"
+  },
+  {
+   "@id": "urn:ujg:solid-share:manage-t16",
+   "@type": "Transition",
+   "label": "Close",
+   "from": "urn:ujg:solid-share:manage-person-flow",
+   "to": "urn:ujg:solid-share:manage-people",
+   "tags": [
+    "back"
+   ]
+  },
+  {
+   "@id": "urn:ujg:solid-share:manage-t17",
+   "@type": "Transition",
+   "label": "Back arrow",
+   "from": "urn:ujg:solid-share:manage-people",
+   "to": "urn:ujg:solid-share:manage-back-exit",
+   "tags": [
+    "back"
+   ]
+  },
+  {
+   "@id": "urn:ujg:solid-share:manage-journey",
+   "@type": "Journey",
+   "label": "Manage access: change and revoke",
+   "defaultEntryRef": "urn:ujg:solid-share:manage-open-entry",
+   "entryRefs": [
+    "urn:ujg:solid-share:manage-open-entry"
+   ],
+   "stateRefs": [
+    "urn:ujg:solid-share:manage-loading",
+    "urn:ujg:solid-share:manage-people",
+    "urn:ujg:solid-share:manage-sheet",
+    "urn:ujg:solid-share:manage-offline",
+    "urn:ujg:solid-share:manage-error",
+    "urn:ujg:solid-share:manage-share-flow",
+    "urn:ujg:solid-share:manage-person-flow"
+   ],
+   "transitionRefs": [
+    "urn:ujg:solid-share:manage-t1",
+    "urn:ujg:solid-share:manage-t2",
+    "urn:ujg:solid-share:manage-t3",
+    "urn:ujg:solid-share:manage-t4",
+    "urn:ujg:solid-share:manage-t5",
+    "urn:ujg:solid-share:manage-t6",
+    "urn:ujg:solid-share:manage-t7",
+    "urn:ujg:solid-share:manage-t8",
+    "urn:ujg:solid-share:manage-t9",
+    "urn:ujg:solid-share:manage-t10",
+    "urn:ujg:solid-share:manage-t11",
+    "urn:ujg:solid-share:manage-t12",
+    "urn:ujg:solid-share:manage-t13",
+    "urn:ujg:solid-share:manage-t14",
+    "urn:ujg:solid-share:manage-t15",
+    "urn:ujg:solid-share:manage-t16",
+    "urn:ujg:solid-share:manage-t17"
+   ],
+   "exitRefs": [
+    "urn:ujg:solid-share:manage-back-exit"
+   ]
+  },
+  {
+   "@id": "urn:ujg:solid-share:sharetab-tab-entry",
+   "@type": "JourneyEntry",
+   "label": "Open the Share tab",
+   "stateRef": "urn:ujg:solid-share:sharetab-given"
+  },
+  {
+   "@id": "urn:ujg:solid-share:sharetab-given",
+   "@type": "State",
+   "label": "“Shared by me” (three dots: “Show share link”, “Manage access”, “Open in container”): files, folders, contacts and tickets with people and access; empty: “Nothing shared yet”"
+  },
+  {
+   "@id": "urn:ujg:solid-share:sharetab-received",
+   "@type": "State",
+   "label": "“Shared with me”: item, access, owner; empty: “Nothing shared with you yet”"
+  },
+  {
+   "@id": "urn:ujg:solid-share:sharetab-received-sheet",
+   "@type": "State",
+   "label": "“Remove from list”, “Reshare”, “Copy link”; for files and folders also “Info”, “Download to device” (files) and “Delete” (with “Edit” access)"
+  },
+  {
+   "@id": "urn:ujg:solid-share:sharetab-delete",
+   "@type": "State",
+   "label": "“Delete resource”: deletes the owner's file, not just the entry"
+  },
+  {
+   "@id": "urn:ujg:solid-share:sharetab-rebuild",
+   "@type": "State",
+   "label": "“Rebuild share index”: goes through the whole pod and lists every share again"
+  },
+  {
+   "@id": "urn:ujg:solid-share:sharetab-error",
+   "@type": "State",
+   "label": "Banner with the reason, “Retry” or “Request access”",
+   "tags": [
+    "error"
+   ]
+  },
+  {
+   "@id": "urn:ujg:solid-share:sharetab-link-flow",
+   "@type": "CompositeState",
+   "label": "Pass on the link",
+   "subjourneyRefs": [
+    "urn:ujg:solid-share:link-journey"
+   ]
+  },
+  {
+   "@id": "urn:ujg:solid-share:sharetab-manage-flow",
+   "@type": "CompositeState",
+   "label": "Manage access",
+   "subjourneyRefs": [
+    "urn:ujg:solid-share:manage-journey"
+   ]
+  },
+  {
+   "@id": "urn:ujg:solid-share:sharetab-open-flow",
+   "@type": "CompositeState",
+   "label": "Open something shared with me",
+   "subjourneyRefs": [
+    "urn:ujg:solid-share:open-journey"
+   ]
+  },
+  {
+   "@id": "urn:ujg:solid-share:sharetab-person-flow",
+   "@type": "CompositeState",
+   "label": "Someone's profile",
+   "subjourneyRefs": [
+    "urn:ujg:solid-share:person-journey"
+   ]
+  },
+  {
+   "@id": "urn:ujg:solid-share:sharetab-details-flow",
+   "@type": "CompositeState",
+   "label": "Details",
+   "subjourneyRefs": [
+    "urn:ujg:solid-share:details-journey"
+   ]
+  },
+  {
+   "@id": "urn:ujg:solid-share:sharetab-apps-flow",
+   "@type": "CompositeState",
+   "label": "Apps tab: other Android apps with access",
+   "subjourneyRefs": [
+    "urn:ujg:solid-share:apps-journey"
+   ]
+  },
+  {
+   "@id": "urn:ujg:solid-share:sharetab-folder-exit",
+   "@type": "JourneyExit",
+   "label": "The item's folder in the Files tab"
+  },
+  {
+   "@id": "urn:ujg:solid-share:sharetab-leave-exit",
+   "@type": "JourneyExit",
+   "label": "Another tab, or back"
+  },
+  {
+   "@id": "urn:ujg:solid-share:sharetab-t1",
+   "@type": "Transition",
+   "label": "Tap an item, or “Show share link”",
+   "from": "urn:ujg:solid-share:sharetab-given",
+   "to": "urn:ujg:solid-share:sharetab-link-flow",
+   "tags": [
+    "primary"
+   ]
+  },
+  {
+   "@id": "urn:ujg:solid-share:sharetab-t2",
+   "@type": "Transition",
+   "label": "Close",
+   "from": "urn:ujg:solid-share:sharetab-link-flow",
+   "to": "urn:ujg:solid-share:sharetab-given",
+   "tags": [
+    "back"
+   ]
+  },
+  {
+   "@id": "urn:ujg:solid-share:sharetab-t3",
+   "@type": "Transition",
+   "label": "“Manage access” (needs a connection)",
+   "from": "urn:ujg:solid-share:sharetab-given",
+   "to": "urn:ujg:solid-share:sharetab-manage-flow"
+  },
+  {
+   "@id": "urn:ujg:solid-share:sharetab-t4",
+   "@type": "Transition",
+   "label": "“Open in container”",
+   "from": "urn:ujg:solid-share:sharetab-given",
+   "to": "urn:ujg:solid-share:sharetab-folder-exit"
+  },
+  {
+   "@id": "urn:ujg:solid-share:sharetab-t5",
+   "@type": "Transition",
+   "label": "Back",
+   "from": "urn:ujg:solid-share:sharetab-manage-flow",
+   "to": "urn:ujg:solid-share:sharetab-given",
+   "tags": [
+    "back"
+   ]
+  },
+  {
+   "@id": "urn:ujg:solid-share:sharetab-t6",
+   "@type": "Transition",
+   "label": "“Refresh”: checks the listed shares against the pod",
+   "from": "urn:ujg:solid-share:sharetab-given",
+   "to": "urn:ujg:solid-share:sharetab-given"
+  },
+  {
+   "@id": "urn:ujg:solid-share:sharetab-t7",
+   "@type": "Transition",
+   "label": "Three dots at the top: “Rebuild share index”",
+   "from": "urn:ujg:solid-share:sharetab-given",
+   "to": "urn:ujg:solid-share:sharetab-rebuild"
+  },
+  {
+   "@id": "urn:ujg:solid-share:sharetab-t8",
+   "@type": "Transition",
+   "label": "“Share index rebuilt.”",
+   "from": "urn:ujg:solid-share:sharetab-rebuild",
+   "to": "urn:ujg:solid-share:sharetab-given",
+   "tags": [
+    "pod-write"
+   ]
+  },
+  {
+   "@id": "urn:ujg:solid-share:sharetab-t9",
+   "@type": "Transition",
+   "label": "“Couldn't read your whole pod just now, so the share list wasn't rebuilt. Please try again.”",
+   "from": "urn:ujg:solid-share:sharetab-rebuild",
+   "to": "urn:ujg:solid-share:sharetab-error",
+   "tags": [
+    "error"
+   ]
+  },
+  {
+   "@id": "urn:ujg:solid-share:sharetab-t10",
+   "@type": "Transition",
+   "label": "“Couldn't load sharing” or “Couldn't refresh your shares”",
+   "from": "urn:ujg:solid-share:sharetab-given",
+   "to": "urn:ujg:solid-share:sharetab-error",
+   "tags": [
+    "error"
+   ]
+  },
+  {
+   "@id": "urn:ujg:solid-share:sharetab-t11",
+   "@type": "Transition",
+   "label": "“Retry” or dismiss",
+   "from": "urn:ujg:solid-share:sharetab-error",
+   "to": "urn:ujg:solid-share:sharetab-given"
+  },
+  {
+   "@id": "urn:ujg:solid-share:sharetab-t12",
+   "@type": "Transition",
+   "label": "Tab “Shared with me”",
+   "from": "urn:ujg:solid-share:sharetab-given",
+   "to": "urn:ujg:solid-share:sharetab-received"
+  },
+  {
+   "@id": "urn:ujg:solid-share:sharetab-t13",
+   "@type": "Transition",
+   "label": "Tab “Shared by me”",
+   "from": "urn:ujg:solid-share:sharetab-received",
+   "to": "urn:ujg:solid-share:sharetab-given"
+  },
+  {
+   "@id": "urn:ujg:solid-share:sharetab-t14",
+   "@type": "Transition",
+   "label": "Tap an item",
+   "from": "urn:ujg:solid-share:sharetab-received",
+   "to": "urn:ujg:solid-share:sharetab-open-flow",
+   "tags": [
+    "primary"
+   ]
+  },
+  {
+   "@id": "urn:ujg:solid-share:sharetab-t15",
+   "@type": "Transition",
+   "label": "Closed",
+   "from": "urn:ujg:solid-share:sharetab-open-flow",
+   "to": "urn:ujg:solid-share:sharetab-received",
+   "tags": [
+    "back"
+   ]
+  },
+  {
+   "@id": "urn:ujg:solid-share:sharetab-t16",
+   "@type": "Transition",
+   "label": "Tap the owner's picture",
+   "from": "urn:ujg:solid-share:sharetab-received",
+   "to": "urn:ujg:solid-share:sharetab-person-flow"
+  },
+  {
+   "@id": "urn:ujg:solid-share:sharetab-t17",
+   "@type": "Transition",
+   "label": "Close",
+   "from": "urn:ujg:solid-share:sharetab-person-flow",
+   "to": "urn:ujg:solid-share:sharetab-received",
+   "tags": [
+    "back"
+   ]
+  },
+  {
+   "@id": "urn:ujg:solid-share:sharetab-t18",
+   "@type": "Transition",
+   "label": "Tap the three dots",
+   "from": "urn:ujg:solid-share:sharetab-received",
+   "to": "urn:ujg:solid-share:sharetab-received-sheet"
+  },
+  {
+   "@id": "urn:ujg:solid-share:sharetab-t19",
+   "@type": "Transition",
+   "label": "“Remove from list”: only my entry goes, the access stays",
+   "from": "urn:ujg:solid-share:sharetab-received-sheet",
+   "to": "urn:ujg:solid-share:sharetab-received",
+   "tags": [
+    "pod-write"
+   ]
+  },
+  {
+   "@id": "urn:ujg:solid-share:sharetab-t20",
+   "@type": "Transition",
+   "label": "“Reshare”: passes on the link; it gives the next person no access",
+   "from": "urn:ujg:solid-share:sharetab-received-sheet",
+   "to": "urn:ujg:solid-share:sharetab-link-flow"
+  },
+  {
+   "@id": "urn:ujg:solid-share:sharetab-t21",
+   "@type": "Transition",
+   "label": "“Copy link” or “Download to device”",
+   "from": "urn:ujg:solid-share:sharetab-received-sheet",
+   "to": "urn:ujg:solid-share:sharetab-received"
+  },
+  {
+   "@id": "urn:ujg:solid-share:sharetab-t22",
+   "@type": "Transition",
+   "label": "“Info”",
+   "from": "urn:ujg:solid-share:sharetab-received-sheet",
+   "to": "urn:ujg:solid-share:sharetab-details-flow"
+  },
+  {
+   "@id": "urn:ujg:solid-share:sharetab-t23",
+   "@type": "Transition",
+   "label": "Back",
+   "from": "urn:ujg:solid-share:sharetab-details-flow",
+   "to": "urn:ujg:solid-share:sharetab-received",
+   "tags": [
+    "back"
+   ]
+  },
+  {
+   "@id": "urn:ujg:solid-share:sharetab-t24",
+   "@type": "Transition",
+   "label": "“Delete”",
+   "from": "urn:ujg:solid-share:sharetab-received-sheet",
+   "to": "urn:ujg:solid-share:sharetab-delete",
+   "tags": [
+    "delete"
+   ]
+  },
+  {
+   "@id": "urn:ujg:solid-share:sharetab-t25",
+   "@type": "Transition",
+   "label": "“Delete”: queued for the owner's pod and taken off my list",
+   "from": "urn:ujg:solid-share:sharetab-delete",
+   "to": "urn:ujg:solid-share:sharetab-received",
+   "tags": [
+    "delete",
+    "pod-write"
+   ]
+  },
+  {
+   "@id": "urn:ujg:solid-share:sharetab-t26",
+   "@type": "Transition",
+   "label": "“Cancel”",
+   "from": "urn:ujg:solid-share:sharetab-delete",
+   "to": "urn:ujg:solid-share:sharetab-received",
+   "tags": [
+    "cancel"
+   ]
+  },
+  {
+   "@id": "urn:ujg:solid-share:sharetab-t27",
+   "@type": "Transition",
+   "label": "Removing or opening fails",
+   "from": "urn:ujg:solid-share:sharetab-received",
+   "to": "urn:ujg:solid-share:sharetab-error",
+   "tags": [
+    "error"
+   ]
+  },
+  {
+   "@id": "urn:ujg:solid-share:sharetab-t28",
+   "@type": "Transition",
+   "label": "Tab “Apps”",
+   "from": "urn:ujg:solid-share:sharetab-given",
+   "to": "urn:ujg:solid-share:sharetab-apps-flow"
+  },
+  {
+   "@id": "urn:ujg:solid-share:sharetab-t29",
+   "@type": "Transition",
+   "label": "Tab “Shared by me”",
+   "from": "urn:ujg:solid-share:sharetab-apps-flow",
+   "to": "urn:ujg:solid-share:sharetab-given",
+   "tags": [
+    "back"
+   ]
+  },
+  {
+   "@id": "urn:ujg:solid-share:sharetab-t30",
+   "@type": "Transition",
+   "label": "Another tab, or back",
+   "from": "urn:ujg:solid-share:sharetab-given",
+   "to": "urn:ujg:solid-share:sharetab-leave-exit"
+  },
+  {
+   "@id": "urn:ujg:solid-share:sharetab-journey",
+   "@type": "Journey",
+   "label": "Share tab: “Shared by me”, “Shared with me”, “Apps”",
+   "defaultEntryRef": "urn:ujg:solid-share:sharetab-tab-entry",
+   "entryRefs": [
+    "urn:ujg:solid-share:sharetab-tab-entry"
+   ],
+   "stateRefs": [
+    "urn:ujg:solid-share:sharetab-given",
+    "urn:ujg:solid-share:sharetab-received",
+    "urn:ujg:solid-share:sharetab-received-sheet",
+    "urn:ujg:solid-share:sharetab-delete",
+    "urn:ujg:solid-share:sharetab-rebuild",
+    "urn:ujg:solid-share:sharetab-error",
+    "urn:ujg:solid-share:sharetab-link-flow",
+    "urn:ujg:solid-share:sharetab-manage-flow",
+    "urn:ujg:solid-share:sharetab-open-flow",
+    "urn:ujg:solid-share:sharetab-person-flow",
+    "urn:ujg:solid-share:sharetab-details-flow",
+    "urn:ujg:solid-share:sharetab-apps-flow"
+   ],
+   "transitionRefs": [
+    "urn:ujg:solid-share:sharetab-t1",
+    "urn:ujg:solid-share:sharetab-t2",
+    "urn:ujg:solid-share:sharetab-t3",
+    "urn:ujg:solid-share:sharetab-t4",
+    "urn:ujg:solid-share:sharetab-t5",
+    "urn:ujg:solid-share:sharetab-t6",
+    "urn:ujg:solid-share:sharetab-t7",
+    "urn:ujg:solid-share:sharetab-t8",
+    "urn:ujg:solid-share:sharetab-t9",
+    "urn:ujg:solid-share:sharetab-t10",
+    "urn:ujg:solid-share:sharetab-t11",
+    "urn:ujg:solid-share:sharetab-t12",
+    "urn:ujg:solid-share:sharetab-t13",
+    "urn:ujg:solid-share:sharetab-t14",
+    "urn:ujg:solid-share:sharetab-t15",
+    "urn:ujg:solid-share:sharetab-t16",
+    "urn:ujg:solid-share:sharetab-t17",
+    "urn:ujg:solid-share:sharetab-t18",
+    "urn:ujg:solid-share:sharetab-t19",
+    "urn:ujg:solid-share:sharetab-t20",
+    "urn:ujg:solid-share:sharetab-t21",
+    "urn:ujg:solid-share:sharetab-t22",
+    "urn:ujg:solid-share:sharetab-t23",
+    "urn:ujg:solid-share:sharetab-t24",
+    "urn:ujg:solid-share:sharetab-t25",
+    "urn:ujg:solid-share:sharetab-t26",
+    "urn:ujg:solid-share:sharetab-t27",
+    "urn:ujg:solid-share:sharetab-t28",
+    "urn:ujg:solid-share:sharetab-t29",
+    "urn:ujg:solid-share:sharetab-t30"
+   ],
+   "exitRefs": [
+    "urn:ujg:solid-share:sharetab-folder-exit",
+    "urn:ujg:solid-share:sharetab-leave-exit"
+   ]
+  },
+  {
+   "@id": "urn:ujg:solid-share:claim-tapped-entry",
+   "@type": "JourneyEntry",
+   "label": "Tapped a Solid Share link",
+   "stateRef": "urn:ujg:solid-share:claim-account"
+  },
+  {
+   "@id": "urn:ujg:solid-share:claim-scanned-entry",
+   "@type": "JourneyEntry",
+   "label": "Scanned or pasted a Solid Share link, or asks for lost access again",
+   "stateRef": "urn:ujg:solid-share:claim-checking"
+  },
+  {
+   "@id": "urn:ujg:solid-share:claim-account",
+   "@type": "State",
+   "label": "“Receive this share”: choose the account that should get it"
+  },
+  {
+   "@id": "urn:ujg:solid-share:claim-signin-flow",
+   "@type": "CompositeState",
+   "label": "Add another account",
+   "subjourneyRefs": [
+    "urn:ujg:solid-share:signin-journey"
+   ]
+  },
+  {
+   "@id": "urn:ujg:solid-share:claim-checking",
+   "@type": "State",
+   "label": "“Checking access…”: the app asks the pod whether this account may open it"
+  },
+  {
+   "@id": "urn:ujg:solid-share:claim-has",
+   "@type": "State",
+   "label": "“You have access” with “Add to my shares”"
+  },
+  {
+   "@id": "urn:ujg:solid-share:claim-owned",
+   "@type": "State",
+   "label": "“You own this”: no need to add it"
+  },
+  {
+   "@id": "urn:ujg:solid-share:claim-none",
+   "@type": "State",
+   "label": "“You need permission to access this file”: choose “View”, “Add” or “Edit”"
+  },
+  {
+   "@id": "urn:ujg:solid-share:claim-failed",
+   "@type": "State",
+   "label": "“Couldn't check your access”, “Couldn't add this share” or “Couldn't send your access request” with the reason, for example an owner without an inbox",
+   "tags": [
+    "error"
+   ]
+  },
+  {
+   "@id": "urn:ujg:solid-share:claim-added-exit",
+   "@type": "JourneyExit",
+   "label": "“Added to your shares”: listed under “Shared with me”"
+  },
+  {
+   "@id": "urn:ujg:solid-share:claim-requested-exit",
+   "@type": "JourneyExit",
+   "label": "“Access request sent”: the owner finds it under “Requests”"
+  },
+  {
+   "@id": "urn:ujg:solid-share:claim-closed-exit",
+   "@type": "JourneyExit",
+   "label": "Closed without adding"
+  },
+  {
+   "@id": "urn:ujg:solid-share:claim-t1",
+   "@type": "Transition",
+   "label": "Tap an account; it also becomes the active one",
+   "from": "urn:ujg:solid-share:claim-account",
+   "to": "urn:ujg:solid-share:claim-checking",
+   "tags": [
+    "primary"
+   ]
+  },
+  {
+   "@id": "urn:ujg:solid-share:claim-t2",
+   "@type": "Transition",
+   "label": "“Add account”",
+   "from": "urn:ujg:solid-share:claim-account",
+   "to": "urn:ujg:solid-share:claim-signin-flow"
+  },
+  {
+   "@id": "urn:ujg:solid-share:claim-t3",
+   "@type": "Transition",
+   "label": "Back to the list of accounts",
+   "from": "urn:ujg:solid-share:claim-signin-flow",
+   "to": "urn:ujg:solid-share:claim-account"
+  },
+  {
+   "@id": "urn:ujg:solid-share:claim-t4",
+   "@type": "Transition",
+   "label": "Close",
+   "from": "urn:ujg:solid-share:claim-account",
+   "to": "urn:ujg:solid-share:claim-closed-exit",
+   "tags": [
+    "cancel"
+   ]
+  },
+  {
+   "@id": "urn:ujg:solid-share:claim-t5",
+   "@type": "Transition",
+   "label": "Access is there",
+   "from": "urn:ujg:solid-share:claim-checking",
+   "to": "urn:ujg:solid-share:claim-has",
+   "tags": [
+    "primary"
+   ]
+  },
+  {
+   "@id": "urn:ujg:solid-share:claim-t6",
+   "@type": "Transition",
+   "label": "The file is in this account's own storage",
+   "from": "urn:ujg:solid-share:claim-checking",
+   "to": "urn:ujg:solid-share:claim-owned"
+  },
+  {
+   "@id": "urn:ujg:solid-share:claim-t7",
+   "@type": "Transition",
+   "label": "No access",
+   "from": "urn:ujg:solid-share:claim-checking",
+   "to": "urn:ujg:solid-share:claim-none",
+   "tags": [
+    "error"
+   ]
+  },
+  {
+   "@id": "urn:ujg:solid-share:claim-t8",
+   "@type": "Transition",
+   "label": "Owner unknown: there is no button to ask",
+   "from": "urn:ujg:solid-share:claim-none",
+   "to": "urn:ujg:solid-share:claim-none",
+   "tags": [
+    "error"
+   ]
+  },
+  {
+   "@id": "urn:ujg:solid-share:claim-t9",
+   "@type": "Transition",
+   "label": "Not reachable, or the file is gone",
+   "from": "urn:ujg:solid-share:claim-checking",
+   "to": "urn:ujg:solid-share:claim-failed",
+   "tags": [
+    "error"
+   ]
+  },
+  {
+   "@id": "urn:ujg:solid-share:claim-t10",
+   "@type": "Transition",
+   "label": "“Add to my shares”",
+   "from": "urn:ujg:solid-share:claim-has",
+   "to": "urn:ujg:solid-share:claim-added-exit",
+   "tags": [
+    "primary",
+    "outcome",
+    "pod-write"
+   ]
+  },
+  {
+   "@id": "urn:ujg:solid-share:claim-t11",
+   "@type": "Transition",
+   "label": "Adding fails",
+   "from": "urn:ujg:solid-share:claim-has",
+   "to": "urn:ujg:solid-share:claim-failed",
+   "tags": [
+    "error"
+   ]
+  },
+  {
+   "@id": "urn:ujg:solid-share:claim-t12",
+   "@type": "Transition",
+   "label": "Close",
+   "from": "urn:ujg:solid-share:claim-has",
+   "to": "urn:ujg:solid-share:claim-closed-exit",
+   "tags": [
+    "cancel"
+   ]
+  },
+  {
+   "@id": "urn:ujg:solid-share:claim-t13",
+   "@type": "Transition",
+   "label": "Close",
+   "from": "urn:ujg:solid-share:claim-owned",
+   "to": "urn:ujg:solid-share:claim-closed-exit"
+  },
+  {
+   "@id": "urn:ujg:solid-share:claim-t14",
+   "@type": "Transition",
+   "label": "“Request View Access” (or Add, Edit): sent to the owner's inbox",
+   "from": "urn:ujg:solid-share:claim-none",
+   "to": "urn:ujg:solid-share:claim-requested-exit",
+   "tags": [
+    "outcome",
+    "pod-write"
+   ]
+  },
+  {
+   "@id": "urn:ujg:solid-share:claim-t15",
+   "@type": "Transition",
+   "label": "The request can't be delivered",
+   "from": "urn:ujg:solid-share:claim-none",
+   "to": "urn:ujg:solid-share:claim-failed",
+   "tags": [
+    "error"
+   ]
+  },
+  {
+   "@id": "urn:ujg:solid-share:claim-t16",
+   "@type": "Transition",
+   "label": "Close",
+   "from": "urn:ujg:solid-share:claim-none",
+   "to": "urn:ujg:solid-share:claim-closed-exit",
+   "tags": [
+    "cancel"
+   ]
+  },
+  {
+   "@id": "urn:ujg:solid-share:claim-t17",
+   "@type": "Transition",
+   "label": "“Retry”, where it can help; not after a failed request",
+   "from": "urn:ujg:solid-share:claim-failed",
+   "to": "urn:ujg:solid-share:claim-checking"
+  },
+  {
+   "@id": "urn:ujg:solid-share:claim-t18",
+   "@type": "Transition",
+   "label": "Close",
+   "from": "urn:ujg:solid-share:claim-failed",
+   "to": "urn:ujg:solid-share:claim-closed-exit"
+  },
+  {
+   "@id": "urn:ujg:solid-share:claim-journey",
+   "@type": "Journey",
+   "label": "Receive a share: the other person opens the link in the app",
+   "defaultEntryRef": "urn:ujg:solid-share:claim-tapped-entry",
+   "entryRefs": [
+    "urn:ujg:solid-share:claim-tapped-entry",
+    "urn:ujg:solid-share:claim-scanned-entry"
+   ],
+   "stateRefs": [
+    "urn:ujg:solid-share:claim-account",
+    "urn:ujg:solid-share:claim-signin-flow",
+    "urn:ujg:solid-share:claim-checking",
+    "urn:ujg:solid-share:claim-has",
+    "urn:ujg:solid-share:claim-owned",
+    "urn:ujg:solid-share:claim-none",
+    "urn:ujg:solid-share:claim-failed"
+   ],
+   "transitionRefs": [
+    "urn:ujg:solid-share:claim-t1",
+    "urn:ujg:solid-share:claim-t2",
+    "urn:ujg:solid-share:claim-t3",
+    "urn:ujg:solid-share:claim-t4",
+    "urn:ujg:solid-share:claim-t5",
+    "urn:ujg:solid-share:claim-t6",
+    "urn:ujg:solid-share:claim-t7",
+    "urn:ujg:solid-share:claim-t8",
+    "urn:ujg:solid-share:claim-t9",
+    "urn:ujg:solid-share:claim-t10",
+    "urn:ujg:solid-share:claim-t11",
+    "urn:ujg:solid-share:claim-t12",
+    "urn:ujg:solid-share:claim-t13",
+    "urn:ujg:solid-share:claim-t14",
+    "urn:ujg:solid-share:claim-t15",
+    "urn:ujg:solid-share:claim-t16",
+    "urn:ujg:solid-share:claim-t17",
+    "urn:ujg:solid-share:claim-t18"
+   ],
+   "exitRefs": [
+    "urn:ujg:solid-share:claim-added-exit",
+    "urn:ujg:solid-share:claim-requested-exit",
+    "urn:ujg:solid-share:claim-closed-exit"
+   ]
+  },
+  {
+   "@id": "urn:ujg:solid-share:open-tap-entry",
+   "@type": "JourneyEntry",
+   "label": "Tap an item under “Shared with me”",
+   "stateRef": "urn:ujg:solid-share:open-opening"
+  },
+  {
+   "@id": "urn:ujg:solid-share:open-opening",
+   "@type": "State",
+   "label": "“Opening…”: checks the access first"
+  },
+  {
+   "@id": "urn:ujg:solid-share:open-viewer-flow",
+   "@type": "CompositeState",
+   "label": "Preview a file",
+   "subjourneyRefs": [
+    "urn:ujg:solid-share:viewer-journey"
+   ]
+  },
+  {
+   "@id": "urn:ujg:solid-share:open-folder-flow",
+   "@type": "CompositeState",
+   "label": "Shared folder",
+   "subjourneyRefs": [
+    "urn:ujg:solid-share:shared-journey"
+   ]
+  },
+  {
+   "@id": "urn:ujg:solid-share:open-external",
+   "@type": "State",
+   "label": "Other file types: “Open with…” another app"
+  },
+  {
+   "@id": "urn:ujg:solid-share:open-ticket-contact",
+   "@type": "State",
+   "label": "“Shared ticket” or “Shared contact” with “Add to my wallet” or “Add to my contacts”: puts a copy on my own pod"
+  },
+  {
+   "@id": "urn:ujg:solid-share:open-lost",
+   "@type": "State",
+   "label": "“Access removed”: “You no longer have access to …. It will be removed from your received list. Do you want to ask … to share it again?”",
+   "tags": [
+    "error"
+   ]
+  },
+  {
+   "@id": "urn:ujg:solid-share:open-claim-flow",
+   "@type": "CompositeState",
+   "label": "Ask for access again",
+   "subjourneyRefs": [
+    "urn:ujg:solid-share:claim-journey"
+   ]
+  },
+  {
+   "@id": "urn:ujg:solid-share:open-failed",
+   "@type": "State",
+   "label": "“Couldn't open this shared item” with the reason",
+   "tags": [
+    "error"
+   ]
+  },
+  {
+   "@id": "urn:ujg:solid-share:open-back-exit",
+   "@type": "JourneyExit",
+   "label": "Back to the list"
+  },
+  {
+   "@id": "urn:ujg:solid-share:open-t1",
+   "@type": "Transition",
+   "label": "Image, PDF or text",
+   "from": "urn:ujg:solid-share:open-opening",
+   "to": "urn:ujg:solid-share:open-viewer-flow",
+   "tags": [
+    "primary",
+    "outcome"
+   ]
+  },
+  {
+   "@id": "urn:ujg:solid-share:open-t2",
+   "@type": "Transition",
+   "label": "Folder",
+   "from": "urn:ujg:solid-share:open-opening",
+   "to": "urn:ujg:solid-share:open-folder-flow"
+  },
+  {
+   "@id": "urn:ujg:solid-share:open-t3",
+   "@type": "Transition",
+   "label": "Another file type",
+   "from": "urn:ujg:solid-share:open-opening",
+   "to": "urn:ujg:solid-share:open-external"
+  },
+  {
+   "@id": "urn:ujg:solid-share:open-t4",
+   "@type": "Transition",
+   "label": "Ticket or contact",
+   "from": "urn:ujg:solid-share:open-opening",
+   "to": "urn:ujg:solid-share:open-ticket-contact"
+  },
+  {
+   "@id": "urn:ujg:solid-share:open-t5",
+   "@type": "Transition",
+   "label": "The owner has removed the access",
+   "from": "urn:ujg:solid-share:open-opening",
+   "to": "urn:ujg:solid-share:open-lost",
+   "tags": [
+    "error"
+   ]
+  },
+  {
+   "@id": "urn:ujg:solid-share:open-t6",
+   "@type": "Transition",
+   "label": "Gone, not reachable or another problem",
+   "from": "urn:ujg:solid-share:open-opening",
+   "to": "urn:ujg:solid-share:open-failed",
+   "tags": [
+    "error"
+   ]
+  },
+  {
+   "@id": "urn:ujg:solid-share:open-t7",
+   "@type": "Transition",
+   "label": "Back",
+   "from": "urn:ujg:solid-share:open-viewer-flow",
+   "to": "urn:ujg:solid-share:open-back-exit",
+   "tags": [
+    "back"
+   ]
+  },
+  {
+   "@id": "urn:ujg:solid-share:open-t8",
+   "@type": "Transition",
+   "label": "Back",
+   "from": "urn:ujg:solid-share:open-folder-flow",
+   "to": "urn:ujg:solid-share:open-back-exit",
+   "tags": [
+    "back"
+   ]
+  },
+  {
+   "@id": "urn:ujg:solid-share:open-t9",
+   "@type": "Transition",
+   "label": "Come back, or “No app available to open this file type”",
+   "from": "urn:ujg:solid-share:open-external",
+   "to": "urn:ujg:solid-share:open-back-exit"
+  },
+  {
+   "@id": "urn:ujg:solid-share:open-t10",
+   "@type": "Transition",
+   "label": "“Added to your wallet” or “Added to your contacts”",
+   "from": "urn:ujg:solid-share:open-ticket-contact",
+   "to": "urn:ujg:solid-share:open-back-exit",
+   "tags": [
+    "outcome",
+    "pod-write"
+   ]
+  },
+  {
+   "@id": "urn:ujg:solid-share:open-t11",
+   "@type": "Transition",
+   "label": "Back without adding",
+   "from": "urn:ujg:solid-share:open-ticket-contact",
+   "to": "urn:ujg:solid-share:open-back-exit",
+   "tags": [
+    "back"
+   ]
+  },
+  {
+   "@id": "urn:ujg:solid-share:open-t12",
+   "@type": "Transition",
+   "label": "“Ask for access”",
+   "from": "urn:ujg:solid-share:open-lost",
+   "to": "urn:ujg:solid-share:open-claim-flow"
+  },
+  {
+   "@id": "urn:ujg:solid-share:open-t13",
+   "@type": "Transition",
+   "label": "Requested or closed",
+   "from": "urn:ujg:solid-share:open-claim-flow",
+   "to": "urn:ujg:solid-share:open-back-exit"
+  },
+  {
+   "@id": "urn:ujg:solid-share:open-t14",
+   "@type": "Transition",
+   "label": "“Remove” or tap outside: “Removed from your list.”",
+   "from": "urn:ujg:solid-share:open-lost",
+   "to": "urn:ujg:solid-share:open-back-exit",
+   "tags": [
+    "pod-write"
+   ]
+  },
+  {
+   "@id": "urn:ujg:solid-share:open-t15",
+   "@type": "Transition",
+   "label": "“Retry”, where it can help",
+   "from": "urn:ujg:solid-share:open-failed",
+   "to": "urn:ujg:solid-share:open-opening"
+  },
+  {
+   "@id": "urn:ujg:solid-share:open-t16",
+   "@type": "Transition",
+   "label": "Dismiss",
+   "from": "urn:ujg:solid-share:open-failed",
+   "to": "urn:ujg:solid-share:open-back-exit"
+  },
+  {
+   "@id": "urn:ujg:solid-share:open-journey",
+   "@type": "Journey",
+   "label": "Open something shared with me",
+   "defaultEntryRef": "urn:ujg:solid-share:open-tap-entry",
+   "entryRefs": [
+    "urn:ujg:solid-share:open-tap-entry"
+   ],
+   "stateRefs": [
+    "urn:ujg:solid-share:open-opening",
+    "urn:ujg:solid-share:open-viewer-flow",
+    "urn:ujg:solid-share:open-folder-flow",
+    "urn:ujg:solid-share:open-external",
+    "urn:ujg:solid-share:open-ticket-contact",
+    "urn:ujg:solid-share:open-lost",
+    "urn:ujg:solid-share:open-claim-flow",
+    "urn:ujg:solid-share:open-failed"
+   ],
+   "transitionRefs": [
+    "urn:ujg:solid-share:open-t1",
+    "urn:ujg:solid-share:open-t2",
+    "urn:ujg:solid-share:open-t3",
+    "urn:ujg:solid-share:open-t4",
+    "urn:ujg:solid-share:open-t5",
+    "urn:ujg:solid-share:open-t6",
+    "urn:ujg:solid-share:open-t7",
+    "urn:ujg:solid-share:open-t8",
+    "urn:ujg:solid-share:open-t9",
+    "urn:ujg:solid-share:open-t10",
+    "urn:ujg:solid-share:open-t11",
+    "urn:ujg:solid-share:open-t12",
+    "urn:ujg:solid-share:open-t13",
+    "urn:ujg:solid-share:open-t14",
+    "urn:ujg:solid-share:open-t15",
+    "urn:ujg:solid-share:open-t16"
+   ],
+   "exitRefs": [
+    "urn:ujg:solid-share:open-back-exit"
+   ]
+  },
+  {
+   "@id": "urn:ujg:solid-share:shared-open-entry",
+   "@type": "JourneyEntry",
+   "label": "Open a shared folder",
+   "stateRef": "urn:ujg:solid-share:shared-list"
+  },
+  {
+   "@id": "urn:ujg:solid-share:shared-list",
+   "@type": "State",
+   "label": "Contents with the owner's picture; “+” only with “Add” or “Edit” access. Rights come from the server's WAC-Allow header; if it is missing the folder counts as read-only"
+  },
+  {
+   "@id": "urn:ujg:solid-share:shared-sheet",
+   "@type": "State",
+   "label": "“Copy link”, “Info”; files also “Download to device” and “Send a copy”; “Delete” with “Edit” access; no “Share” or “Manage access”"
+  },
+  {
+   "@id": "urn:ujg:solid-share:shared-delete",
+   "@type": "State",
+   "label": "“Delete resource”: deletes on the owner's pod"
+  },
+  {
+   "@id": "urn:ujg:solid-share:shared-error",
+   "@type": "State",
+   "label": "“Couldn't open this folder” with the reason",
+   "tags": [
+    "error"
+   ]
+  },
+  {
+   "@id": "urn:ujg:solid-share:shared-add-flow",
+   "@type": "CompositeState",
+   "label": "Upload a file or create a folder",
+   "subjourneyRefs": [
+    "urn:ujg:solid-share:add-journey"
+   ]
+  },
+  {
+   "@id": "urn:ujg:solid-share:shared-viewer-flow",
+   "@type": "CompositeState",
+   "label": "Preview a file",
+   "subjourneyRefs": [
+    "urn:ujg:solid-share:viewer-journey"
+   ]
+  },
+  {
+   "@id": "urn:ujg:solid-share:shared-details-flow",
+   "@type": "CompositeState",
+   "label": "Details",
+   "subjourneyRefs": [
+    "urn:ujg:solid-share:details-journey"
+   ]
+  },
+  {
+   "@id": "urn:ujg:solid-share:shared-person-flow",
+   "@type": "CompositeState",
+   "label": "The owner's profile",
+   "subjourneyRefs": [
+    "urn:ujg:solid-share:person-journey"
+   ]
+  },
+  {
+   "@id": "urn:ujg:solid-share:shared-back-exit",
+   "@type": "JourneyExit",
+   "label": "Back"
+  },
+  {
+   "@id": "urn:ujg:solid-share:shared-t1",
+   "@type": "Transition",
+   "label": "Tap a folder; back arrow to the one above",
+   "from": "urn:ujg:solid-share:shared-list",
+   "to": "urn:ujg:solid-share:shared-list",
+   "tags": [
+    "primary"
+   ]
+  },
+  {
+   "@id": "urn:ujg:solid-share:shared-t2",
+   "@type": "Transition",
+   "label": "Tap an image, PDF or text file; others open in another app",
+   "from": "urn:ujg:solid-share:shared-list",
+   "to": "urn:ujg:solid-share:shared-viewer-flow"
+  },
+  {
+   "@id": "urn:ujg:solid-share:shared-t3",
+   "@type": "Transition",
+   "label": "Back",
+   "from": "urn:ujg:solid-share:shared-viewer-flow",
+   "to": "urn:ujg:solid-share:shared-list",
+   "tags": [
+    "back"
+   ]
+  },
+  {
+   "@id": "urn:ujg:solid-share:shared-t4",
+   "@type": "Transition",
+   "label": "“+”",
+   "from": "urn:ujg:solid-share:shared-list",
+   "to": "urn:ujg:solid-share:shared-add-flow"
+  },
+  {
+   "@id": "urn:ujg:solid-share:shared-t5",
+   "@type": "Transition",
+   "label": "Written to the owner's pod once online",
+   "from": "urn:ujg:solid-share:shared-add-flow",
+   "to": "urn:ujg:solid-share:shared-list",
+   "tags": [
+    "outcome",
+    "pod-write"
+   ]
+  },
+  {
+   "@id": "urn:ujg:solid-share:shared-t6",
+   "@type": "Transition",
+   "label": "Tap the owner's picture",
+   "from": "urn:ujg:solid-share:shared-list",
+   "to": "urn:ujg:solid-share:shared-person-flow"
+  },
+  {
+   "@id": "urn:ujg:solid-share:shared-t7",
+   "@type": "Transition",
+   "label": "Close",
+   "from": "urn:ujg:solid-share:shared-person-flow",
+   "to": "urn:ujg:solid-share:shared-list",
+   "tags": [
+    "back"
+   ]
+  },
+  {
+   "@id": "urn:ujg:solid-share:shared-t8",
+   "@type": "Transition",
+   "label": "Tap the three dots",
+   "from": "urn:ujg:solid-share:shared-list",
+   "to": "urn:ujg:solid-share:shared-sheet"
+  },
+  {
+   "@id": "urn:ujg:solid-share:shared-t9",
+   "@type": "Transition",
+   "label": "“Copy link”, “Download to device”, “Send a copy” or close",
+   "from": "urn:ujg:solid-share:shared-sheet",
+   "to": "urn:ujg:solid-share:shared-list"
+  },
+  {
+   "@id": "urn:ujg:solid-share:shared-t10",
+   "@type": "Transition",
+   "label": "“Info”",
+   "from": "urn:ujg:solid-share:shared-sheet",
+   "to": "urn:ujg:solid-share:shared-details-flow"
+  },
+  {
+   "@id": "urn:ujg:solid-share:shared-t11",
+   "@type": "Transition",
+   "label": "Back",
+   "from": "urn:ujg:solid-share:shared-details-flow",
+   "to": "urn:ujg:solid-share:shared-list",
+   "tags": [
+    "back"
+   ]
+  },
+  {
+   "@id": "urn:ujg:solid-share:shared-t12",
+   "@type": "Transition",
+   "label": "“Delete”",
+   "from": "urn:ujg:solid-share:shared-sheet",
+   "to": "urn:ujg:solid-share:shared-delete",
+   "tags": [
+    "delete"
+   ]
+  },
+  {
+   "@id": "urn:ujg:solid-share:shared-t13",
+   "@type": "Transition",
+   "label": "“Delete”",
+   "from": "urn:ujg:solid-share:shared-delete",
+   "to": "urn:ujg:solid-share:shared-list",
+   "tags": [
+    "delete",
+    "pod-write"
+   ]
+  },
+  {
+   "@id": "urn:ujg:solid-share:shared-t14",
+   "@type": "Transition",
+   "label": "“Cancel”, or “Couldn't delete.” because the right is missing",
+   "from": "urn:ujg:solid-share:shared-delete",
+   "to": "urn:ujg:solid-share:shared-list",
+   "tags": [
+    "cancel"
+   ]
+  },
+  {
+   "@id": "urn:ujg:solid-share:shared-t15",
+   "@type": "Transition",
+   "label": "Not readable and no saved copy",
+   "from": "urn:ujg:solid-share:shared-list",
+   "to": "urn:ujg:solid-share:shared-error",
+   "tags": [
+    "error"
+   ]
+  },
+  {
+   "@id": "urn:ujg:solid-share:shared-t16",
+   "@type": "Transition",
+   "label": "“Retry”, where it can help",
+   "from": "urn:ujg:solid-share:shared-error",
+   "to": "urn:ujg:solid-share:shared-list"
+  },
+  {
+   "@id": "urn:ujg:solid-share:shared-t17",
+   "@type": "Transition",
+   "label": "Back",
+   "from": "urn:ujg:solid-share:shared-error",
+   "to": "urn:ujg:solid-share:shared-back-exit",
+   "tags": [
+    "back"
+   ]
+  },
+  {
+   "@id": "urn:ujg:solid-share:shared-t18",
+   "@type": "Transition",
+   "label": "Back arrow at the shared folder",
+   "from": "urn:ujg:solid-share:shared-list",
+   "to": "urn:ujg:solid-share:shared-back-exit",
+   "tags": [
+    "back"
+   ]
+  },
+  {
+   "@id": "urn:ujg:solid-share:shared-journey",
+   "@type": "Journey",
+   "label": "Shared folder on someone else's pod",
+   "defaultEntryRef": "urn:ujg:solid-share:shared-open-entry",
+   "entryRefs": [
+    "urn:ujg:solid-share:shared-open-entry"
+   ],
+   "stateRefs": [
+    "urn:ujg:solid-share:shared-list",
+    "urn:ujg:solid-share:shared-sheet",
+    "urn:ujg:solid-share:shared-delete",
+    "urn:ujg:solid-share:shared-error",
+    "urn:ujg:solid-share:shared-add-flow",
+    "urn:ujg:solid-share:shared-viewer-flow",
+    "urn:ujg:solid-share:shared-details-flow",
+    "urn:ujg:solid-share:shared-person-flow"
+   ],
+   "transitionRefs": [
+    "urn:ujg:solid-share:shared-t1",
+    "urn:ujg:solid-share:shared-t2",
+    "urn:ujg:solid-share:shared-t3",
+    "urn:ujg:solid-share:shared-t4",
+    "urn:ujg:solid-share:shared-t5",
+    "urn:ujg:solid-share:shared-t6",
+    "urn:ujg:solid-share:shared-t7",
+    "urn:ujg:solid-share:shared-t8",
+    "urn:ujg:solid-share:shared-t9",
+    "urn:ujg:solid-share:shared-t10",
+    "urn:ujg:solid-share:shared-t11",
+    "urn:ujg:solid-share:shared-t12",
+    "urn:ujg:solid-share:shared-t13",
+    "urn:ujg:solid-share:shared-t14",
+    "urn:ujg:solid-share:shared-t15",
+    "urn:ujg:solid-share:shared-t16",
+    "urn:ujg:solid-share:shared-t17",
+    "urn:ujg:solid-share:shared-t18"
+   ],
+   "exitRefs": [
+    "urn:ujg:solid-share:shared-back-exit"
+   ]
+  },
+  {
+   "@id": "urn:ujg:solid-share:scan-open-entry",
+   "@type": "JourneyEntry",
+   "label": "“Scan” or “+”",
+   "stateRef": "urn:ujg:solid-share:scan-camera"
+  },
+  {
+   "@id": "urn:ujg:solid-share:scan-camera",
+   "@type": "State",
+   "label": "“Scan QR code”: camera, “Turn flash on”, “Pick image with QR code”, field “Paste a share link or WebID” with “Open share”"
+  },
+  {
+   "@id": "urn:ujg:solid-share:scan-no-camera",
+   "@type": "State",
+   "label": "“Camera permission is needed to scan QR codes” with “Grant permission”; picking an image and pasting still work"
+  },
+  {
+   "@id": "urn:ujg:solid-share:scan-unknown",
+   "@type": "State",
+   "label": "“That QR code isn't a SolidShare share or profile”",
+   "tags": [
+    "error"
+   ]
+  },
+  {
+   "@id": "urn:ujg:solid-share:scan-claim-flow",
+   "@type": "CompositeState",
+   "label": "Receive a share",
+   "subjourneyRefs": [
+    "urn:ujg:solid-share:claim-journey"
+   ]
+  },
+  {
+   "@id": "urn:ujg:solid-share:scan-person-flow",
+   "@type": "CompositeState",
+   "label": "Someone's profile",
+   "subjourneyRefs": [
+    "urn:ujg:solid-share:person-journey"
+   ]
+  },
+  {
+   "@id": "urn:ujg:solid-share:scan-wallet-flow",
+   "@type": "CompositeState",
+   "label": "New ticket from the code",
+   "subjourneyRefs": [
+    "urn:ujg:solid-share:wallet-journey"
+   ]
+  },
+  {
+   "@id": "urn:ujg:solid-share:scan-closed-exit",
+   "@type": "JourneyExit",
+   "label": "Scanner closed"
+  },
+  {
+   "@id": "urn:ujg:solid-share:scan-t1",
+   "@type": "Transition",
+   "label": "A Solid Share link",
+   "from": "urn:ujg:solid-share:scan-camera",
+   "to": "urn:ujg:solid-share:scan-claim-flow",
+   "tags": [
+    "primary"
+   ]
+  },
+  {
+   "@id": "urn:ujg:solid-share:scan-t2",
+   "@type": "Transition",
+   "label": "Any other web address counts as a WebID; so a public link ends in “Couldn't load the profile”",
+   "from": "urn:ujg:solid-share:scan-camera",
+   "to": "urn:ujg:solid-share:scan-person-flow"
+  },
+  {
+   "@id": "urn:ujg:solid-share:scan-t3",
+   "@type": "Transition",
+   "label": "A ticket code in the app's own format",
+   "from": "urn:ujg:solid-share:scan-camera",
+   "to": "urn:ujg:solid-share:scan-wallet-flow"
+  },
+  {
+   "@id": "urn:ujg:solid-share:scan-t4",
+   "@type": "Transition",
+   "label": "Not a web address",
+   "from": "urn:ujg:solid-share:scan-camera",
+   "to": "urn:ujg:solid-share:scan-unknown",
+   "tags": [
+    "error"
+   ]
+  },
+  {
+   "@id": "urn:ujg:solid-share:scan-t5",
+   "@type": "Transition",
+   "label": "The picked image has no QR code: nothing happens",
+   "from": "urn:ujg:solid-share:scan-camera",
+   "to": "urn:ujg:solid-share:scan-camera",
+   "tags": [
+    "error"
+   ]
+  },
+  {
+   "@id": "urn:ujg:solid-share:scan-t6",
+   "@type": "Transition",
+   "label": "Scan again",
+   "from": "urn:ujg:solid-share:scan-unknown",
+   "to": "urn:ujg:solid-share:scan-camera"
+  },
+  {
+   "@id": "urn:ujg:solid-share:scan-t7",
+   "@type": "Transition",
+   "label": "Camera not allowed",
+   "from": "urn:ujg:solid-share:scan-camera",
+   "to": "urn:ujg:solid-share:scan-no-camera"
+  },
+  {
+   "@id": "urn:ujg:solid-share:scan-t8",
+   "@type": "Transition",
+   "label": "“Grant permission”",
+   "from": "urn:ujg:solid-share:scan-no-camera",
+   "to": "urn:ujg:solid-share:scan-camera"
+  },
+  {
+   "@id": "urn:ujg:solid-share:scan-t9",
+   "@type": "Transition",
+   "label": "Paste a Solid Share link and tap “Open share”",
+   "from": "urn:ujg:solid-share:scan-no-camera",
+   "to": "urn:ujg:solid-share:scan-claim-flow"
+  },
+  {
+   "@id": "urn:ujg:solid-share:scan-t10",
+   "@type": "Transition",
+   "label": "Added, requested or closed: the scanner closes too",
+   "from": "urn:ujg:solid-share:scan-claim-flow",
+   "to": "urn:ujg:solid-share:scan-closed-exit",
+   "tags": [
+    "outcome"
+   ]
+  },
+  {
+   "@id": "urn:ujg:solid-share:scan-t11",
+   "@type": "Transition",
+   "label": "Close",
+   "from": "urn:ujg:solid-share:scan-person-flow",
+   "to": "urn:ujg:solid-share:scan-camera",
+   "tags": [
+    "back"
+   ]
+  },
+  {
+   "@id": "urn:ujg:solid-share:scan-t12",
+   "@type": "Transition",
+   "label": "Saved or closed",
+   "from": "urn:ujg:solid-share:scan-wallet-flow",
+   "to": "urn:ujg:solid-share:scan-camera",
+   "tags": [
+    "back"
+   ]
+  },
+  {
+   "@id": "urn:ujg:solid-share:scan-t13",
+   "@type": "Transition",
+   "label": "Close",
+   "from": "urn:ujg:solid-share:scan-camera",
+   "to": "urn:ujg:solid-share:scan-closed-exit",
+   "tags": [
+    "cancel"
+   ]
+  },
+  {
+   "@id": "urn:ujg:solid-share:scan-t14",
+   "@type": "Transition",
+   "label": "Close",
+   "from": "urn:ujg:solid-share:scan-no-camera",
+   "to": "urn:ujg:solid-share:scan-closed-exit",
+   "tags": [
+    "cancel"
+   ]
+  },
+  {
+   "@id": "urn:ujg:solid-share:scan-journey",
+   "@type": "Journey",
+   "label": "Scan a QR code or paste a link",
+   "defaultEntryRef": "urn:ujg:solid-share:scan-open-entry",
+   "entryRefs": [
+    "urn:ujg:solid-share:scan-open-entry"
+   ],
+   "stateRefs": [
+    "urn:ujg:solid-share:scan-camera",
+    "urn:ujg:solid-share:scan-no-camera",
+    "urn:ujg:solid-share:scan-unknown",
+    "urn:ujg:solid-share:scan-claim-flow",
+    "urn:ujg:solid-share:scan-person-flow",
+    "urn:ujg:solid-share:scan-wallet-flow"
+   ],
+   "transitionRefs": [
+    "urn:ujg:solid-share:scan-t1",
+    "urn:ujg:solid-share:scan-t2",
+    "urn:ujg:solid-share:scan-t3",
+    "urn:ujg:solid-share:scan-t4",
+    "urn:ujg:solid-share:scan-t5",
+    "urn:ujg:solid-share:scan-t6",
+    "urn:ujg:solid-share:scan-t7",
+    "urn:ujg:solid-share:scan-t8",
+    "urn:ujg:solid-share:scan-t9",
+    "urn:ujg:solid-share:scan-t10",
+    "urn:ujg:solid-share:scan-t11",
+    "urn:ujg:solid-share:scan-t12",
+    "urn:ujg:solid-share:scan-t13",
+    "urn:ujg:solid-share:scan-t14"
+   ],
+   "exitRefs": [
+    "urn:ujg:solid-share:scan-closed-exit"
+   ]
+  },
+  {
+   "@id": "urn:ujg:solid-share:inbox-bell-entry",
+   "@type": "JourneyEntry",
+   "label": "Bell, “Inbox” or a tapped Android notification (checked about every 15 minutes)",
+   "stateRef": "urn:ujg:solid-share:inbox-list"
+  },
+  {
+   "@id": "urn:ujg:solid-share:inbox-list",
+   "@type": "State",
+   "label": "“All”, “Unread”, “Requests”: “… shared a resource with you”, “… updated your access”, “… stopped sharing a resource”, “… accepted your request”, “… declined your access request”, “… requested access”; opening the page marks all as seen, but they stay highlighted until it is read again"
+  },
+  {
+   "@id": "urn:ujg:solid-share:inbox-empty",
+   "@type": "State",
+   "label": "“All Caught Up”"
+  },
+  {
+   "@id": "urn:ujg:solid-share:inbox-request",
+   "@type": "State",
+   "label": "“… requested access”, “Wants access to a file you own”, with the requested level: “Accept” or “Reject”; the level can't be changed here"
+  },
+  {
+   "@id": "urn:ujg:solid-share:inbox-reject",
+   "@type": "State",
+   "label": "“Reject request”: “Optionally send … a reason.”"
+  },
+  {
+   "@id": "urn:ujg:solid-share:inbox-opening",
+   "@type": "State",
+   "label": "Opens what was shared: a folder in the app, a ticket or contact on its page, files always in another app, without the preview"
+  },
+  {
+   "@id": "urn:ujg:solid-share:inbox-folder-flow",
+   "@type": "CompositeState",
+   "label": "Shared folder",
+   "subjourneyRefs": [
+    "urn:ujg:solid-share:shared-journey"
+   ]
+  },
+  {
+   "@id": "urn:ujg:solid-share:inbox-error",
+   "@type": "State",
+   "label": "“Couldn't load notifications”, “Couldn't send your reply” or “Couldn't open this shared item” with the reason; no “Retry” or “Request access” here",
+   "tags": [
+    "error"
+   ]
+  },
+  {
+   "@id": "urn:ujg:solid-share:inbox-back-exit",
+   "@type": "JourneyExit",
+   "label": "Back"
+  },
+  {
+   "@id": "urn:ujg:solid-share:inbox-t1",
+   "@type": "Transition",
+   "label": "Nothing there, or nothing in this filter",
+   "from": "urn:ujg:solid-share:inbox-list",
+   "to": "urn:ujg:solid-share:inbox-empty"
+  },
+  {
+   "@id": "urn:ujg:solid-share:inbox-t2",
+   "@type": "Transition",
+   "label": "“Refresh” or another filter",
+   "from": "urn:ujg:solid-share:inbox-empty",
+   "to": "urn:ujg:solid-share:inbox-list"
+  },
+  {
+   "@id": "urn:ujg:solid-share:inbox-t3",
+   "@type": "Transition",
+   "label": "Someone asks for access; such rows come first",
+   "from": "urn:ujg:solid-share:inbox-list",
+   "to": "urn:ujg:solid-share:inbox-request",
+   "tags": [
+    "primary"
+   ]
+  },
+  {
+   "@id": "urn:ujg:solid-share:inbox-t4",
+   "@type": "Transition",
+   "label": "“Accept”: “Granted View access”; gives the requested access and removes the notice",
+   "from": "urn:ujg:solid-share:inbox-request",
+   "to": "urn:ujg:solid-share:inbox-list",
+   "tags": [
+    "primary",
+    "outcome",
+    "pod-write"
+   ]
+  },
+  {
+   "@id": "urn:ujg:solid-share:inbox-t5",
+   "@type": "Transition",
+   "label": "“Reject”",
+   "from": "urn:ujg:solid-share:inbox-request",
+   "to": "urn:ujg:solid-share:inbox-reject"
+  },
+  {
+   "@id": "urn:ujg:solid-share:inbox-t6",
+   "@type": "Transition",
+   "label": "“Reject”: “Request rejected”, with the reason if given",
+   "from": "urn:ujg:solid-share:inbox-reject",
+   "to": "urn:ujg:solid-share:inbox-list",
+   "tags": [
+    "pod-write"
+   ]
+  },
+  {
+   "@id": "urn:ujg:solid-share:inbox-t7",
+   "@type": "Transition",
+   "label": "“Cancel”",
+   "from": "urn:ujg:solid-share:inbox-reject",
+   "to": "urn:ujg:solid-share:inbox-request",
+   "tags": [
+    "cancel"
+   ]
+  },
+  {
+   "@id": "urn:ujg:solid-share:inbox-t8",
+   "@type": "Transition",
+   "label": "The answer fails",
+   "from": "urn:ujg:solid-share:inbox-request",
+   "to": "urn:ujg:solid-share:inbox-error",
+   "tags": [
+    "error"
+   ]
+  },
+  {
+   "@id": "urn:ujg:solid-share:inbox-t9",
+   "@type": "Transition",
+   "label": "Tap the item in “shared”, “updated” or “accepted”",
+   "from": "urn:ujg:solid-share:inbox-list",
+   "to": "urn:ujg:solid-share:inbox-opening"
+  },
+  {
+   "@id": "urn:ujg:solid-share:inbox-t10",
+   "@type": "Transition",
+   "label": "It is a folder",
+   "from": "urn:ujg:solid-share:inbox-opening",
+   "to": "urn:ujg:solid-share:inbox-folder-flow"
+  },
+  {
+   "@id": "urn:ujg:solid-share:inbox-t11",
+   "@type": "Transition",
+   "label": "Back",
+   "from": "urn:ujg:solid-share:inbox-folder-flow",
+   "to": "urn:ujg:solid-share:inbox-list",
+   "tags": [
+    "back"
+   ]
+  },
+  {
+   "@id": "urn:ujg:solid-share:inbox-t12",
+   "@type": "Transition",
+   "label": "Closed again",
+   "from": "urn:ujg:solid-share:inbox-opening",
+   "to": "urn:ujg:solid-share:inbox-list",
+   "tags": [
+    "back"
+   ]
+  },
+  {
+   "@id": "urn:ujg:solid-share:inbox-t13",
+   "@type": "Transition",
+   "label": "No access any more, or not reachable",
+   "from": "urn:ujg:solid-share:inbox-opening",
+   "to": "urn:ujg:solid-share:inbox-error",
+   "tags": [
+    "error"
+   ]
+  },
+  {
+   "@id": "urn:ujg:solid-share:inbox-t14",
+   "@type": "Transition",
+   "label": "“Dismiss”: deletes the notice from the inbox",
+   "from": "urn:ujg:solid-share:inbox-list",
+   "to": "urn:ujg:solid-share:inbox-list",
+   "tags": [
+    "delete",
+    "pod-write"
+   ]
+  },
+  {
+   "@id": "urn:ujg:solid-share:inbox-t15",
+   "@type": "Transition",
+   "label": "Inbox can't be read",
+   "from": "urn:ujg:solid-share:inbox-list",
+   "to": "urn:ujg:solid-share:inbox-error",
+   "tags": [
+    "error"
+   ]
+  },
+  {
+   "@id": "urn:ujg:solid-share:inbox-t16",
+   "@type": "Transition",
+   "label": "Dismiss, then “Refresh”",
+   "from": "urn:ujg:solid-share:inbox-error",
+   "to": "urn:ujg:solid-share:inbox-list"
+  },
+  {
+   "@id": "urn:ujg:solid-share:inbox-t17",
+   "@type": "Transition",
+   "label": "Back arrow",
+   "from": "urn:ujg:solid-share:inbox-list",
+   "to": "urn:ujg:solid-share:inbox-back-exit",
+   "tags": [
+    "back"
+   ]
+  },
+  {
+   "@id": "urn:ujg:solid-share:inbox-journey",
+   "@type": "Journey",
+   "label": "Notifications: the pod's inbox and access requests",
+   "defaultEntryRef": "urn:ujg:solid-share:inbox-bell-entry",
+   "entryRefs": [
+    "urn:ujg:solid-share:inbox-bell-entry"
+   ],
+   "stateRefs": [
+    "urn:ujg:solid-share:inbox-list",
+    "urn:ujg:solid-share:inbox-empty",
+    "urn:ujg:solid-share:inbox-request",
+    "urn:ujg:solid-share:inbox-reject",
+    "urn:ujg:solid-share:inbox-opening",
+    "urn:ujg:solid-share:inbox-folder-flow",
+    "urn:ujg:solid-share:inbox-error"
+   ],
+   "transitionRefs": [
+    "urn:ujg:solid-share:inbox-t1",
+    "urn:ujg:solid-share:inbox-t2",
+    "urn:ujg:solid-share:inbox-t3",
+    "urn:ujg:solid-share:inbox-t4",
+    "urn:ujg:solid-share:inbox-t5",
+    "urn:ujg:solid-share:inbox-t6",
+    "urn:ujg:solid-share:inbox-t7",
+    "urn:ujg:solid-share:inbox-t8",
+    "urn:ujg:solid-share:inbox-t9",
+    "urn:ujg:solid-share:inbox-t10",
+    "urn:ujg:solid-share:inbox-t11",
+    "urn:ujg:solid-share:inbox-t12",
+    "urn:ujg:solid-share:inbox-t13",
+    "urn:ujg:solid-share:inbox-t14",
+    "urn:ujg:solid-share:inbox-t15",
+    "urn:ujg:solid-share:inbox-t16",
+    "urn:ujg:solid-share:inbox-t17"
+   ],
+   "exitRefs": [
+    "urn:ujg:solid-share:inbox-back-exit"
+   ]
+  },
+  {
+   "@id": "urn:ujg:solid-share:person-open-entry",
+   "@type": "JourneyEntry",
+   "label": "A scanned WebID or a tapped picture",
+   "stateRef": "urn:ujg:solid-share:person-loading"
+  },
+  {
+   "@id": "urn:ujg:solid-share:person-loading",
+   "@type": "State",
+   "label": "“Loading profile…”"
+  },
+  {
+   "@id": "urn:ujg:solid-share:person-shown",
+   "@type": "State",
+   "label": "Name, role, organisation, email, phone, WebID, pod provider; “Add to contacts” at the top"
+  },
+  {
+   "@id": "urn:ujg:solid-share:person-failed",
+   "@type": "State",
+   "label": "“Couldn't load the profile” with the reason",
+   "tags": [
+    "error"
+   ]
+  },
+  {
+   "@id": "urn:ujg:solid-share:person-closed-exit",
+   "@type": "JourneyExit",
+   "label": "Closed"
+  },
+  {
+   "@id": "urn:ujg:solid-share:person-t1",
+   "@type": "Transition",
+   "label": "Profile read",
+   "from": "urn:ujg:solid-share:person-loading",
+   "to": "urn:ujg:solid-share:person-shown",
+   "tags": [
+    "primary"
+   ]
+  },
+  {
+   "@id": "urn:ujg:solid-share:person-t2",
+   "@type": "Transition",
+   "label": "Not a profile, or not reachable",
+   "from": "urn:ujg:solid-share:person-loading",
+   "to": "urn:ujg:solid-share:person-failed",
+   "tags": [
+    "error"
+   ]
+  },
+  {
+   "@id": "urn:ujg:solid-share:person-t3",
+   "@type": "Transition",
+   "label": "“Retry”, where it can help",
+   "from": "urn:ujg:solid-share:person-failed",
+   "to": "urn:ujg:solid-share:person-loading"
+  },
+  {
+   "@id": "urn:ujg:solid-share:person-t4",
+   "@type": "Transition",
+   "label": "Close",
+   "from": "urn:ujg:solid-share:person-failed",
+   "to": "urn:ujg:solid-share:person-closed-exit"
+  },
+  {
+   "@id": "urn:ujg:solid-share:person-t5",
+   "@type": "Transition",
+   "label": "“Add to contacts”: “Added to your contacts” or “… is already in your contacts”; then available when sharing",
+   "from": "urn:ujg:solid-share:person-shown",
+   "to": "urn:ujg:solid-share:person-shown",
+   "tags": [
+    "outcome",
+    "pod-write"
+   ]
+  },
+  {
+   "@id": "urn:ujg:solid-share:person-t6",
+   "@type": "Transition",
+   "label": "Close",
+   "from": "urn:ujg:solid-share:person-shown",
+   "to": "urn:ujg:solid-share:person-closed-exit"
+  },
+  {
+   "@id": "urn:ujg:solid-share:person-journey",
+   "@type": "Journey",
+   "label": "Someone's profile",
+   "defaultEntryRef": "urn:ujg:solid-share:person-open-entry",
+   "entryRefs": [
+    "urn:ujg:solid-share:person-open-entry"
+   ],
+   "stateRefs": [
+    "urn:ujg:solid-share:person-loading",
+    "urn:ujg:solid-share:person-shown",
+    "urn:ujg:solid-share:person-failed"
+   ],
+   "transitionRefs": [
+    "urn:ujg:solid-share:person-t1",
+    "urn:ujg:solid-share:person-t2",
+    "urn:ujg:solid-share:person-t3",
+    "urn:ujg:solid-share:person-t4",
+    "urn:ujg:solid-share:person-t5",
+    "urn:ujg:solid-share:person-t6"
+   ],
+   "exitRefs": [
+    "urn:ujg:solid-share:person-closed-exit"
+   ]
+  },
+  {
+   "@id": "urn:ujg:solid-share:save-send-entry",
+   "@type": "JourneyEntry",
+   "label": "Files sent to Solid Share from another app",
+   "stateRef": "urn:ujg:solid-share:save-sheet"
+  },
+  {
+   "@id": "urn:ujg:solid-share:save-sheet",
+   "@type": "State",
+   "label": "“Save to your pod”: file name or number of files, the account, the folder; a taken name gets “(1)”"
+  },
+  {
+   "@id": "urn:ujg:solid-share:save-folder",
+   "@type": "State",
+   "label": "“Create new folder”"
+  },
+  {
+   "@id": "urn:ujg:solid-share:save-error",
+   "@type": "State",
+   "label": "“Couldn't upload” or “Couldn't create the folder” with the reason, for example no storage in the profile",
+   "tags": [
+    "error"
+   ]
+  },
+  {
+   "@id": "urn:ujg:solid-share:save-queued-exit",
+   "@type": "JourneyExit",
+   "label": "“… queued” with “View”; uploaded in the background"
+  },
+  {
+   "@id": "urn:ujg:solid-share:save-cancel-exit",
+   "@type": "JourneyExit",
+   "label": "Nothing saved"
+  },
+  {
+   "@id": "urn:ujg:solid-share:save-t1",
+   "@type": "Transition",
+   "label": "Tap a folder or go up; with several accounts choose one, which also becomes the active one",
+   "from": "urn:ujg:solid-share:save-sheet",
+   "to": "urn:ujg:solid-share:save-sheet"
+  },
+  {
+   "@id": "urn:ujg:solid-share:save-t2",
+   "@type": "Transition",
+   "label": "“Create new folder”",
+   "from": "urn:ujg:solid-share:save-sheet",
+   "to": "urn:ujg:solid-share:save-folder"
+  },
+  {
+   "@id": "urn:ujg:solid-share:save-t3",
+   "@type": "Transition",
+   "label": "“Create” or “Cancel”",
+   "from": "urn:ujg:solid-share:save-folder",
+   "to": "urn:ujg:solid-share:save-sheet",
+   "tags": [
+    "pod-write"
+   ]
+  },
+  {
+   "@id": "urn:ujg:solid-share:save-t4",
+   "@type": "Transition",
+   "label": "“Save here”",
+   "from": "urn:ujg:solid-share:save-sheet",
+   "to": "urn:ujg:solid-share:save-queued-exit",
+   "tags": [
+    "primary",
+    "outcome",
+    "pod-write"
+   ]
+  },
+  {
+   "@id": "urn:ujg:solid-share:save-t5",
+   "@type": "Transition",
+   "label": "A file can't be read, or the pod isn't known",
+   "from": "urn:ujg:solid-share:save-sheet",
+   "to": "urn:ujg:solid-share:save-error",
+   "tags": [
+    "error"
+   ]
+  },
+  {
+   "@id": "urn:ujg:solid-share:save-t6",
+   "@type": "Transition",
+   "label": "Choose again",
+   "from": "urn:ujg:solid-share:save-error",
+   "to": "urn:ujg:solid-share:save-sheet"
+  },
+  {
+   "@id": "urn:ujg:solid-share:save-t7",
+   "@type": "Transition",
+   "label": "Close the sheet",
+   "from": "urn:ujg:solid-share:save-sheet",
+   "to": "urn:ujg:solid-share:save-cancel-exit",
+   "tags": [
+    "cancel"
+   ]
+  },
+  {
+   "@id": "urn:ujg:solid-share:save-journey",
+   "@type": "Journey",
+   "label": "Save files from another app to the pod",
+   "defaultEntryRef": "urn:ujg:solid-share:save-send-entry",
+   "entryRefs": [
+    "urn:ujg:solid-share:save-send-entry"
+   ],
+   "stateRefs": [
+    "urn:ujg:solid-share:save-sheet",
+    "urn:ujg:solid-share:save-folder",
+    "urn:ujg:solid-share:save-error"
+   ],
+   "transitionRefs": [
+    "urn:ujg:solid-share:save-t1",
+    "urn:ujg:solid-share:save-t2",
+    "urn:ujg:solid-share:save-t3",
+    "urn:ujg:solid-share:save-t4",
+    "urn:ujg:solid-share:save-t5",
+    "urn:ujg:solid-share:save-t6",
+    "urn:ujg:solid-share:save-t7"
+   ],
+   "exitRefs": [
+    "urn:ujg:solid-share:save-queued-exit",
+    "urn:ujg:solid-share:save-cancel-exit"
+   ]
+  },
+  {
+   "@id": "urn:ujg:solid-share:profile-tab-entry",
+   "@type": "JourneyEntry",
+   "label": "Open the Profile tab",
+   "stateRef": "urn:ujg:solid-share:profile-page"
+  },
+  {
+   "@id": "urn:ujg:solid-share:profile-page",
+   "@type": "State",
+   "label": "My profile, “Edit”, “Share digital card”, “Accounts”, “Appearance”, “Language”, “About”, “Logout active account”, “Logout all”"
+  },
+  {
+   "@id": "urn:ujg:solid-share:profile-edit",
+   "@type": "State",
+   "label": "“Edit profile”: name, given and family name, role, organisation; email and phone “Read-only”"
+  },
+  {
+   "@id": "urn:ujg:solid-share:profile-card",
+   "@type": "State",
+   "label": "“Share my profile”: QR code of my WebID with “Share”, “Copy link”, “Download”; others scan it to open my profile and add me to their contacts"
+  },
+  {
+   "@id": "urn:ujg:solid-share:profile-signin-flow",
+   "@type": "CompositeState",
+   "label": "Sign in with a pod provider",
+   "subjourneyRefs": [
+    "urn:ujg:solid-share:signin-journey"
+   ]
+  },
+  {
+   "@id": "urn:ujg:solid-share:profile-leave-exit",
+   "@type": "JourneyExit",
+   "label": "Another tab, or back"
+  },
+  {
+   "@id": "urn:ujg:solid-share:profile-out-exit",
+   "@type": "JourneyExit",
+   "label": "No account left"
+  },
+  {
+   "@id": "urn:ujg:solid-share:profile-t1",
+   "@type": "Transition",
+   "label": "“Edit”",
+   "from": "urn:ujg:solid-share:profile-page",
+   "to": "urn:ujg:solid-share:profile-edit"
+  },
+  {
+   "@id": "urn:ujg:solid-share:profile-t2",
+   "@type": "Transition",
+   "label": "“Save”: “Profile updated”, or close",
+   "from": "urn:ujg:solid-share:profile-edit",
+   "to": "urn:ujg:solid-share:profile-page",
+   "tags": [
+    "pod-write"
+   ]
+  },
+  {
+   "@id": "urn:ujg:solid-share:profile-t3",
+   "@type": "Transition",
+   "label": "“Couldn't update your profile: …”",
+   "from": "urn:ujg:solid-share:profile-edit",
+   "to": "urn:ujg:solid-share:profile-edit",
+   "tags": [
+    "error"
+   ]
+  },
+  {
+   "@id": "urn:ujg:solid-share:profile-t4",
+   "@type": "Transition",
+   "label": "“Share digital card”",
+   "from": "urn:ujg:solid-share:profile-page",
+   "to": "urn:ujg:solid-share:profile-card"
+  },
+  {
+   "@id": "urn:ujg:solid-share:profile-t5",
+   "@type": "Transition",
+   "label": "Close",
+   "from": "urn:ujg:solid-share:profile-card",
+   "to": "urn:ujg:solid-share:profile-page",
+   "tags": [
+    "back"
+   ]
+  },
+  {
+   "@id": "urn:ujg:solid-share:profile-t6",
+   "@type": "Transition",
+   "label": "Tap another account: files, shares and inbox switch to it",
+   "from": "urn:ujg:solid-share:profile-page",
+   "to": "urn:ujg:solid-share:profile-page"
+  },
+  {
+   "@id": "urn:ujg:solid-share:profile-t7",
+   "@type": "Transition",
+   "label": "“Add account”, or “Session expired — tap to sign in again”",
+   "from": "urn:ujg:solid-share:profile-page",
+   "to": "urn:ujg:solid-share:profile-signin-flow"
+  },
+  {
+   "@id": "urn:ujg:solid-share:profile-t8",
+   "@type": "Transition",
+   "label": "Signed in or cancelled",
+   "from": "urn:ujg:solid-share:profile-signin-flow",
+   "to": "urn:ujg:solid-share:profile-page"
+  },
+  {
+   "@id": "urn:ujg:solid-share:profile-t9",
+   "@type": "Transition",
+   "label": "“Logout active account” with another one left: no question first, waiting uploads are dropped",
+   "from": "urn:ujg:solid-share:profile-page",
+   "to": "urn:ujg:solid-share:profile-page"
+  },
+  {
+   "@id": "urn:ujg:solid-share:profile-t10",
+   "@type": "Transition",
+   "label": "“Logout all”, or the last account",
+   "from": "urn:ujg:solid-share:profile-page",
+   "to": "urn:ujg:solid-share:profile-out-exit"
+  },
+  {
+   "@id": "urn:ujg:solid-share:profile-t11",
+   "@type": "Transition",
+   "label": "Another tab, or back",
+   "from": "urn:ujg:solid-share:profile-page",
+   "to": "urn:ujg:solid-share:profile-leave-exit",
+   "tags": [
+    "primary"
+   ]
+  },
+  {
+   "@id": "urn:ujg:solid-share:profile-journey",
+   "@type": "Journey",
+   "label": "Profile tab: accounts and settings",
+   "defaultEntryRef": "urn:ujg:solid-share:profile-tab-entry",
+   "entryRefs": [
+    "urn:ujg:solid-share:profile-tab-entry"
+   ],
+   "stateRefs": [
+    "urn:ujg:solid-share:profile-page",
+    "urn:ujg:solid-share:profile-edit",
+    "urn:ujg:solid-share:profile-card",
+    "urn:ujg:solid-share:profile-signin-flow"
+   ],
+   "transitionRefs": [
+    "urn:ujg:solid-share:profile-t1",
+    "urn:ujg:solid-share:profile-t2",
+    "urn:ujg:solid-share:profile-t3",
+    "urn:ujg:solid-share:profile-t4",
+    "urn:ujg:solid-share:profile-t5",
+    "urn:ujg:solid-share:profile-t6",
+    "urn:ujg:solid-share:profile-t7",
+    "urn:ujg:solid-share:profile-t8",
+    "urn:ujg:solid-share:profile-t9",
+    "urn:ujg:solid-share:profile-t10",
+    "urn:ujg:solid-share:profile-t11"
+   ],
+   "exitRefs": [
+    "urn:ujg:solid-share:profile-leave-exit",
+    "urn:ujg:solid-share:profile-out-exit"
+   ]
+  },
+  {
+   "@id": "urn:ujg:solid-share:contacts-card-entry",
+   "@type": "JourneyEntry",
+   "label": "“Contacts” card on Home",
+   "stateRef": "urn:ujg:solid-share:contacts-list"
+  },
+  {
+   "@id": "urn:ujg:solid-share:contacts-list",
+   "@type": "State",
+   "label": "“Search contacts”, filter by address book, duplicates to review; empty: “No contacts yet”"
+  },
+  {
+   "@id": "urn:ujg:solid-share:contacts-contact",
+   "@type": "State",
+   "label": "Contact details with “Share” and “Delete”; no editing here"
+  },
+  {
+   "@id": "urn:ujg:solid-share:contacts-sharing",
+   "@type": "State",
+   "label": "“Share contact”: “Add people” by WebID and “Remove access”; view only, no public link"
+  },
+  {
+   "@id": "urn:ujg:solid-share:contacts-settings",
+   "@type": "State",
+   "label": "“Contacts settings”: “Review duplicates”, “Address books”, phone contacts (first “Allow access”, then “Import phone & Google contacts” and “Sync now”), .vcf import and export, “Delete all contacts”"
+  },
+  {
+   "@id": "urn:ujg:solid-share:contacts-back-exit",
+   "@type": "JourneyExit",
+   "label": "Back"
+  },
+  {
+   "@id": "urn:ujg:solid-share:contacts-t1",
+   "@type": "Transition",
+   "label": "Tap a contact",
+   "from": "urn:ujg:solid-share:contacts-list",
+   "to": "urn:ujg:solid-share:contacts-contact",
+   "tags": [
+    "primary"
+   ]
+  },
+  {
+   "@id": "urn:ujg:solid-share:contacts-t2",
+   "@type": "Transition",
+   "label": "Back",
+   "from": "urn:ujg:solid-share:contacts-contact",
+   "to": "urn:ujg:solid-share:contacts-list",
+   "tags": [
+    "back"
+   ]
+  },
+  {
+   "@id": "urn:ujg:solid-share:contacts-t3",
+   "@type": "Transition",
+   "label": "“Share”",
+   "from": "urn:ujg:solid-share:contacts-contact",
+   "to": "urn:ujg:solid-share:contacts-sharing"
+  },
+  {
+   "@id": "urn:ujg:solid-share:contacts-t4",
+   "@type": "Transition",
+   "label": "Shared, access removed, or back",
+   "from": "urn:ujg:solid-share:contacts-sharing",
+   "to": "urn:ujg:solid-share:contacts-contact",
+   "tags": [
+    "pod-write"
+   ]
+  },
+  {
+   "@id": "urn:ujg:solid-share:contacts-t5",
+   "@type": "Transition",
+   "label": "“Delete”, confirmed in “Delete contact”",
+   "from": "urn:ujg:solid-share:contacts-contact",
+   "to": "urn:ujg:solid-share:contacts-list",
+   "tags": [
+    "delete",
+    "pod-write"
+   ]
+  },
+  {
+   "@id": "urn:ujg:solid-share:contacts-t6",
+   "@type": "Transition",
+   "label": "“Contacts settings”",
+   "from": "urn:ujg:solid-share:contacts-list",
+   "to": "urn:ujg:solid-share:contacts-settings"
+  },
+  {
+   "@id": "urn:ujg:solid-share:contacts-t7",
+   "@type": "Transition",
+   "label": "Imported, changed or back",
+   "from": "urn:ujg:solid-share:contacts-settings",
+   "to": "urn:ujg:solid-share:contacts-list",
+   "tags": [
+    "pod-write"
+   ]
+  },
+  {
+   "@id": "urn:ujg:solid-share:contacts-t8",
+   "@type": "Transition",
+   "label": "Back",
+   "from": "urn:ujg:solid-share:contacts-list",
+   "to": "urn:ujg:solid-share:contacts-back-exit",
+   "tags": [
+    "back"
+   ]
+  },
+  {
+   "@id": "urn:ujg:solid-share:contacts-journey",
+   "@type": "Journey",
+   "label": "Contacts (address books on the pod)",
+   "defaultEntryRef": "urn:ujg:solid-share:contacts-card-entry",
+   "entryRefs": [
+    "urn:ujg:solid-share:contacts-card-entry"
+   ],
+   "stateRefs": [
+    "urn:ujg:solid-share:contacts-list",
+    "urn:ujg:solid-share:contacts-contact",
+    "urn:ujg:solid-share:contacts-sharing",
+    "urn:ujg:solid-share:contacts-settings"
+   ],
+   "transitionRefs": [
+    "urn:ujg:solid-share:contacts-t1",
+    "urn:ujg:solid-share:contacts-t2",
+    "urn:ujg:solid-share:contacts-t3",
+    "urn:ujg:solid-share:contacts-t4",
+    "urn:ujg:solid-share:contacts-t5",
+    "urn:ujg:solid-share:contacts-t6",
+    "urn:ujg:solid-share:contacts-t7",
+    "urn:ujg:solid-share:contacts-t8"
+   ],
+   "exitRefs": [
+    "urn:ujg:solid-share:contacts-back-exit"
+   ]
+  },
+  {
+   "@id": "urn:ujg:solid-share:wallet-card-entry",
+   "@type": "JourneyEntry",
+   "label": "“Wallet” card or “Add ticket”",
+   "stateRef": "urn:ujg:solid-share:wallet-list"
+  },
+  {
+   "@id": "urn:ujg:solid-share:wallet-pass-entry",
+   "@type": "JourneyEntry",
+   "label": "A pass file sent from another app",
+   "stateRef": "urn:ujg:solid-share:wallet-import"
+  },
+  {
+   "@id": "urn:ujg:solid-share:wallet-code-entry",
+   "@type": "JourneyEntry",
+   "label": "A scanned ticket code",
+   "stateRef": "urn:ujg:solid-share:wallet-form"
+  },
+  {
+   "@id": "urn:ujg:solid-share:wallet-list",
+   "@type": "State",
+   "label": "“Upcoming” and “Expired” passes, “Add ticket”; empty: “Your wallet is empty”"
+  },
+  {
+   "@id": "urn:ujg:solid-share:wallet-import",
+   "@type": "State",
+   "label": "“Reading your ticket…”, then the passes found, or “No ticket found”"
+  },
+  {
+   "@id": "urn:ujg:solid-share:wallet-form",
+   "@type": "State",
+   "label": "“New ticket” or “Edit ticket”"
+  },
+  {
+   "@id": "urn:ujg:solid-share:wallet-ticket",
+   "@type": "State",
+   "label": "Ticket with its barcode; “Share”, “Edit”, “Open original pass”, “Delete”"
+  },
+  {
+   "@id": "urn:ujg:solid-share:wallet-sharing",
+   "@type": "State",
+   "label": "“Share ticket”: “Add people” by WebID (view only), and the switch “Public pass link”, only with a pass file whose issuer allows sharing"
+  },
+  {
+   "@id": "urn:ujg:solid-share:wallet-back-exit",
+   "@type": "JourneyExit",
+   "label": "Back"
+  },
+  {
+   "@id": "urn:ujg:solid-share:wallet-t1",
+   "@type": "Transition",
+   "label": "“Add ticket”, then “Import pass file”",
+   "from": "urn:ujg:solid-share:wallet-list",
+   "to": "urn:ujg:solid-share:wallet-import",
+   "tags": [
+    "primary"
+   ]
+  },
+  {
+   "@id": "urn:ujg:solid-share:wallet-t2",
+   "@type": "Transition",
+   "label": "“Add ticket”, then “Enter manually”",
+   "from": "urn:ujg:solid-share:wallet-list",
+   "to": "urn:ujg:solid-share:wallet-form"
+  },
+  {
+   "@id": "urn:ujg:solid-share:wallet-t3",
+   "@type": "Transition",
+   "label": "“Add” or “Add all”",
+   "from": "urn:ujg:solid-share:wallet-import",
+   "to": "urn:ujg:solid-share:wallet-list",
+   "tags": [
+    "outcome",
+    "pod-write"
+   ]
+  },
+  {
+   "@id": "urn:ujg:solid-share:wallet-t4",
+   "@type": "Transition",
+   "label": "“No ticket found”, or back",
+   "from": "urn:ujg:solid-share:wallet-import",
+   "to": "urn:ujg:solid-share:wallet-back-exit",
+   "tags": [
+    "error"
+   ]
+  },
+  {
+   "@id": "urn:ujg:solid-share:wallet-t5",
+   "@type": "Transition",
+   "label": "“Save”",
+   "from": "urn:ujg:solid-share:wallet-form",
+   "to": "urn:ujg:solid-share:wallet-list",
+   "tags": [
+    "outcome",
+    "pod-write"
+   ]
+  },
+  {
+   "@id": "urn:ujg:solid-share:wallet-t6",
+   "@type": "Transition",
+   "label": "Close without saving",
+   "from": "urn:ujg:solid-share:wallet-form",
+   "to": "urn:ujg:solid-share:wallet-back-exit",
+   "tags": [
+    "cancel"
+   ]
+  },
+  {
+   "@id": "urn:ujg:solid-share:wallet-t7",
+   "@type": "Transition",
+   "label": "Tap a pass",
+   "from": "urn:ujg:solid-share:wallet-list",
+   "to": "urn:ujg:solid-share:wallet-ticket"
+  },
+  {
+   "@id": "urn:ujg:solid-share:wallet-t8",
+   "@type": "Transition",
+   "label": "“Edit”",
+   "from": "urn:ujg:solid-share:wallet-ticket",
+   "to": "urn:ujg:solid-share:wallet-form"
+  },
+  {
+   "@id": "urn:ujg:solid-share:wallet-t9",
+   "@type": "Transition",
+   "label": "“Share”",
+   "from": "urn:ujg:solid-share:wallet-ticket",
+   "to": "urn:ujg:solid-share:wallet-sharing"
+  },
+  {
+   "@id": "urn:ujg:solid-share:wallet-t10",
+   "@type": "Transition",
+   "label": "Shared, access removed, public link switched, or back",
+   "from": "urn:ujg:solid-share:wallet-sharing",
+   "to": "urn:ujg:solid-share:wallet-ticket",
+   "tags": [
+    "pod-write"
+   ]
+  },
+  {
+   "@id": "urn:ujg:solid-share:wallet-t11",
+   "@type": "Transition",
+   "label": "“Delete”, confirmed in “Delete ticket”",
+   "from": "urn:ujg:solid-share:wallet-ticket",
+   "to": "urn:ujg:solid-share:wallet-list",
+   "tags": [
+    "delete",
+    "pod-write"
+   ]
+  },
+  {
+   "@id": "urn:ujg:solid-share:wallet-t12",
+   "@type": "Transition",
+   "label": "Back",
+   "from": "urn:ujg:solid-share:wallet-ticket",
+   "to": "urn:ujg:solid-share:wallet-list",
+   "tags": [
+    "back"
+   ]
+  },
+  {
+   "@id": "urn:ujg:solid-share:wallet-t13",
+   "@type": "Transition",
+   "label": "Back",
+   "from": "urn:ujg:solid-share:wallet-list",
+   "to": "urn:ujg:solid-share:wallet-back-exit",
+   "tags": [
+    "back"
+   ]
+  },
+  {
+   "@id": "urn:ujg:solid-share:wallet-journey",
+   "@type": "Journey",
+   "label": "Wallet: tickets and passes",
+   "defaultEntryRef": "urn:ujg:solid-share:wallet-card-entry",
+   "entryRefs": [
+    "urn:ujg:solid-share:wallet-card-entry",
+    "urn:ujg:solid-share:wallet-pass-entry",
+    "urn:ujg:solid-share:wallet-code-entry"
+   ],
+   "stateRefs": [
+    "urn:ujg:solid-share:wallet-list",
+    "urn:ujg:solid-share:wallet-import",
+    "urn:ujg:solid-share:wallet-form",
+    "urn:ujg:solid-share:wallet-ticket",
+    "urn:ujg:solid-share:wallet-sharing"
+   ],
+   "transitionRefs": [
+    "urn:ujg:solid-share:wallet-t1",
+    "urn:ujg:solid-share:wallet-t2",
+    "urn:ujg:solid-share:wallet-t3",
+    "urn:ujg:solid-share:wallet-t4",
+    "urn:ujg:solid-share:wallet-t5",
+    "urn:ujg:solid-share:wallet-t6",
+    "urn:ujg:solid-share:wallet-t7",
+    "urn:ujg:solid-share:wallet-t8",
+    "urn:ujg:solid-share:wallet-t9",
+    "urn:ujg:solid-share:wallet-t10",
+    "urn:ujg:solid-share:wallet-t11",
+    "urn:ujg:solid-share:wallet-t12",
+    "urn:ujg:solid-share:wallet-t13"
+   ],
+   "exitRefs": [
+    "urn:ujg:solid-share:wallet-back-exit"
+   ]
+  },
+  {
+   "@id": "urn:ujg:solid-share:apps-tab-entry",
+   "@type": "JourneyEntry",
+   "label": "Tab “Apps” in the Share tab",
+   "stateRef": "urn:ujg:solid-share:apps-list"
+  },
+  {
+   "@id": "urn:ujg:solid-share:apps-list",
+   "@type": "State",
+   "label": "Apps with their level and where it applies, or “No apps have access yet”; kept on this phone, not on the pod"
+  },
+  {
+   "@id": "urn:ujg:solid-share:apps-app",
+   "@type": "State",
+   "label": "One app: “View”, “Add”, “Edit” or “Full access”, and “Where”: whole pod, folders, contacts or tickets"
+  },
+  {
+   "@id": "urn:ujg:solid-share:apps-back-exit",
+   "@type": "JourneyExit",
+   "label": "Another tab"
+  },
+  {
+   "@id": "urn:ujg:solid-share:apps-t1",
+   "@type": "Transition",
+   "label": "Tap an app",
+   "from": "urn:ujg:solid-share:apps-list",
+   "to": "urn:ujg:solid-share:apps-app",
+   "tags": [
+    "primary"
+   ]
+  },
+  {
+   "@id": "urn:ujg:solid-share:apps-t2",
+   "@type": "Transition",
+   "label": "Choose another level, “Add a folder” or remove one: saved at once",
+   "from": "urn:ujg:solid-share:apps-app",
+   "to": "urn:ujg:solid-share:apps-app"
+  },
+  {
+   "@id": "urn:ujg:solid-share:apps-t3",
+   "@type": "Transition",
+   "label": "“Remove access”, confirmed; removing the last folder does the same without asking",
+   "from": "urn:ujg:solid-share:apps-app",
+   "to": "urn:ujg:solid-share:apps-list",
+   "tags": [
+    "delete",
+    "outcome"
+   ]
+  },
+  {
+   "@id": "urn:ujg:solid-share:apps-t4",
+   "@type": "Transition",
+   "label": "Back",
+   "from": "urn:ujg:solid-share:apps-app",
+   "to": "urn:ujg:solid-share:apps-list",
+   "tags": [
+    "back"
+   ]
+  },
+  {
+   "@id": "urn:ujg:solid-share:apps-t5",
+   "@type": "Transition",
+   "label": "Another tab",
+   "from": "urn:ujg:solid-share:apps-list",
+   "to": "urn:ujg:solid-share:apps-back-exit",
+   "tags": [
+    "back"
+   ]
+  },
+  {
+   "@id": "urn:ujg:solid-share:apps-journey",
+   "@type": "Journey",
+   "label": "Apps tab: other Android apps with access",
+   "defaultEntryRef": "urn:ujg:solid-share:apps-tab-entry",
+   "entryRefs": [
+    "urn:ujg:solid-share:apps-tab-entry"
+   ],
+   "stateRefs": [
+    "urn:ujg:solid-share:apps-list",
+    "urn:ujg:solid-share:apps-app"
+   ],
+   "transitionRefs": [
+    "urn:ujg:solid-share:apps-t1",
+    "urn:ujg:solid-share:apps-t2",
+    "urn:ujg:solid-share:apps-t3",
+    "urn:ujg:solid-share:apps-t4",
+    "urn:ujg:solid-share:apps-t5"
+   ],
+   "exitRefs": [
+    "urn:ujg:solid-share:apps-back-exit"
+   ]
+  },
+  {
+   "@id": "urn:ujg:solid-share:authorize-ask-entry",
+   "@type": "JourneyEntry",
+   "label": "Another app asks through the Solid Share interface",
+   "stateRef": "urn:ujg:solid-share:authorize-consent"
+  },
+  {
+   "@id": "urn:ujg:solid-share:authorize-consent",
+   "@type": "State",
+   "label": "“… wants access to your Solid pod”: account, “What it may do”, “Where”; can be changed before allowing"
+  },
+  {
+   "@id": "urn:ujg:solid-share:authorize-signin-flow",
+   "@type": "CompositeState",
+   "label": "Add an account",
+   "subjourneyRefs": [
+    "urn:ujg:solid-share:signin-journey"
+   ]
+  },
+  {
+   "@id": "urn:ujg:solid-share:authorize-allowed-exit",
+   "@type": "JourneyExit",
+   "label": "Access given; listed in the “Apps” tab"
+  },
+  {
+   "@id": "urn:ujg:solid-share:authorize-cancel-exit",
+   "@type": "JourneyExit",
+   "label": "No access given"
+  },
+  {
+   "@id": "urn:ujg:solid-share:authorize-t1",
+   "@type": "Transition",
+   "label": "“Allow”",
+   "from": "urn:ujg:solid-share:authorize-consent",
+   "to": "urn:ujg:solid-share:authorize-allowed-exit",
+   "tags": [
+    "primary",
+    "outcome"
+   ]
+  },
+  {
+   "@id": "urn:ujg:solid-share:authorize-t2",
+   "@type": "Transition",
+   "label": "“This account has no storage to grant. Sign in to a pod first.”: “Allow” is off",
+   "from": "urn:ujg:solid-share:authorize-consent",
+   "to": "urn:ujg:solid-share:authorize-consent",
+   "tags": [
+    "error"
+   ]
+  },
+  {
+   "@id": "urn:ujg:solid-share:authorize-t3",
+   "@type": "Transition",
+   "label": "“Add account”",
+   "from": "urn:ujg:solid-share:authorize-consent",
+   "to": "urn:ujg:solid-share:authorize-signin-flow"
+  },
+  {
+   "@id": "urn:ujg:solid-share:authorize-t4",
+   "@type": "Transition",
+   "label": "Return to the question",
+   "from": "urn:ujg:solid-share:authorize-signin-flow",
+   "to": "urn:ujg:solid-share:authorize-consent"
+  },
+  {
+   "@id": "urn:ujg:solid-share:authorize-t5",
+   "@type": "Transition",
+   "label": "“Cancel” or Back",
+   "from": "urn:ujg:solid-share:authorize-consent",
+   "to": "urn:ujg:solid-share:authorize-cancel-exit",
+   "tags": [
+    "cancel"
+   ]
+  },
+  {
+   "@id": "urn:ujg:solid-share:authorize-journey",
+   "@type": "Journey",
+   "label": "Give another Android app access",
+   "defaultEntryRef": "urn:ujg:solid-share:authorize-ask-entry",
+   "entryRefs": [
+    "urn:ujg:solid-share:authorize-ask-entry"
+   ],
+   "stateRefs": [
+    "urn:ujg:solid-share:authorize-consent",
+    "urn:ujg:solid-share:authorize-signin-flow"
+   ],
+   "transitionRefs": [
+    "urn:ujg:solid-share:authorize-t1",
+    "urn:ujg:solid-share:authorize-t2",
+    "urn:ujg:solid-share:authorize-t3",
+    "urn:ujg:solid-share:authorize-t4",
+    "urn:ujg:solid-share:authorize-t5"
+   ],
+   "exitRefs": [
+    "urn:ujg:solid-share:authorize-allowed-exit",
+    "urn:ujg:solid-share:authorize-cancel-exit"
+   ]
+  },
+  {
+   "@id": "urn:ujg:solid-share:app-starting-surface",
+   "@type": "Surface",
+   "graphNodeRef": "urn:ujg:solid-share:app-starting"
+  },
+  {
+   "@id": "urn:ujg:solid-share:app-onboarding-surface",
+   "@type": "Surface",
+   "graphNodeRef": "urn:ujg:solid-share:app-onboarding"
+  },
+  {
+   "@id": "urn:ujg:solid-share:app-notif-prompt-surface",
+   "@type": "Surface",
+   "graphNodeRef": "urn:ujg:solid-share:app-notif-prompt"
+  },
+  {
+   "@id": "urn:ujg:solid-share:app-home-surface",
+   "@type": "Surface",
+   "graphNodeRef": "urn:ujg:solid-share:app-home"
+  },
+  {
+   "@id": "urn:ujg:solid-share:app-sync-strip-surface",
+   "@type": "Surface",
+   "graphNodeRef": "urn:ujg:solid-share:app-sync-strip"
+  },
+  {
+   "@id": "urn:ujg:solid-share:app-link-wait-surface",
+   "@type": "Surface",
+   "graphNodeRef": "urn:ujg:solid-share:app-link-wait"
+  },
+  {
+   "@id": "urn:ujg:solid-share:app-send-wait-surface",
+   "@type": "Surface",
+   "graphNodeRef": "urn:ujg:solid-share:app-send-wait"
+  },
+  {
+   "@id": "urn:ujg:solid-share:signin-form-surface",
+   "@type": "Surface",
+   "graphNodeRef": "urn:ujg:solid-share:signin-form"
+  },
+  {
+   "@id": "urn:ujg:solid-share:signin-providers-surface",
+   "@type": "Surface",
+   "graphNodeRef": "urn:ujg:solid-share:signin-providers"
+  },
+  {
+   "@id": "urn:ujg:solid-share:signin-redirecting-surface",
+   "@type": "Surface",
+   "graphNodeRef": "urn:ujg:solid-share:signin-redirecting"
+  },
+  {
+   "@id": "urn:ujg:solid-share:signin-failed-surface",
+   "@type": "Surface",
+   "graphNodeRef": "urn:ujg:solid-share:signin-failed"
+  },
+  {
+   "@id": "urn:ujg:solid-share:signin-limited-surface",
+   "@type": "Surface",
+   "graphNodeRef": "urn:ujg:solid-share:signin-limited"
+  },
+  {
+   "@id": "urn:ujg:solid-share:signin-get-pod-surface",
+   "@type": "Surface",
+   "graphNodeRef": "urn:ujg:solid-share:signin-get-pod"
+  },
+  {
+   "@id": "urn:ujg:solid-share:idp-login-surface",
+   "@type": "Surface",
+   "graphNodeRef": "urn:ujg:solid-share:idp-login"
+  },
+  {
+   "@id": "urn:ujg:solid-share:files-loading-surface",
+   "@type": "Surface",
+   "graphNodeRef": "urn:ujg:solid-share:files-loading"
+  },
+  {
+   "@id": "urn:ujg:solid-share:files-list-surface",
+   "@type": "Surface",
+   "graphNodeRef": "urn:ujg:solid-share:files-list"
+  },
+  {
+   "@id": "urn:ujg:solid-share:files-empty-surface",
+   "@type": "Surface",
+   "graphNodeRef": "urn:ujg:solid-share:files-empty"
+  },
+  {
+   "@id": "urn:ujg:solid-share:files-offline-surface",
+   "@type": "Surface",
+   "graphNodeRef": "urn:ujg:solid-share:files-offline"
+  },
+  {
+   "@id": "urn:ujg:solid-share:files-error-surface",
+   "@type": "Surface",
+   "graphNodeRef": "urn:ujg:solid-share:files-error"
+  },
+  {
+   "@id": "urn:ujg:solid-share:files-external-surface",
+   "@type": "Surface",
+   "graphNodeRef": "urn:ujg:solid-share:files-external"
+  },
+  {
+   "@id": "urn:ujg:solid-share:add-sheet-surface",
+   "@type": "Surface",
+   "graphNodeRef": "urn:ujg:solid-share:add-sheet"
+  },
+  {
+   "@id": "urn:ujg:solid-share:add-picker-surface",
+   "@type": "Surface",
+   "graphNodeRef": "urn:ujg:solid-share:add-picker"
+  },
+  {
+   "@id": "urn:ujg:solid-share:add-permission-surface",
+   "@type": "Surface",
+   "graphNodeRef": "urn:ujg:solid-share:add-permission"
+  },
+  {
+   "@id": "urn:ujg:solid-share:add-camera-surface",
+   "@type": "Surface",
+   "graphNodeRef": "urn:ujg:solid-share:add-camera"
+  },
+  {
+   "@id": "urn:ujg:solid-share:add-folder-surface",
+   "@type": "Surface",
+   "graphNodeRef": "urn:ujg:solid-share:add-folder"
+  },
+  {
+   "@id": "urn:ujg:solid-share:add-queued-surface",
+   "@type": "Surface",
+   "graphNodeRef": "urn:ujg:solid-share:add-queued"
+  },
+  {
+   "@id": "urn:ujg:solid-share:add-sync-failed-surface",
+   "@type": "Surface",
+   "graphNodeRef": "urn:ujg:solid-share:add-sync-failed"
+  },
+  {
+   "@id": "urn:ujg:solid-share:item-sheet-surface",
+   "@type": "Surface",
+   "graphNodeRef": "urn:ujg:solid-share:item-sheet"
+  },
+  {
+   "@id": "urn:ujg:solid-share:item-downloading-surface",
+   "@type": "Surface",
+   "graphNodeRef": "urn:ujg:solid-share:item-downloading"
+  },
+  {
+   "@id": "urn:ujg:solid-share:item-delete-surface",
+   "@type": "Surface",
+   "graphNodeRef": "urn:ujg:solid-share:item-delete"
+  },
+  {
+   "@id": "urn:ujg:solid-share:item-deleting-surface",
+   "@type": "Surface",
+   "graphNodeRef": "urn:ujg:solid-share:item-deleting"
+  },
+  {
+   "@id": "urn:ujg:solid-share:item-send-surface",
+   "@type": "Surface",
+   "graphNodeRef": "urn:ujg:solid-share:item-send"
+  },
+  {
+   "@id": "urn:ujg:solid-share:viewer-loading-surface",
+   "@type": "Surface",
+   "graphNodeRef": "urn:ujg:solid-share:viewer-loading"
+  },
+  {
+   "@id": "urn:ujg:solid-share:viewer-shown-surface",
+   "@type": "Surface",
+   "graphNodeRef": "urn:ujg:solid-share:viewer-shown"
+  },
+  {
+   "@id": "urn:ujg:solid-share:viewer-failed-surface",
+   "@type": "Surface",
+   "graphNodeRef": "urn:ujg:solid-share:viewer-failed"
+  },
+  {
+   "@id": "urn:ujg:solid-share:details-page-surface",
+   "@type": "Surface",
+   "graphNodeRef": "urn:ujg:solid-share:details-page"
+  },
+  {
+   "@id": "urn:ujg:solid-share:details-shares-error-surface",
+   "@type": "Surface",
+   "graphNodeRef": "urn:ujg:solid-share:details-shares-error"
+  },
+  {
+   "@id": "urn:ujg:solid-share:share-form-surface",
+   "@type": "Surface",
+   "graphNodeRef": "urn:ujg:solid-share:share-form"
+  },
+  {
+   "@id": "urn:ujg:solid-share:share-contacts-surface",
+   "@type": "Surface",
+   "graphNodeRef": "urn:ujg:solid-share:share-contacts"
+  },
+  {
+   "@id": "urn:ujg:solid-share:share-anyone-surface",
+   "@type": "Surface",
+   "graphNodeRef": "urn:ujg:solid-share:share-anyone"
+  },
+  {
+   "@id": "urn:ujg:solid-share:share-creating-surface",
+   "@type": "Surface",
+   "graphNodeRef": "urn:ujg:solid-share:share-creating"
+  },
+  {
+   "@id": "urn:ujg:solid-share:share-failed-surface",
+   "@type": "Surface",
+   "graphNodeRef": "urn:ujg:solid-share:share-failed"
+  },
+  {
+   "@id": "urn:ujg:solid-share:link-app-link-surface",
+   "@type": "Surface",
+   "graphNodeRef": "urn:ujg:solid-share:link-app-link"
+  },
+  {
+   "@id": "urn:ujg:solid-share:link-public-link-surface",
+   "@type": "Surface",
+   "graphNodeRef": "urn:ujg:solid-share:link-public-link"
+  },
+  {
+   "@id": "urn:ujg:solid-share:public-request-surface",
+   "@type": "Surface",
+   "graphNodeRef": "urn:ujg:solid-share:public-request"
+  },
+  {
+   "@id": "urn:ujg:solid-share:public-served-surface",
+   "@type": "Surface",
+   "graphNodeRef": "urn:ujg:solid-share:public-served"
+  },
+  {
+   "@id": "urn:ujg:solid-share:public-refused-surface",
+   "@type": "Surface",
+   "graphNodeRef": "urn:ujg:solid-share:public-refused"
+  },
+  {
+   "@id": "urn:ujg:solid-share:manage-loading-surface",
+   "@type": "Surface",
+   "graphNodeRef": "urn:ujg:solid-share:manage-loading"
+  },
+  {
+   "@id": "urn:ujg:solid-share:manage-people-surface",
+   "@type": "Surface",
+   "graphNodeRef": "urn:ujg:solid-share:manage-people"
+  },
+  {
+   "@id": "urn:ujg:solid-share:manage-sheet-surface",
+   "@type": "Surface",
+   "graphNodeRef": "urn:ujg:solid-share:manage-sheet"
+  },
+  {
+   "@id": "urn:ujg:solid-share:manage-offline-surface",
+   "@type": "Surface",
+   "graphNodeRef": "urn:ujg:solid-share:manage-offline"
+  },
+  {
+   "@id": "urn:ujg:solid-share:manage-error-surface",
+   "@type": "Surface",
+   "graphNodeRef": "urn:ujg:solid-share:manage-error"
+  },
+  {
+   "@id": "urn:ujg:solid-share:sharetab-given-surface",
+   "@type": "Surface",
+   "graphNodeRef": "urn:ujg:solid-share:sharetab-given"
+  },
+  {
+   "@id": "urn:ujg:solid-share:sharetab-received-surface",
+   "@type": "Surface",
+   "graphNodeRef": "urn:ujg:solid-share:sharetab-received"
+  },
+  {
+   "@id": "urn:ujg:solid-share:sharetab-received-sheet-surface",
+   "@type": "Surface",
+   "graphNodeRef": "urn:ujg:solid-share:sharetab-received-sheet"
+  },
+  {
+   "@id": "urn:ujg:solid-share:sharetab-delete-surface",
+   "@type": "Surface",
+   "graphNodeRef": "urn:ujg:solid-share:sharetab-delete"
+  },
+  {
+   "@id": "urn:ujg:solid-share:sharetab-rebuild-surface",
+   "@type": "Surface",
+   "graphNodeRef": "urn:ujg:solid-share:sharetab-rebuild"
+  },
+  {
+   "@id": "urn:ujg:solid-share:sharetab-error-surface",
+   "@type": "Surface",
+   "graphNodeRef": "urn:ujg:solid-share:sharetab-error"
+  },
+  {
+   "@id": "urn:ujg:solid-share:claim-account-surface",
+   "@type": "Surface",
+   "graphNodeRef": "urn:ujg:solid-share:claim-account"
+  },
+  {
+   "@id": "urn:ujg:solid-share:claim-checking-surface",
+   "@type": "Surface",
+   "graphNodeRef": "urn:ujg:solid-share:claim-checking"
+  },
+  {
+   "@id": "urn:ujg:solid-share:claim-has-surface",
+   "@type": "Surface",
+   "graphNodeRef": "urn:ujg:solid-share:claim-has"
+  },
+  {
+   "@id": "urn:ujg:solid-share:claim-owned-surface",
+   "@type": "Surface",
+   "graphNodeRef": "urn:ujg:solid-share:claim-owned"
+  },
+  {
+   "@id": "urn:ujg:solid-share:claim-none-surface",
+   "@type": "Surface",
+   "graphNodeRef": "urn:ujg:solid-share:claim-none"
+  },
+  {
+   "@id": "urn:ujg:solid-share:claim-failed-surface",
+   "@type": "Surface",
+   "graphNodeRef": "urn:ujg:solid-share:claim-failed"
+  },
+  {
+   "@id": "urn:ujg:solid-share:open-opening-surface",
+   "@type": "Surface",
+   "graphNodeRef": "urn:ujg:solid-share:open-opening"
+  },
+  {
+   "@id": "urn:ujg:solid-share:open-external-surface",
+   "@type": "Surface",
+   "graphNodeRef": "urn:ujg:solid-share:open-external"
+  },
+  {
+   "@id": "urn:ujg:solid-share:open-ticket-contact-surface",
+   "@type": "Surface",
+   "graphNodeRef": "urn:ujg:solid-share:open-ticket-contact"
+  },
+  {
+   "@id": "urn:ujg:solid-share:open-lost-surface",
+   "@type": "Surface",
+   "graphNodeRef": "urn:ujg:solid-share:open-lost"
+  },
+  {
+   "@id": "urn:ujg:solid-share:open-failed-surface",
+   "@type": "Surface",
+   "graphNodeRef": "urn:ujg:solid-share:open-failed"
+  },
+  {
+   "@id": "urn:ujg:solid-share:shared-list-surface",
+   "@type": "Surface",
+   "graphNodeRef": "urn:ujg:solid-share:shared-list"
+  },
+  {
+   "@id": "urn:ujg:solid-share:shared-sheet-surface",
+   "@type": "Surface",
+   "graphNodeRef": "urn:ujg:solid-share:shared-sheet"
+  },
+  {
+   "@id": "urn:ujg:solid-share:shared-delete-surface",
+   "@type": "Surface",
+   "graphNodeRef": "urn:ujg:solid-share:shared-delete"
+  },
+  {
+   "@id": "urn:ujg:solid-share:shared-error-surface",
+   "@type": "Surface",
+   "graphNodeRef": "urn:ujg:solid-share:shared-error"
+  },
+  {
+   "@id": "urn:ujg:solid-share:scan-camera-surface",
+   "@type": "Surface",
+   "graphNodeRef": "urn:ujg:solid-share:scan-camera"
+  },
+  {
+   "@id": "urn:ujg:solid-share:scan-no-camera-surface",
+   "@type": "Surface",
+   "graphNodeRef": "urn:ujg:solid-share:scan-no-camera"
+  },
+  {
+   "@id": "urn:ujg:solid-share:scan-unknown-surface",
+   "@type": "Surface",
+   "graphNodeRef": "urn:ujg:solid-share:scan-unknown"
+  },
+  {
+   "@id": "urn:ujg:solid-share:inbox-list-surface",
+   "@type": "Surface",
+   "graphNodeRef": "urn:ujg:solid-share:inbox-list"
+  },
+  {
+   "@id": "urn:ujg:solid-share:inbox-empty-surface",
+   "@type": "Surface",
+   "graphNodeRef": "urn:ujg:solid-share:inbox-empty"
+  },
+  {
+   "@id": "urn:ujg:solid-share:inbox-request-surface",
+   "@type": "Surface",
+   "graphNodeRef": "urn:ujg:solid-share:inbox-request"
+  },
+  {
+   "@id": "urn:ujg:solid-share:inbox-reject-surface",
+   "@type": "Surface",
+   "graphNodeRef": "urn:ujg:solid-share:inbox-reject"
+  },
+  {
+   "@id": "urn:ujg:solid-share:inbox-opening-surface",
+   "@type": "Surface",
+   "graphNodeRef": "urn:ujg:solid-share:inbox-opening"
+  },
+  {
+   "@id": "urn:ujg:solid-share:inbox-error-surface",
+   "@type": "Surface",
+   "graphNodeRef": "urn:ujg:solid-share:inbox-error"
+  },
+  {
+   "@id": "urn:ujg:solid-share:person-loading-surface",
+   "@type": "Surface",
+   "graphNodeRef": "urn:ujg:solid-share:person-loading"
+  },
+  {
+   "@id": "urn:ujg:solid-share:person-shown-surface",
+   "@type": "Surface",
+   "graphNodeRef": "urn:ujg:solid-share:person-shown"
+  },
+  {
+   "@id": "urn:ujg:solid-share:person-failed-surface",
+   "@type": "Surface",
+   "graphNodeRef": "urn:ujg:solid-share:person-failed"
+  },
+  {
+   "@id": "urn:ujg:solid-share:save-sheet-surface",
+   "@type": "Surface",
+   "graphNodeRef": "urn:ujg:solid-share:save-sheet"
+  },
+  {
+   "@id": "urn:ujg:solid-share:save-folder-surface",
+   "@type": "Surface",
+   "graphNodeRef": "urn:ujg:solid-share:save-folder"
+  },
+  {
+   "@id": "urn:ujg:solid-share:save-error-surface",
+   "@type": "Surface",
+   "graphNodeRef": "urn:ujg:solid-share:save-error"
+  },
+  {
+   "@id": "urn:ujg:solid-share:profile-page-surface",
+   "@type": "Surface",
+   "graphNodeRef": "urn:ujg:solid-share:profile-page"
+  },
+  {
+   "@id": "urn:ujg:solid-share:profile-edit-surface",
+   "@type": "Surface",
+   "graphNodeRef": "urn:ujg:solid-share:profile-edit"
+  },
+  {
+   "@id": "urn:ujg:solid-share:profile-card-surface",
+   "@type": "Surface",
+   "graphNodeRef": "urn:ujg:solid-share:profile-card"
+  },
+  {
+   "@id": "urn:ujg:solid-share:contacts-list-surface",
+   "@type": "Surface",
+   "graphNodeRef": "urn:ujg:solid-share:contacts-list"
+  },
+  {
+   "@id": "urn:ujg:solid-share:contacts-contact-surface",
+   "@type": "Surface",
+   "graphNodeRef": "urn:ujg:solid-share:contacts-contact"
+  },
+  {
+   "@id": "urn:ujg:solid-share:contacts-sharing-surface",
+   "@type": "Surface",
+   "graphNodeRef": "urn:ujg:solid-share:contacts-sharing"
+  },
+  {
+   "@id": "urn:ujg:solid-share:contacts-settings-surface",
+   "@type": "Surface",
+   "graphNodeRef": "urn:ujg:solid-share:contacts-settings"
+  },
+  {
+   "@id": "urn:ujg:solid-share:wallet-list-surface",
+   "@type": "Surface",
+   "graphNodeRef": "urn:ujg:solid-share:wallet-list"
+  },
+  {
+   "@id": "urn:ujg:solid-share:wallet-import-surface",
+   "@type": "Surface",
+   "graphNodeRef": "urn:ujg:solid-share:wallet-import"
+  },
+  {
+   "@id": "urn:ujg:solid-share:wallet-form-surface",
+   "@type": "Surface",
+   "graphNodeRef": "urn:ujg:solid-share:wallet-form"
+  },
+  {
+   "@id": "urn:ujg:solid-share:wallet-ticket-surface",
+   "@type": "Surface",
+   "graphNodeRef": "urn:ujg:solid-share:wallet-ticket"
+  },
+  {
+   "@id": "urn:ujg:solid-share:wallet-sharing-surface",
+   "@type": "Surface",
+   "graphNodeRef": "urn:ujg:solid-share:wallet-sharing"
+  },
+  {
+   "@id": "urn:ujg:solid-share:apps-list-surface",
+   "@type": "Surface",
+   "graphNodeRef": "urn:ujg:solid-share:apps-list"
+  },
+  {
+   "@id": "urn:ujg:solid-share:apps-app-surface",
+   "@type": "Surface",
+   "graphNodeRef": "urn:ujg:solid-share:apps-app"
+  },
+  {
+   "@id": "urn:ujg:solid-share:authorize-consent-surface",
+   "@type": "Surface",
+   "graphNodeRef": "urn:ujg:solid-share:authorize-consent"
+  }
+ ]
+}

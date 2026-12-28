@@ -1,5 +1,5 @@
-import { useCallback, useEffect, useMemo, useRef, useState } from "react";
-import { useParams, Link } from "react-router-dom";
+import { lazy, Suspense, useCallback, useEffect, useMemo, useRef, useState } from "react";
+import { useParams, useSearchParams, Link } from "react-router-dom";
 import {
   ExternalLink,
   Github,
@@ -21,6 +21,7 @@ import {
   Ban,
   MessageCircle,
   Sparkles,
+  Info,
 } from "lucide-react";
 import {
   getApp,
@@ -90,6 +91,13 @@ import {
   HIGHLIGHT_TAG,
 } from "@/lib/solid-data";
 import { Input } from "@/components/ui/input";
+import { Tabs, TabsContent, TabsList, TabsTrigger } from "@/components/ui/tabs";
+import { useAppShapes } from "@/lib/app-shapes";
+import { useJourneyUrl, usePodRequests } from "@/lib/journeys";
+import { PodInteractions } from "@/components/PodInteractions";
+import { ShapeLangToggle } from "@/components/ShapeLangToggle";
+
+const JourneyPanel = lazy(() => import("@/components/JourneyPanel"));
 
 const SCREEN_PATTERNS = ["Login", "Onboarding", "Dashboard", "Profile", "Signup"];
 // Assignable alongside the flows: "Highlight" marks the screens a discover card
@@ -128,8 +136,9 @@ export function AppDetail() {
   // here because a menu item unmounts when the menu closes.
   const [removalOpen, setRemovalOpen] = useState(false);
   const [rdfOpen, setRdfOpen] = useState(false);
-  const { regions } = useRegions(app?.id);
+  const { regions, loading: regionsLoading } = useRegions(app?.id);
   const shape = useMemo(() => deriveAppShape(app ?? { id: "", name: "" }, regions), [app, regions]);
+  const draftMarks = regions.filter((r) => r.id.startsWith("draft:")).length;
   const annotatedScreens = useMemo(() => new Set(regions.map((r) => r.image || r.screenId)).size, [regions]);
   // Admin: attach an author by WebID (for records created without one).
   const [authorOpen, setAuthorOpen] = useState(false);
@@ -245,6 +254,33 @@ export function AppDetail() {
   if (!app) {
     return (
       <div className="p-10 text-center text-muted-foreground">App not found.</div>
+    );
+  }
+
+  // Screens, data and journey are tabs; the open one is in the address
+  // (?tab=), so it can be shared and Back from a screen returns to it.
+  const journeyUrl = useJourneyUrl(app.id);
+  const { data: published } = useAppShapes(app);
+  const [params, setParams] = useSearchParams();
+  const wanted = params.get("tab");
+  const podRequests = usePodRequests(journeyUrl);
+  // A link straight to the data stays on that tab while the marks still load.
+  const hasData =
+    regions.length > 0 ||
+    published.shapes.length > 0 ||
+    published.capabilities.length > 0 ||
+    !!podRequests ||
+    (wanted === "data" && regionsLoading);
+  const tab = (wanted === "data" && hasData) || (wanted === "journey" && journeyUrl) ? wanted : "screens";
+  function openTab(next: string) {
+    setParams(
+      (p) => {
+        if (next === "screens") p.delete("tab");
+        else p.set("tab", next);
+        p.delete("step");
+        return p;
+      },
+      { replace: true, preventScrollReset: true }
     );
   }
 
@@ -885,48 +921,27 @@ export function AppDetail() {
         </div>
       </div>
 
-      {screenVideos(app.id).length > 0 && (
-        <div className="mt-10">
-          <h2 className="mb-4 text-lg font-semibold">Recordings</h2>
-          <div className="flex flex-wrap gap-6">
-            {screenVideos(app.id).map((v) => (
-              <div key={v.path}>
-                <video
-                  controls
-                  playsInline
-                  muted
-                  loop
-                  className="aspect-[9/19.5] w-full max-w-[260px] overflow-hidden rounded-[1.6rem] bg-zinc-900 ring-1 ring-border"
-                  src={v.path}
-                />
-                <div className="mt-2 text-sm text-muted-foreground">{v.label}</div>
-              </div>
-            ))}
-          </div>
-        </div>
-      )}
-
-      {app.landingPage && <PublishedShapes app={app} className="mt-10" />}
-
-      {regions.length > 0 && (
-        <div className="mt-10">
-          <div className="mb-1 flex flex-wrap items-baseline justify-between gap-2">
-            <h2 className="text-lg font-semibold">Data seen on screens</h2>
-            <span className="text-sm text-muted-foreground">
-              from {regions.length} region{regions.length === 1 ? "" : "s"} on {annotatedScreens} screen
-              {annotatedScreens === 1 ? "" : "s"}
-            </span>
-          </div>
-          <p className="mb-4 text-sm text-muted-foreground">
-            What the community marked on the screenshots — which terms and shapes show up where.
-            Open a screen and use <em>Mark data</em> to add to it.
+      <Tabs value={tab} onValueChange={openTab} className="relative mt-10">
+        <TabsList aria-label={`About ${app.name}`}>
+          <TabsTrigger value="screens">
+            Screens{items.length > 0 && <span className="ml-1.5 font-normal text-muted-foreground">{items.length}</span>}
+          </TabsTrigger>
+          {hasData && <TabsTrigger value="data">Data</TabsTrigger>}
+          {journeyUrl && <TabsTrigger value="journey">User journey</TabsTrigger>}
+        </TabsList>
+        {/* At the end of the tab row, where there is room for it. */}
+        {(tab === "data" || (tab === "journey" && podRequests)) && (
+          <ShapeLangToggle className="ml-auto mt-3 w-fit sm:absolute sm:-top-2 sm:right-0 sm:mt-0" />
+        )}
+        {tab !== "screens" && (
+          <p role="note" className="mt-4 flex items-start gap-2 text-sm text-muted-foreground">
+            <Info className="mt-0.5 size-4 shrink-0" aria-hidden="true" />
+            Much of this was generated automatically and may contain errors.
           </p>
-          <ShapeFrame shape={shape} copyable />
-        </div>
-      )}
+        )}
 
-      <div className="mt-10 flex flex-wrap items-center justify-between gap-3">
-        <h2 className="text-lg font-semibold">Screens</h2>
+        <TabsContent value="screens">
+      <div className="flex flex-wrap items-center justify-end gap-3">
         {isLoggedIn && (
           <div className="flex flex-wrap items-center gap-3">
             <input
@@ -1210,6 +1225,61 @@ export function AppDetail() {
           </button>
         )}
       </div>
+
+      {screenVideos(app.id).length > 0 && (
+        <div className="mt-10">
+          <h2 className="mb-4 text-lg font-semibold">Recordings</h2>
+          <div className="flex flex-wrap gap-6">
+            {screenVideos(app.id).map((v) => (
+              <div key={v.path}>
+                <video
+                  controls
+                  playsInline
+                  muted
+                  loop
+                  className="aspect-[9/19.5] w-full max-w-[260px] overflow-hidden rounded-[1.6rem] bg-zinc-900 ring-1 ring-border"
+                  src={v.path}
+                />
+                <div className="mt-2 text-sm text-muted-foreground">{v.label}</div>
+              </div>
+            ))}
+          </div>
+        </div>
+      )}
+        </TabsContent>
+
+        <TabsContent value="data">
+      {app.landingPage && <PublishedShapes app={app} className="mb-10" />}
+          {podRequests && <PodInteractions data={podRequests} appName={app.name} className="mb-10" />}
+          {regionsLoading && !regions.length && <p className="text-sm text-muted-foreground">Loading the marked data…</p>}
+
+      {regions.length > 0 && (
+        <div>
+          <div className="mb-1 flex flex-wrap items-baseline justify-between gap-2">
+            <h2 className="text-lg font-semibold">Seen on screens</h2>
+            <span className="text-sm text-muted-foreground">
+              from {regions.length} region{regions.length === 1 ? "" : "s"} on {annotatedScreens} screen
+              {annotatedScreens === 1 ? "" : "s"}
+            </span>
+          </div>
+          <p className="mb-4 text-sm text-muted-foreground">
+            What the community marked on the screenshots — which terms and shapes show up where.
+            Open a screen and use <em>Mark data</em> to add to it.
+            {draftMarks > 0 && ` ${draftMarks} of these marks are only in this draft.`}
+          </p>
+          <ShapeFrame shape={shape} copyable />
+        </div>
+      )}
+        </TabsContent>
+
+        <TabsContent value="journey">
+          {journeyUrl && (
+            <Suspense fallback={<p className="text-sm text-muted-foreground">Loading the user journey…</p>}>
+              <JourneyPanel app={app} url={journeyUrl} step={params.get("step")} openScreen={params.has("c")} commentCounts={commentCounts} />
+            </Suspense>
+          )}
+        </TabsContent>
+      </Tabs>
 
       <Dialog open={!!editing} onOpenChange={(o) => !o && setEditing(null)}>
         <DialogContent>

@@ -1,0 +1,1569 @@
+{
+ "@context": [
+  "https://ujg.specs.openuji.org/ed/ns/core.context.jsonld",
+  "https://ujg.specs.openuji.org/ed/ns/graph.context.jsonld",
+  "https://ujg.specs.openuji.org/ed/ns/surface.context.jsonld",
+  "https://solid-app-gallery.mpeters.dev/journeys/ujg-ref-keys.context.jsonld"
+ ],
+ "@id": "urn:ujg:booklice",
+ "@type": "UJGDocument",
+ "nodes": [
+  {
+   "@id": "urn:ujg:booklice:web",
+   "@type": "Touchpoint",
+   "label": "Booklice (web)",
+   "journeyRefs": [
+    "urn:ujg:booklice:app-journey",
+    "urn:ujg:booklice:signin-journey",
+    "urn:ujg:booklice:add-journey",
+    "urn:ujg:booklice:list-journey",
+    "urn:ujg:booklice:sharing-journey",
+    "urn:ujg:booklice:received-journey"
+   ]
+  },
+  {
+   "@id": "urn:ujg:booklice:idp",
+   "@type": "Touchpoint",
+   "label": "Pod provider (login page)",
+   "journeyRefs": [
+    "urn:ujg:booklice:provider-journey"
+   ]
+  },
+  {
+   "@id": "urn:ujg:booklice:pod",
+   "@type": "Touchpoint",
+   "label": "The user's Solid pod (folder public/bookmarks/)",
+   "journeyRefs": [
+    "urn:ujg:booklice:signin-journey",
+    "urn:ujg:booklice:add-journey",
+    "urn:ujg:booklice:list-journey",
+    "urn:ujg:booklice:received-journey"
+   ]
+  },
+  {
+   "@id": "urn:ujg:booklice:wall",
+   "@type": "Touchpoint",
+   "label": "Community pod booklice.solidweb.org",
+   "journeyRefs": [
+    "urn:ujg:booklice:add-journey",
+    "urn:ujg:booklice:list-journey",
+    "urn:ujg:booklice:received-journey"
+   ]
+  },
+  {
+   "@id": "urn:ujg:booklice:app-open-entry",
+   "@type": "JourneyEntry",
+   "label": "Open https://scenaristeur.github.io/booklice/",
+   "stateRef": "urn:ujg:booklice:app-starting"
+  },
+  {
+   "@id": "urn:ujg:booklice:app-share-target-entry",
+   "@type": "JourneyEntry",
+   "label": "Phone with Booklice installed: share a web page to Booklice",
+   "stateRef": "urn:ujg:booklice:app-starting"
+  },
+  {
+   "@id": "urn:ujg:booklice:app-link-entry",
+   "@type": "JourneyEntry",
+   "label": "Open a sharing link (…/booklice?source=…)",
+   "stateRef": "urn:ujg:booklice:app-received-flow"
+  },
+  {
+   "@id": "urn:ujg:booklice:app-starting",
+   "@type": "State",
+   "label": "The app looks for a saved login"
+  },
+  {
+   "@id": "urn:ujg:booklice:app-home",
+   "@type": "State",
+   "label": "Signed out: provider list, a field “Créer une note” and explanations, partly French, partly English"
+  },
+  {
+   "@id": "urn:ujg:booklice:app-home-in",
+   "@type": "State",
+   "label": "Signed in: “Logout”, the note field, the bookmarks from public/bookmarks/ in the pod, and the sharing link “Pour partager tes booklices”"
+  },
+  {
+   "@id": "urn:ujg:booklice:app-return-error",
+   "@type": "State",
+   "label": "Error page of the provider instead of the app: “invalid_redirect_uri”",
+   "tags": [
+    "error"
+   ]
+  },
+  {
+   "@id": "urn:ujg:booklice:app-about",
+   "@type": "State",
+   "label": "“A propos”: link to the source and two YouTube videos (how to create a pod and use Booklice)"
+  },
+  {
+   "@id": "urn:ujg:booklice:app-signin-flow",
+   "@type": "CompositeState",
+   "label": "Sign in",
+   "subjourneyRefs": [
+    "urn:ujg:booklice:signin-journey"
+   ]
+  },
+  {
+   "@id": "urn:ujg:booklice:app-add-flow",
+   "@type": "CompositeState",
+   "label": "Add a bookmark",
+   "subjourneyRefs": [
+    "urn:ujg:booklice:add-journey"
+   ]
+  },
+  {
+   "@id": "urn:ujg:booklice:app-list-flow",
+   "@type": "CompositeState",
+   "label": "Look through, change and delete bookmarks",
+   "subjourneyRefs": [
+    "urn:ujg:booklice:list-journey"
+   ]
+  },
+  {
+   "@id": "urn:ujg:booklice:app-sharing-flow",
+   "@type": "CompositeState",
+   "label": "Share the bookmarks",
+   "subjourneyRefs": [
+    "urn:ujg:booklice:sharing-journey"
+   ]
+  },
+  {
+   "@id": "urn:ujg:booklice:app-received-flow",
+   "@type": "CompositeState",
+   "label": "Bookmarks of somebody else",
+   "subjourneyRefs": [
+    "urn:ujg:booklice:received-journey"
+   ]
+  },
+  {
+   "@id": "urn:ujg:booklice:app-closed-exit",
+   "@type": "JourneyExit",
+   "label": "App closed"
+  },
+  {
+   "@id": "urn:ujg:booklice:app-t1",
+   "@type": "Transition",
+   "label": "Never signed in here",
+   "from": "urn:ujg:booklice:app-starting",
+   "to": "urn:ujg:booklice:app-home",
+   "tags": [
+    "primary"
+   ]
+  },
+  {
+   "@id": "urn:ujg:booklice:app-t2",
+   "@type": "Transition",
+   "label": "Opened or reloaded after an earlier sign-in: the app goes to the provider by itself, with a return address that Community Solid Server 7 refuses. A page shared from the phone is lost on the way",
+   "from": "urn:ujg:booklice:app-starting",
+   "to": "urn:ujg:booklice:app-return-error",
+   "tags": [
+    "error"
+   ]
+  },
+  {
+   "@id": "urn:ujg:booklice:app-t3",
+   "@type": "Transition",
+   "label": "Open the app's address again: signed out, sign in anew",
+   "from": "urn:ujg:booklice:app-return-error",
+   "to": "urn:ujg:booklice:app-home",
+   "tags": [
+    "back"
+   ]
+  },
+  {
+   "@id": "urn:ujg:booklice:app-t4",
+   "@type": "Transition",
+   "label": "Give up",
+   "from": "urn:ujg:booklice:app-return-error",
+   "to": "urn:ujg:booklice:app-closed-exit"
+  },
+  {
+   "@id": "urn:ujg:booklice:app-t5",
+   "@type": "Transition",
+   "label": "Choose a provider",
+   "from": "urn:ujg:booklice:app-home",
+   "to": "urn:ujg:booklice:app-signin-flow",
+   "tags": [
+    "primary"
+   ]
+  },
+  {
+   "@id": "urn:ujg:booklice:app-t6",
+   "@type": "Transition",
+   "label": "Signed in",
+   "from": "urn:ujg:booklice:app-signin-flow",
+   "to": "urn:ujg:booklice:app-home-in",
+   "tags": [
+    "outcome"
+   ]
+  },
+  {
+   "@id": "urn:ujg:booklice:app-t7",
+   "@type": "Transition",
+   "label": "Not signed in",
+   "from": "urn:ujg:booklice:app-signin-flow",
+   "to": "urn:ujg:booklice:app-home",
+   "tags": [
+    "cancel"
+   ]
+  },
+  {
+   "@id": "urn:ujg:booklice:app-t8",
+   "@type": "Transition",
+   "label": "Tap “Créer une note”",
+   "from": "urn:ujg:booklice:app-home",
+   "to": "urn:ujg:booklice:app-add-flow"
+  },
+  {
+   "@id": "urn:ujg:booklice:app-t9",
+   "@type": "Transition",
+   "label": "Not saved, still signed out",
+   "from": "urn:ujg:booklice:app-add-flow",
+   "to": "urn:ujg:booklice:app-home",
+   "tags": [
+    "cancel"
+   ]
+  },
+  {
+   "@id": "urn:ujg:booklice:app-t10",
+   "@type": "Transition",
+   "label": "Tap “Créer une note”",
+   "from": "urn:ujg:booklice:app-home-in",
+   "to": "urn:ujg:booklice:app-add-flow",
+   "tags": [
+    "primary"
+   ]
+  },
+  {
+   "@id": "urn:ujg:booklice:app-t11",
+   "@type": "Transition",
+   "label": "Saved or cancelled",
+   "from": "urn:ujg:booklice:app-add-flow",
+   "to": "urn:ujg:booklice:app-home-in",
+   "tags": [
+    "outcome"
+   ]
+  },
+  {
+   "@id": "urn:ujg:booklice:app-t12",
+   "@type": "Transition",
+   "label": "Point at a bookmark, or use a display option",
+   "from": "urn:ujg:booklice:app-home-in",
+   "to": "urn:ujg:booklice:app-list-flow",
+   "tags": [
+    "primary"
+   ]
+  },
+  {
+   "@id": "urn:ujg:booklice:app-t13",
+   "@type": "Transition",
+   "label": "Done",
+   "from": "urn:ujg:booklice:app-list-flow",
+   "to": "urn:ujg:booklice:app-home-in",
+   "tags": [
+    "back"
+   ]
+  },
+  {
+   "@id": "urn:ujg:booklice:app-t14",
+   "@type": "Transition",
+   "label": "Use the sharing link, or the share button if the browser has one",
+   "from": "urn:ujg:booklice:app-home-in",
+   "to": "urn:ujg:booklice:app-sharing-flow"
+  },
+  {
+   "@id": "urn:ujg:booklice:app-t15",
+   "@type": "Transition",
+   "label": "Done",
+   "from": "urn:ujg:booklice:app-sharing-flow",
+   "to": "urn:ujg:booklice:app-home-in",
+   "tags": [
+    "back"
+   ]
+  },
+  {
+   "@id": "urn:ujg:booklice:app-t16",
+   "@type": "Transition",
+   "label": "“Community's bookmarks”",
+   "from": "urn:ujg:booklice:app-home",
+   "to": "urn:ujg:booklice:app-received-flow"
+  },
+  {
+   "@id": "urn:ujg:booklice:app-t17",
+   "@type": "Transition",
+   "label": "“Community's bookmarks”: from now on that folder is the current one, for new bookmarks too",
+   "from": "urn:ujg:booklice:app-home-in",
+   "to": "urn:ujg:booklice:app-received-flow"
+  },
+  {
+   "@id": "urn:ujg:booklice:app-t18",
+   "@type": "Transition",
+   "label": "“Booklice” (signed out)",
+   "from": "urn:ujg:booklice:app-received-flow",
+   "to": "urn:ujg:booklice:app-home",
+   "tags": [
+    "back"
+   ]
+  },
+  {
+   "@id": "urn:ujg:booklice:app-t19",
+   "@type": "Transition",
+   "label": "“Booklice”, or signed in: one's own bookmarks",
+   "from": "urn:ujg:booklice:app-received-flow",
+   "to": "urn:ujg:booklice:app-home-in",
+   "tags": [
+    "back"
+   ]
+  },
+  {
+   "@id": "urn:ujg:booklice:app-t20",
+   "@type": "Transition",
+   "label": "“A propos”",
+   "from": "urn:ujg:booklice:app-home",
+   "to": "urn:ujg:booklice:app-about"
+  },
+  {
+   "@id": "urn:ujg:booklice:app-t21",
+   "@type": "Transition",
+   "label": "“A propos”",
+   "from": "urn:ujg:booklice:app-home-in",
+   "to": "urn:ujg:booklice:app-about"
+  },
+  {
+   "@id": "urn:ujg:booklice:app-t22",
+   "@type": "Transition",
+   "label": "“Booklice” (signed out)",
+   "from": "urn:ujg:booklice:app-about",
+   "to": "urn:ujg:booklice:app-home",
+   "tags": [
+    "back"
+   ]
+  },
+  {
+   "@id": "urn:ujg:booklice:app-t23",
+   "@type": "Transition",
+   "label": "“Booklice” (signed in): the bookmarks are gone from the page until the next one is saved",
+   "from": "urn:ujg:booklice:app-about",
+   "to": "urn:ujg:booklice:app-home-in",
+   "tags": [
+    "back"
+   ]
+  },
+  {
+   "@id": "urn:ujg:booklice:app-t24",
+   "@type": "Transition",
+   "label": "“Logout”",
+   "from": "urn:ujg:booklice:app-home-in",
+   "to": "urn:ujg:booklice:app-home"
+  },
+  {
+   "@id": "urn:ujg:booklice:app-t25",
+   "@type": "Transition",
+   "label": "Close the page",
+   "from": "urn:ujg:booklice:app-home-in",
+   "to": "urn:ujg:booklice:app-closed-exit"
+  },
+  {
+   "@id": "urn:ujg:booklice:app-journey",
+   "@type": "Journey",
+   "label": "Booklice (start and main page)",
+   "defaultEntryRef": "urn:ujg:booklice:app-open-entry",
+   "entryRefs": [
+    "urn:ujg:booklice:app-open-entry",
+    "urn:ujg:booklice:app-share-target-entry",
+    "urn:ujg:booklice:app-link-entry"
+   ],
+   "stateRefs": [
+    "urn:ujg:booklice:app-starting",
+    "urn:ujg:booklice:app-home",
+    "urn:ujg:booklice:app-home-in",
+    "urn:ujg:booklice:app-return-error",
+    "urn:ujg:booklice:app-about",
+    "urn:ujg:booklice:app-signin-flow",
+    "urn:ujg:booklice:app-add-flow",
+    "urn:ujg:booklice:app-list-flow",
+    "urn:ujg:booklice:app-sharing-flow",
+    "urn:ujg:booklice:app-received-flow"
+   ],
+   "transitionRefs": [
+    "urn:ujg:booklice:app-t1",
+    "urn:ujg:booklice:app-t2",
+    "urn:ujg:booklice:app-t3",
+    "urn:ujg:booklice:app-t4",
+    "urn:ujg:booklice:app-t5",
+    "urn:ujg:booklice:app-t6",
+    "urn:ujg:booklice:app-t7",
+    "urn:ujg:booklice:app-t8",
+    "urn:ujg:booklice:app-t9",
+    "urn:ujg:booklice:app-t10",
+    "urn:ujg:booklice:app-t11",
+    "urn:ujg:booklice:app-t12",
+    "urn:ujg:booklice:app-t13",
+    "urn:ujg:booklice:app-t14",
+    "urn:ujg:booklice:app-t15",
+    "urn:ujg:booklice:app-t16",
+    "urn:ujg:booklice:app-t17",
+    "urn:ujg:booklice:app-t18",
+    "urn:ujg:booklice:app-t19",
+    "urn:ujg:booklice:app-t20",
+    "urn:ujg:booklice:app-t21",
+    "urn:ujg:booklice:app-t22",
+    "urn:ujg:booklice:app-t23",
+    "urn:ujg:booklice:app-t24",
+    "urn:ujg:booklice:app-t25"
+   ],
+   "exitRefs": [
+    "urn:ujg:booklice:app-closed-exit"
+   ]
+  },
+  {
+   "@id": "urn:ujg:booklice:signin-list-entry",
+   "@type": "JourneyEntry",
+   "label": "Provider list",
+   "stateRef": "urn:ujg:booklice:signin-list"
+  },
+  {
+   "@id": "urn:ujg:booklice:signin-list",
+   "@type": "State",
+   "label": "List “Login / Connexion”: Broker Pod Inrupt, Inrupt.net, dev.inrupt.net, SolidCommunity.net, Solidweb.org, Trinpod.us, “Autre / Other”; checkbox “restore session” (ticked; it has no effect)"
+  },
+  {
+   "@id": "urn:ujg:booklice:signin-other",
+   "@type": "State",
+   "label": "Field “Entrez l'url de votre fournissuer de POD”: any provider address, not a WebID; the button “Login / connexion” does nothing by itself, leaving the field starts the sign-in"
+  },
+  {
+   "@id": "urn:ujg:booklice:signin-invalid",
+   "@type": "State",
+   "label": "The address doesn't start with http: “L'url de ton fournisseur devrait commencer par `http`”",
+   "tags": [
+    "error"
+   ]
+  },
+  {
+   "@id": "urn:ujg:booklice:signin-provider",
+   "@type": "CompositeState",
+   "label": "Login and consent at the pod provider",
+   "subjourneyRefs": [
+    "urn:ujg:booklice:provider-journey"
+   ]
+  },
+  {
+   "@id": "urn:ujg:booklice:signin-reading",
+   "@type": "State",
+   "label": "The app reads the profile (name, contacts, picture, storage address) and the folder public/bookmarks/"
+  },
+  {
+   "@id": "urn:ujg:booklice:signin-empty",
+   "@type": "State",
+   "label": "First time: the folder public/bookmarks/ doesn't exist yet. Nothing is said; the page is just empty"
+  },
+  {
+   "@id": "urn:ujg:booklice:signin-in-exit",
+   "@type": "JourneyExit",
+   "label": "Signed in"
+  },
+  {
+   "@id": "urn:ujg:booklice:signin-out-exit",
+   "@type": "JourneyExit",
+   "label": "Not signed in"
+  },
+  {
+   "@id": "urn:ujg:booklice:signin-t1",
+   "@type": "Transition",
+   "label": "Pick a provider: goes there at once",
+   "from": "urn:ujg:booklice:signin-list",
+   "to": "urn:ujg:booklice:signin-provider",
+   "tags": [
+    "primary"
+   ]
+  },
+  {
+   "@id": "urn:ujg:booklice:signin-t2",
+   "@type": "Transition",
+   "label": "“Autre / Other”",
+   "from": "urn:ujg:booklice:signin-list",
+   "to": "urn:ujg:booklice:signin-other"
+  },
+  {
+   "@id": "urn:ujg:booklice:signin-t3",
+   "@type": "Transition",
+   "label": "Type an address without http",
+   "from": "urn:ujg:booklice:signin-other",
+   "to": "urn:ujg:booklice:signin-invalid",
+   "tags": [
+    "error"
+   ]
+  },
+  {
+   "@id": "urn:ujg:booklice:signin-t4",
+   "@type": "Transition",
+   "label": "Correct it",
+   "from": "urn:ujg:booklice:signin-invalid",
+   "to": "urn:ujg:booklice:signin-other",
+   "tags": [
+    "back"
+   ]
+  },
+  {
+   "@id": "urn:ujg:booklice:signin-t5",
+   "@type": "Transition",
+   "label": "Type the address and leave the field",
+   "from": "urn:ujg:booklice:signin-other",
+   "to": "urn:ujg:booklice:signin-provider",
+   "tags": [
+    "primary"
+   ]
+  },
+  {
+   "@id": "urn:ujg:booklice:signin-t6",
+   "@type": "Transition",
+   "label": "Pick another entry",
+   "from": "urn:ujg:booklice:signin-other",
+   "to": "urn:ujg:booklice:signin-list",
+   "tags": [
+    "back"
+   ]
+  },
+  {
+   "@id": "urn:ujg:booklice:signin-t7",
+   "@type": "Transition",
+   "label": "Pick nothing",
+   "from": "urn:ujg:booklice:signin-list",
+   "to": "urn:ujg:booklice:signin-out-exit",
+   "tags": [
+    "cancel"
+   ]
+  },
+  {
+   "@id": "urn:ujg:booklice:signin-t8",
+   "@type": "Transition",
+   "label": "Provider can't be reached: alert “$login …”",
+   "from": "urn:ujg:booklice:signin-list",
+   "to": "urn:ujg:booklice:signin-out-exit",
+   "tags": [
+    "error"
+   ]
+  },
+  {
+   "@id": "urn:ujg:booklice:signin-t9",
+   "@type": "Transition",
+   "label": "Allowed: back in the app",
+   "from": "urn:ujg:booklice:signin-provider",
+   "to": "urn:ujg:booklice:signin-reading",
+   "tags": [
+    "primary"
+   ]
+  },
+  {
+   "@id": "urn:ujg:booklice:signin-t10",
+   "@type": "Transition",
+   "label": "Not allowed",
+   "from": "urn:ujg:booklice:signin-provider",
+   "to": "urn:ujg:booklice:signin-out-exit",
+   "tags": [
+    "cancel"
+   ]
+  },
+  {
+   "@id": "urn:ujg:booklice:signin-t11",
+   "@type": "Transition",
+   "label": "Bookmarks appear",
+   "from": "urn:ujg:booklice:signin-reading",
+   "to": "urn:ujg:booklice:signin-in-exit",
+   "tags": [
+    "primary",
+    "outcome"
+   ]
+  },
+  {
+   "@id": "urn:ujg:booklice:signin-t12",
+   "@type": "Transition",
+   "label": "No bookmarks folder yet",
+   "from": "urn:ujg:booklice:signin-reading",
+   "to": "urn:ujg:booklice:signin-empty"
+  },
+  {
+   "@id": "urn:ujg:booklice:signin-t13",
+   "@type": "Transition",
+   "label": "Go on; the folder is made with the first bookmark",
+   "from": "urn:ujg:booklice:signin-empty",
+   "to": "urn:ujg:booklice:signin-in-exit"
+  },
+  {
+   "@id": "urn:ujg:booklice:signin-journey",
+   "@type": "Journey",
+   "label": "Sign in",
+   "defaultEntryRef": "urn:ujg:booklice:signin-list-entry",
+   "entryRefs": [
+    "urn:ujg:booklice:signin-list-entry"
+   ],
+   "stateRefs": [
+    "urn:ujg:booklice:signin-list",
+    "urn:ujg:booklice:signin-other",
+    "urn:ujg:booklice:signin-invalid",
+    "urn:ujg:booklice:signin-provider",
+    "urn:ujg:booklice:signin-reading",
+    "urn:ujg:booklice:signin-empty"
+   ],
+   "transitionRefs": [
+    "urn:ujg:booklice:signin-t1",
+    "urn:ujg:booklice:signin-t2",
+    "urn:ujg:booklice:signin-t3",
+    "urn:ujg:booklice:signin-t4",
+    "urn:ujg:booklice:signin-t5",
+    "urn:ujg:booklice:signin-t6",
+    "urn:ujg:booklice:signin-t7",
+    "urn:ujg:booklice:signin-t8",
+    "urn:ujg:booklice:signin-t9",
+    "urn:ujg:booklice:signin-t10",
+    "urn:ujg:booklice:signin-t11",
+    "urn:ujg:booklice:signin-t12",
+    "urn:ujg:booklice:signin-t13"
+   ],
+   "exitRefs": [
+    "urn:ujg:booklice:signin-in-exit",
+    "urn:ujg:booklice:signin-out-exit"
+   ]
+  },
+  {
+   "@id": "urn:ujg:booklice:provider-arrive-entry",
+   "@type": "JourneyEntry",
+   "label": "Arrive from Booklice",
+   "stateRef": "urn:ujg:booklice:provider-login"
+  },
+  {
+   "@id": "urn:ujg:booklice:provider-login",
+   "@type": "State",
+   "label": "The provider's own login page"
+  },
+  {
+   "@id": "urn:ujg:booklice:provider-consent",
+   "@type": "State",
+   "label": "The provider asks whether “Booklice” may use the account"
+  },
+  {
+   "@id": "urn:ujg:booklice:provider-ok-exit",
+   "@type": "JourneyExit",
+   "label": "Allowed"
+  },
+  {
+   "@id": "urn:ujg:booklice:provider-no-exit",
+   "@type": "JourneyExit",
+   "label": "Not allowed"
+  },
+  {
+   "@id": "urn:ujg:booklice:provider-t1",
+   "@type": "Transition",
+   "label": "Log in",
+   "from": "urn:ujg:booklice:provider-login",
+   "to": "urn:ujg:booklice:provider-consent",
+   "tags": [
+    "primary"
+   ]
+  },
+  {
+   "@id": "urn:ujg:booklice:provider-t2",
+   "@type": "Transition",
+   "label": "Go back",
+   "from": "urn:ujg:booklice:provider-login",
+   "to": "urn:ujg:booklice:provider-no-exit",
+   "tags": [
+    "cancel"
+   ]
+  },
+  {
+   "@id": "urn:ujg:booklice:provider-t3",
+   "@type": "Transition",
+   "label": "Allow",
+   "from": "urn:ujg:booklice:provider-consent",
+   "to": "urn:ujg:booklice:provider-ok-exit",
+   "tags": [
+    "primary"
+   ]
+  },
+  {
+   "@id": "urn:ujg:booklice:provider-t4",
+   "@type": "Transition",
+   "label": "Refuse",
+   "from": "urn:ujg:booklice:provider-consent",
+   "to": "urn:ujg:booklice:provider-no-exit",
+   "tags": [
+    "cancel"
+   ]
+  },
+  {
+   "@id": "urn:ujg:booklice:provider-journey",
+   "@type": "Journey",
+   "label": "Login at the pod provider",
+   "defaultEntryRef": "urn:ujg:booklice:provider-arrive-entry",
+   "entryRefs": [
+    "urn:ujg:booklice:provider-arrive-entry"
+   ],
+   "stateRefs": [
+    "urn:ujg:booklice:provider-login",
+    "urn:ujg:booklice:provider-consent"
+   ],
+   "transitionRefs": [
+    "urn:ujg:booklice:provider-t1",
+    "urn:ujg:booklice:provider-t2",
+    "urn:ujg:booklice:provider-t3",
+    "urn:ujg:booklice:provider-t4"
+   ],
+   "exitRefs": [
+    "urn:ujg:booklice:provider-ok-exit",
+    "urn:ujg:booklice:provider-no-exit"
+   ]
+  },
+  {
+   "@id": "urn:ujg:booklice:add-open-entry",
+   "@type": "JourneyEntry",
+   "label": "Tap “Créer une note”",
+   "stateRef": "urn:ujg:booklice:add-form"
+  },
+  {
+   "@id": "urn:ujg:booklice:add-prefilled-entry",
+   "@type": "JourneyEntry",
+   "label": "Page shared from a phone, or address with title, text and url",
+   "stateRef": "urn:ujg:booklice:add-prefilled"
+  },
+  {
+   "@id": "urn:ujg:booklice:add-form",
+   "@type": "State",
+   "label": "Form: “Titre”, “Note”, “Url”, tags, “Enregistrer”, “Annuler”, and “Partager sur Booklice Pod”, which is ticked when the page is opened"
+  },
+  {
+   "@id": "urn:ujg:booklice:add-prefilled",
+   "@type": "State",
+   "label": "The form, filled in from the shared page; a text that is an address moves to “Url”. The tag field is squashed to a line"
+  },
+  {
+   "@id": "urn:ujg:booklice:add-tags",
+   "@type": "State",
+   "label": "Suggestions from Wikidata for the tag being typed (what is typed is sent to wikidata.org)"
+  },
+  {
+   "@id": "urn:ujg:booklice:add-notin",
+   "@type": "State",
+   "label": "Not saved: alert “Tu devrais te connecter en selectionnant un fournisseur de PODs, pour enregistrer un Booklice sur ton Pod”; afterwards the form is still filled in"
+  },
+  {
+   "@id": "urn:ujg:booklice:add-shared",
+   "@type": "State",
+   "label": "Saved in the own pod, but the public community pod didn't take its copy: the form closes, the list isn't refreshed and nothing is said",
+   "tags": [
+    "error"
+   ]
+  },
+  {
+   "@id": "urn:ujg:booklice:add-saved-exit",
+   "@type": "JourneyExit",
+   "label": "Saved; the list is shown again"
+  },
+  {
+   "@id": "urn:ujg:booklice:add-cancelled-exit",
+   "@type": "JourneyExit",
+   "label": "Not saved"
+  },
+  {
+   "@id": "urn:ujg:booklice:add-t1",
+   "@type": "Transition",
+   "label": "Type a tag",
+   "from": "urn:ujg:booklice:add-form",
+   "to": "urn:ujg:booklice:add-tags"
+  },
+  {
+   "@id": "urn:ujg:booklice:add-t2",
+   "@type": "Transition",
+   "label": "Pick a suggestion (the tag links to Wikidata), or press Enter for a tag of one's own",
+   "from": "urn:ujg:booklice:add-tags",
+   "to": "urn:ujg:booklice:add-form"
+  },
+  {
+   "@id": "urn:ujg:booklice:add-t3",
+   "@type": "Transition",
+   "label": "“Annuler”",
+   "from": "urn:ujg:booklice:add-form",
+   "to": "urn:ujg:booklice:add-cancelled-exit",
+   "tags": [
+    "cancel"
+   ]
+  },
+  {
+   "@id": "urn:ujg:booklice:add-t4",
+   "@type": "Transition",
+   "label": "Check and complete it",
+   "from": "urn:ujg:booklice:add-prefilled",
+   "to": "urn:ujg:booklice:add-form",
+   "tags": [
+    "primary"
+   ]
+  },
+  {
+   "@id": "urn:ujg:booklice:add-t5",
+   "@type": "Transition",
+   "label": "“Enregistrer” while signed out",
+   "from": "urn:ujg:booklice:add-form",
+   "to": "urn:ujg:booklice:add-notin",
+   "tags": [
+    "error"
+   ]
+  },
+  {
+   "@id": "urn:ujg:booklice:add-t6",
+   "@type": "Transition",
+   "label": "Choose a provider; whether the form is still filled after signing in was not tested",
+   "from": "urn:ujg:booklice:add-notin",
+   "to": "urn:ujg:booklice:add-cancelled-exit",
+   "tags": [
+    "back"
+   ]
+  },
+  {
+   "@id": "urn:ujg:booklice:add-t7",
+   "@type": "Transition",
+   "label": "“Enregistrer” with “Partager sur Booklice Pod” ticked (the default): a file in public/bookmarks/, and a public copy with the person's WebID in https://booklice.solidweb.org/public/bookmarks/ (the copy was blocked in the test)",
+   "from": "urn:ujg:booklice:add-form",
+   "to": "urn:ujg:booklice:add-saved-exit",
+   "tags": [
+    "outcome",
+    "pod-write"
+   ]
+  },
+  {
+   "@id": "urn:ujg:booklice:add-t8",
+   "@type": "Transition",
+   "label": "“Enregistrer” after unticking it: only the file in public/bookmarks/ of the own pod",
+   "from": "urn:ujg:booklice:add-form",
+   "to": "urn:ujg:booklice:add-saved-exit",
+   "tags": [
+    "primary",
+    "outcome",
+    "pod-write"
+   ]
+  },
+  {
+   "@id": "urn:ujg:booklice:add-t9",
+   "@type": "Transition",
+   "label": "“Enregistrer” with it ticked while the community pod can't be reached or refuses",
+   "from": "urn:ujg:booklice:add-form",
+   "to": "urn:ujg:booklice:add-shared",
+   "tags": [
+    "error",
+    "pod-write"
+   ]
+  },
+  {
+   "@id": "urn:ujg:booklice:add-t10",
+   "@type": "Transition",
+   "label": "The bookmark appears after the next change",
+   "from": "urn:ujg:booklice:add-shared",
+   "to": "urn:ujg:booklice:add-saved-exit"
+  },
+  {
+   "@id": "urn:ujg:booklice:add-journey",
+   "@type": "Journey",
+   "label": "Add a bookmark",
+   "defaultEntryRef": "urn:ujg:booklice:add-open-entry",
+   "entryRefs": [
+    "urn:ujg:booklice:add-open-entry",
+    "urn:ujg:booklice:add-prefilled-entry"
+   ],
+   "stateRefs": [
+    "urn:ujg:booklice:add-form",
+    "urn:ujg:booklice:add-prefilled",
+    "urn:ujg:booklice:add-tags",
+    "urn:ujg:booklice:add-notin",
+    "urn:ujg:booklice:add-shared"
+   ],
+   "transitionRefs": [
+    "urn:ujg:booklice:add-t1",
+    "urn:ujg:booklice:add-t2",
+    "urn:ujg:booklice:add-t3",
+    "urn:ujg:booklice:add-t4",
+    "urn:ujg:booklice:add-t5",
+    "urn:ujg:booklice:add-t6",
+    "urn:ujg:booklice:add-t7",
+    "urn:ujg:booklice:add-t8",
+    "urn:ujg:booklice:add-t9",
+    "urn:ujg:booklice:add-t10"
+   ],
+   "exitRefs": [
+    "urn:ujg:booklice:add-saved-exit",
+    "urn:ujg:booklice:add-cancelled-exit"
+   ]
+  },
+  {
+   "@id": "urn:ujg:booklice:list-open-entry",
+   "@type": "JourneyEntry",
+   "label": "Bookmark cards",
+   "stateRef": "urn:ujg:booklice:list-cards"
+  },
+  {
+   "@id": "urn:ujg:booklice:list-cards",
+   "@type": "State",
+   "label": "Cards: title, address, tags. “Options d'affichage”: “Tags”, “Description”, “Image”"
+  },
+  {
+   "@id": "urn:ujg:booklice:list-hover",
+   "@type": "State",
+   "label": "Pointing at a title shows the text, a preview picture, and buttons for changing and deleting. The address of the page is sent to image.thum.io for the picture"
+  },
+  {
+   "@id": "urn:ujg:booklice:list-open",
+   "@type": "State",
+   "label": "Card tapped: the buttons stay; when the pointer only touches the title they vanish on the way to them"
+  },
+  {
+   "@id": "urn:ujg:booklice:list-options",
+   "@type": "State",
+   "label": "All cards with description"
+  },
+  {
+   "@id": "urn:ujg:booklice:list-images",
+   "@type": "State",
+   "label": "All cards with preview pictures: the addresses of all bookmarks go to image.thum.io"
+  },
+  {
+   "@id": "urn:ujg:booklice:list-filter",
+   "@type": "State",
+   "label": "Only cards with the chosen tags; “Filters :” with one button per tag and “remove all filters”"
+  },
+  {
+   "@id": "urn:ujg:booklice:list-network",
+   "@type": "State",
+   "label": "“ToogleNetwork”: bookmarks, addresses and Wikidata tags as a network, with a “Filter” field"
+  },
+  {
+   "@id": "urn:ujg:booklice:list-edit",
+   "@type": "State",
+   "label": "The form, filled with the bookmark"
+  },
+  {
+   "@id": "urn:ujg:booklice:list-confirm",
+   "@type": "State",
+   "label": "“Es-tu certain.e de vouloir supprimer ce booklice ? Tu ne pourras pas revenir en arrière !”"
+  },
+  {
+   "@id": "urn:ujg:booklice:list-done-exit",
+   "@type": "JourneyExit",
+   "label": "Done"
+  },
+  {
+   "@id": "urn:ujg:booklice:list-t1",
+   "@type": "Transition",
+   "label": "Point at a title",
+   "from": "urn:ujg:booklice:list-cards",
+   "to": "urn:ujg:booklice:list-hover"
+  },
+  {
+   "@id": "urn:ujg:booklice:list-t2",
+   "@type": "Transition",
+   "label": "Move away",
+   "from": "urn:ujg:booklice:list-hover",
+   "to": "urn:ujg:booklice:list-cards",
+   "tags": [
+    "back"
+   ]
+  },
+  {
+   "@id": "urn:ujg:booklice:list-t3",
+   "@type": "Transition",
+   "label": "Tap a card",
+   "from": "urn:ujg:booklice:list-cards",
+   "to": "urn:ujg:booklice:list-open",
+   "tags": [
+    "primary"
+   ]
+  },
+  {
+   "@id": "urn:ujg:booklice:list-t4",
+   "@type": "Transition",
+   "label": "Move over the title and away",
+   "from": "urn:ujg:booklice:list-open",
+   "to": "urn:ujg:booklice:list-cards",
+   "tags": [
+    "back"
+   ]
+  },
+  {
+   "@id": "urn:ujg:booklice:list-t5",
+   "@type": "Transition",
+   "label": "Tap the address: the page opens in a new tab",
+   "from": "urn:ujg:booklice:list-cards",
+   "to": "urn:ujg:booklice:list-cards",
+   "tags": [
+    "outcome"
+   ]
+  },
+  {
+   "@id": "urn:ujg:booklice:list-t6",
+   "@type": "Transition",
+   "label": "“Description”",
+   "from": "urn:ujg:booklice:list-cards",
+   "to": "urn:ujg:booklice:list-options"
+  },
+  {
+   "@id": "urn:ujg:booklice:list-t7",
+   "@type": "Transition",
+   "label": "Untick it",
+   "from": "urn:ujg:booklice:list-options",
+   "to": "urn:ujg:booklice:list-cards",
+   "tags": [
+    "back"
+   ]
+  },
+  {
+   "@id": "urn:ujg:booklice:list-t8",
+   "@type": "Transition",
+   "label": "“Image”",
+   "from": "urn:ujg:booklice:list-cards",
+   "to": "urn:ujg:booklice:list-images"
+  },
+  {
+   "@id": "urn:ujg:booklice:list-t9",
+   "@type": "Transition",
+   "label": "Untick it",
+   "from": "urn:ujg:booklice:list-images",
+   "to": "urn:ujg:booklice:list-cards",
+   "tags": [
+    "back"
+   ]
+  },
+  {
+   "@id": "urn:ujg:booklice:list-t10",
+   "@type": "Transition",
+   "label": "Tap a tag; several tags show cards with any of them",
+   "from": "urn:ujg:booklice:list-cards",
+   "to": "urn:ujg:booklice:list-filter"
+  },
+  {
+   "@id": "urn:ujg:booklice:list-t11",
+   "@type": "Transition",
+   "label": "“remove all filters”",
+   "from": "urn:ujg:booklice:list-filter",
+   "to": "urn:ujg:booklice:list-cards",
+   "tags": [
+    "back"
+   ]
+  },
+  {
+   "@id": "urn:ujg:booklice:list-t12",
+   "@type": "Transition",
+   "label": "“ToogleNetwork”",
+   "from": "urn:ujg:booklice:list-cards",
+   "to": "urn:ujg:booklice:list-network"
+  },
+  {
+   "@id": "urn:ujg:booklice:list-t13",
+   "@type": "Transition",
+   "label": "Type in “Filter”; tap a node to open its address",
+   "from": "urn:ujg:booklice:list-network",
+   "to": "urn:ujg:booklice:list-network"
+  },
+  {
+   "@id": "urn:ujg:booklice:list-t14",
+   "@type": "Transition",
+   "label": "“ToogleNetwork” again",
+   "from": "urn:ujg:booklice:list-network",
+   "to": "urn:ujg:booklice:list-cards",
+   "tags": [
+    "back"
+   ]
+  },
+  {
+   "@id": "urn:ujg:booklice:list-t15",
+   "@type": "Transition",
+   "label": "Pen",
+   "from": "urn:ujg:booklice:list-open",
+   "to": "urn:ujg:booklice:list-edit",
+   "tags": [
+    "primary"
+   ]
+  },
+  {
+   "@id": "urn:ujg:booklice:list-t16",
+   "@type": "Transition",
+   "label": "“Enregistrer”: changed in the pod; also copied to the community pod if “Partager sur Booklice Pod” is ticked",
+   "from": "urn:ujg:booklice:list-edit",
+   "to": "urn:ujg:booklice:list-cards",
+   "tags": [
+    "outcome",
+    "pod-write"
+   ]
+  },
+  {
+   "@id": "urn:ujg:booklice:list-t17",
+   "@type": "Transition",
+   "label": "“Annuler”",
+   "from": "urn:ujg:booklice:list-edit",
+   "to": "urn:ujg:booklice:list-cards",
+   "tags": [
+    "cancel"
+   ]
+  },
+  {
+   "@id": "urn:ujg:booklice:list-t18",
+   "@type": "Transition",
+   "label": "Bin",
+   "from": "urn:ujg:booklice:list-open",
+   "to": "urn:ujg:booklice:list-confirm"
+  },
+  {
+   "@id": "urn:ujg:booklice:list-t19",
+   "@type": "Transition",
+   "label": "OK: the file is deleted from the pod; a copy in the community pod stays",
+   "from": "urn:ujg:booklice:list-confirm",
+   "to": "urn:ujg:booklice:list-cards",
+   "tags": [
+    "outcome",
+    "delete",
+    "pod-write"
+   ]
+  },
+  {
+   "@id": "urn:ujg:booklice:list-t20",
+   "@type": "Transition",
+   "label": "Cancel",
+   "from": "urn:ujg:booklice:list-confirm",
+   "to": "urn:ujg:booklice:list-open",
+   "tags": [
+    "cancel"
+   ]
+  },
+  {
+   "@id": "urn:ujg:booklice:list-t21",
+   "@type": "Transition",
+   "label": "The pod refuses: alert “$remove …”",
+   "from": "urn:ujg:booklice:list-confirm",
+   "to": "urn:ujg:booklice:list-open",
+   "tags": [
+    "error"
+   ]
+  },
+  {
+   "@id": "urn:ujg:booklice:list-t22",
+   "@type": "Transition",
+   "label": "Finished",
+   "from": "urn:ujg:booklice:list-cards",
+   "to": "urn:ujg:booklice:list-done-exit",
+   "tags": [
+    "back"
+   ]
+  },
+  {
+   "@id": "urn:ujg:booklice:list-journey",
+   "@type": "Journey",
+   "label": "Look through, change and delete bookmarks",
+   "defaultEntryRef": "urn:ujg:booklice:list-open-entry",
+   "entryRefs": [
+    "urn:ujg:booklice:list-open-entry"
+   ],
+   "stateRefs": [
+    "urn:ujg:booklice:list-cards",
+    "urn:ujg:booklice:list-hover",
+    "urn:ujg:booklice:list-open",
+    "urn:ujg:booklice:list-options",
+    "urn:ujg:booklice:list-images",
+    "urn:ujg:booklice:list-filter",
+    "urn:ujg:booklice:list-network",
+    "urn:ujg:booklice:list-edit",
+    "urn:ujg:booklice:list-confirm"
+   ],
+   "transitionRefs": [
+    "urn:ujg:booklice:list-t1",
+    "urn:ujg:booklice:list-t2",
+    "urn:ujg:booklice:list-t3",
+    "urn:ujg:booklice:list-t4",
+    "urn:ujg:booklice:list-t5",
+    "urn:ujg:booklice:list-t6",
+    "urn:ujg:booklice:list-t7",
+    "urn:ujg:booklice:list-t8",
+    "urn:ujg:booklice:list-t9",
+    "urn:ujg:booklice:list-t10",
+    "urn:ujg:booklice:list-t11",
+    "urn:ujg:booklice:list-t12",
+    "urn:ujg:booklice:list-t13",
+    "urn:ujg:booklice:list-t14",
+    "urn:ujg:booklice:list-t15",
+    "urn:ujg:booklice:list-t16",
+    "urn:ujg:booklice:list-t17",
+    "urn:ujg:booklice:list-t18",
+    "urn:ujg:booklice:list-t19",
+    "urn:ujg:booklice:list-t20",
+    "urn:ujg:booklice:list-t21",
+    "urn:ujg:booklice:list-t22"
+   ],
+   "exitRefs": [
+    "urn:ujg:booklice:list-done-exit"
+   ]
+  },
+  {
+   "@id": "urn:ujg:booklice:sharing-open-entry",
+   "@type": "JourneyEntry",
+   "label": "Sharing link on the main page",
+   "stateRef": "urn:ujg:booklice:sharing-link"
+  },
+  {
+   "@id": "urn:ujg:booklice:sharing-link",
+   "@type": "State",
+   "label": "“Pour partager tes booklices :” with …/booklice?source= and the address of public/bookmarks/. Always the whole folder; Booklice sets no permissions, so whether others can read it depends on what the pod allows for public/"
+  },
+  {
+   "@id": "urn:ujg:booklice:sharing-sent-exit",
+   "@type": "JourneyExit",
+   "label": "Link passed on"
+  },
+  {
+   "@id": "urn:ujg:booklice:sharing-back-exit",
+   "@type": "JourneyExit",
+   "label": "Not shared"
+  },
+  {
+   "@id": "urn:ujg:booklice:sharing-t1",
+   "@type": "Transition",
+   "label": "Copy the link by hand and send it",
+   "from": "urn:ujg:booklice:sharing-link",
+   "to": "urn:ujg:booklice:sharing-sent-exit",
+   "tags": [
+    "primary",
+    "outcome"
+   ]
+  },
+  {
+   "@id": "urn:ujg:booklice:sharing-t2",
+   "@type": "Transition",
+   "label": "Share button: the device's share menu, only in browsers that have one; it passes on the address of the current page, not the sharing link",
+   "from": "urn:ujg:booklice:sharing-link",
+   "to": "urn:ujg:booklice:sharing-sent-exit"
+  },
+  {
+   "@id": "urn:ujg:booklice:sharing-t3",
+   "@type": "Transition",
+   "label": "Leave it",
+   "from": "urn:ujg:booklice:sharing-link",
+   "to": "urn:ujg:booklice:sharing-back-exit",
+   "tags": [
+    "cancel"
+   ]
+  },
+  {
+   "@id": "urn:ujg:booklice:sharing-journey",
+   "@type": "Journey",
+   "label": "Share the bookmarks",
+   "defaultEntryRef": "urn:ujg:booklice:sharing-open-entry",
+   "entryRefs": [
+    "urn:ujg:booklice:sharing-open-entry"
+   ],
+   "stateRefs": [
+    "urn:ujg:booklice:sharing-link"
+   ],
+   "transitionRefs": [
+    "urn:ujg:booklice:sharing-t1",
+    "urn:ujg:booklice:sharing-t2",
+    "urn:ujg:booklice:sharing-t3"
+   ],
+   "exitRefs": [
+    "urn:ujg:booklice:sharing-sent-exit",
+    "urn:ujg:booklice:sharing-back-exit"
+   ]
+  },
+  {
+   "@id": "urn:ujg:booklice:received-link-entry",
+   "@type": "JourneyEntry",
+   "label": "Open a sharing link",
+   "stateRef": "urn:ujg:booklice:received-loading"
+  },
+  {
+   "@id": "urn:ujg:booklice:received-community-entry",
+   "@type": "JourneyEntry",
+   "label": "“Community's bookmarks”",
+   "stateRef": "urn:ujg:booklice:received-loading"
+  },
+  {
+   "@id": "urn:ujg:booklice:received-loading",
+   "@type": "State",
+   "label": "The folder named after ?source= is read (the community pod was blocked in the test)"
+  },
+  {
+   "@id": "urn:ujg:booklice:received-guest",
+   "@type": "State",
+   "label": "The other person's bookmarks, with the same buttons for changing and deleting as one's own"
+  },
+  {
+   "@id": "urn:ujg:booklice:received-refused",
+   "@type": "State",
+   "label": "Folder not readable or not reachable: the page stays empty and says nothing",
+   "tags": [
+    "error"
+   ]
+  },
+  {
+   "@id": "urn:ujg:booklice:received-own",
+   "@type": "State",
+   "label": "After signing in on this page, one's own folder is the current one. If it has bookmarks, they replace the other person's; if not, the other person's stay on the page although the sharing link already names one's own folder"
+  },
+  {
+   "@id": "urn:ujg:booklice:received-done-exit",
+   "@type": "JourneyExit",
+   "label": "Done"
+  },
+  {
+   "@id": "urn:ujg:booklice:received-t1",
+   "@type": "Transition",
+   "label": "Readable for everybody",
+   "from": "urn:ujg:booklice:received-loading",
+   "to": "urn:ujg:booklice:received-guest",
+   "tags": [
+    "primary",
+    "outcome"
+   ]
+  },
+  {
+   "@id": "urn:ujg:booklice:received-t2",
+   "@type": "Transition",
+   "label": "Refused (private folder, as in a new Community Solid Server pod), or server not reachable",
+   "from": "urn:ujg:booklice:received-loading",
+   "to": "urn:ujg:booklice:received-refused",
+   "tags": [
+    "error"
+   ]
+  },
+  {
+   "@id": "urn:ujg:booklice:received-t3",
+   "@type": "Transition",
+   "label": "Tap an address: opens the page",
+   "from": "urn:ujg:booklice:received-guest",
+   "to": "urn:ujg:booklice:received-guest"
+  },
+  {
+   "@id": "urn:ujg:booklice:received-t4",
+   "@type": "Transition",
+   "label": "Sign in here",
+   "from": "urn:ujg:booklice:received-guest",
+   "to": "urn:ujg:booklice:received-own"
+  },
+  {
+   "@id": "urn:ujg:booklice:received-t5",
+   "@type": "Transition",
+   "label": "Sign in here, e.g. because the folder was opened for this person",
+   "from": "urn:ujg:booklice:received-refused",
+   "to": "urn:ujg:booklice:received-own",
+   "tags": [
+    "error"
+   ]
+  },
+  {
+   "@id": "urn:ujg:booklice:received-t6",
+   "@type": "Transition",
+   "label": "Go on with one's own bookmarks",
+   "from": "urn:ujg:booklice:received-own",
+   "to": "urn:ujg:booklice:received-done-exit"
+  },
+  {
+   "@id": "urn:ujg:booklice:received-t7",
+   "@type": "Transition",
+   "label": "“Booklice”",
+   "from": "urn:ujg:booklice:received-guest",
+   "to": "urn:ujg:booklice:received-done-exit",
+   "tags": [
+    "back"
+   ]
+  },
+  {
+   "@id": "urn:ujg:booklice:received-t8",
+   "@type": "Transition",
+   "label": "“Booklice”",
+   "from": "urn:ujg:booklice:received-refused",
+   "to": "urn:ujg:booklice:received-done-exit",
+   "tags": [
+    "back"
+   ]
+  },
+  {
+   "@id": "urn:ujg:booklice:received-journey",
+   "@type": "Journey",
+   "label": "Bookmarks of somebody else",
+   "defaultEntryRef": "urn:ujg:booklice:received-link-entry",
+   "entryRefs": [
+    "urn:ujg:booklice:received-link-entry",
+    "urn:ujg:booklice:received-community-entry"
+   ],
+   "stateRefs": [
+    "urn:ujg:booklice:received-loading",
+    "urn:ujg:booklice:received-guest",
+    "urn:ujg:booklice:received-refused",
+    "urn:ujg:booklice:received-own"
+   ],
+   "transitionRefs": [
+    "urn:ujg:booklice:received-t1",
+    "urn:ujg:booklice:received-t2",
+    "urn:ujg:booklice:received-t3",
+    "urn:ujg:booklice:received-t4",
+    "urn:ujg:booklice:received-t5",
+    "urn:ujg:booklice:received-t6",
+    "urn:ujg:booklice:received-t7",
+    "urn:ujg:booklice:received-t8"
+   ],
+   "exitRefs": [
+    "urn:ujg:booklice:received-done-exit"
+   ]
+  },
+  {
+   "@id": "urn:ujg:booklice:app-starting-surface",
+   "@type": "Surface",
+   "graphNodeRef": "urn:ujg:booklice:app-starting"
+  },
+  {
+   "@id": "urn:ujg:booklice:app-home-surface",
+   "@type": "Surface",
+   "graphNodeRef": "urn:ujg:booklice:app-home"
+  },
+  {
+   "@id": "urn:ujg:booklice:app-home-in-surface",
+   "@type": "Surface",
+   "graphNodeRef": "urn:ujg:booklice:app-home-in"
+  },
+  {
+   "@id": "urn:ujg:booklice:app-return-error-surface",
+   "@type": "Surface",
+   "graphNodeRef": "urn:ujg:booklice:app-return-error"
+  },
+  {
+   "@id": "urn:ujg:booklice:app-about-surface",
+   "@type": "Surface",
+   "graphNodeRef": "urn:ujg:booklice:app-about"
+  },
+  {
+   "@id": "urn:ujg:booklice:signin-list-surface",
+   "@type": "Surface",
+   "graphNodeRef": "urn:ujg:booklice:signin-list"
+  },
+  {
+   "@id": "urn:ujg:booklice:signin-other-surface",
+   "@type": "Surface",
+   "graphNodeRef": "urn:ujg:booklice:signin-other"
+  },
+  {
+   "@id": "urn:ujg:booklice:signin-invalid-surface",
+   "@type": "Surface",
+   "graphNodeRef": "urn:ujg:booklice:signin-invalid"
+  },
+  {
+   "@id": "urn:ujg:booklice:signin-reading-surface",
+   "@type": "Surface",
+   "graphNodeRef": "urn:ujg:booklice:signin-reading"
+  },
+  {
+   "@id": "urn:ujg:booklice:signin-empty-surface",
+   "@type": "Surface",
+   "graphNodeRef": "urn:ujg:booklice:signin-empty"
+  },
+  {
+   "@id": "urn:ujg:booklice:provider-login-surface",
+   "@type": "Surface",
+   "graphNodeRef": "urn:ujg:booklice:provider-login"
+  },
+  {
+   "@id": "urn:ujg:booklice:provider-consent-surface",
+   "@type": "Surface",
+   "graphNodeRef": "urn:ujg:booklice:provider-consent"
+  },
+  {
+   "@id": "urn:ujg:booklice:add-form-surface",
+   "@type": "Surface",
+   "graphNodeRef": "urn:ujg:booklice:add-form"
+  },
+  {
+   "@id": "urn:ujg:booklice:add-prefilled-surface",
+   "@type": "Surface",
+   "graphNodeRef": "urn:ujg:booklice:add-prefilled"
+  },
+  {
+   "@id": "urn:ujg:booklice:add-tags-surface",
+   "@type": "Surface",
+   "graphNodeRef": "urn:ujg:booklice:add-tags"
+  },
+  {
+   "@id": "urn:ujg:booklice:add-notin-surface",
+   "@type": "Surface",
+   "graphNodeRef": "urn:ujg:booklice:add-notin"
+  },
+  {
+   "@id": "urn:ujg:booklice:add-shared-surface",
+   "@type": "Surface",
+   "graphNodeRef": "urn:ujg:booklice:add-shared"
+  },
+  {
+   "@id": "urn:ujg:booklice:list-cards-surface",
+   "@type": "Surface",
+   "graphNodeRef": "urn:ujg:booklice:list-cards"
+  },
+  {
+   "@id": "urn:ujg:booklice:list-hover-surface",
+   "@type": "Surface",
+   "graphNodeRef": "urn:ujg:booklice:list-hover"
+  },
+  {
+   "@id": "urn:ujg:booklice:list-open-surface",
+   "@type": "Surface",
+   "graphNodeRef": "urn:ujg:booklice:list-open"
+  },
+  {
+   "@id": "urn:ujg:booklice:list-options-surface",
+   "@type": "Surface",
+   "graphNodeRef": "urn:ujg:booklice:list-options"
+  },
+  {
+   "@id": "urn:ujg:booklice:list-images-surface",
+   "@type": "Surface",
+   "graphNodeRef": "urn:ujg:booklice:list-images"
+  },
+  {
+   "@id": "urn:ujg:booklice:list-filter-surface",
+   "@type": "Surface",
+   "graphNodeRef": "urn:ujg:booklice:list-filter"
+  },
+  {
+   "@id": "urn:ujg:booklice:list-network-surface",
+   "@type": "Surface",
+   "graphNodeRef": "urn:ujg:booklice:list-network"
+  },
+  {
+   "@id": "urn:ujg:booklice:list-edit-surface",
+   "@type": "Surface",
+   "graphNodeRef": "urn:ujg:booklice:list-edit"
+  },
+  {
+   "@id": "urn:ujg:booklice:list-confirm-surface",
+   "@type": "Surface",
+   "graphNodeRef": "urn:ujg:booklice:list-confirm"
+  },
+  {
+   "@id": "urn:ujg:booklice:sharing-link-surface",
+   "@type": "Surface",
+   "graphNodeRef": "urn:ujg:booklice:sharing-link"
+  },
+  {
+   "@id": "urn:ujg:booklice:received-loading-surface",
+   "@type": "Surface",
+   "graphNodeRef": "urn:ujg:booklice:received-loading"
+  },
+  {
+   "@id": "urn:ujg:booklice:received-guest-surface",
+   "@type": "Surface",
+   "graphNodeRef": "urn:ujg:booklice:received-guest"
+  },
+  {
+   "@id": "urn:ujg:booklice:received-refused-surface",
+   "@type": "Surface",
+   "graphNodeRef": "urn:ujg:booklice:received-refused"
+  },
+  {
+   "@id": "urn:ujg:booklice:received-own-surface",
+   "@type": "Surface",
+   "graphNodeRef": "urn:ujg:booklice:received-own"
+  }
+ ]
+}

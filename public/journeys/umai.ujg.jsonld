@@ -1,0 +1,2766 @@
+{
+ "@context": [
+  "https://ujg.specs.openuji.org/ed/ns/core.context.jsonld",
+  "https://ujg.specs.openuji.org/ed/ns/graph.context.jsonld",
+  "https://ujg.specs.openuji.org/ed/ns/surface.context.jsonld",
+  "https://solid-app-gallery.mpeters.dev/journeys/ujg-ref-keys.context.jsonld"
+ ],
+ "@id": "urn:ujg:umai",
+ "@type": "UJGDocument",
+ "nodes": [
+  {
+   "@id": "urn:ujg:umai:web",
+   "@type": "Touchpoint",
+   "label": "Umai (web app, umai.noeldemartin.com)",
+   "journeyRefs": [
+    "urn:ujg:umai:app-journey",
+    "urn:ujg:umai:signin-journey",
+    "urn:ujg:umai:write-journey",
+    "urn:ujg:umai:import-journey",
+    "urn:ujg:umai:recipe-journey",
+    "urn:ujg:umai:share-journey",
+    "urn:ujg:umai:kitchen-journey",
+    "urn:ujg:umai:cloud-journey",
+    "urn:ujg:umai:settings-journey",
+    "urn:ujg:umai:viewer-journey"
+   ]
+  },
+  {
+   "@id": "urn:ujg:umai:idp",
+   "@type": "Touchpoint",
+   "label": "Solid identity provider",
+   "journeyRefs": [
+    "urn:ujg:umai:signin-journey",
+    "urn:ujg:umai:provider-journey",
+    "urn:ujg:umai:cloud-journey"
+   ]
+  },
+  {
+   "@id": "urn:ujg:umai:pod",
+   "@type": "Touchpoint",
+   "label": "Solid pod (cookbook folder, type indexes)",
+   "journeyRefs": [
+    "urn:ujg:umai:signin-journey",
+    "urn:ujg:umai:write-journey",
+    "urn:ujg:umai:share-journey",
+    "urn:ujg:umai:cloud-journey",
+    "urn:ujg:umai:viewer-journey"
+   ]
+  },
+  {
+   "@id": "urn:ujg:umai:proxy",
+   "@type": "Touchpoint",
+   "label": "The developer's proxy for reading other websites",
+   "journeyRefs": [
+    "urn:ujg:umai:import-journey"
+   ]
+  },
+  {
+   "@id": "urn:ujg:umai:app-open-entry",
+   "@type": "JourneyEntry",
+   "label": "Open Umai",
+   "stateRef": "urn:ujg:umai:app-loading"
+  },
+  {
+   "@id": "urn:ujg:umai:app-loading",
+   "@type": "State",
+   "label": "Start: recipes are read from this browser; a former sign-in is renewed through the provider"
+  },
+  {
+   "@id": "urn:ujg:umai:app-start",
+   "@type": "State",
+   "label": "“How would you like to begin?”: “Create your first recipe”, “Connect your Solid POD”, “What is Solid?”"
+  },
+  {
+   "@id": "urn:ujg:umai:app-first",
+   "@type": "State",
+   "label": "“Create your first recipe”: “Import from the Web”, “Create from scratch” or “Upload JsonLD file”"
+  },
+  {
+   "@id": "urn:ujg:umai:app-signin-flow",
+   "@type": "CompositeState",
+   "label": "Connect a Solid pod",
+   "subjourneyRefs": [
+    "urn:ujg:umai:signin-journey"
+   ]
+  },
+  {
+   "@id": "urn:ujg:umai:app-home",
+   "@type": "State",
+   "label": "Cookbook with all recipes as cards, “New recipe” and “Filter recipes”; the cloud button says online, syncing or disconnected and counts pending updates"
+  },
+  {
+   "@id": "urn:ujg:umai:app-nothing",
+   "@type": "State",
+   "label": "“You don't have any recipes called …”"
+  },
+  {
+   "@id": "urn:ujg:umai:app-write-flow",
+   "@type": "CompositeState",
+   "label": "Write or change a recipe",
+   "subjourneyRefs": [
+    "urn:ujg:umai:write-journey"
+   ]
+  },
+  {
+   "@id": "urn:ujg:umai:app-import-flow",
+   "@type": "CompositeState",
+   "label": "Import a recipe from the Web",
+   "subjourneyRefs": [
+    "urn:ujg:umai:import-journey"
+   ]
+  },
+  {
+   "@id": "urn:ujg:umai:app-recipe-flow",
+   "@type": "CompositeState",
+   "label": "Read a recipe",
+   "subjourneyRefs": [
+    "urn:ujg:umai:recipe-journey"
+   ]
+  },
+  {
+   "@id": "urn:ujg:umai:app-kitchen-flow",
+   "@type": "CompositeState",
+   "label": "Cook with the kitchen mode",
+   "subjourneyRefs": [
+    "urn:ujg:umai:kitchen-journey"
+   ]
+  },
+  {
+   "@id": "urn:ujg:umai:app-cloud-flow",
+   "@type": "CompositeState",
+   "label": "Cloud: connect, synchronize, log out",
+   "subjourneyRefs": [
+    "urn:ujg:umai:cloud-journey"
+   ]
+  },
+  {
+   "@id": "urn:ujg:umai:app-settings-flow",
+   "@type": "CompositeState",
+   "label": "Settings",
+   "subjourneyRefs": [
+    "urn:ujg:umai:settings-journey"
+   ]
+  },
+  {
+   "@id": "urn:ujg:umai:app-viewer-flow",
+   "@type": "CompositeState",
+   "label": "Look at shared recipes",
+   "subjourneyRefs": [
+    "urn:ujg:umai:viewer-journey"
+   ]
+  },
+  {
+   "@id": "urn:ujg:umai:app-crash",
+   "@type": "State",
+   "label": "“Something went wrong!”: “Try again”, “Try again without reconnecting”, “Logout”, “View error details”"
+  },
+  {
+   "@id": "urn:ujg:umai:app-notfound",
+   "@type": "State",
+   "label": "“404: Not Found” with “go home”; signed out also a link to log in"
+  },
+  {
+   "@id": "urn:ujg:umai:app-t1",
+   "@type": "Transition",
+   "label": "First visit: nothing stored",
+   "from": "urn:ujg:umai:app-loading",
+   "to": "urn:ujg:umai:app-start",
+   "tags": [
+    "primary"
+   ]
+  },
+  {
+   "@id": "urn:ujg:umai:app-t2",
+   "@type": "Transition",
+   "label": "Recipes found in this browser",
+   "from": "urn:ujg:umai:app-loading",
+   "to": "urn:ujg:umai:app-home"
+  },
+  {
+   "@id": "urn:ujg:umai:app-t3",
+   "@type": "Transition",
+   "label": "The start fails",
+   "from": "urn:ujg:umai:app-loading",
+   "to": "urn:ujg:umai:app-crash",
+   "tags": [
+    "error"
+   ]
+  },
+  {
+   "@id": "urn:ujg:umai:app-t4",
+   "@type": "Transition",
+   "label": "Opened a link to a shared recipe (/viewer?url=…)",
+   "from": "urn:ujg:umai:app-loading",
+   "to": "urn:ujg:umai:app-viewer-flow"
+  },
+  {
+   "@id": "urn:ujg:umai:app-t5",
+   "@type": "Transition",
+   "label": "Opened an address that doesn't exist",
+   "from": "urn:ujg:umai:app-loading",
+   "to": "urn:ujg:umai:app-notfound",
+   "tags": [
+    "error"
+   ]
+  },
+  {
+   "@id": "urn:ujg:umai:app-t6",
+   "@type": "Transition",
+   "label": "“Try again” or “Try again without reconnecting”",
+   "from": "urn:ujg:umai:app-crash",
+   "to": "urn:ujg:umai:app-loading"
+  },
+  {
+   "@id": "urn:ujg:umai:app-t7",
+   "@type": "Transition",
+   "label": "“Logout”: the data in this browser is deleted",
+   "from": "urn:ujg:umai:app-crash",
+   "to": "urn:ujg:umai:app-start",
+   "tags": [
+    "delete"
+   ]
+  },
+  {
+   "@id": "urn:ujg:umai:app-t8",
+   "@type": "Transition",
+   "label": "“go home”",
+   "from": "urn:ujg:umai:app-notfound",
+   "to": "urn:ujg:umai:app-home",
+   "tags": [
+    "back"
+   ]
+  },
+  {
+   "@id": "urn:ujg:umai:app-t9",
+   "@type": "Transition",
+   "label": "“logging in” (signed out)",
+   "from": "urn:ujg:umai:app-notfound",
+   "to": "urn:ujg:umai:app-signin-flow"
+  },
+  {
+   "@id": "urn:ujg:umai:app-t10",
+   "@type": "Transition",
+   "label": "“Create your first recipe”: no account needed",
+   "from": "urn:ujg:umai:app-start",
+   "to": "urn:ujg:umai:app-first",
+   "tags": [
+    "primary"
+   ]
+  },
+  {
+   "@id": "urn:ujg:umai:app-t11",
+   "@type": "Transition",
+   "label": "“Connect your Solid POD”",
+   "from": "urn:ujg:umai:app-start",
+   "to": "urn:ujg:umai:app-signin-flow"
+  },
+  {
+   "@id": "urn:ujg:umai:app-t12",
+   "@type": "Transition",
+   "label": "Connected, recipes from the pod loaded",
+   "from": "urn:ujg:umai:app-signin-flow",
+   "to": "urn:ujg:umai:app-home",
+   "tags": [
+    "outcome"
+   ]
+  },
+  {
+   "@id": "urn:ujg:umai:app-t13",
+   "@type": "Transition",
+   "label": "Connected, the cookbook is empty",
+   "from": "urn:ujg:umai:app-signin-flow",
+   "to": "urn:ujg:umai:app-first"
+  },
+  {
+   "@id": "urn:ujg:umai:app-t14",
+   "@type": "Transition",
+   "label": "“Never mind, go back”",
+   "from": "urn:ujg:umai:app-signin-flow",
+   "to": "urn:ujg:umai:app-start",
+   "tags": [
+    "cancel"
+   ]
+  },
+  {
+   "@id": "urn:ujg:umai:app-t15",
+   "@type": "Transition",
+   "label": "“Never mind, go back”",
+   "from": "urn:ujg:umai:app-first",
+   "to": "urn:ujg:umai:app-start",
+   "tags": [
+    "back"
+   ]
+  },
+  {
+   "@id": "urn:ujg:umai:app-t16",
+   "@type": "Transition",
+   "label": "“Import from the Web”",
+   "from": "urn:ujg:umai:app-first",
+   "to": "urn:ujg:umai:app-import-flow"
+  },
+  {
+   "@id": "urn:ujg:umai:app-t17",
+   "@type": "Transition",
+   "label": "“Create from scratch”",
+   "from": "urn:ujg:umai:app-first",
+   "to": "urn:ujg:umai:app-write-flow",
+   "tags": [
+    "primary"
+   ]
+  },
+  {
+   "@id": "urn:ujg:umai:app-t18",
+   "@type": "Transition",
+   "label": "“Upload JsonLD file”",
+   "from": "urn:ujg:umai:app-first",
+   "to": "urn:ujg:umai:app-home"
+  },
+  {
+   "@id": "urn:ujg:umai:app-t19",
+   "@type": "Transition",
+   "label": "Recipe saved",
+   "from": "urn:ujg:umai:app-write-flow",
+   "to": "urn:ujg:umai:app-home",
+   "tags": [
+    "outcome"
+   ]
+  },
+  {
+   "@id": "urn:ujg:umai:app-t20",
+   "@type": "Transition",
+   "label": "“Cancel” (no recipes yet)",
+   "from": "urn:ujg:umai:app-write-flow",
+   "to": "urn:ujg:umai:app-first",
+   "tags": [
+    "cancel"
+   ]
+  },
+  {
+   "@id": "urn:ujg:umai:app-t21",
+   "@type": "Transition",
+   "label": "“New recipe” → “Create from scratch”",
+   "from": "urn:ujg:umai:app-home",
+   "to": "urn:ujg:umai:app-write-flow",
+   "tags": [
+    "primary"
+   ]
+  },
+  {
+   "@id": "urn:ujg:umai:app-t22",
+   "@type": "Transition",
+   "label": "“New recipe” → “Import from the Web”",
+   "from": "urn:ujg:umai:app-home",
+   "to": "urn:ujg:umai:app-import-flow"
+  },
+  {
+   "@id": "urn:ujg:umai:app-t23",
+   "@type": "Transition",
+   "label": "“New recipe” → “Upload JsonLD file”: the new recipe opens",
+   "from": "urn:ujg:umai:app-home",
+   "to": "urn:ujg:umai:app-recipe-flow"
+  },
+  {
+   "@id": "urn:ujg:umai:app-t24",
+   "@type": "Transition",
+   "label": "“Import to my cookbook”: the found recipe opens in the form",
+   "from": "urn:ujg:umai:app-import-flow",
+   "to": "urn:ujg:umai:app-write-flow",
+   "tags": [
+    "outcome"
+   ]
+  },
+  {
+   "@id": "urn:ujg:umai:app-t25",
+   "@type": "Transition",
+   "label": "Closed",
+   "from": "urn:ujg:umai:app-import-flow",
+   "to": "urn:ujg:umai:app-home",
+   "tags": [
+    "cancel"
+   ]
+  },
+  {
+   "@id": "urn:ujg:umai:app-t26",
+   "@type": "Transition",
+   "label": "Type in “Filter recipes” (magnifier): no recipe fits",
+   "from": "urn:ujg:umai:app-home",
+   "to": "urn:ujg:umai:app-nothing"
+  },
+  {
+   "@id": "urn:ujg:umai:app-t27",
+   "@type": "Transition",
+   "label": "Clear the text",
+   "from": "urn:ujg:umai:app-nothing",
+   "to": "urn:ujg:umai:app-home",
+   "tags": [
+    "back"
+   ]
+  },
+  {
+   "@id": "urn:ujg:umai:app-t28",
+   "@type": "Transition",
+   "label": "Click a recipe",
+   "from": "urn:ujg:umai:app-home",
+   "to": "urn:ujg:umai:app-recipe-flow"
+  },
+  {
+   "@id": "urn:ujg:umai:app-t29",
+   "@type": "Transition",
+   "label": "“back to cookbook”, or recipe deleted",
+   "from": "urn:ujg:umai:app-recipe-flow",
+   "to": "urn:ujg:umai:app-home",
+   "tags": [
+    "back"
+   ]
+  },
+  {
+   "@id": "urn:ujg:umai:app-t30",
+   "@type": "Transition",
+   "label": "“Kitchen” (while a dish is being cooked)",
+   "from": "urn:ujg:umai:app-home",
+   "to": "urn:ujg:umai:app-kitchen-flow"
+  },
+  {
+   "@id": "urn:ujg:umai:app-t31",
+   "@type": "Transition",
+   "label": "Kitchen closed",
+   "from": "urn:ujg:umai:app-kitchen-flow",
+   "to": "urn:ujg:umai:app-home",
+   "tags": [
+    "back"
+   ]
+  },
+  {
+   "@id": "urn:ujg:umai:app-t32",
+   "@type": "Transition",
+   "label": "Click the cloud button",
+   "from": "urn:ujg:umai:app-home",
+   "to": "urn:ujg:umai:app-cloud-flow"
+  },
+  {
+   "@id": "urn:ujg:umai:app-t33",
+   "@type": "Transition",
+   "label": "Closed",
+   "from": "urn:ujg:umai:app-cloud-flow",
+   "to": "urn:ujg:umai:app-home",
+   "tags": [
+    "back"
+   ]
+  },
+  {
+   "@id": "urn:ujg:umai:app-t34",
+   "@type": "Transition",
+   "label": "Logged out: nothing left in this browser",
+   "from": "urn:ujg:umai:app-cloud-flow",
+   "to": "urn:ujg:umai:app-start"
+  },
+  {
+   "@id": "urn:ujg:umai:app-t35",
+   "@type": "Transition",
+   "label": "Menu → “Settings”",
+   "from": "urn:ujg:umai:app-home",
+   "to": "urn:ujg:umai:app-settings-flow"
+  },
+  {
+   "@id": "urn:ujg:umai:app-t36",
+   "@type": "Transition",
+   "label": "Closed",
+   "from": "urn:ujg:umai:app-settings-flow",
+   "to": "urn:ujg:umai:app-home",
+   "tags": [
+    "back"
+   ]
+  },
+  {
+   "@id": "urn:ujg:umai:app-t37",
+   "@type": "Transition",
+   "label": "“Save in my cookbook”, or back home",
+   "from": "urn:ujg:umai:app-viewer-flow",
+   "to": "urn:ujg:umai:app-home"
+  },
+  {
+   "@id": "urn:ujg:umai:app-journey",
+   "@type": "Journey",
+   "label": "Umai (start and cookbook)",
+   "defaultEntryRef": "urn:ujg:umai:app-open-entry",
+   "entryRefs": [
+    "urn:ujg:umai:app-open-entry"
+   ],
+   "stateRefs": [
+    "urn:ujg:umai:app-loading",
+    "urn:ujg:umai:app-start",
+    "urn:ujg:umai:app-first",
+    "urn:ujg:umai:app-signin-flow",
+    "urn:ujg:umai:app-home",
+    "urn:ujg:umai:app-nothing",
+    "urn:ujg:umai:app-write-flow",
+    "urn:ujg:umai:app-import-flow",
+    "urn:ujg:umai:app-recipe-flow",
+    "urn:ujg:umai:app-kitchen-flow",
+    "urn:ujg:umai:app-cloud-flow",
+    "urn:ujg:umai:app-settings-flow",
+    "urn:ujg:umai:app-viewer-flow",
+    "urn:ujg:umai:app-crash",
+    "urn:ujg:umai:app-notfound"
+   ],
+   "transitionRefs": [
+    "urn:ujg:umai:app-t1",
+    "urn:ujg:umai:app-t2",
+    "urn:ujg:umai:app-t3",
+    "urn:ujg:umai:app-t4",
+    "urn:ujg:umai:app-t5",
+    "urn:ujg:umai:app-t6",
+    "urn:ujg:umai:app-t7",
+    "urn:ujg:umai:app-t8",
+    "urn:ujg:umai:app-t9",
+    "urn:ujg:umai:app-t10",
+    "urn:ujg:umai:app-t11",
+    "urn:ujg:umai:app-t12",
+    "urn:ujg:umai:app-t13",
+    "urn:ujg:umai:app-t14",
+    "urn:ujg:umai:app-t15",
+    "urn:ujg:umai:app-t16",
+    "urn:ujg:umai:app-t17",
+    "urn:ujg:umai:app-t18",
+    "urn:ujg:umai:app-t19",
+    "urn:ujg:umai:app-t20",
+    "urn:ujg:umai:app-t21",
+    "urn:ujg:umai:app-t22",
+    "urn:ujg:umai:app-t23",
+    "urn:ujg:umai:app-t24",
+    "urn:ujg:umai:app-t25",
+    "urn:ujg:umai:app-t26",
+    "urn:ujg:umai:app-t27",
+    "urn:ujg:umai:app-t28",
+    "urn:ujg:umai:app-t29",
+    "urn:ujg:umai:app-t30",
+    "urn:ujg:umai:app-t31",
+    "urn:ujg:umai:app-t32",
+    "urn:ujg:umai:app-t33",
+    "urn:ujg:umai:app-t34",
+    "urn:ujg:umai:app-t35",
+    "urn:ujg:umai:app-t36",
+    "urn:ujg:umai:app-t37"
+   ]
+  },
+  {
+   "@id": "urn:ujg:umai:signin-start-entry",
+   "@type": "JourneyEntry",
+   "label": "“Connect your Solid POD”, or the cloud button",
+   "stateRef": "urn:ujg:umai:signin-form"
+  },
+  {
+   "@id": "urn:ujg:umai:signin-form",
+   "@type": "State",
+   "label": "“Login url” for a WebID or provider, and “Log in”; link to solidproject.org for those without a pod"
+  },
+  {
+   "@id": "urn:ujg:umai:signin-connecting",
+   "@type": "State",
+   "label": "“Connecting to your Solid POD...”; after 10 seconds “This is taking too long, maybe try reloading the page to start again.”"
+  },
+  {
+   "@id": "urn:ujg:umai:signin-failed",
+   "@type": "State",
+   "label": "No provider at this address: “Something went wrong, but it's not your fault. Try again!”; the dialog keeps the wrong address and only offers “Reconnect” or “Log out”"
+  },
+  {
+   "@id": "urn:ujg:umai:signin-logout",
+   "@type": "State",
+   "label": "“Are you sure?”: “Logging out will remove all the recipes from this device”"
+  },
+  {
+   "@id": "urn:ujg:umai:signin-provider-flow",
+   "@type": "CompositeState",
+   "label": "Sign in at the provider",
+   "subjourneyRefs": [
+    "urn:ujg:umai:provider-journey"
+   ]
+  },
+  {
+   "@id": "urn:ujg:umai:signin-create",
+   "@type": "State",
+   "label": "“Create your cookbook”: the pod has no recipe folder yet; “Advanced options” for name and location, “What will this do?”"
+  },
+  {
+   "@id": "urn:ujg:umai:signin-exists",
+   "@type": "State",
+   "label": "“Container already in use”: asks whether to use the folder that is already there"
+  },
+  {
+   "@id": "urn:ujg:umai:signin-creating",
+   "@type": "State",
+   "label": "“Your cookbook is being created at …”, then the recipes from this browser are uploaded"
+  },
+  {
+   "@id": "urn:ujg:umai:signin-ready-exit",
+   "@type": "JourneyExit",
+   "label": "Connected and synchronized"
+  },
+  {
+   "@id": "urn:ujg:umai:signin-closed-exit",
+   "@type": "JourneyExit",
+   "label": "Not connected"
+  },
+  {
+   "@id": "urn:ujg:umai:signin-t1",
+   "@type": "Transition",
+   "label": "“Log in”",
+   "from": "urn:ujg:umai:signin-form",
+   "to": "urn:ujg:umai:signin-connecting",
+   "tags": [
+    "primary"
+   ]
+  },
+  {
+   "@id": "urn:ujg:umai:signin-t2",
+   "@type": "Transition",
+   "label": "“Never mind, go back”, or dialog closed",
+   "from": "urn:ujg:umai:signin-form",
+   "to": "urn:ujg:umai:signin-closed-exit",
+   "tags": [
+    "cancel"
+   ]
+  },
+  {
+   "@id": "urn:ujg:umai:signin-t3",
+   "@type": "Transition",
+   "label": "Provider not reachable",
+   "from": "urn:ujg:umai:signin-connecting",
+   "to": "urn:ujg:umai:signin-failed",
+   "tags": [
+    "error"
+   ]
+  },
+  {
+   "@id": "urn:ujg:umai:signin-t4",
+   "@type": "Transition",
+   "label": "“Reconnect”: the same address again",
+   "from": "urn:ujg:umai:signin-failed",
+   "to": "urn:ujg:umai:signin-connecting"
+  },
+  {
+   "@id": "urn:ujg:umai:signin-t5",
+   "@type": "Transition",
+   "label": "“Log out”: the only way to another address",
+   "from": "urn:ujg:umai:signin-failed",
+   "to": "urn:ujg:umai:signin-logout"
+  },
+  {
+   "@id": "urn:ujg:umai:signin-t6",
+   "@type": "Transition",
+   "label": "Closed: recipes stay in this browser",
+   "from": "urn:ujg:umai:signin-failed",
+   "to": "urn:ujg:umai:signin-closed-exit",
+   "tags": [
+    "cancel"
+   ]
+  },
+  {
+   "@id": "urn:ujg:umai:signin-t7",
+   "@type": "Transition",
+   "label": "“Log out”: recipes that were never in a pod are lost",
+   "from": "urn:ujg:umai:signin-logout",
+   "to": "urn:ujg:umai:signin-form",
+   "tags": [
+    "delete"
+   ]
+  },
+  {
+   "@id": "urn:ujg:umai:signin-t8",
+   "@type": "Transition",
+   "label": "“Cancel”",
+   "from": "urn:ujg:umai:signin-logout",
+   "to": "urn:ujg:umai:signin-failed",
+   "tags": [
+    "cancel"
+   ]
+  },
+  {
+   "@id": "urn:ujg:umai:signin-t9",
+   "@type": "Transition",
+   "label": "Provider found",
+   "from": "urn:ujg:umai:signin-connecting",
+   "to": "urn:ujg:umai:signin-provider-flow",
+   "tags": [
+    "primary"
+   ]
+  },
+  {
+   "@id": "urn:ujg:umai:signin-t10",
+   "@type": "Transition",
+   "label": "Back in Umai, no cookbook in the pod's type indexes; a missing private type index is made right away",
+   "from": "urn:ujg:umai:signin-provider-flow",
+   "to": "urn:ujg:umai:signin-create",
+   "tags": [
+    "primary"
+   ]
+  },
+  {
+   "@id": "urn:ujg:umai:signin-t11",
+   "@type": "Transition",
+   "label": "Back in Umai, cookbook found: both sides are synchronized, without a question",
+   "from": "urn:ujg:umai:signin-provider-flow",
+   "to": "urn:ujg:umai:signin-ready-exit",
+   "tags": [
+    "outcome",
+    "pod-write"
+   ]
+  },
+  {
+   "@id": "urn:ujg:umai:signin-t12",
+   "@type": "Transition",
+   "label": "Came back without signing in: recipes stay in this browser, the cloud button offers “Reconnect”",
+   "from": "urn:ujg:umai:signin-provider-flow",
+   "to": "urn:ujg:umai:signin-closed-exit",
+   "tags": [
+    "cancel"
+   ]
+  },
+  {
+   "@id": "urn:ujg:umai:signin-t13",
+   "@type": "Transition",
+   "label": "“Advanced options”: change “Name” or “Location”",
+   "from": "urn:ujg:umai:signin-create",
+   "to": "urn:ujg:umai:signin-create"
+  },
+  {
+   "@id": "urn:ujg:umai:signin-t14",
+   "@type": "Transition",
+   "label": "“Continue”: folder and entry in the private type index",
+   "from": "urn:ujg:umai:signin-create",
+   "to": "urn:ujg:umai:signin-creating",
+   "tags": [
+    "primary",
+    "pod-write"
+   ]
+  },
+  {
+   "@id": "urn:ujg:umai:signin-t15",
+   "@type": "Transition",
+   "label": "“Continue” with a folder that is already there",
+   "from": "urn:ujg:umai:signin-create",
+   "to": "urn:ujg:umai:signin-exists"
+  },
+  {
+   "@id": "urn:ujg:umai:signin-t16",
+   "@type": "Transition",
+   "label": "“Yes”: use this folder",
+   "from": "urn:ujg:umai:signin-exists",
+   "to": "urn:ujg:umai:signin-creating"
+  },
+  {
+   "@id": "urn:ujg:umai:signin-t17",
+   "@type": "Transition",
+   "label": "“Cancel”",
+   "from": "urn:ujg:umai:signin-exists",
+   "to": "urn:ujg:umai:signin-create",
+   "tags": [
+    "cancel"
+   ]
+  },
+  {
+   "@id": "urn:ujg:umai:signin-t18",
+   "@type": "Transition",
+   "label": "Done",
+   "from": "urn:ujg:umai:signin-creating",
+   "to": "urn:ujg:umai:signin-ready-exit",
+   "tags": [
+    "primary",
+    "outcome"
+   ]
+  },
+  {
+   "@id": "urn:ujg:umai:signin-journey",
+   "@type": "Journey",
+   "label": "Connect a Solid pod",
+   "defaultEntryRef": "urn:ujg:umai:signin-start-entry",
+   "entryRefs": [
+    "urn:ujg:umai:signin-start-entry"
+   ],
+   "stateRefs": [
+    "urn:ujg:umai:signin-form",
+    "urn:ujg:umai:signin-connecting",
+    "urn:ujg:umai:signin-failed",
+    "urn:ujg:umai:signin-logout",
+    "urn:ujg:umai:signin-provider-flow",
+    "urn:ujg:umai:signin-create",
+    "urn:ujg:umai:signin-exists",
+    "urn:ujg:umai:signin-creating"
+   ],
+   "transitionRefs": [
+    "urn:ujg:umai:signin-t1",
+    "urn:ujg:umai:signin-t2",
+    "urn:ujg:umai:signin-t3",
+    "urn:ujg:umai:signin-t4",
+    "urn:ujg:umai:signin-t5",
+    "urn:ujg:umai:signin-t6",
+    "urn:ujg:umai:signin-t7",
+    "urn:ujg:umai:signin-t8",
+    "urn:ujg:umai:signin-t9",
+    "urn:ujg:umai:signin-t10",
+    "urn:ujg:umai:signin-t11",
+    "urn:ujg:umai:signin-t12",
+    "urn:ujg:umai:signin-t13",
+    "urn:ujg:umai:signin-t14",
+    "urn:ujg:umai:signin-t15",
+    "urn:ujg:umai:signin-t16",
+    "urn:ujg:umai:signin-t17",
+    "urn:ujg:umai:signin-t18"
+   ],
+   "exitRefs": [
+    "urn:ujg:umai:signin-ready-exit",
+    "urn:ujg:umai:signin-closed-exit"
+   ]
+  },
+  {
+   "@id": "urn:ujg:umai:provider-arrive-entry",
+   "@type": "JourneyEntry",
+   "label": "Sent there by Umai",
+   "stateRef": "urn:ujg:umai:provider-page"
+  },
+  {
+   "@id": "urn:ujg:umai:provider-page",
+   "@type": "State",
+   "label": "The provider's own login and consent page"
+  },
+  {
+   "@id": "urn:ujg:umai:provider-ok-exit",
+   "@type": "JourneyExit",
+   "label": "Allowed: back to Umai"
+  },
+  {
+   "@id": "urn:ujg:umai:provider-no-exit",
+   "@type": "JourneyExit",
+   "label": "Not allowed or left"
+  },
+  {
+   "@id": "urn:ujg:umai:provider-t1",
+   "@type": "Transition",
+   "label": "Log in and allow Umai",
+   "from": "urn:ujg:umai:provider-page",
+   "to": "urn:ujg:umai:provider-ok-exit",
+   "tags": [
+    "primary"
+   ]
+  },
+  {
+   "@id": "urn:ujg:umai:provider-t2",
+   "@type": "Transition",
+   "label": "Refuse or go back",
+   "from": "urn:ujg:umai:provider-page",
+   "to": "urn:ujg:umai:provider-no-exit",
+   "tags": [
+    "cancel"
+   ]
+  },
+  {
+   "@id": "urn:ujg:umai:provider-journey",
+   "@type": "Journey",
+   "label": "Sign in at the provider",
+   "defaultEntryRef": "urn:ujg:umai:provider-arrive-entry",
+   "entryRefs": [
+    "urn:ujg:umai:provider-arrive-entry"
+   ],
+   "stateRefs": [
+    "urn:ujg:umai:provider-page"
+   ],
+   "transitionRefs": [
+    "urn:ujg:umai:provider-t1",
+    "urn:ujg:umai:provider-t2"
+   ],
+   "exitRefs": [
+    "urn:ujg:umai:provider-ok-exit",
+    "urn:ujg:umai:provider-no-exit"
+   ]
+  },
+  {
+   "@id": "urn:ujg:umai:write-new-entry",
+   "@type": "JourneyEntry",
+   "label": "“Create from scratch”",
+   "stateRef": "urn:ujg:umai:write-form"
+  },
+  {
+   "@id": "urn:ujg:umai:write-found-entry",
+   "@type": "JourneyEntry",
+   "label": "Recipe found on the Web",
+   "stateRef": "urn:ujg:umai:write-form"
+  },
+  {
+   "@id": "urn:ujg:umai:write-edit-entry",
+   "@type": "JourneyEntry",
+   "label": "“Edit” on a recipe",
+   "stateRef": "urn:ujg:umai:write-form"
+  },
+  {
+   "@id": "urn:ujg:umai:write-form",
+   "@type": "State",
+   "label": "Form: name, description, ingredients, steps, servings, times, external urls and picture; “Create recipe” or “Save”"
+  },
+  {
+   "@id": "urn:ujg:umai:write-missing",
+   "@type": "State",
+   "label": "“This is required” under the empty name"
+  },
+  {
+   "@id": "urn:ujg:umai:write-image",
+   "@type": "State",
+   "label": "“Change recipe image”: upload a picture or give its address"
+  },
+  {
+   "@id": "urn:ujg:umai:write-delete",
+   "@type": "State",
+   "label": "“Are you sure that you want to delete this recipe?” … “This operation cannot be undone.”"
+  },
+  {
+   "@id": "urn:ujg:umai:write-saved",
+   "@type": "State",
+   "label": "Saved in this browser"
+  },
+  {
+   "@id": "urn:ujg:umai:write-done-exit",
+   "@type": "JourneyExit",
+   "label": "Recipe saved"
+  },
+  {
+   "@id": "urn:ujg:umai:write-cancelled-exit",
+   "@type": "JourneyExit",
+   "label": "Nothing changed"
+  },
+  {
+   "@id": "urn:ujg:umai:write-deleted-exit",
+   "@type": "JourneyExit",
+   "label": "Recipe deleted"
+  },
+  {
+   "@id": "urn:ujg:umai:write-t1",
+   "@type": "Transition",
+   "label": "“Add an image” or “Change image”",
+   "from": "urn:ujg:umai:write-form",
+   "to": "urn:ujg:umai:write-image"
+  },
+  {
+   "@id": "urn:ujg:umai:write-t2",
+   "@type": "Transition",
+   "label": "“Update”",
+   "from": "urn:ujg:umai:write-image",
+   "to": "urn:ujg:umai:write-form",
+   "tags": [
+    "primary"
+   ]
+  },
+  {
+   "@id": "urn:ujg:umai:write-t3",
+   "@type": "Transition",
+   "label": "“Cancel”",
+   "from": "urn:ujg:umai:write-image",
+   "to": "urn:ujg:umai:write-form",
+   "tags": [
+    "cancel"
+   ]
+  },
+  {
+   "@id": "urn:ujg:umai:write-t4",
+   "@type": "Transition",
+   "label": "Add or remove ingredients, steps and urls; move steps by dragging or with Ctrl and arrow keys",
+   "from": "urn:ujg:umai:write-form",
+   "to": "urn:ujg:umai:write-form"
+  },
+  {
+   "@id": "urn:ujg:umai:write-t5",
+   "@type": "Transition",
+   "label": "Save without a name",
+   "from": "urn:ujg:umai:write-form",
+   "to": "urn:ujg:umai:write-missing",
+   "tags": [
+    "error"
+   ]
+  },
+  {
+   "@id": "urn:ujg:umai:write-t6",
+   "@type": "Transition",
+   "label": "Type a name",
+   "from": "urn:ujg:umai:write-missing",
+   "to": "urn:ujg:umai:write-form"
+  },
+  {
+   "@id": "urn:ujg:umai:write-t7",
+   "@type": "Transition",
+   "label": "“Create recipe” or “Save”",
+   "from": "urn:ujg:umai:write-form",
+   "to": "urn:ujg:umai:write-saved",
+   "tags": [
+    "primary"
+   ]
+  },
+  {
+   "@id": "urn:ujg:umai:write-t8",
+   "@type": "Transition",
+   "label": "Signed in and online: sent to the pod at once",
+   "from": "urn:ujg:umai:write-saved",
+   "to": "urn:ujg:umai:write-done-exit",
+   "tags": [
+    "primary",
+    "outcome",
+    "pod-write"
+   ]
+  },
+  {
+   "@id": "urn:ujg:umai:write-t9",
+   "@type": "Transition",
+   "label": "Offline or not connected: stays in this browser as a pending update; being online again sends nothing by itself, only “Synchronize now”, the 10 minute timer or the next start",
+   "from": "urn:ujg:umai:write-saved",
+   "to": "urn:ujg:umai:write-done-exit"
+  },
+  {
+   "@id": "urn:ujg:umai:write-t10",
+   "@type": "Transition",
+   "label": "“Cancel”",
+   "from": "urn:ujg:umai:write-form",
+   "to": "urn:ujg:umai:write-cancelled-exit",
+   "tags": [
+    "cancel"
+   ]
+  },
+  {
+   "@id": "urn:ujg:umai:write-t11",
+   "@type": "Transition",
+   "label": "“Delete” (existing recipe)",
+   "from": "urn:ujg:umai:write-form",
+   "to": "urn:ujg:umai:write-delete"
+  },
+  {
+   "@id": "urn:ujg:umai:write-t12",
+   "@type": "Transition",
+   "label": "“Yes, delete recipe”: also in the pod, picture included; a small note of the deletion stays there",
+   "from": "urn:ujg:umai:write-delete",
+   "to": "urn:ujg:umai:write-deleted-exit",
+   "tags": [
+    "delete",
+    "pod-write"
+   ]
+  },
+  {
+   "@id": "urn:ujg:umai:write-t13",
+   "@type": "Transition",
+   "label": "“Cancel”",
+   "from": "urn:ujg:umai:write-delete",
+   "to": "urn:ujg:umai:write-form",
+   "tags": [
+    "cancel"
+   ]
+  },
+  {
+   "@id": "urn:ujg:umai:write-journey",
+   "@type": "Journey",
+   "label": "Write or change a recipe",
+   "defaultEntryRef": "urn:ujg:umai:write-new-entry",
+   "entryRefs": [
+    "urn:ujg:umai:write-new-entry",
+    "urn:ujg:umai:write-found-entry",
+    "urn:ujg:umai:write-edit-entry"
+   ],
+   "stateRefs": [
+    "urn:ujg:umai:write-form",
+    "urn:ujg:umai:write-missing",
+    "urn:ujg:umai:write-image",
+    "urn:ujg:umai:write-delete",
+    "urn:ujg:umai:write-saved"
+   ],
+   "transitionRefs": [
+    "urn:ujg:umai:write-t1",
+    "urn:ujg:umai:write-t2",
+    "urn:ujg:umai:write-t3",
+    "urn:ujg:umai:write-t4",
+    "urn:ujg:umai:write-t5",
+    "urn:ujg:umai:write-t6",
+    "urn:ujg:umai:write-t7",
+    "urn:ujg:umai:write-t8",
+    "urn:ujg:umai:write-t9",
+    "urn:ujg:umai:write-t10",
+    "urn:ujg:umai:write-t11",
+    "urn:ujg:umai:write-t12",
+    "urn:ujg:umai:write-t13"
+   ],
+   "exitRefs": [
+    "urn:ujg:umai:write-done-exit",
+    "urn:ujg:umai:write-cancelled-exit",
+    "urn:ujg:umai:write-deleted-exit"
+   ]
+  },
+  {
+   "@id": "urn:ujg:umai:import-open-entry",
+   "@type": "JourneyEntry",
+   "label": "“Import from the Web”",
+   "stateRef": "urn:ujg:umai:import-form"
+  },
+  {
+   "@id": "urn:ujg:umai:import-form",
+   "@type": "State",
+   "label": "“Import recipes from the Web”: “Website url”, “Scan”; “Advanced options” with “Use a proxy”, which is on"
+  },
+  {
+   "@id": "urn:ujg:umai:import-proxyhelp",
+   "@type": "State",
+   "label": "“Using a proxy”: why reading other websites goes through a server"
+  },
+  {
+   "@id": "urn:ujg:umai:import-scanning",
+   "@type": "State",
+   "label": "“Looking for recipes...”"
+  },
+  {
+   "@id": "urn:ujg:umai:import-results",
+   "@type": "State",
+   "label": "“We've found the recipe!”, a choice if there are several, or a card with title and picture if there is none"
+  },
+  {
+   "@id": "urn:ujg:umai:import-failed",
+   "@type": "State",
+   "label": "“Oops! That didn't work”: address not readable, or the proxy gets too many requests"
+  },
+  {
+   "@id": "urn:ujg:umai:import-html",
+   "@type": "State",
+   "label": "“Copy & paste HTML”: paste the page's source text"
+  },
+  {
+   "@id": "urn:ujg:umai:import-found-exit",
+   "@type": "JourneyExit",
+   "label": "Recipe opens in the form"
+  },
+  {
+   "@id": "urn:ujg:umai:import-closed-exit",
+   "@type": "JourneyExit",
+   "label": "Closed"
+  },
+  {
+   "@id": "urn:ujg:umai:import-t1",
+   "@type": "Transition",
+   "label": "“what does this mean?”",
+   "from": "urn:ujg:umai:import-form",
+   "to": "urn:ujg:umai:import-proxyhelp"
+  },
+  {
+   "@id": "urn:ujg:umai:import-t2",
+   "@type": "Transition",
+   "label": "Closed",
+   "from": "urn:ujg:umai:import-proxyhelp",
+   "to": "urn:ujg:umai:import-form",
+   "tags": [
+    "back"
+   ]
+  },
+  {
+   "@id": "urn:ujg:umai:import-t3",
+   "@type": "Transition",
+   "label": "“Advanced options”: another proxy, or none",
+   "from": "urn:ujg:umai:import-form",
+   "to": "urn:ujg:umai:import-form"
+  },
+  {
+   "@id": "urn:ujg:umai:import-t4",
+   "@type": "Transition",
+   "label": "“Scan”: the address goes to the developer's proxy (proxy.noeldemartin.com) or the one chosen",
+   "from": "urn:ujg:umai:import-form",
+   "to": "urn:ujg:umai:import-scanning",
+   "tags": [
+    "primary"
+   ]
+  },
+  {
+   "@id": "urn:ujg:umai:import-t5",
+   "@type": "Transition",
+   "label": "Closed",
+   "from": "urn:ujg:umai:import-form",
+   "to": "urn:ujg:umai:import-closed-exit",
+   "tags": [
+    "cancel"
+   ]
+  },
+  {
+   "@id": "urn:ujg:umai:import-t6",
+   "@type": "Transition",
+   "label": "Page read",
+   "from": "urn:ujg:umai:import-scanning",
+   "to": "urn:ujg:umai:import-results",
+   "tags": [
+    "primary"
+   ]
+  },
+  {
+   "@id": "urn:ujg:umai:import-t7",
+   "@type": "Transition",
+   "label": "Page not readable",
+   "from": "urn:ujg:umai:import-scanning",
+   "to": "urn:ujg:umai:import-failed",
+   "tags": [
+    "error"
+   ]
+  },
+  {
+   "@id": "urn:ujg:umai:import-t8",
+   "@type": "Transition",
+   "label": "“Retry”",
+   "from": "urn:ujg:umai:import-failed",
+   "to": "urn:ujg:umai:import-scanning"
+  },
+  {
+   "@id": "urn:ujg:umai:import-t9",
+   "@type": "Transition",
+   "label": "“try copy & pasting HTML”",
+   "from": "urn:ujg:umai:import-failed",
+   "to": "urn:ujg:umai:import-html"
+  },
+  {
+   "@id": "urn:ujg:umai:import-t10",
+   "@type": "Transition",
+   "label": "Closed",
+   "from": "urn:ujg:umai:import-failed",
+   "to": "urn:ujg:umai:import-closed-exit",
+   "tags": [
+    "cancel"
+   ]
+  },
+  {
+   "@id": "urn:ujg:umai:import-t11",
+   "@type": "Transition",
+   "label": "“Scan HTML”: read in the browser, nothing is sent",
+   "from": "urn:ujg:umai:import-html",
+   "to": "urn:ujg:umai:import-results",
+   "tags": [
+    "primary"
+   ]
+  },
+  {
+   "@id": "urn:ujg:umai:import-t12",
+   "@type": "Transition",
+   "label": "Closed",
+   "from": "urn:ujg:umai:import-html",
+   "to": "urn:ujg:umai:import-closed-exit",
+   "tags": [
+    "cancel"
+   ]
+  },
+  {
+   "@id": "urn:ujg:umai:import-t13",
+   "@type": "Transition",
+   "label": "“Import to my cookbook”",
+   "from": "urn:ujg:umai:import-results",
+   "to": "urn:ujg:umai:import-found-exit",
+   "tags": [
+    "primary",
+    "outcome"
+   ]
+  },
+  {
+   "@id": "urn:ujg:umai:import-t14",
+   "@type": "Transition",
+   "label": "Closed",
+   "from": "urn:ujg:umai:import-results",
+   "to": "urn:ujg:umai:import-closed-exit",
+   "tags": [
+    "cancel"
+   ]
+  },
+  {
+   "@id": "urn:ujg:umai:import-journey",
+   "@type": "Journey",
+   "label": "Import a recipe from the Web",
+   "defaultEntryRef": "urn:ujg:umai:import-open-entry",
+   "entryRefs": [
+    "urn:ujg:umai:import-open-entry"
+   ],
+   "stateRefs": [
+    "urn:ujg:umai:import-form",
+    "urn:ujg:umai:import-proxyhelp",
+    "urn:ujg:umai:import-scanning",
+    "urn:ujg:umai:import-results",
+    "urn:ujg:umai:import-failed",
+    "urn:ujg:umai:import-html"
+   ],
+   "transitionRefs": [
+    "urn:ujg:umai:import-t1",
+    "urn:ujg:umai:import-t2",
+    "urn:ujg:umai:import-t3",
+    "urn:ujg:umai:import-t4",
+    "urn:ujg:umai:import-t5",
+    "urn:ujg:umai:import-t6",
+    "urn:ujg:umai:import-t7",
+    "urn:ujg:umai:import-t8",
+    "urn:ujg:umai:import-t9",
+    "urn:ujg:umai:import-t10",
+    "urn:ujg:umai:import-t11",
+    "urn:ujg:umai:import-t12",
+    "urn:ujg:umai:import-t13",
+    "urn:ujg:umai:import-t14"
+   ],
+   "exitRefs": [
+    "urn:ujg:umai:import-found-exit",
+    "urn:ujg:umai:import-closed-exit"
+   ]
+  },
+  {
+   "@id": "urn:ujg:umai:recipe-open-entry",
+   "@type": "JourneyEntry",
+   "label": "Open a recipe",
+   "stateRef": "urn:ujg:umai:recipe-details"
+  },
+  {
+   "@id": "urn:ujg:umai:recipe-details",
+   "@type": "State",
+   "label": "Recipe with ingredients, steps, servings and links; “Cook”, “Edit”, “Share”, and at the edge “Let's cook this!” or “not now”"
+  },
+  {
+   "@id": "urn:ujg:umai:recipe-write-flow",
+   "@type": "CompositeState",
+   "label": "Change the recipe",
+   "subjourneyRefs": [
+    "urn:ujg:umai:write-journey"
+   ]
+  },
+  {
+   "@id": "urn:ujg:umai:recipe-share-flow",
+   "@type": "CompositeState",
+   "label": "Share the recipe",
+   "subjourneyRefs": [
+    "urn:ujg:umai:share-journey"
+   ]
+  },
+  {
+   "@id": "urn:ujg:umai:recipe-kitchen-flow",
+   "@type": "CompositeState",
+   "label": "Cook with the kitchen mode",
+   "subjourneyRefs": [
+    "urn:ujg:umai:kitchen-journey"
+   ]
+  },
+  {
+   "@id": "urn:ujg:umai:recipe-back-exit",
+   "@type": "JourneyExit",
+   "label": "Back to the cookbook"
+  },
+  {
+   "@id": "urn:ujg:umai:recipe-t1",
+   "@type": "Transition",
+   "label": "Change the servings (only for this view)",
+   "from": "urn:ujg:umai:recipe-details",
+   "to": "urn:ujg:umai:recipe-details"
+  },
+  {
+   "@id": "urn:ujg:umai:recipe-t2",
+   "@type": "Transition",
+   "label": "“Edit”",
+   "from": "urn:ujg:umai:recipe-details",
+   "to": "urn:ujg:umai:recipe-write-flow"
+  },
+  {
+   "@id": "urn:ujg:umai:recipe-t3",
+   "@type": "Transition",
+   "label": "Saved or cancelled",
+   "from": "urn:ujg:umai:recipe-write-flow",
+   "to": "urn:ujg:umai:recipe-details",
+   "tags": [
+    "back"
+   ]
+  },
+  {
+   "@id": "urn:ujg:umai:recipe-t4",
+   "@type": "Transition",
+   "label": "Recipe deleted",
+   "from": "urn:ujg:umai:recipe-write-flow",
+   "to": "urn:ujg:umai:recipe-back-exit"
+  },
+  {
+   "@id": "urn:ujg:umai:recipe-t5",
+   "@type": "Transition",
+   "label": "“Share”",
+   "from": "urn:ujg:umai:recipe-details",
+   "to": "urn:ujg:umai:recipe-share-flow"
+  },
+  {
+   "@id": "urn:ujg:umai:recipe-t6",
+   "@type": "Transition",
+   "label": "Closed",
+   "from": "urn:ujg:umai:recipe-share-flow",
+   "to": "urn:ujg:umai:recipe-details",
+   "tags": [
+    "back"
+   ]
+  },
+  {
+   "@id": "urn:ujg:umai:recipe-t7",
+   "@type": "Transition",
+   "label": "“Cook”",
+   "from": "urn:ujg:umai:recipe-details",
+   "to": "urn:ujg:umai:recipe-kitchen-flow",
+   "tags": [
+    "primary"
+   ]
+  },
+  {
+   "@id": "urn:ujg:umai:recipe-t8",
+   "@type": "Transition",
+   "label": "Kitchen closed",
+   "from": "urn:ujg:umai:recipe-kitchen-flow",
+   "to": "urn:ujg:umai:recipe-details",
+   "tags": [
+    "back"
+   ]
+  },
+  {
+   "@id": "urn:ujg:umai:recipe-t9",
+   "@type": "Transition",
+   "label": "“back to cookbook”",
+   "from": "urn:ujg:umai:recipe-details",
+   "to": "urn:ujg:umai:recipe-back-exit",
+   "tags": [
+    "back"
+   ]
+  },
+  {
+   "@id": "urn:ujg:umai:recipe-journey",
+   "@type": "Journey",
+   "label": "Read a recipe",
+   "defaultEntryRef": "urn:ujg:umai:recipe-open-entry",
+   "entryRefs": [
+    "urn:ujg:umai:recipe-open-entry"
+   ],
+   "stateRefs": [
+    "urn:ujg:umai:recipe-details",
+    "urn:ujg:umai:recipe-write-flow",
+    "urn:ujg:umai:recipe-share-flow",
+    "urn:ujg:umai:recipe-kitchen-flow"
+   ],
+   "transitionRefs": [
+    "urn:ujg:umai:recipe-t1",
+    "urn:ujg:umai:recipe-t2",
+    "urn:ujg:umai:recipe-t3",
+    "urn:ujg:umai:recipe-t4",
+    "urn:ujg:umai:recipe-t5",
+    "urn:ujg:umai:recipe-t6",
+    "urn:ujg:umai:recipe-t7",
+    "urn:ujg:umai:recipe-t8",
+    "urn:ujg:umai:recipe-t9"
+   ],
+   "exitRefs": [
+    "urn:ujg:umai:recipe-back-exit"
+   ]
+  },
+  {
+   "@id": "urn:ujg:umai:share-open-entry",
+   "@type": "JourneyEntry",
+   "label": "“Share”",
+   "stateRef": "urn:ujg:umai:share-umai"
+  },
+  {
+   "@id": "urn:ujg:umai:share-local-entry",
+   "@type": "JourneyEntry",
+   "label": "“Share” without a pod",
+   "stateRef": "urn:ujg:umai:share-jsonld"
+  },
+  {
+   "@id": "urn:ujg:umai:share-umai",
+   "@type": "State",
+   "label": "“Share with” “Recipes viewer”: link to Umai's viewer; warns while the recipe is private"
+  },
+  {
+   "@id": "urn:ujg:umai:share-solid",
+   "@type": "State",
+   "label": "“Solid url”: the recipe's address in the pod; warns while the recipe is private"
+  },
+  {
+   "@id": "urn:ujg:umai:share-access",
+   "@type": "State",
+   "label": "Menu with “Public”, “Unlisted” and “Private”; no sharing with single people"
+  },
+  {
+   "@id": "urn:ujg:umai:share-updating",
+   "@type": "State",
+   "label": "“updating permissions”"
+  },
+  {
+   "@id": "urn:ujg:umai:share-public",
+   "@type": "State",
+   "label": "Recipe readable without signing in; no warning any more"
+  },
+  {
+   "@id": "urn:ujg:umai:share-unsupported",
+   "@type": "State",
+   "label": "“Unsupported protocol (ACP)”: Umai can only change permissions on servers with Web Access Control"
+  },
+  {
+   "@id": "urn:ujg:umai:share-error",
+   "@type": "State",
+   "label": "“something went wrong” in place of the permissions"
+  },
+  {
+   "@id": "urn:ujg:umai:share-disconnected",
+   "@type": "State",
+   "label": "“reconnect to manage permissions” (not signed in)"
+  },
+  {
+   "@id": "urn:ujg:umai:share-jsonld",
+   "@type": "State",
+   "label": "“JSON-LD”: the recipe as text, “Download”, “Include changes history”"
+  },
+  {
+   "@id": "urn:ujg:umai:share-print",
+   "@type": "State",
+   "label": "“Print”"
+  },
+  {
+   "@id": "urn:ujg:umai:share-closed-exit",
+   "@type": "JourneyExit",
+   "label": "Closed"
+  },
+  {
+   "@id": "urn:ujg:umai:share-t1",
+   "@type": "Transition",
+   "label": "Choose “Solid url”",
+   "from": "urn:ujg:umai:share-umai",
+   "to": "urn:ujg:umai:share-solid"
+  },
+  {
+   "@id": "urn:ujg:umai:share-t2",
+   "@type": "Transition",
+   "label": "Choose “Recipes viewer”",
+   "from": "urn:ujg:umai:share-solid",
+   "to": "urn:ujg:umai:share-umai"
+  },
+  {
+   "@id": "urn:ujg:umai:share-t3",
+   "@type": "Transition",
+   "label": "Choose “JSON-LD”",
+   "from": "urn:ujg:umai:share-umai",
+   "to": "urn:ujg:umai:share-jsonld"
+  },
+  {
+   "@id": "urn:ujg:umai:share-t4",
+   "@type": "Transition",
+   "label": "Choose “Print”",
+   "from": "urn:ujg:umai:share-umai",
+   "to": "urn:ujg:umai:share-print"
+  },
+  {
+   "@id": "urn:ujg:umai:share-t5",
+   "@type": "Transition",
+   "label": "Click the present permission, “Private”",
+   "from": "urn:ujg:umai:share-umai",
+   "to": "urn:ujg:umai:share-access",
+   "tags": [
+    "primary"
+   ]
+  },
+  {
+   "@id": "urn:ujg:umai:share-t6",
+   "@type": "Transition",
+   "label": "Not signed in at the moment",
+   "from": "urn:ujg:umai:share-umai",
+   "to": "urn:ujg:umai:share-disconnected"
+  },
+  {
+   "@id": "urn:ujg:umai:share-t7",
+   "@type": "Transition",
+   "label": "Go and reconnect",
+   "from": "urn:ujg:umai:share-disconnected",
+   "to": "urn:ujg:umai:share-closed-exit"
+  },
+  {
+   "@id": "urn:ujg:umai:share-t8",
+   "@type": "Transition",
+   "label": "Closed without a choice",
+   "from": "urn:ujg:umai:share-access",
+   "to": "urn:ujg:umai:share-umai",
+   "tags": [
+    "cancel"
+   ]
+  },
+  {
+   "@id": "urn:ujg:umai:share-t9",
+   "@type": "Transition",
+   "label": "“Public”: readable for everyone and listed among the public recipes",
+   "from": "urn:ujg:umai:share-access",
+   "to": "urn:ujg:umai:share-updating",
+   "tags": [
+    "pod-write"
+   ]
+  },
+  {
+   "@id": "urn:ujg:umai:share-t10",
+   "@type": "Transition",
+   "label": "“Unlisted”: readable for everyone with the link",
+   "from": "urn:ujg:umai:share-access",
+   "to": "urn:ujg:umai:share-updating",
+   "tags": [
+    "primary",
+    "pod-write"
+   ]
+  },
+  {
+   "@id": "urn:ujg:umai:share-t11",
+   "@type": "Transition",
+   "label": "“Private”: only the owner",
+   "from": "urn:ujg:umai:share-access",
+   "to": "urn:ujg:umai:share-updating",
+   "tags": [
+    "pod-write"
+   ]
+  },
+  {
+   "@id": "urn:ujg:umai:share-t12",
+   "@type": "Transition",
+   "label": "Saved",
+   "from": "urn:ujg:umai:share-updating",
+   "to": "urn:ujg:umai:share-public",
+   "tags": [
+    "primary"
+   ]
+  },
+  {
+   "@id": "urn:ujg:umai:share-t13",
+   "@type": "Transition",
+   "label": "Saved (now private)",
+   "from": "urn:ujg:umai:share-updating",
+   "to": "urn:ujg:umai:share-umai"
+  },
+  {
+   "@id": "urn:ujg:umai:share-t14",
+   "@type": "Transition",
+   "label": "The server uses ACP",
+   "from": "urn:ujg:umai:share-updating",
+   "to": "urn:ujg:umai:share-unsupported",
+   "tags": [
+    "error"
+   ]
+  },
+  {
+   "@id": "urn:ujg:umai:share-t15",
+   "@type": "Transition",
+   "label": "Saving failed",
+   "from": "urn:ujg:umai:share-updating",
+   "to": "urn:ujg:umai:share-error",
+   "tags": [
+    "error"
+   ]
+  },
+  {
+   "@id": "urn:ujg:umai:share-t16",
+   "@type": "Transition",
+   "label": "Closed",
+   "from": "urn:ujg:umai:share-error",
+   "to": "urn:ujg:umai:share-closed-exit",
+   "tags": [
+    "cancel"
+   ]
+  },
+  {
+   "@id": "urn:ujg:umai:share-t17",
+   "@type": "Transition",
+   "label": "“OK”: the permission stays as it was",
+   "from": "urn:ujg:umai:share-unsupported",
+   "to": "urn:ujg:umai:share-umai",
+   "tags": [
+    "back"
+   ]
+  },
+  {
+   "@id": "urn:ujg:umai:share-t18",
+   "@type": "Transition",
+   "label": "Change the permission again",
+   "from": "urn:ujg:umai:share-public",
+   "to": "urn:ujg:umai:share-access"
+  },
+  {
+   "@id": "urn:ujg:umai:share-t19",
+   "@type": "Transition",
+   "label": "Link copied, closed",
+   "from": "urn:ujg:umai:share-public",
+   "to": "urn:ujg:umai:share-closed-exit",
+   "tags": [
+    "outcome"
+   ]
+  },
+  {
+   "@id": "urn:ujg:umai:share-t20",
+   "@type": "Transition",
+   "label": "“Download” or copied",
+   "from": "urn:ujg:umai:share-jsonld",
+   "to": "urn:ujg:umai:share-closed-exit",
+   "tags": [
+    "outcome"
+   ]
+  },
+  {
+   "@id": "urn:ujg:umai:share-t21",
+   "@type": "Transition",
+   "label": "“Print”: the browser's print dialog",
+   "from": "urn:ujg:umai:share-print",
+   "to": "urn:ujg:umai:share-closed-exit",
+   "tags": [
+    "outcome"
+   ]
+  },
+  {
+   "@id": "urn:ujg:umai:share-t22",
+   "@type": "Transition",
+   "label": "Closed",
+   "from": "urn:ujg:umai:share-umai",
+   "to": "urn:ujg:umai:share-closed-exit",
+   "tags": [
+    "cancel"
+   ]
+  },
+  {
+   "@id": "urn:ujg:umai:share-journey",
+   "@type": "Journey",
+   "label": "Share a recipe",
+   "defaultEntryRef": "urn:ujg:umai:share-open-entry",
+   "entryRefs": [
+    "urn:ujg:umai:share-open-entry",
+    "urn:ujg:umai:share-local-entry"
+   ],
+   "stateRefs": [
+    "urn:ujg:umai:share-umai",
+    "urn:ujg:umai:share-solid",
+    "urn:ujg:umai:share-access",
+    "urn:ujg:umai:share-updating",
+    "urn:ujg:umai:share-public",
+    "urn:ujg:umai:share-unsupported",
+    "urn:ujg:umai:share-error",
+    "urn:ujg:umai:share-disconnected",
+    "urn:ujg:umai:share-jsonld",
+    "urn:ujg:umai:share-print"
+   ],
+   "transitionRefs": [
+    "urn:ujg:umai:share-t1",
+    "urn:ujg:umai:share-t2",
+    "urn:ujg:umai:share-t3",
+    "urn:ujg:umai:share-t4",
+    "urn:ujg:umai:share-t5",
+    "urn:ujg:umai:share-t6",
+    "urn:ujg:umai:share-t7",
+    "urn:ujg:umai:share-t8",
+    "urn:ujg:umai:share-t9",
+    "urn:ujg:umai:share-t10",
+    "urn:ujg:umai:share-t11",
+    "urn:ujg:umai:share-t12",
+    "urn:ujg:umai:share-t13",
+    "urn:ujg:umai:share-t14",
+    "urn:ujg:umai:share-t15",
+    "urn:ujg:umai:share-t16",
+    "urn:ujg:umai:share-t17",
+    "urn:ujg:umai:share-t18",
+    "urn:ujg:umai:share-t19",
+    "urn:ujg:umai:share-t20",
+    "urn:ujg:umai:share-t21",
+    "urn:ujg:umai:share-t22"
+   ],
+   "exitRefs": [
+    "urn:ujg:umai:share-closed-exit"
+   ]
+  },
+  {
+   "@id": "urn:ujg:umai:kitchen-cook-entry",
+   "@type": "JourneyEntry",
+   "label": "“Cook”",
+   "stateRef": "urn:ujg:umai:kitchen-ingredients"
+  },
+  {
+   "@id": "urn:ujg:umai:kitchen-open-entry",
+   "@type": "JourneyEntry",
+   "label": "“Kitchen”",
+   "stateRef": "urn:ujg:umai:kitchen-dishes"
+  },
+  {
+   "@id": "urn:ujg:umai:kitchen-dishes",
+   "@type": "State",
+   "label": "“What's cooking?”: all dishes being cooked"
+  },
+  {
+   "@id": "urn:ujg:umai:kitchen-ingredients",
+   "@type": "State",
+   "label": "“Ingredients” to get ready"
+  },
+  {
+   "@id": "urn:ujg:umai:kitchen-step",
+   "@type": "State",
+   "label": "“Step …”, one step at a time"
+  },
+  {
+   "@id": "urn:ujg:umai:kitchen-completed",
+   "@type": "State",
+   "label": "“That's it!” with “Finish”"
+  },
+  {
+   "@id": "urn:ujg:umai:kitchen-timers",
+   "@type": "State",
+   "label": "“Timers”: start, pause, stop, delete"
+  },
+  {
+   "@id": "urn:ujg:umai:kitchen-newtimer",
+   "@type": "State",
+   "label": "“New timer”: name and duration"
+  },
+  {
+   "@id": "urn:ujg:umai:kitchen-timeout",
+   "@type": "State",
+   "label": "“Time's up!”"
+  },
+  {
+   "@id": "urn:ujg:umai:kitchen-closed-exit",
+   "@type": "JourneyExit",
+   "label": "Kitchen closed"
+  },
+  {
+   "@id": "urn:ujg:umai:kitchen-t1",
+   "@type": "Transition",
+   "label": "Pick a dish",
+   "from": "urn:ujg:umai:kitchen-dishes",
+   "to": "urn:ujg:umai:kitchen-step"
+  },
+  {
+   "@id": "urn:ujg:umai:kitchen-t2",
+   "@type": "Transition",
+   "label": "“Close the kitchen”",
+   "from": "urn:ujg:umai:kitchen-dishes",
+   "to": "urn:ujg:umai:kitchen-closed-exit",
+   "tags": [
+    "back"
+   ]
+  },
+  {
+   "@id": "urn:ujg:umai:kitchen-t3",
+   "@type": "Transition",
+   "label": "“Next”",
+   "from": "urn:ujg:umai:kitchen-ingredients",
+   "to": "urn:ujg:umai:kitchen-step",
+   "tags": [
+    "primary"
+   ]
+  },
+  {
+   "@id": "urn:ujg:umai:kitchen-t4",
+   "@type": "Transition",
+   "label": "“Previous” (first step)",
+   "from": "urn:ujg:umai:kitchen-step",
+   "to": "urn:ujg:umai:kitchen-ingredients",
+   "tags": [
+    "back"
+   ]
+  },
+  {
+   "@id": "urn:ujg:umai:kitchen-t5",
+   "@type": "Transition",
+   "label": "“Next” or “Previous”",
+   "from": "urn:ujg:umai:kitchen-step",
+   "to": "urn:ujg:umai:kitchen-step"
+  },
+  {
+   "@id": "urn:ujg:umai:kitchen-t6",
+   "@type": "Transition",
+   "label": "“Next” (last step)",
+   "from": "urn:ujg:umai:kitchen-step",
+   "to": "urn:ujg:umai:kitchen-completed",
+   "tags": [
+    "primary"
+   ]
+  },
+  {
+   "@id": "urn:ujg:umai:kitchen-t7",
+   "@type": "Transition",
+   "label": "“Previous”",
+   "from": "urn:ujg:umai:kitchen-completed",
+   "to": "urn:ujg:umai:kitchen-step",
+   "tags": [
+    "back"
+   ]
+  },
+  {
+   "@id": "urn:ujg:umai:kitchen-t8",
+   "@type": "Transition",
+   "label": "“Finish”",
+   "from": "urn:ujg:umai:kitchen-completed",
+   "to": "urn:ujg:umai:kitchen-closed-exit",
+   "tags": [
+    "outcome"
+   ]
+  },
+  {
+   "@id": "urn:ujg:umai:kitchen-t9",
+   "@type": "Transition",
+   "label": "“Show kitchen” (several dishes)",
+   "from": "urn:ujg:umai:kitchen-step",
+   "to": "urn:ujg:umai:kitchen-dishes"
+  },
+  {
+   "@id": "urn:ujg:umai:kitchen-t10",
+   "@type": "Transition",
+   "label": "“Show timers”",
+   "from": "urn:ujg:umai:kitchen-step",
+   "to": "urn:ujg:umai:kitchen-timers"
+  },
+  {
+   "@id": "urn:ujg:umai:kitchen-t11",
+   "@type": "Transition",
+   "label": "“Add timer”",
+   "from": "urn:ujg:umai:kitchen-timers",
+   "to": "urn:ujg:umai:kitchen-newtimer"
+  },
+  {
+   "@id": "urn:ujg:umai:kitchen-t12",
+   "@type": "Transition",
+   "label": "“Create”",
+   "from": "urn:ujg:umai:kitchen-newtimer",
+   "to": "urn:ujg:umai:kitchen-timers"
+  },
+  {
+   "@id": "urn:ujg:umai:kitchen-t13",
+   "@type": "Transition",
+   "label": "Closed",
+   "from": "urn:ujg:umai:kitchen-timers",
+   "to": "urn:ujg:umai:kitchen-step",
+   "tags": [
+    "back"
+   ]
+  },
+  {
+   "@id": "urn:ujg:umai:kitchen-t14",
+   "@type": "Transition",
+   "label": "A timer runs out",
+   "from": "urn:ujg:umai:kitchen-timers",
+   "to": "urn:ujg:umai:kitchen-timeout"
+  },
+  {
+   "@id": "urn:ujg:umai:kitchen-t15",
+   "@type": "Transition",
+   "label": "“Stop timer”",
+   "from": "urn:ujg:umai:kitchen-timeout",
+   "to": "urn:ujg:umai:kitchen-step"
+  },
+  {
+   "@id": "urn:ujg:umai:kitchen-t16",
+   "@type": "Transition",
+   "label": "“Close the kitchen”: dishes and timers are kept in this browser only",
+   "from": "urn:ujg:umai:kitchen-ingredients",
+   "to": "urn:ujg:umai:kitchen-closed-exit",
+   "tags": [
+    "cancel"
+   ]
+  },
+  {
+   "@id": "urn:ujg:umai:kitchen-t17",
+   "@type": "Transition",
+   "label": "“Close the kitchen”",
+   "from": "urn:ujg:umai:kitchen-step",
+   "to": "urn:ujg:umai:kitchen-closed-exit",
+   "tags": [
+    "cancel"
+   ]
+  },
+  {
+   "@id": "urn:ujg:umai:kitchen-journey",
+   "@type": "Journey",
+   "label": "Cook with the kitchen mode",
+   "defaultEntryRef": "urn:ujg:umai:kitchen-cook-entry",
+   "entryRefs": [
+    "urn:ujg:umai:kitchen-cook-entry",
+    "urn:ujg:umai:kitchen-open-entry"
+   ],
+   "stateRefs": [
+    "urn:ujg:umai:kitchen-dishes",
+    "urn:ujg:umai:kitchen-ingredients",
+    "urn:ujg:umai:kitchen-step",
+    "urn:ujg:umai:kitchen-completed",
+    "urn:ujg:umai:kitchen-timers",
+    "urn:ujg:umai:kitchen-newtimer",
+    "urn:ujg:umai:kitchen-timeout"
+   ],
+   "transitionRefs": [
+    "urn:ujg:umai:kitchen-t1",
+    "urn:ujg:umai:kitchen-t2",
+    "urn:ujg:umai:kitchen-t3",
+    "urn:ujg:umai:kitchen-t4",
+    "urn:ujg:umai:kitchen-t5",
+    "urn:ujg:umai:kitchen-t6",
+    "urn:ujg:umai:kitchen-t7",
+    "urn:ujg:umai:kitchen-t8",
+    "urn:ujg:umai:kitchen-t9",
+    "urn:ujg:umai:kitchen-t10",
+    "urn:ujg:umai:kitchen-t11",
+    "urn:ujg:umai:kitchen-t12",
+    "urn:ujg:umai:kitchen-t13",
+    "urn:ujg:umai:kitchen-t14",
+    "urn:ujg:umai:kitchen-t15",
+    "urn:ujg:umai:kitchen-t16",
+    "urn:ujg:umai:kitchen-t17"
+   ],
+   "exitRefs": [
+    "urn:ujg:umai:kitchen-closed-exit"
+   ]
+  },
+  {
+   "@id": "urn:ujg:umai:cloud-online-entry",
+   "@type": "JourneyEntry",
+   "label": "Cloud button, signed in",
+   "stateRef": "urn:ujg:umai:cloud-online"
+  },
+  {
+   "@id": "urn:ujg:umai:cloud-disconnected-entry",
+   "@type": "JourneyEntry",
+   "label": "Cloud button, was signed in before",
+   "stateRef": "urn:ujg:umai:cloud-disconnected"
+  },
+  {
+   "@id": "urn:ujg:umai:cloud-never-entry",
+   "@type": "JourneyEntry",
+   "label": "Cloud button or “Log in”, never signed in",
+   "stateRef": "urn:ujg:umai:cloud-signin-flow"
+  },
+  {
+   "@id": "urn:ujg:umai:cloud-signin-flow",
+   "@type": "CompositeState",
+   "label": "“Connect to cloud”",
+   "subjourneyRefs": [
+    "urn:ujg:umai:signin-journey"
+   ]
+  },
+  {
+   "@id": "urn:ujg:umai:cloud-online",
+   "@type": "State",
+   "label": "“Online”: name, “Synchronize now”, “Log out”; “Advanced options” for reconnecting and synchronizing at start and every 10 minutes"
+  },
+  {
+   "@id": "urn:ujg:umai:cloud-syncing",
+   "@type": "State",
+   "label": "“Syncing in progress...”"
+  },
+  {
+   "@id": "urn:ujg:umai:cloud-syncfailed",
+   "@type": "State",
+   "label": "“Synchronization failed, please try again later”; the cloud button still says online"
+  },
+  {
+   "@id": "urn:ujg:umai:cloud-disconnected",
+   "@type": "State",
+   "label": "“Connect to cloud” with the number of pending updates: “Reconnect” or “Log out”"
+  },
+  {
+   "@id": "urn:ujg:umai:cloud-logout",
+   "@type": "State",
+   "label": "“Are you sure?”: “Logging out will remove all the recipes from this device”; warns if changes haven't been synchronized"
+  },
+  {
+   "@id": "urn:ujg:umai:cloud-closed-exit",
+   "@type": "JourneyExit",
+   "label": "Closed"
+  },
+  {
+   "@id": "urn:ujg:umai:cloud-out-exit",
+   "@type": "JourneyExit",
+   "label": "Logged out"
+  },
+  {
+   "@id": "urn:ujg:umai:cloud-t1",
+   "@type": "Transition",
+   "label": "“Synchronize now”: read the pod, then send what is new here",
+   "from": "urn:ujg:umai:cloud-online",
+   "to": "urn:ujg:umai:cloud-syncing",
+   "tags": [
+    "primary",
+    "pod-write"
+   ]
+  },
+  {
+   "@id": "urn:ujg:umai:cloud-t2",
+   "@type": "Transition",
+   "label": "Everything up to date",
+   "from": "urn:ujg:umai:cloud-syncing",
+   "to": "urn:ujg:umai:cloud-closed-exit",
+   "tags": [
+    "primary",
+    "outcome"
+   ]
+  },
+  {
+   "@id": "urn:ujg:umai:cloud-t3",
+   "@type": "Transition",
+   "label": "Pod not reachable",
+   "from": "urn:ujg:umai:cloud-syncing",
+   "to": "urn:ujg:umai:cloud-syncfailed",
+   "tags": [
+    "error"
+   ]
+  },
+  {
+   "@id": "urn:ujg:umai:cloud-t4",
+   "@type": "Transition",
+   "label": "Try again; changes stay in this browser until then",
+   "from": "urn:ujg:umai:cloud-syncfailed",
+   "to": "urn:ujg:umai:cloud-syncing"
+  },
+  {
+   "@id": "urn:ujg:umai:cloud-t5",
+   "@type": "Transition",
+   "label": "Go on working in this browser",
+   "from": "urn:ujg:umai:cloud-syncfailed",
+   "to": "urn:ujg:umai:cloud-closed-exit"
+  },
+  {
+   "@id": "urn:ujg:umai:cloud-t6",
+   "@type": "Transition",
+   "label": "Closed",
+   "from": "urn:ujg:umai:cloud-online",
+   "to": "urn:ujg:umai:cloud-closed-exit",
+   "tags": [
+    "back"
+   ]
+  },
+  {
+   "@id": "urn:ujg:umai:cloud-t7",
+   "@type": "Transition",
+   "label": "“Reconnect”: through the provider",
+   "from": "urn:ujg:umai:cloud-disconnected",
+   "to": "urn:ujg:umai:cloud-signin-flow",
+   "tags": [
+    "primary"
+   ]
+  },
+  {
+   "@id": "urn:ujg:umai:cloud-t8",
+   "@type": "Transition",
+   "label": "Closed",
+   "from": "urn:ujg:umai:cloud-disconnected",
+   "to": "urn:ujg:umai:cloud-closed-exit",
+   "tags": [
+    "back"
+   ]
+  },
+  {
+   "@id": "urn:ujg:umai:cloud-t9",
+   "@type": "Transition",
+   "label": "Connected and synchronized, or closed",
+   "from": "urn:ujg:umai:cloud-signin-flow",
+   "to": "urn:ujg:umai:cloud-closed-exit"
+  },
+  {
+   "@id": "urn:ujg:umai:cloud-t10",
+   "@type": "Transition",
+   "label": "“No thanks, I want to keep my data offline”: the cloud button disappears",
+   "from": "urn:ujg:umai:cloud-signin-flow",
+   "to": "urn:ujg:umai:cloud-closed-exit",
+   "tags": [
+    "cancel"
+   ]
+  },
+  {
+   "@id": "urn:ujg:umai:cloud-t11",
+   "@type": "Transition",
+   "label": "“Log out”",
+   "from": "urn:ujg:umai:cloud-online",
+   "to": "urn:ujg:umai:cloud-logout"
+  },
+  {
+   "@id": "urn:ujg:umai:cloud-t12",
+   "@type": "Transition",
+   "label": "“Log out”",
+   "from": "urn:ujg:umai:cloud-disconnected",
+   "to": "urn:ujg:umai:cloud-logout"
+  },
+  {
+   "@id": "urn:ujg:umai:cloud-t13",
+   "@type": "Transition",
+   "label": "“Log out”: recipes are deleted from this browser, the pod keeps its copy",
+   "from": "urn:ujg:umai:cloud-logout",
+   "to": "urn:ujg:umai:cloud-out-exit",
+   "tags": [
+    "delete"
+   ]
+  },
+  {
+   "@id": "urn:ujg:umai:cloud-t14",
+   "@type": "Transition",
+   "label": "“Cancel”",
+   "from": "urn:ujg:umai:cloud-logout",
+   "to": "urn:ujg:umai:cloud-closed-exit",
+   "tags": [
+    "cancel"
+   ]
+  },
+  {
+   "@id": "urn:ujg:umai:cloud-journey",
+   "@type": "Journey",
+   "label": "Cloud: connect, synchronize, log out",
+   "defaultEntryRef": "urn:ujg:umai:cloud-online-entry",
+   "entryRefs": [
+    "urn:ujg:umai:cloud-online-entry",
+    "urn:ujg:umai:cloud-disconnected-entry",
+    "urn:ujg:umai:cloud-never-entry"
+   ],
+   "stateRefs": [
+    "urn:ujg:umai:cloud-signin-flow",
+    "urn:ujg:umai:cloud-online",
+    "urn:ujg:umai:cloud-syncing",
+    "urn:ujg:umai:cloud-syncfailed",
+    "urn:ujg:umai:cloud-disconnected",
+    "urn:ujg:umai:cloud-logout"
+   ],
+   "transitionRefs": [
+    "urn:ujg:umai:cloud-t1",
+    "urn:ujg:umai:cloud-t2",
+    "urn:ujg:umai:cloud-t3",
+    "urn:ujg:umai:cloud-t4",
+    "urn:ujg:umai:cloud-t5",
+    "urn:ujg:umai:cloud-t6",
+    "urn:ujg:umai:cloud-t7",
+    "urn:ujg:umai:cloud-t8",
+    "urn:ujg:umai:cloud-t9",
+    "urn:ujg:umai:cloud-t10",
+    "urn:ujg:umai:cloud-t11",
+    "urn:ujg:umai:cloud-t12",
+    "urn:ujg:umai:cloud-t13",
+    "urn:ujg:umai:cloud-t14"
+   ],
+   "exitRefs": [
+    "urn:ujg:umai:cloud-closed-exit",
+    "urn:ujg:umai:cloud-out-exit"
+   ]
+  },
+  {
+   "@id": "urn:ujg:umai:settings-open-entry",
+   "@type": "JourneyEntry",
+   "label": "Menu → “Settings”",
+   "stateRef": "urn:ujg:umai:settings-dialog"
+  },
+  {
+   "@id": "urn:ujg:umai:settings-dialog",
+   "@type": "State",
+   "label": "“Settings”: language, animations, keep the screen awake while cooking, proxy for imports"
+  },
+  {
+   "@id": "urn:ujg:umai:settings-closed-exit",
+   "@type": "JourneyExit",
+   "label": "Closed"
+  },
+  {
+   "@id": "urn:ujg:umai:settings-t1",
+   "@type": "Transition",
+   "label": "Change language, a switch or “Proxy url” (kept in this browser)",
+   "from": "urn:ujg:umai:settings-dialog",
+   "to": "urn:ujg:umai:settings-dialog"
+  },
+  {
+   "@id": "urn:ujg:umai:settings-t2",
+   "@type": "Transition",
+   "label": "Closed",
+   "from": "urn:ujg:umai:settings-dialog",
+   "to": "urn:ujg:umai:settings-closed-exit",
+   "tags": [
+    "back"
+   ]
+  },
+  {
+   "@id": "urn:ujg:umai:settings-journey",
+   "@type": "Journey",
+   "label": "Settings",
+   "defaultEntryRef": "urn:ujg:umai:settings-open-entry",
+   "entryRefs": [
+    "urn:ujg:umai:settings-open-entry"
+   ],
+   "stateRefs": [
+    "urn:ujg:umai:settings-dialog"
+   ],
+   "transitionRefs": [
+    "urn:ujg:umai:settings-t1",
+    "urn:ujg:umai:settings-t2"
+   ],
+   "exitRefs": [
+    "urn:ujg:umai:settings-closed-exit"
+   ]
+  },
+  {
+   "@id": "urn:ujg:umai:viewer-link-entry",
+   "@type": "JourneyEntry",
+   "label": "Open a shared link",
+   "stateRef": "urn:ujg:umai:viewer-searching"
+  },
+  {
+   "@id": "urn:ujg:umai:viewer-open-entry",
+   "@type": "JourneyEntry",
+   "label": "Open /viewer",
+   "stateRef": "urn:ujg:umai:viewer-form"
+  },
+  {
+   "@id": "urn:ujg:umai:viewer-form",
+   "@type": "State",
+   "label": "“Recipes viewer”: “Solid document url” and “Search”; no sign-in needed"
+  },
+  {
+   "@id": "urn:ujg:umai:viewer-searching",
+   "@type": "State",
+   "label": "“Searching recipes...”"
+  },
+  {
+   "@id": "urn:ujg:umai:viewer-missing",
+   "@type": "State",
+   "label": "“We couldn't find a recipe at …”: nothing there, or it is private"
+  },
+  {
+   "@id": "urn:ujg:umai:viewer-recipe",
+   "@type": "State",
+   "label": "Shared recipe with its author; “Save in my cookbook”, “Print”, “View more recipes”"
+  },
+  {
+   "@id": "urn:ujg:umai:viewer-collection",
+   "@type": "State",
+   "label": "List of shared recipes, “Created by …”"
+  },
+  {
+   "@id": "urn:ujg:umai:viewer-own",
+   "@type": "State",
+   "label": "The same recipe with “Open in your cookbook”"
+  },
+  {
+   "@id": "urn:ujg:umai:viewer-cookbook-exit",
+   "@type": "JourneyExit",
+   "label": "In the own cookbook"
+  },
+  {
+   "@id": "urn:ujg:umai:viewer-left-exit",
+   "@type": "JourneyExit",
+   "label": "Viewer left"
+  },
+  {
+   "@id": "urn:ujg:umai:viewer-t1",
+   "@type": "Transition",
+   "label": "“Search”",
+   "from": "urn:ujg:umai:viewer-form",
+   "to": "urn:ujg:umai:viewer-searching",
+   "tags": [
+    "primary"
+   ]
+  },
+  {
+   "@id": "urn:ujg:umai:viewer-t2",
+   "@type": "Transition",
+   "label": "“head back home”",
+   "from": "urn:ujg:umai:viewer-form",
+   "to": "urn:ujg:umai:viewer-left-exit",
+   "tags": [
+    "back"
+   ]
+  },
+  {
+   "@id": "urn:ujg:umai:viewer-t3",
+   "@type": "Transition",
+   "label": "A recipe",
+   "from": "urn:ujg:umai:viewer-searching",
+   "to": "urn:ujg:umai:viewer-recipe",
+   "tags": [
+    "primary"
+   ]
+  },
+  {
+   "@id": "urn:ujg:umai:viewer-t4",
+   "@type": "Transition",
+   "label": "A public list or a folder of recipes",
+   "from": "urn:ujg:umai:viewer-searching",
+   "to": "urn:ujg:umai:viewer-collection"
+  },
+  {
+   "@id": "urn:ujg:umai:viewer-t5",
+   "@type": "Transition",
+   "label": "Nothing readable; somebody who was signed in before is sent to the provider again first",
+   "from": "urn:ujg:umai:viewer-searching",
+   "to": "urn:ujg:umai:viewer-missing",
+   "tags": [
+    "error"
+   ]
+  },
+  {
+   "@id": "urn:ujg:umai:viewer-t6",
+   "@type": "Transition",
+   "label": "“Search” with another address",
+   "from": "urn:ujg:umai:viewer-missing",
+   "to": "urn:ujg:umai:viewer-searching"
+  },
+  {
+   "@id": "urn:ujg:umai:viewer-t7",
+   "@type": "Transition",
+   "label": "“View more recipes” (only for recipes in a public list or folder)",
+   "from": "urn:ujg:umai:viewer-recipe",
+   "to": "urn:ujg:umai:viewer-collection"
+  },
+  {
+   "@id": "urn:ujg:umai:viewer-t8",
+   "@type": "Transition",
+   "label": "Click a recipe",
+   "from": "urn:ujg:umai:viewer-collection",
+   "to": "urn:ujg:umai:viewer-recipe"
+  },
+  {
+   "@id": "urn:ujg:umai:viewer-t9",
+   "@type": "Transition",
+   "label": "Leave",
+   "from": "urn:ujg:umai:viewer-collection",
+   "to": "urn:ujg:umai:viewer-left-exit",
+   "tags": [
+    "back"
+   ]
+  },
+  {
+   "@id": "urn:ujg:umai:viewer-t10",
+   "@type": "Transition",
+   "label": "The recipe is in the own cookbook already",
+   "from": "urn:ujg:umai:viewer-recipe",
+   "to": "urn:ujg:umai:viewer-own"
+  },
+  {
+   "@id": "urn:ujg:umai:viewer-t11",
+   "@type": "Transition",
+   "label": "“Open in your cookbook”",
+   "from": "urn:ujg:umai:viewer-own",
+   "to": "urn:ujg:umai:viewer-cookbook-exit"
+  },
+  {
+   "@id": "urn:ujg:umai:viewer-t12",
+   "@type": "Transition",
+   "label": "“Save in my cookbook”: an own copy, which later changes don't reach",
+   "from": "urn:ujg:umai:viewer-recipe",
+   "to": "urn:ujg:umai:viewer-cookbook-exit",
+   "tags": [
+    "primary",
+    "outcome",
+    "pod-write"
+   ]
+  },
+  {
+   "@id": "urn:ujg:umai:viewer-t13",
+   "@type": "Transition",
+   "label": "Leave",
+   "from": "urn:ujg:umai:viewer-recipe",
+   "to": "urn:ujg:umai:viewer-left-exit",
+   "tags": [
+    "back"
+   ]
+  },
+  {
+   "@id": "urn:ujg:umai:viewer-journey",
+   "@type": "Journey",
+   "label": "Look at shared recipes",
+   "defaultEntryRef": "urn:ujg:umai:viewer-link-entry",
+   "entryRefs": [
+    "urn:ujg:umai:viewer-link-entry",
+    "urn:ujg:umai:viewer-open-entry"
+   ],
+   "stateRefs": [
+    "urn:ujg:umai:viewer-form",
+    "urn:ujg:umai:viewer-searching",
+    "urn:ujg:umai:viewer-missing",
+    "urn:ujg:umai:viewer-recipe",
+    "urn:ujg:umai:viewer-collection",
+    "urn:ujg:umai:viewer-own"
+   ],
+   "transitionRefs": [
+    "urn:ujg:umai:viewer-t1",
+    "urn:ujg:umai:viewer-t2",
+    "urn:ujg:umai:viewer-t3",
+    "urn:ujg:umai:viewer-t4",
+    "urn:ujg:umai:viewer-t5",
+    "urn:ujg:umai:viewer-t6",
+    "urn:ujg:umai:viewer-t7",
+    "urn:ujg:umai:viewer-t8",
+    "urn:ujg:umai:viewer-t9",
+    "urn:ujg:umai:viewer-t10",
+    "urn:ujg:umai:viewer-t11",
+    "urn:ujg:umai:viewer-t12",
+    "urn:ujg:umai:viewer-t13"
+   ],
+   "exitRefs": [
+    "urn:ujg:umai:viewer-cookbook-exit",
+    "urn:ujg:umai:viewer-left-exit"
+   ]
+  },
+  {
+   "@id": "urn:ujg:umai:app-loading-surface",
+   "@type": "Surface",
+   "graphNodeRef": "urn:ujg:umai:app-loading"
+  },
+  {
+   "@id": "urn:ujg:umai:app-start-surface",
+   "@type": "Surface",
+   "graphNodeRef": "urn:ujg:umai:app-start"
+  },
+  {
+   "@id": "urn:ujg:umai:app-first-surface",
+   "@type": "Surface",
+   "graphNodeRef": "urn:ujg:umai:app-first"
+  },
+  {
+   "@id": "urn:ujg:umai:app-home-surface",
+   "@type": "Surface",
+   "graphNodeRef": "urn:ujg:umai:app-home"
+  },
+  {
+   "@id": "urn:ujg:umai:app-nothing-surface",
+   "@type": "Surface",
+   "graphNodeRef": "urn:ujg:umai:app-nothing"
+  },
+  {
+   "@id": "urn:ujg:umai:app-crash-surface",
+   "@type": "Surface",
+   "graphNodeRef": "urn:ujg:umai:app-crash"
+  },
+  {
+   "@id": "urn:ujg:umai:app-notfound-surface",
+   "@type": "Surface",
+   "graphNodeRef": "urn:ujg:umai:app-notfound"
+  },
+  {
+   "@id": "urn:ujg:umai:signin-form-surface",
+   "@type": "Surface",
+   "graphNodeRef": "urn:ujg:umai:signin-form"
+  },
+  {
+   "@id": "urn:ujg:umai:signin-connecting-surface",
+   "@type": "Surface",
+   "graphNodeRef": "urn:ujg:umai:signin-connecting"
+  },
+  {
+   "@id": "urn:ujg:umai:signin-failed-surface",
+   "@type": "Surface",
+   "graphNodeRef": "urn:ujg:umai:signin-failed"
+  },
+  {
+   "@id": "urn:ujg:umai:signin-logout-surface",
+   "@type": "Surface",
+   "graphNodeRef": "urn:ujg:umai:signin-logout"
+  },
+  {
+   "@id": "urn:ujg:umai:signin-create-surface",
+   "@type": "Surface",
+   "graphNodeRef": "urn:ujg:umai:signin-create"
+  },
+  {
+   "@id": "urn:ujg:umai:signin-exists-surface",
+   "@type": "Surface",
+   "graphNodeRef": "urn:ujg:umai:signin-exists"
+  },
+  {
+   "@id": "urn:ujg:umai:signin-creating-surface",
+   "@type": "Surface",
+   "graphNodeRef": "urn:ujg:umai:signin-creating"
+  },
+  {
+   "@id": "urn:ujg:umai:provider-page-surface",
+   "@type": "Surface",
+   "graphNodeRef": "urn:ujg:umai:provider-page"
+  },
+  {
+   "@id": "urn:ujg:umai:write-form-surface",
+   "@type": "Surface",
+   "graphNodeRef": "urn:ujg:umai:write-form"
+  },
+  {
+   "@id": "urn:ujg:umai:write-missing-surface",
+   "@type": "Surface",
+   "graphNodeRef": "urn:ujg:umai:write-missing"
+  },
+  {
+   "@id": "urn:ujg:umai:write-image-surface",
+   "@type": "Surface",
+   "graphNodeRef": "urn:ujg:umai:write-image"
+  },
+  {
+   "@id": "urn:ujg:umai:write-delete-surface",
+   "@type": "Surface",
+   "graphNodeRef": "urn:ujg:umai:write-delete"
+  },
+  {
+   "@id": "urn:ujg:umai:write-saved-surface",
+   "@type": "Surface",
+   "graphNodeRef": "urn:ujg:umai:write-saved"
+  },
+  {
+   "@id": "urn:ujg:umai:import-form-surface",
+   "@type": "Surface",
+   "graphNodeRef": "urn:ujg:umai:import-form"
+  },
+  {
+   "@id": "urn:ujg:umai:import-proxyhelp-surface",
+   "@type": "Surface",
+   "graphNodeRef": "urn:ujg:umai:import-proxyhelp"
+  },
+  {
+   "@id": "urn:ujg:umai:import-scanning-surface",
+   "@type": "Surface",
+   "graphNodeRef": "urn:ujg:umai:import-scanning"
+  },
+  {
+   "@id": "urn:ujg:umai:import-results-surface",
+   "@type": "Surface",
+   "graphNodeRef": "urn:ujg:umai:import-results"
+  },
+  {
+   "@id": "urn:ujg:umai:import-failed-surface",
+   "@type": "Surface",
+   "graphNodeRef": "urn:ujg:umai:import-failed"
+  },
+  {
+   "@id": "urn:ujg:umai:import-html-surface",
+   "@type": "Surface",
+   "graphNodeRef": "urn:ujg:umai:import-html"
+  },
+  {
+   "@id": "urn:ujg:umai:recipe-details-surface",
+   "@type": "Surface",
+   "graphNodeRef": "urn:ujg:umai:recipe-details"
+  },
+  {
+   "@id": "urn:ujg:umai:share-umai-surface",
+   "@type": "Surface",
+   "graphNodeRef": "urn:ujg:umai:share-umai"
+  },
+  {
+   "@id": "urn:ujg:umai:share-solid-surface",
+   "@type": "Surface",
+   "graphNodeRef": "urn:ujg:umai:share-solid"
+  },
+  {
+   "@id": "urn:ujg:umai:share-access-surface",
+   "@type": "Surface",
+   "graphNodeRef": "urn:ujg:umai:share-access"
+  },
+  {
+   "@id": "urn:ujg:umai:share-updating-surface",
+   "@type": "Surface",
+   "graphNodeRef": "urn:ujg:umai:share-updating"
+  },
+  {
+   "@id": "urn:ujg:umai:share-public-surface",
+   "@type": "Surface",
+   "graphNodeRef": "urn:ujg:umai:share-public"
+  },
+  {
+   "@id": "urn:ujg:umai:share-unsupported-surface",
+   "@type": "Surface",
+   "graphNodeRef": "urn:ujg:umai:share-unsupported"
+  },
+  {
+   "@id": "urn:ujg:umai:share-error-surface",
+   "@type": "Surface",
+   "graphNodeRef": "urn:ujg:umai:share-error"
+  },
+  {
+   "@id": "urn:ujg:umai:share-disconnected-surface",
+   "@type": "Surface",
+   "graphNodeRef": "urn:ujg:umai:share-disconnected"
+  },
+  {
+   "@id": "urn:ujg:umai:share-jsonld-surface",
+   "@type": "Surface",
+   "graphNodeRef": "urn:ujg:umai:share-jsonld"
+  },
+  {
+   "@id": "urn:ujg:umai:share-print-surface",
+   "@type": "Surface",
+   "graphNodeRef": "urn:ujg:umai:share-print"
+  },
+  {
+   "@id": "urn:ujg:umai:kitchen-dishes-surface",
+   "@type": "Surface",
+   "graphNodeRef": "urn:ujg:umai:kitchen-dishes"
+  },
+  {
+   "@id": "urn:ujg:umai:kitchen-ingredients-surface",
+   "@type": "Surface",
+   "graphNodeRef": "urn:ujg:umai:kitchen-ingredients"
+  },
+  {
+   "@id": "urn:ujg:umai:kitchen-step-surface",
+   "@type": "Surface",
+   "graphNodeRef": "urn:ujg:umai:kitchen-step"
+  },
+  {
+   "@id": "urn:ujg:umai:kitchen-completed-surface",
+   "@type": "Surface",
+   "graphNodeRef": "urn:ujg:umai:kitchen-completed"
+  },
+  {
+   "@id": "urn:ujg:umai:kitchen-timers-surface",
+   "@type": "Surface",
+   "graphNodeRef": "urn:ujg:umai:kitchen-timers"
+  },
+  {
+   "@id": "urn:ujg:umai:kitchen-newtimer-surface",
+   "@type": "Surface",
+   "graphNodeRef": "urn:ujg:umai:kitchen-newtimer"
+  },
+  {
+   "@id": "urn:ujg:umai:kitchen-timeout-surface",
+   "@type": "Surface",
+   "graphNodeRef": "urn:ujg:umai:kitchen-timeout"
+  },
+  {
+   "@id": "urn:ujg:umai:cloud-online-surface",
+   "@type": "Surface",
+   "graphNodeRef": "urn:ujg:umai:cloud-online"
+  },
+  {
+   "@id": "urn:ujg:umai:cloud-syncing-surface",
+   "@type": "Surface",
+   "graphNodeRef": "urn:ujg:umai:cloud-syncing"
+  },
+  {
+   "@id": "urn:ujg:umai:cloud-syncfailed-surface",
+   "@type": "Surface",
+   "graphNodeRef": "urn:ujg:umai:cloud-syncfailed"
+  },
+  {
+   "@id": "urn:ujg:umai:cloud-disconnected-surface",
+   "@type": "Surface",
+   "graphNodeRef": "urn:ujg:umai:cloud-disconnected"
+  },
+  {
+   "@id": "urn:ujg:umai:cloud-logout-surface",
+   "@type": "Surface",
+   "graphNodeRef": "urn:ujg:umai:cloud-logout"
+  },
+  {
+   "@id": "urn:ujg:umai:settings-dialog-surface",
+   "@type": "Surface",
+   "graphNodeRef": "urn:ujg:umai:settings-dialog"
+  },
+  {
+   "@id": "urn:ujg:umai:viewer-form-surface",
+   "@type": "Surface",
+   "graphNodeRef": "urn:ujg:umai:viewer-form"
+  },
+  {
+   "@id": "urn:ujg:umai:viewer-searching-surface",
+   "@type": "Surface",
+   "graphNodeRef": "urn:ujg:umai:viewer-searching"
+  },
+  {
+   "@id": "urn:ujg:umai:viewer-missing-surface",
+   "@type": "Surface",
+   "graphNodeRef": "urn:ujg:umai:viewer-missing"
+  },
+  {
+   "@id": "urn:ujg:umai:viewer-recipe-surface",
+   "@type": "Surface",
+   "graphNodeRef": "urn:ujg:umai:viewer-recipe"
+  },
+  {
+   "@id": "urn:ujg:umai:viewer-collection-surface",
+   "@type": "Surface",
+   "graphNodeRef": "urn:ujg:umai:viewer-collection"
+  },
+  {
+   "@id": "urn:ujg:umai:viewer-own-surface",
+   "@type": "Surface",
+   "graphNodeRef": "urn:ujg:umai:viewer-own"
+  }
+ ]
+}

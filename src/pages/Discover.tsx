@@ -1,5 +1,5 @@
 import { useMemo, useState, type ReactNode } from "react";
-import { topTerms, useAllRegions } from "@/lib/regions";
+import { topShapes, useAllRegions } from "@/lib/regions";
 import { curie } from "@/lib/vocab";
 import { Link } from "react-router-dom";
 import { SlidersHorizontal } from "lucide-react";
@@ -45,7 +45,7 @@ const FLOW_ACTION_LABELS: Record<string, string> = {
 
 function QuickLinks() {
   const { regions } = useAllRegions();
-  const shapeLinks = topTerms(regions, 5).map((t) => ({
+  const shapeLinks = topShapes(regions, apps.map((a) => a.id)).map((t) => ({
     label: curie(t.term),
     to: `/screens?term=${encodeURIComponent(t.term)}`,
   }));

@@ -1,0 +1,2264 @@
+{
+ "@context": [
+  "https://ujg.specs.openuji.org/ed/ns/core.context.jsonld",
+  "https://ujg.specs.openuji.org/ed/ns/graph.context.jsonld",
+  "https://ujg.specs.openuji.org/ed/ns/surface.context.jsonld",
+  "https://solid-app-gallery.mpeters.dev/journeys/ujg-ref-keys.context.jsonld"
+ ],
+ "@id": "urn:ujg:solidfocus",
+ "@type": "UJGDocument",
+ "nodes": [
+  {
+   "@id": "urn:ujg:solidfocus:web",
+   "@type": "Touchpoint",
+   "label": "Focus (web app, focus.noeldemartin.com)",
+   "journeyRefs": [
+    "urn:ujg:solidfocus:app-journey",
+    "urn:ujg:solidfocus:signin-journey",
+    "urn:ujg:solidfocus:tasks-journey",
+    "urn:ujg:solidfocus:organise-journey",
+    "urn:ujg:solidfocus:search-journey",
+    "urn:ujg:solidfocus:account-journey",
+    "urn:ujg:solidfocus:settings-journey",
+    "urn:ujg:solidfocus:migrate-journey"
+   ]
+  },
+  {
+   "@id": "urn:ujg:solidfocus:idp",
+   "@type": "Touchpoint",
+   "label": "Solid identity provider",
+   "journeyRefs": [
+    "urn:ujg:solidfocus:signin-journey",
+    "urn:ujg:solidfocus:provider-journey"
+   ]
+  },
+  {
+   "@id": "urn:ujg:solidfocus:pod",
+   "@type": "Touchpoint",
+   "label": "Solid pod (a folder per workspace, private type index)",
+   "journeyRefs": [
+    "urn:ujg:solidfocus:signin-journey",
+    "urn:ujg:solidfocus:tasks-journey",
+    "urn:ujg:solidfocus:organise-journey",
+    "urn:ujg:solidfocus:account-journey",
+    "urn:ujg:solidfocus:migrate-journey"
+   ]
+  },
+  {
+   "@id": "urn:ujg:solidfocus:app-open-entry",
+   "@type": "JourneyEntry",
+   "label": "Open Focus",
+   "stateRef": "urn:ujg:solidfocus:app-loading"
+  },
+  {
+   "@id": "urn:ujg:solidfocus:app-loading",
+   "@type": "State",
+   "label": "Start: tasks are read from this browser; a former sign-in is renewed through the provider"
+  },
+  {
+   "@id": "urn:ujg:solidfocus:app-landing",
+   "@type": "State",
+   "label": "Start page “Forget with confidence”: “Get started” or “Log in”, below that what is special about Focus"
+  },
+  {
+   "@id": "urn:ujg:solidfocus:app-first",
+   "@type": "State",
+   "label": "“Let's get started”: “To begin, create a task with the first thing you want to get done:”; “Advanced options” only after an earlier sign-in"
+  },
+  {
+   "@id": "urn:ujg:solidfocus:app-signin-flow",
+   "@type": "CompositeState",
+   "label": "Connect a Solid pod",
+   "subjourneyRefs": [
+    "urn:ujg:solidfocus:signin-journey"
+   ]
+  },
+  {
+   "@id": "urn:ujg:solidfocus:app-firstsync",
+   "@type": "State",
+   "label": "“Synchronization in progress”: all tasks are read from the pod before the app opens"
+  },
+  {
+   "@id": "urn:ujg:solidfocus:app-syncstopped",
+   "@type": "State",
+   "label": "“Synchronization stopped”: “Resume” or “Cancel”"
+  },
+  {
+   "@id": "urn:ujg:solidfocus:app-tasks-flow",
+   "@type": "CompositeState",
+   "label": "Work with tasks",
+   "subjourneyRefs": [
+    "urn:ujg:solidfocus:tasks-journey"
+   ]
+  },
+  {
+   "@id": "urn:ujg:solidfocus:app-organise-flow",
+   "@type": "CompositeState",
+   "label": "Lists and workspaces",
+   "subjourneyRefs": [
+    "urn:ujg:solidfocus:organise-journey"
+   ]
+  },
+  {
+   "@id": "urn:ujg:solidfocus:app-search-flow",
+   "@type": "CompositeState",
+   "label": "Search",
+   "subjourneyRefs": [
+    "urn:ujg:solidfocus:search-journey"
+   ]
+  },
+  {
+   "@id": "urn:ujg:solidfocus:app-account-flow",
+   "@type": "CompositeState",
+   "label": "Account and synchronization",
+   "subjourneyRefs": [
+    "urn:ujg:solidfocus:account-journey"
+   ]
+  },
+  {
+   "@id": "urn:ujg:solidfocus:app-settings-flow",
+   "@type": "CompositeState",
+   "label": "Settings",
+   "subjourneyRefs": [
+    "urn:ujg:solidfocus:settings-journey"
+   ]
+  },
+  {
+   "@id": "urn:ujg:solidfocus:app-notfound",
+   "@type": "State",
+   "label": "“Are you lost?”, or a workspace or list that couldn't be found"
+  },
+  {
+   "@id": "urn:ujg:solidfocus:app-crash",
+   "@type": "State",
+   "label": "“Oops, something went wrong!”: “Try again”, “View error details”, “Purge device”"
+  },
+  {
+   "@id": "urn:ujg:solidfocus:app-t1",
+   "@type": "Transition",
+   "label": "First visit: nothing stored",
+   "from": "urn:ujg:solidfocus:app-loading",
+   "to": "urn:ujg:solidfocus:app-landing",
+   "tags": [
+    "primary"
+   ]
+  },
+  {
+   "@id": "urn:ujg:solidfocus:app-t2",
+   "@type": "Transition",
+   "label": "Tasks found in this browser: the list last open",
+   "from": "urn:ujg:solidfocus:app-loading",
+   "to": "urn:ujg:solidfocus:app-tasks-flow"
+  },
+  {
+   "@id": "urn:ujg:solidfocus:app-t3",
+   "@type": "Transition",
+   "label": "Opened an address that doesn't exist",
+   "from": "urn:ujg:solidfocus:app-loading",
+   "to": "urn:ujg:solidfocus:app-notfound",
+   "tags": [
+    "error"
+   ]
+  },
+  {
+   "@id": "urn:ujg:solidfocus:app-t4",
+   "@type": "Transition",
+   "label": "The start fails",
+   "from": "urn:ujg:solidfocus:app-loading",
+   "to": "urn:ujg:solidfocus:app-crash",
+   "tags": [
+    "error"
+   ]
+  },
+  {
+   "@id": "urn:ujg:solidfocus:app-t5",
+   "@type": "Transition",
+   "label": "“Try again”",
+   "from": "urn:ujg:solidfocus:app-crash",
+   "to": "urn:ujg:solidfocus:app-loading"
+  },
+  {
+   "@id": "urn:ujg:solidfocus:app-t6",
+   "@type": "Transition",
+   "label": "“Purge device” confirmed: everything in this browser is deleted",
+   "from": "urn:ujg:solidfocus:app-crash",
+   "to": "urn:ujg:solidfocus:app-landing",
+   "tags": [
+    "delete"
+   ]
+  },
+  {
+   "@id": "urn:ujg:solidfocus:app-t7",
+   "@type": "Transition",
+   "label": "“Go home”",
+   "from": "urn:ujg:solidfocus:app-notfound",
+   "to": "urn:ujg:solidfocus:app-tasks-flow",
+   "tags": [
+    "back"
+   ]
+  },
+  {
+   "@id": "urn:ujg:solidfocus:app-t8",
+   "@type": "Transition",
+   "label": "“Need to log in?” (signed out)",
+   "from": "urn:ujg:solidfocus:app-notfound",
+   "to": "urn:ujg:solidfocus:app-signin-flow"
+  },
+  {
+   "@id": "urn:ujg:solidfocus:app-t9",
+   "@type": "Transition",
+   "label": "“Get started”: no account needed",
+   "from": "urn:ujg:solidfocus:app-landing",
+   "to": "urn:ujg:solidfocus:app-first",
+   "tags": [
+    "primary"
+   ]
+  },
+  {
+   "@id": "urn:ujg:solidfocus:app-t10",
+   "@type": "Transition",
+   "label": "“Log in”",
+   "from": "urn:ujg:solidfocus:app-landing",
+   "to": "urn:ujg:solidfocus:app-signin-flow"
+  },
+  {
+   "@id": "urn:ujg:solidfocus:app-t11",
+   "@type": "Transition",
+   "label": "“Continue”: workspace “Main” with the first task",
+   "from": "urn:ujg:solidfocus:app-first",
+   "to": "urn:ujg:solidfocus:app-tasks-flow",
+   "tags": [
+    "primary",
+    "outcome"
+   ]
+  },
+  {
+   "@id": "urn:ujg:solidfocus:app-t12",
+   "@type": "Transition",
+   "label": "“nevermind”",
+   "from": "urn:ujg:solidfocus:app-first",
+   "to": "urn:ujg:solidfocus:app-landing",
+   "tags": [
+    "cancel"
+   ]
+  },
+  {
+   "@id": "urn:ujg:solidfocus:app-t13",
+   "@type": "Transition",
+   "label": "“nevermind”, or not signed in",
+   "from": "urn:ujg:solidfocus:app-signin-flow",
+   "to": "urn:ujg:solidfocus:app-landing",
+   "tags": [
+    "cancel"
+   ]
+  },
+  {
+   "@id": "urn:ujg:solidfocus:app-t14",
+   "@type": "Transition",
+   "label": "Signed in on a device without tasks",
+   "from": "urn:ujg:solidfocus:app-signin-flow",
+   "to": "urn:ujg:solidfocus:app-firstsync"
+  },
+  {
+   "@id": "urn:ujg:solidfocus:app-t15",
+   "@type": "Transition",
+   "label": "Signed in, tasks already here",
+   "from": "urn:ujg:solidfocus:app-signin-flow",
+   "to": "urn:ujg:solidfocus:app-tasks-flow",
+   "tags": [
+    "outcome"
+   ]
+  },
+  {
+   "@id": "urn:ujg:solidfocus:app-t16",
+   "@type": "Transition",
+   "label": "Tasks loaded",
+   "from": "urn:ujg:solidfocus:app-firstsync",
+   "to": "urn:ujg:solidfocus:app-tasks-flow",
+   "tags": [
+    "outcome"
+   ]
+  },
+  {
+   "@id": "urn:ujg:solidfocus:app-t17",
+   "@type": "Transition",
+   "label": "No tasks in the pod yet",
+   "from": "urn:ujg:solidfocus:app-firstsync",
+   "to": "urn:ujg:solidfocus:app-first"
+  },
+  {
+   "@id": "urn:ujg:solidfocus:app-t18",
+   "@type": "Transition",
+   "label": "“Stop synchronization”, or the pod can't be read",
+   "from": "urn:ujg:solidfocus:app-firstsync",
+   "to": "urn:ujg:solidfocus:app-syncstopped",
+   "tags": [
+    "error"
+   ]
+  },
+  {
+   "@id": "urn:ujg:solidfocus:app-t19",
+   "@type": "Transition",
+   "label": "“Resume”",
+   "from": "urn:ujg:solidfocus:app-syncstopped",
+   "to": "urn:ujg:solidfocus:app-firstsync"
+  },
+  {
+   "@id": "urn:ujg:solidfocus:app-t20",
+   "@type": "Transition",
+   "label": "“Cancel”: logged out",
+   "from": "urn:ujg:solidfocus:app-syncstopped",
+   "to": "urn:ujg:solidfocus:app-landing",
+   "tags": [
+    "cancel"
+   ]
+  },
+  {
+   "@id": "urn:ujg:solidfocus:app-t21",
+   "@type": "Transition",
+   "label": "Work in the side bar",
+   "from": "urn:ujg:solidfocus:app-tasks-flow",
+   "to": "urn:ujg:solidfocus:app-organise-flow",
+   "tags": [
+    "primary"
+   ]
+  },
+  {
+   "@id": "urn:ujg:solidfocus:app-t22",
+   "@type": "Transition",
+   "label": "Back to the tasks",
+   "from": "urn:ujg:solidfocus:app-organise-flow",
+   "to": "urn:ujg:solidfocus:app-tasks-flow",
+   "tags": [
+    "back"
+   ]
+  },
+  {
+   "@id": "urn:ujg:solidfocus:app-t23",
+   "@type": "Transition",
+   "label": "Magnifier or “s”",
+   "from": "urn:ujg:solidfocus:app-tasks-flow",
+   "to": "urn:ujg:solidfocus:app-search-flow"
+  },
+  {
+   "@id": "urn:ujg:solidfocus:app-t24",
+   "@type": "Transition",
+   "label": "Result opened, or closed",
+   "from": "urn:ujg:solidfocus:app-search-flow",
+   "to": "urn:ujg:solidfocus:app-tasks-flow",
+   "tags": [
+    "back"
+   ]
+  },
+  {
+   "@id": "urn:ujg:solidfocus:app-t25",
+   "@type": "Transition",
+   "label": "Profile picture in the header",
+   "from": "urn:ujg:solidfocus:app-tasks-flow",
+   "to": "urn:ujg:solidfocus:app-account-flow"
+  },
+  {
+   "@id": "urn:ujg:solidfocus:app-t26",
+   "@type": "Transition",
+   "label": "Closed",
+   "from": "urn:ujg:solidfocus:app-account-flow",
+   "to": "urn:ujg:solidfocus:app-tasks-flow",
+   "tags": [
+    "back"
+   ]
+  },
+  {
+   "@id": "urn:ujg:solidfocus:app-t27",
+   "@type": "Transition",
+   "label": "Logged out: nothing left in this browser",
+   "from": "urn:ujg:solidfocus:app-account-flow",
+   "to": "urn:ujg:solidfocus:app-landing"
+  },
+  {
+   "@id": "urn:ujg:solidfocus:app-t28",
+   "@type": "Transition",
+   "label": "“Settings”",
+   "from": "urn:ujg:solidfocus:app-tasks-flow",
+   "to": "urn:ujg:solidfocus:app-settings-flow"
+  },
+  {
+   "@id": "urn:ujg:solidfocus:app-t29",
+   "@type": "Transition",
+   "label": "Closed",
+   "from": "urn:ujg:solidfocus:app-settings-flow",
+   "to": "urn:ujg:solidfocus:app-tasks-flow",
+   "tags": [
+    "back"
+   ]
+  },
+  {
+   "@id": "urn:ujg:solidfocus:app-t30",
+   "@type": "Transition",
+   "label": "Data purged",
+   "from": "urn:ujg:solidfocus:app-settings-flow",
+   "to": "urn:ujg:solidfocus:app-landing"
+  },
+  {
+   "@id": "urn:ujg:solidfocus:app-journey",
+   "@type": "Journey",
+   "label": "Focus (start and tasks)",
+   "defaultEntryRef": "urn:ujg:solidfocus:app-open-entry",
+   "entryRefs": [
+    "urn:ujg:solidfocus:app-open-entry"
+   ],
+   "stateRefs": [
+    "urn:ujg:solidfocus:app-loading",
+    "urn:ujg:solidfocus:app-landing",
+    "urn:ujg:solidfocus:app-first",
+    "urn:ujg:solidfocus:app-signin-flow",
+    "urn:ujg:solidfocus:app-firstsync",
+    "urn:ujg:solidfocus:app-syncstopped",
+    "urn:ujg:solidfocus:app-tasks-flow",
+    "urn:ujg:solidfocus:app-organise-flow",
+    "urn:ujg:solidfocus:app-search-flow",
+    "urn:ujg:solidfocus:app-account-flow",
+    "urn:ujg:solidfocus:app-settings-flow",
+    "urn:ujg:solidfocus:app-notfound",
+    "urn:ujg:solidfocus:app-crash"
+   ],
+   "transitionRefs": [
+    "urn:ujg:solidfocus:app-t1",
+    "urn:ujg:solidfocus:app-t2",
+    "urn:ujg:solidfocus:app-t3",
+    "urn:ujg:solidfocus:app-t4",
+    "urn:ujg:solidfocus:app-t5",
+    "urn:ujg:solidfocus:app-t6",
+    "urn:ujg:solidfocus:app-t7",
+    "urn:ujg:solidfocus:app-t8",
+    "urn:ujg:solidfocus:app-t9",
+    "urn:ujg:solidfocus:app-t10",
+    "urn:ujg:solidfocus:app-t11",
+    "urn:ujg:solidfocus:app-t12",
+    "urn:ujg:solidfocus:app-t13",
+    "urn:ujg:solidfocus:app-t14",
+    "urn:ujg:solidfocus:app-t15",
+    "urn:ujg:solidfocus:app-t16",
+    "urn:ujg:solidfocus:app-t17",
+    "urn:ujg:solidfocus:app-t18",
+    "urn:ujg:solidfocus:app-t19",
+    "urn:ujg:solidfocus:app-t20",
+    "urn:ujg:solidfocus:app-t21",
+    "urn:ujg:solidfocus:app-t22",
+    "urn:ujg:solidfocus:app-t23",
+    "urn:ujg:solidfocus:app-t24",
+    "urn:ujg:solidfocus:app-t25",
+    "urn:ujg:solidfocus:app-t26",
+    "urn:ujg:solidfocus:app-t27",
+    "urn:ujg:solidfocus:app-t28",
+    "urn:ujg:solidfocus:app-t29",
+    "urn:ujg:solidfocus:app-t30"
+   ]
+  },
+  {
+   "@id": "urn:ujg:solidfocus:signin-landing-entry",
+   "@type": "JourneyEntry",
+   "label": "“Log in” on the start page",
+   "stateRef": "urn:ujg:solidfocus:signin-form"
+  },
+  {
+   "@id": "urn:ujg:solidfocus:signin-later-entry",
+   "@type": "JourneyEntry",
+   "label": "“Connect account” with tasks already in this browser",
+   "stateRef": "urn:ujg:solidfocus:signin-form"
+  },
+  {
+   "@id": "urn:ujg:solidfocus:signin-form",
+   "@type": "State",
+   "label": "“Login url” for a WebID or provider, and “Log in”; “Can't log in? Try using a different authentication method”"
+  },
+  {
+   "@id": "urn:ujg:solidfocus:signin-method",
+   "@type": "State",
+   "label": "“Authentication method”: Inrupt or the legacy library"
+  },
+  {
+   "@id": "urn:ujg:solidfocus:signin-connecting",
+   "@type": "State",
+   "label": "“Logging in...”; after 10 seconds “This is taking too long...”"
+  },
+  {
+   "@id": "urn:ujg:solidfocus:signin-failed",
+   "@type": "State",
+   "label": "No provider at this address: “Something went wrong, but it's not your fault. Try again!” with “View details”; the field is empty again"
+  },
+  {
+   "@id": "urn:ujg:solidfocus:signin-provider-flow",
+   "@type": "CompositeState",
+   "label": "Sign in at the provider",
+   "subjourneyRefs": [
+    "urn:ujg:solidfocus:provider-journey"
+   ]
+  },
+  {
+   "@id": "urn:ujg:solidfocus:signin-setup",
+   "@type": "State",
+   "label": "“All your eggs are in the same basket”: tasks are only in this browser; “Back up now” or “not yet”, “Advanced options” for the folder of each workspace"
+  },
+  {
+   "@id": "urn:ujg:solidfocus:signin-uploading",
+   "@type": "State",
+   "label": "“Backing up...”"
+  },
+  {
+   "@id": "urn:ujg:solidfocus:signin-ready-exit",
+   "@type": "JourneyExit",
+   "label": "Connected and backed up"
+  },
+  {
+   "@id": "urn:ujg:solidfocus:signin-local-exit",
+   "@type": "JourneyExit",
+   "label": "Connected, tasks still only in this browser"
+  },
+  {
+   "@id": "urn:ujg:solidfocus:signin-closed-exit",
+   "@type": "JourneyExit",
+   "label": "Not connected"
+  },
+  {
+   "@id": "urn:ujg:solidfocus:signin-t1",
+   "@type": "Transition",
+   "label": "“Log in”",
+   "from": "urn:ujg:solidfocus:signin-form",
+   "to": "urn:ujg:solidfocus:signin-connecting",
+   "tags": [
+    "primary"
+   ]
+  },
+  {
+   "@id": "urn:ujg:solidfocus:signin-t2",
+   "@type": "Transition",
+   "label": "“Can't log in? Try using a different authentication method”",
+   "from": "urn:ujg:solidfocus:signin-form",
+   "to": "urn:ujg:solidfocus:signin-method"
+  },
+  {
+   "@id": "urn:ujg:solidfocus:signin-t3",
+   "@type": "Transition",
+   "label": "“Log in”",
+   "from": "urn:ujg:solidfocus:signin-method",
+   "to": "urn:ujg:solidfocus:signin-connecting"
+  },
+  {
+   "@id": "urn:ujg:solidfocus:signin-t4",
+   "@type": "Transition",
+   "label": "“nevermind”, or dialog closed",
+   "from": "urn:ujg:solidfocus:signin-form",
+   "to": "urn:ujg:solidfocus:signin-closed-exit",
+   "tags": [
+    "cancel"
+   ]
+  },
+  {
+   "@id": "urn:ujg:solidfocus:signin-t5",
+   "@type": "Transition",
+   "label": "Provider not reachable",
+   "from": "urn:ujg:solidfocus:signin-connecting",
+   "to": "urn:ujg:solidfocus:signin-failed",
+   "tags": [
+    "error"
+   ]
+  },
+  {
+   "@id": "urn:ujg:solidfocus:signin-t6",
+   "@type": "Transition",
+   "label": "Type the address again",
+   "from": "urn:ujg:solidfocus:signin-failed",
+   "to": "urn:ujg:solidfocus:signin-form",
+   "tags": [
+    "back"
+   ]
+  },
+  {
+   "@id": "urn:ujg:solidfocus:signin-t7",
+   "@type": "Transition",
+   "label": "Provider found",
+   "from": "urn:ujg:solidfocus:signin-connecting",
+   "to": "urn:ujg:solidfocus:signin-provider-flow",
+   "tags": [
+    "primary"
+   ]
+  },
+  {
+   "@id": "urn:ujg:solidfocus:signin-t8",
+   "@type": "Transition",
+   "label": "Back in Focus with tasks that were never in a pod",
+   "from": "urn:ujg:solidfocus:signin-provider-flow",
+   "to": "urn:ujg:solidfocus:signin-setup",
+   "tags": [
+    "primary"
+   ]
+  },
+  {
+   "@id": "urn:ujg:solidfocus:signin-t9",
+   "@type": "Transition",
+   "label": "Back in Focus with nothing to back up",
+   "from": "urn:ujg:solidfocus:signin-provider-flow",
+   "to": "urn:ujg:solidfocus:signin-ready-exit",
+   "tags": [
+    "outcome"
+   ]
+  },
+  {
+   "@id": "urn:ujg:solidfocus:signin-t10",
+   "@type": "Transition",
+   "label": "Came back without signing in",
+   "from": "urn:ujg:solidfocus:signin-provider-flow",
+   "to": "urn:ujg:solidfocus:signin-closed-exit",
+   "tags": [
+    "cancel"
+   ]
+  },
+  {
+   "@id": "urn:ujg:solidfocus:signin-t11",
+   "@type": "Transition",
+   "label": "“Advanced options”: change the address of a folder",
+   "from": "urn:ujg:solidfocus:signin-setup",
+   "to": "urn:ujg:solidfocus:signin-setup"
+  },
+  {
+   "@id": "urn:ujg:solidfocus:signin-t12",
+   "@type": "Transition",
+   "label": "“Back up now”: folder per workspace, entries in the private type index, all tasks",
+   "from": "urn:ujg:solidfocus:signin-setup",
+   "to": "urn:ujg:solidfocus:signin-uploading",
+   "tags": [
+    "primary",
+    "pod-write"
+   ]
+  },
+  {
+   "@id": "urn:ujg:solidfocus:signin-t13",
+   "@type": "Transition",
+   "label": "“not yet”: nothing reaches the pod until “Back up now” in the account dialog",
+   "from": "urn:ujg:solidfocus:signin-setup",
+   "to": "urn:ujg:solidfocus:signin-local-exit",
+   "tags": [
+    "cancel"
+   ]
+  },
+  {
+   "@id": "urn:ujg:solidfocus:signin-t14",
+   "@type": "Transition",
+   "label": "Done",
+   "from": "urn:ujg:solidfocus:signin-uploading",
+   "to": "urn:ujg:solidfocus:signin-ready-exit",
+   "tags": [
+    "primary",
+    "outcome"
+   ]
+  },
+  {
+   "@id": "urn:ujg:solidfocus:signin-journey",
+   "@type": "Journey",
+   "label": "Connect a Solid pod",
+   "defaultEntryRef": "urn:ujg:solidfocus:signin-landing-entry",
+   "entryRefs": [
+    "urn:ujg:solidfocus:signin-landing-entry",
+    "urn:ujg:solidfocus:signin-later-entry"
+   ],
+   "stateRefs": [
+    "urn:ujg:solidfocus:signin-form",
+    "urn:ujg:solidfocus:signin-method",
+    "urn:ujg:solidfocus:signin-connecting",
+    "urn:ujg:solidfocus:signin-failed",
+    "urn:ujg:solidfocus:signin-provider-flow",
+    "urn:ujg:solidfocus:signin-setup",
+    "urn:ujg:solidfocus:signin-uploading"
+   ],
+   "transitionRefs": [
+    "urn:ujg:solidfocus:signin-t1",
+    "urn:ujg:solidfocus:signin-t2",
+    "urn:ujg:solidfocus:signin-t3",
+    "urn:ujg:solidfocus:signin-t4",
+    "urn:ujg:solidfocus:signin-t5",
+    "urn:ujg:solidfocus:signin-t6",
+    "urn:ujg:solidfocus:signin-t7",
+    "urn:ujg:solidfocus:signin-t8",
+    "urn:ujg:solidfocus:signin-t9",
+    "urn:ujg:solidfocus:signin-t10",
+    "urn:ujg:solidfocus:signin-t11",
+    "urn:ujg:solidfocus:signin-t12",
+    "urn:ujg:solidfocus:signin-t13",
+    "urn:ujg:solidfocus:signin-t14"
+   ],
+   "exitRefs": [
+    "urn:ujg:solidfocus:signin-ready-exit",
+    "urn:ujg:solidfocus:signin-local-exit",
+    "urn:ujg:solidfocus:signin-closed-exit"
+   ]
+  },
+  {
+   "@id": "urn:ujg:solidfocus:provider-arrive-entry",
+   "@type": "JourneyEntry",
+   "label": "Sent there by Focus",
+   "stateRef": "urn:ujg:solidfocus:provider-page"
+  },
+  {
+   "@id": "urn:ujg:solidfocus:provider-page",
+   "@type": "State",
+   "label": "The provider's own login and consent page"
+  },
+  {
+   "@id": "urn:ujg:solidfocus:provider-ok-exit",
+   "@type": "JourneyExit",
+   "label": "Allowed: back to Focus"
+  },
+  {
+   "@id": "urn:ujg:solidfocus:provider-no-exit",
+   "@type": "JourneyExit",
+   "label": "Not allowed or left"
+  },
+  {
+   "@id": "urn:ujg:solidfocus:provider-t1",
+   "@type": "Transition",
+   "label": "Log in and allow Focus",
+   "from": "urn:ujg:solidfocus:provider-page",
+   "to": "urn:ujg:solidfocus:provider-ok-exit",
+   "tags": [
+    "primary"
+   ]
+  },
+  {
+   "@id": "urn:ujg:solidfocus:provider-t2",
+   "@type": "Transition",
+   "label": "Refuse or go back",
+   "from": "urn:ujg:solidfocus:provider-page",
+   "to": "urn:ujg:solidfocus:provider-no-exit",
+   "tags": [
+    "cancel"
+   ]
+  },
+  {
+   "@id": "urn:ujg:solidfocus:provider-journey",
+   "@type": "Journey",
+   "label": "Sign in at the provider",
+   "defaultEntryRef": "urn:ujg:solidfocus:provider-arrive-entry",
+   "entryRefs": [
+    "urn:ujg:solidfocus:provider-arrive-entry"
+   ],
+   "stateRefs": [
+    "urn:ujg:solidfocus:provider-page"
+   ],
+   "transitionRefs": [
+    "urn:ujg:solidfocus:provider-t1",
+    "urn:ujg:solidfocus:provider-t2"
+   ],
+   "exitRefs": [
+    "urn:ujg:solidfocus:provider-ok-exit",
+    "urn:ujg:solidfocus:provider-no-exit"
+   ]
+  },
+  {
+   "@id": "urn:ujg:solidfocus:tasks-open-entry",
+   "@type": "JourneyEntry",
+   "label": "Open a list",
+   "stateRef": "urn:ujg:solidfocus:tasks-list"
+  },
+  {
+   "@id": "urn:ujg:solidfocus:tasks-list",
+   "@type": "State",
+   "label": "Tasks of the list with a field for the next one; starred, with a due date or notes where given"
+  },
+  {
+   "@id": "urn:ujg:solidfocus:tasks-empty",
+   "@type": "State",
+   "label": "“Ready to grow”: list without tasks"
+  },
+  {
+   "@id": "urn:ujg:solidfocus:tasks-alldone",
+   "@type": "State",
+   "label": "“Congratulations, you've completed all your tasks! Time for a break?”"
+  },
+  {
+   "@id": "urn:ujg:solidfocus:tasks-completed",
+   "@type": "State",
+   "label": "Completed tasks shown below the open ones"
+  },
+  {
+   "@id": "urn:ujg:solidfocus:tasks-task",
+   "@type": "State",
+   "label": "Task open at the side: notes, due date, importance, created on"
+  },
+  {
+   "@id": "urn:ujg:solidfocus:tasks-edit",
+   "@type": "State",
+   "label": "Task being edited: “Name”, “Description” (Markdown), “Due date”"
+  },
+  {
+   "@id": "urn:ujg:solidfocus:tasks-undo",
+   "@type": "State",
+   "label": "“Undo task?”: the completion date will be lost"
+  },
+  {
+   "@id": "urn:ujg:solidfocus:tasks-delete",
+   "@type": "State",
+   "label": "“Delete task”: “This will delete your task …”"
+  },
+  {
+   "@id": "urn:ujg:solidfocus:tasks-left-exit",
+   "@type": "JourneyExit",
+   "label": "Somewhere else in Focus"
+  },
+  {
+   "@id": "urn:ujg:solidfocus:tasks-t1",
+   "@type": "Transition",
+   "label": "The list has no tasks",
+   "from": "urn:ujg:solidfocus:tasks-list",
+   "to": "urn:ujg:solidfocus:tasks-empty"
+  },
+  {
+   "@id": "urn:ujg:solidfocus:tasks-t2",
+   "@type": "Transition",
+   "label": "“Create task”",
+   "from": "urn:ujg:solidfocus:tasks-empty",
+   "to": "urn:ujg:solidfocus:tasks-list",
+   "tags": [
+    "primary",
+    "pod-write"
+   ]
+  },
+  {
+   "@id": "urn:ujg:solidfocus:tasks-t3",
+   "@type": "Transition",
+   "label": "Type a task and “Add” (“+” jumps to the field): kept in this browser, sent to the pod about a second later if connected",
+   "from": "urn:ujg:solidfocus:tasks-list",
+   "to": "urn:ujg:solidfocus:tasks-list",
+   "tags": [
+    "primary",
+    "pod-write"
+   ]
+  },
+  {
+   "@id": "urn:ujg:solidfocus:tasks-t4",
+   "@type": "Transition",
+   "label": "Tick a task: completed",
+   "from": "urn:ujg:solidfocus:tasks-list",
+   "to": "urn:ujg:solidfocus:tasks-list",
+   "tags": [
+    "outcome",
+    "pod-write"
+   ]
+  },
+  {
+   "@id": "urn:ujg:solidfocus:tasks-t5",
+   "@type": "Transition",
+   "label": "Tick the last open task",
+   "from": "urn:ujg:solidfocus:tasks-list",
+   "to": "urn:ujg:solidfocus:tasks-alldone",
+   "tags": [
+    "pod-write"
+   ]
+  },
+  {
+   "@id": "urn:ujg:solidfocus:tasks-t6",
+   "@type": "Transition",
+   "label": "Add another task",
+   "from": "urn:ujg:solidfocus:tasks-alldone",
+   "to": "urn:ujg:solidfocus:tasks-list",
+   "tags": [
+    "pod-write"
+   ]
+  },
+  {
+   "@id": "urn:ujg:solidfocus:tasks-t7",
+   "@type": "Transition",
+   "label": "“Completed”",
+   "from": "urn:ujg:solidfocus:tasks-alldone",
+   "to": "urn:ujg:solidfocus:tasks-completed"
+  },
+  {
+   "@id": "urn:ujg:solidfocus:tasks-t8",
+   "@type": "Transition",
+   "label": "“Completed”",
+   "from": "urn:ujg:solidfocus:tasks-list",
+   "to": "urn:ujg:solidfocus:tasks-completed"
+  },
+  {
+   "@id": "urn:ujg:solidfocus:tasks-t9",
+   "@type": "Transition",
+   "label": "“Completed” again: hidden",
+   "from": "urn:ujg:solidfocus:tasks-completed",
+   "to": "urn:ujg:solidfocus:tasks-list",
+   "tags": [
+    "back"
+   ]
+  },
+  {
+   "@id": "urn:ujg:solidfocus:tasks-t10",
+   "@type": "Transition",
+   "label": "Click a completed task",
+   "from": "urn:ujg:solidfocus:tasks-completed",
+   "to": "urn:ujg:solidfocus:tasks-task"
+  },
+  {
+   "@id": "urn:ujg:solidfocus:tasks-t11",
+   "@type": "Transition",
+   "label": "Click a task",
+   "from": "urn:ujg:solidfocus:tasks-list",
+   "to": "urn:ujg:solidfocus:tasks-task"
+  },
+  {
+   "@id": "urn:ujg:solidfocus:tasks-t12",
+   "@type": "Transition",
+   "label": "“Close”",
+   "from": "urn:ujg:solidfocus:tasks-task",
+   "to": "urn:ujg:solidfocus:tasks-list",
+   "tags": [
+    "back"
+   ]
+  },
+  {
+   "@id": "urn:ujg:solidfocus:tasks-t13",
+   "@type": "Transition",
+   "label": "“Make important” or “Remove important”",
+   "from": "urn:ujg:solidfocus:tasks-task",
+   "to": "urn:ujg:solidfocus:tasks-task",
+   "tags": [
+    "pod-write"
+   ]
+  },
+  {
+   "@id": "urn:ujg:solidfocus:tasks-t14",
+   "@type": "Transition",
+   "label": "“Complete”",
+   "from": "urn:ujg:solidfocus:tasks-task",
+   "to": "urn:ujg:solidfocus:tasks-list",
+   "tags": [
+    "pod-write"
+   ]
+  },
+  {
+   "@id": "urn:ujg:solidfocus:tasks-t15",
+   "@type": "Transition",
+   "label": "“Edit”, or click notes or due date",
+   "from": "urn:ujg:solidfocus:tasks-task",
+   "to": "urn:ujg:solidfocus:tasks-edit"
+  },
+  {
+   "@id": "urn:ujg:solidfocus:tasks-t16",
+   "@type": "Transition",
+   "label": "“Save”",
+   "from": "urn:ujg:solidfocus:tasks-edit",
+   "to": "urn:ujg:solidfocus:tasks-task",
+   "tags": [
+    "primary",
+    "pod-write"
+   ]
+  },
+  {
+   "@id": "urn:ujg:solidfocus:tasks-t17",
+   "@type": "Transition",
+   "label": "“Cancel”",
+   "from": "urn:ujg:solidfocus:tasks-edit",
+   "to": "urn:ujg:solidfocus:tasks-task",
+   "tags": [
+    "cancel"
+   ]
+  },
+  {
+   "@id": "urn:ujg:solidfocus:tasks-t18",
+   "@type": "Transition",
+   "label": "“Undo task” on a completed task",
+   "from": "urn:ujg:solidfocus:tasks-task",
+   "to": "urn:ujg:solidfocus:tasks-undo"
+  },
+  {
+   "@id": "urn:ujg:solidfocus:tasks-t19",
+   "@type": "Transition",
+   "label": "“Undo task”: open again",
+   "from": "urn:ujg:solidfocus:tasks-undo",
+   "to": "urn:ujg:solidfocus:tasks-task",
+   "tags": [
+    "pod-write"
+   ]
+  },
+  {
+   "@id": "urn:ujg:solidfocus:tasks-t20",
+   "@type": "Transition",
+   "label": "“Cancel”",
+   "from": "urn:ujg:solidfocus:tasks-undo",
+   "to": "urn:ujg:solidfocus:tasks-task",
+   "tags": [
+    "cancel"
+   ]
+  },
+  {
+   "@id": "urn:ujg:solidfocus:tasks-t21",
+   "@type": "Transition",
+   "label": "“Delete”",
+   "from": "urn:ujg:solidfocus:tasks-task",
+   "to": "urn:ujg:solidfocus:tasks-delete"
+  },
+  {
+   "@id": "urn:ujg:solidfocus:tasks-t22",
+   "@type": "Transition",
+   "label": "“Delete”: a small note of the deletion stays in the pod",
+   "from": "urn:ujg:solidfocus:tasks-delete",
+   "to": "urn:ujg:solidfocus:tasks-list",
+   "tags": [
+    "delete",
+    "pod-write"
+   ]
+  },
+  {
+   "@id": "urn:ujg:solidfocus:tasks-t23",
+   "@type": "Transition",
+   "label": "“Cancel”",
+   "from": "urn:ujg:solidfocus:tasks-delete",
+   "to": "urn:ujg:solidfocus:tasks-task",
+   "tags": [
+    "cancel"
+   ]
+  },
+  {
+   "@id": "urn:ujg:solidfocus:tasks-t24",
+   "@type": "Transition",
+   "label": "Side bar, search, account or settings",
+   "from": "urn:ujg:solidfocus:tasks-list",
+   "to": "urn:ujg:solidfocus:tasks-left-exit",
+   "tags": [
+    "back"
+   ]
+  },
+  {
+   "@id": "urn:ujg:solidfocus:tasks-journey",
+   "@type": "Journey",
+   "label": "Work with tasks",
+   "defaultEntryRef": "urn:ujg:solidfocus:tasks-open-entry",
+   "entryRefs": [
+    "urn:ujg:solidfocus:tasks-open-entry"
+   ],
+   "stateRefs": [
+    "urn:ujg:solidfocus:tasks-list",
+    "urn:ujg:solidfocus:tasks-empty",
+    "urn:ujg:solidfocus:tasks-alldone",
+    "urn:ujg:solidfocus:tasks-completed",
+    "urn:ujg:solidfocus:tasks-task",
+    "urn:ujg:solidfocus:tasks-edit",
+    "urn:ujg:solidfocus:tasks-undo",
+    "urn:ujg:solidfocus:tasks-delete"
+   ],
+   "transitionRefs": [
+    "urn:ujg:solidfocus:tasks-t1",
+    "urn:ujg:solidfocus:tasks-t2",
+    "urn:ujg:solidfocus:tasks-t3",
+    "urn:ujg:solidfocus:tasks-t4",
+    "urn:ujg:solidfocus:tasks-t5",
+    "urn:ujg:solidfocus:tasks-t6",
+    "urn:ujg:solidfocus:tasks-t7",
+    "urn:ujg:solidfocus:tasks-t8",
+    "urn:ujg:solidfocus:tasks-t9",
+    "urn:ujg:solidfocus:tasks-t10",
+    "urn:ujg:solidfocus:tasks-t11",
+    "urn:ujg:solidfocus:tasks-t12",
+    "urn:ujg:solidfocus:tasks-t13",
+    "urn:ujg:solidfocus:tasks-t14",
+    "urn:ujg:solidfocus:tasks-t15",
+    "urn:ujg:solidfocus:tasks-t16",
+    "urn:ujg:solidfocus:tasks-t17",
+    "urn:ujg:solidfocus:tasks-t18",
+    "urn:ujg:solidfocus:tasks-t19",
+    "urn:ujg:solidfocus:tasks-t20",
+    "urn:ujg:solidfocus:tasks-t21",
+    "urn:ujg:solidfocus:tasks-t22",
+    "urn:ujg:solidfocus:tasks-t23",
+    "urn:ujg:solidfocus:tasks-t24"
+   ],
+   "exitRefs": [
+    "urn:ujg:solidfocus:tasks-left-exit"
+   ]
+  },
+  {
+   "@id": "urn:ujg:solidfocus:organise-open-entry",
+   "@type": "JourneyEntry",
+   "label": "Side bar",
+   "stateRef": "urn:ujg:solidfocus:organise-sidebar"
+  },
+  {
+   "@id": "urn:ujg:solidfocus:organise-sidebar",
+   "@type": "State",
+   "label": "Side bar: chosen workspace, “Inbox” and its lists, “New list”"
+  },
+  {
+   "@id": "urn:ujg:solidfocus:organise-switch",
+   "@type": "State",
+   "label": "“Select workspace”: all workspaces and “New workspace”"
+  },
+  {
+   "@id": "urn:ujg:solidfocus:organise-newlist",
+   "@type": "State",
+   "label": "“New list”: name"
+  },
+  {
+   "@id": "urn:ujg:solidfocus:organise-editlist",
+   "@type": "State",
+   "label": "“List settings”: name; a list can't be deleted here"
+  },
+  {
+   "@id": "urn:ujg:solidfocus:organise-newworkspace",
+   "@type": "State",
+   "label": "“New workspace”: name and colour; with an account also the folder's address under “Advanced options”"
+  },
+  {
+   "@id": "urn:ujg:solidfocus:organise-editworkspace",
+   "@type": "State",
+   "label": "“Workspace settings”: name and colour, with an account also the folder; a workspace can't be deleted here"
+  },
+  {
+   "@id": "urn:ujg:solidfocus:organise-done-exit",
+   "@type": "JourneyExit",
+   "label": "Back to the tasks"
+  },
+  {
+   "@id": "urn:ujg:solidfocus:organise-t1",
+   "@type": "Transition",
+   "label": "Click a list",
+   "from": "urn:ujg:solidfocus:organise-sidebar",
+   "to": "urn:ujg:solidfocus:organise-done-exit",
+   "tags": [
+    "primary"
+   ]
+  },
+  {
+   "@id": "urn:ujg:solidfocus:organise-t2",
+   "@type": "Transition",
+   "label": "“New list”",
+   "from": "urn:ujg:solidfocus:organise-sidebar",
+   "to": "urn:ujg:solidfocus:organise-newlist"
+  },
+  {
+   "@id": "urn:ujg:solidfocus:organise-t3",
+   "@type": "Transition",
+   "label": "“Create”: the new list opens",
+   "from": "urn:ujg:solidfocus:organise-newlist",
+   "to": "urn:ujg:solidfocus:organise-done-exit",
+   "tags": [
+    "outcome",
+    "pod-write"
+   ]
+  },
+  {
+   "@id": "urn:ujg:solidfocus:organise-t4",
+   "@type": "Transition",
+   "label": "“Cancel”",
+   "from": "urn:ujg:solidfocus:organise-newlist",
+   "to": "urn:ujg:solidfocus:organise-sidebar",
+   "tags": [
+    "cancel"
+   ]
+  },
+  {
+   "@id": "urn:ujg:solidfocus:organise-t5",
+   "@type": "Transition",
+   "label": "“List settings”: pencil on a list",
+   "from": "urn:ujg:solidfocus:organise-sidebar",
+   "to": "urn:ujg:solidfocus:organise-editlist"
+  },
+  {
+   "@id": "urn:ujg:solidfocus:organise-t6",
+   "@type": "Transition",
+   "label": "“Save”",
+   "from": "urn:ujg:solidfocus:organise-editlist",
+   "to": "urn:ujg:solidfocus:organise-sidebar",
+   "tags": [
+    "pod-write"
+   ]
+  },
+  {
+   "@id": "urn:ujg:solidfocus:organise-t7",
+   "@type": "Transition",
+   "label": "“Cancel”",
+   "from": "urn:ujg:solidfocus:organise-editlist",
+   "to": "urn:ujg:solidfocus:organise-sidebar",
+   "tags": [
+    "cancel"
+   ]
+  },
+  {
+   "@id": "urn:ujg:solidfocus:organise-t8",
+   "@type": "Transition",
+   "label": "“Select workspace”",
+   "from": "urn:ujg:solidfocus:organise-sidebar",
+   "to": "urn:ujg:solidfocus:organise-switch"
+  },
+  {
+   "@id": "urn:ujg:solidfocus:organise-t9",
+   "@type": "Transition",
+   "label": "Pick a workspace",
+   "from": "urn:ujg:solidfocus:organise-switch",
+   "to": "urn:ujg:solidfocus:organise-done-exit"
+  },
+  {
+   "@id": "urn:ujg:solidfocus:organise-t10",
+   "@type": "Transition",
+   "label": "“New workspace”",
+   "from": "urn:ujg:solidfocus:organise-switch",
+   "to": "urn:ujg:solidfocus:organise-newworkspace"
+  },
+  {
+   "@id": "urn:ujg:solidfocus:organise-t11",
+   "@type": "Transition",
+   "label": "“Create”: folder in the pod with the next synchronization",
+   "from": "urn:ujg:solidfocus:organise-newworkspace",
+   "to": "urn:ujg:solidfocus:organise-done-exit",
+   "tags": [
+    "outcome",
+    "pod-write"
+   ]
+  },
+  {
+   "@id": "urn:ujg:solidfocus:organise-t12",
+   "@type": "Transition",
+   "label": "“Cancel”",
+   "from": "urn:ujg:solidfocus:organise-newworkspace",
+   "to": "urn:ujg:solidfocus:organise-sidebar",
+   "tags": [
+    "cancel"
+   ]
+  },
+  {
+   "@id": "urn:ujg:solidfocus:organise-t13",
+   "@type": "Transition",
+   "label": "“Workspace settings”: pencil beside the workspace",
+   "from": "urn:ujg:solidfocus:organise-sidebar",
+   "to": "urn:ujg:solidfocus:organise-editworkspace"
+  },
+  {
+   "@id": "urn:ujg:solidfocus:organise-t14",
+   "@type": "Transition",
+   "label": "“Save”",
+   "from": "urn:ujg:solidfocus:organise-editworkspace",
+   "to": "urn:ujg:solidfocus:organise-sidebar",
+   "tags": [
+    "pod-write"
+   ]
+  },
+  {
+   "@id": "urn:ujg:solidfocus:organise-t15",
+   "@type": "Transition",
+   "label": "“Cancel”",
+   "from": "urn:ujg:solidfocus:organise-editworkspace",
+   "to": "urn:ujg:solidfocus:organise-sidebar",
+   "tags": [
+    "cancel"
+   ]
+  },
+  {
+   "@id": "urn:ujg:solidfocus:organise-t16",
+   "@type": "Transition",
+   "label": "Hide the side bar",
+   "from": "urn:ujg:solidfocus:organise-sidebar",
+   "to": "urn:ujg:solidfocus:organise-done-exit",
+   "tags": [
+    "back"
+   ]
+  },
+  {
+   "@id": "urn:ujg:solidfocus:organise-journey",
+   "@type": "Journey",
+   "label": "Lists and workspaces",
+   "defaultEntryRef": "urn:ujg:solidfocus:organise-open-entry",
+   "entryRefs": [
+    "urn:ujg:solidfocus:organise-open-entry"
+   ],
+   "stateRefs": [
+    "urn:ujg:solidfocus:organise-sidebar",
+    "urn:ujg:solidfocus:organise-switch",
+    "urn:ujg:solidfocus:organise-newlist",
+    "urn:ujg:solidfocus:organise-editlist",
+    "urn:ujg:solidfocus:organise-newworkspace",
+    "urn:ujg:solidfocus:organise-editworkspace"
+   ],
+   "transitionRefs": [
+    "urn:ujg:solidfocus:organise-t1",
+    "urn:ujg:solidfocus:organise-t2",
+    "urn:ujg:solidfocus:organise-t3",
+    "urn:ujg:solidfocus:organise-t4",
+    "urn:ujg:solidfocus:organise-t5",
+    "urn:ujg:solidfocus:organise-t6",
+    "urn:ujg:solidfocus:organise-t7",
+    "urn:ujg:solidfocus:organise-t8",
+    "urn:ujg:solidfocus:organise-t9",
+    "urn:ujg:solidfocus:organise-t10",
+    "urn:ujg:solidfocus:organise-t11",
+    "urn:ujg:solidfocus:organise-t12",
+    "urn:ujg:solidfocus:organise-t13",
+    "urn:ujg:solidfocus:organise-t14",
+    "urn:ujg:solidfocus:organise-t15",
+    "urn:ujg:solidfocus:organise-t16"
+   ],
+   "exitRefs": [
+    "urn:ujg:solidfocus:organise-done-exit"
+   ]
+  },
+  {
+   "@id": "urn:ujg:solidfocus:search-open-entry",
+   "@type": "JourneyEntry",
+   "label": "Magnifier or “s”",
+   "stateRef": "urn:ujg:solidfocus:search-field"
+  },
+  {
+   "@id": "urn:ujg:solidfocus:search-field",
+   "@type": "State",
+   "label": "“Search tasks, lists, workspaces...”"
+  },
+  {
+   "@id": "urn:ujg:solidfocus:search-results",
+   "@type": "State",
+   "label": "Tasks and lists of the chosen workspace, and the names of the other workspaces"
+  },
+  {
+   "@id": "urn:ujg:solidfocus:search-none",
+   "@type": "State",
+   "label": "“Nothing found.”"
+  },
+  {
+   "@id": "urn:ujg:solidfocus:search-opened-exit",
+   "@type": "JourneyExit",
+   "label": "Result opened"
+  },
+  {
+   "@id": "urn:ujg:solidfocus:search-closed-exit",
+   "@type": "JourneyExit",
+   "label": "Closed"
+  },
+  {
+   "@id": "urn:ujg:solidfocus:search-t1",
+   "@type": "Transition",
+   "label": "Type: searched in this browser, also offline",
+   "from": "urn:ujg:solidfocus:search-field",
+   "to": "urn:ujg:solidfocus:search-results",
+   "tags": [
+    "primary"
+   ]
+  },
+  {
+   "@id": "urn:ujg:solidfocus:search-t2",
+   "@type": "Transition",
+   "label": "Nothing fits; tasks in another workspace are not found",
+   "from": "urn:ujg:solidfocus:search-field",
+   "to": "urn:ujg:solidfocus:search-none",
+   "tags": [
+    "error"
+   ]
+  },
+  {
+   "@id": "urn:ujg:solidfocus:search-t3",
+   "@type": "Transition",
+   "label": "Change the text",
+   "from": "urn:ujg:solidfocus:search-none",
+   "to": "urn:ujg:solidfocus:search-field",
+   "tags": [
+    "back"
+   ]
+  },
+  {
+   "@id": "urn:ujg:solidfocus:search-t4",
+   "@type": "Transition",
+   "label": "Pick a result: its list or workspace opens",
+   "from": "urn:ujg:solidfocus:search-results",
+   "to": "urn:ujg:solidfocus:search-opened-exit",
+   "tags": [
+    "primary",
+    "outcome"
+   ]
+  },
+  {
+   "@id": "urn:ujg:solidfocus:search-t5",
+   "@type": "Transition",
+   "label": "Esc",
+   "from": "urn:ujg:solidfocus:search-results",
+   "to": "urn:ujg:solidfocus:search-closed-exit",
+   "tags": [
+    "cancel"
+   ]
+  },
+  {
+   "@id": "urn:ujg:solidfocus:search-t6",
+   "@type": "Transition",
+   "label": "Esc",
+   "from": "urn:ujg:solidfocus:search-field",
+   "to": "urn:ujg:solidfocus:search-closed-exit",
+   "tags": [
+    "cancel"
+   ]
+  },
+  {
+   "@id": "urn:ujg:solidfocus:search-journey",
+   "@type": "Journey",
+   "label": "Search",
+   "defaultEntryRef": "urn:ujg:solidfocus:search-open-entry",
+   "entryRefs": [
+    "urn:ujg:solidfocus:search-open-entry"
+   ],
+   "stateRefs": [
+    "urn:ujg:solidfocus:search-field",
+    "urn:ujg:solidfocus:search-results",
+    "urn:ujg:solidfocus:search-none"
+   ],
+   "transitionRefs": [
+    "urn:ujg:solidfocus:search-t1",
+    "urn:ujg:solidfocus:search-t2",
+    "urn:ujg:solidfocus:search-t3",
+    "urn:ujg:solidfocus:search-t4",
+    "urn:ujg:solidfocus:search-t5",
+    "urn:ujg:solidfocus:search-t6"
+   ],
+   "exitRefs": [
+    "urn:ujg:solidfocus:search-opened-exit",
+    "urn:ujg:solidfocus:search-closed-exit"
+   ]
+  },
+  {
+   "@id": "urn:ujg:solidfocus:account-open-entry",
+   "@type": "JourneyEntry",
+   "label": "Profile picture, signed in before",
+   "stateRef": "urn:ujg:solidfocus:account-dialog"
+  },
+  {
+   "@id": "urn:ujg:solidfocus:account-anonymous-entry",
+   "@type": "JourneyEntry",
+   "label": "“Configuration”, never signed in",
+   "stateRef": "urn:ujg:solidfocus:account-menu"
+  },
+  {
+   "@id": "urn:ujg:solidfocus:account-menu",
+   "@type": "State",
+   "label": "“Connect account” or “Settings”"
+  },
+  {
+   "@id": "urn:ujg:solidfocus:account-signin-flow",
+   "@type": "CompositeState",
+   "label": "Connect a Solid pod",
+   "subjourneyRefs": [
+    "urn:ujg:solidfocus:signin-journey"
+   ]
+  },
+  {
+   "@id": "urn:ujg:solidfocus:account-dialog",
+   "@type": "State",
+   "label": "Account: WebID, “Everything is up to date.” or the number of local changes; “Synchronize”, “Log out”; “Advanced options” for reconnecting and synchronizing at start and every 10 minutes"
+  },
+  {
+   "@id": "urn:ujg:solidfocus:account-syncing",
+   "@type": "State",
+   "label": "“Synchronizing...” with progress and “Stop synchronization”"
+  },
+  {
+   "@id": "urn:ujg:solidfocus:account-failed",
+   "@type": "State",
+   "label": "“There has been an error connecting.” with “View details”"
+  },
+  {
+   "@id": "urn:ujg:solidfocus:account-offline",
+   "@type": "State",
+   "label": "“Everything is up to date, but you're currently offline.”, or “There is one local change.”"
+  },
+  {
+   "@id": "urn:ujg:solidfocus:account-notbacked",
+   "@type": "State",
+   "label": "“Your data is not backed up yet.”: “Back up now” or “Disconnect”"
+  },
+  {
+   "@id": "urn:ujg:solidfocus:account-disconnected",
+   "@type": "State",
+   "label": "“You are disconnected from your Solid account, all the changes you make will remain in your device.”: “Reconnect”"
+  },
+  {
+   "@id": "urn:ujg:solidfocus:account-logout",
+   "@type": "State",
+   "label": "“Log out from this device?”: removes all data here; with changes not yet synchronized a box has to be ticked first"
+  },
+  {
+   "@id": "urn:ujg:solidfocus:account-disconnect",
+   "@type": "State",
+   "label": "“Disconnect account?” (never backed up), with “Also remove all existing data (tasks, lists, etc.)”"
+  },
+  {
+   "@id": "urn:ujg:solidfocus:account-settings-flow",
+   "@type": "CompositeState",
+   "label": "Settings",
+   "subjourneyRefs": [
+    "urn:ujg:solidfocus:settings-journey"
+   ]
+  },
+  {
+   "@id": "urn:ujg:solidfocus:account-closed-exit",
+   "@type": "JourneyExit",
+   "label": "Closed"
+  },
+  {
+   "@id": "urn:ujg:solidfocus:account-out-exit",
+   "@type": "JourneyExit",
+   "label": "Logged out"
+  },
+  {
+   "@id": "urn:ujg:solidfocus:account-t1",
+   "@type": "Transition",
+   "label": "“Connect account”",
+   "from": "urn:ujg:solidfocus:account-menu",
+   "to": "urn:ujg:solidfocus:account-signin-flow",
+   "tags": [
+    "primary"
+   ]
+  },
+  {
+   "@id": "urn:ujg:solidfocus:account-t2",
+   "@type": "Transition",
+   "label": "“Settings”",
+   "from": "urn:ujg:solidfocus:account-menu",
+   "to": "urn:ujg:solidfocus:account-settings-flow"
+  },
+  {
+   "@id": "urn:ujg:solidfocus:account-t3",
+   "@type": "Transition",
+   "label": "Click outside",
+   "from": "urn:ujg:solidfocus:account-menu",
+   "to": "urn:ujg:solidfocus:account-closed-exit",
+   "tags": [
+    "cancel"
+   ]
+  },
+  {
+   "@id": "urn:ujg:solidfocus:account-t4",
+   "@type": "Transition",
+   "label": "Connected, or closed",
+   "from": "urn:ujg:solidfocus:account-signin-flow",
+   "to": "urn:ujg:solidfocus:account-closed-exit"
+  },
+  {
+   "@id": "urn:ujg:solidfocus:account-t5",
+   "@type": "Transition",
+   "label": "Closed",
+   "from": "urn:ujg:solidfocus:account-settings-flow",
+   "to": "urn:ujg:solidfocus:account-closed-exit",
+   "tags": [
+    "back"
+   ]
+  },
+  {
+   "@id": "urn:ujg:solidfocus:account-t6",
+   "@type": "Transition",
+   "label": "“Synchronize”: read the pod, then send local changes; with several workspaces it wrote those missing in the type index into the pod again each time",
+   "from": "urn:ujg:solidfocus:account-dialog",
+   "to": "urn:ujg:solidfocus:account-syncing",
+   "tags": [
+    "primary",
+    "pod-write"
+   ]
+  },
+  {
+   "@id": "urn:ujg:solidfocus:account-t7",
+   "@type": "Transition",
+   "label": "Everything up to date",
+   "from": "urn:ujg:solidfocus:account-syncing",
+   "to": "urn:ujg:solidfocus:account-dialog",
+   "tags": [
+    "outcome"
+   ]
+  },
+  {
+   "@id": "urn:ujg:solidfocus:account-t8",
+   "@type": "Transition",
+   "label": "“Stop synchronization”",
+   "from": "urn:ujg:solidfocus:account-syncing",
+   "to": "urn:ujg:solidfocus:account-dialog",
+   "tags": [
+    "cancel"
+   ]
+  },
+  {
+   "@id": "urn:ujg:solidfocus:account-t9",
+   "@type": "Transition",
+   "label": "Pod not reachable",
+   "from": "urn:ujg:solidfocus:account-syncing",
+   "to": "urn:ujg:solidfocus:account-failed",
+   "tags": [
+    "error"
+   ]
+  },
+  {
+   "@id": "urn:ujg:solidfocus:account-t10",
+   "@type": "Transition",
+   "label": "“Synchronize”",
+   "from": "urn:ujg:solidfocus:account-failed",
+   "to": "urn:ujg:solidfocus:account-syncing"
+  },
+  {
+   "@id": "urn:ujg:solidfocus:account-t11",
+   "@type": "Transition",
+   "label": "Go on working in this browser",
+   "from": "urn:ujg:solidfocus:account-failed",
+   "to": "urn:ujg:solidfocus:account-closed-exit"
+  },
+  {
+   "@id": "urn:ujg:solidfocus:account-t12",
+   "@type": "Transition",
+   "label": "Change “Advanced options”",
+   "from": "urn:ujg:solidfocus:account-dialog",
+   "to": "urn:ujg:solidfocus:account-dialog"
+  },
+  {
+   "@id": "urn:ujg:solidfocus:account-t13",
+   "@type": "Transition",
+   "label": "“Settings”",
+   "from": "urn:ujg:solidfocus:account-dialog",
+   "to": "urn:ujg:solidfocus:account-settings-flow"
+  },
+  {
+   "@id": "urn:ujg:solidfocus:account-t14",
+   "@type": "Transition",
+   "label": "Closed",
+   "from": "urn:ujg:solidfocus:account-dialog",
+   "to": "urn:ujg:solidfocus:account-closed-exit",
+   "tags": [
+    "back"
+   ]
+  },
+  {
+   "@id": "urn:ujg:solidfocus:account-t15",
+   "@type": "Transition",
+   "label": "No internet connection",
+   "from": "urn:ujg:solidfocus:account-dialog",
+   "to": "urn:ujg:solidfocus:account-offline"
+  },
+  {
+   "@id": "urn:ujg:solidfocus:account-t16",
+   "@type": "Transition",
+   "label": "Go on working; being online again sends nothing by itself, only the next change or synchronization",
+   "from": "urn:ujg:solidfocus:account-offline",
+   "to": "urn:ujg:solidfocus:account-closed-exit"
+  },
+  {
+   "@id": "urn:ujg:solidfocus:account-t17",
+   "@type": "Transition",
+   "label": "The back-up was put off",
+   "from": "urn:ujg:solidfocus:account-dialog",
+   "to": "urn:ujg:solidfocus:account-notbacked"
+  },
+  {
+   "@id": "urn:ujg:solidfocus:account-t18",
+   "@type": "Transition",
+   "label": "“Back up now”",
+   "from": "urn:ujg:solidfocus:account-notbacked",
+   "to": "urn:ujg:solidfocus:account-signin-flow"
+  },
+  {
+   "@id": "urn:ujg:solidfocus:account-t19",
+   "@type": "Transition",
+   "label": "“Disconnect”",
+   "from": "urn:ujg:solidfocus:account-notbacked",
+   "to": "urn:ujg:solidfocus:account-disconnect"
+  },
+  {
+   "@id": "urn:ujg:solidfocus:account-t20",
+   "@type": "Transition",
+   "label": "“Log out”: tasks stay in this browser unless the box is ticked",
+   "from": "urn:ujg:solidfocus:account-disconnect",
+   "to": "urn:ujg:solidfocus:account-out-exit"
+  },
+  {
+   "@id": "urn:ujg:solidfocus:account-t21",
+   "@type": "Transition",
+   "label": "“Cancel”",
+   "from": "urn:ujg:solidfocus:account-disconnect",
+   "to": "urn:ujg:solidfocus:account-notbacked",
+   "tags": [
+    "cancel"
+   ]
+  },
+  {
+   "@id": "urn:ujg:solidfocus:account-t22",
+   "@type": "Transition",
+   "label": "The sign-in could not be renewed",
+   "from": "urn:ujg:solidfocus:account-dialog",
+   "to": "urn:ujg:solidfocus:account-disconnected",
+   "tags": [
+    "error"
+   ]
+  },
+  {
+   "@id": "urn:ujg:solidfocus:account-t23",
+   "@type": "Transition",
+   "label": "“Reconnect”: through the provider",
+   "from": "urn:ujg:solidfocus:account-disconnected",
+   "to": "urn:ujg:solidfocus:account-signin-flow",
+   "tags": [
+    "primary"
+   ]
+  },
+  {
+   "@id": "urn:ujg:solidfocus:account-t24",
+   "@type": "Transition",
+   "label": "“Log out”",
+   "from": "urn:ujg:solidfocus:account-disconnected",
+   "to": "urn:ujg:solidfocus:account-logout"
+  },
+  {
+   "@id": "urn:ujg:solidfocus:account-t25",
+   "@type": "Transition",
+   "label": "“Log out”",
+   "from": "urn:ujg:solidfocus:account-dialog",
+   "to": "urn:ujg:solidfocus:account-logout"
+  },
+  {
+   "@id": "urn:ujg:solidfocus:account-t26",
+   "@type": "Transition",
+   "label": "“Log out”: tasks are deleted from this browser, the pod keeps its copy",
+   "from": "urn:ujg:solidfocus:account-logout",
+   "to": "urn:ujg:solidfocus:account-out-exit",
+   "tags": [
+    "delete"
+   ]
+  },
+  {
+   "@id": "urn:ujg:solidfocus:account-t27",
+   "@type": "Transition",
+   "label": "“Cancel”",
+   "from": "urn:ujg:solidfocus:account-logout",
+   "to": "urn:ujg:solidfocus:account-dialog",
+   "tags": [
+    "cancel"
+   ]
+  },
+  {
+   "@id": "urn:ujg:solidfocus:account-journey",
+   "@type": "Journey",
+   "label": "Account and synchronization",
+   "defaultEntryRef": "urn:ujg:solidfocus:account-open-entry",
+   "entryRefs": [
+    "urn:ujg:solidfocus:account-open-entry",
+    "urn:ujg:solidfocus:account-anonymous-entry"
+   ],
+   "stateRefs": [
+    "urn:ujg:solidfocus:account-menu",
+    "urn:ujg:solidfocus:account-signin-flow",
+    "urn:ujg:solidfocus:account-dialog",
+    "urn:ujg:solidfocus:account-syncing",
+    "urn:ujg:solidfocus:account-failed",
+    "urn:ujg:solidfocus:account-offline",
+    "urn:ujg:solidfocus:account-notbacked",
+    "urn:ujg:solidfocus:account-disconnected",
+    "urn:ujg:solidfocus:account-logout",
+    "urn:ujg:solidfocus:account-disconnect",
+    "urn:ujg:solidfocus:account-settings-flow"
+   ],
+   "transitionRefs": [
+    "urn:ujg:solidfocus:account-t1",
+    "urn:ujg:solidfocus:account-t2",
+    "urn:ujg:solidfocus:account-t3",
+    "urn:ujg:solidfocus:account-t4",
+    "urn:ujg:solidfocus:account-t5",
+    "urn:ujg:solidfocus:account-t6",
+    "urn:ujg:solidfocus:account-t7",
+    "urn:ujg:solidfocus:account-t8",
+    "urn:ujg:solidfocus:account-t9",
+    "urn:ujg:solidfocus:account-t10",
+    "urn:ujg:solidfocus:account-t11",
+    "urn:ujg:solidfocus:account-t12",
+    "urn:ujg:solidfocus:account-t13",
+    "urn:ujg:solidfocus:account-t14",
+    "urn:ujg:solidfocus:account-t15",
+    "urn:ujg:solidfocus:account-t16",
+    "urn:ujg:solidfocus:account-t17",
+    "urn:ujg:solidfocus:account-t18",
+    "urn:ujg:solidfocus:account-t19",
+    "urn:ujg:solidfocus:account-t20",
+    "urn:ujg:solidfocus:account-t21",
+    "urn:ujg:solidfocus:account-t22",
+    "urn:ujg:solidfocus:account-t23",
+    "urn:ujg:solidfocus:account-t24",
+    "urn:ujg:solidfocus:account-t25",
+    "urn:ujg:solidfocus:account-t26",
+    "urn:ujg:solidfocus:account-t27"
+   ],
+   "exitRefs": [
+    "urn:ujg:solidfocus:account-closed-exit",
+    "urn:ujg:solidfocus:account-out-exit"
+   ]
+  },
+  {
+   "@id": "urn:ujg:solidfocus:settings-open-entry",
+   "@type": "JourneyEntry",
+   "label": "“Settings”",
+   "stateRef": "urn:ujg:solidfocus:settings-dialog"
+  },
+  {
+   "@id": "urn:ujg:solidfocus:settings-dialog",
+   "@type": "State",
+   "label": "“Settings”: language and “Debugging”; “Data migration” for pods with tasks in an old format; “Danger zone” while no account is connected"
+  },
+  {
+   "@id": "urn:ujg:solidfocus:settings-purge",
+   "@type": "State",
+   "label": "“Delete everything?”"
+  },
+  {
+   "@id": "urn:ujg:solidfocus:settings-migrate-flow",
+   "@type": "CompositeState",
+   "label": "Bring tasks in an old format up to date",
+   "subjourneyRefs": [
+    "urn:ujg:solidfocus:migrate-journey"
+   ]
+  },
+  {
+   "@id": "urn:ujg:solidfocus:settings-closed-exit",
+   "@type": "JourneyExit",
+   "label": "Closed"
+  },
+  {
+   "@id": "urn:ujg:solidfocus:settings-purged-exit",
+   "@type": "JourneyExit",
+   "label": "Data purged"
+  },
+  {
+   "@id": "urn:ujg:solidfocus:settings-t1",
+   "@type": "Transition",
+   "label": "Change language or “Debugging”",
+   "from": "urn:ujg:solidfocus:settings-dialog",
+   "to": "urn:ujg:solidfocus:settings-dialog"
+  },
+  {
+   "@id": "urn:ujg:solidfocus:settings-t2",
+   "@type": "Transition",
+   "label": "“Purge data” in the “Danger zone”",
+   "from": "urn:ujg:solidfocus:settings-dialog",
+   "to": "urn:ujg:solidfocus:settings-purge"
+  },
+  {
+   "@id": "urn:ujg:solidfocus:settings-t3",
+   "@type": "Transition",
+   "label": "“Purge data”: all tasks in this browser are deleted",
+   "from": "urn:ujg:solidfocus:settings-purge",
+   "to": "urn:ujg:solidfocus:settings-purged-exit",
+   "tags": [
+    "delete"
+   ]
+  },
+  {
+   "@id": "urn:ujg:solidfocus:settings-t4",
+   "@type": "Transition",
+   "label": "“Cancel”",
+   "from": "urn:ujg:solidfocus:settings-purge",
+   "to": "urn:ujg:solidfocus:settings-dialog",
+   "tags": [
+    "cancel"
+   ]
+  },
+  {
+   "@id": "urn:ujg:solidfocus:settings-t5",
+   "@type": "Transition",
+   "label": "“Migrate”",
+   "from": "urn:ujg:solidfocus:settings-dialog",
+   "to": "urn:ujg:solidfocus:settings-migrate-flow"
+  },
+  {
+   "@id": "urn:ujg:solidfocus:settings-t6",
+   "@type": "Transition",
+   "label": "Migrated or put off",
+   "from": "urn:ujg:solidfocus:settings-migrate-flow",
+   "to": "urn:ujg:solidfocus:settings-closed-exit"
+  },
+  {
+   "@id": "urn:ujg:solidfocus:settings-t7",
+   "@type": "Transition",
+   "label": "Closed",
+   "from": "urn:ujg:solidfocus:settings-dialog",
+   "to": "urn:ujg:solidfocus:settings-closed-exit",
+   "tags": [
+    "back"
+   ]
+  },
+  {
+   "@id": "urn:ujg:solidfocus:settings-journey",
+   "@type": "Journey",
+   "label": "Settings",
+   "defaultEntryRef": "urn:ujg:solidfocus:settings-open-entry",
+   "entryRefs": [
+    "urn:ujg:solidfocus:settings-open-entry"
+   ],
+   "stateRefs": [
+    "urn:ujg:solidfocus:settings-dialog",
+    "urn:ujg:solidfocus:settings-purge",
+    "urn:ujg:solidfocus:settings-migrate-flow"
+   ],
+   "transitionRefs": [
+    "urn:ujg:solidfocus:settings-t1",
+    "urn:ujg:solidfocus:settings-t2",
+    "urn:ujg:solidfocus:settings-t3",
+    "urn:ujg:solidfocus:settings-t4",
+    "urn:ujg:solidfocus:settings-t5",
+    "urn:ujg:solidfocus:settings-t6",
+    "urn:ujg:solidfocus:settings-t7"
+   ],
+   "exitRefs": [
+    "urn:ujg:solidfocus:settings-closed-exit",
+    "urn:ujg:solidfocus:settings-purged-exit"
+   ]
+  },
+  {
+   "@id": "urn:ujg:solidfocus:migrate-open-entry",
+   "@type": "JourneyEntry",
+   "label": "Tasks from an earlier Solid Focus found in the pod",
+   "stateRef": "urn:ujg:solidfocus:migrate-ask"
+  },
+  {
+   "@id": "urn:ujg:solidfocus:migrate-ask",
+   "@type": "State",
+   "label": "“Your data is using an old schema”: “Migrate now” or “not yet”"
+  },
+  {
+   "@id": "urn:ujg:solidfocus:migrate-running",
+   "@type": "State",
+   "label": "“Migrating...”"
+  },
+  {
+   "@id": "urn:ujg:solidfocus:migrate-interrupted",
+   "@type": "State",
+   "label": "“The data migration was interrupted!”: “Continue” or “Postpone”"
+  },
+  {
+   "@id": "urn:ujg:solidfocus:migrate-later",
+   "@type": "State",
+   "label": "“Postpone migration”: Focus goes on working with the old format"
+  },
+  {
+   "@id": "urn:ujg:solidfocus:migrate-done-exit",
+   "@type": "JourneyExit",
+   "label": "Migrated"
+  },
+  {
+   "@id": "urn:ujg:solidfocus:migrate-postponed-exit",
+   "@type": "JourneyExit",
+   "label": "Put off"
+  },
+  {
+   "@id": "urn:ujg:solidfocus:migrate-t1",
+   "@type": "Transition",
+   "label": "“Migrate now”",
+   "from": "urn:ujg:solidfocus:migrate-ask",
+   "to": "urn:ujg:solidfocus:migrate-running",
+   "tags": [
+    "primary",
+    "pod-write"
+   ]
+  },
+  {
+   "@id": "urn:ujg:solidfocus:migrate-t2",
+   "@type": "Transition",
+   "label": "“not yet”",
+   "from": "urn:ujg:solidfocus:migrate-ask",
+   "to": "urn:ujg:solidfocus:migrate-later"
+  },
+  {
+   "@id": "urn:ujg:solidfocus:migrate-t3",
+   "@type": "Transition",
+   "label": "Confirmed",
+   "from": "urn:ujg:solidfocus:migrate-later",
+   "to": "urn:ujg:solidfocus:migrate-postponed-exit",
+   "tags": [
+    "cancel"
+   ]
+  },
+  {
+   "@id": "urn:ujg:solidfocus:migrate-t4",
+   "@type": "Transition",
+   "label": "All tasks rewritten",
+   "from": "urn:ujg:solidfocus:migrate-running",
+   "to": "urn:ujg:solidfocus:migrate-done-exit",
+   "tags": [
+    "outcome"
+   ]
+  },
+  {
+   "@id": "urn:ujg:solidfocus:migrate-t5",
+   "@type": "Transition",
+   "label": "Page closed or connection lost",
+   "from": "urn:ujg:solidfocus:migrate-running",
+   "to": "urn:ujg:solidfocus:migrate-interrupted",
+   "tags": [
+    "error"
+   ]
+  },
+  {
+   "@id": "urn:ujg:solidfocus:migrate-t6",
+   "@type": "Transition",
+   "label": "“Continue”",
+   "from": "urn:ujg:solidfocus:migrate-interrupted",
+   "to": "urn:ujg:solidfocus:migrate-running"
+  },
+  {
+   "@id": "urn:ujg:solidfocus:migrate-t7",
+   "@type": "Transition",
+   "label": "“Postpone”",
+   "from": "urn:ujg:solidfocus:migrate-interrupted",
+   "to": "urn:ujg:solidfocus:migrate-postponed-exit",
+   "tags": [
+    "cancel"
+   ]
+  },
+  {
+   "@id": "urn:ujg:solidfocus:migrate-journey",
+   "@type": "Journey",
+   "label": "Bring tasks in an old format up to date",
+   "defaultEntryRef": "urn:ujg:solidfocus:migrate-open-entry",
+   "entryRefs": [
+    "urn:ujg:solidfocus:migrate-open-entry"
+   ],
+   "stateRefs": [
+    "urn:ujg:solidfocus:migrate-ask",
+    "urn:ujg:solidfocus:migrate-running",
+    "urn:ujg:solidfocus:migrate-interrupted",
+    "urn:ujg:solidfocus:migrate-later"
+   ],
+   "transitionRefs": [
+    "urn:ujg:solidfocus:migrate-t1",
+    "urn:ujg:solidfocus:migrate-t2",
+    "urn:ujg:solidfocus:migrate-t3",
+    "urn:ujg:solidfocus:migrate-t4",
+    "urn:ujg:solidfocus:migrate-t5",
+    "urn:ujg:solidfocus:migrate-t6",
+    "urn:ujg:solidfocus:migrate-t7"
+   ],
+   "exitRefs": [
+    "urn:ujg:solidfocus:migrate-done-exit",
+    "urn:ujg:solidfocus:migrate-postponed-exit"
+   ]
+  },
+  {
+   "@id": "urn:ujg:solidfocus:app-loading-surface",
+   "@type": "Surface",
+   "graphNodeRef": "urn:ujg:solidfocus:app-loading"
+  },
+  {
+   "@id": "urn:ujg:solidfocus:app-landing-surface",
+   "@type": "Surface",
+   "graphNodeRef": "urn:ujg:solidfocus:app-landing"
+  },
+  {
+   "@id": "urn:ujg:solidfocus:app-first-surface",
+   "@type": "Surface",
+   "graphNodeRef": "urn:ujg:solidfocus:app-first"
+  },
+  {
+   "@id": "urn:ujg:solidfocus:app-firstsync-surface",
+   "@type": "Surface",
+   "graphNodeRef": "urn:ujg:solidfocus:app-firstsync"
+  },
+  {
+   "@id": "urn:ujg:solidfocus:app-syncstopped-surface",
+   "@type": "Surface",
+   "graphNodeRef": "urn:ujg:solidfocus:app-syncstopped"
+  },
+  {
+   "@id": "urn:ujg:solidfocus:app-notfound-surface",
+   "@type": "Surface",
+   "graphNodeRef": "urn:ujg:solidfocus:app-notfound"
+  },
+  {
+   "@id": "urn:ujg:solidfocus:app-crash-surface",
+   "@type": "Surface",
+   "graphNodeRef": "urn:ujg:solidfocus:app-crash"
+  },
+  {
+   "@id": "urn:ujg:solidfocus:signin-form-surface",
+   "@type": "Surface",
+   "graphNodeRef": "urn:ujg:solidfocus:signin-form"
+  },
+  {
+   "@id": "urn:ujg:solidfocus:signin-method-surface",
+   "@type": "Surface",
+   "graphNodeRef": "urn:ujg:solidfocus:signin-method"
+  },
+  {
+   "@id": "urn:ujg:solidfocus:signin-connecting-surface",
+   "@type": "Surface",
+   "graphNodeRef": "urn:ujg:solidfocus:signin-connecting"
+  },
+  {
+   "@id": "urn:ujg:solidfocus:signin-failed-surface",
+   "@type": "Surface",
+   "graphNodeRef": "urn:ujg:solidfocus:signin-failed"
+  },
+  {
+   "@id": "urn:ujg:solidfocus:signin-setup-surface",
+   "@type": "Surface",
+   "graphNodeRef": "urn:ujg:solidfocus:signin-setup"
+  },
+  {
+   "@id": "urn:ujg:solidfocus:signin-uploading-surface",
+   "@type": "Surface",
+   "graphNodeRef": "urn:ujg:solidfocus:signin-uploading"
+  },
+  {
+   "@id": "urn:ujg:solidfocus:provider-page-surface",
+   "@type": "Surface",
+   "graphNodeRef": "urn:ujg:solidfocus:provider-page"
+  },
+  {
+   "@id": "urn:ujg:solidfocus:tasks-list-surface",
+   "@type": "Surface",
+   "graphNodeRef": "urn:ujg:solidfocus:tasks-list"
+  },
+  {
+   "@id": "urn:ujg:solidfocus:tasks-empty-surface",
+   "@type": "Surface",
+   "graphNodeRef": "urn:ujg:solidfocus:tasks-empty"
+  },
+  {
+   "@id": "urn:ujg:solidfocus:tasks-alldone-surface",
+   "@type": "Surface",
+   "graphNodeRef": "urn:ujg:solidfocus:tasks-alldone"
+  },
+  {
+   "@id": "urn:ujg:solidfocus:tasks-completed-surface",
+   "@type": "Surface",
+   "graphNodeRef": "urn:ujg:solidfocus:tasks-completed"
+  },
+  {
+   "@id": "urn:ujg:solidfocus:tasks-task-surface",
+   "@type": "Surface",
+   "graphNodeRef": "urn:ujg:solidfocus:tasks-task"
+  },
+  {
+   "@id": "urn:ujg:solidfocus:tasks-edit-surface",
+   "@type": "Surface",
+   "graphNodeRef": "urn:ujg:solidfocus:tasks-edit"
+  },
+  {
+   "@id": "urn:ujg:solidfocus:tasks-undo-surface",
+   "@type": "Surface",
+   "graphNodeRef": "urn:ujg:solidfocus:tasks-undo"
+  },
+  {
+   "@id": "urn:ujg:solidfocus:tasks-delete-surface",
+   "@type": "Surface",
+   "graphNodeRef": "urn:ujg:solidfocus:tasks-delete"
+  },
+  {
+   "@id": "urn:ujg:solidfocus:organise-sidebar-surface",
+   "@type": "Surface",
+   "graphNodeRef": "urn:ujg:solidfocus:organise-sidebar"
+  },
+  {
+   "@id": "urn:ujg:solidfocus:organise-switch-surface",
+   "@type": "Surface",
+   "graphNodeRef": "urn:ujg:solidfocus:organise-switch"
+  },
+  {
+   "@id": "urn:ujg:solidfocus:organise-newlist-surface",
+   "@type": "Surface",
+   "graphNodeRef": "urn:ujg:solidfocus:organise-newlist"
+  },
+  {
+   "@id": "urn:ujg:solidfocus:organise-editlist-surface",
+   "@type": "Surface",
+   "graphNodeRef": "urn:ujg:solidfocus:organise-editlist"
+  },
+  {
+   "@id": "urn:ujg:solidfocus:organise-newworkspace-surface",
+   "@type": "Surface",
+   "graphNodeRef": "urn:ujg:solidfocus:organise-newworkspace"
+  },
+  {
+   "@id": "urn:ujg:solidfocus:organise-editworkspace-surface",
+   "@type": "Surface",
+   "graphNodeRef": "urn:ujg:solidfocus:organise-editworkspace"
+  },
+  {
+   "@id": "urn:ujg:solidfocus:search-field-surface",
+   "@type": "Surface",
+   "graphNodeRef": "urn:ujg:solidfocus:search-field"
+  },
+  {
+   "@id": "urn:ujg:solidfocus:search-results-surface",
+   "@type": "Surface",
+   "graphNodeRef": "urn:ujg:solidfocus:search-results"
+  },
+  {
+   "@id": "urn:ujg:solidfocus:search-none-surface",
+   "@type": "Surface",
+   "graphNodeRef": "urn:ujg:solidfocus:search-none"
+  },
+  {
+   "@id": "urn:ujg:solidfocus:account-menu-surface",
+   "@type": "Surface",
+   "graphNodeRef": "urn:ujg:solidfocus:account-menu"
+  },
+  {
+   "@id": "urn:ujg:solidfocus:account-dialog-surface",
+   "@type": "Surface",
+   "graphNodeRef": "urn:ujg:solidfocus:account-dialog"
+  },
+  {
+   "@id": "urn:ujg:solidfocus:account-syncing-surface",
+   "@type": "Surface",
+   "graphNodeRef": "urn:ujg:solidfocus:account-syncing"
+  },
+  {
+   "@id": "urn:ujg:solidfocus:account-failed-surface",
+   "@type": "Surface",
+   "graphNodeRef": "urn:ujg:solidfocus:account-failed"
+  },
+  {
+   "@id": "urn:ujg:solidfocus:account-offline-surface",
+   "@type": "Surface",
+   "graphNodeRef": "urn:ujg:solidfocus:account-offline"
+  },
+  {
+   "@id": "urn:ujg:solidfocus:account-notbacked-surface",
+   "@type": "Surface",
+   "graphNodeRef": "urn:ujg:solidfocus:account-notbacked"
+  },
+  {
+   "@id": "urn:ujg:solidfocus:account-disconnected-surface",
+   "@type": "Surface",
+   "graphNodeRef": "urn:ujg:solidfocus:account-disconnected"
+  },
+  {
+   "@id": "urn:ujg:solidfocus:account-logout-surface",
+   "@type": "Surface",
+   "graphNodeRef": "urn:ujg:solidfocus:account-logout"
+  },
+  {
+   "@id": "urn:ujg:solidfocus:account-disconnect-surface",
+   "@type": "Surface",
+   "graphNodeRef": "urn:ujg:solidfocus:account-disconnect"
+  },
+  {
+   "@id": "urn:ujg:solidfocus:settings-dialog-surface",
+   "@type": "Surface",
+   "graphNodeRef": "urn:ujg:solidfocus:settings-dialog"
+  },
+  {
+   "@id": "urn:ujg:solidfocus:settings-purge-surface",
+   "@type": "Surface",
+   "graphNodeRef": "urn:ujg:solidfocus:settings-purge"
+  },
+  {
+   "@id": "urn:ujg:solidfocus:migrate-ask-surface",
+   "@type": "Surface",
+   "graphNodeRef": "urn:ujg:solidfocus:migrate-ask"
+  },
+  {
+   "@id": "urn:ujg:solidfocus:migrate-running-surface",
+   "@type": "Surface",
+   "graphNodeRef": "urn:ujg:solidfocus:migrate-running"
+  },
+  {
+   "@id": "urn:ujg:solidfocus:migrate-interrupted-surface",
+   "@type": "Surface",
+   "graphNodeRef": "urn:ujg:solidfocus:migrate-interrupted"
+  },
+  {
+   "@id": "urn:ujg:solidfocus:migrate-later-surface",
+   "@type": "Surface",
+   "graphNodeRef": "urn:ujg:solidfocus:migrate-later"
+  }
+ ]
+}

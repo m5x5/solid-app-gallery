@@ -1,0 +1,1036 @@
+@prefix as: <https://www.w3.org/ns/activitystreams#>.
+@prefix crdt: <https://vocab.noeldemartin.com/crdt/>.
+@prefix dcterms: <http://purl.org/dc/terms/>.
+@prefix foaf: <http://xmlns.com/foaf/0.1/>.
+@prefix ical: <http://www.w3.org/2002/12/cal/ical#>.
+@prefix leptum: <https://mpeters.dev/ns/leptum#>.
+@prefix oa: <http://www.w3.org/ns/oa#>.
+@prefix pim: <http://www.w3.org/ns/pim/space#>.
+@prefix schema: <https://schema.org/>.
+@prefix sdo: <http://schema.org/>.
+@prefix sh: <http://www.w3.org/ns/shacl#>.
+@prefix solid: <http://www.w3.org/ns/solid/terms#>.
+@prefix ui: <http://www.w3.org/ns/ui#>.
+@prefix vcard: <http://www.w3.org/2006/vcard/ns#>.
+@prefix xsd: <http://www.w3.org/2001/XMLSchema#>.
+
+# What Leptum asks the pod for at each step of its journey, read from its source
+# code. A step or transition has actions (sdo:potentialAction); each names method,
+# address and the shape of the data. The shapes come from the app's own ShEx files.
+# Web annotations on a step (oa:Annotation) say which terms its screen shows or lets you change.
+<> dcterms:title "Leptum: requests to the pod"@en;
+  dcterms:requires <leptum.ujg.jsonld>.
+
+<#app-landing-in-shown> a oa:Annotation; oa:motivatedBy oa:describing; oa:hasTarget <urn:ujg:leptum:app-landing-in>;
+  oa:hasBody foaf:name.
+<#app-home-shown> a oa:Annotation; oa:motivatedBy oa:describing; oa:hasTarget <urn:ujg:leptum:app-home>;
+  oa:hasBody schema:name, schema:description, leptum:effort, leptum:numericEstimate, dcterms:created, leptum:partOfRoutine, schema:about.
+<#app-home-edited> a oa:Annotation; oa:motivatedBy oa:editing; oa:hasTarget <urn:ujg:leptum:app-home>;
+  oa:hasBody schema:actionStatus.
+<#tutorial-goal-edited> a oa:Annotation; oa:motivatedBy oa:editing; oa:hasTarget <urn:ujg:leptum:tutorial-goal>;
+  oa:hasBody schema:name, schema:description, schema:color.
+<#tutorial-task-edited> a oa:Annotation; oa:motivatedBy oa:editing; oa:hasTarget <urn:ujg:leptum:tutorial-task>;
+  oa:hasBody schema:name, schema:description.
+<#tutorial-routine-edited> a oa:Annotation; oa:motivatedBy oa:editing; oa:hasTarget <urn:ujg:leptum:tutorial-routine>;
+  oa:hasBody schema:name, ical:rrule, leptum:routineTask.
+<#tutorial-activity-edited> a oa:Annotation; oa:motivatedBy oa:editing; oa:hasTarget <urn:ujg:leptum:tutorial-activity>;
+  oa:hasBody schema:name.
+<#day-new-shown> a oa:Annotation; oa:motivatedBy oa:describing; oa:hasTarget <urn:ujg:leptum:day-new>;
+  oa:hasBody schema:description, leptum:effort, leptum:numericEstimate, dcterms:created, leptum:partOfRoutine, schema:about.
+<#day-new-edited> a oa:Annotation; oa:motivatedBy oa:editing; oa:hasTarget <urn:ujg:leptum:day-new>;
+  oa:hasBody schema:name.
+<#day-more-shown> a oa:Annotation; oa:motivatedBy oa:describing; oa:hasTarget <urn:ujg:leptum:day-more>;
+  oa:hasBody dcterms:created, leptum:partOfRoutine, schema:about.
+<#day-more-edited> a oa:Annotation; oa:motivatedBy oa:editing; oa:hasTarget <urn:ujg:leptum:day-more>;
+  oa:hasBody schema:name, schema:description, leptum:effort, leptum:numericEstimate.
+<#day-edit-edited> a oa:Annotation; oa:motivatedBy oa:editing; oa:hasTarget <urn:ujg:leptum:day-edit>;
+  oa:hasBody schema:name, schema:description, leptum:effort, leptum:numericEstimate.
+<#day-feeling-shown> a oa:Annotation; oa:motivatedBy oa:describing; oa:hasTarget <urn:ujg:leptum:day-feeling>;
+  oa:hasBody schema:name.
+<#day-feeling-edited> a oa:Annotation; oa:motivatedBy oa:editing; oa:hasTarget <urn:ujg:leptum:day-feeling>;
+  oa:hasBody leptum:emotions.
+<#day-delete-shown> a oa:Annotation; oa:motivatedBy oa:describing; oa:hasTarget <urn:ujg:leptum:day-delete>;
+  oa:hasBody schema:name.
+<#day-past-list-shown> a oa:Annotation; oa:motivatedBy oa:describing; oa:hasTarget <urn:ujg:leptum:day-past-list>;
+  oa:hasBody schema:name, schema:description, leptum:effort, leptum:numericEstimate, dcterms:created, leptum:emotions, leptum:completedAt, as:content, as:published, schema:audio.
+<#day-tomorrow-shown> a oa:Annotation; oa:motivatedBy oa:describing; oa:hasTarget <urn:ujg:leptum:day-tomorrow>;
+  oa:hasBody schema:name, leptum:partOfRoutine.
+<#day-tomorrow-edited> a oa:Annotation; oa:motivatedBy oa:editing; oa:hasTarget <urn:ujg:leptum:day-tomorrow>;
+  oa:hasBody schema:actionStatus.
+<#day-yesterday-shown> a oa:Annotation; oa:motivatedBy oa:describing; oa:hasTarget <urn:ujg:leptum:day-yesterday>;
+  oa:hasBody schema:name.
+<#day-streak-shown> a oa:Annotation; oa:motivatedBy oa:describing; oa:hasTarget <urn:ujg:leptum:day-streak>;
+  oa:hasBody schema:endTime.
+<#capture-text-edited> a oa:Annotation; oa:motivatedBy oa:editing; oa:hasTarget <urn:ujg:leptum:capture-text>;
+  oa:hasBody as:content.
+<#capture-edit-edited> a oa:Annotation; oa:motivatedBy oa:editing; oa:hasTarget <urn:ujg:leptum:capture-edit>;
+  oa:hasBody as:content.
+<#capture-saved-shown> a oa:Annotation; oa:motivatedBy oa:describing; oa:hasTarget <urn:ujg:leptum:capture-saved>;
+  oa:hasBody schema:name, schema:description, leptum:effort, leptum:numericEstimate, dcterms:created, leptum:partOfRoutine, schema:about, as:content, as:published.
+<#capture-photo-preview-edited> a oa:Annotation; oa:motivatedBy oa:editing; oa:hasTarget <urn:ujg:leptum:capture-photo-preview>;
+  oa:hasBody schema:contentUrl.
+<#capture-photo-saved-shown> a oa:Annotation; oa:motivatedBy oa:describing; oa:hasTarget <urn:ujg:leptum:capture-photo-saved>;
+  oa:hasBody schema:name, as:content, as:published, as:attachment, schema:audio, schema:duration.
+<#capture-preview-shown> a oa:Annotation; oa:motivatedBy oa:describing; oa:hasTarget <urn:ujg:leptum:capture-preview>;
+  oa:hasBody schema:duration.
+<#capture-preview-edited> a oa:Annotation; oa:motivatedBy oa:editing; oa:hasTarget <urn:ujg:leptum:capture-preview>;
+  oa:hasBody schema:audio.
+<#capture-voice-saved-shown> a oa:Annotation; oa:motivatedBy oa:describing; oa:hasTarget <urn:ujg:leptum:capture-voice-saved>;
+  oa:hasBody schema:name, as:content, as:published, schema:audio, schema:duration.
+<#track-start-shown> a oa:Annotation; oa:motivatedBy oa:describing; oa:hasTarget <urn:ujg:leptum:track-start>;
+  oa:hasBody schema:name.
+<#track-start-edited> a oa:Annotation; oa:motivatedBy oa:editing; oa:hasTarget <urn:ujg:leptum:track-start>;
+  oa:hasBody schema:about.
+<#track-running-shown> a oa:Annotation; oa:motivatedBy oa:describing; oa:hasTarget <urn:ujg:leptum:track-running>;
+  oa:hasBody schema:name, schema:description, leptum:effort, leptum:numericEstimate, dcterms:created, leptum:partOfRoutine, schema:about, schema:startDate.
+<#track-timer-shown> a oa:Annotation; oa:motivatedBy oa:describing; oa:hasTarget <urn:ujg:leptum:track-timer>;
+  oa:hasBody schema:name, schema:description, leptum:effort, leptum:numericEstimate, dcterms:created, leptum:partOfRoutine, schema:about, schema:startDate.
+<#track-live-shown> a oa:Annotation; oa:motivatedBy oa:describing; oa:hasTarget <urn:ujg:leptum:track-live>;
+  oa:hasBody schema:name, schema:startDate, schema:endDate.
+<#timeline-day-shown> a oa:Annotation; oa:motivatedBy oa:describing; oa:hasTarget <urn:ujg:leptum:timeline-day>;
+  oa:hasBody schema:name, schema:startDate, schema:endDate.
+<#timeline-new-edited> a oa:Annotation; oa:motivatedBy oa:editing; oa:hasTarget <urn:ujg:leptum:timeline-new>;
+  oa:hasBody schema:name, schema:startDate, schema:endDate, schema:about, leptum:requiresOnlineTime.
+<#timeline-filled-edited> a oa:Annotation; oa:motivatedBy oa:editing; oa:hasTarget <urn:ujg:leptum:timeline-filled>;
+  oa:hasBody schema:name, schema:startDate, schema:endDate, schema:about, leptum:requiresOnlineTime.
+<#timeline-saved-shown> a oa:Annotation; oa:motivatedBy oa:describing; oa:hasTarget <urn:ujg:leptum:timeline-saved>;
+  oa:hasBody schema:name, schema:startDate, schema:endDate.
+<#timeline-edit-edited> a oa:Annotation; oa:motivatedBy oa:editing; oa:hasTarget <urn:ujg:leptum:timeline-edit>;
+  oa:hasBody schema:name, schema:startDate, schema:endDate, schema:about, leptum:requiresOnlineTime.
+<#timeline-changed-edited> a oa:Annotation; oa:motivatedBy oa:editing; oa:hasTarget <urn:ujg:leptum:timeline-changed>;
+  oa:hasBody schema:name, schema:startDate, schema:endDate, schema:about, leptum:requiresOnlineTime.
+<#timeline-delete-shown> a oa:Annotation; oa:motivatedBy oa:describing; oa:hasTarget <urn:ujg:leptum:timeline-delete>;
+  oa:hasBody schema:name.
+<#timeline-schedule-shown> a oa:Annotation; oa:motivatedBy oa:describing; oa:hasTarget <urn:ujg:leptum:timeline-schedule>;
+  oa:hasBody schema:name, schema:startDate, schema:endDate, schema:about, schema:color.
+<#timeline-week-shown> a oa:Annotation; oa:motivatedBy oa:describing; oa:hasTarget <urn:ujg:leptum:timeline-week>;
+  oa:hasBody schema:name, schema:startDate, schema:endDate, schema:about, schema:color.
+<#timeline-month-shown> a oa:Annotation; oa:motivatedBy oa:describing; oa:hasTarget <urn:ujg:leptum:timeline-month>;
+  oa:hasBody schema:name, schema:startDate, schema:endDate, schema:about, schema:color.
+<#routines-list-shown> a oa:Annotation; oa:motivatedBy oa:describing; oa:hasTarget <urn:ujg:leptum:routines-list>;
+  oa:hasBody schema:name, ical:rrule, leptum:routineTask, leptum:isShowUpRoutine, schema:endTime.
+<#routines-new-edited> a oa:Annotation; oa:motivatedBy oa:editing; oa:hasTarget <urn:ujg:leptum:routines-new>;
+  oa:hasBody schema:name, schema:description, ical:rrule, schema:about, leptum:routineTask.
+<#routines-noname-edited> a oa:Annotation; oa:motivatedBy oa:editing; oa:hasTarget <urn:ujg:leptum:routines-noname>;
+  oa:hasBody schema:name, schema:description, ical:rrule, schema:about, leptum:routineTask.
+<#routines-filled-edited> a oa:Annotation; oa:motivatedBy oa:editing; oa:hasTarget <urn:ujg:leptum:routines-filled>;
+  oa:hasBody schema:name, schema:description, ical:rrule, schema:about, leptum:routineTask.
+<#routines-created-shown> a oa:Annotation; oa:motivatedBy oa:describing; oa:hasTarget <urn:ujg:leptum:routines-created>;
+  oa:hasBody schema:name, ical:rrule, leptum:routineTask, schema:endTime.
+<#routines-menu-shown> a oa:Annotation; oa:motivatedBy oa:describing; oa:hasTarget <urn:ujg:leptum:routines-menu>;
+  oa:hasBody schema:name, ical:rrule, leptum:routineTask, schema:endTime.
+<#routines-edit-edited> a oa:Annotation; oa:motivatedBy oa:editing; oa:hasTarget <urn:ujg:leptum:routines-edit>;
+  oa:hasBody schema:name, schema:description, ical:rrule, schema:about, leptum:routineTask.
+<#routines-time-edited> a oa:Annotation; oa:motivatedBy oa:editing; oa:hasTarget <urn:ujg:leptum:routines-time>;
+  oa:hasBody schema:name, schema:description, ical:rrule, schema:about, leptum:routineTask.
+<#routines-saved-shown> a oa:Annotation; oa:motivatedBy oa:describing; oa:hasTarget <urn:ujg:leptum:routines-saved>;
+  oa:hasBody schema:name, ical:rrule, leptum:routineTask, schema:endTime.
+<#routines-delete-shown> a oa:Annotation; oa:motivatedBy oa:describing; oa:hasTarget <urn:ujg:leptum:routines-delete>;
+  oa:hasBody schema:name.
+<#goals-list-shown> a oa:Annotation; oa:motivatedBy oa:describing; oa:hasTarget <urn:ujg:leptum:goals-list>;
+  oa:hasBody schema:name, schema:description, schema:color, schema:additionalType.
+<#goals-cat-edited> a oa:Annotation; oa:motivatedBy oa:editing; oa:hasTarget <urn:ujg:leptum:goals-cat>;
+  oa:hasBody schema:name, schema:description.
+<#goals-cat-saved-shown> a oa:Annotation; oa:motivatedBy oa:describing; oa:hasTarget <urn:ujg:leptum:goals-cat-saved>;
+  oa:hasBody schema:name, schema:description, schema:color, schema:additionalType.
+<#goals-custom-edited> a oa:Annotation; oa:motivatedBy oa:editing; oa:hasTarget <urn:ujg:leptum:goals-custom>;
+  oa:hasBody schema:name, schema:description, schema:color, schema:endTime, leptum:milestone.
+<#goals-saved-shown> a oa:Annotation; oa:motivatedBy oa:describing; oa:hasTarget <urn:ujg:leptum:goals-saved>;
+  oa:hasBody schema:name, schema:description, schema:color, schema:additionalType, leptum:milestone, schema:actionStatus.
+<#goals-opened-shown> a oa:Annotation; oa:motivatedBy oa:describing; oa:hasTarget <urn:ujg:leptum:goals-opened>;
+  oa:hasBody schema:name, schema:description, schema:color, schema:additionalType.
+<#goals-opened-edited> a oa:Annotation; oa:motivatedBy oa:editing; oa:hasTarget <urn:ujg:leptum:goals-opened>;
+  oa:hasBody leptum:milestone, schema:actionStatus.
+<#goals-menu-shown> a oa:Annotation; oa:motivatedBy oa:describing; oa:hasTarget <urn:ujg:leptum:goals-menu>;
+  oa:hasBody schema:name, schema:description, schema:color, schema:additionalType, leptum:milestone, schema:actionStatus.
+<#goals-archived-shown> a oa:Annotation; oa:motivatedBy oa:describing; oa:hasTarget <urn:ujg:leptum:goals-archived>;
+  oa:hasBody schema:name, schema:description, schema:color, schema:additionalType, schema:actionStatus.
+<#settings-storage-shown> a oa:Annotation; oa:motivatedBy oa:describing; oa:hasTarget <urn:ujg:leptum:settings-storage>;
+  oa:hasBody foaf:name, solid:instanceContainer.
+<#settings-storage-edited> a oa:Annotation; oa:motivatedBy oa:editing; oa:hasTarget <urn:ujg:leptum:settings-storage>;
+  oa:hasBody leptum:taskContainer.
+<#settings-exported-shown> a oa:Annotation; oa:motivatedBy oa:describing; oa:hasTarget <urn:ujg:leptum:settings-exported>;
+  oa:hasBody foaf:name, solid:instanceContainer.
+<#settings-exported-edited> a oa:Annotation; oa:motivatedBy oa:editing; oa:hasTarget <urn:ujg:leptum:settings-exported>;
+  oa:hasBody leptum:taskContainer.
+<#settings-backup-shown> a oa:Annotation; oa:motivatedBy oa:describing; oa:hasTarget <urn:ujg:leptum:settings-backup>;
+  oa:hasBody foaf:name, solid:instanceContainer.
+<#settings-backup-edited> a oa:Annotation; oa:motivatedBy oa:editing; oa:hasTarget <urn:ujg:leptum:settings-backup>;
+  oa:hasBody leptum:taskContainer.
+<#settings-app-edited> a oa:Annotation; oa:motivatedBy oa:editing; oa:hasTarget <urn:ujg:leptum:settings-app>;
+  oa:hasBody leptum:showKeyboardShortcuts, ui:colorScheme, leptum:timeFormat, leptum:enabledExperiment.
+<#settings-experiments-edited> a oa:Annotation; oa:motivatedBy oa:editing; oa:hasTarget <urn:ujg:leptum:settings-experiments>;
+  oa:hasBody leptum:enabledExperiment.
+<#settings-integrations-edited> a oa:Annotation; oa:motivatedBy oa:editing; oa:hasTarget <urn:ujg:leptum:settings-integrations>;
+  oa:hasBody leptum:enabledExperiment, leptum:suggestContactsFrom.
+<#settings-entity-edited> a oa:Annotation; oa:motivatedBy oa:editing; oa:hasTarget <urn:ujg:leptum:settings-entity>;
+  oa:hasBody foaf:name, schema:description, leptum:tag.
+<#settings-entity-saved-shown> a oa:Annotation; oa:motivatedBy oa:describing; oa:hasTarget <urn:ujg:leptum:settings-entity-saved>;
+  oa:hasBody foaf:name.
+<#settings-entity-saved-edited> a oa:Annotation; oa:motivatedBy oa:editing; oa:hasTarget <urn:ujg:leptum:settings-entity-saved>;
+  oa:hasBody leptum:enabledExperiment, leptum:suggestContactsFrom.
+<#settings-about-shown> a oa:Annotation; oa:motivatedBy oa:describing; oa:hasTarget <urn:ujg:leptum:settings-about>;
+  oa:hasBody solid:privateTypeIndex, solid:instanceContainer, pim:storage.
+<#experiments-on-edited> a oa:Annotation; oa:motivatedBy oa:editing; oa:hasTarget <urn:ujg:leptum:experiments-on>;
+  oa:hasBody leptum:enabledExperiment.
+<#experiments-wellbeing-shown> a oa:Annotation; oa:motivatedBy oa:describing; oa:hasTarget <urn:ujg:leptum:experiments-wellbeing>;
+  oa:hasBody schema:startDate, schema:endDate.
+<#experiments-wellbeing-edited> a oa:Annotation; oa:motivatedBy oa:editing; oa:hasTarget <urn:ujg:leptum:experiments-wellbeing>;
+  oa:hasBody schema:name, schema:description, leptum:stress, leptum:fulfillment, leptum:motivation, leptum:cleanliness, leptum:happiness, leptum:confidence, leptum:energy, leptum:focus, leptum:shame, leptum:guilt.
+<#experiments-day-shown> a oa:Annotation; oa:motivatedBy oa:describing; oa:hasTarget <urn:ujg:leptum:experiments-day>;
+  oa:hasBody schema:name, schema:startDate, schema:endDate, leptum:wakingStartHour, leptum:wakingEndHour, schema:endTime.
+<#experiments-day-edited> a oa:Annotation; oa:motivatedBy oa:editing; oa:hasTarget <urn:ujg:leptum:experiments-day>;
+  oa:hasBody as:content.
+<#insights-top-shown> a oa:Annotation; oa:motivatedBy oa:describing; oa:hasTarget <urn:ujg:leptum:insights-top>;
+  oa:hasBody schema:name, schema:endTime.
+<#insights-bottom-shown> a oa:Annotation; oa:motivatedBy oa:describing; oa:hasTarget <urn:ujg:leptum:insights-bottom>;
+  oa:hasBody schema:name, schema:endTime, leptum:period, leptum:numericEstimate.
+<#insights-add-edited> a oa:Annotation; oa:motivatedBy oa:editing; oa:hasTarget <urn:ujg:leptum:insights-add>;
+  oa:hasBody schema:name, schema:description, leptum:category, leptum:affectedMetric, leptum:metric, leptum:effect.
+
+<urn:ujg:leptum:signin-containers> sdo:potentialAction <#signin-containers-1>, <#signin-containers-2>, <#signin-containers-3>, <#signin-containers-4>, <#signin-containers-5>, <#signin-containers-6>, <#signin-containers-7>.
+<#signin-containers-1> a sdo:ReadAction; sdo:position 1; sdo:description "Finds the pod and the list of its folders (the private type index)."@en;
+  sdo:target [ a sdo:EntryPoint; sdo:httpMethod "GET"; sdo:urlTemplate "{webid}" ];
+  dcterms:conformsTo <#ProfileShape>.
+<#signin-containers-2> a sdo:ReadAction; sdo:position 2; sdo:description "Which folder holds which kind of data. Folders other apps have registered are used too, for example for tasks."@en;
+  sdo:target [ a sdo:EntryPoint; sdo:httpMethod "GET"; sdo:urlTemplate "{pod}settings/privateTypeIndex.ttl" ];
+  dcterms:conformsTo <#TypeRegistrationShape>.
+<#signin-containers-3> a sdo:UpdateAction; sdo:position 3; sdo:description "Only if the pod has no such list yet."@en;
+  sdo:target [ a sdo:EntryPoint; sdo:httpMethod "PUT"; sdo:urlTemplate "{pod}settings/privateTypeIndex.ttl" ];
+  dcterms:conformsTo <#TypeRegistrationShape>.
+<#signin-containers-4> a sdo:UpdateAction; sdo:position 4; sdo:description "Only then: links the new list from the profile."@en;
+  sdo:target [ a sdo:EntryPoint; sdo:httpMethod "PATCH"; sdo:urlTemplate "{webid}" ];
+  dcterms:conformsTo <#ProfileShape>.
+<#signin-containers-5> a sdo:ReadAction; sdo:position 5; sdo:description "For each kind of data: is its folder there?"@en;
+  sdo:target [ a sdo:EntryPoint; sdo:httpMethod "HEAD"; sdo:urlTemplate "{pod}{folder}/" ].
+<#signin-containers-6> a sdo:UpdateAction; sdo:position 6; sdo:description "Creates each missing folder: tasks, routines, goals, goal-types, completions, events, notes, people, projects, contexts, annotations, insights, pattern-notes, velocity, images, preferences, health and activity-watch."@en;
+  sdo:target [ a sdo:EntryPoint; sdo:httpMethod "PUT"; sdo:urlTemplate "{pod}{folder}/" ].
+<#signin-containers-7> a sdo:UpdateAction; sdo:position 7; sdo:description "Registers each new folder, so other apps can find the data."@en;
+  sdo:target [ a sdo:EntryPoint; sdo:httpMethod "PATCH"; sdo:urlTemplate "{pod}settings/privateTypeIndex.ttl" ];
+  dcterms:conformsTo <#TypeRegistrationShape>.
+
+<urn:ujg:leptum:app-home> sdo:potentialAction <#app-home-1>, <#app-home-2>, <#app-home-3>, <#app-home-4>, <#app-home-5>, <#app-home-6>, <#app-home-7>, <#app-home-8>, <#app-home-9>, <#app-home-10>, <#app-home-11>.
+<#app-home-1> a sdo:ReadAction; sdo:position 1; sdo:description "One file per task. The folder is listed first, then only files that have changed are read."@en;
+  sdo:target [ a sdo:EntryPoint; sdo:httpMethod "GET"; sdo:urlTemplate "{pod}tasks/{task}" ];
+  dcterms:conformsTo <#TaskShape>.
+<#app-home-2> a sdo:ReadAction; sdo:position 2; sdo:description "The day’s routine tasks are worked out from these."@en;
+  sdo:target [ a sdo:EntryPoint; sdo:httpMethod "GET"; sdo:urlTemplate "{pod}routines/{routine}" ];
+  dcterms:conformsTo <#RoutineShape>.
+<#app-home-3> a sdo:ReadAction; sdo:position 3; sdo:description "Which routines are done, for the streaks."@en;
+  sdo:target [ a sdo:EntryPoint; sdo:httpMethod "GET"; sdo:urlTemplate "{pod}completions/{occurrence}" ];
+  dcterms:conformsTo <#RoutineCompletionShape>.
+<#app-home-4> a sdo:ReadAction; sdo:position 4; sdo:description "What is being tracked now, and the time per goal."@en;
+  sdo:target [ a sdo:EntryPoint; sdo:httpMethod "GET"; sdo:urlTemplate "{pod}events/{activity}" ];
+  dcterms:conformsTo <#EventShape>.
+<#app-home-5> a sdo:ReadAction; sdo:position 5; sdo:description "For the goal progress."@en;
+  sdo:target [ a sdo:EntryPoint; sdo:httpMethod "GET"; sdo:urlTemplate "{pod}goals/{goal}" ];
+  dcterms:conformsTo <#GoalShape>.
+<#app-home-6> a sdo:ReadAction; sdo:position 6; sdo:description "The category under each goal."@en;
+  sdo:target [ a sdo:EntryPoint; sdo:httpMethod "GET"; sdo:urlTemplate "{pod}goal-types/{category}" ];
+  dcterms:conformsTo <#GoalTypeShape>.
+<#app-home-7> a sdo:ReadAction; sdo:position 7; sdo:description "The quick notes."@en;
+  sdo:target [ a sdo:EntryPoint; sdo:httpMethod "GET"; sdo:urlTemplate "{pod}notes/{note}" ];
+  dcterms:conformsTo <#NoteShape>.
+<#app-home-8> a sdo:ReadAction; sdo:position 8; sdo:description "The photos of the notes."@en;
+  sdo:target [ a sdo:EntryPoint; sdo:httpMethod "GET"; sdo:urlTemplate "{pod}images/{photo}" ];
+  dcterms:conformsTo <#PhotoAttachmentShape>.
+<#app-home-9> a sdo:ReadAction; sdo:position 9; sdo:description "Theme, time format and switched-on experiments."@en;
+  sdo:target [ a sdo:EntryPoint; sdo:httpMethod "GET"; sdo:urlTemplate "{pod}preferences/leptum" ];
+  dcterms:conformsTo <#UserSettingsShape>.
+<#app-home-10> a sdo:UpdateAction; sdo:position 10; sdo:description "Only the first time: the “Show Up” routine, which counts days you open the app."@en;
+  sdo:target [ a sdo:EntryPoint; sdo:httpMethod "PUT"; sdo:urlTemplate "{pod}routines/{routine}" ];
+  dcterms:conformsTo <#RoutineShape>.
+<#app-home-11> a sdo:UpdateAction; sdo:position 11; sdo:description "Once a day: today counts as shown up."@en;
+  sdo:target [ a sdo:EntryPoint; sdo:httpMethod "PUT"; sdo:urlTemplate "{pod}completions/{occurrence}" ];
+  dcterms:conformsTo <#RoutineCompletionShape>.
+
+<urn:ujg:leptum:tutorial-t16> sdo:potentialAction <#tutorial-t16-1>, <#tutorial-t16-2>, <#tutorial-t16-3>, <#tutorial-t16-4>, <#tutorial-t16-5>.
+<#tutorial-t16-1> a sdo:UpdateAction; sdo:position 1; sdo:description "The category “Personal Growth”."@en;
+  sdo:target [ a sdo:EntryPoint; sdo:httpMethod "PUT"; sdo:urlTemplate "{pod}goal-types/{category}" ];
+  dcterms:conformsTo <#GoalTypeShape>.
+<#tutorial-t16-2> a sdo:UpdateAction; sdo:position 2; sdo:description "The sample goal."@en;
+  sdo:target [ a sdo:EntryPoint; sdo:httpMethod "PUT"; sdo:urlTemplate "{pod}goals/{goal}" ];
+  dcterms:conformsTo <#GoalShape>.
+<#tutorial-t16-3> a sdo:UpdateAction; sdo:position 3; sdo:description "The sample task."@en;
+  sdo:target [ a sdo:EntryPoint; sdo:httpMethod "PUT"; sdo:urlTemplate "{pod}tasks/{task}" ];
+  dcterms:conformsTo <#TaskShape>.
+<#tutorial-t16-4> a sdo:UpdateAction; sdo:position 4; sdo:description "The sample routine, with its tasks inside."@en;
+  sdo:target [ a sdo:EntryPoint; sdo:httpMethod "PUT"; sdo:urlTemplate "{pod}routines/{routine}" ];
+  dcterms:conformsTo <#RoutineShape>.
+<#tutorial-t16-5> a sdo:UpdateAction; sdo:position 5; sdo:description "The sample activity."@en;
+  sdo:target [ a sdo:EntryPoint; sdo:httpMethod "PUT"; sdo:urlTemplate "{pod}events/{activity}" ];
+  dcterms:conformsTo <#EventShape>.
+
+<urn:ujg:leptum:day-t3> sdo:potentialAction <#day-t3-1>.
+<#day-t3-1> a sdo:UpdateAction; sdo:position 1; sdo:description "One new file per task."@en;
+  sdo:target [ a sdo:EntryPoint; sdo:httpMethod "PUT"; sdo:urlTemplate "{pod}tasks/{task}" ];
+  dcterms:conformsTo <#TaskShape>.
+
+<urn:ujg:leptum:day-t5> sdo:potentialAction <#day-t5-1>.
+<#day-t5-1> a sdo:UpdateAction; sdo:position 1; sdo:description "One new file per task."@en;
+  sdo:target [ a sdo:EntryPoint; sdo:httpMethod "PUT"; sdo:urlTemplate "{pod}tasks/{task}" ];
+  dcterms:conformsTo <#TaskShape>.
+
+<urn:ujg:leptum:day-t6> sdo:potentialAction <#day-t6-1>.
+<#day-t6-1> a sdo:UpdateAction; sdo:position 1; sdo:description "Refused by the pod. The task disappears from the list."@en;
+  sdo:target [ a sdo:EntryPoint; sdo:httpMethod "PUT"; sdo:urlTemplate "{pod}tasks/{task}" ];
+  dcterms:conformsTo <#TaskShape>.
+
+<urn:ujg:leptum:day-t14> sdo:potentialAction <#day-t14-1>, <#day-t14-2>.
+<#day-t14-1> a sdo:ReadAction; sdo:position 1; sdo:description "The current version, so nothing changed elsewhere is lost."@en;
+  sdo:target [ a sdo:EntryPoint; sdo:httpMethod "GET"; sdo:urlTemplate "{pod}tasks/{task}" ];
+  dcterms:conformsTo <#TaskShape>.
+<#day-t14-2> a sdo:UpdateAction; sdo:position 2; sdo:description "The whole task with its changes. A planned routine task gets its file only now."@en;
+  sdo:target [ a sdo:EntryPoint; sdo:httpMethod "PUT"; sdo:urlTemplate "{pod}tasks/{task}" ];
+  dcterms:conformsTo <#TaskShape>.
+
+<urn:ujg:leptum:day-t17> sdo:potentialAction <#day-t17-1>, <#day-t17-2>, <#day-t17-3>, <#day-t17-4>, <#day-t17-5>.
+<#day-t17-1> a sdo:ReadAction; sdo:position 1; sdo:description "The current version, so nothing changed elsewhere is lost."@en;
+  sdo:target [ a sdo:EntryPoint; sdo:httpMethod "GET"; sdo:urlTemplate "{pod}tasks/{task}" ];
+  dcterms:conformsTo <#TaskShape>.
+<#day-t17-2> a sdo:UpdateAction; sdo:position 2; sdo:description "The task, now completed. A planned routine task gets its file only now."@en;
+  sdo:target [ a sdo:EntryPoint; sdo:httpMethod "PUT"; sdo:urlTemplate "{pod}tasks/{task}" ];
+  dcterms:conformsTo <#TaskShape>.
+<#day-t17-3> a sdo:UpdateAction; sdo:position 3; sdo:description "Only if this was the routine’s last open task of the day."@en;
+  sdo:target [ a sdo:EntryPoint; sdo:httpMethod "PUT"; sdo:urlTemplate "{pod}completions/{occurrence}" ];
+  dcterms:conformsTo <#RoutineCompletionShape>.
+<#day-t17-4> a sdo:UpdateAction; sdo:position 4; sdo:description "Only if the task has an effort or points, for the statistics."@en;
+  sdo:target [ a sdo:EntryPoint; sdo:httpMethod "PUT"; sdo:urlTemplate "{pod}velocity/velocity-{task}-{time}" ];
+  dcterms:conformsTo <#VelocityEntryShape>.
+<#day-t17-5> a sdo:UpdateAction; sdo:position 5; sdo:description "Only if the task was being tracked: sets the end time."@en;
+  sdo:target [ a sdo:EntryPoint; sdo:httpMethod "PUT"; sdo:urlTemplate "{pod}events/{activity}" ];
+  dcterms:conformsTo <#EventShape>.
+
+<urn:ujg:leptum:day-t18> sdo:potentialAction <#day-t18-1>, <#day-t18-2>, <#day-t18-3>.
+<#day-t18-1> a sdo:ReadAction; sdo:position 1; sdo:description "The current version, so nothing changed elsewhere is lost."@en;
+  sdo:target [ a sdo:EntryPoint; sdo:httpMethod "GET"; sdo:urlTemplate "{pod}tasks/{task}" ];
+  dcterms:conformsTo <#TaskShape>.
+<#day-t18-2> a sdo:UpdateAction; sdo:position 2; sdo:description "The task, open again."@en;
+  sdo:target [ a sdo:EntryPoint; sdo:httpMethod "PUT"; sdo:urlTemplate "{pod}tasks/{task}" ];
+  dcterms:conformsTo <#TaskShape>.
+<#day-t18-3> a sdo:DeleteAction; sdo:position 3; sdo:description "Only for a routine’s task: the routine counts as not done again."@en;
+  sdo:target [ a sdo:EntryPoint; sdo:httpMethod "DELETE"; sdo:urlTemplate "{pod}completions/{occurrence}" ];
+  dcterms:conformsTo <#RoutineCompletionShape>.
+
+<urn:ujg:leptum:day-t21> sdo:potentialAction <#day-t21-1>, <#day-t21-2>.
+<#day-t21-1> a sdo:ReadAction; sdo:position 1; sdo:description "The current version, so nothing changed elsewhere is lost."@en;
+  sdo:target [ a sdo:EntryPoint; sdo:httpMethod "GET"; sdo:urlTemplate "{pod}tasks/{task}" ];
+  dcterms:conformsTo <#TaskShape>.
+<#day-t21-2> a sdo:UpdateAction; sdo:position 2; sdo:description "The task with the feeling."@en;
+  sdo:target [ a sdo:EntryPoint; sdo:httpMethod "PUT"; sdo:urlTemplate "{pod}tasks/{task}" ];
+  dcterms:conformsTo <#TaskShape>.
+
+<urn:ujg:leptum:day-t24> sdo:potentialAction <#day-t24-1>, <#day-t24-2>.
+<#day-t24-1> a sdo:ReadAction; sdo:position 1; sdo:description "The current version, so nothing changed elsewhere is lost."@en;
+  sdo:target [ a sdo:EntryPoint; sdo:httpMethod "GET"; sdo:urlTemplate "{pod}tasks/{task}" ];
+  dcterms:conformsTo <#TaskShape>.
+<#day-t24-2> a sdo:UpdateAction; sdo:position 2; sdo:description "Nothing is deleted: the file stays and gets the time of removal (removedAt)."@en;
+  sdo:target [ a sdo:EntryPoint; sdo:httpMethod "PUT"; sdo:urlTemplate "{pod}tasks/{task}" ];
+  dcterms:conformsTo <#TaskShape>.
+
+<urn:ujg:leptum:day-t26> sdo:potentialAction <#day-t26-1>, <#day-t26-2>.
+<#day-t26-1> a sdo:ReadAction; sdo:position 1; sdo:description "The current version, so nothing changed elsewhere is lost."@en;
+  sdo:target [ a sdo:EntryPoint; sdo:httpMethod "GET"; sdo:urlTemplate "{pod}tasks/{task}" ];
+  dcterms:conformsTo <#TaskShape>.
+<#day-t26-2> a sdo:UpdateAction; sdo:position 2; sdo:description "“Undo” takes the time of removal out again."@en;
+  sdo:target [ a sdo:EntryPoint; sdo:httpMethod "PUT"; sdo:urlTemplate "{pod}tasks/{task}" ];
+  dcterms:conformsTo <#TaskShape>.
+
+<urn:ujg:leptum:capture-t5> sdo:potentialAction <#capture-t5-1>, <#capture-t5-2>.
+<#capture-t5-1> a sdo:UpdateAction; sdo:position 1; sdo:description "The new note."@en;
+  sdo:target [ a sdo:EntryPoint; sdo:httpMethod "PUT"; sdo:urlTemplate "{pod}notes/{note}" ];
+  dcterms:conformsTo <#NoteShape>.
+<#capture-t5-2> a sdo:UpdateAction; sdo:position 2; sdo:description "One file per person or project mentioned with @."@en;
+  sdo:target [ a sdo:EntryPoint; sdo:httpMethod "PUT"; sdo:urlTemplate "{pod}annotations/{mention}" ];
+  dcterms:conformsTo <#MentionShape>.
+
+<urn:ujg:leptum:capture-t8> sdo:potentialAction <#capture-t8-1>, <#capture-t8-2>.
+<#capture-t8-1> a sdo:ReadAction; sdo:position 1; sdo:description "The current version, so nothing changed elsewhere is lost."@en;
+  sdo:target [ a sdo:EntryPoint; sdo:httpMethod "GET"; sdo:urlTemplate "{pod}notes/{note}" ];
+  dcterms:conformsTo <#NoteShape>.
+<#capture-t8-2> a sdo:UpdateAction; sdo:position 2; sdo:description "“Done”: the note with the new text."@en;
+  sdo:target [ a sdo:EntryPoint; sdo:httpMethod "PUT"; sdo:urlTemplate "{pod}notes/{note}" ];
+  dcterms:conformsTo <#NoteShape>.
+
+<urn:ujg:leptum:capture-t9> sdo:potentialAction <#capture-t9-1>.
+<#capture-t9-1> a sdo:DeleteAction; sdo:position 1; sdo:description "The note’s file is gone for good. A photo or recording that belongs to it stays in the pod."@en;
+  sdo:target [ a sdo:EntryPoint; sdo:httpMethod "DELETE"; sdo:urlTemplate "{pod}notes/{note}" ];
+  dcterms:conformsTo <#NoteShape>.
+
+<urn:ujg:leptum:capture-t13> sdo:potentialAction <#capture-t13-1>, <#capture-t13-2>, <#capture-t13-3>.
+<#capture-t13-1> a sdo:UpdateAction; sdo:position 1; sdo:description "The note, first without and then with a link to its photo."@en;
+  sdo:target [ a sdo:EntryPoint; sdo:httpMethod "PUT"; sdo:urlTemplate "{pod}notes/{note}" ];
+  dcterms:conformsTo <#NoteShape>.
+<#capture-t13-2> a sdo:UpdateAction; sdo:position 2; sdo:description "The picture itself, not RDF."@en;
+  sdo:target [ a sdo:EntryPoint; sdo:httpMethod "PUT"; sdo:urlTemplate "{pod}images/{photo}.bin" ].
+<#capture-t13-3> a sdo:UpdateAction; sdo:position 3; sdo:description "Size, type and date of the picture."@en;
+  sdo:target [ a sdo:EntryPoint; sdo:httpMethod "PUT"; sdo:urlTemplate "{pod}images/{photo}" ];
+  dcterms:conformsTo <#PhotoAttachmentShape>.
+
+<urn:ujg:leptum:capture-t20> sdo:potentialAction <#capture-t20-1>, <#capture-t20-2>.
+<#capture-t20-1> a sdo:UpdateAction; sdo:position 1; sdo:description "The note, first without and then with a link to its recording."@en;
+  sdo:target [ a sdo:EntryPoint; sdo:httpMethod "PUT"; sdo:urlTemplate "{pod}notes/{note}" ];
+  dcterms:conformsTo <#NoteShape>.
+<#capture-t20-2> a sdo:UpdateAction; sdo:position 2; sdo:description "The recording itself, not RDF."@en;
+  sdo:target [ a sdo:EntryPoint; sdo:httpMethod "PUT"; sdo:urlTemplate "{pod}notes/{note}.audio" ].
+
+<urn:ujg:leptum:capture-voice-saved> sdo:potentialAction <#capture-voice-saved-1>.
+<#capture-voice-saved-1> a sdo:ReadAction; sdo:position 1; sdo:description "The recording, to play it."@en;
+  sdo:target [ a sdo:EntryPoint; sdo:httpMethod "GET"; sdo:urlTemplate "{pod}notes/{note}.audio" ].
+
+<urn:ujg:leptum:capture-photo-saved> sdo:potentialAction <#capture-photo-saved-1>.
+<#capture-photo-saved-1> a sdo:ReadAction; sdo:position 1; sdo:description "The picture."@en;
+  sdo:target [ a sdo:EntryPoint; sdo:httpMethod "GET"; sdo:urlTemplate "{pod}images/{photo}.bin" ].
+
+<urn:ujg:leptum:track-t1> sdo:potentialAction <#track-t1-1>.
+<#track-t1-1> a sdo:UpdateAction; sdo:position 1; sdo:description "The new activity, with a start and no end. It ends where the next one starts."@en;
+  sdo:target [ a sdo:EntryPoint; sdo:httpMethod "PUT"; sdo:urlTemplate "{pod}events/{activity}" ];
+  dcterms:conformsTo <#EventShape>.
+
+<urn:ujg:leptum:track-live> sdo:potentialAction <#track-live-1>.
+<#track-live-1> a sdo:ReadAction; sdo:position 1; sdo:description "All activities of these days."@en;
+  sdo:target [ a sdo:EntryPoint; sdo:httpMethod "GET"; sdo:urlTemplate "{pod}events/{activity}" ];
+  dcterms:conformsTo <#EventShape>.
+
+<urn:ujg:leptum:timeline-day> sdo:potentialAction <#timeline-day-1>, <#timeline-day-2>, <#timeline-day-3>, <#timeline-day-4>, <#timeline-day-5>, <#timeline-day-6>, <#timeline-day-7>, <#timeline-day-8>.
+<#timeline-day-1> a sdo:ReadAction; sdo:position 1; sdo:description "All activities. The folder is listed first, then only files that have changed are read."@en;
+  sdo:target [ a sdo:EntryPoint; sdo:httpMethod "GET"; sdo:urlTemplate "{pod}events/{activity}" ];
+  dcterms:conformsTo <#EventShape>.
+<#timeline-day-2> a sdo:ReadAction; sdo:position 2; sdo:description "To name and colour the activities."@en;
+  sdo:target [ a sdo:EntryPoint; sdo:httpMethod "GET"; sdo:urlTemplate "{pod}goals/{goal}" ];
+  dcterms:conformsTo <#GoalShape>.
+<#timeline-day-3> a sdo:ReadAction; sdo:position 3; sdo:description "The categories of the goals."@en;
+  sdo:target [ a sdo:EntryPoint; sdo:httpMethod "GET"; sdo:urlTemplate "{pod}goal-types/{category}" ];
+  dcterms:conformsTo <#GoalTypeShape>.
+<#timeline-day-4> a sdo:ReadAction; sdo:position 4; sdo:description "The notes of each day."@en;
+  sdo:target [ a sdo:EntryPoint; sdo:httpMethod "GET"; sdo:urlTemplate "{pod}notes/{note}" ];
+  dcterms:conformsTo <#NoteShape>.
+<#timeline-day-5> a sdo:ReadAction; sdo:position 5; sdo:description "Photos on activities."@en;
+  sdo:target [ a sdo:EntryPoint; sdo:httpMethod "GET"; sdo:urlTemplate "{pod}images/{photo}" ];
+  dcterms:conformsTo <#PhotoAttachmentShape>.
+<#timeline-day-6> a sdo:ReadAction; sdo:position 6; sdo:description "Imported computer activity, if there is any."@en;
+  sdo:target [ a sdo:EntryPoint; sdo:httpMethod "GET"; sdo:urlTemplate "{pod}activity-watch/current" ];
+  dcterms:conformsTo <#ActivityWatchDataShape>.
+<#timeline-day-7> a sdo:ReadAction; sdo:position 7; sdo:description "For mentions with @; projects and contexts are read too."@en;
+  sdo:target [ a sdo:EntryPoint; sdo:httpMethod "GET"; sdo:urlTemplate "{pod}people/{person}" ];
+  dcterms:conformsTo <#EntityShape>.
+<#timeline-day-8> a sdo:ReadAction; sdo:position 8; sdo:description "Who is mentioned where."@en;
+  sdo:target [ a sdo:EntryPoint; sdo:httpMethod "GET"; sdo:urlTemplate "{pod}annotations/{mention}" ];
+  dcterms:conformsTo <#MentionShape>.
+
+<urn:ujg:leptum:timeline-t4> sdo:potentialAction <#timeline-t4-1>, <#timeline-t4-2>.
+<#timeline-t4-1> a sdo:UpdateAction; sdo:position 1; sdo:description "One new file per activity."@en;
+  sdo:target [ a sdo:EntryPoint; sdo:httpMethod "PUT"; sdo:urlTemplate "{pod}events/{activity}" ];
+  dcterms:conformsTo <#EventShape>.
+<#timeline-t4-2> a sdo:UpdateAction; sdo:position 2; sdo:description "One file per person or project mentioned with @."@en;
+  sdo:target [ a sdo:EntryPoint; sdo:httpMethod "PUT"; sdo:urlTemplate "{pod}annotations/{mention}" ];
+  dcterms:conformsTo <#MentionShape>.
+
+<urn:ujg:leptum:timeline-t8> sdo:potentialAction <#timeline-t8-1>.
+<#timeline-t8-1> a sdo:UpdateAction; sdo:position 1; sdo:description "The whole activity with its changes."@en;
+  sdo:target [ a sdo:EntryPoint; sdo:httpMethod "PUT"; sdo:urlTemplate "{pod}events/{activity}" ];
+  dcterms:conformsTo <#EventShape>.
+
+<urn:ujg:leptum:timeline-t12> sdo:potentialAction <#timeline-t12-1>, <#timeline-t12-2>, <#timeline-t12-3>.
+<#timeline-t12-1> a sdo:DeleteAction; sdo:position 1; sdo:description "Each mention in this activity."@en;
+  sdo:target [ a sdo:EntryPoint; sdo:httpMethod "DELETE"; sdo:urlTemplate "{pod}annotations/{mention}" ];
+  dcterms:conformsTo <#MentionShape>.
+<#timeline-t12-2> a sdo:DeleteAction; sdo:position 2; sdo:description "Each photo of this activity, together with the picture file."@en;
+  sdo:target [ a sdo:EntryPoint; sdo:httpMethod "DELETE"; sdo:urlTemplate "{pod}images/{photo}" ];
+  dcterms:conformsTo <#PhotoAttachmentShape>.
+<#timeline-t12-3> a sdo:DeleteAction; sdo:position 3; sdo:description "The activity’s file is gone for good."@en;
+  sdo:target [ a sdo:EntryPoint; sdo:httpMethod "DELETE"; sdo:urlTemplate "{pod}events/{activity}" ];
+  dcterms:conformsTo <#EventShape>.
+
+<urn:ujg:leptum:timeline-life> sdo:potentialAction <#timeline-life-1>, <#timeline-life-2>, <#timeline-life-3>.
+<#timeline-life-1> a sdo:ReadAction; sdo:position 1; sdo:description "The date of birth, from your profile."@en;
+  sdo:target [ a sdo:EntryPoint; sdo:httpMethod "GET"; sdo:urlTemplate "{webid}" ];
+  dcterms:conformsTo <#ProfileShape>.
+<#timeline-life-2> a sdo:ReadAction; sdo:position 2; sdo:description "The reflections on single weeks (notes named week-…)."@en;
+  sdo:target [ a sdo:EntryPoint; sdo:httpMethod "GET"; sdo:urlTemplate "{pod}notes/{note}" ];
+  dcterms:conformsTo <#NoteShape>.
+<#timeline-life-3> a sdo:ReadAction; sdo:position 3; sdo:description "Life events are in the same folder as activities."@en;
+  sdo:target [ a sdo:EntryPoint; sdo:httpMethod "GET"; sdo:urlTemplate "{pod}events/{activity}" ];
+  dcterms:conformsTo <#EventShape>.
+
+<urn:ujg:leptum:import-t4> sdo:potentialAction <#import-t4-1>.
+<#import-t4-1> a sdo:UpdateAction; sdo:position 1; sdo:description "All imported events in one file. Older imports are merged in, unless you choose to clear them."@en;
+  sdo:target [ a sdo:EntryPoint; sdo:httpMethod "PUT"; sdo:urlTemplate "{pod}activity-watch/current" ];
+  dcterms:conformsTo <#ActivityWatchDataShape>.
+
+<urn:ujg:leptum:routines-list> sdo:potentialAction <#routines-list-1>, <#routines-list-2>, <#routines-list-3>.
+<#routines-list-1> a sdo:ReadAction; sdo:position 1; sdo:description "One file per routine, with its tasks inside."@en;
+  sdo:target [ a sdo:EntryPoint; sdo:httpMethod "GET"; sdo:urlTemplate "{pod}routines/{routine}" ];
+  dcterms:conformsTo <#RoutineShape>.
+<#routines-list-2> a sdo:ReadAction; sdo:position 2; sdo:description "For the calendar on each card."@en;
+  sdo:target [ a sdo:EntryPoint; sdo:httpMethod "GET"; sdo:urlTemplate "{pod}completions/{occurrence}" ];
+  dcterms:conformsTo <#RoutineCompletionShape>.
+<#routines-list-3> a sdo:ReadAction; sdo:position 3; sdo:description "The goals a routine belongs to."@en;
+  sdo:target [ a sdo:EntryPoint; sdo:httpMethod "GET"; sdo:urlTemplate "{pod}goals/{goal}" ];
+  dcterms:conformsTo <#GoalShape>.
+
+<urn:ujg:leptum:routines-t7> sdo:potentialAction <#routines-t7-1>.
+<#routines-t7-1> a sdo:UpdateAction; sdo:position 1; sdo:description "One new file, with the tasks inside. The schedule is stored as a calendar rule (RRULE)."@en;
+  sdo:target [ a sdo:EntryPoint; sdo:httpMethod "PUT"; sdo:urlTemplate "{pod}routines/{routine}" ];
+  dcterms:conformsTo <#RoutineShape>.
+
+<urn:ujg:leptum:routines-t19> sdo:potentialAction <#routines-t19-1>.
+<#routines-t19-1> a sdo:UpdateAction; sdo:position 1; sdo:description "The whole routine with its changes."@en;
+  sdo:target [ a sdo:EntryPoint; sdo:httpMethod "PUT"; sdo:urlTemplate "{pod}routines/{routine}" ];
+  dcterms:conformsTo <#RoutineShape>.
+
+<urn:ujg:leptum:routines-t23> sdo:potentialAction <#routines-t23-1>, <#routines-t23-2>.
+<#routines-t23-1> a sdo:DeleteAction; sdo:position 1; sdo:description "The routine’s file is gone for good."@en;
+  sdo:target [ a sdo:EntryPoint; sdo:httpMethod "DELETE"; sdo:urlTemplate "{pod}routines/{routine}" ];
+  dcterms:conformsTo <#RoutineShape>.
+<#routines-t23-2> a sdo:DeleteAction; sdo:position 2; sdo:description "Every time it was completed."@en;
+  sdo:target [ a sdo:EntryPoint; sdo:httpMethod "DELETE"; sdo:urlTemplate "{pod}completions/{occurrence}" ];
+  dcterms:conformsTo <#RoutineCompletionShape>.
+
+<urn:ujg:leptum:goals-list> sdo:potentialAction <#goals-list-1>, <#goals-list-2>, <#goals-list-3>.
+<#goals-list-1> a sdo:ReadAction; sdo:position 1; sdo:description "One file per goal, with its milestones inside."@en;
+  sdo:target [ a sdo:EntryPoint; sdo:httpMethod "GET"; sdo:urlTemplate "{pod}goals/{goal}" ];
+  dcterms:conformsTo <#GoalShape>.
+<#goals-list-2> a sdo:ReadAction; sdo:position 2; sdo:description "The categories."@en;
+  sdo:target [ a sdo:EntryPoint; sdo:httpMethod "GET"; sdo:urlTemplate "{pod}goal-types/{category}" ];
+  dcterms:conformsTo <#GoalTypeShape>.
+<#goals-list-3> a sdo:ReadAction; sdo:position 3; sdo:description "Routines that belong to a goal."@en;
+  sdo:target [ a sdo:EntryPoint; sdo:httpMethod "GET"; sdo:urlTemplate "{pod}routines/{routine}" ];
+  dcterms:conformsTo <#RoutineShape>.
+
+<urn:ujg:leptum:goals-t2> sdo:potentialAction <#goals-t2-1>.
+<#goals-t2-1> a sdo:UpdateAction; sdo:position 1; sdo:description "The new category."@en;
+  sdo:target [ a sdo:EntryPoint; sdo:httpMethod "PUT"; sdo:urlTemplate "{pod}goal-types/{category}" ];
+  dcterms:conformsTo <#GoalTypeShape>.
+
+<urn:ujg:leptum:goals-t11> sdo:potentialAction <#goals-t11-1>, <#goals-t11-2>.
+<#goals-t11-1> a sdo:UpdateAction; sdo:position 1; sdo:description "The goal from the template."@en;
+  sdo:target [ a sdo:EntryPoint; sdo:httpMethod "PUT"; sdo:urlTemplate "{pod}goals/{goal}" ];
+  dcterms:conformsTo <#GoalShape>.
+<#goals-t11-2> a sdo:UpdateAction; sdo:position 2; sdo:description "Only for templates that track something every day, for example water."@en;
+  sdo:target [ a sdo:EntryPoint; sdo:httpMethod "PUT"; sdo:urlTemplate "{pod}routines/{routine}" ];
+  dcterms:conformsTo <#RoutineShape>.
+
+<urn:ujg:leptum:goals-t13> sdo:potentialAction <#goals-t13-1>.
+<#goals-t13-1> a sdo:UpdateAction; sdo:position 1; sdo:description "The whole goal, new or changed."@en;
+  sdo:target [ a sdo:EntryPoint; sdo:httpMethod "PUT"; sdo:urlTemplate "{pod}goals/{goal}" ];
+  dcterms:conformsTo <#GoalShape>.
+
+<urn:ujg:leptum:goals-t17> sdo:potentialAction <#goals-t17-1>.
+<#goals-t17-1> a sdo:UpdateAction; sdo:position 1; sdo:description "The whole goal with its milestones."@en;
+  sdo:target [ a sdo:EntryPoint; sdo:httpMethod "PUT"; sdo:urlTemplate "{pod}goals/{goal}" ];
+  dcterms:conformsTo <#GoalShape>.
+
+<urn:ujg:leptum:goals-t22> sdo:potentialAction <#goals-t22-1>.
+<#goals-t22-1> a sdo:DeleteAction; sdo:position 1; sdo:description "Gone for good, without a question first."@en;
+  sdo:target [ a sdo:EntryPoint; sdo:httpMethod "DELETE"; sdo:urlTemplate "{pod}goals/{goal}" ];
+  dcterms:conformsTo <#GoalShape>.
+
+<urn:ujg:leptum:goals-t21> sdo:potentialAction <#goals-t21-1>.
+<#goals-t21-1> a sdo:UpdateAction; sdo:position 1; sdo:description "The goal, marked as archived."@en;
+  sdo:target [ a sdo:EntryPoint; sdo:httpMethod "PUT"; sdo:urlTemplate "{pod}goals/{goal}" ];
+  dcterms:conformsTo <#GoalShape>.
+
+<urn:ujg:leptum:goals-t24> sdo:potentialAction <#goals-t24-1>.
+<#goals-t24-1> a sdo:UpdateAction; sdo:position 1; sdo:description "The goal, active again."@en;
+  sdo:target [ a sdo:EntryPoint; sdo:httpMethod "PUT"; sdo:urlTemplate "{pod}goals/{goal}" ];
+  dcterms:conformsTo <#GoalShape>.
+
+<urn:ujg:leptum:settings-storage> sdo:potentialAction <#settings-storage-1>, <#settings-storage-2>, <#settings-storage-3>.
+<#settings-storage-1> a sdo:ReadAction; sdo:position 1; sdo:description "Your name and photo."@en;
+  sdo:target [ a sdo:EntryPoint; sdo:httpMethod "GET"; sdo:urlTemplate "{webid}" ];
+  dcterms:conformsTo <#ProfileShape>.
+<#settings-storage-2> a sdo:ReadAction; sdo:position 2; sdo:description "Which folders can hold tasks."@en;
+  sdo:target [ a sdo:EntryPoint; sdo:httpMethod "GET"; sdo:urlTemplate "{pod}settings/privateTypeIndex.ttl" ];
+  dcterms:conformsTo <#TypeRegistrationShape>.
+<#settings-storage-3> a sdo:ReadAction; sdo:position 3; sdo:description "The settings below."@en;
+  sdo:target [ a sdo:EntryPoint; sdo:httpMethod "GET"; sdo:urlTemplate "{pod}preferences/leptum" ];
+  dcterms:conformsTo <#UserSettingsShape>.
+
+<urn:ujg:leptum:settings-t1> sdo:potentialAction <#settings-t1-1>, <#settings-t1-2>, <#settings-t1-3>, <#settings-t1-4>, <#settings-t1-5>, <#settings-t1-6>, <#settings-t1-7>.
+<#settings-t1-1> a sdo:ReadAction; sdo:position 1; sdo:description "Every goal."@en;
+  sdo:target [ a sdo:EntryPoint; sdo:httpMethod "GET"; sdo:urlTemplate "{pod}goals/{goal}" ];
+  dcterms:conformsTo <#GoalShape>.
+<#settings-t1-2> a sdo:ReadAction; sdo:position 2; sdo:description "Every category."@en;
+  sdo:target [ a sdo:EntryPoint; sdo:httpMethod "GET"; sdo:urlTemplate "{pod}goal-types/{category}" ];
+  dcterms:conformsTo <#GoalTypeShape>.
+<#settings-t1-3> a sdo:ReadAction; sdo:position 3; sdo:description "Every activity."@en;
+  sdo:target [ a sdo:EntryPoint; sdo:httpMethod "GET"; sdo:urlTemplate "{pod}events/{activity}" ];
+  dcterms:conformsTo <#EventShape>.
+<#settings-t1-4> a sdo:ReadAction; sdo:position 4; sdo:description "Every routine."@en;
+  sdo:target [ a sdo:EntryPoint; sdo:httpMethod "GET"; sdo:urlTemplate "{pod}routines/{routine}" ];
+  dcterms:conformsTo <#RoutineShape>.
+<#settings-t1-5> a sdo:ReadAction; sdo:position 5; sdo:description "Every task."@en;
+  sdo:target [ a sdo:EntryPoint; sdo:httpMethod "GET"; sdo:urlTemplate "{pod}tasks/{task}" ];
+  dcterms:conformsTo <#TaskShape>.
+<#settings-t1-6> a sdo:ReadAction; sdo:position 6; sdo:description "Every completed routine."@en;
+  sdo:target [ a sdo:EntryPoint; sdo:httpMethod "GET"; sdo:urlTemplate "{pod}completions/{occurrence}" ];
+  dcterms:conformsTo <#RoutineCompletionShape>.
+<#settings-t1-7> a sdo:ReadAction; sdo:position 7; sdo:description "Imported computer activity. The export is only downloaded, not written to the pod."@en;
+  sdo:target [ a sdo:EntryPoint; sdo:httpMethod "GET"; sdo:urlTemplate "{pod}activity-watch/current" ];
+  dcterms:conformsTo <#ActivityWatchDataShape>.
+
+<urn:ujg:leptum:settings-t2> sdo:potentialAction <#settings-t2-1>, <#settings-t2-2>, <#settings-t2-3>, <#settings-t2-4>, <#settings-t2-5>, <#settings-t2-6>, <#settings-t2-7>, <#settings-t2-8>.
+<#settings-t2-1> a sdo:ReadAction; sdo:position 1; sdo:description "Every goal."@en;
+  sdo:target [ a sdo:EntryPoint; sdo:httpMethod "GET"; sdo:urlTemplate "{pod}goals/{goal}" ];
+  dcterms:conformsTo <#GoalShape>.
+<#settings-t2-2> a sdo:ReadAction; sdo:position 2; sdo:description "Every category."@en;
+  sdo:target [ a sdo:EntryPoint; sdo:httpMethod "GET"; sdo:urlTemplate "{pod}goal-types/{category}" ];
+  dcterms:conformsTo <#GoalTypeShape>.
+<#settings-t2-3> a sdo:ReadAction; sdo:position 3; sdo:description "Every activity."@en;
+  sdo:target [ a sdo:EntryPoint; sdo:httpMethod "GET"; sdo:urlTemplate "{pod}events/{activity}" ];
+  dcterms:conformsTo <#EventShape>.
+<#settings-t2-4> a sdo:ReadAction; sdo:position 4; sdo:description "Every routine."@en;
+  sdo:target [ a sdo:EntryPoint; sdo:httpMethod "GET"; sdo:urlTemplate "{pod}routines/{routine}" ];
+  dcterms:conformsTo <#RoutineShape>.
+<#settings-t2-5> a sdo:ReadAction; sdo:position 5; sdo:description "Every task."@en;
+  sdo:target [ a sdo:EntryPoint; sdo:httpMethod "GET"; sdo:urlTemplate "{pod}tasks/{task}" ];
+  dcterms:conformsTo <#TaskShape>.
+<#settings-t2-6> a sdo:ReadAction; sdo:position 6; sdo:description "Every completed routine."@en;
+  sdo:target [ a sdo:EntryPoint; sdo:httpMethod "GET"; sdo:urlTemplate "{pod}completions/{occurrence}" ];
+  dcterms:conformsTo <#RoutineCompletionShape>.
+<#settings-t2-7> a sdo:UpdateAction; sdo:position 7; sdo:description "Everything in one JSON file. It replaces the last backup."@en;
+  sdo:target [ a sdo:EntryPoint; sdo:httpMethod "PUT"; sdo:urlTemplate "{pod}leptum/backup.json" ].
+<#settings-t2-8> a sdo:ReadAction; sdo:position 8; sdo:description "Checks that the backup arrived."@en;
+  sdo:target [ a sdo:EntryPoint; sdo:httpMethod "GET"; sdo:urlTemplate "{pod}leptum/backup.json" ].
+
+<urn:ujg:leptum:settings-t3> sdo:potentialAction <#settings-t3-1>, <#settings-t3-2>.
+<#settings-t3-1> a sdo:ReadAction; sdo:position 1; sdo:description "The current version, so nothing changed elsewhere is lost."@en;
+  sdo:target [ a sdo:EntryPoint; sdo:httpMethod "GET"; sdo:urlTemplate "{pod}preferences/leptum" ];
+  dcterms:conformsTo <#UserSettingsShape>.
+<#settings-t3-2> a sdo:UpdateAction; sdo:position 2; sdo:description "The chosen folder. Tasks aren’t moved."@en;
+  sdo:target [ a sdo:EntryPoint; sdo:httpMethod "PUT"; sdo:urlTemplate "{pod}preferences/leptum" ];
+  dcterms:conformsTo <#UserSettingsShape>.
+
+<urn:ujg:leptum:settings-t9> sdo:potentialAction <#settings-t9-1>, <#settings-t9-2>.
+<#settings-t9-1> a sdo:ReadAction; sdo:position 1; sdo:description "The current version, so nothing changed elsewhere is lost."@en;
+  sdo:target [ a sdo:EntryPoint; sdo:httpMethod "GET"; sdo:urlTemplate "{pod}preferences/leptum" ];
+  dcterms:conformsTo <#UserSettingsShape>.
+<#settings-t9-2> a sdo:UpdateAction; sdo:position 2; sdo:description "Theme, time format and keyboard hints. The other switches stay on this device."@en;
+  sdo:target [ a sdo:EntryPoint; sdo:httpMethod "PUT"; sdo:urlTemplate "{pod}preferences/leptum" ];
+  dcterms:conformsTo <#UserSettingsShape>.
+
+<urn:ujg:leptum:settings-t11> sdo:potentialAction <#settings-t11-1>, <#settings-t11-2>.
+<#settings-t11-1> a sdo:ReadAction; sdo:position 1; sdo:description "The current version, so nothing changed elsewhere is lost."@en;
+  sdo:target [ a sdo:EntryPoint; sdo:httpMethod "GET"; sdo:urlTemplate "{pod}preferences/leptum" ];
+  dcterms:conformsTo <#UserSettingsShape>.
+<#settings-t11-2> a sdo:UpdateAction; sdo:position 2; sdo:description "The switched-on experiments."@en;
+  sdo:target [ a sdo:EntryPoint; sdo:httpMethod "PUT"; sdo:urlTemplate "{pod}preferences/leptum" ];
+  dcterms:conformsTo <#UserSettingsShape>.
+
+<urn:ujg:leptum:settings-integrations> sdo:potentialAction <#settings-integrations-1>, <#settings-integrations-2>, <#settings-integrations-3>, <#settings-integrations-4>.
+<#settings-integrations-1> a sdo:ReadAction; sdo:position 1; sdo:description "People you can mention with @."@en;
+  sdo:target [ a sdo:EntryPoint; sdo:httpMethod "GET"; sdo:urlTemplate "{pod}people/{person}" ];
+  dcterms:conformsTo <#EntityShape>.
+<#settings-integrations-2> a sdo:ReadAction; sdo:position 2; sdo:description "Projects you can mention."@en;
+  sdo:target [ a sdo:EntryPoint; sdo:httpMethod "GET"; sdo:urlTemplate "{pod}projects/{project}" ];
+  dcterms:conformsTo <#EntityShape>.
+<#settings-integrations-3> a sdo:ReadAction; sdo:position 3; sdo:description "Contexts you can mention."@en;
+  sdo:target [ a sdo:EntryPoint; sdo:httpMethod "GET"; sdo:urlTemplate "{pod}contexts/{context}" ];
+  dcterms:conformsTo <#EntityShape>.
+<#settings-integrations-4> a sdo:ReadAction; sdo:position 4; sdo:description "How often each one is mentioned."@en;
+  sdo:target [ a sdo:EntryPoint; sdo:httpMethod "GET"; sdo:urlTemplate "{pod}annotations/{mention}" ];
+  dcterms:conformsTo <#MentionShape>.
+
+<urn:ujg:leptum:settings-t15> sdo:potentialAction <#settings-t15-1>.
+<#settings-t15-1> a sdo:UpdateAction; sdo:position 1; sdo:description "A person. A project goes to projects/, anything else to contexts/."@en;
+  sdo:target [ a sdo:EntryPoint; sdo:httpMethod "PUT"; sdo:urlTemplate "{pod}people/{person}" ];
+  dcterms:conformsTo <#EntityShape>.
+
+<urn:ujg:leptum:settings-about> sdo:potentialAction <#settings-about-1>, <#settings-about-2>, <#settings-about-3>, <#settings-about-4>, <#settings-about-5>, <#settings-about-6>, <#settings-about-7>.
+<#settings-about-1> a sdo:ReadAction; sdo:position 1; sdo:description "To count them."@en;
+  sdo:target [ a sdo:EntryPoint; sdo:httpMethod "GET"; sdo:urlTemplate "{pod}tasks/{task}" ];
+  dcterms:conformsTo <#TaskShape>.
+<#settings-about-2> a sdo:ReadAction; sdo:position 2; sdo:description "To count them."@en;
+  sdo:target [ a sdo:EntryPoint; sdo:httpMethod "GET"; sdo:urlTemplate "{pod}routines/{routine}" ];
+  dcterms:conformsTo <#RoutineShape>.
+<#settings-about-3> a sdo:ReadAction; sdo:position 3; sdo:description "To count them."@en;
+  sdo:target [ a sdo:EntryPoint; sdo:httpMethod "GET"; sdo:urlTemplate "{pod}goals/{goal}" ];
+  dcterms:conformsTo <#GoalShape>.
+<#settings-about-4> a sdo:ReadAction; sdo:position 4; sdo:description "To count them."@en;
+  sdo:target [ a sdo:EntryPoint; sdo:httpMethod "GET"; sdo:urlTemplate "{pod}events/{activity}" ];
+  dcterms:conformsTo <#EventShape>.
+<#settings-about-5> a sdo:ReadAction; sdo:position 5; sdo:description "To count them."@en;
+  sdo:target [ a sdo:EntryPoint; sdo:httpMethod "GET"; sdo:urlTemplate "{pod}notes/{note}" ];
+  dcterms:conformsTo <#NoteShape>.
+<#settings-about-6> a sdo:ReadAction; sdo:position 6; sdo:description "To count them."@en;
+  sdo:target [ a sdo:EntryPoint; sdo:httpMethod "GET"; sdo:urlTemplate "{pod}people/{person}" ];
+  dcterms:conformsTo <#EntityShape>.
+<#settings-about-7> a sdo:ReadAction; sdo:position 7; sdo:description "To count them."@en;
+  sdo:target [ a sdo:EntryPoint; sdo:httpMethod "GET"; sdo:urlTemplate "{pod}completions/{occurrence}" ];
+  dcterms:conformsTo <#RoutineCompletionShape>.
+
+<urn:ujg:leptum:experiments-t1> sdo:potentialAction <#experiments-t1-1>, <#experiments-t1-2>.
+<#experiments-t1-1> a sdo:ReadAction; sdo:position 1; sdo:description "The current version, so nothing changed elsewhere is lost."@en;
+  sdo:target [ a sdo:EntryPoint; sdo:httpMethod "GET"; sdo:urlTemplate "{pod}preferences/leptum" ];
+  dcterms:conformsTo <#UserSettingsShape>.
+<#experiments-t1-2> a sdo:UpdateAction; sdo:position 2; sdo:description "The switched-on experiments."@en;
+  sdo:target [ a sdo:EntryPoint; sdo:httpMethod "PUT"; sdo:urlTemplate "{pod}preferences/leptum" ];
+  dcterms:conformsTo <#UserSettingsShape>.
+
+<urn:ujg:leptum:experiments-wellbeing> sdo:potentialAction <#experiments-wellbeing-1>, <#experiments-wellbeing-2>, <#experiments-wellbeing-3>, <#experiments-wellbeing-4>, <#experiments-wellbeing-5>.
+<#experiments-wellbeing-1> a sdo:ReadAction; sdo:position 1; sdo:description "The activities and how they felt."@en;
+  sdo:target [ a sdo:EntryPoint; sdo:httpMethod "GET"; sdo:urlTemplate "{pod}events/{activity}" ];
+  dcterms:conformsTo <#EventShape>.
+<#experiments-wellbeing-2> a sdo:ReadAction; sdo:position 2; sdo:description "To name the activities’ goals."@en;
+  sdo:target [ a sdo:EntryPoint; sdo:httpMethod "GET"; sdo:urlTemplate "{pod}goals/{goal}" ];
+  dcterms:conformsTo <#GoalShape>.
+<#experiments-wellbeing-3> a sdo:ReadAction; sdo:position 3; sdo:description "The diary entries of the day."@en;
+  sdo:target [ a sdo:EntryPoint; sdo:httpMethod "GET"; sdo:urlTemplate "{pod}notes/{note}" ];
+  dcterms:conformsTo <#NoteShape>.
+<#experiments-wellbeing-4> a sdo:ReadAction; sdo:position 4; sdo:description "What helps, on the second tab."@en;
+  sdo:target [ a sdo:EntryPoint; sdo:httpMethod "GET"; sdo:urlTemplate "{pod}insights/{insight}" ];
+  dcterms:conformsTo <#InsightShape>.
+<#experiments-wellbeing-5> a sdo:ReadAction; sdo:position 5; sdo:description "Your notes on patterns."@en;
+  sdo:target [ a sdo:EntryPoint; sdo:httpMethod "GET"; sdo:urlTemplate "{pod}pattern-notes/{pattern}" ];
+  dcterms:conformsTo <#PatternNoteShape>.
+
+<urn:ujg:leptum:experiments-t7> sdo:potentialAction <#experiments-t7-1>.
+<#experiments-t7-1> a sdo:UpdateAction; sdo:position 1; sdo:description "The whole activity with its ratings and diary entry."@en;
+  sdo:target [ a sdo:EntryPoint; sdo:httpMethod "PUT"; sdo:urlTemplate "{pod}events/{activity}" ];
+  dcterms:conformsTo <#EventShape>.
+
+<urn:ujg:leptum:experiments-day> sdo:potentialAction <#experiments-day-1>, <#experiments-day-2>, <#experiments-day-3>, <#experiments-day-4>, <#experiments-day-5>, <#experiments-day-6>, <#experiments-day-7>, <#experiments-day-8>.
+<#experiments-day-1> a sdo:ReadAction; sdo:position 1; sdo:description "The activities of the day."@en;
+  sdo:target [ a sdo:EntryPoint; sdo:httpMethod "GET"; sdo:urlTemplate "{pod}events/{activity}" ];
+  dcterms:conformsTo <#EventShape>.
+<#experiments-day-2> a sdo:ReadAction; sdo:position 2; sdo:description "The tasks of the day."@en;
+  sdo:target [ a sdo:EntryPoint; sdo:httpMethod "GET"; sdo:urlTemplate "{pod}tasks/{task}" ];
+  dcterms:conformsTo <#TaskShape>.
+<#experiments-day-3> a sdo:ReadAction; sdo:position 3; sdo:description "The routines of the day."@en;
+  sdo:target [ a sdo:EntryPoint; sdo:httpMethod "GET"; sdo:urlTemplate "{pod}routines/{routine}" ];
+  dcterms:conformsTo <#RoutineShape>.
+<#experiments-day-4> a sdo:ReadAction; sdo:position 4; sdo:description "Which of them are done."@en;
+  sdo:target [ a sdo:EntryPoint; sdo:httpMethod "GET"; sdo:urlTemplate "{pod}completions/{occurrence}" ];
+  dcterms:conformsTo <#RoutineCompletionShape>.
+<#experiments-day-5> a sdo:ReadAction; sdo:position 5; sdo:description "Goals that need attention."@en;
+  sdo:target [ a sdo:EntryPoint; sdo:httpMethod "GET"; sdo:urlTemplate "{pod}goals/{goal}" ];
+  dcterms:conformsTo <#GoalShape>.
+<#experiments-day-6> a sdo:ReadAction; sdo:position 6; sdo:description "The daily notes."@en;
+  sdo:target [ a sdo:EntryPoint; sdo:httpMethod "GET"; sdo:urlTemplate "{pod}notes/{note}" ];
+  dcterms:conformsTo <#NoteShape>.
+<#experiments-day-7> a sdo:ReadAction; sdo:position 7; sdo:description "Steps and sleep, if there are any."@en;
+  sdo:target [ a sdo:EntryPoint; sdo:httpMethod "GET"; sdo:urlTemplate "{pod}health/{day}" ];
+  dcterms:conformsTo <#DailyHealthMetricsShape>.
+<#experiments-day-8> a sdo:ReadAction; sdo:position 8; sdo:description "Your waking hours."@en;
+  sdo:target [ a sdo:EntryPoint; sdo:httpMethod "GET"; sdo:urlTemplate "{pod}preferences/leptum" ];
+  dcterms:conformsTo <#UserSettingsShape>.
+
+<urn:ujg:leptum:experiments-health> sdo:potentialAction <#experiments-health-1>.
+<#experiments-health-1> a sdo:ReadAction; sdo:position 1; sdo:description "One file per day, written by the Android app."@en;
+  sdo:target [ a sdo:EntryPoint; sdo:httpMethod "GET"; sdo:urlTemplate "{pod}health/{day}" ];
+  dcterms:conformsTo <#DailyHealthMetricsShape>.
+
+<urn:ujg:leptum:insights-top> sdo:potentialAction <#insights-top-1>, <#insights-top-2>, <#insights-top-3>, <#insights-top-4>, <#insights-top-5>.
+<#insights-top-1> a sdo:ReadAction; sdo:position 1; sdo:description "The routines in the year view."@en;
+  sdo:target [ a sdo:EntryPoint; sdo:httpMethod "GET"; sdo:urlTemplate "{pod}routines/{routine}" ];
+  dcterms:conformsTo <#RoutineShape>.
+<#insights-top-2> a sdo:ReadAction; sdo:position 2; sdo:description "Each completed day."@en;
+  sdo:target [ a sdo:EntryPoint; sdo:httpMethod "GET"; sdo:urlTemplate "{pod}completions/{occurrence}" ];
+  dcterms:conformsTo <#RoutineCompletionShape>.
+<#insights-top-3> a sdo:ReadAction; sdo:position 3; sdo:description "Points and tasks per week."@en;
+  sdo:target [ a sdo:EntryPoint; sdo:httpMethod "GET"; sdo:urlTemplate "{pod}velocity/velocity-{task}-{time}" ];
+  dcterms:conformsTo <#VelocityEntryShape>.
+<#insights-top-4> a sdo:ReadAction; sdo:position 4; sdo:description "What helps."@en;
+  sdo:target [ a sdo:EntryPoint; sdo:httpMethod "GET"; sdo:urlTemplate "{pod}insights/{insight}" ];
+  dcterms:conformsTo <#InsightShape>.
+<#insights-top-5> a sdo:ReadAction; sdo:position 5; sdo:description "Imported computer activity, if there is any."@en;
+  sdo:target [ a sdo:EntryPoint; sdo:httpMethod "GET"; sdo:urlTemplate "{pod}activity-watch/current" ];
+  dcterms:conformsTo <#ActivityWatchDataShape>.
+
+<urn:ujg:leptum:insights-t4> sdo:potentialAction <#insights-t4-1>.
+<#insights-t4-1> a sdo:UpdateAction; sdo:position 1; sdo:description "The new insight."@en;
+  sdo:target [ a sdo:EntryPoint; sdo:httpMethod "PUT"; sdo:urlTemplate "{pod}insights/{insight}" ];
+  dcterms:conformsTo <#InsightShape>.
+
+<#TaskShape> a sh:NodeShape; sh:name "Task";
+  sh:targetClass schema:Action;
+  sh:property [ sh:path schema:name; sh:order 0; sh:datatype xsd:string; sh:maxCount 1 ];
+  sh:property [ sh:path ical:summary; sh:order 1; sh:datatype xsd:string; sh:maxCount 1 ];
+  sh:property [ sh:path schema:description; sh:order 2; sh:datatype xsd:string; sh:maxCount 1 ];
+  sh:property [ sh:path schema:actionStatus; sh:order 3; sh:nodeKind sh:IRI; sh:maxCount 1; sh:description "One of: CompletedActionStatus, ActiveActionStatus, PotentialActionStatus, FailedActionStatus."@en ];
+  sh:property [ sh:path dcterms:created; sh:order 4; sh:datatype xsd:dateTime; sh:maxCount 1 ];
+  sh:property [ sh:path crdt:createdAt; sh:order 5; sh:datatype xsd:dateTime; sh:maxCount 1 ];
+  sh:property [ sh:path leptum:completedAt; sh:order 6; sh:datatype xsd:dateTime; sh:maxCount 1 ];
+  sh:property [ sh:path leptum:archivedAt; sh:order 7; sh:datatype xsd:dateTime; sh:maxCount 1 ];
+  sh:property [ sh:path leptum:removedAt; sh:order 8; sh:datatype xsd:dateTime; sh:maxCount 1 ];
+  sh:property [ sh:path schema:about; sh:order 9; sh:nodeKind sh:IRI ];
+  sh:property [ sh:path leptum:partOfRoutine; sh:order 10; sh:nodeKind sh:IRI; sh:maxCount 1 ];
+  sh:property [ sh:path leptum:routineInstanceId; sh:order 11; sh:datatype xsd:string; sh:maxCount 1 ];
+  sh:property [ sh:path leptum:effort; sh:order 12; sh:datatype xsd:string; sh:maxCount 1 ];
+  sh:property [ sh:path leptum:numericEstimate; sh:order 13; sh:datatype xsd:decimal; sh:maxCount 1 ];
+  sh:property [ sh:path leptum:emotions; sh:order 14; sh:datatype xsd:string ];
+  sh:property [ sh:path schema:geo; sh:order 15; sh:node <#GeoCoordinatesShape>; sh:maxCount 1 ];
+  sh:property [ sh:path leptum:indoorX; sh:order 16; sh:datatype xsd:decimal; sh:maxCount 1 ];
+  sh:property [ sh:path leptum:indoorY; sh:order 17; sh:datatype xsd:decimal; sh:maxCount 1 ];
+  sh:property [ sh:path leptum:sortIndex; sh:order 18; sh:datatype xsd:decimal; sh:maxCount 1 ].
+
+<#GeoCoordinatesShape> a sh:NodeShape; sh:name "GeoCoordinates";
+  sh:targetClass schema:GeoCoordinates;
+  sh:property [ sh:path schema:latitude; sh:order 0; sh:datatype xsd:decimal; sh:minCount 1; sh:maxCount 1 ];
+  sh:property [ sh:path schema:longitude; sh:order 1; sh:datatype xsd:decimal; sh:minCount 1; sh:maxCount 1 ].
+
+<#GoalShape> a sh:NodeShape; sh:name "Goal";
+  sh:targetClass leptum:Goal;
+  sh:property [ sh:path schema:name; sh:order 0; sh:datatype xsd:string; sh:maxCount 1 ];
+  sh:property [ sh:path schema:description; sh:order 1; sh:datatype xsd:string; sh:maxCount 1 ];
+  sh:property [ sh:path schema:color; sh:order 2; sh:datatype xsd:string; sh:maxCount 1 ];
+  sh:property [ sh:path schema:additionalType; sh:order 3; sh:nodeKind sh:IRI; sh:maxCount 1 ];
+  sh:property [ sh:path schema:actionStatus; sh:order 4; sh:nodeKind sh:IRI; sh:maxCount 1; sh:description "One of: CompletedActionStatus, ActiveActionStatus, PotentialActionStatus, FailedActionStatus."@en ];
+  sh:property [ sh:path schema:endTime; sh:order 5; sh:datatype xsd:dateTime; sh:maxCount 1 ];
+  sh:property [ sh:path dcterms:created; sh:order 6; sh:datatype xsd:dateTime; sh:maxCount 1 ];
+  sh:property [ sh:path leptum:completedAt; sh:order 7; sh:datatype xsd:dateTime; sh:maxCount 1 ];
+  sh:property [ sh:path leptum:milestone; sh:order 8; sh:node <#MilestoneShape> ];
+  sh:property [ sh:path leptum:trackingConfig; sh:order 9; sh:node <#TrackingConfigShape>; sh:maxCount 1 ];
+  sh:property [ sh:path leptum:trackingEntry; sh:order 10; sh:node <#TrackingEntryShape> ].
+
+<#MilestoneShape> a sh:NodeShape; sh:name "Milestone";
+  sh:property [ sh:path schema:name; sh:order 0; sh:datatype xsd:string; sh:maxCount 1 ];
+  sh:property [ sh:path schema:endTime; sh:order 1; sh:datatype xsd:dateTime; sh:maxCount 1 ];
+  sh:property [ sh:path schema:actionStatus; sh:order 2; sh:nodeKind sh:IRI; sh:maxCount 1; sh:description "One of: CompletedActionStatus, PotentialActionStatus."@en ];
+  sh:property [ sh:path leptum:completedAt; sh:order 3; sh:datatype xsd:dateTime; sh:maxCount 1 ];
+  sh:property [ sh:path leptum:order; sh:order 4; sh:datatype xsd:decimal; sh:maxCount 1 ].
+
+<#TrackingConfigShape> a sh:NodeShape; sh:name "TrackingConfig";
+  sh:property [ sh:path leptum:trackingType; sh:order 0; sh:datatype xsd:string; sh:maxCount 1 ];
+  sh:property [ sh:path leptum:unit; sh:order 1; sh:datatype xsd:string; sh:maxCount 1 ];
+  sh:property [ sh:path leptum:icon; sh:order 2; sh:datatype xsd:string; sh:maxCount 1 ];
+  sh:property [ sh:path leptum:dailyTarget; sh:order 3; sh:datatype xsd:decimal; sh:maxCount 1 ];
+  sh:property [ sh:path leptum:maxPerDay; sh:order 4; sh:datatype xsd:decimal; sh:maxCount 1 ];
+  sh:property [ sh:path leptum:increments; sh:order 5; sh:datatype xsd:decimal ];
+  sh:property [ sh:path leptum:options; sh:order 6; sh:datatype xsd:string ].
+
+<#TrackingEntryShape> a sh:NodeShape; sh:name "TrackingEntry";
+  sh:property [ sh:path leptum:date; sh:order 0; sh:datatype xsd:string; sh:maxCount 1 ];
+  sh:property [ sh:path leptum:value; sh:order 1; sh:datatype xsd:decimal; sh:maxCount 1 ];
+  sh:property [ sh:path leptum:completed; sh:order 2; sh:datatype xsd:boolean; sh:maxCount 1 ];
+  sh:property [ sh:path leptum:notes; sh:order 3; sh:datatype xsd:string; sh:maxCount 1 ];
+  sh:property [ sh:path leptum:timestamp; sh:order 4; sh:datatype xsd:dateTime; sh:maxCount 1 ].
+
+<#GoalTypeShape> a sh:NodeShape; sh:name "GoalType";
+  sh:targetClass leptum:GoalType;
+  sh:property [ sh:path schema:name; sh:order 0; sh:datatype xsd:string; sh:maxCount 1 ];
+  sh:property [ sh:path schema:description; sh:order 1; sh:datatype xsd:string; sh:maxCount 1 ].
+
+<#RoutineShape> a sh:NodeShape; sh:name "Routine";
+  sh:targetClass leptum:Routine;
+  sh:property [ sh:path ical:uid; sh:order 0; sh:datatype xsd:string; sh:maxCount 1 ];
+  sh:property [ sh:path schema:name; sh:order 1; sh:datatype xsd:string; sh:maxCount 1 ];
+  sh:property [ sh:path ical:summary; sh:order 2; sh:datatype xsd:string; sh:maxCount 1 ];
+  sh:property [ sh:path schema:description; sh:order 3; sh:datatype xsd:string; sh:maxCount 1 ];
+  sh:property [ sh:path ical:rrule; sh:order 4; sh:datatype xsd:string; sh:maxCount 1 ];
+  sh:property [ sh:path schema:actionStatus; sh:order 5; sh:nodeKind sh:IRI; sh:maxCount 1; sh:description "One of: CompletedActionStatus, ActiveActionStatus, PotentialActionStatus, FailedActionStatus."@en ];
+  sh:property [ sh:path schema:about; sh:order 6; sh:nodeKind sh:IRI ];
+  sh:property [ sh:path leptum:isShowUpRoutine; sh:order 7; sh:datatype xsd:boolean; sh:maxCount 1 ];
+  sh:property [ sh:path leptum:routineTask; sh:order 8; sh:node <#RoutineTaskShape> ].
+
+<#RoutineTaskShape> a sh:NodeShape; sh:name "RoutineTask";
+  sh:targetClass schema:Action;
+  sh:property [ sh:path ical:uid; sh:order 0; sh:datatype xsd:string; sh:maxCount 1 ];
+  sh:property [ sh:path schema:name; sh:order 1; sh:datatype xsd:string; sh:maxCount 1 ];
+  sh:property [ sh:path ical:summary; sh:order 2; sh:datatype xsd:string; sh:maxCount 1 ];
+  sh:property [ sh:path schema:description; sh:order 3; sh:datatype xsd:string; sh:maxCount 1 ];
+  sh:property [ sh:path ical:relatedTo; sh:order 4; sh:nodeKind sh:IRI; sh:maxCount 1 ];
+  sh:property [ sh:path schema:actionStatus; sh:order 5; sh:nodeKind sh:IRI; sh:maxCount 1; sh:description "One of: CompletedActionStatus, ActiveActionStatus, PotentialActionStatus, FailedActionStatus."@en ];
+  sh:property [ sh:path leptum:completedAt; sh:order 6; sh:datatype xsd:dateTime; sh:maxCount 1 ];
+  sh:property [ sh:path leptum:effort; sh:order 7; sh:datatype xsd:string; sh:maxCount 1 ];
+  sh:property [ sh:path leptum:numericEstimate; sh:order 8; sh:datatype xsd:decimal; sh:maxCount 1 ];
+  sh:property [ sh:path leptum:order; sh:order 9; sh:datatype xsd:decimal; sh:maxCount 1 ].
+
+<#RoutineCompletionShape> a sh:NodeShape; sh:name "RoutineCompletion";
+  sh:targetClass schema:CompleteAction;
+  sh:property [ sh:path schema:object; sh:order 0; sh:nodeKind sh:IRI; sh:maxCount 1 ];
+  sh:property [ sh:path schema:name; sh:order 1; sh:datatype xsd:string; sh:maxCount 1 ];
+  sh:property [ sh:path schema:endTime; sh:order 2; sh:datatype xsd:dateTime; sh:maxCount 1 ];
+  sh:property [ sh:path leptum:routineInstanceId; sh:order 3; sh:datatype xsd:string; sh:maxCount 1 ];
+  sh:property [ sh:path leptum:taskCount; sh:order 4; sh:datatype xsd:decimal; sh:maxCount 1 ].
+
+<#EventShape> a sh:NodeShape; sh:name "Event";
+  sh:targetClass schema:Event;
+  sh:property [ sh:path schema:name; sh:order 0; sh:datatype xsd:string; sh:maxCount 1 ];
+  sh:property [ sh:path schema:startDate; sh:order 1; sh:datatype xsd:string; sh:maxCount 1 ];
+  sh:property [ sh:path schema:endDate; sh:order 2; sh:datatype xsd:string; sh:maxCount 1 ];
+  sh:property [ sh:path schema:color; sh:order 3; sh:datatype xsd:string; sh:maxCount 1 ];
+  sh:property [ sh:path dcterms:created; sh:order 4; sh:datatype xsd:dateTime; sh:maxCount 1 ];
+  sh:property [ sh:path schema:description; sh:order 5; sh:datatype xsd:string; sh:maxCount 1 ];
+  sh:property [ sh:path schema:url; sh:order 6; sh:datatype xsd:string; sh:maxCount 1 ];
+  sh:property [ sh:path schema:about; sh:order 7; sh:nodeKind sh:IRI; sh:maxCount 1 ];
+  sh:property [ sh:path schema:image; sh:order 8; sh:nodeKind sh:IRI ];
+  sh:property [ sh:path leptum:allDay; sh:order 9; sh:datatype xsd:boolean; sh:maxCount 1 ];
+  sh:property [ sh:path leptum:dismissed; sh:order 10; sh:datatype xsd:boolean; sh:maxCount 1 ];
+  sh:property [ sh:path leptum:requiresOnlineTime; sh:order 11; sh:datatype xsd:boolean; sh:maxCount 1 ];
+  sh:property [ sh:path leptum:stress; sh:order 12; sh:datatype xsd:string; sh:maxCount 1 ];
+  sh:property [ sh:path leptum:fulfillment; sh:order 13; sh:datatype xsd:string; sh:maxCount 1 ];
+  sh:property [ sh:path leptum:motivation; sh:order 14; sh:datatype xsd:string; sh:maxCount 1 ];
+  sh:property [ sh:path leptum:cleanliness; sh:order 15; sh:datatype xsd:string; sh:maxCount 1 ];
+  sh:property [ sh:path leptum:happiness; sh:order 16; sh:datatype xsd:string; sh:maxCount 1 ];
+  sh:property [ sh:path leptum:confidence; sh:order 17; sh:datatype xsd:string; sh:maxCount 1 ];
+  sh:property [ sh:path leptum:energy; sh:order 18; sh:datatype xsd:string; sh:maxCount 1 ];
+  sh:property [ sh:path leptum:focus; sh:order 19; sh:datatype xsd:string; sh:maxCount 1 ];
+  sh:property [ sh:path leptum:shame; sh:order 20; sh:datatype xsd:string; sh:maxCount 1 ];
+  sh:property [ sh:path leptum:guilt; sh:order 21; sh:datatype xsd:string; sh:maxCount 1 ].
+
+<#NoteShape> a sh:NodeShape; sh:name "Note";
+  sh:targetClass as:Note;
+  sh:property [ sh:path as:content; sh:order 0; sh:datatype xsd:string; sh:maxCount 1 ];
+  sh:property [ sh:path as:published; sh:order 1; sh:datatype xsd:dateTime; sh:maxCount 1 ];
+  sh:property [ sh:path as:updated; sh:order 2; sh:datatype xsd:dateTime; sh:maxCount 1 ];
+  sh:property [ sh:path as:attachment; sh:order 3; sh:nodeKind sh:IRI ];
+  sh:property [ sh:path schema:audio; sh:order 4; sh:node <#NoteAudioShape>; sh:maxCount 1 ];
+  sh:property [ sh:path leptum:weekStart; sh:order 5; sh:datatype xsd:string; sh:maxCount 1 ].
+
+<#NoteAudioShape> a sh:NodeShape; sh:name "NoteAudio";
+  sh:targetClass schema:AudioObject;
+  sh:property [ sh:path schema:contentUrl; sh:order 0; sh:nodeKind sh:IRI; sh:maxCount 1 ];
+  sh:property [ sh:path schema:duration; sh:order 1; sh:datatype xsd:decimal; sh:maxCount 1 ].
+
+<#PhotoAttachmentShape> a sh:NodeShape; sh:name "PhotoAttachment";
+  sh:targetClass schema:ImageObject;
+  sh:property [ sh:path leptum:aboutImpact; sh:order 0; sh:nodeKind sh:IRI; sh:maxCount 1 ];
+  sh:property [ sh:path schema:contentUrl; sh:order 1; sh:nodeKind sh:IRI; sh:maxCount 1 ];
+  sh:property [ sh:path schema:encodingFormat; sh:order 2; sh:datatype xsd:string; sh:maxCount 1 ];
+  sh:property [ sh:path schema:width; sh:order 3; sh:datatype xsd:decimal; sh:maxCount 1 ];
+  sh:property [ sh:path schema:height; sh:order 4; sh:datatype xsd:decimal; sh:maxCount 1 ];
+  sh:property [ sh:path schema:caption; sh:order 5; sh:datatype xsd:string; sh:maxCount 1 ];
+  sh:property [ sh:path dcterms:created; sh:order 6; sh:datatype xsd:dateTime; sh:maxCount 1 ].
+
+<#InsightShape> a sh:NodeShape; sh:name "Insight";
+  sh:targetClass leptum:Insight;
+  sh:property [ sh:path schema:name; sh:order 0; sh:datatype xsd:string; sh:maxCount 1 ];
+  sh:property [ sh:path schema:description; sh:order 1; sh:datatype xsd:string; sh:maxCount 1 ];
+  sh:property [ sh:path leptum:category; sh:order 2; sh:datatype xsd:string; sh:maxCount 1 ];
+  sh:property [ sh:path leptum:affectedMetric; sh:order 3; sh:node <#AffectedMetricShape> ];
+  sh:property [ sh:path dcterms:created; sh:order 4; sh:datatype xsd:dateTime; sh:maxCount 1 ].
+
+<#AffectedMetricShape> a sh:NodeShape; sh:name "AffectedMetric";
+  sh:property [ sh:path leptum:metric; sh:order 0; sh:datatype xsd:string; sh:maxCount 1 ];
+  sh:property [ sh:path leptum:effect; sh:order 1; sh:datatype xsd:string; sh:maxCount 1 ].
+
+<#UserSettingsShape> a sh:NodeShape; sh:name "UserSettings";
+  sh:targetClass leptum:UserSettings;
+  sh:property [ sh:path leptum:showKeyboardShortcuts; sh:order 0; sh:datatype xsd:boolean; sh:maxCount 1 ];
+  sh:property [ sh:path leptum:enabledExperiment; sh:order 1; sh:datatype xsd:string ];
+  sh:property [ sh:path ui:colorScheme; sh:order 2; sh:nodeKind sh:IRI; sh:maxCount 1; sh:description "One of: LightColorScheme, DarkColorScheme, SystemColorScheme."@en ];
+  sh:property [ sh:path leptum:timeFormat; sh:order 3; sh:datatype xsd:string; sh:maxCount 1 ];
+  sh:property [ sh:path leptum:wakingStartHour; sh:order 4; sh:datatype xsd:time; sh:maxCount 1 ];
+  sh:property [ sh:path leptum:wakingEndHour; sh:order 5; sh:datatype xsd:time; sh:maxCount 1 ];
+  sh:property [ sh:path leptum:suggestContactsFrom; sh:order 6; sh:nodeKind sh:IRI ];
+  sh:property [ sh:path leptum:suggestContactsFromGroup; sh:order 7; sh:nodeKind sh:IRI ];
+  sh:property [ sh:path leptum:taskContainer; sh:order 8; sh:nodeKind sh:IRI; sh:maxCount 1 ].
+
+<#MentionShape> a sh:NodeShape; sh:name "Mention";
+  sh:targetClass oa:Annotation;
+  sh:property [ sh:path oa:hasTarget; sh:order 0; sh:nodeKind sh:IRI; sh:maxCount 1 ];
+  sh:property [ sh:path oa:hasBody; sh:order 1; sh:nodeKind sh:IRI; sh:maxCount 1 ];
+  sh:property [ sh:path leptum:fieldName; sh:order 2; sh:datatype xsd:string; sh:maxCount 1 ];
+  sh:property [ sh:path leptum:context; sh:order 3; sh:datatype xsd:string; sh:maxCount 1 ];
+  sh:property [ sh:path leptum:position; sh:order 4; sh:datatype xsd:decimal; sh:maxCount 1 ];
+  sh:property [ sh:path dcterms:created; sh:order 5; sh:datatype xsd:dateTime; sh:maxCount 1 ].
+
+<#EntityShape> a sh:NodeShape; sh:name "Entity";
+  sh:property [ sh:path foaf:name; sh:order 0; sh:datatype xsd:string; sh:maxCount 1 ];
+  sh:property [ sh:path schema:name; sh:order 1; sh:datatype xsd:string; sh:maxCount 1 ];
+  sh:property [ sh:path schema:description; sh:order 2; sh:datatype xsd:string; sh:maxCount 1 ];
+  sh:property [ sh:path leptum:tag; sh:order 3; sh:datatype xsd:string ];
+  sh:property [ sh:path dcterms:created; sh:order 4; sh:datatype xsd:dateTime; sh:maxCount 1 ].
+
+<#VelocityEntryShape> a sh:NodeShape; sh:name "VelocityEntry";
+  sh:targetClass leptum:VelocityEntry;
+  sh:property [ sh:path schema:about; sh:order 0; sh:nodeKind sh:IRI; sh:maxCount 1 ];
+  sh:property [ sh:path schema:name; sh:order 1; sh:datatype xsd:string; sh:maxCount 1 ];
+  sh:property [ sh:path schema:endTime; sh:order 2; sh:datatype xsd:dateTime; sh:maxCount 1 ];
+  sh:property [ sh:path leptum:effort; sh:order 3; sh:datatype xsd:string; sh:maxCount 1 ];
+  sh:property [ sh:path leptum:numericEstimate; sh:order 4; sh:datatype xsd:decimal; sh:maxCount 1 ];
+  sh:property [ sh:path leptum:period; sh:order 5; sh:datatype xsd:string; sh:maxCount 1 ].
+
+<#DailyHealthMetricsShape> a sh:NodeShape; sh:name "DailyHealthMetrics";
+  sh:targetClass leptum:DailyHealthMetrics;
+  sh:property [ sh:path leptum:date; sh:order 0; sh:datatype xsd:string; sh:maxCount 1 ];
+  sh:property [ sh:path leptum:steps; sh:order 1; sh:datatype xsd:decimal; sh:maxCount 1 ];
+  sh:property [ sh:path leptum:distanceMeters; sh:order 2; sh:datatype xsd:decimal; sh:maxCount 1 ];
+  sh:property [ sh:path leptum:activeCalories; sh:order 3; sh:datatype xsd:decimal; sh:maxCount 1 ];
+  sh:property [ sh:path leptum:totalCalories; sh:order 4; sh:datatype xsd:decimal; sh:maxCount 1 ];
+  sh:property [ sh:path leptum:sleepMinutes; sh:order 5; sh:datatype xsd:decimal; sh:maxCount 1 ];
+  sh:property [ sh:path leptum:heartRateAvg; sh:order 6; sh:datatype xsd:decimal; sh:maxCount 1 ];
+  sh:property [ sh:path leptum:heartRateMin; sh:order 7; sh:datatype xsd:decimal; sh:maxCount 1 ];
+  sh:property [ sh:path leptum:heartRateMax; sh:order 8; sh:datatype xsd:decimal; sh:maxCount 1 ];
+  sh:property [ sh:path leptum:restingHeartRate; sh:order 9; sh:datatype xsd:decimal; sh:maxCount 1 ];
+  sh:property [ sh:path leptum:hrvRmssd; sh:order 10; sh:datatype xsd:decimal; sh:maxCount 1 ];
+  sh:property [ sh:path leptum:weightKg; sh:order 11; sh:datatype xsd:decimal; sh:maxCount 1 ];
+  sh:property [ sh:path leptum:bodyFatPct; sh:order 12; sh:datatype xsd:decimal; sh:maxCount 1 ];
+  sh:property [ sh:path leptum:bloodPressureSystolic; sh:order 13; sh:datatype xsd:decimal; sh:maxCount 1 ];
+  sh:property [ sh:path leptum:bloodPressureDiastolic; sh:order 14; sh:datatype xsd:decimal; sh:maxCount 1 ];
+  sh:property [ sh:path leptum:bloodGlucoseMmol; sh:order 15; sh:datatype xsd:decimal; sh:maxCount 1 ];
+  sh:property [ sh:path leptum:oxygenSaturationPct; sh:order 16; sh:datatype xsd:decimal; sh:maxCount 1 ];
+  sh:property [ sh:path leptum:floorsClimbed; sh:order 17; sh:datatype xsd:decimal; sh:maxCount 1 ];
+  sh:property [ sh:path leptum:exerciseSession; sh:order 18; sh:node <#ExerciseSessionShape> ];
+  sh:property [ sh:path leptum:sleepSession; sh:order 19; sh:node <#SleepSessionShape> ].
+
+<#ExerciseSessionShape> a sh:NodeShape; sh:name "ExerciseSession";
+  sh:property [ sh:path leptum:exerciseType; sh:order 0; sh:datatype xsd:decimal; sh:maxCount 1 ];
+  sh:property [ sh:path schema:name; sh:order 1; sh:datatype xsd:string; sh:maxCount 1 ];
+  sh:property [ sh:path schema:startTime; sh:order 2; sh:datatype xsd:string; sh:maxCount 1 ];
+  sh:property [ sh:path schema:endTime; sh:order 3; sh:datatype xsd:string; sh:maxCount 1 ];
+  sh:property [ sh:path leptum:durationMinutes; sh:order 4; sh:datatype xsd:decimal; sh:maxCount 1 ].
+
+<#SleepSessionShape> a sh:NodeShape; sh:name "SleepSession";
+  sh:property [ sh:path schema:startTime; sh:order 0; sh:datatype xsd:string; sh:maxCount 1 ];
+  sh:property [ sh:path schema:endTime; sh:order 1; sh:datatype xsd:string; sh:maxCount 1 ];
+  sh:property [ sh:path leptum:durationMinutes; sh:order 2; sh:datatype xsd:decimal; sh:maxCount 1 ].
+
+<#ActivityWatchDataShape> a sh:NodeShape; sh:name "ActivityWatchData";
+  sh:targetClass leptum:ActivityWatchData;
+  sh:property [ sh:path leptum:importedAt; sh:order 0; sh:datatype xsd:dateTime; sh:maxCount 1 ];
+  sh:property [ sh:path leptum:event; sh:order 1; sh:node <#AWEventShape> ];
+  sh:property [ sh:path leptum:bucket; sh:order 2; sh:node <#BucketMetadataShape> ].
+
+<#AWEventShape> a sh:NodeShape; sh:name "AWEvent";
+  sh:property [ sh:path leptum:id; sh:order 0; sh:datatype xsd:string; sh:maxCount 1 ];
+  sh:property [ sh:path leptum:bucketId; sh:order 1; sh:datatype xsd:string; sh:maxCount 1 ];
+  sh:property [ sh:path leptum:bucketType; sh:order 2; sh:datatype xsd:string; sh:maxCount 1 ];
+  sh:property [ sh:path leptum:timestamp; sh:order 3; sh:datatype xsd:dateTime; sh:maxCount 1 ];
+  sh:property [ sh:path leptum:duration; sh:order 4; sh:datatype xsd:decimal; sh:maxCount 1 ];
+  sh:property [ sh:path leptum:displayName; sh:order 5; sh:datatype xsd:string; sh:maxCount 1 ];
+  sh:property [ sh:path leptum:color; sh:order 6; sh:datatype xsd:string; sh:maxCount 1 ];
+  sh:property [ sh:path leptum:isHidden; sh:order 7; sh:datatype xsd:boolean; sh:maxCount 1 ];
+  sh:property [ sh:path leptum:status; sh:order 8; sh:datatype xsd:string; sh:maxCount 1 ];
+  sh:property [ sh:path leptum:file; sh:order 9; sh:datatype xsd:string; sh:maxCount 1 ];
+  sh:property [ sh:path leptum:project; sh:order 10; sh:datatype xsd:string; sh:maxCount 1 ];
+  sh:property [ sh:path leptum:language; sh:order 11; sh:datatype xsd:string; sh:maxCount 1 ];
+  sh:property [ sh:path leptum:projectPath; sh:order 12; sh:datatype xsd:string; sh:maxCount 1 ];
+  sh:property [ sh:path leptum:editor; sh:order 13; sh:datatype xsd:string; sh:maxCount 1 ];
+  sh:property [ sh:path leptum:editorVersion; sh:order 14; sh:datatype xsd:string; sh:maxCount 1 ];
+  sh:property [ sh:path leptum:eventType; sh:order 15; sh:datatype xsd:string; sh:maxCount 1 ];
+  sh:property [ sh:path leptum:url; sh:order 16; sh:datatype xsd:string; sh:maxCount 1 ];
+  sh:property [ sh:path leptum:title; sh:order 17; sh:datatype xsd:string; sh:maxCount 1 ];
+  sh:property [ sh:path leptum:audible; sh:order 18; sh:datatype xsd:boolean; sh:maxCount 1 ];
+  sh:property [ sh:path leptum:incognito; sh:order 19; sh:datatype xsd:boolean; sh:maxCount 1 ];
+  sh:property [ sh:path leptum:tabCount; sh:order 20; sh:datatype xsd:decimal; sh:maxCount 1 ];
+  sh:property [ sh:path leptum:app; sh:order 21; sh:datatype xsd:string; sh:maxCount 1 ].
+
+<#BucketMetadataShape> a sh:NodeShape; sh:name "BucketMetadata";
+  sh:property [ sh:path leptum:id; sh:order 0; sh:datatype xsd:string; sh:maxCount 1 ];
+  sh:property [ sh:path leptum:bucketType; sh:order 1; sh:datatype xsd:string; sh:maxCount 1 ];
+  sh:property [ sh:path leptum:eventCount; sh:order 2; sh:datatype xsd:decimal; sh:maxCount 1 ];
+  sh:property [ sh:path leptum:rangeStart; sh:order 3; sh:datatype xsd:dateTime; sh:maxCount 1 ];
+  sh:property [ sh:path leptum:rangeEnd; sh:order 4; sh:datatype xsd:dateTime; sh:maxCount 1 ];
+  sh:property [ sh:path leptum:isVisible; sh:order 5; sh:datatype xsd:boolean; sh:maxCount 1 ].
+
+<#PatternNoteShape> a sh:NodeShape; sh:name "PatternNote";
+  sh:targetClass leptum:PatternNote;
+  sh:property [ sh:path leptum:activity; sh:order 0; sh:datatype xsd:string; sh:maxCount 1 ];
+  sh:property [ sh:path as:content; sh:order 1; sh:datatype xsd:string; sh:maxCount 1 ];
+  sh:property [ sh:path dcterms:created; sh:order 2; sh:datatype xsd:dateTime; sh:maxCount 1 ];
+  sh:property [ sh:path dcterms:modified; sh:order 3; sh:datatype xsd:dateTime; sh:maxCount 1 ].
+
+<#ProfileShape> a sh:NodeShape; sh:name "Profile";
+  sh:property [ sh:path foaf:name; sh:order 0; sh:datatype xsd:string; sh:maxCount 1 ];
+  sh:property [ sh:path vcard:hasPhoto; sh:order 1; sh:nodeKind sh:IRI; sh:maxCount 1 ];
+  sh:property [ sh:path vcard:bday; sh:order 2; sh:datatype xsd:date; sh:maxCount 1 ];
+  sh:property [ sh:path pim:storage; sh:order 3; sh:nodeKind sh:IRI ];
+  sh:property [ sh:path solid:privateTypeIndex; sh:order 4; sh:nodeKind sh:IRI; sh:maxCount 1 ].
+
+<#TypeRegistrationShape> a sh:NodeShape; sh:name "TypeRegistration";
+  sh:targetClass solid:TypeRegistration;
+  sh:property [ sh:path solid:forClass; sh:order 0; sh:nodeKind sh:IRI; sh:minCount 1; sh:maxCount 1 ];
+  sh:property [ sh:path solid:instanceContainer; sh:order 1; sh:nodeKind sh:IRI ].

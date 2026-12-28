@@ -67,15 +67,12 @@ function issueLabel(url: string): string {
 // Prefilled "new issue" link for the app's GitHub repo: the screenshot, the
 // public conversation as a quote, and a link back to this exact thread. Private
 // notes are never included. Null when the app has no GitHub repository.
-function githubIssueUrl(app: App, image: string | undefined, screenId: string, comments: Comment[]): string | null {
+function githubIssueUrl(app: App, image: string | undefined, pathFor: (commentId: string) => string, comments: Comment[]): string | null {
   const m = app.repository?.match(/^https?:\/\/github\.com\/([^/\s]+)\/([^/\s#?]+)/i);
   if (!m) return null;
   const thread = comments.filter((c) => c.visibility === "public" && (c.kind ?? "comment") === "comment");
   if (!thread.length) return null;
-  const idx = screenId.slice(screenId.lastIndexOf("::") + 2);
-  const link = new URL(`/screen/${encodeURIComponent(app.id)}`, window.location.origin);
-  link.searchParams.set("i", idx);
-  link.searchParams.set("c", thread[0].id);
+  const link = new URL(pathFor(thread[0].id), window.location.origin);
   const quote = (c: Comment) =>
     `> **${c.authorLabel}** · ${new Date(c.created).toLocaleDateString()}\n` +
     c.text.trim().split("\n").map((l) => `> ${l}`).join("\n");
@@ -93,7 +90,28 @@ function githubIssueUrl(app: App, image: string | undefined, screenId: string, c
   return u.href;
 }
 
-export function Comments({ screenId, app, image }: { screenId: string; app?: App; image?: string }) {
+export function Comments({
+  screenId,
+  app,
+  image,
+  embedded = false,
+  pathFor: customPath,
+  about = app?.name,
+}: {
+  screenId: string;
+  app?: App;
+  image?: string;
+  // Part of a longer panel: no title, and as tall as its content.
+  embedded?: boolean;
+  // For threads that aren't about a screenshot (a journey's step): where a
+  // comment is shown, and how notifications name what it is about.
+  pathFor?: (commentId: string) => string;
+  about?: string;
+}) {
+  const screenIndex = customPath ? -1 : Number(screenId.slice(screenId.lastIndexOf("::") + 2)) || 0;
+  const pathFor =
+    customPath ??
+    ((commentId: string) => `/screen/${encodeURIComponent(app?.id ?? "")}?i=${screenIndex}&c=${encodeURIComponent(commentId)}`);
   const { isLoggedIn, webId, login, name: myName, isAdmin } = useSolid();
   const [tab, setTab] = useState<Tab>("all");
   const [comments, setComments] = useState<Comment[]>([]);
@@ -108,6 +126,7 @@ export function Comments({ screenId, app, image }: { screenId: string; app?: App
     const el = textareaRef.current;
     if (!el) return;
     el.style.height = "auto";
+    if (!el.scrollHeight) return; // in a closed panel: keep the default height
     el.style.height = `${Math.min(el.scrollHeight, 240)}px`;
   }, [text]);
 
@@ -197,19 +216,18 @@ export function Comments({ screenId, app, image }: { screenId: string; app?: App
       // Tell everyone with a stake in this thread (never for private notes,
       // which only the author and the admin may see).
       if (app && c.visibility === "public") {
-        const idx = Number(screenId.slice(screenId.lastIndexOf("::") + 2)) || 0;
         notifyPeople(
-          threadAudience(app, idx, comments),
+          threadAudience(app, screenIndex, comments),
           { webId: wid, name: c.authorLabel },
           "comment",
           {
             summary:
               c.kind === "issue"
-                ? `linked a GitHub issue on ${app.name}`
-                : `commented on ${app.name}`,
+                ? `linked a GitHub issue on ${about}`
+                : `commented on ${about}`,
             content: c.text,
             object: c.id,
-            path: `/screen/${encodeURIComponent(app.id)}?i=${idx}&c=${encodeURIComponent(c.id)}`,
+            path: pathFor(c.id),
           }
         ).catch(() => {});
       }
@@ -222,16 +240,16 @@ export function Comments({ screenId, app, image }: { screenId: string; app?: App
   }
 
   const linkedIssue = comments.find((c) => c.kind === "issue" && c.visibility === "public");
-  const issueUrl = app && !linkedIssue ? githubIssueUrl(app, image, screenId, comments) : null;
+  const issueUrl = app && !linkedIssue ? githubIssueUrl(app, image, pathFor, comments) : null;
 
   return (
-    <div className="flex h-full flex-col">
-      <div className="px-5 pt-5">
+    <div className={cn("flex flex-col", !embedded && "h-full")}>
+      <div className={cn(!embedded && "px-5 pt-5")}>
         {/* Loading shows as a spinner beside the title (after a short delay),
             so switching screens keeps the comments that are already on screen
             instead of blanking the panel out to a "Loading…" line. */}
         <div className="flex items-center gap-2">
-          <h2 className="text-lg font-semibold">Comments</h2>
+          {!embedded && <h2 className="text-lg font-semibold">Comments</h2>}
           {showSpinner && (
             <Loader2
               role="status"
@@ -261,7 +279,7 @@ export function Comments({ screenId, app, image }: { screenId: string; app?: App
           )}
         </div>
         {/* All / Private segmented toggle */}
-        <div className="mt-3 flex rounded-full bg-secondary p-1">
+        <div className={cn("flex rounded-full bg-secondary p-1", !embedded && "mt-3")}>
           {(["all", "private"] as Tab[]).map((t) => (
             <button
               key={t}
@@ -280,19 +298,19 @@ export function Comments({ screenId, app, image }: { screenId: string; app?: App
       </div>
 
       {/* comment list */}
-      <div className="flex-1 overflow-y-auto px-5 py-4">
+      <div className={embedded ? "py-4" : "flex-1 overflow-y-auto px-5 py-4"}>
         {visible.length === 0 ? (
           // Nothing to show yet: stay blank while loading rather than flashing
           // the empty state before the first comments arrive.
           loading ? null : (
-          <div className="mt-16 px-4 text-center">
+          <div className={cn("px-4 text-center", !embedded && "mt-16")}>
             <p className="font-semibold">
               {tab === "private" ? "Private notes" : "Start a public discussion"}
             </p>
             <p className="mt-1 text-sm text-muted-foreground">
               {tab === "private"
                 ? "Only you and the admin can see private notes."
-                : "Let others know what you think about the design."}
+                : customPath ? "Is this step right? Is something missing or better solved elsewhere?" : "Let others know what you think about the design."}
             </p>
           </div>
           )
@@ -420,7 +438,7 @@ export function Comments({ screenId, app, image }: { screenId: string; app?: App
       )}
 
       {/* composer */}
-      <form onSubmit={submit} className="border-t border-border p-4">
+      <form onSubmit={submit} className={cn(!embedded && "border-t border-border p-4")}>
         <div className="rounded-xl border border-border bg-secondary/40 p-2">
           <textarea
             ref={textareaRef}

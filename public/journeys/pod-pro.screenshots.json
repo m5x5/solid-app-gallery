@@ -1,0 +1,8 @@
+{
+ "urn:ujg:pod-pro:app-home-surface": "screenshots/pod-pro/home.webp",
+ "urn:ujg:pod-pro:app-about-surface": "screenshots/pod-pro/about.webp",
+ "urn:ujg:pod-pro:login-form-surface": "screenshots/pod-pro/login.webp",
+ "urn:ujg:pod-pro:login-failed-surface": "screenshots/pod-pro/login-localhost.webp",
+ "urn:ujg:pod-pro:connect-dialog-surface": "screenshots/pod-pro/connect.webp",
+ "urn:ujg:pod-pro:connect-none-surface": "screenshots/pod-pro/connect-localhost.webp"
+}

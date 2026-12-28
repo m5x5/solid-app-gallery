@@ -1,0 +1,190 @@
+@prefix acl: <http://www.w3.org/ns/auth/acl#>.
+@prefix as: <https://www.w3.org/ns/activitystreams#>.
+@prefix dcterms: <http://purl.org/dc/terms/>.
+@prefix foaf: <http://xmlns.com/foaf/0.1/>.
+@prefix ldp: <http://www.w3.org/ns/ldp#>.
+@prefix oa: <http://www.w3.org/ns/oa#>.
+@prefix pim: <http://www.w3.org/ns/pim/space#>.
+@prefix schema: <https://schema.org/>.
+@prefix sdo: <http://schema.org/>.
+@prefix sh: <http://www.w3.org/ns/shacl#>.
+@prefix solid: <http://www.w3.org/ns/solid/terms#>.
+@prefix vcard: <http://www.w3.org/2006/vcard/ns#>.
+@prefix xsd: <http://www.w3.org/2001/XMLSchema#>.
+
+# What Booklice asks the pod for at each step of its journey. A step or transition has actions
+# (sdo:potentialAction); each names method, address and the shape of the data. Web annotations on a step
+# (oa:Annotation) say which terms its screen shows or lets you change.
+<> dcterms:title "Booklice: requests to the pod"@en;
+  dcterms:source <https://github.com/scenaristeur/booklice/tree/87bebd8592801a2371c0c0606ac74681a3c19625>;
+  dcterms:requires <booklice.ujg.jsonld>.
+
+<#app-home-in-shown> a oa:Annotation; oa:motivatedBy oa:describing; oa:hasTarget <urn:ujg:booklice:app-home-in>;
+  oa:hasBody as:name, as:url, as:tag.
+<#add-form-edited> a oa:Annotation; oa:motivatedBy oa:editing; oa:hasTarget <urn:ujg:booklice:add-form>;
+  oa:hasBody as:name, as:content, as:url, as:tag.
+<#add-prefilled-edited> a oa:Annotation; oa:motivatedBy oa:editing; oa:hasTarget <urn:ujg:booklice:add-prefilled>;
+  oa:hasBody as:name, as:content, as:url, as:tag.
+<#list-edit-edited> a oa:Annotation; oa:motivatedBy oa:editing; oa:hasTarget <urn:ujg:booklice:list-edit>;
+  oa:hasBody as:name, as:content, as:url, as:tag.
+<#add-notin-edited> a oa:Annotation; oa:motivatedBy oa:editing; oa:hasTarget <urn:ujg:booklice:add-notin>;
+  oa:hasBody as:name, as:content, as:url, as:tag.
+<#add-tags-edited> a oa:Annotation; oa:motivatedBy oa:editing; oa:hasTarget <urn:ujg:booklice:add-tags>;
+  oa:hasBody as:tag.
+<#list-cards-shown> a oa:Annotation; oa:motivatedBy oa:describing; oa:hasTarget <urn:ujg:booklice:list-cards>;
+  oa:hasBody as:name, as:url, as:tag.
+<#received-guest-shown> a oa:Annotation; oa:motivatedBy oa:describing; oa:hasTarget <urn:ujg:booklice:received-guest>;
+  oa:hasBody as:name, as:url, as:tag.
+<#received-own-shown> a oa:Annotation; oa:motivatedBy oa:describing; oa:hasTarget <urn:ujg:booklice:received-own>;
+  oa:hasBody as:name, as:url, as:tag.
+<#list-hover-shown> a oa:Annotation; oa:motivatedBy oa:describing; oa:hasTarget <urn:ujg:booklice:list-hover>;
+  oa:hasBody as:name, as:content, as:url, as:tag.
+<#list-open-shown> a oa:Annotation; oa:motivatedBy oa:describing; oa:hasTarget <urn:ujg:booklice:list-open>;
+  oa:hasBody as:name, as:content, as:url, as:tag.
+<#list-options-shown> a oa:Annotation; oa:motivatedBy oa:describing; oa:hasTarget <urn:ujg:booklice:list-options>;
+  oa:hasBody as:name, as:content, as:url, as:tag.
+<#list-images-shown> a oa:Annotation; oa:motivatedBy oa:describing; oa:hasTarget <urn:ujg:booklice:list-images>;
+  oa:hasBody as:name, as:content, as:url, as:tag.
+<#list-filter-shown> a oa:Annotation; oa:motivatedBy oa:describing; oa:hasTarget <urn:ujg:booklice:list-filter>;
+  oa:hasBody as:name, as:content, as:url, as:tag.
+<#list-network-shown> a oa:Annotation; oa:motivatedBy oa:describing; oa:hasTarget <urn:ujg:booklice:list-network>;
+  oa:hasBody as:name, as:url, as:tag.
+<#list-confirm-shown> a oa:Annotation; oa:motivatedBy oa:describing; oa:hasTarget <urn:ujg:booklice:list-confirm>;
+  oa:hasBody as:name, as:url, as:tag.
+
+<urn:ujg:booklice:signin-reading> sdo:potentialAction <#signin-reading-1>, <#signin-reading-2>, <#signin-reading-3>.
+<#signin-reading-1> a sdo:ReadAction; sdo:position 1; sdo:description "Name, contacts, picture, and where the pod is."@en;
+  sdo:target [ a sdo:EntryPoint; sdo:httpMethod "GET"; sdo:urlTemplate "{webid}" ];
+  dcterms:conformsTo <#WebIDProfileShape>;
+  dcterms:source <https://github.com/scenaristeur/booklice/blob/87bebd8592801a2371c0c0606ac74681a3c19625/src/plugins/vue-solid.js#L265>.
+<#signin-reading-2> a sdo:ReadAction; sdo:position 2; sdo:description "Which bookmarks there are."@en;
+  sdo:target [ a sdo:EntryPoint; sdo:httpMethod "GET"; sdo:urlTemplate "{pod}public/bookmarks/" ];
+  dcterms:source <https://github.com/scenaristeur/booklice/blob/87bebd8592801a2371c0c0606ac74681a3c19625/src/plugins/vue-solid.js#L304>.
+<#signin-reading-3> a sdo:ReadAction; sdo:position 3; sdo:description "The top folder of the pod, twice. Nothing from it is shown."@en;
+  sdo:target [ a sdo:EntryPoint; sdo:httpMethod "GET"; sdo:urlTemplate "{pod}" ];
+  dcterms:source <https://github.com/scenaristeur/booklice/blob/87bebd8592801a2371c0c0606ac74681a3c19625/src/plugins/vue-solid.js#L216>.
+
+<urn:ujg:booklice:signin-empty> sdo:potentialAction <#signin-empty-1>.
+<#signin-empty-1> a sdo:ReadAction; sdo:position 1; sdo:description "Not found: the folder is made with the first bookmark. The page doesn’t say so."@en;
+  sdo:target [ a sdo:EntryPoint; sdo:httpMethod "GET"; sdo:urlTemplate "{pod}public/bookmarks/" ];
+  dcterms:source <https://github.com/scenaristeur/booklice/blob/87bebd8592801a2371c0c0606ac74681a3c19625/src/plugins/vue-solid.js#L304>.
+
+<urn:ujg:booklice:app-home-in> sdo:potentialAction <#app-home-in-1>.
+<#app-home-in-1> a sdo:ReadAction; sdo:position 1; sdo:description "Each bookmark is a file of its own. All are read twice: for the cards and for the network view."@en;
+  sdo:target [ a sdo:EntryPoint; sdo:httpMethod "GET"; sdo:urlTemplate "{pod}public/bookmarks/{bookmark}.ttl" ];
+  dcterms:conformsTo <#BookmarkShape>;
+  dcterms:source <https://github.com/scenaristeur/booklice/blob/87bebd8592801a2371c0c0606ac74681a3c19625/src/plugins/vue-solid.js#L321>.
+
+<urn:ujg:booklice:add-t7> sdo:potentialAction <#add-t7-1>, <#add-t7-2>, <#add-t7-3>.
+<#add-t7-1> a sdo:UpdateAction; sdo:position 1; sdo:description "The bookmark as a new file. Its name is the time of saving."@en;
+  sdo:target [ a sdo:EntryPoint; sdo:httpMethod "PUT"; sdo:urlTemplate "{pod}public/bookmarks/{bookmark}.ttl" ];
+  dcterms:conformsTo <#BookmarkShape>;
+  dcterms:source <https://github.com/scenaristeur/booklice/blob/87bebd8592801a2371c0c0606ac74681a3c19625/src/plugins/vue-solid.js#L416>.
+<#add-t7-2> a sdo:UpdateAction; sdo:position 2; sdo:description "A copy, with one’s own WebID, in the public community pod. Everyone can read it there."@en;
+  sdo:target [ a sdo:EntryPoint; sdo:httpMethod "PUT"; sdo:urlTemplate "{personPod}public/bookmarks/{bookmark}.ttl" ];
+  dcterms:conformsTo <#BookmarkShape>;
+  dcterms:source <https://github.com/scenaristeur/booklice/blob/87bebd8592801a2371c0c0606ac74681a3c19625/src/plugins/vue-solid.js#L423>.
+<#add-t7-3> a sdo:ReadAction; sdo:position 3; sdo:description "Reads the list again."@en;
+  sdo:target [ a sdo:EntryPoint; sdo:httpMethod "GET"; sdo:urlTemplate "{pod}public/bookmarks/" ];
+  dcterms:source <https://github.com/scenaristeur/booklice/blob/87bebd8592801a2371c0c0606ac74681a3c19625/src/plugins/vue-solid.js#L304>.
+
+<urn:ujg:booklice:add-t8> sdo:potentialAction <#add-t8-1>, <#add-t8-2>.
+<#add-t8-1> a sdo:UpdateAction; sdo:position 1; sdo:description "The bookmark as a new file, in one’s own pod only."@en;
+  sdo:target [ a sdo:EntryPoint; sdo:httpMethod "PUT"; sdo:urlTemplate "{pod}public/bookmarks/{bookmark}.ttl" ];
+  dcterms:conformsTo <#BookmarkShape>;
+  dcterms:source <https://github.com/scenaristeur/booklice/blob/87bebd8592801a2371c0c0606ac74681a3c19625/src/plugins/vue-solid.js#L416>.
+<#add-t8-2> a sdo:ReadAction; sdo:position 2; sdo:description "Reads the list again."@en;
+  sdo:target [ a sdo:EntryPoint; sdo:httpMethod "GET"; sdo:urlTemplate "{pod}public/bookmarks/" ];
+  dcterms:source <https://github.com/scenaristeur/booklice/blob/87bebd8592801a2371c0c0606ac74681a3c19625/src/plugins/vue-solid.js#L304>.
+
+<urn:ujg:booklice:add-t9> sdo:potentialAction <#add-t9-1>, <#add-t9-2>.
+<#add-t9-1> a sdo:UpdateAction; sdo:position 1; sdo:description "Saved in one’s own pod."@en;
+  sdo:target [ a sdo:EntryPoint; sdo:httpMethod "PUT"; sdo:urlTemplate "{pod}public/bookmarks/{bookmark}.ttl" ];
+  dcterms:conformsTo <#BookmarkShape>;
+  dcterms:source <https://github.com/scenaristeur/booklice/blob/87bebd8592801a2371c0c0606ac74681a3c19625/src/plugins/vue-solid.js#L416>.
+<#add-t9-2> a sdo:UpdateAction; sdo:position 2; sdo:description "The copy for the community pod fails. The list isn’t read again after that."@en;
+  sdo:target [ a sdo:EntryPoint; sdo:httpMethod "PUT"; sdo:urlTemplate "{personPod}public/bookmarks/{bookmark}.ttl" ];
+  dcterms:conformsTo <#BookmarkShape>;
+  dcterms:source <https://github.com/scenaristeur/booklice/blob/87bebd8592801a2371c0c0606ac74681a3c19625/src/plugins/vue-solid.js#L423>.
+
+<urn:ujg:booklice:list-t16> sdo:potentialAction <#list-t16-1>, <#list-t16-2>, <#list-t16-3>, <#list-t16-4>.
+<#list-t16-1> a sdo:ReadAction; sdo:position 1; sdo:description "The bookmark as it is now."@en;
+  sdo:target [ a sdo:EntryPoint; sdo:httpMethod "GET"; sdo:urlTemplate "{pod}public/bookmarks/{bookmark}.ttl" ];
+  dcterms:conformsTo <#BookmarkShape>;
+  dcterms:source <https://github.com/scenaristeur/booklice/blob/87bebd8592801a2371c0c0606ac74681a3c19625/src/plugins/vue-solid.js#L369>.
+<#list-t16-2> a sdo:UpdateAction; sdo:position 2; sdo:description "Only what has changed."@en;
+  sdo:target [ a sdo:EntryPoint; sdo:httpMethod "PATCH"; sdo:urlTemplate "{pod}public/bookmarks/{bookmark}.ttl" ];
+  dcterms:conformsTo <#BookmarkShape>;
+  dcterms:source <https://github.com/scenaristeur/booklice/blob/87bebd8592801a2371c0c0606ac74681a3c19625/src/plugins/vue-solid.js#L411>.
+<#list-t16-3> a sdo:UpdateAction; sdo:position 3; sdo:description "Only with “Partager sur Booklice Pod” ticked: a copy for the community pod."@en;
+  sdo:target [ a sdo:EntryPoint; sdo:httpMethod "PUT"; sdo:urlTemplate "{personPod}public/bookmarks/{bookmark}.ttl" ];
+  dcterms:conformsTo <#BookmarkShape>;
+  dcterms:source <https://github.com/scenaristeur/booklice/blob/87bebd8592801a2371c0c0606ac74681a3c19625/src/plugins/vue-solid.js#L423>.
+<#list-t16-4> a sdo:ReadAction; sdo:position 4; sdo:description "Reads the list again."@en;
+  sdo:target [ a sdo:EntryPoint; sdo:httpMethod "GET"; sdo:urlTemplate "{pod}public/bookmarks/" ];
+  dcterms:source <https://github.com/scenaristeur/booklice/blob/87bebd8592801a2371c0c0606ac74681a3c19625/src/plugins/vue-solid.js#L304>.
+
+<urn:ujg:booklice:list-t19> sdo:potentialAction <#list-t19-1>, <#list-t19-2>.
+<#list-t19-1> a sdo:DeleteAction; sdo:position 1; sdo:description "The file is gone for good. A copy in the community pod stays."@en;
+  sdo:target [ a sdo:EntryPoint; sdo:httpMethod "DELETE"; sdo:urlTemplate "{pod}public/bookmarks/{bookmark}.ttl" ];
+  dcterms:conformsTo <#BookmarkShape>;
+  dcterms:source <https://github.com/scenaristeur/booklice/blob/87bebd8592801a2371c0c0606ac74681a3c19625/src/plugins/vue-solid.js#L542>.
+<#list-t19-2> a sdo:ReadAction; sdo:position 2; sdo:description "Reads the list again."@en;
+  sdo:target [ a sdo:EntryPoint; sdo:httpMethod "GET"; sdo:urlTemplate "{pod}public/bookmarks/" ];
+  dcterms:source <https://github.com/scenaristeur/booklice/blob/87bebd8592801a2371c0c0606ac74681a3c19625/src/plugins/vue-solid.js#L304>.
+
+<urn:ujg:booklice:list-t21> sdo:potentialAction <#list-t21-1>.
+<#list-t21-1> a sdo:DeleteAction; sdo:position 1; sdo:description "Refused by the pod."@en;
+  sdo:target [ a sdo:EntryPoint; sdo:httpMethod "DELETE"; sdo:urlTemplate "{pod}public/bookmarks/{bookmark}.ttl" ];
+  dcterms:conformsTo <#BookmarkShape>;
+  dcterms:source <https://github.com/scenaristeur/booklice/blob/87bebd8592801a2371c0c0606ac74681a3c19625/src/plugins/vue-solid.js#L542>.
+
+<urn:ujg:booklice:received-loading> sdo:potentialAction <#received-loading-1>.
+<#received-loading-1> a sdo:ReadAction; sdo:position 1; sdo:description "The folder from the link, or the one of the community pod."@en;
+  sdo:target [ a sdo:EntryPoint; sdo:httpMethod "GET"; sdo:urlTemplate "{personPod}public/bookmarks/" ];
+  dcterms:source <https://github.com/scenaristeur/booklice/blob/87bebd8592801a2371c0c0606ac74681a3c19625/src/plugins/vue-solid.js#L304>.
+
+<urn:ujg:booklice:received-guest> sdo:potentialAction <#received-guest-1>.
+<#received-guest-1> a sdo:ReadAction; sdo:position 1; sdo:description "Each bookmark, twice: for the cards and for the network view."@en;
+  sdo:target [ a sdo:EntryPoint; sdo:httpMethod "GET"; sdo:urlTemplate "{personPod}public/bookmarks/{bookmark}.ttl" ];
+  dcterms:conformsTo <#BookmarkShape>;
+  dcterms:source <https://github.com/scenaristeur/booklice/blob/87bebd8592801a2371c0c0606ac74681a3c19625/src/plugins/vue-solid.js#L321>.
+
+<urn:ujg:booklice:received-refused> sdo:potentialAction <#received-refused-1>.
+<#received-refused-1> a sdo:ReadAction; sdo:position 1; sdo:description "Refused, or no answer. The page doesn’t say so."@en;
+  sdo:target [ a sdo:EntryPoint; sdo:httpMethod "GET"; sdo:urlTemplate "{personPod}public/bookmarks/" ];
+  dcterms:source <https://github.com/scenaristeur/booklice/blob/87bebd8592801a2371c0c0606ac74681a3c19625/src/plugins/vue-solid.js#L304>.
+
+<urn:ujg:booklice:received-t4> sdo:potentialAction <#received-t4-1>, <#received-t4-2>, <#received-t4-3>.
+<#received-t4-1> a sdo:ReadAction; sdo:position 1; sdo:description "Name, contacts, picture, and where the pod is."@en;
+  sdo:target [ a sdo:EntryPoint; sdo:httpMethod "GET"; sdo:urlTemplate "{webid}" ];
+  dcterms:conformsTo <#WebIDProfileShape>;
+  dcterms:source <https://github.com/scenaristeur/booklice/blob/87bebd8592801a2371c0c0606ac74681a3c19625/src/plugins/vue-solid.js#L265>.
+<#received-t4-2> a sdo:ReadAction; sdo:position 2; sdo:description "Now one’s own folder is read."@en;
+  sdo:target [ a sdo:EntryPoint; sdo:httpMethod "GET"; sdo:urlTemplate "{pod}public/bookmarks/" ];
+  dcterms:source <https://github.com/scenaristeur/booklice/blob/87bebd8592801a2371c0c0606ac74681a3c19625/src/plugins/vue-solid.js#L304>.
+<#received-t4-3> a sdo:ReadAction; sdo:position 3; sdo:description "The top folder of the pod, twice. Nothing from it is shown."@en;
+  sdo:target [ a sdo:EntryPoint; sdo:httpMethod "GET"; sdo:urlTemplate "{pod}" ];
+  dcterms:source <https://github.com/scenaristeur/booklice/blob/87bebd8592801a2371c0c0606ac74681a3c19625/src/plugins/vue-solid.js#L216>.
+
+<urn:ujg:booklice:received-own> sdo:potentialAction <#received-own-1>.
+<#received-own-1> a sdo:ReadAction; sdo:position 1; sdo:description "One’s own bookmarks, if there are any."@en;
+  sdo:target [ a sdo:EntryPoint; sdo:httpMethod "GET"; sdo:urlTemplate "{pod}public/bookmarks/{bookmark}.ttl" ];
+  dcterms:conformsTo <#BookmarkShape>;
+  dcterms:source <https://github.com/scenaristeur/booklice/blob/87bebd8592801a2371c0c0606ac74681a3c19625/src/plugins/vue-solid.js#L321>.
+
+<#BookmarkShape> a sh:NodeShape; sh:name "Bookmark";
+  sh:targetClass as:Note;
+  sh:property [ sh:path as:name; sh:order 0; sh:datatype xsd:string; sh:minCount 1; sh:maxCount 1 ];
+  sh:property [ sh:path as:content; sh:order 1; sh:datatype xsd:string; sh:minCount 1; sh:maxCount 1 ];
+  sh:property [ sh:path as:url; sh:order 2; sh:nodeKind sh:IRI; sh:maxCount 1 ];
+  sh:property [ sh:path as:tag; sh:order 3; sh:nodeKind sh:IRI; sh:description "An address in Wikidata. A tag of one’s own is plain text instead."@en ];
+  sh:property [ sh:path as:actor; sh:order 4; sh:nodeKind sh:IRI; sh:maxCount 1; sh:description "Who saved it."@en ];
+  sh:property [ sh:path as:published; sh:order 5; sh:datatype xsd:string; sh:maxCount 1; sh:description "The time as text."@en ];
+  sh:property [ sh:path as:updated; sh:order 6; sh:datatype xsd:string; sh:maxCount 1; sh:description "The time as text, after a change."@en ].
+
+<#WebIDProfileShape> a sh:NodeShape; sh:name "WebIDProfile";
+  sh:property [ sh:path foaf:name; sh:order 0; sh:datatype xsd:string; sh:maxCount 1 ];
+  sh:property [ sh:path foaf:knows; sh:order 1; sh:nodeKind sh:IRI ];
+  sh:property [ sh:path vcard:hasPhoto; sh:order 2; sh:nodeKind sh:IRI; sh:maxCount 1 ];
+  sh:property [ sh:path pim:storage; sh:order 3; sh:nodeKind sh:IRI; sh:maxCount 1 ].

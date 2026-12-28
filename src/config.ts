@@ -28,3 +28,10 @@ export const ADMIN_INBOX = `${ADMIN_POD}inbox/`;
 // deployment (VITE_ADMIN_MATRIX="@you:matrix.org"); the UI hides the line
 // when unset.
 export const ADMIN_MATRIX: string = import.meta.env?.VITE_ADMIN_MATRIX || "";
+
+// User journeys (User Journey Graph documents) of the catalog's apps: a folder
+// whose index.ttl links each document to its app. The published ones are part of
+// the site (public/journeys/); VITE_JOURNEYS_BASE points to another folder, such
+// as one in a pod. Absolute, because the documents' links are resolved against it.
+export const JOURNEYS_BASE: string =
+  import.meta.env?.VITE_JOURNEYS_BASE || (typeof location === "undefined" ? "" : `${location.origin}/journeys/`);

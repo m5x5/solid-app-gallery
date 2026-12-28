@@ -15,6 +15,7 @@ import {
   type Comment,
 } from "./solid-data";
 import { frameCreator, getApp, type App } from "./apps";
+import { isStepId, loadStepApps, stepPath } from "./journeys";
 
 // --- Personal activity inbox ---
 // Everyone gets told about activity that concerns them (a comment on their
@@ -299,6 +300,7 @@ export async function loadCommentActivities(webId: string): Promise<Activity[]> 
     /* in-memory cache still works */
   }
 
+  const appOfStep = await loadStepApps().catch(() => () => undefined);
   const threads = new Map<string, Comment[]>();
   for (const u of urls) {
     const c = cache.get(u);
@@ -307,10 +309,13 @@ export async function loadCommentActivities(webId: string): Promise<Activity[]> 
   }
   const out: Activity[] = [];
   for (const [screenId, thread] of threads) {
+    // A thread is about a screenshot (`${app.id}::${frameIndex}`) or a step of a user journey.
+    const step = isStepId(screenId);
     const cut = screenId.lastIndexOf("::");
-    const app = getApp(screenId.slice(0, cut));
+    const app = getApp((step ? appOfStep(screenId) : screenId.slice(0, cut)) ?? "");
     if (!app) continue;
-    const idx = Number(screenId.slice(cut + 2)) || 0;
+    const idx = step ? -1 : Number(screenId.slice(cut + 2)) || 0;
+    const about = step ? `a step of ${app.name}'s user journey` : app.name;
     thread.sort((a, b) => a.created.localeCompare(b.created));
     thread.forEach((c, i) => {
       if (!c.author || c.author === webId) return;
@@ -321,9 +326,9 @@ export async function loadCommentActivities(webId: string): Promise<Activity[]> 
         kind: "comment",
         actor: c.author,
         actorName: c.authorLabel,
-        summary: c.kind === "issue" ? `linked a GitHub issue on ${app.name}` : `commented on ${app.name}`,
+        summary: c.kind === "issue" ? `linked a GitHub issue on ${about}` : `commented on ${about}`,
         content: c.text,
-        path: `/screen/${encodeURIComponent(app.id)}?i=${idx}&c=${encodeURIComponent(c.id)}`,
+        path: step ? stepPath(app.id, screenId, c.id) : `/screen/${encodeURIComponent(app.id)}?i=${idx}&c=${encodeURIComponent(c.id)}`,
         object: c.id,
         published: c.created,
       });

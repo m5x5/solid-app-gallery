@@ -50,6 +50,19 @@ function serializeSubject(store: Store, subject: string): Promise<string> {
   });
 }
 
+// Catalog statements somebody has prepared but not published yet. Only on a
+// development server, from a local Turtle file, so they can be looked at first.
+async function addDraft(store: Store) {
+  const file = import.meta.env.DEV && import.meta.env.VITE_DRAFT_CATALOG;
+  if (!file) return;
+  try {
+    const res = await fetch(file);
+    if (res.ok) store.addQuads(new Parser({ baseIRI: CATALOG_URL }).parse(await res.text()));
+  } catch {
+    // no draft: the published catalog alone
+  }
+}
+
 export type CatalogData = {
   apps: App[];
   participation: App[];
@@ -71,10 +84,11 @@ export async function fetchCatalog(): Promise<CatalogData | null> {
 
   let store: Store;
   try {
-    store = new Store(new Parser().parse(ttl));
+    store = new Store(new Parser({ baseIRI: CATALOG_URL }).parse(ttl));
   } catch {
     return null;
   }
+  await addDraft(store);
 
   // categoryKey -> label, straight from the pod's SKOS concepts.
   const LABELS: Record<string, string> = {};

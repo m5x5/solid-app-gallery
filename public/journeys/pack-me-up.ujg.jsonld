@@ -1,0 +1,3252 @@
+{
+ "@context": [
+  "https://ujg.specs.openuji.org/ed/ns/core.context.jsonld",
+  "https://ujg.specs.openuji.org/ed/ns/graph.context.jsonld",
+  "https://ujg.specs.openuji.org/ed/ns/surface.context.jsonld",
+  "https://solid-app-gallery.mpeters.dev/journeys/ujg-ref-keys.context.jsonld"
+ ],
+ "@id": "urn:ujg:pack-me-up",
+ "@type": "UJGDocument",
+ "nodes": [
+  {
+   "@id": "urn:ujg:pack-me-up:web",
+   "@type": "Touchpoint",
+   "label": "Pack Me Up (web)",
+   "journeyRefs": [
+    "urn:ujg:pack-me-up:app-journey",
+    "urn:ujg:pack-me-up:wizard-journey",
+    "urn:ujg:pack-me-up:questions-journey",
+    "urn:ujg:pack-me-up:lists-journey",
+    "urn:ujg:pack-me-up:create-journey",
+    "urn:ujg:pack-me-up:list-journey",
+    "urn:ujg:pack-me-up:signin-journey",
+    "urn:ujg:pack-me-up:connect-journey",
+    "urn:ujg:pack-me-up:share-journey",
+    "urn:ujg:pack-me-up:received-journey",
+    "urn:ujg:pack-me-up:sharing-journey",
+    "urn:ujg:pack-me-up:invite-journey",
+    "urn:ujg:pack-me-up:foreign-journey",
+    "urn:ujg:pack-me-up:backups-journey",
+    "urn:ujg:pack-me-up:data-journey",
+    "urn:ujg:pack-me-up:settings-journey"
+   ]
+  },
+  {
+   "@id": "urn:ujg:pack-me-up:provider",
+   "@type": "Touchpoint",
+   "label": "Pod provider",
+   "journeyRefs": [
+    "urn:ujg:pack-me-up:provider-journey"
+   ]
+  },
+  {
+   "@id": "urn:ujg:pack-me-up:app-open-entry",
+   "@type": "JourneyEntry",
+   "label": "Open Pack Me Up",
+   "stateRef": "urn:ujg:pack-me-up:app-landing"
+  },
+  {
+   "@id": "urn:ujg:pack-me-up:app-landing",
+   "@type": "State",
+   "label": "Start page: “Packing lists that learn how you travel”, how it works, “Own Your Data”; works without an account"
+  },
+  {
+   "@id": "urn:ujg:pack-me-up:app-in",
+   "@type": "State",
+   "label": "Signed in: the account menu shows the name from the WebID profile"
+  },
+  {
+   "@id": "urn:ujg:pack-me-up:app-menu",
+   "@type": "State",
+   "label": "Account menu: “Signed in as” with the WebID, “Backups”, “Settings”, “Logout”"
+  },
+  {
+   "@id": "urn:ujg:pack-me-up:app-expired",
+   "@type": "State",
+   "label": "“Your identity provider ended this session — it may have restarted or your access may have been revoked there. Your data is saved locally.” The page itself says “No packing lists found.”",
+   "tags": [
+    "error"
+   ]
+  },
+  {
+   "@id": "urn:ujg:pack-me-up:app-loggedout",
+   "@type": "State",
+   "label": "Signed out: the lists made as a guest on this device are shown again"
+  },
+  {
+   "@id": "urn:ujg:pack-me-up:app-cannotopen",
+   "@type": "State",
+   "label": "“Sorry, we can't open that”: the file is neither a packing list nor a question set",
+   "tags": [
+    "error"
+   ]
+  },
+  {
+   "@id": "urn:ujg:pack-me-up:app-wizard-flow",
+   "@type": "CompositeState",
+   "label": "Set up questions with the wizard",
+   "subjourneyRefs": [
+    "urn:ujg:pack-me-up:wizard-journey"
+   ]
+  },
+  {
+   "@id": "urn:ujg:pack-me-up:app-questions-flow",
+   "@type": "CompositeState",
+   "label": "My Questions & Items",
+   "subjourneyRefs": [
+    "urn:ujg:pack-me-up:questions-journey"
+   ]
+  },
+  {
+   "@id": "urn:ujg:pack-me-up:app-lists-flow",
+   "@type": "CompositeState",
+   "label": "Packing lists",
+   "subjourneyRefs": [
+    "urn:ujg:pack-me-up:lists-journey"
+   ]
+  },
+  {
+   "@id": "urn:ujg:pack-me-up:app-signin-flow",
+   "@type": "CompositeState",
+   "label": "Sync & Share: sign in with a pod",
+   "subjourneyRefs": [
+    "urn:ujg:pack-me-up:signin-journey"
+   ]
+  },
+  {
+   "@id": "urn:ujg:pack-me-up:app-sharing-flow",
+   "@type": "CompositeState",
+   "label": "Sharing page",
+   "subjourneyRefs": [
+    "urn:ujg:pack-me-up:sharing-journey"
+   ]
+  },
+  {
+   "@id": "urn:ujg:pack-me-up:app-backups-flow",
+   "@type": "CompositeState",
+   "label": "Backups",
+   "subjourneyRefs": [
+    "urn:ujg:pack-me-up:backups-journey"
+   ]
+  },
+  {
+   "@id": "urn:ujg:pack-me-up:app-data-flow",
+   "@type": "CompositeState",
+   "label": "Delete my data",
+   "subjourneyRefs": [
+    "urn:ujg:pack-me-up:data-journey"
+   ]
+  },
+  {
+   "@id": "urn:ujg:pack-me-up:app-settings-flow",
+   "@type": "CompositeState",
+   "label": "Settings",
+   "subjourneyRefs": [
+    "urn:ujg:pack-me-up:settings-journey"
+   ]
+  },
+  {
+   "@id": "urn:ujg:pack-me-up:app-t1",
+   "@type": "Transition",
+   "label": "“Get Started with the Wizard”",
+   "from": "urn:ujg:pack-me-up:app-landing",
+   "to": "urn:ujg:pack-me-up:app-wizard-flow",
+   "tags": [
+    "primary"
+   ]
+  },
+  {
+   "@id": "urn:ujg:pack-me-up:app-t2",
+   "@type": "Transition",
+   "label": "“Lists”, or “View Packing Lists” once questions exist",
+   "from": "urn:ujg:pack-me-up:app-landing",
+   "to": "urn:ujg:pack-me-up:app-lists-flow"
+  },
+  {
+   "@id": "urn:ujg:pack-me-up:app-t3",
+   "@type": "Transition",
+   "label": "“Sync & Share”",
+   "from": "urn:ujg:pack-me-up:app-landing",
+   "to": "urn:ujg:pack-me-up:app-signin-flow"
+  },
+  {
+   "@id": "urn:ujg:pack-me-up:app-t4",
+   "@type": "Transition",
+   "label": "Questions generated: go on to the first list",
+   "from": "urn:ujg:pack-me-up:app-wizard-flow",
+   "to": "urn:ujg:pack-me-up:app-lists-flow",
+   "tags": [
+    "outcome"
+   ]
+  },
+  {
+   "@id": "urn:ujg:pack-me-up:app-t5",
+   "@type": "Transition",
+   "label": "Questions generated: refine them first",
+   "from": "urn:ujg:pack-me-up:app-wizard-flow",
+   "to": "urn:ujg:pack-me-up:app-questions-flow"
+  },
+  {
+   "@id": "urn:ujg:pack-me-up:app-t6",
+   "@type": "Transition",
+   "label": "“Lists”",
+   "from": "urn:ujg:pack-me-up:app-questions-flow",
+   "to": "urn:ujg:pack-me-up:app-lists-flow"
+  },
+  {
+   "@id": "urn:ujg:pack-me-up:app-t7",
+   "@type": "Transition",
+   "label": "“Start the setup wizard” or “Redo the setup wizard”",
+   "from": "urn:ujg:pack-me-up:app-questions-flow",
+   "to": "urn:ujg:pack-me-up:app-wizard-flow"
+  },
+  {
+   "@id": "urn:ujg:pack-me-up:app-t8",
+   "@type": "Transition",
+   "label": "“My Questions & Items”",
+   "from": "urn:ujg:pack-me-up:app-lists-flow",
+   "to": "urn:ujg:pack-me-up:app-questions-flow"
+  },
+  {
+   "@id": "urn:ujg:pack-me-up:app-t9",
+   "@type": "Transition",
+   "label": "No questions yet: “Use the Wizard”",
+   "from": "urn:ujg:pack-me-up:app-lists-flow",
+   "to": "urn:ujg:pack-me-up:app-wizard-flow"
+  },
+  {
+   "@id": "urn:ujg:pack-me-up:app-t10",
+   "@type": "Transition",
+   "label": "“Sync across devices”: “Sign in”",
+   "from": "urn:ujg:pack-me-up:app-lists-flow",
+   "to": "urn:ujg:pack-me-up:app-signin-flow"
+  },
+  {
+   "@id": "urn:ujg:pack-me-up:app-t11",
+   "@type": "Transition",
+   "label": "Signed in",
+   "from": "urn:ujg:pack-me-up:app-signin-flow",
+   "to": "urn:ujg:pack-me-up:app-in",
+   "tags": [
+    "outcome"
+   ]
+  },
+  {
+   "@id": "urn:ujg:pack-me-up:app-t12",
+   "@type": "Transition",
+   "label": "Dialog closed: go on without a pod",
+   "from": "urn:ujg:pack-me-up:app-signin-flow",
+   "to": "urn:ujg:pack-me-up:app-landing",
+   "tags": [
+    "cancel"
+   ]
+  },
+  {
+   "@id": "urn:ujg:pack-me-up:app-t13",
+   "@type": "Transition",
+   "label": "“Lists”",
+   "from": "urn:ujg:pack-me-up:app-in",
+   "to": "urn:ujg:pack-me-up:app-lists-flow",
+   "tags": [
+    "primary"
+   ]
+  },
+  {
+   "@id": "urn:ujg:pack-me-up:app-t14",
+   "@type": "Transition",
+   "label": "“My Questions & Items”",
+   "from": "urn:ujg:pack-me-up:app-in",
+   "to": "urn:ujg:pack-me-up:app-questions-flow"
+  },
+  {
+   "@id": "urn:ujg:pack-me-up:app-t15",
+   "@type": "Transition",
+   "label": "“Sharing”",
+   "from": "urn:ujg:pack-me-up:app-in",
+   "to": "urn:ujg:pack-me-up:app-sharing-flow"
+  },
+  {
+   "@id": "urn:ujg:pack-me-up:app-t16",
+   "@type": "Transition",
+   "label": "“Delete my data” in the footer",
+   "from": "urn:ujg:pack-me-up:app-in",
+   "to": "urn:ujg:pack-me-up:app-data-flow"
+  },
+  {
+   "@id": "urn:ujg:pack-me-up:app-t17",
+   "@type": "Transition",
+   "label": "Click the name at the top right",
+   "from": "urn:ujg:pack-me-up:app-in",
+   "to": "urn:ujg:pack-me-up:app-menu"
+  },
+  {
+   "@id": "urn:ujg:pack-me-up:app-t18",
+   "@type": "Transition",
+   "label": "“Backups”",
+   "from": "urn:ujg:pack-me-up:app-menu",
+   "to": "urn:ujg:pack-me-up:app-backups-flow"
+  },
+  {
+   "@id": "urn:ujg:pack-me-up:app-t19",
+   "@type": "Transition",
+   "label": "“Settings”",
+   "from": "urn:ujg:pack-me-up:app-menu",
+   "to": "urn:ujg:pack-me-up:app-settings-flow"
+  },
+  {
+   "@id": "urn:ujg:pack-me-up:app-t20",
+   "@type": "Transition",
+   "label": "“Logout”",
+   "from": "urn:ujg:pack-me-up:app-menu",
+   "to": "urn:ujg:pack-me-up:app-loggedout"
+  },
+  {
+   "@id": "urn:ujg:pack-me-up:app-t21",
+   "@type": "Transition",
+   "label": "Go on as a guest",
+   "from": "urn:ujg:pack-me-up:app-loggedout",
+   "to": "urn:ujg:pack-me-up:app-lists-flow"
+  },
+  {
+   "@id": "urn:ujg:pack-me-up:app-t22",
+   "@type": "Transition",
+   "label": "The provider no longer renews the login",
+   "from": "urn:ujg:pack-me-up:app-in",
+   "to": "urn:ujg:pack-me-up:app-expired",
+   "tags": [
+    "error"
+   ]
+  },
+  {
+   "@id": "urn:ujg:pack-me-up:app-t23",
+   "@type": "Transition",
+   "label": "“Log in again”",
+   "from": "urn:ujg:pack-me-up:app-expired",
+   "to": "urn:ujg:pack-me-up:app-signin-flow",
+   "tags": [
+    "primary"
+   ]
+  },
+  {
+   "@id": "urn:ujg:pack-me-up:app-t24",
+   "@type": "Transition",
+   "label": "Another app opens Pack Me Up with a file it can't read",
+   "from": "urn:ujg:pack-me-up:app-in",
+   "to": "urn:ujg:pack-me-up:app-cannotopen",
+   "tags": [
+    "error"
+   ]
+  },
+  {
+   "@id": "urn:ujg:pack-me-up:app-t25",
+   "@type": "Transition",
+   "label": "“Go to your packing lists”",
+   "from": "urn:ujg:pack-me-up:app-cannotopen",
+   "to": "urn:ujg:pack-me-up:app-lists-flow",
+   "tags": [
+    "back"
+   ]
+  },
+  {
+   "@id": "urn:ujg:pack-me-up:app-t26",
+   "@type": "Transition",
+   "label": "Another menu item (signed in)",
+   "from": "urn:ujg:pack-me-up:app-settings-flow",
+   "to": "urn:ujg:pack-me-up:app-in",
+   "tags": [
+    "back"
+   ]
+  },
+  {
+   "@id": "urn:ujg:pack-me-up:app-t27",
+   "@type": "Transition",
+   "label": "Another menu item",
+   "from": "urn:ujg:pack-me-up:app-backups-flow",
+   "to": "urn:ujg:pack-me-up:app-in",
+   "tags": [
+    "back"
+   ]
+  },
+  {
+   "@id": "urn:ujg:pack-me-up:app-t28",
+   "@type": "Transition",
+   "label": "Another menu item (signed in)",
+   "from": "urn:ujg:pack-me-up:app-data-flow",
+   "to": "urn:ujg:pack-me-up:app-in",
+   "tags": [
+    "back"
+   ]
+  },
+  {
+   "@id": "urn:ujg:pack-me-up:app-t29",
+   "@type": "Transition",
+   "label": "Another menu item (signed in)",
+   "from": "urn:ujg:pack-me-up:app-sharing-flow",
+   "to": "urn:ujg:pack-me-up:app-in",
+   "tags": [
+    "back"
+   ]
+  },
+  {
+   "@id": "urn:ujg:pack-me-up:app-t30",
+   "@type": "Transition",
+   "label": "Signed out: “Sign in to share your setup”",
+   "from": "urn:ujg:pack-me-up:app-sharing-flow",
+   "to": "urn:ujg:pack-me-up:app-signin-flow"
+  },
+  {
+   "@id": "urn:ujg:pack-me-up:app-closed-exit",
+   "@type": "JourneyExit",
+   "label": "Browser tab closed"
+  },
+  {
+   "@id": "urn:ujg:pack-me-up:app-t31",
+   "@type": "Transition",
+   "label": "Done packing",
+   "from": "urn:ujg:pack-me-up:app-lists-flow",
+   "to": "urn:ujg:pack-me-up:app-closed-exit"
+  },
+  {
+   "@id": "urn:ujg:pack-me-up:app-journey",
+   "@type": "Journey",
+   "label": "Pack Me Up (start and overview)",
+   "defaultEntryRef": "urn:ujg:pack-me-up:app-open-entry",
+   "entryRefs": [
+    "urn:ujg:pack-me-up:app-open-entry"
+   ],
+   "stateRefs": [
+    "urn:ujg:pack-me-up:app-landing",
+    "urn:ujg:pack-me-up:app-in",
+    "urn:ujg:pack-me-up:app-menu",
+    "urn:ujg:pack-me-up:app-expired",
+    "urn:ujg:pack-me-up:app-loggedout",
+    "urn:ujg:pack-me-up:app-cannotopen",
+    "urn:ujg:pack-me-up:app-wizard-flow",
+    "urn:ujg:pack-me-up:app-questions-flow",
+    "urn:ujg:pack-me-up:app-lists-flow",
+    "urn:ujg:pack-me-up:app-signin-flow",
+    "urn:ujg:pack-me-up:app-sharing-flow",
+    "urn:ujg:pack-me-up:app-backups-flow",
+    "urn:ujg:pack-me-up:app-data-flow",
+    "urn:ujg:pack-me-up:app-settings-flow"
+   ],
+   "transitionRefs": [
+    "urn:ujg:pack-me-up:app-t1",
+    "urn:ujg:pack-me-up:app-t2",
+    "urn:ujg:pack-me-up:app-t3",
+    "urn:ujg:pack-me-up:app-t4",
+    "urn:ujg:pack-me-up:app-t5",
+    "urn:ujg:pack-me-up:app-t6",
+    "urn:ujg:pack-me-up:app-t7",
+    "urn:ujg:pack-me-up:app-t8",
+    "urn:ujg:pack-me-up:app-t9",
+    "urn:ujg:pack-me-up:app-t10",
+    "urn:ujg:pack-me-up:app-t11",
+    "urn:ujg:pack-me-up:app-t12",
+    "urn:ujg:pack-me-up:app-t13",
+    "urn:ujg:pack-me-up:app-t14",
+    "urn:ujg:pack-me-up:app-t15",
+    "urn:ujg:pack-me-up:app-t16",
+    "urn:ujg:pack-me-up:app-t17",
+    "urn:ujg:pack-me-up:app-t18",
+    "urn:ujg:pack-me-up:app-t19",
+    "urn:ujg:pack-me-up:app-t20",
+    "urn:ujg:pack-me-up:app-t21",
+    "urn:ujg:pack-me-up:app-t22",
+    "urn:ujg:pack-me-up:app-t23",
+    "urn:ujg:pack-me-up:app-t24",
+    "urn:ujg:pack-me-up:app-t25",
+    "urn:ujg:pack-me-up:app-t26",
+    "urn:ujg:pack-me-up:app-t27",
+    "urn:ujg:pack-me-up:app-t28",
+    "urn:ujg:pack-me-up:app-t29",
+    "urn:ujg:pack-me-up:app-t30",
+    "urn:ujg:pack-me-up:app-t31"
+   ],
+   "exitRefs": [
+    "urn:ujg:pack-me-up:app-closed-exit"
+   ]
+  },
+  {
+   "@id": "urn:ujg:pack-me-up:wizard-start-entry",
+   "@type": "JourneyEntry",
+   "label": "Start the wizard",
+   "stateRef": "urn:ujg:pack-me-up:wizard-form"
+  },
+  {
+   "@id": "urn:ujg:pack-me-up:wizard-form",
+   "@type": "State",
+   "label": "“Create Your Packing Questions”: “Who's Packing?” with name, birthday, age range and gender for people, species for pets"
+  },
+  {
+   "@id": "urn:ujg:pack-me-up:wizard-invalid",
+   "@type": "State",
+   "label": "Age range or gender is missing: the form stays and jumps to the empty field",
+   "tags": [
+    "error"
+   ]
+  },
+  {
+   "@id": "urn:ujg:pack-me-up:wizard-override",
+   "@type": "State",
+   "label": "“Existing Data Found”: “Generating a new set will override your current questions.”"
+  },
+  {
+   "@id": "urn:ujg:pack-me-up:wizard-done",
+   "@type": "State",
+   "label": "“Questions Generated Successfully!” with the number of questions and items"
+  },
+  {
+   "@id": "urn:ujg:pack-me-up:wizard-list-exit",
+   "@type": "JourneyExit",
+   "label": "On to the first packing list"
+  },
+  {
+   "@id": "urn:ujg:pack-me-up:wizard-refine-exit",
+   "@type": "JourneyExit",
+   "label": "On to the questions"
+  },
+  {
+   "@id": "urn:ujg:pack-me-up:wizard-t1",
+   "@type": "Transition",
+   "label": "“Generate My Packing Questions” with an empty choice",
+   "from": "urn:ujg:pack-me-up:wizard-form",
+   "to": "urn:ujg:pack-me-up:wizard-invalid",
+   "tags": [
+    "error"
+   ]
+  },
+  {
+   "@id": "urn:ujg:pack-me-up:wizard-t2",
+   "@type": "Transition",
+   "label": "Choose the missing value",
+   "from": "urn:ujg:pack-me-up:wizard-invalid",
+   "to": "urn:ujg:pack-me-up:wizard-form"
+  },
+  {
+   "@id": "urn:ujg:pack-me-up:wizard-t3",
+   "@type": "Transition",
+   "label": "“Generate My Packing Questions”",
+   "from": "urn:ujg:pack-me-up:wizard-form",
+   "to": "urn:ujg:pack-me-up:wizard-done",
+   "tags": [
+    "primary",
+    "pod-write"
+   ]
+  },
+  {
+   "@id": "urn:ujg:pack-me-up:wizard-t4",
+   "@type": "Transition",
+   "label": "“Generate My Packing Questions” although questions exist",
+   "from": "urn:ujg:pack-me-up:wizard-form",
+   "to": "urn:ujg:pack-me-up:wizard-override"
+  },
+  {
+   "@id": "urn:ujg:pack-me-up:wizard-t5",
+   "@type": "Transition",
+   "label": "“Yes, Override”",
+   "from": "urn:ujg:pack-me-up:wizard-override",
+   "to": "urn:ujg:pack-me-up:wizard-done",
+   "tags": [
+    "delete",
+    "pod-write"
+   ]
+  },
+  {
+   "@id": "urn:ujg:pack-me-up:wizard-t6",
+   "@type": "Transition",
+   "label": "“Cancel”",
+   "from": "urn:ujg:pack-me-up:wizard-override",
+   "to": "urn:ujg:pack-me-up:wizard-form",
+   "tags": [
+    "cancel"
+   ]
+  },
+  {
+   "@id": "urn:ujg:pack-me-up:wizard-t7",
+   "@type": "Transition",
+   "label": "“Create My First Packing List”",
+   "from": "urn:ujg:pack-me-up:wizard-done",
+   "to": "urn:ujg:pack-me-up:wizard-list-exit",
+   "tags": [
+    "primary",
+    "outcome"
+   ]
+  },
+  {
+   "@id": "urn:ujg:pack-me-up:wizard-t8",
+   "@type": "Transition",
+   "label": "“Refine My Packing List Questions”",
+   "from": "urn:ujg:pack-me-up:wizard-done",
+   "to": "urn:ujg:pack-me-up:wizard-refine-exit"
+  },
+  {
+   "@id": "urn:ujg:pack-me-up:wizard-journey",
+   "@type": "Journey",
+   "label": "Set up questions with the wizard",
+   "defaultEntryRef": "urn:ujg:pack-me-up:wizard-start-entry",
+   "entryRefs": [
+    "urn:ujg:pack-me-up:wizard-start-entry"
+   ],
+   "stateRefs": [
+    "urn:ujg:pack-me-up:wizard-form",
+    "urn:ujg:pack-me-up:wizard-invalid",
+    "urn:ujg:pack-me-up:wizard-override",
+    "urn:ujg:pack-me-up:wizard-done"
+   ],
+   "transitionRefs": [
+    "urn:ujg:pack-me-up:wizard-t1",
+    "urn:ujg:pack-me-up:wizard-t2",
+    "urn:ujg:pack-me-up:wizard-t3",
+    "urn:ujg:pack-me-up:wizard-t4",
+    "urn:ujg:pack-me-up:wizard-t5",
+    "urn:ujg:pack-me-up:wizard-t6",
+    "urn:ujg:pack-me-up:wizard-t7",
+    "urn:ujg:pack-me-up:wizard-t8"
+   ],
+   "exitRefs": [
+    "urn:ujg:pack-me-up:wizard-list-exit",
+    "urn:ujg:pack-me-up:wizard-refine-exit"
+   ]
+  },
+  {
+   "@id": "urn:ujg:pack-me-up:questions-open-entry",
+   "@type": "JourneyEntry",
+   "label": "“My Questions & Items”",
+   "stateRef": "urn:ujg:pack-me-up:questions-page"
+  },
+  {
+   "@id": "urn:ujg:pack-me-up:questions-empty",
+   "@type": "State",
+   "label": "“Nothing here yet — let's fix that” with “Start the setup wizard”"
+  },
+  {
+   "@id": "urn:ujg:pack-me-up:questions-page",
+   "@type": "State",
+   "label": "People, item search, order of the list sections, “Always Needed Items” and every question with its options and items"
+  },
+  {
+   "@id": "urn:ujg:pack-me-up:questions-people",
+   "@type": "State",
+   "label": "“Edit People”: names, birthdays, age groups, “+ Add Person”"
+  },
+  {
+   "@id": "urn:ujg:pack-me-up:questions-question",
+   "@type": "State",
+   "label": "“Add Question”: question text, “Single choice” or “Multiple choice”"
+  },
+  {
+   "@id": "urn:ujg:pack-me-up:questions-wizard-exit",
+   "@type": "JourneyExit",
+   "label": "To the setup wizard"
+  },
+  {
+   "@id": "urn:ujg:pack-me-up:questions-left-exit",
+   "@type": "JourneyExit",
+   "label": "Another page"
+  },
+  {
+   "@id": "urn:ujg:pack-me-up:questions-t1",
+   "@type": "Transition",
+   "label": "No questions on this device or in the pod",
+   "from": "urn:ujg:pack-me-up:questions-page",
+   "to": "urn:ujg:pack-me-up:questions-empty"
+  },
+  {
+   "@id": "urn:ujg:pack-me-up:questions-t2",
+   "@type": "Transition",
+   "label": "“Start the setup wizard”",
+   "from": "urn:ujg:pack-me-up:questions-empty",
+   "to": "urn:ujg:pack-me-up:questions-wizard-exit",
+   "tags": [
+    "primary"
+   ]
+  },
+  {
+   "@id": "urn:ujg:pack-me-up:questions-t3",
+   "@type": "Transition",
+   "label": "Pencil beside the people",
+   "from": "urn:ujg:pack-me-up:questions-page",
+   "to": "urn:ujg:pack-me-up:questions-people"
+  },
+  {
+   "@id": "urn:ujg:pack-me-up:questions-t4",
+   "@type": "Transition",
+   "label": "“Save”",
+   "from": "urn:ujg:pack-me-up:questions-people",
+   "to": "urn:ujg:pack-me-up:questions-page",
+   "tags": [
+    "pod-write"
+   ]
+  },
+  {
+   "@id": "urn:ujg:pack-me-up:questions-t5",
+   "@type": "Transition",
+   "label": "“+ Add Question”",
+   "from": "urn:ujg:pack-me-up:questions-page",
+   "to": "urn:ujg:pack-me-up:questions-question"
+  },
+  {
+   "@id": "urn:ujg:pack-me-up:questions-t6",
+   "@type": "Transition",
+   "label": "“Add question”",
+   "from": "urn:ujg:pack-me-up:questions-question",
+   "to": "urn:ujg:pack-me-up:questions-page",
+   "tags": [
+    "primary",
+    "pod-write"
+   ]
+  },
+  {
+   "@id": "urn:ujg:pack-me-up:questions-t7",
+   "@type": "Transition",
+   "label": "Rename, move or delete a question, an option or an item",
+   "from": "urn:ujg:pack-me-up:questions-page",
+   "to": "urn:ujg:pack-me-up:questions-page",
+   "tags": [
+    "pod-write"
+   ]
+  },
+  {
+   "@id": "urn:ujg:pack-me-up:questions-t8",
+   "@type": "Transition",
+   "label": "“Redo the setup wizard”",
+   "from": "urn:ujg:pack-me-up:questions-page",
+   "to": "urn:ujg:pack-me-up:questions-wizard-exit"
+  },
+  {
+   "@id": "urn:ujg:pack-me-up:questions-t9",
+   "@type": "Transition",
+   "label": "Another menu item",
+   "from": "urn:ujg:pack-me-up:questions-page",
+   "to": "urn:ujg:pack-me-up:questions-left-exit",
+   "tags": [
+    "back"
+   ]
+  },
+  {
+   "@id": "urn:ujg:pack-me-up:questions-journey",
+   "@type": "Journey",
+   "label": "My Questions & Items",
+   "defaultEntryRef": "urn:ujg:pack-me-up:questions-open-entry",
+   "entryRefs": [
+    "urn:ujg:pack-me-up:questions-open-entry"
+   ],
+   "stateRefs": [
+    "urn:ujg:pack-me-up:questions-empty",
+    "urn:ujg:pack-me-up:questions-page",
+    "urn:ujg:pack-me-up:questions-people",
+    "urn:ujg:pack-me-up:questions-question"
+   ],
+   "transitionRefs": [
+    "urn:ujg:pack-me-up:questions-t1",
+    "urn:ujg:pack-me-up:questions-t2",
+    "urn:ujg:pack-me-up:questions-t3",
+    "urn:ujg:pack-me-up:questions-t4",
+    "urn:ujg:pack-me-up:questions-t5",
+    "urn:ujg:pack-me-up:questions-t6",
+    "urn:ujg:pack-me-up:questions-t7",
+    "urn:ujg:pack-me-up:questions-t8",
+    "urn:ujg:pack-me-up:questions-t9"
+   ],
+   "exitRefs": [
+    "urn:ujg:pack-me-up:questions-wizard-exit",
+    "urn:ujg:pack-me-up:questions-left-exit"
+   ]
+  },
+  {
+   "@id": "urn:ujg:pack-me-up:lists-open-entry",
+   "@type": "JourneyEntry",
+   "label": "“Lists”",
+   "stateRef": "urn:ujg:pack-me-up:lists-page"
+  },
+  {
+   "@id": "urn:ujg:pack-me-up:lists-empty",
+   "@type": "State",
+   "label": "“No packing lists found. Create your first packing list to get started!”"
+  },
+  {
+   "@id": "urn:ujg:pack-me-up:lists-page",
+   "@type": "State",
+   "label": "Signed in: own lists and opened shared lists, each with its progress"
+  },
+  {
+   "@id": "urn:ujg:pack-me-up:lists-guest",
+   "@type": "State",
+   "label": "As a guest: the lists on this device and “Sync across devices — sign in to pick these lists up on your phone or laptop, and keep them safe if you clear your browser.”"
+  },
+  {
+   "@id": "urn:ujg:pack-me-up:lists-offline",
+   "@type": "State",
+   "label": "“You're offline. Your lists are on this device and stay editable — anything you change will sync once you're back.”"
+  },
+  {
+   "@id": "urn:ujg:pack-me-up:lists-offlinelist",
+   "@type": "State",
+   "label": "A list made while offline; it reached the pod about 15 seconds after the connection came back"
+  },
+  {
+   "@id": "urn:ujg:pack-me-up:lists-menu",
+   "@type": "State",
+   "label": "Menu of a list: “Rename”, “Duplicate”, “Delete”"
+  },
+  {
+   "@id": "urn:ujg:pack-me-up:lists-rename",
+   "@type": "State",
+   "label": "“Rename List”"
+  },
+  {
+   "@id": "urn:ujg:pack-me-up:lists-delete",
+   "@type": "State",
+   "label": "“Delete List”: “This cannot be undone.”"
+  },
+  {
+   "@id": "urn:ujg:pack-me-up:lists-create-flow",
+   "@type": "CompositeState",
+   "label": "Create a packing list",
+   "subjourneyRefs": [
+    "urn:ujg:pack-me-up:create-journey"
+   ]
+  },
+  {
+   "@id": "urn:ujg:pack-me-up:lists-list-flow",
+   "@type": "CompositeState",
+   "label": "Pack with a list",
+   "subjourneyRefs": [
+    "urn:ujg:pack-me-up:list-journey"
+   ]
+  },
+  {
+   "@id": "urn:ujg:pack-me-up:lists-signin-exit",
+   "@type": "JourneyExit",
+   "label": "To sign in"
+  },
+  {
+   "@id": "urn:ujg:pack-me-up:lists-left-exit",
+   "@type": "JourneyExit",
+   "label": "Another page"
+  },
+  {
+   "@id": "urn:ujg:pack-me-up:lists-t1",
+   "@type": "Transition",
+   "label": "There are no lists yet",
+   "from": "urn:ujg:pack-me-up:lists-page",
+   "to": "urn:ujg:pack-me-up:lists-empty"
+  },
+  {
+   "@id": "urn:ujg:pack-me-up:lists-t2",
+   "@type": "Transition",
+   "label": "“New List”",
+   "from": "urn:ujg:pack-me-up:lists-empty",
+   "to": "urn:ujg:pack-me-up:lists-create-flow",
+   "tags": [
+    "primary"
+   ]
+  },
+  {
+   "@id": "urn:ujg:pack-me-up:lists-t3",
+   "@type": "Transition",
+   "label": "Not signed in",
+   "from": "urn:ujg:pack-me-up:lists-page",
+   "to": "urn:ujg:pack-me-up:lists-guest"
+  },
+  {
+   "@id": "urn:ujg:pack-me-up:lists-t4",
+   "@type": "Transition",
+   "label": "Click a list",
+   "from": "urn:ujg:pack-me-up:lists-guest",
+   "to": "urn:ujg:pack-me-up:lists-list-flow"
+  },
+  {
+   "@id": "urn:ujg:pack-me-up:lists-t5",
+   "@type": "Transition",
+   "label": "“Sign in”",
+   "from": "urn:ujg:pack-me-up:lists-guest",
+   "to": "urn:ujg:pack-me-up:lists-signin-exit"
+  },
+  {
+   "@id": "urn:ujg:pack-me-up:lists-t6",
+   "@type": "Transition",
+   "label": "“New List”",
+   "from": "urn:ujg:pack-me-up:lists-page",
+   "to": "urn:ujg:pack-me-up:lists-create-flow"
+  },
+  {
+   "@id": "urn:ujg:pack-me-up:lists-t7",
+   "@type": "Transition",
+   "label": "Click a list",
+   "from": "urn:ujg:pack-me-up:lists-page",
+   "to": "urn:ujg:pack-me-up:lists-list-flow",
+   "tags": [
+    "primary"
+   ]
+  },
+  {
+   "@id": "urn:ujg:pack-me-up:lists-t8",
+   "@type": "Transition",
+   "label": "List created",
+   "from": "urn:ujg:pack-me-up:lists-create-flow",
+   "to": "urn:ujg:pack-me-up:lists-list-flow",
+   "tags": [
+    "outcome"
+   ]
+  },
+  {
+   "@id": "urn:ujg:pack-me-up:lists-t9",
+   "@type": "Transition",
+   "label": "Set up questions first",
+   "from": "urn:ujg:pack-me-up:lists-create-flow",
+   "to": "urn:ujg:pack-me-up:lists-left-exit"
+  },
+  {
+   "@id": "urn:ujg:pack-me-up:lists-t10",
+   "@type": "Transition",
+   "label": "Arrow beside the name",
+   "from": "urn:ujg:pack-me-up:lists-list-flow",
+   "to": "urn:ujg:pack-me-up:lists-page",
+   "tags": [
+    "back"
+   ]
+  },
+  {
+   "@id": "urn:ujg:pack-me-up:lists-t11",
+   "@type": "Transition",
+   "label": "The connection is lost",
+   "from": "urn:ujg:pack-me-up:lists-page",
+   "to": "urn:ujg:pack-me-up:lists-offline"
+  },
+  {
+   "@id": "urn:ujg:pack-me-up:lists-t12",
+   "@type": "Transition",
+   "label": "“New List” works offline too",
+   "from": "urn:ujg:pack-me-up:lists-offline",
+   "to": "urn:ujg:pack-me-up:lists-offlinelist"
+  },
+  {
+   "@id": "urn:ujg:pack-me-up:lists-t13",
+   "@type": "Transition",
+   "label": "Back online: the list is sent to the pod",
+   "from": "urn:ujg:pack-me-up:lists-offlinelist",
+   "to": "urn:ujg:pack-me-up:lists-page",
+   "tags": [
+    "pod-write"
+   ]
+  },
+  {
+   "@id": "urn:ujg:pack-me-up:lists-t14",
+   "@type": "Transition",
+   "label": "⋮ on a list",
+   "from": "urn:ujg:pack-me-up:lists-page",
+   "to": "urn:ujg:pack-me-up:lists-menu"
+  },
+  {
+   "@id": "urn:ujg:pack-me-up:lists-t15",
+   "@type": "Transition",
+   "label": "“Duplicate”",
+   "from": "urn:ujg:pack-me-up:lists-menu",
+   "to": "urn:ujg:pack-me-up:lists-page",
+   "tags": [
+    "pod-write"
+   ]
+  },
+  {
+   "@id": "urn:ujg:pack-me-up:lists-t16",
+   "@type": "Transition",
+   "label": "“Rename”",
+   "from": "urn:ujg:pack-me-up:lists-menu",
+   "to": "urn:ujg:pack-me-up:lists-rename"
+  },
+  {
+   "@id": "urn:ujg:pack-me-up:lists-t17",
+   "@type": "Transition",
+   "label": "“Save”",
+   "from": "urn:ujg:pack-me-up:lists-rename",
+   "to": "urn:ujg:pack-me-up:lists-page",
+   "tags": [
+    "pod-write"
+   ]
+  },
+  {
+   "@id": "urn:ujg:pack-me-up:lists-t18",
+   "@type": "Transition",
+   "label": "“Delete”",
+   "from": "urn:ujg:pack-me-up:lists-menu",
+   "to": "urn:ujg:pack-me-up:lists-delete"
+  },
+  {
+   "@id": "urn:ujg:pack-me-up:lists-t19",
+   "@type": "Transition",
+   "label": "“Delete”: the file is removed from the pod",
+   "from": "urn:ujg:pack-me-up:lists-delete",
+   "to": "urn:ujg:pack-me-up:lists-page",
+   "tags": [
+    "delete",
+    "pod-write"
+   ]
+  },
+  {
+   "@id": "urn:ujg:pack-me-up:lists-t20",
+   "@type": "Transition",
+   "label": "Another menu item",
+   "from": "urn:ujg:pack-me-up:lists-page",
+   "to": "urn:ujg:pack-me-up:lists-left-exit",
+   "tags": [
+    "back"
+   ]
+  },
+  {
+   "@id": "urn:ujg:pack-me-up:lists-journey",
+   "@type": "Journey",
+   "label": "Packing lists",
+   "defaultEntryRef": "urn:ujg:pack-me-up:lists-open-entry",
+   "entryRefs": [
+    "urn:ujg:pack-me-up:lists-open-entry"
+   ],
+   "stateRefs": [
+    "urn:ujg:pack-me-up:lists-empty",
+    "urn:ujg:pack-me-up:lists-page",
+    "urn:ujg:pack-me-up:lists-guest",
+    "urn:ujg:pack-me-up:lists-offline",
+    "urn:ujg:pack-me-up:lists-offlinelist",
+    "urn:ujg:pack-me-up:lists-menu",
+    "urn:ujg:pack-me-up:lists-rename",
+    "urn:ujg:pack-me-up:lists-delete",
+    "urn:ujg:pack-me-up:lists-create-flow",
+    "urn:ujg:pack-me-up:lists-list-flow"
+   ],
+   "transitionRefs": [
+    "urn:ujg:pack-me-up:lists-t1",
+    "urn:ujg:pack-me-up:lists-t2",
+    "urn:ujg:pack-me-up:lists-t3",
+    "urn:ujg:pack-me-up:lists-t4",
+    "urn:ujg:pack-me-up:lists-t5",
+    "urn:ujg:pack-me-up:lists-t6",
+    "urn:ujg:pack-me-up:lists-t7",
+    "urn:ujg:pack-me-up:lists-t8",
+    "urn:ujg:pack-me-up:lists-t9",
+    "urn:ujg:pack-me-up:lists-t10",
+    "urn:ujg:pack-me-up:lists-t11",
+    "urn:ujg:pack-me-up:lists-t12",
+    "urn:ujg:pack-me-up:lists-t13",
+    "urn:ujg:pack-me-up:lists-t14",
+    "urn:ujg:pack-me-up:lists-t15",
+    "urn:ujg:pack-me-up:lists-t16",
+    "urn:ujg:pack-me-up:lists-t17",
+    "urn:ujg:pack-me-up:lists-t18",
+    "urn:ujg:pack-me-up:lists-t19",
+    "urn:ujg:pack-me-up:lists-t20"
+   ],
+   "exitRefs": [
+    "urn:ujg:pack-me-up:lists-signin-exit",
+    "urn:ujg:pack-me-up:lists-left-exit"
+   ]
+  },
+  {
+   "@id": "urn:ujg:pack-me-up:create-new-entry",
+   "@type": "JourneyEntry",
+   "label": "“New List”",
+   "stateRef": "urn:ujg:pack-me-up:create-form"
+  },
+  {
+   "@id": "urn:ujg:pack-me-up:create-none",
+   "@type": "State",
+   "label": "“No Questions Found”: use the wizard, sync from another device or edit questions by hand"
+  },
+  {
+   "@id": "urn:ujg:pack-me-up:create-form",
+   "@type": "State",
+   "label": "“Create New Packing List”: name, nights, destination, dates, who is going, and the questions"
+  },
+  {
+   "@id": "urn:ujg:pack-me-up:create-created-exit",
+   "@type": "JourneyExit",
+   "label": "The new list is open"
+  },
+  {
+   "@id": "urn:ujg:pack-me-up:create-setup-exit",
+   "@type": "JourneyExit",
+   "label": "Set up questions first"
+  },
+  {
+   "@id": "urn:ujg:pack-me-up:create-t1",
+   "@type": "Transition",
+   "label": "There are no questions yet",
+   "from": "urn:ujg:pack-me-up:create-form",
+   "to": "urn:ujg:pack-me-up:create-none"
+  },
+  {
+   "@id": "urn:ujg:pack-me-up:create-t2",
+   "@type": "Transition",
+   "label": "“Use the Wizard”, “Sync & Share” or “Edit Questions”",
+   "from": "urn:ujg:pack-me-up:create-none",
+   "to": "urn:ujg:pack-me-up:create-setup-exit",
+   "tags": [
+    "primary"
+   ]
+  },
+  {
+   "@id": "urn:ujg:pack-me-up:create-t3",
+   "@type": "Transition",
+   "label": "Nobody chosen, or the end lies before the start: a message says so and the form stays",
+   "from": "urn:ujg:pack-me-up:create-form",
+   "to": "urn:ujg:pack-me-up:create-form",
+   "tags": [
+    "error"
+   ]
+  },
+  {
+   "@id": "urn:ujg:pack-me-up:create-t4",
+   "@type": "Transition",
+   "label": "“Create Packing List”",
+   "from": "urn:ujg:pack-me-up:create-form",
+   "to": "urn:ujg:pack-me-up:create-created-exit",
+   "tags": [
+    "primary",
+    "outcome",
+    "pod-write"
+   ]
+  },
+  {
+   "@id": "urn:ujg:pack-me-up:create-journey",
+   "@type": "Journey",
+   "label": "Create a packing list",
+   "defaultEntryRef": "urn:ujg:pack-me-up:create-new-entry",
+   "entryRefs": [
+    "urn:ujg:pack-me-up:create-new-entry"
+   ],
+   "stateRefs": [
+    "urn:ujg:pack-me-up:create-none",
+    "urn:ujg:pack-me-up:create-form"
+   ],
+   "transitionRefs": [
+    "urn:ujg:pack-me-up:create-t1",
+    "urn:ujg:pack-me-up:create-t2",
+    "urn:ujg:pack-me-up:create-t3",
+    "urn:ujg:pack-me-up:create-t4"
+   ],
+   "exitRefs": [
+    "urn:ujg:pack-me-up:create-created-exit",
+    "urn:ujg:pack-me-up:create-setup-exit"
+   ]
+  },
+  {
+   "@id": "urn:ujg:pack-me-up:list-open-entry",
+   "@type": "JourneyEntry",
+   "label": "Open a list",
+   "stateRef": "urn:ujg:pack-me-up:list-view"
+  },
+  {
+   "@id": "urn:ujg:pack-me-up:list-view",
+   "@type": "State",
+   "label": "The list with progress, people and sections; a long list starts folded"
+  },
+  {
+   "@id": "urn:ujg:pack-me-up:list-open",
+   "@type": "State",
+   "label": "Sections open: items with a box per person, “Add new item…”, “Check all”; packed items are hidden"
+  },
+  {
+   "@id": "urn:ujg:pack-me-up:list-menu",
+   "@type": "State",
+   "label": "Menu of the list: “Share”, “Update from questions”"
+  },
+  {
+   "@id": "urn:ujg:pack-me-up:list-savefailed",
+   "@type": "State",
+   "label": "“Failed to save to Pod: …” with the technical message; the change stays on this device",
+   "tags": [
+    "error"
+   ]
+  },
+  {
+   "@id": "urn:ujg:pack-me-up:list-share-flow",
+   "@type": "CompositeState",
+   "label": "Share a list",
+   "subjourneyRefs": [
+    "urn:ujg:pack-me-up:share-journey"
+   ]
+  },
+  {
+   "@id": "urn:ujg:pack-me-up:list-left-exit",
+   "@type": "JourneyExit",
+   "label": "Back to the lists"
+  },
+  {
+   "@id": "urn:ujg:pack-me-up:list-t1",
+   "@type": "Transition",
+   "label": "“Expand all”",
+   "from": "urn:ujg:pack-me-up:list-view",
+   "to": "urn:ujg:pack-me-up:list-open",
+   "tags": [
+    "primary"
+   ]
+  },
+  {
+   "@id": "urn:ujg:pack-me-up:list-t2",
+   "@type": "Transition",
+   "label": "Tick an item, “Check all” or add an item: “Saved”",
+   "from": "urn:ujg:pack-me-up:list-open",
+   "to": "urn:ujg:pack-me-up:list-open",
+   "tags": [
+    "outcome",
+    "pod-write"
+   ]
+  },
+  {
+   "@id": "urn:ujg:pack-me-up:list-t3",
+   "@type": "Transition",
+   "label": "The pod refuses the change",
+   "from": "urn:ujg:pack-me-up:list-open",
+   "to": "urn:ujg:pack-me-up:list-savefailed",
+   "tags": [
+    "error"
+   ]
+  },
+  {
+   "@id": "urn:ujg:pack-me-up:list-t4",
+   "@type": "Transition",
+   "label": "Close the message",
+   "from": "urn:ujg:pack-me-up:list-savefailed",
+   "to": "urn:ujg:pack-me-up:list-open"
+  },
+  {
+   "@id": "urn:ujg:pack-me-up:list-t5",
+   "@type": "Transition",
+   "label": "⋮",
+   "from": "urn:ujg:pack-me-up:list-open",
+   "to": "urn:ujg:pack-me-up:list-menu"
+  },
+  {
+   "@id": "urn:ujg:pack-me-up:list-t6",
+   "@type": "Transition",
+   "label": "“Update from questions”",
+   "from": "urn:ujg:pack-me-up:list-menu",
+   "to": "urn:ujg:pack-me-up:list-open",
+   "tags": [
+    "pod-write"
+   ]
+  },
+  {
+   "@id": "urn:ujg:pack-me-up:list-t7",
+   "@type": "Transition",
+   "label": "“Share”",
+   "from": "urn:ujg:pack-me-up:list-menu",
+   "to": "urn:ujg:pack-me-up:list-share-flow"
+  },
+  {
+   "@id": "urn:ujg:pack-me-up:list-t8",
+   "@type": "Transition",
+   "label": "Dialog closed",
+   "from": "urn:ujg:pack-me-up:list-share-flow",
+   "to": "urn:ujg:pack-me-up:list-open",
+   "tags": [
+    "back"
+   ]
+  },
+  {
+   "@id": "urn:ujg:pack-me-up:list-t9",
+   "@type": "Transition",
+   "label": "Arrow beside the name",
+   "from": "urn:ujg:pack-me-up:list-open",
+   "to": "urn:ujg:pack-me-up:list-left-exit",
+   "tags": [
+    "back"
+   ]
+  },
+  {
+   "@id": "urn:ujg:pack-me-up:list-journey",
+   "@type": "Journey",
+   "label": "Pack with a list",
+   "defaultEntryRef": "urn:ujg:pack-me-up:list-open-entry",
+   "entryRefs": [
+    "urn:ujg:pack-me-up:list-open-entry"
+   ],
+   "stateRefs": [
+    "urn:ujg:pack-me-up:list-view",
+    "urn:ujg:pack-me-up:list-open",
+    "urn:ujg:pack-me-up:list-menu",
+    "urn:ujg:pack-me-up:list-savefailed",
+    "urn:ujg:pack-me-up:list-share-flow"
+   ],
+   "transitionRefs": [
+    "urn:ujg:pack-me-up:list-t1",
+    "urn:ujg:pack-me-up:list-t2",
+    "urn:ujg:pack-me-up:list-t3",
+    "urn:ujg:pack-me-up:list-t4",
+    "urn:ujg:pack-me-up:list-t5",
+    "urn:ujg:pack-me-up:list-t6",
+    "urn:ujg:pack-me-up:list-t7",
+    "urn:ujg:pack-me-up:list-t8",
+    "urn:ujg:pack-me-up:list-t9"
+   ],
+   "exitRefs": [
+    "urn:ujg:pack-me-up:list-left-exit"
+   ]
+  },
+  {
+   "@id": "urn:ujg:pack-me-up:signin-open-entry",
+   "@type": "JourneyEntry",
+   "label": "“Sync & Share”, “Sign in” or “Log in again”",
+   "stateRef": "urn:ujg:pack-me-up:signin-choose"
+  },
+  {
+   "@id": "urn:ujg:pack-me-up:signin-share-entry",
+   "@type": "JourneyEntry",
+   "label": "“Share” as a guest",
+   "stateRef": "urn:ujg:pack-me-up:signin-toshare"
+  },
+  {
+   "@id": "urn:ujg:pack-me-up:signin-toshare",
+   "@type": "State",
+   "label": "“Sign in to share this list”: what signing in unlocks"
+  },
+  {
+   "@id": "urn:ujg:pack-me-up:signin-choose",
+   "@type": "State",
+   "label": "“Sync & Share your lists”: three suggested providers, or search or paste a pod address"
+  },
+  {
+   "@id": "urn:ujg:pack-me-up:signin-typed",
+   "@type": "State",
+   "label": "A typed address is offered with “Use this Pod URL”"
+  },
+  {
+   "@id": "urn:ujg:pack-me-up:signin-error",
+   "@type": "State",
+   "label": "“Couldn't connect to …. Check the address and try again.”",
+   "tags": [
+    "error"
+   ]
+  },
+  {
+   "@id": "urn:ujg:pack-me-up:signin-provider-flow",
+   "@type": "CompositeState",
+   "label": "Log in at the pod provider",
+   "subjourneyRefs": [
+    "urn:ujg:pack-me-up:provider-journey"
+   ]
+  },
+  {
+   "@id": "urn:ujg:pack-me-up:signin-connect-flow",
+   "@type": "CompositeState",
+   "label": "Guest data meets the pod",
+   "subjourneyRefs": [
+    "urn:ujg:pack-me-up:connect-journey"
+   ]
+  },
+  {
+   "@id": "urn:ujg:pack-me-up:signin-done-exit",
+   "@type": "JourneyExit",
+   "label": "Signed in"
+  },
+  {
+   "@id": "urn:ujg:pack-me-up:signin-cancel-exit",
+   "@type": "JourneyExit",
+   "label": "Go on without a pod"
+  },
+  {
+   "@id": "urn:ujg:pack-me-up:signin-t1",
+   "@type": "Transition",
+   "label": "“Sign in to share”",
+   "from": "urn:ujg:pack-me-up:signin-toshare",
+   "to": "urn:ujg:pack-me-up:signin-choose",
+   "tags": [
+    "primary"
+   ]
+  },
+  {
+   "@id": "urn:ujg:pack-me-up:signin-t2",
+   "@type": "Transition",
+   "label": "Choose a suggested provider",
+   "from": "urn:ujg:pack-me-up:signin-choose",
+   "to": "urn:ujg:pack-me-up:signin-provider-flow"
+  },
+  {
+   "@id": "urn:ujg:pack-me-up:signin-t3",
+   "@type": "Transition",
+   "label": "Type another address",
+   "from": "urn:ujg:pack-me-up:signin-choose",
+   "to": "urn:ujg:pack-me-up:signin-typed"
+  },
+  {
+   "@id": "urn:ujg:pack-me-up:signin-t4",
+   "@type": "Transition",
+   "label": "“Use this Pod URL”",
+   "from": "urn:ujg:pack-me-up:signin-typed",
+   "to": "urn:ujg:pack-me-up:signin-provider-flow",
+   "tags": [
+    "primary"
+   ]
+  },
+  {
+   "@id": "urn:ujg:pack-me-up:signin-t5",
+   "@type": "Transition",
+   "label": "The address does not answer",
+   "from": "urn:ujg:pack-me-up:signin-typed",
+   "to": "urn:ujg:pack-me-up:signin-error",
+   "tags": [
+    "error"
+   ]
+  },
+  {
+   "@id": "urn:ujg:pack-me-up:signin-t6",
+   "@type": "Transition",
+   "label": "Correct the address",
+   "from": "urn:ujg:pack-me-up:signin-error",
+   "to": "urn:ujg:pack-me-up:signin-typed"
+  },
+  {
+   "@id": "urn:ujg:pack-me-up:signin-t7",
+   "@type": "Transition",
+   "label": "×: “No Pod? No problem — your data saves locally in your browser automatically.”",
+   "from": "urn:ujg:pack-me-up:signin-choose",
+   "to": "urn:ujg:pack-me-up:signin-cancel-exit",
+   "tags": [
+    "cancel"
+   ]
+  },
+  {
+   "@id": "urn:ujg:pack-me-up:signin-t8",
+   "@type": "Transition",
+   "label": "Access allowed and there is guest data on this device",
+   "from": "urn:ujg:pack-me-up:signin-provider-flow",
+   "to": "urn:ujg:pack-me-up:signin-connect-flow"
+  },
+  {
+   "@id": "urn:ujg:pack-me-up:signin-t9",
+   "@type": "Transition",
+   "label": "Access allowed, no guest data: back on the page that was open",
+   "from": "urn:ujg:pack-me-up:signin-provider-flow",
+   "to": "urn:ujg:pack-me-up:signin-done-exit",
+   "tags": [
+    "outcome"
+   ]
+  },
+  {
+   "@id": "urn:ujg:pack-me-up:signin-t10",
+   "@type": "Transition",
+   "label": "Signed in",
+   "from": "urn:ujg:pack-me-up:signin-connect-flow",
+   "to": "urn:ujg:pack-me-up:signin-done-exit",
+   "tags": [
+    "outcome"
+   ]
+  },
+  {
+   "@id": "urn:ujg:pack-me-up:signin-journey",
+   "@type": "Journey",
+   "label": "Sync & Share: sign in with a pod",
+   "defaultEntryRef": "urn:ujg:pack-me-up:signin-open-entry",
+   "entryRefs": [
+    "urn:ujg:pack-me-up:signin-open-entry",
+    "urn:ujg:pack-me-up:signin-share-entry"
+   ],
+   "stateRefs": [
+    "urn:ujg:pack-me-up:signin-toshare",
+    "urn:ujg:pack-me-up:signin-choose",
+    "urn:ujg:pack-me-up:signin-typed",
+    "urn:ujg:pack-me-up:signin-error",
+    "urn:ujg:pack-me-up:signin-provider-flow",
+    "urn:ujg:pack-me-up:signin-connect-flow"
+   ],
+   "transitionRefs": [
+    "urn:ujg:pack-me-up:signin-t1",
+    "urn:ujg:pack-me-up:signin-t2",
+    "urn:ujg:pack-me-up:signin-t3",
+    "urn:ujg:pack-me-up:signin-t4",
+    "urn:ujg:pack-me-up:signin-t5",
+    "urn:ujg:pack-me-up:signin-t6",
+    "urn:ujg:pack-me-up:signin-t7",
+    "urn:ujg:pack-me-up:signin-t8",
+    "urn:ujg:pack-me-up:signin-t9",
+    "urn:ujg:pack-me-up:signin-t10"
+   ],
+   "exitRefs": [
+    "urn:ujg:pack-me-up:signin-done-exit",
+    "urn:ujg:pack-me-up:signin-cancel-exit"
+   ]
+  },
+  {
+   "@id": "urn:ujg:pack-me-up:provider-open-entry",
+   "@type": "JourneyEntry",
+   "label": "Sent to the provider's page",
+   "stateRef": "urn:ujg:pack-me-up:provider-login"
+  },
+  {
+   "@id": "urn:ujg:pack-me-up:provider-login",
+   "@type": "State",
+   "label": "Login page of the provider (here a Community Solid Server)"
+  },
+  {
+   "@id": "urn:ujg:pack-me-up:provider-consent",
+   "@type": "State",
+   "label": "“An application is requesting access”: Pack Me Up and its client-id.json address"
+  },
+  {
+   "@id": "urn:ujg:pack-me-up:provider-allowed-exit",
+   "@type": "JourneyExit",
+   "label": "Access allowed"
+  },
+  {
+   "@id": "urn:ujg:pack-me-up:provider-cancel-exit",
+   "@type": "JourneyExit",
+   "label": "Cancelled"
+  },
+  {
+   "@id": "urn:ujg:pack-me-up:provider-t1",
+   "@type": "Transition",
+   "label": "“Log in”",
+   "from": "urn:ujg:pack-me-up:provider-login",
+   "to": "urn:ujg:pack-me-up:provider-consent",
+   "tags": [
+    "primary"
+   ]
+  },
+  {
+   "@id": "urn:ujg:pack-me-up:provider-t2",
+   "@type": "Transition",
+   "label": "“Authorize”",
+   "from": "urn:ujg:pack-me-up:provider-consent",
+   "to": "urn:ujg:pack-me-up:provider-allowed-exit",
+   "tags": [
+    "primary",
+    "outcome"
+   ]
+  },
+  {
+   "@id": "urn:ujg:pack-me-up:provider-t3",
+   "@type": "Transition",
+   "label": "“Cancel”",
+   "from": "urn:ujg:pack-me-up:provider-consent",
+   "to": "urn:ujg:pack-me-up:provider-cancel-exit",
+   "tags": [
+    "cancel"
+   ]
+  },
+  {
+   "@id": "urn:ujg:pack-me-up:provider-journey",
+   "@type": "Journey",
+   "label": "Log in at the pod provider",
+   "defaultEntryRef": "urn:ujg:pack-me-up:provider-open-entry",
+   "entryRefs": [
+    "urn:ujg:pack-me-up:provider-open-entry"
+   ],
+   "stateRefs": [
+    "urn:ujg:pack-me-up:provider-login",
+    "urn:ujg:pack-me-up:provider-consent"
+   ],
+   "transitionRefs": [
+    "urn:ujg:pack-me-up:provider-t1",
+    "urn:ujg:pack-me-up:provider-t2",
+    "urn:ujg:pack-me-up:provider-t3"
+   ],
+   "exitRefs": [
+    "urn:ujg:pack-me-up:provider-allowed-exit",
+    "urn:ujg:pack-me-up:provider-cancel-exit"
+   ]
+  },
+  {
+   "@id": "urn:ujg:pack-me-up:connect-empty-entry",
+   "@type": "JourneyEntry",
+   "label": "The pod holds no Pack Me Up data yet",
+   "stateRef": "urn:ujg:pack-me-up:connect-ask"
+  },
+  {
+   "@id": "urn:ujg:pack-me-up:connect-filled-entry",
+   "@type": "JourneyEntry",
+   "label": "The pod already holds Pack Me Up data",
+   "stateRef": "urn:ujg:pack-me-up:connect-both"
+  },
+  {
+   "@id": "urn:ujg:pack-me-up:connect-ask",
+   "@type": "State",
+   "label": "“You have local data”: “Would you like to copy it to your Pod so it's available across all your devices?”"
+  },
+  {
+   "@id": "urn:ujg:pack-me-up:connect-after",
+   "@type": "State",
+   "label": "The guest's lists are shown, but nothing is in the pod yet; in our test the lists got there after a page reload and the questions only after the next edit"
+  },
+  {
+   "@id": "urn:ujg:pack-me-up:connect-both",
+   "@type": "State",
+   "label": "No question is asked: only the lists of the pod are shown. The guest's lists stay in this browser and come back after “Logout”"
+  },
+  {
+   "@id": "urn:ujg:pack-me-up:connect-done-exit",
+   "@type": "JourneyExit",
+   "label": "Go on, signed in"
+  },
+  {
+   "@id": "urn:ujg:pack-me-up:connect-t1",
+   "@type": "Transition",
+   "label": "“Use my local data”",
+   "from": "urn:ujg:pack-me-up:connect-ask",
+   "to": "urn:ujg:pack-me-up:connect-after",
+   "tags": [
+    "primary"
+   ]
+  },
+  {
+   "@id": "urn:ujg:pack-me-up:connect-t2",
+   "@type": "Transition",
+   "label": "“Start fresh”: the pod stays empty, the guest data stays in this browser",
+   "from": "urn:ujg:pack-me-up:connect-ask",
+   "to": "urn:ujg:pack-me-up:connect-done-exit"
+  },
+  {
+   "@id": "urn:ujg:pack-me-up:connect-t3",
+   "@type": "Transition",
+   "label": "Go on; the next page load sends the lists to the pod",
+   "from": "urn:ujg:pack-me-up:connect-after",
+   "to": "urn:ujg:pack-me-up:connect-done-exit",
+   "tags": [
+    "outcome",
+    "pod-write"
+   ]
+  },
+  {
+   "@id": "urn:ujg:pack-me-up:connect-t4",
+   "@type": "Transition",
+   "label": "Go on with the lists of the pod",
+   "from": "urn:ujg:pack-me-up:connect-both",
+   "to": "urn:ujg:pack-me-up:connect-done-exit",
+   "tags": [
+    "outcome"
+   ]
+  },
+  {
+   "@id": "urn:ujg:pack-me-up:connect-journey",
+   "@type": "Journey",
+   "label": "Guest data meets the pod",
+   "defaultEntryRef": "urn:ujg:pack-me-up:connect-empty-entry",
+   "entryRefs": [
+    "urn:ujg:pack-me-up:connect-empty-entry",
+    "urn:ujg:pack-me-up:connect-filled-entry"
+   ],
+   "stateRefs": [
+    "urn:ujg:pack-me-up:connect-ask",
+    "urn:ujg:pack-me-up:connect-after",
+    "urn:ujg:pack-me-up:connect-both"
+   ],
+   "transitionRefs": [
+    "urn:ujg:pack-me-up:connect-t1",
+    "urn:ujg:pack-me-up:connect-t2",
+    "urn:ujg:pack-me-up:connect-t3",
+    "urn:ujg:pack-me-up:connect-t4"
+   ],
+   "exitRefs": [
+    "urn:ujg:pack-me-up:connect-done-exit"
+   ]
+  },
+  {
+   "@id": "urn:ujg:pack-me-up:share-open-entry",
+   "@type": "JourneyEntry",
+   "label": "“Share” in the menu of a list",
+   "stateRef": "urn:ujg:pack-me-up:share-dialog"
+  },
+  {
+   "@id": "urn:ujg:pack-me-up:share-dialog",
+   "@type": "State",
+   "label": "“Manage sharing”: who has access; “With a person” or “Anyone with the link”"
+  },
+  {
+   "@id": "urn:ujg:pack-me-up:share-invalid",
+   "@type": "State",
+   "label": "“That doesn't look like a sharing address.”",
+   "tags": [
+    "error"
+   ]
+  },
+  {
+   "@id": "urn:ujg:pack-me-up:share-unknown",
+   "@type": "State",
+   "label": "“We couldn't find anyone at that address. Check it with them before you share — or carry on if you know it's right, …”",
+   "tags": [
+    "error"
+   ]
+  },
+  {
+   "@id": "urn:ujg:pack-me-up:share-found",
+   "@type": "State",
+   "label": "The name from the WebID profile is shown"
+  },
+  {
+   "@id": "urn:ujg:pack-me-up:share-granted",
+   "@type": "State",
+   "label": "“Access is granted. Send them this link so they can open the list:” with “Copy link” and “Show QR code”; the person may view and edit"
+  },
+  {
+   "@id": "urn:ujg:pack-me-up:share-coedited",
+   "@type": "State",
+   "label": "The other person's ticks appear in the owner's list"
+  },
+  {
+   "@id": "urn:ujg:pack-me-up:share-revoked",
+   "@type": "State",
+   "label": "Access withdrawn: “No one else has access yet.”"
+  },
+  {
+   "@id": "urn:ujg:pack-me-up:share-public",
+   "@type": "State",
+   "label": "“Anyone who follows this link can view and edit this list — no sign-in required to view.”"
+  },
+  {
+   "@id": "urn:ujg:pack-me-up:share-publicdone",
+   "@type": "State",
+   "label": "“Anyone with the link” has access, link to copy"
+  },
+  {
+   "@id": "urn:ujg:pack-me-up:share-closed-exit",
+   "@type": "JourneyExit",
+   "label": "Dialog closed"
+  },
+  {
+   "@id": "urn:ujg:pack-me-up:share-t1",
+   "@type": "Transition",
+   "label": "“Use a sharing address instead”: enter a WebID",
+   "from": "urn:ujg:pack-me-up:share-dialog",
+   "to": "urn:ujg:pack-me-up:share-found",
+   "tags": [
+    "primary"
+   ]
+  },
+  {
+   "@id": "urn:ujg:pack-me-up:share-t2",
+   "@type": "Transition",
+   "label": "The text is no address",
+   "from": "urn:ujg:pack-me-up:share-dialog",
+   "to": "urn:ujg:pack-me-up:share-invalid",
+   "tags": [
+    "error"
+   ]
+  },
+  {
+   "@id": "urn:ujg:pack-me-up:share-t3",
+   "@type": "Transition",
+   "label": "Correct the address",
+   "from": "urn:ujg:pack-me-up:share-invalid",
+   "to": "urn:ujg:pack-me-up:share-found"
+  },
+  {
+   "@id": "urn:ujg:pack-me-up:share-t4",
+   "@type": "Transition",
+   "label": "Nobody is found there",
+   "from": "urn:ujg:pack-me-up:share-dialog",
+   "to": "urn:ujg:pack-me-up:share-unknown",
+   "tags": [
+    "error"
+   ]
+  },
+  {
+   "@id": "urn:ujg:pack-me-up:share-t5",
+   "@type": "Transition",
+   "label": "“Share” all the same",
+   "from": "urn:ujg:pack-me-up:share-unknown",
+   "to": "urn:ujg:pack-me-up:share-granted",
+   "tags": [
+    "pod-write"
+   ]
+  },
+  {
+   "@id": "urn:ujg:pack-me-up:share-t6",
+   "@type": "Transition",
+   "label": "“Share”",
+   "from": "urn:ujg:pack-me-up:share-found",
+   "to": "urn:ujg:pack-me-up:share-granted",
+   "tags": [
+    "primary",
+    "pod-write"
+   ]
+  },
+  {
+   "@id": "urn:ujg:pack-me-up:share-t7",
+   "@type": "Transition",
+   "label": "“Create invite link” for this list, then ×",
+   "from": "urn:ujg:pack-me-up:share-dialog",
+   "to": "urn:ujg:pack-me-up:share-closed-exit",
+   "tags": [
+    "pod-write"
+   ]
+  },
+  {
+   "@id": "urn:ujg:pack-me-up:share-t8",
+   "@type": "Transition",
+   "label": "The other person opens the link and packs",
+   "from": "urn:ujg:pack-me-up:share-granted",
+   "to": "urn:ujg:pack-me-up:share-coedited"
+  },
+  {
+   "@id": "urn:ujg:pack-me-up:share-t9",
+   "@type": "Transition",
+   "label": "Send the link and close with ×",
+   "from": "urn:ujg:pack-me-up:share-granted",
+   "to": "urn:ujg:pack-me-up:share-closed-exit",
+   "tags": [
+    "outcome"
+   ]
+  },
+  {
+   "@id": "urn:ujg:pack-me-up:share-t10",
+   "@type": "Transition",
+   "label": "“Revoke”",
+   "from": "urn:ujg:pack-me-up:share-coedited",
+   "to": "urn:ujg:pack-me-up:share-revoked",
+   "tags": [
+    "delete",
+    "pod-write"
+   ]
+  },
+  {
+   "@id": "urn:ujg:pack-me-up:share-t11",
+   "@type": "Transition",
+   "label": "“Anyone with the link”",
+   "from": "urn:ujg:pack-me-up:share-dialog",
+   "to": "urn:ujg:pack-me-up:share-public"
+  },
+  {
+   "@id": "urn:ujg:pack-me-up:share-t12",
+   "@type": "Transition",
+   "label": "“Share publicly”",
+   "from": "urn:ujg:pack-me-up:share-public",
+   "to": "urn:ujg:pack-me-up:share-publicdone",
+   "tags": [
+    "pod-write"
+   ]
+  },
+  {
+   "@id": "urn:ujg:pack-me-up:share-t13",
+   "@type": "Transition",
+   "label": "“Revoke”",
+   "from": "urn:ujg:pack-me-up:share-publicdone",
+   "to": "urn:ujg:pack-me-up:share-revoked",
+   "tags": [
+    "delete",
+    "pod-write"
+   ]
+  },
+  {
+   "@id": "urn:ujg:pack-me-up:share-t14",
+   "@type": "Transition",
+   "label": "Send the link and close with ×",
+   "from": "urn:ujg:pack-me-up:share-publicdone",
+   "to": "urn:ujg:pack-me-up:share-closed-exit",
+   "tags": [
+    "outcome"
+   ]
+  },
+  {
+   "@id": "urn:ujg:pack-me-up:share-t15",
+   "@type": "Transition",
+   "label": "×",
+   "from": "urn:ujg:pack-me-up:share-revoked",
+   "to": "urn:ujg:pack-me-up:share-closed-exit",
+   "tags": [
+    "back"
+   ]
+  },
+  {
+   "@id": "urn:ujg:pack-me-up:share-journey",
+   "@type": "Journey",
+   "label": "Share a list",
+   "defaultEntryRef": "urn:ujg:pack-me-up:share-open-entry",
+   "entryRefs": [
+    "urn:ujg:pack-me-up:share-open-entry"
+   ],
+   "stateRefs": [
+    "urn:ujg:pack-me-up:share-dialog",
+    "urn:ujg:pack-me-up:share-invalid",
+    "urn:ujg:pack-me-up:share-unknown",
+    "urn:ujg:pack-me-up:share-found",
+    "urn:ujg:pack-me-up:share-granted",
+    "urn:ujg:pack-me-up:share-coedited",
+    "urn:ujg:pack-me-up:share-revoked",
+    "urn:ujg:pack-me-up:share-public",
+    "urn:ujg:pack-me-up:share-publicdone"
+   ],
+   "transitionRefs": [
+    "urn:ujg:pack-me-up:share-t1",
+    "urn:ujg:pack-me-up:share-t2",
+    "urn:ujg:pack-me-up:share-t3",
+    "urn:ujg:pack-me-up:share-t4",
+    "urn:ujg:pack-me-up:share-t5",
+    "urn:ujg:pack-me-up:share-t6",
+    "urn:ujg:pack-me-up:share-t7",
+    "urn:ujg:pack-me-up:share-t8",
+    "urn:ujg:pack-me-up:share-t9",
+    "urn:ujg:pack-me-up:share-t10",
+    "urn:ujg:pack-me-up:share-t11",
+    "urn:ujg:pack-me-up:share-t12",
+    "urn:ujg:pack-me-up:share-t13",
+    "urn:ujg:pack-me-up:share-t14",
+    "urn:ujg:pack-me-up:share-t15"
+   ],
+   "exitRefs": [
+    "urn:ujg:pack-me-up:share-closed-exit"
+   ]
+  },
+  {
+   "@id": "urn:ujg:pack-me-up:received-link-entry",
+   "@type": "JourneyEntry",
+   "label": "Open the link, signed out",
+   "stateRef": "urn:ujg:pack-me-up:received-signedout"
+  },
+  {
+   "@id": "urn:ujg:pack-me-up:received-public-entry",
+   "@type": "JourneyEntry",
+   "label": "Open a public link, signed out",
+   "stateRef": "urn:ujg:pack-me-up:received-public"
+  },
+  {
+   "@id": "urn:ujg:pack-me-up:received-signedout",
+   "@type": "State",
+   "label": "“Someone shared a packing list with you” with “Sign in to open”; a red message with the raw 401 answer covers the top",
+   "tags": [
+    "error"
+   ]
+  },
+  {
+   "@id": "urn:ujg:pack-me-up:received-prompt",
+   "@type": "State",
+   "label": "“Sign in to open it”: “You'll come straight back here.”"
+  },
+  {
+   "@id": "urn:ujg:pack-me-up:received-list",
+   "@type": "State",
+   "label": "The list, marked “Shared list” and “Viewing a list from …”; changes go straight into the owner's pod"
+  },
+  {
+   "@id": "urn:ujg:pack-me-up:received-inlists",
+   "@type": "State",
+   "label": "The list also appears under “Lists” with “From …”"
+  },
+  {
+   "@id": "urn:ujg:pack-me-up:received-public",
+   "@type": "State",
+   "label": "The list opens without signing in; packing is possible too"
+  },
+  {
+   "@id": "urn:ujg:pack-me-up:received-revoked",
+   "@type": "State",
+   "label": "Access withdrawn: the copy on this device is still shown, without a notice"
+  },
+  {
+   "@id": "urn:ujg:pack-me-up:received-signin-flow",
+   "@type": "CompositeState",
+   "label": "Sign in",
+   "subjourneyRefs": [
+    "urn:ujg:pack-me-up:signin-journey"
+   ]
+  },
+  {
+   "@id": "urn:ujg:pack-me-up:received-left-exit",
+   "@type": "JourneyExit",
+   "label": "Link closed"
+  },
+  {
+   "@id": "urn:ujg:pack-me-up:received-t1",
+   "@type": "Transition",
+   "label": "“Sign in to open”",
+   "from": "urn:ujg:pack-me-up:received-signedout",
+   "to": "urn:ujg:pack-me-up:received-prompt",
+   "tags": [
+    "primary"
+   ]
+  },
+  {
+   "@id": "urn:ujg:pack-me-up:received-t2",
+   "@type": "Transition",
+   "label": "“Sign in”",
+   "from": "urn:ujg:pack-me-up:received-prompt",
+   "to": "urn:ujg:pack-me-up:received-signin-flow",
+   "tags": [
+    "primary"
+   ]
+  },
+  {
+   "@id": "urn:ujg:pack-me-up:received-t3",
+   "@type": "Transition",
+   "label": "Signed in: straight back to the list",
+   "from": "urn:ujg:pack-me-up:received-signin-flow",
+   "to": "urn:ujg:pack-me-up:received-list",
+   "tags": [
+    "outcome"
+   ]
+  },
+  {
+   "@id": "urn:ujg:pack-me-up:received-t4",
+   "@type": "Transition",
+   "label": "Tick an item",
+   "from": "urn:ujg:pack-me-up:received-list",
+   "to": "urn:ujg:pack-me-up:received-list",
+   "tags": [
+    "pod-write"
+   ]
+  },
+  {
+   "@id": "urn:ujg:pack-me-up:received-t5",
+   "@type": "Transition",
+   "label": "“Lists”",
+   "from": "urn:ujg:pack-me-up:received-list",
+   "to": "urn:ujg:pack-me-up:received-inlists"
+  },
+  {
+   "@id": "urn:ujg:pack-me-up:received-t6",
+   "@type": "Transition",
+   "label": "The owner revokes the access; open the link again",
+   "from": "urn:ujg:pack-me-up:received-list",
+   "to": "urn:ujg:pack-me-up:received-revoked"
+  },
+  {
+   "@id": "urn:ujg:pack-me-up:received-t7",
+   "@type": "Transition",
+   "label": "Close the page",
+   "from": "urn:ujg:pack-me-up:received-revoked",
+   "to": "urn:ujg:pack-me-up:received-left-exit",
+   "tags": [
+    "back"
+   ]
+  },
+  {
+   "@id": "urn:ujg:pack-me-up:received-t8",
+   "@type": "Transition",
+   "label": "Another page",
+   "from": "urn:ujg:pack-me-up:received-inlists",
+   "to": "urn:ujg:pack-me-up:received-left-exit",
+   "tags": [
+    "back"
+   ]
+  },
+  {
+   "@id": "urn:ujg:pack-me-up:received-t9",
+   "@type": "Transition",
+   "label": "Tick an item without signing in",
+   "from": "urn:ujg:pack-me-up:received-public",
+   "to": "urn:ujg:pack-me-up:received-public",
+   "tags": [
+    "pod-write"
+   ]
+  },
+  {
+   "@id": "urn:ujg:pack-me-up:received-t10",
+   "@type": "Transition",
+   "label": "Close the page",
+   "from": "urn:ujg:pack-me-up:received-public",
+   "to": "urn:ujg:pack-me-up:received-left-exit",
+   "tags": [
+    "back"
+   ]
+  },
+  {
+   "@id": "urn:ujg:pack-me-up:received-journey",
+   "@type": "Journey",
+   "label": "Open a list somebody shared",
+   "defaultEntryRef": "urn:ujg:pack-me-up:received-link-entry",
+   "entryRefs": [
+    "urn:ujg:pack-me-up:received-link-entry",
+    "urn:ujg:pack-me-up:received-public-entry"
+   ],
+   "stateRefs": [
+    "urn:ujg:pack-me-up:received-signedout",
+    "urn:ujg:pack-me-up:received-prompt",
+    "urn:ujg:pack-me-up:received-list",
+    "urn:ujg:pack-me-up:received-inlists",
+    "urn:ujg:pack-me-up:received-public",
+    "urn:ujg:pack-me-up:received-revoked",
+    "urn:ujg:pack-me-up:received-signin-flow"
+   ],
+   "transitionRefs": [
+    "urn:ujg:pack-me-up:received-t1",
+    "urn:ujg:pack-me-up:received-t2",
+    "urn:ujg:pack-me-up:received-t3",
+    "urn:ujg:pack-me-up:received-t4",
+    "urn:ujg:pack-me-up:received-t5",
+    "urn:ujg:pack-me-up:received-t6",
+    "urn:ujg:pack-me-up:received-t7",
+    "urn:ujg:pack-me-up:received-t8",
+    "urn:ujg:pack-me-up:received-t9",
+    "urn:ujg:pack-me-up:received-t10"
+   ],
+   "exitRefs": [
+    "urn:ujg:pack-me-up:received-left-exit"
+   ]
+  },
+  {
+   "@id": "urn:ujg:pack-me-up:sharing-open-entry",
+   "@type": "JourneyEntry",
+   "label": "“Sharing”",
+   "stateRef": "urn:ujg:pack-me-up:sharing-overview"
+  },
+  {
+   "@id": "urn:ujg:pack-me-up:sharing-out",
+   "@type": "State",
+   "label": "Signed out: “Everything you have made so far stays on this device until you sign in — nothing is shared before you say who with.”"
+  },
+  {
+   "@id": "urn:ujg:pack-me-up:sharing-overview",
+   "@type": "State",
+   "label": "“Share your full setup”, “Shared with me”, “Individual lists I've shared”"
+  },
+  {
+   "@id": "urn:ujg:pack-me-up:sharing-invite",
+   "@type": "State",
+   "label": "“Invite link ready”: “Once they accept, they're added the next time you open Pack Me Up.”"
+  },
+  {
+   "@id": "urn:ujg:pack-me-up:sharing-redeemed",
+   "@type": "State",
+   "label": "The other person has accepted and is listed under “People with your full setup”"
+  },
+  {
+   "@id": "urn:ujg:pack-me-up:sharing-revoked",
+   "@type": "State",
+   "label": "“Access revoked”"
+  },
+  {
+   "@id": "urn:ujg:pack-me-up:sharing-withme",
+   "@type": "State",
+   "label": "“Shared with me”: a list from somebody else with “Open” and “Remove”"
+  },
+  {
+   "@id": "urn:ujg:pack-me-up:sharing-refused",
+   "@type": "State",
+   "label": "“… has stopped sharing this with you — ask them to share it again, or remove it”",
+   "tags": [
+    "error"
+   ]
+  },
+  {
+   "@id": "urn:ujg:pack-me-up:sharing-share-flow",
+   "@type": "CompositeState",
+   "label": "Share a list",
+   "subjourneyRefs": [
+    "urn:ujg:pack-me-up:share-journey"
+   ]
+  },
+  {
+   "@id": "urn:ujg:pack-me-up:sharing-received-flow",
+   "@type": "CompositeState",
+   "label": "Open a list somebody shared",
+   "subjourneyRefs": [
+    "urn:ujg:pack-me-up:received-journey"
+   ]
+  },
+  {
+   "@id": "urn:ujg:pack-me-up:sharing-invite-flow",
+   "@type": "CompositeState",
+   "label": "Accept an invite link",
+   "subjourneyRefs": [
+    "urn:ujg:pack-me-up:invite-journey"
+   ]
+  },
+  {
+   "@id": "urn:ujg:pack-me-up:sharing-foreign-flow",
+   "@type": "CompositeState",
+   "label": "Use somebody else's setup",
+   "subjourneyRefs": [
+    "urn:ujg:pack-me-up:foreign-journey"
+   ]
+  },
+  {
+   "@id": "urn:ujg:pack-me-up:sharing-signin-exit",
+   "@type": "JourneyExit",
+   "label": "To sign in"
+  },
+  {
+   "@id": "urn:ujg:pack-me-up:sharing-left-exit",
+   "@type": "JourneyExit",
+   "label": "Another page"
+  },
+  {
+   "@id": "urn:ujg:pack-me-up:sharing-t1",
+   "@type": "Transition",
+   "label": "Not signed in",
+   "from": "urn:ujg:pack-me-up:sharing-overview",
+   "to": "urn:ujg:pack-me-up:sharing-out"
+  },
+  {
+   "@id": "urn:ujg:pack-me-up:sharing-t2",
+   "@type": "Transition",
+   "label": "“Sign in to share your setup”",
+   "from": "urn:ujg:pack-me-up:sharing-out",
+   "to": "urn:ujg:pack-me-up:sharing-signin-exit",
+   "tags": [
+    "primary"
+   ]
+  },
+  {
+   "@id": "urn:ujg:pack-me-up:sharing-t3",
+   "@type": "Transition",
+   "label": "“Create invite link”",
+   "from": "urn:ujg:pack-me-up:sharing-overview",
+   "to": "urn:ujg:pack-me-up:sharing-invite",
+   "tags": [
+    "primary",
+    "pod-write"
+   ]
+  },
+  {
+   "@id": "urn:ujg:pack-me-up:sharing-t4",
+   "@type": "Transition",
+   "label": "The other person opens the link",
+   "from": "urn:ujg:pack-me-up:sharing-invite",
+   "to": "urn:ujg:pack-me-up:sharing-invite-flow"
+  },
+  {
+   "@id": "urn:ujg:pack-me-up:sharing-t5",
+   "@type": "Transition",
+   "label": "Accepted; the owner's open Sharing page gives access by itself",
+   "from": "urn:ujg:pack-me-up:sharing-invite-flow",
+   "to": "urn:ujg:pack-me-up:sharing-redeemed",
+   "tags": [
+    "outcome",
+    "pod-write"
+   ]
+  },
+  {
+   "@id": "urn:ujg:pack-me-up:sharing-t6",
+   "@type": "Transition",
+   "label": "“Revoke” the invite",
+   "from": "urn:ujg:pack-me-up:sharing-invite",
+   "to": "urn:ujg:pack-me-up:sharing-overview",
+   "tags": [
+    "delete",
+    "pod-write"
+   ]
+  },
+  {
+   "@id": "urn:ujg:pack-me-up:sharing-t7",
+   "@type": "Transition",
+   "label": "The other person opens the setup",
+   "from": "urn:ujg:pack-me-up:sharing-redeemed",
+   "to": "urn:ujg:pack-me-up:sharing-foreign-flow"
+  },
+  {
+   "@id": "urn:ujg:pack-me-up:sharing-t8",
+   "@type": "Transition",
+   "label": "“Revoke”",
+   "from": "urn:ujg:pack-me-up:sharing-redeemed",
+   "to": "urn:ujg:pack-me-up:sharing-revoked",
+   "tags": [
+    "delete",
+    "pod-write"
+   ]
+  },
+  {
+   "@id": "urn:ujg:pack-me-up:sharing-t9",
+   "@type": "Transition",
+   "label": "“Back to my lists”",
+   "from": "urn:ujg:pack-me-up:sharing-foreign-flow",
+   "to": "urn:ujg:pack-me-up:sharing-overview",
+   "tags": [
+    "back"
+   ]
+  },
+  {
+   "@id": "urn:ujg:pack-me-up:sharing-t10",
+   "@type": "Transition",
+   "label": "Another menu item",
+   "from": "urn:ujg:pack-me-up:sharing-revoked",
+   "to": "urn:ujg:pack-me-up:sharing-left-exit",
+   "tags": [
+    "back"
+   ]
+  },
+  {
+   "@id": "urn:ujg:pack-me-up:sharing-t11",
+   "@type": "Transition",
+   "label": "“Manage sharing” of a single list",
+   "from": "urn:ujg:pack-me-up:sharing-overview",
+   "to": "urn:ujg:pack-me-up:sharing-share-flow"
+  },
+  {
+   "@id": "urn:ujg:pack-me-up:sharing-t12",
+   "@type": "Transition",
+   "label": "Dialog closed",
+   "from": "urn:ujg:pack-me-up:sharing-share-flow",
+   "to": "urn:ujg:pack-me-up:sharing-overview",
+   "tags": [
+    "back"
+   ]
+  },
+  {
+   "@id": "urn:ujg:pack-me-up:sharing-t13",
+   "@type": "Transition",
+   "label": "Somebody has shared a list",
+   "from": "urn:ujg:pack-me-up:sharing-overview",
+   "to": "urn:ujg:pack-me-up:sharing-withme"
+  },
+  {
+   "@id": "urn:ujg:pack-me-up:sharing-t14",
+   "@type": "Transition",
+   "label": "“Open”",
+   "from": "urn:ujg:pack-me-up:sharing-withme",
+   "to": "urn:ujg:pack-me-up:sharing-received-flow"
+  },
+  {
+   "@id": "urn:ujg:pack-me-up:sharing-t15",
+   "@type": "Transition",
+   "label": "“Sharing”",
+   "from": "urn:ujg:pack-me-up:sharing-received-flow",
+   "to": "urn:ujg:pack-me-up:sharing-overview",
+   "tags": [
+    "back"
+   ]
+  },
+  {
+   "@id": "urn:ujg:pack-me-up:sharing-t16",
+   "@type": "Transition",
+   "label": "The owner has withdrawn the access",
+   "from": "urn:ujg:pack-me-up:sharing-withme",
+   "to": "urn:ujg:pack-me-up:sharing-refused",
+   "tags": [
+    "error"
+   ]
+  },
+  {
+   "@id": "urn:ujg:pack-me-up:sharing-t17",
+   "@type": "Transition",
+   "label": "“Remove”",
+   "from": "urn:ujg:pack-me-up:sharing-refused",
+   "to": "urn:ujg:pack-me-up:sharing-overview",
+   "tags": [
+    "delete",
+    "pod-write"
+   ]
+  },
+  {
+   "@id": "urn:ujg:pack-me-up:sharing-t18",
+   "@type": "Transition",
+   "label": "Another menu item",
+   "from": "urn:ujg:pack-me-up:sharing-overview",
+   "to": "urn:ujg:pack-me-up:sharing-left-exit",
+   "tags": [
+    "back"
+   ]
+  },
+  {
+   "@id": "urn:ujg:pack-me-up:sharing-journey",
+   "@type": "Journey",
+   "label": "Sharing page",
+   "defaultEntryRef": "urn:ujg:pack-me-up:sharing-open-entry",
+   "entryRefs": [
+    "urn:ujg:pack-me-up:sharing-open-entry"
+   ],
+   "stateRefs": [
+    "urn:ujg:pack-me-up:sharing-out",
+    "urn:ujg:pack-me-up:sharing-overview",
+    "urn:ujg:pack-me-up:sharing-invite",
+    "urn:ujg:pack-me-up:sharing-redeemed",
+    "urn:ujg:pack-me-up:sharing-revoked",
+    "urn:ujg:pack-me-up:sharing-withme",
+    "urn:ujg:pack-me-up:sharing-refused",
+    "urn:ujg:pack-me-up:sharing-share-flow",
+    "urn:ujg:pack-me-up:sharing-received-flow",
+    "urn:ujg:pack-me-up:sharing-invite-flow",
+    "urn:ujg:pack-me-up:sharing-foreign-flow"
+   ],
+   "transitionRefs": [
+    "urn:ujg:pack-me-up:sharing-t1",
+    "urn:ujg:pack-me-up:sharing-t2",
+    "urn:ujg:pack-me-up:sharing-t3",
+    "urn:ujg:pack-me-up:sharing-t4",
+    "urn:ujg:pack-me-up:sharing-t5",
+    "urn:ujg:pack-me-up:sharing-t6",
+    "urn:ujg:pack-me-up:sharing-t7",
+    "urn:ujg:pack-me-up:sharing-t8",
+    "urn:ujg:pack-me-up:sharing-t9",
+    "urn:ujg:pack-me-up:sharing-t10",
+    "urn:ujg:pack-me-up:sharing-t11",
+    "urn:ujg:pack-me-up:sharing-t12",
+    "urn:ujg:pack-me-up:sharing-t13",
+    "urn:ujg:pack-me-up:sharing-t14",
+    "urn:ujg:pack-me-up:sharing-t15",
+    "urn:ujg:pack-me-up:sharing-t16",
+    "urn:ujg:pack-me-up:sharing-t17",
+    "urn:ujg:pack-me-up:sharing-t18"
+   ],
+   "exitRefs": [
+    "urn:ujg:pack-me-up:sharing-signin-exit",
+    "urn:ujg:pack-me-up:sharing-left-exit"
+   ]
+  },
+  {
+   "@id": "urn:ujg:pack-me-up:invite-link-entry",
+   "@type": "JourneyEntry",
+   "label": "Open the invite link",
+   "stateRef": "urn:ujg:pack-me-up:invite-ready"
+  },
+  {
+   "@id": "urn:ujg:pack-me-up:invite-ready",
+   "@type": "State",
+   "label": "“… wants to share their questions and all their packing lists with you”: accepting sends only the own WebID"
+  },
+  {
+   "@id": "urn:ujg:pack-me-up:invite-accepted",
+   "@type": "State",
+   "label": "“Accepted”: it opens once the owner's app has run"
+  },
+  {
+   "@id": "urn:ujg:pack-me-up:invite-accepted-exit",
+   "@type": "JourneyExit",
+   "label": "Accepted"
+  },
+  {
+   "@id": "urn:ujg:pack-me-up:invite-ignored-exit",
+   "@type": "JourneyExit",
+   "label": "Not accepted"
+  },
+  {
+   "@id": "urn:ujg:pack-me-up:invite-t1",
+   "@type": "Transition",
+   "label": "“Accept invite”",
+   "from": "urn:ujg:pack-me-up:invite-ready",
+   "to": "urn:ujg:pack-me-up:invite-accepted",
+   "tags": [
+    "primary",
+    "pod-write"
+   ]
+  },
+  {
+   "@id": "urn:ujg:pack-me-up:invite-t2",
+   "@type": "Transition",
+   "label": "Close the page",
+   "from": "urn:ujg:pack-me-up:invite-ready",
+   "to": "urn:ujg:pack-me-up:invite-ignored-exit",
+   "tags": [
+    "cancel"
+   ]
+  },
+  {
+   "@id": "urn:ujg:pack-me-up:invite-t3",
+   "@type": "Transition",
+   "label": "“Go to Sharing”",
+   "from": "urn:ujg:pack-me-up:invite-accepted",
+   "to": "urn:ujg:pack-me-up:invite-accepted-exit",
+   "tags": [
+    "outcome"
+   ]
+  },
+  {
+   "@id": "urn:ujg:pack-me-up:invite-journey",
+   "@type": "Journey",
+   "label": "Accept an invite link",
+   "defaultEntryRef": "urn:ujg:pack-me-up:invite-link-entry",
+   "entryRefs": [
+    "urn:ujg:pack-me-up:invite-link-entry"
+   ],
+   "stateRefs": [
+    "urn:ujg:pack-me-up:invite-ready",
+    "urn:ujg:pack-me-up:invite-accepted"
+   ],
+   "transitionRefs": [
+    "urn:ujg:pack-me-up:invite-t1",
+    "urn:ujg:pack-me-up:invite-t2",
+    "urn:ujg:pack-me-up:invite-t3"
+   ],
+   "exitRefs": [
+    "urn:ujg:pack-me-up:invite-accepted-exit",
+    "urn:ujg:pack-me-up:invite-ignored-exit"
+   ]
+  },
+  {
+   "@id": "urn:ujg:pack-me-up:foreign-open-entry",
+   "@type": "JourneyEntry",
+   "label": "“Open” on the Sharing page",
+   "stateRef": "urn:ujg:pack-me-up:foreign-lists"
+  },
+  {
+   "@id": "urn:ujg:pack-me-up:foreign-lists",
+   "@type": "State",
+   "label": "“Viewing …'s data”: all their lists, “New List”"
+  },
+  {
+   "@id": "urn:ujg:pack-me-up:foreign-empty",
+   "@type": "State",
+   "label": "“No packing lists found.”, though there are lists: one of them can't be read by this person, and then none is shown",
+   "tags": [
+    "error"
+   ]
+  },
+  {
+   "@id": "urn:ujg:pack-me-up:foreign-list",
+   "@type": "State",
+   "label": "One of their lists, to pack and edit"
+  },
+  {
+   "@id": "urn:ujg:pack-me-up:foreign-questions",
+   "@type": "State",
+   "label": "Their questions and items, to edit"
+  },
+  {
+   "@id": "urn:ujg:pack-me-up:foreign-denied",
+   "@type": "State",
+   "label": "“You can't open this yet”: with the own address to send to the owner",
+   "tags": [
+    "error"
+   ]
+  },
+  {
+   "@id": "urn:ujg:pack-me-up:foreign-left-exit",
+   "@type": "JourneyExit",
+   "label": "“Back to my lists”"
+  },
+  {
+   "@id": "urn:ujg:pack-me-up:foreign-t1",
+   "@type": "Transition",
+   "label": "Click a list",
+   "from": "urn:ujg:pack-me-up:foreign-lists",
+   "to": "urn:ujg:pack-me-up:foreign-list",
+   "tags": [
+    "primary"
+   ]
+  },
+  {
+   "@id": "urn:ujg:pack-me-up:foreign-t2",
+   "@type": "Transition",
+   "label": "Arrow beside the name",
+   "from": "urn:ujg:pack-me-up:foreign-list",
+   "to": "urn:ujg:pack-me-up:foreign-lists",
+   "tags": [
+    "back"
+   ]
+  },
+  {
+   "@id": "urn:ujg:pack-me-up:foreign-t3",
+   "@type": "Transition",
+   "label": "“Questions & Items”",
+   "from": "urn:ujg:pack-me-up:foreign-lists",
+   "to": "urn:ujg:pack-me-up:foreign-questions"
+  },
+  {
+   "@id": "urn:ujg:pack-me-up:foreign-t4",
+   "@type": "Transition",
+   "label": "“Lists”",
+   "from": "urn:ujg:pack-me-up:foreign-questions",
+   "to": "urn:ujg:pack-me-up:foreign-lists",
+   "tags": [
+    "back"
+   ]
+  },
+  {
+   "@id": "urn:ujg:pack-me-up:foreign-t5",
+   "@type": "Transition",
+   "label": "“New List”: it is written into the owner's pod",
+   "from": "urn:ujg:pack-me-up:foreign-lists",
+   "to": "urn:ujg:pack-me-up:foreign-lists",
+   "tags": [
+    "pod-write"
+   ]
+  },
+  {
+   "@id": "urn:ujg:pack-me-up:foreign-t6",
+   "@type": "Transition",
+   "label": "One list had been shared on its own before and has its own permissions",
+   "from": "urn:ujg:pack-me-up:foreign-lists",
+   "to": "urn:ujg:pack-me-up:foreign-empty",
+   "tags": [
+    "error"
+   ]
+  },
+  {
+   "@id": "urn:ujg:pack-me-up:foreign-t7",
+   "@type": "Transition",
+   "label": "The owner deletes that list",
+   "from": "urn:ujg:pack-me-up:foreign-empty",
+   "to": "urn:ujg:pack-me-up:foreign-lists"
+  },
+  {
+   "@id": "urn:ujg:pack-me-up:foreign-t8",
+   "@type": "Transition",
+   "label": "“Back to my lists”",
+   "from": "urn:ujg:pack-me-up:foreign-empty",
+   "to": "urn:ujg:pack-me-up:foreign-left-exit",
+   "tags": [
+    "back"
+   ]
+  },
+  {
+   "@id": "urn:ujg:pack-me-up:foreign-t9",
+   "@type": "Transition",
+   "label": "The access has been withdrawn",
+   "from": "urn:ujg:pack-me-up:foreign-lists",
+   "to": "urn:ujg:pack-me-up:foreign-denied",
+   "tags": [
+    "error"
+   ]
+  },
+  {
+   "@id": "urn:ujg:pack-me-up:foreign-t10",
+   "@type": "Transition",
+   "label": "“Copy my address” and ask for a new invite",
+   "from": "urn:ujg:pack-me-up:foreign-denied",
+   "to": "urn:ujg:pack-me-up:foreign-left-exit"
+  },
+  {
+   "@id": "urn:ujg:pack-me-up:foreign-t11",
+   "@type": "Transition",
+   "label": "“Back to my lists”",
+   "from": "urn:ujg:pack-me-up:foreign-lists",
+   "to": "urn:ujg:pack-me-up:foreign-left-exit",
+   "tags": [
+    "back"
+   ]
+  },
+  {
+   "@id": "urn:ujg:pack-me-up:foreign-journey",
+   "@type": "Journey",
+   "label": "Use somebody else's setup",
+   "defaultEntryRef": "urn:ujg:pack-me-up:foreign-open-entry",
+   "entryRefs": [
+    "urn:ujg:pack-me-up:foreign-open-entry"
+   ],
+   "stateRefs": [
+    "urn:ujg:pack-me-up:foreign-lists",
+    "urn:ujg:pack-me-up:foreign-empty",
+    "urn:ujg:pack-me-up:foreign-list",
+    "urn:ujg:pack-me-up:foreign-questions",
+    "urn:ujg:pack-me-up:foreign-denied"
+   ],
+   "transitionRefs": [
+    "urn:ujg:pack-me-up:foreign-t1",
+    "urn:ujg:pack-me-up:foreign-t2",
+    "urn:ujg:pack-me-up:foreign-t3",
+    "urn:ujg:pack-me-up:foreign-t4",
+    "urn:ujg:pack-me-up:foreign-t5",
+    "urn:ujg:pack-me-up:foreign-t6",
+    "urn:ujg:pack-me-up:foreign-t7",
+    "urn:ujg:pack-me-up:foreign-t8",
+    "urn:ujg:pack-me-up:foreign-t9",
+    "urn:ujg:pack-me-up:foreign-t10",
+    "urn:ujg:pack-me-up:foreign-t11"
+   ],
+   "exitRefs": [
+    "urn:ujg:pack-me-up:foreign-left-exit"
+   ]
+  },
+  {
+   "@id": "urn:ujg:pack-me-up:backups-open-entry",
+   "@type": "JourneyEntry",
+   "label": "“Backups” in the account menu",
+   "stateRef": "urn:ujg:pack-me-up:backups-empty"
+  },
+  {
+   "@id": "urn:ujg:pack-me-up:backups-out",
+   "@type": "State",
+   "label": "“Backups require a Solid Pod login. Please log in to manage your backups.”"
+  },
+  {
+   "@id": "urn:ujg:pack-me-up:backups-empty",
+   "@type": "State",
+   "label": "“No backups yet”"
+  },
+  {
+   "@id": "urn:ujg:pack-me-up:backups-list",
+   "@type": "State",
+   "label": "Backups in the pod with date and content, “Restore” and “Delete”"
+  },
+  {
+   "@id": "urn:ujg:pack-me-up:backups-left-exit",
+   "@type": "JourneyExit",
+   "label": "Another page"
+  },
+  {
+   "@id": "urn:ujg:pack-me-up:backups-t1",
+   "@type": "Transition",
+   "label": "Address opened while signed out",
+   "from": "urn:ujg:pack-me-up:backups-empty",
+   "to": "urn:ujg:pack-me-up:backups-out"
+  },
+  {
+   "@id": "urn:ujg:pack-me-up:backups-t2",
+   "@type": "Transition",
+   "label": "Another menu item",
+   "from": "urn:ujg:pack-me-up:backups-out",
+   "to": "urn:ujg:pack-me-up:backups-left-exit",
+   "tags": [
+    "back"
+   ]
+  },
+  {
+   "@id": "urn:ujg:pack-me-up:backups-t3",
+   "@type": "Transition",
+   "label": "“Create Backup”: “Backed up — safely tucked away”",
+   "from": "urn:ujg:pack-me-up:backups-empty",
+   "to": "urn:ujg:pack-me-up:backups-list",
+   "tags": [
+    "primary",
+    "outcome",
+    "pod-write"
+   ]
+  },
+  {
+   "@id": "urn:ujg:pack-me-up:backups-t4",
+   "@type": "Transition",
+   "label": "“Restore” and confirm “This will replace all your current data. Are you sure?”",
+   "from": "urn:ujg:pack-me-up:backups-list",
+   "to": "urn:ujg:pack-me-up:backups-list",
+   "tags": [
+    "pod-write"
+   ]
+  },
+  {
+   "@id": "urn:ujg:pack-me-up:backups-t5",
+   "@type": "Transition",
+   "label": "“Delete”, without a question",
+   "from": "urn:ujg:pack-me-up:backups-list",
+   "to": "urn:ujg:pack-me-up:backups-empty",
+   "tags": [
+    "delete",
+    "pod-write"
+   ]
+  },
+  {
+   "@id": "urn:ujg:pack-me-up:backups-t6",
+   "@type": "Transition",
+   "label": "Another menu item",
+   "from": "urn:ujg:pack-me-up:backups-list",
+   "to": "urn:ujg:pack-me-up:backups-left-exit",
+   "tags": [
+    "back"
+   ]
+  },
+  {
+   "@id": "urn:ujg:pack-me-up:backups-journey",
+   "@type": "Journey",
+   "label": "Backups",
+   "defaultEntryRef": "urn:ujg:pack-me-up:backups-open-entry",
+   "entryRefs": [
+    "urn:ujg:pack-me-up:backups-open-entry"
+   ],
+   "stateRefs": [
+    "urn:ujg:pack-me-up:backups-out",
+    "urn:ujg:pack-me-up:backups-empty",
+    "urn:ujg:pack-me-up:backups-list"
+   ],
+   "transitionRefs": [
+    "urn:ujg:pack-me-up:backups-t1",
+    "urn:ujg:pack-me-up:backups-t2",
+    "urn:ujg:pack-me-up:backups-t3",
+    "urn:ujg:pack-me-up:backups-t4",
+    "urn:ujg:pack-me-up:backups-t5",
+    "urn:ujg:pack-me-up:backups-t6"
+   ],
+   "exitRefs": [
+    "urn:ujg:pack-me-up:backups-left-exit"
+   ]
+  },
+  {
+   "@id": "urn:ujg:pack-me-up:data-open-entry",
+   "@type": "JourneyEntry",
+   "label": "“Delete my data” in the footer",
+   "stateRef": "urn:ujg:pack-me-up:data-page"
+  },
+  {
+   "@id": "urn:ujg:pack-me-up:data-page",
+   "@type": "State",
+   "label": "“Your data”: what is on this device, what is in the pod, which error reports and page counts are sent"
+  },
+  {
+   "@id": "urn:ujg:pack-me-up:data-device",
+   "@type": "State",
+   "label": "“Delete all data on this device?”"
+  },
+  {
+   "@id": "urn:ujg:pack-me-up:data-everything",
+   "@type": "State",
+   "label": "“Delete everything?”: pod and device, including the backups"
+  },
+  {
+   "@id": "urn:ujg:pack-me-up:data-left-exit",
+   "@type": "JourneyExit",
+   "label": "Another page"
+  },
+  {
+   "@id": "urn:ujg:pack-me-up:data-t1",
+   "@type": "Transition",
+   "label": "“Delete all data on this device”",
+   "from": "urn:ujg:pack-me-up:data-page",
+   "to": "urn:ujg:pack-me-up:data-device"
+  },
+  {
+   "@id": "urn:ujg:pack-me-up:data-t2",
+   "@type": "Transition",
+   "label": "“Delete”",
+   "from": "urn:ujg:pack-me-up:data-device",
+   "to": "urn:ujg:pack-me-up:data-page",
+   "tags": [
+    "delete"
+   ]
+  },
+  {
+   "@id": "urn:ujg:pack-me-up:data-t3",
+   "@type": "Transition",
+   "label": "“Delete everything” (signed in)",
+   "from": "urn:ujg:pack-me-up:data-page",
+   "to": "urn:ujg:pack-me-up:data-everything"
+  },
+  {
+   "@id": "urn:ujg:pack-me-up:data-t4",
+   "@type": "Transition",
+   "label": "“Delete”: the pack-me-up folder is gone from the pod",
+   "from": "urn:ujg:pack-me-up:data-everything",
+   "to": "urn:ujg:pack-me-up:data-page",
+   "tags": [
+    "delete",
+    "outcome",
+    "pod-write"
+   ]
+  },
+  {
+   "@id": "urn:ujg:pack-me-up:data-t5",
+   "@type": "Transition",
+   "label": "Another menu item",
+   "from": "urn:ujg:pack-me-up:data-page",
+   "to": "urn:ujg:pack-me-up:data-left-exit",
+   "tags": [
+    "back"
+   ]
+  },
+  {
+   "@id": "urn:ujg:pack-me-up:data-journey",
+   "@type": "Journey",
+   "label": "Delete my data",
+   "defaultEntryRef": "urn:ujg:pack-me-up:data-open-entry",
+   "entryRefs": [
+    "urn:ujg:pack-me-up:data-open-entry"
+   ],
+   "stateRefs": [
+    "urn:ujg:pack-me-up:data-page",
+    "urn:ujg:pack-me-up:data-device",
+    "urn:ujg:pack-me-up:data-everything"
+   ],
+   "transitionRefs": [
+    "urn:ujg:pack-me-up:data-t1",
+    "urn:ujg:pack-me-up:data-t2",
+    "urn:ujg:pack-me-up:data-t3",
+    "urn:ujg:pack-me-up:data-t4",
+    "urn:ujg:pack-me-up:data-t5"
+   ],
+   "exitRefs": [
+    "urn:ujg:pack-me-up:data-left-exit"
+   ]
+  },
+  {
+   "@id": "urn:ujg:pack-me-up:settings-open-entry",
+   "@type": "JourneyEntry",
+   "label": "“Settings”",
+   "stateRef": "urn:ujg:pack-me-up:settings-page"
+  },
+  {
+   "@id": "urn:ujg:pack-me-up:settings-page",
+   "@type": "State",
+   "label": "“Appearance”: “Light”, “Dark” or “System”"
+  },
+  {
+   "@id": "urn:ujg:pack-me-up:settings-left-exit",
+   "@type": "JourneyExit",
+   "label": "Another page"
+  },
+  {
+   "@id": "urn:ujg:pack-me-up:settings-t1",
+   "@type": "Transition",
+   "label": "Choose an appearance",
+   "from": "urn:ujg:pack-me-up:settings-page",
+   "to": "urn:ujg:pack-me-up:settings-page"
+  },
+  {
+   "@id": "urn:ujg:pack-me-up:settings-t2",
+   "@type": "Transition",
+   "label": "Another menu item",
+   "from": "urn:ujg:pack-me-up:settings-page",
+   "to": "urn:ujg:pack-me-up:settings-left-exit",
+   "tags": [
+    "back"
+   ]
+  },
+  {
+   "@id": "urn:ujg:pack-me-up:settings-journey",
+   "@type": "Journey",
+   "label": "Settings",
+   "defaultEntryRef": "urn:ujg:pack-me-up:settings-open-entry",
+   "entryRefs": [
+    "urn:ujg:pack-me-up:settings-open-entry"
+   ],
+   "stateRefs": [
+    "urn:ujg:pack-me-up:settings-page"
+   ],
+   "transitionRefs": [
+    "urn:ujg:pack-me-up:settings-t1",
+    "urn:ujg:pack-me-up:settings-t2"
+   ],
+   "exitRefs": [
+    "urn:ujg:pack-me-up:settings-left-exit"
+   ]
+  },
+  {
+   "@id": "urn:ujg:pack-me-up:app-landing-surface",
+   "@type": "Surface",
+   "graphNodeRef": "urn:ujg:pack-me-up:app-landing"
+  },
+  {
+   "@id": "urn:ujg:pack-me-up:app-in-surface",
+   "@type": "Surface",
+   "graphNodeRef": "urn:ujg:pack-me-up:app-in"
+  },
+  {
+   "@id": "urn:ujg:pack-me-up:app-menu-surface",
+   "@type": "Surface",
+   "graphNodeRef": "urn:ujg:pack-me-up:app-menu"
+  },
+  {
+   "@id": "urn:ujg:pack-me-up:app-expired-surface",
+   "@type": "Surface",
+   "graphNodeRef": "urn:ujg:pack-me-up:app-expired"
+  },
+  {
+   "@id": "urn:ujg:pack-me-up:app-loggedout-surface",
+   "@type": "Surface",
+   "graphNodeRef": "urn:ujg:pack-me-up:app-loggedout"
+  },
+  {
+   "@id": "urn:ujg:pack-me-up:app-cannotopen-surface",
+   "@type": "Surface",
+   "graphNodeRef": "urn:ujg:pack-me-up:app-cannotopen"
+  },
+  {
+   "@id": "urn:ujg:pack-me-up:wizard-form-surface",
+   "@type": "Surface",
+   "graphNodeRef": "urn:ujg:pack-me-up:wizard-form"
+  },
+  {
+   "@id": "urn:ujg:pack-me-up:wizard-invalid-surface",
+   "@type": "Surface",
+   "graphNodeRef": "urn:ujg:pack-me-up:wizard-invalid"
+  },
+  {
+   "@id": "urn:ujg:pack-me-up:wizard-override-surface",
+   "@type": "Surface",
+   "graphNodeRef": "urn:ujg:pack-me-up:wizard-override"
+  },
+  {
+   "@id": "urn:ujg:pack-me-up:wizard-done-surface",
+   "@type": "Surface",
+   "graphNodeRef": "urn:ujg:pack-me-up:wizard-done"
+  },
+  {
+   "@id": "urn:ujg:pack-me-up:questions-empty-surface",
+   "@type": "Surface",
+   "graphNodeRef": "urn:ujg:pack-me-up:questions-empty"
+  },
+  {
+   "@id": "urn:ujg:pack-me-up:questions-page-surface",
+   "@type": "Surface",
+   "graphNodeRef": "urn:ujg:pack-me-up:questions-page"
+  },
+  {
+   "@id": "urn:ujg:pack-me-up:questions-people-surface",
+   "@type": "Surface",
+   "graphNodeRef": "urn:ujg:pack-me-up:questions-people"
+  },
+  {
+   "@id": "urn:ujg:pack-me-up:questions-question-surface",
+   "@type": "Surface",
+   "graphNodeRef": "urn:ujg:pack-me-up:questions-question"
+  },
+  {
+   "@id": "urn:ujg:pack-me-up:lists-empty-surface",
+   "@type": "Surface",
+   "graphNodeRef": "urn:ujg:pack-me-up:lists-empty"
+  },
+  {
+   "@id": "urn:ujg:pack-me-up:lists-page-surface",
+   "@type": "Surface",
+   "graphNodeRef": "urn:ujg:pack-me-up:lists-page"
+  },
+  {
+   "@id": "urn:ujg:pack-me-up:lists-guest-surface",
+   "@type": "Surface",
+   "graphNodeRef": "urn:ujg:pack-me-up:lists-guest"
+  },
+  {
+   "@id": "urn:ujg:pack-me-up:lists-offline-surface",
+   "@type": "Surface",
+   "graphNodeRef": "urn:ujg:pack-me-up:lists-offline"
+  },
+  {
+   "@id": "urn:ujg:pack-me-up:lists-offlinelist-surface",
+   "@type": "Surface",
+   "graphNodeRef": "urn:ujg:pack-me-up:lists-offlinelist"
+  },
+  {
+   "@id": "urn:ujg:pack-me-up:lists-menu-surface",
+   "@type": "Surface",
+   "graphNodeRef": "urn:ujg:pack-me-up:lists-menu"
+  },
+  {
+   "@id": "urn:ujg:pack-me-up:lists-rename-surface",
+   "@type": "Surface",
+   "graphNodeRef": "urn:ujg:pack-me-up:lists-rename"
+  },
+  {
+   "@id": "urn:ujg:pack-me-up:lists-delete-surface",
+   "@type": "Surface",
+   "graphNodeRef": "urn:ujg:pack-me-up:lists-delete"
+  },
+  {
+   "@id": "urn:ujg:pack-me-up:create-none-surface",
+   "@type": "Surface",
+   "graphNodeRef": "urn:ujg:pack-me-up:create-none"
+  },
+  {
+   "@id": "urn:ujg:pack-me-up:create-form-surface",
+   "@type": "Surface",
+   "graphNodeRef": "urn:ujg:pack-me-up:create-form"
+  },
+  {
+   "@id": "urn:ujg:pack-me-up:list-view-surface",
+   "@type": "Surface",
+   "graphNodeRef": "urn:ujg:pack-me-up:list-view"
+  },
+  {
+   "@id": "urn:ujg:pack-me-up:list-open-surface",
+   "@type": "Surface",
+   "graphNodeRef": "urn:ujg:pack-me-up:list-open"
+  },
+  {
+   "@id": "urn:ujg:pack-me-up:list-menu-surface",
+   "@type": "Surface",
+   "graphNodeRef": "urn:ujg:pack-me-up:list-menu"
+  },
+  {
+   "@id": "urn:ujg:pack-me-up:list-savefailed-surface",
+   "@type": "Surface",
+   "graphNodeRef": "urn:ujg:pack-me-up:list-savefailed"
+  },
+  {
+   "@id": "urn:ujg:pack-me-up:signin-toshare-surface",
+   "@type": "Surface",
+   "graphNodeRef": "urn:ujg:pack-me-up:signin-toshare"
+  },
+  {
+   "@id": "urn:ujg:pack-me-up:signin-choose-surface",
+   "@type": "Surface",
+   "graphNodeRef": "urn:ujg:pack-me-up:signin-choose"
+  },
+  {
+   "@id": "urn:ujg:pack-me-up:signin-typed-surface",
+   "@type": "Surface",
+   "graphNodeRef": "urn:ujg:pack-me-up:signin-typed"
+  },
+  {
+   "@id": "urn:ujg:pack-me-up:signin-error-surface",
+   "@type": "Surface",
+   "graphNodeRef": "urn:ujg:pack-me-up:signin-error"
+  },
+  {
+   "@id": "urn:ujg:pack-me-up:provider-login-surface",
+   "@type": "Surface",
+   "graphNodeRef": "urn:ujg:pack-me-up:provider-login"
+  },
+  {
+   "@id": "urn:ujg:pack-me-up:provider-consent-surface",
+   "@type": "Surface",
+   "graphNodeRef": "urn:ujg:pack-me-up:provider-consent"
+  },
+  {
+   "@id": "urn:ujg:pack-me-up:connect-ask-surface",
+   "@type": "Surface",
+   "graphNodeRef": "urn:ujg:pack-me-up:connect-ask"
+  },
+  {
+   "@id": "urn:ujg:pack-me-up:connect-after-surface",
+   "@type": "Surface",
+   "graphNodeRef": "urn:ujg:pack-me-up:connect-after"
+  },
+  {
+   "@id": "urn:ujg:pack-me-up:connect-both-surface",
+   "@type": "Surface",
+   "graphNodeRef": "urn:ujg:pack-me-up:connect-both"
+  },
+  {
+   "@id": "urn:ujg:pack-me-up:share-dialog-surface",
+   "@type": "Surface",
+   "graphNodeRef": "urn:ujg:pack-me-up:share-dialog"
+  },
+  {
+   "@id": "urn:ujg:pack-me-up:share-invalid-surface",
+   "@type": "Surface",
+   "graphNodeRef": "urn:ujg:pack-me-up:share-invalid"
+  },
+  {
+   "@id": "urn:ujg:pack-me-up:share-unknown-surface",
+   "@type": "Surface",
+   "graphNodeRef": "urn:ujg:pack-me-up:share-unknown"
+  },
+  {
+   "@id": "urn:ujg:pack-me-up:share-found-surface",
+   "@type": "Surface",
+   "graphNodeRef": "urn:ujg:pack-me-up:share-found"
+  },
+  {
+   "@id": "urn:ujg:pack-me-up:share-granted-surface",
+   "@type": "Surface",
+   "graphNodeRef": "urn:ujg:pack-me-up:share-granted"
+  },
+  {
+   "@id": "urn:ujg:pack-me-up:share-coedited-surface",
+   "@type": "Surface",
+   "graphNodeRef": "urn:ujg:pack-me-up:share-coedited"
+  },
+  {
+   "@id": "urn:ujg:pack-me-up:share-revoked-surface",
+   "@type": "Surface",
+   "graphNodeRef": "urn:ujg:pack-me-up:share-revoked"
+  },
+  {
+   "@id": "urn:ujg:pack-me-up:share-public-surface",
+   "@type": "Surface",
+   "graphNodeRef": "urn:ujg:pack-me-up:share-public"
+  },
+  {
+   "@id": "urn:ujg:pack-me-up:share-publicdone-surface",
+   "@type": "Surface",
+   "graphNodeRef": "urn:ujg:pack-me-up:share-publicdone"
+  },
+  {
+   "@id": "urn:ujg:pack-me-up:received-signedout-surface",
+   "@type": "Surface",
+   "graphNodeRef": "urn:ujg:pack-me-up:received-signedout"
+  },
+  {
+   "@id": "urn:ujg:pack-me-up:received-prompt-surface",
+   "@type": "Surface",
+   "graphNodeRef": "urn:ujg:pack-me-up:received-prompt"
+  },
+  {
+   "@id": "urn:ujg:pack-me-up:received-list-surface",
+   "@type": "Surface",
+   "graphNodeRef": "urn:ujg:pack-me-up:received-list"
+  },
+  {
+   "@id": "urn:ujg:pack-me-up:received-inlists-surface",
+   "@type": "Surface",
+   "graphNodeRef": "urn:ujg:pack-me-up:received-inlists"
+  },
+  {
+   "@id": "urn:ujg:pack-me-up:received-public-surface",
+   "@type": "Surface",
+   "graphNodeRef": "urn:ujg:pack-me-up:received-public"
+  },
+  {
+   "@id": "urn:ujg:pack-me-up:received-revoked-surface",
+   "@type": "Surface",
+   "graphNodeRef": "urn:ujg:pack-me-up:received-revoked"
+  },
+  {
+   "@id": "urn:ujg:pack-me-up:sharing-out-surface",
+   "@type": "Surface",
+   "graphNodeRef": "urn:ujg:pack-me-up:sharing-out"
+  },
+  {
+   "@id": "urn:ujg:pack-me-up:sharing-overview-surface",
+   "@type": "Surface",
+   "graphNodeRef": "urn:ujg:pack-me-up:sharing-overview"
+  },
+  {
+   "@id": "urn:ujg:pack-me-up:sharing-invite-surface",
+   "@type": "Surface",
+   "graphNodeRef": "urn:ujg:pack-me-up:sharing-invite"
+  },
+  {
+   "@id": "urn:ujg:pack-me-up:sharing-redeemed-surface",
+   "@type": "Surface",
+   "graphNodeRef": "urn:ujg:pack-me-up:sharing-redeemed"
+  },
+  {
+   "@id": "urn:ujg:pack-me-up:sharing-revoked-surface",
+   "@type": "Surface",
+   "graphNodeRef": "urn:ujg:pack-me-up:sharing-revoked"
+  },
+  {
+   "@id": "urn:ujg:pack-me-up:sharing-withme-surface",
+   "@type": "Surface",
+   "graphNodeRef": "urn:ujg:pack-me-up:sharing-withme"
+  },
+  {
+   "@id": "urn:ujg:pack-me-up:sharing-refused-surface",
+   "@type": "Surface",
+   "graphNodeRef": "urn:ujg:pack-me-up:sharing-refused"
+  },
+  {
+   "@id": "urn:ujg:pack-me-up:invite-ready-surface",
+   "@type": "Surface",
+   "graphNodeRef": "urn:ujg:pack-me-up:invite-ready"
+  },
+  {
+   "@id": "urn:ujg:pack-me-up:invite-accepted-surface",
+   "@type": "Surface",
+   "graphNodeRef": "urn:ujg:pack-me-up:invite-accepted"
+  },
+  {
+   "@id": "urn:ujg:pack-me-up:foreign-lists-surface",
+   "@type": "Surface",
+   "graphNodeRef": "urn:ujg:pack-me-up:foreign-lists"
+  },
+  {
+   "@id": "urn:ujg:pack-me-up:foreign-empty-surface",
+   "@type": "Surface",
+   "graphNodeRef": "urn:ujg:pack-me-up:foreign-empty"
+  },
+  {
+   "@id": "urn:ujg:pack-me-up:foreign-list-surface",
+   "@type": "Surface",
+   "graphNodeRef": "urn:ujg:pack-me-up:foreign-list"
+  },
+  {
+   "@id": "urn:ujg:pack-me-up:foreign-questions-surface",
+   "@type": "Surface",
+   "graphNodeRef": "urn:ujg:pack-me-up:foreign-questions"
+  },
+  {
+   "@id": "urn:ujg:pack-me-up:foreign-denied-surface",
+   "@type": "Surface",
+   "graphNodeRef": "urn:ujg:pack-me-up:foreign-denied"
+  },
+  {
+   "@id": "urn:ujg:pack-me-up:backups-out-surface",
+   "@type": "Surface",
+   "graphNodeRef": "urn:ujg:pack-me-up:backups-out"
+  },
+  {
+   "@id": "urn:ujg:pack-me-up:backups-empty-surface",
+   "@type": "Surface",
+   "graphNodeRef": "urn:ujg:pack-me-up:backups-empty"
+  },
+  {
+   "@id": "urn:ujg:pack-me-up:backups-list-surface",
+   "@type": "Surface",
+   "graphNodeRef": "urn:ujg:pack-me-up:backups-list"
+  },
+  {
+   "@id": "urn:ujg:pack-me-up:data-page-surface",
+   "@type": "Surface",
+   "graphNodeRef": "urn:ujg:pack-me-up:data-page"
+  },
+  {
+   "@id": "urn:ujg:pack-me-up:data-device-surface",
+   "@type": "Surface",
+   "graphNodeRef": "urn:ujg:pack-me-up:data-device"
+  },
+  {
+   "@id": "urn:ujg:pack-me-up:data-everything-surface",
+   "@type": "Surface",
+   "graphNodeRef": "urn:ujg:pack-me-up:data-everything"
+  },
+  {
+   "@id": "urn:ujg:pack-me-up:settings-page-surface",
+   "@type": "Surface",
+   "graphNodeRef": "urn:ujg:pack-me-up:settings-page"
+  }
+ ]
+}

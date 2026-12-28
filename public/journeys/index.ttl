@@ -1,0 +1,21 @@
+@prefix schema: <http://schema.org/>.
+
+<> a schema:Dataset;
+    schema:name "User journeys of the Solid App Gallery's apps"@en;
+    schema:description "User Journey Graphs (UJG, JSON-LD), one per app, with the requests to the pod (.requests.ttl) and the pictures of each step (.screenshots.json)."@en;
+    schema:hasPart <booklice.ujg.jsonld>, <happy-track.ujg.jsonld>, <leptum.ujg.jsonld>, <media-kraken.ujg.jsonld>, <pack-me-up.ujg.jsonld>, <penny.ujg.jsonld>, <pod-pro.ujg.jsonld>, <podos-browser.ujg.jsonld>, <proxion.ujg.jsonld>, <solid-filemanager.ujg.jsonld>, <solid-memo.ujg.jsonld>, <solid-share.ujg.jsonld>, <solidfocus.ujg.jsonld>, <umai.ujg.jsonld>.
+
+<booklice.ujg.jsonld> a schema:DigitalDocument; schema:name "Booklice"@en; schema:about <urn:uuid:c5632c85-4733-419c-a83a-691c32afd227>; schema:encodingFormat "application/ld+json".
+<happy-track.ujg.jsonld> a schema:DigitalDocument; schema:name "Happy Track"@en; schema:about <https://solidproject.solidcommunity.net/catalog/data#Happy_Track_mu7la5nk>; schema:encodingFormat "application/ld+json".
+<leptum.ujg.jsonld> a schema:DigitalDocument; schema:name "Leptum (leptum)"@en; schema:about <https://solidproject.solidcommunity.net/catalog/data#Leptum_mt7hi4hy>; schema:encodingFormat "application/ld+json".
+<media-kraken.ujg.jsonld> a schema:DigitalDocument; schema:name "Media Kraken"@en; schema:about <urn:uuid:865a30b8-b57f-472d-b9cc-99f0a5c591e6>; schema:encodingFormat "application/ld+json".
+<pack-me-up.ujg.jsonld> a schema:DigitalDocument; schema:name "Pack Me Up"@en; schema:about <https://solidproject.solidcommunity.net/catalog/data#Pack_Me_Up_mrugwr7f>; schema:encodingFormat "application/ld+json".
+<penny.ujg.jsonld> a schema:DigitalDocument; schema:name "Penny"@en; schema:about <urn:uuid:9a6fb407-f587-47f3-b89e-9d5ac488edcf>; schema:encodingFormat "application/ld+json".
+<pod-pro.ujg.jsonld> a schema:DigitalDocument; schema:name "Pod Pro"@en; schema:about <urn:uuid:f8a13c88-b17c-4a18-9e74-48cec4d2af1e>; schema:encodingFormat "application/ld+json".
+<podos-browser.ujg.jsonld> a schema:DigitalDocument; schema:name "PodOS Browser"@en; schema:about <urn:uuid:3023b1b2-ba51-4763-9bcb-a37ba9310d8c>; schema:encodingFormat "application/ld+json".
+<proxion.ujg.jsonld> a schema:DigitalDocument; schema:name "Proxion"@en; schema:about <https://solidproject.solidcommunity.net/catalog/data#Proxion_msyx529p>; schema:encodingFormat "application/ld+json".
+<solid-filemanager.ujg.jsonld> a schema:DigitalDocument; schema:name "Solid Filemanager (Otto-AA)"@en; schema:about <urn:uuid:51f0c7dc-d7f1-4ae8-ae40-28077c45050b>; schema:encodingFormat "application/ld+json".
+<solid-memo.ujg.jsonld> a schema:DigitalDocument; schema:name "Solid Memo"@en; schema:about <https://solidproject.solidcommunity.net/catalog/data#Solid_Memo_mxns97su>; schema:encodingFormat "application/ld+json".
+<solid-share.ujg.jsonld> a schema:DigitalDocument; schema:name "Solid Share for Android"@en; schema:about <https://solidproject.solidcommunity.net/catalog/data#Solid_Share_muki1l80>; schema:encodingFormat "application/ld+json".
+<solidfocus.ujg.jsonld> a schema:DigitalDocument; schema:name "SolidFocus"@en; schema:about <urn:uuid:48f199c8-3ee1-4c77-9f8d-98215178c39e>; schema:encodingFormat "application/ld+json".
+<umai.ujg.jsonld> a schema:DigitalDocument; schema:name "Umai"@en; schema:about <urn:uuid:387508ca-7b30-4e1a-8aa3-32621b50096a>; schema:encodingFormat "application/ld+json".

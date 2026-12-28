@@ -13,7 +13,7 @@ import {
 } from "@/lib/apps";
 import { ScreenCard } from "@/components/cards";
 import { useDevice } from "@/lib/device-context";
-import { useAllRegions } from "@/lib/regions";
+import { appUsesTerm, useAllRegions } from "@/lib/regions";
 import { curie } from "@/lib/vocab";
 import { useHead, JsonLd, itemListJsonLd } from "@/lib/seo";
 import { cn } from "@/lib/utils";
@@ -83,7 +83,7 @@ export function Screens() {
     };
 
     const matched = apps.filter((a) => {
-      if (term && !allRegions.some((r) => r.appId === a.id && r.term === term)) return false;
+      if (term && !appUsesTerm(a.id, term, allRegions)) return false;
       if (cat && a.categoryKey !== cat) return false;
       if (status && a.status !== status) return false;
       if (q) {

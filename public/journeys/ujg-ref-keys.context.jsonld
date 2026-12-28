@@ -1,0 +1,55 @@
+{
+  "@context": {
+    "@version": 1.1,
+    "journeyRefs": {
+      "@id": "https://ujg.specs.openuji.org/ed/ns/surface#journeys",
+      "@type": "@id",
+      "@container": "@set"
+    },
+    "defaultEntryRef": {
+      "@id": "https://ujg.specs.openuji.org/ed/ns/graph#defaultEntry",
+      "@type": "@id"
+    },
+    "entryRefs": {
+      "@id": "https://ujg.specs.openuji.org/ed/ns/graph#entries",
+      "@type": "@id",
+      "@container": "@set"
+    },
+    "stateRefs": {
+      "@id": "https://ujg.specs.openuji.org/ed/ns/graph#states",
+      "@type": "@id",
+      "@container": "@set"
+    },
+    "transitionRefs": {
+      "@id": "https://ujg.specs.openuji.org/ed/ns/graph#transitions",
+      "@type": "@id",
+      "@container": "@set"
+    },
+    "exitRefs": {
+      "@id": "https://ujg.specs.openuji.org/ed/ns/graph#exits",
+      "@type": "@id",
+      "@container": "@set"
+    },
+    "stateRef": {
+      "@id": "https://ujg.specs.openuji.org/ed/ns/graph#state",
+      "@type": "@id"
+    },
+    "subjourneyRefs": {
+      "@id": "https://ujg.specs.openuji.org/ed/ns/graph#subjourneys",
+      "@type": "@id",
+      "@container": "@set"
+    },
+    "toEntryRef": {
+      "@id": "https://ujg.specs.openuji.org/ed/ns/graph#toEntry",
+      "@type": "@id"
+    },
+    "fromExitRef": {
+      "@id": "https://ujg.specs.openuji.org/ed/ns/graph#fromExit",
+      "@type": "@id"
+    },
+    "graphNodeRef": {
+      "@id": "https://ujg.specs.openuji.org/ed/ns/surface#graphNode",
+      "@type": "@id"
+    }
+  }
+}

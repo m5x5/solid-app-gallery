@@ -1,0 +1,2484 @@
+{
+ "@context": [
+  "https://ujg.specs.openuji.org/ed/ns/core.context.jsonld",
+  "https://ujg.specs.openuji.org/ed/ns/graph.context.jsonld",
+  "https://ujg.specs.openuji.org/ed/ns/surface.context.jsonld",
+  "https://solid-app-gallery.mpeters.dev/journeys/ujg-ref-keys.context.jsonld"
+ ],
+ "@id": "urn:ujg:penny",
+ "@type": "UJGDocument",
+ "nodes": [
+  {
+   "@id": "urn:ujg:penny:web",
+   "@type": "Touchpoint",
+   "label": "Penny (web)",
+   "journeyRefs": [
+    "urn:ujg:penny:app-journey",
+    "urn:ujg:penny:connect-journey",
+    "urn:ujg:penny:resource-journey",
+    "urn:ujg:penny:folder-journey",
+    "urn:ujg:penny:data-journey",
+    "urn:ujg:penny:file-journey",
+    "urn:ujg:penny:delete-journey",
+    "urn:ujg:penny:zip-journey",
+    "urn:ujg:penny:access-journey"
+   ]
+  },
+  {
+   "@id": "urn:ujg:penny:provider",
+   "@type": "Touchpoint",
+   "label": "Identity provider (web)",
+   "journeyRefs": [
+    "urn:ujg:penny:connect-journey"
+   ]
+  },
+  {
+   "@id": "urn:ujg:penny:app-open-entry",
+   "@type": "JourneyEntry",
+   "label": "Open penny.vincenttunru.com",
+   "stateRef": "urn:ujg:penny:app-starting"
+  },
+  {
+   "@id": "urn:ujg:penny:app-link-entry",
+   "@type": "JourneyEntry",
+   "label": "Open a link to a resource (/explore/?url=…)",
+   "stateRef": "urn:ujg:penny:app-resource-flow"
+  },
+  {
+   "@id": "urn:ujg:penny:app-starting",
+   "@type": "State",
+   "label": "Spinner while Penny checks for a finished sign-in or, with “Always auto-connect”, restores the last one"
+  },
+  {
+   "@id": "urn:ujg:penny:app-home-out",
+   "@type": "State",
+   "label": "Signed out: “URL:” field with “Go”, the form “Connect your Pod at:” and “What is this?”"
+  },
+  {
+   "@id": "urn:ujg:penny:app-home-in",
+   "@type": "State",
+   "label": "Signed in: “Pod(s) of: <name>” with one button per pod, “Your Profile” and “Disconnect”"
+  },
+  {
+   "@id": "urn:ujg:penny:app-connect-flow",
+   "@type": "CompositeState",
+   "label": "Connect a pod (sign in)",
+   "subjourneyRefs": [
+    "urn:ujg:penny:connect-journey"
+   ]
+  },
+  {
+   "@id": "urn:ujg:penny:app-resource-flow",
+   "@type": "CompositeState",
+   "label": "Look at a resource",
+   "subjourneyRefs": [
+    "urn:ujg:penny:resource-journey"
+   ]
+  },
+  {
+   "@id": "urn:ujg:penny:app-closed-exit",
+   "@type": "JourneyExit",
+   "label": "Penny closed"
+  },
+  {
+   "@id": "urn:ujg:penny:app-t1",
+   "@type": "Transition",
+   "label": "No session",
+   "from": "urn:ujg:penny:app-starting",
+   "to": "urn:ujg:penny:app-home-out",
+   "tags": [
+    "primary"
+   ]
+  },
+  {
+   "@id": "urn:ujg:penny:app-t2",
+   "@type": "Transition",
+   "label": "Back from the provider, or session restored",
+   "from": "urn:ujg:penny:app-starting",
+   "to": "urn:ujg:penny:app-home-in"
+  },
+  {
+   "@id": "urn:ujg:penny:app-t3",
+   "@type": "Transition",
+   "label": "Fill in the form, or “Connect Pod” in the header",
+   "from": "urn:ujg:penny:app-home-out",
+   "to": "urn:ujg:penny:app-connect-flow",
+   "tags": [
+    "primary"
+   ]
+  },
+  {
+   "@id": "urn:ujg:penny:app-t4",
+   "@type": "Transition",
+   "label": "Signed in",
+   "from": "urn:ujg:penny:app-connect-flow",
+   "to": "urn:ujg:penny:app-home-in",
+   "tags": [
+    "outcome"
+   ]
+  },
+  {
+   "@id": "urn:ujg:penny:app-t5",
+   "@type": "Transition",
+   "label": "Dialog closed or no provider found",
+   "from": "urn:ujg:penny:app-connect-flow",
+   "to": "urn:ujg:penny:app-home-out",
+   "tags": [
+    "cancel"
+   ]
+  },
+  {
+   "@id": "urn:ujg:penny:app-t6",
+   "@type": "Transition",
+   "label": "Type an address into “URL:” → “Go” (public resources need no sign-in)",
+   "from": "urn:ujg:penny:app-home-out",
+   "to": "urn:ujg:penny:app-resource-flow"
+  },
+  {
+   "@id": "urn:ujg:penny:app-t7",
+   "@type": "Transition",
+   "label": "Click a pod, the name or “Your Profile”, or type an address",
+   "from": "urn:ujg:penny:app-home-in",
+   "to": "urn:ujg:penny:app-resource-flow",
+   "tags": [
+    "primary"
+   ]
+  },
+  {
+   "@id": "urn:ujg:penny:app-t8",
+   "@type": "Transition",
+   "label": "“Penny” in the header (signed in)",
+   "from": "urn:ujg:penny:app-resource-flow",
+   "to": "urn:ujg:penny:app-home-in",
+   "tags": [
+    "back"
+   ]
+  },
+  {
+   "@id": "urn:ujg:penny:app-t9",
+   "@type": "Transition",
+   "label": "“Penny” in the header (signed out)",
+   "from": "urn:ujg:penny:app-resource-flow",
+   "to": "urn:ujg:penny:app-home-out",
+   "tags": [
+    "back"
+   ]
+  },
+  {
+   "@id": "urn:ujg:penny:app-t10",
+   "@type": "Transition",
+   "label": "“Disconnect”: signed out in Penny and “Always auto-connect” switched off",
+   "from": "urn:ujg:penny:app-home-in",
+   "to": "urn:ujg:penny:app-home-out"
+  },
+  {
+   "@id": "urn:ujg:penny:app-t11",
+   "@type": "Transition",
+   "label": "Close the tab",
+   "from": "urn:ujg:penny:app-home-out",
+   "to": "urn:ujg:penny:app-closed-exit"
+  },
+  {
+   "@id": "urn:ujg:penny:app-t12",
+   "@type": "Transition",
+   "label": "Close the tab: without “Always auto-connect” the sign-in is gone next time",
+   "from": "urn:ujg:penny:app-home-in",
+   "to": "urn:ujg:penny:app-closed-exit"
+  },
+  {
+   "@id": "urn:ujg:penny:app-journey",
+   "@type": "Journey",
+   "label": "Penny (start page)",
+   "defaultEntryRef": "urn:ujg:penny:app-open-entry",
+   "entryRefs": [
+    "urn:ujg:penny:app-open-entry",
+    "urn:ujg:penny:app-link-entry"
+   ],
+   "stateRefs": [
+    "urn:ujg:penny:app-starting",
+    "urn:ujg:penny:app-home-out",
+    "urn:ujg:penny:app-home-in",
+    "urn:ujg:penny:app-connect-flow",
+    "urn:ujg:penny:app-resource-flow"
+   ],
+   "transitionRefs": [
+    "urn:ujg:penny:app-t1",
+    "urn:ujg:penny:app-t2",
+    "urn:ujg:penny:app-t3",
+    "urn:ujg:penny:app-t4",
+    "urn:ujg:penny:app-t5",
+    "urn:ujg:penny:app-t6",
+    "urn:ujg:penny:app-t7",
+    "urn:ujg:penny:app-t8",
+    "urn:ujg:penny:app-t9",
+    "urn:ujg:penny:app-t10",
+    "urn:ujg:penny:app-t11",
+    "urn:ujg:penny:app-t12"
+   ],
+   "exitRefs": [
+    "urn:ujg:penny:app-closed-exit"
+   ]
+  },
+  {
+   "@id": "urn:ujg:penny:connect-form-entry",
+   "@type": "JourneyEntry",
+   "label": "Form on the start page, in the “Connect Pod” dialog, or below “You do not have permission…”",
+   "stateRef": "urn:ujg:penny:connect-form"
+  },
+  {
+   "@id": "urn:ujg:penny:connect-form",
+   "@type": "State",
+   "label": "“Connect your Pod at:” with the last provider used (at first https://solidcommunity.net), ten suggestions, any address can be typed; checkbox “Always auto-connect”"
+  },
+  {
+   "@id": "urn:ujg:penny:connect-checking",
+   "@type": "State",
+   "label": "Spinner: Penny looks for the provider’s configuration"
+  },
+  {
+   "@id": "urn:ujg:penny:connect-not-found",
+   "@type": "State",
+   "label": "Message “Could not find a Solid Pod at …. Please check the name and try again.”",
+   "tags": [
+    "error"
+   ]
+  },
+  {
+   "@id": "urn:ujg:penny:connect-webid",
+   "@type": "State",
+   "label": "A WebID was typed: “It looks like your Pod is located at …. Use that to connect your Pod?”"
+  },
+  {
+   "@id": "urn:ujg:penny:connect-suggestion",
+   "@type": "State",
+   "label": "Known old or wrong address (Inrupt, use.id, solid.community): “Did you mean …?” or “Inrupt has deprecated broker.pod.inrupt.com. …”"
+  },
+  {
+   "@id": "urn:ujg:penny:connect-provider",
+   "@type": "State",
+   "label": "The provider’s own pages: password and consent for the app “Penny”"
+  },
+  {
+   "@id": "urn:ujg:penny:connect-in-exit",
+   "@type": "JourneyExit",
+   "label": "Signed in"
+  },
+  {
+   "@id": "urn:ujg:penny:connect-cancelled-exit",
+   "@type": "JourneyExit",
+   "label": "Not signed in"
+  },
+  {
+   "@id": "urn:ujg:penny:connect-t1",
+   "@type": "Transition",
+   "label": "“Connect”",
+   "from": "urn:ujg:penny:connect-form",
+   "to": "urn:ujg:penny:connect-checking",
+   "tags": [
+    "primary"
+   ]
+  },
+  {
+   "@id": "urn:ujg:penny:connect-t2",
+   "@type": "Transition",
+   "label": "Provider found: sent there (code with PKCE; the access token is bound to a DPoP key)",
+   "from": "urn:ujg:penny:connect-checking",
+   "to": "urn:ujg:penny:connect-provider",
+   "tags": [
+    "primary"
+   ]
+  },
+  {
+   "@id": "urn:ujg:penny:connect-t3",
+   "@type": "Transition",
+   "label": "No provider at this address",
+   "from": "urn:ujg:penny:connect-checking",
+   "to": "urn:ujg:penny:connect-not-found",
+   "tags": [
+    "error"
+   ]
+  },
+  {
+   "@id": "urn:ujg:penny:connect-t4",
+   "@type": "Transition",
+   "label": "The address is a public WebID document that names its provider",
+   "from": "urn:ujg:penny:connect-checking",
+   "to": "urn:ujg:penny:connect-webid",
+   "tags": [
+    "error"
+   ]
+  },
+  {
+   "@id": "urn:ujg:penny:connect-t5",
+   "@type": "Transition",
+   "label": "The address is on Penny’s short list of common mistakes",
+   "from": "urn:ujg:penny:connect-checking",
+   "to": "urn:ujg:penny:connect-suggestion",
+   "tags": [
+    "error"
+   ]
+  },
+  {
+   "@id": "urn:ujg:penny:connect-t6",
+   "@type": "Transition",
+   "label": "Correct the address",
+   "from": "urn:ujg:penny:connect-not-found",
+   "to": "urn:ujg:penny:connect-form"
+  },
+  {
+   "@id": "urn:ujg:penny:connect-t7",
+   "@type": "Transition",
+   "label": "Click “Use that to connect your Pod?”",
+   "from": "urn:ujg:penny:connect-webid",
+   "to": "urn:ujg:penny:connect-provider"
+  },
+  {
+   "@id": "urn:ujg:penny:connect-t8",
+   "@type": "Transition",
+   "label": "Click the suggestion",
+   "from": "urn:ujg:penny:connect-suggestion",
+   "to": "urn:ujg:penny:connect-provider"
+  },
+  {
+   "@id": "urn:ujg:penny:connect-t9",
+   "@type": "Transition",
+   "label": "Ignore the suggestion",
+   "from": "urn:ujg:penny:connect-suggestion",
+   "to": "urn:ujg:penny:connect-form",
+   "tags": [
+    "back"
+   ]
+  },
+  {
+   "@id": "urn:ujg:penny:connect-t10",
+   "@type": "Transition",
+   "label": "Allowed: back to the page where the person started",
+   "from": "urn:ujg:penny:connect-provider",
+   "to": "urn:ujg:penny:connect-in-exit",
+   "tags": [
+    "outcome"
+   ]
+  },
+  {
+   "@id": "urn:ujg:penny:connect-t11",
+   "@type": "Transition",
+   "label": "Refused or gone back",
+   "from": "urn:ujg:penny:connect-provider",
+   "to": "urn:ujg:penny:connect-cancelled-exit",
+   "tags": [
+    "cancel"
+   ]
+  },
+  {
+   "@id": "urn:ujg:penny:connect-t12",
+   "@type": "Transition",
+   "label": "Close the dialog",
+   "from": "urn:ujg:penny:connect-form",
+   "to": "urn:ujg:penny:connect-cancelled-exit",
+   "tags": [
+    "cancel"
+   ]
+  },
+  {
+   "@id": "urn:ujg:penny:connect-journey",
+   "@type": "Journey",
+   "label": "Connect a pod (sign in)",
+   "defaultEntryRef": "urn:ujg:penny:connect-form-entry",
+   "entryRefs": [
+    "urn:ujg:penny:connect-form-entry"
+   ],
+   "stateRefs": [
+    "urn:ujg:penny:connect-form",
+    "urn:ujg:penny:connect-checking",
+    "urn:ujg:penny:connect-not-found",
+    "urn:ujg:penny:connect-webid",
+    "urn:ujg:penny:connect-suggestion",
+    "urn:ujg:penny:connect-provider"
+   ],
+   "transitionRefs": [
+    "urn:ujg:penny:connect-t1",
+    "urn:ujg:penny:connect-t2",
+    "urn:ujg:penny:connect-t3",
+    "urn:ujg:penny:connect-t4",
+    "urn:ujg:penny:connect-t5",
+    "urn:ujg:penny:connect-t6",
+    "urn:ujg:penny:connect-t7",
+    "urn:ujg:penny:connect-t8",
+    "urn:ujg:penny:connect-t9",
+    "urn:ujg:penny:connect-t10",
+    "urn:ujg:penny:connect-t11",
+    "urn:ujg:penny:connect-t12"
+   ],
+   "exitRefs": [
+    "urn:ujg:penny:connect-in-exit",
+    "urn:ujg:penny:connect-cancelled-exit"
+   ]
+  },
+  {
+   "@id": "urn:ujg:penny:resource-address-entry",
+   "@type": "JourneyEntry",
+   "label": "Address chosen",
+   "stateRef": "urn:ujg:penny:resource-loading"
+  },
+  {
+   "@id": "urn:ujg:penny:resource-loading",
+   "@type": "State",
+   "label": "Spinner while the resource is read from its server"
+  },
+  {
+   "@id": "urn:ujg:penny:resource-denied",
+   "@type": "State",
+   "label": "“You do not have permission to view this Resource.”; signed out with the connect form below it",
+   "tags": [
+    "error"
+   ]
+  },
+  {
+   "@id": "urn:ujg:penny:resource-missing",
+   "@type": "State",
+   "label": "“This Resource does not exist.”",
+   "tags": [
+    "error"
+   ]
+  },
+  {
+   "@id": "urn:ujg:penny:resource-unknown",
+   "@type": "State",
+   "label": "“An unknown error (…) occurred.” (other status)",
+   "tags": [
+    "error"
+   ]
+  },
+  {
+   "@id": "urn:ujg:penny:resource-address",
+   "@type": "State",
+   "label": "Pencil next to the path: the address becomes a field that also takes relative input such as ../"
+  },
+  {
+   "@id": "urn:ujg:penny:resource-tree",
+   "@type": "State",
+   "label": "“Expand tree view”: folder tree of the whole storage on the left (from 1024 px width)"
+  },
+  {
+   "@id": "urn:ujg:penny:resource-connect-flow",
+   "@type": "CompositeState",
+   "label": "Connect a pod (sign in)",
+   "subjourneyRefs": [
+    "urn:ujg:penny:connect-journey"
+   ]
+  },
+  {
+   "@id": "urn:ujg:penny:resource-folder-flow",
+   "@type": "CompositeState",
+   "label": "Folder",
+   "subjourneyRefs": [
+    "urn:ujg:penny:folder-journey"
+   ]
+  },
+  {
+   "@id": "urn:ujg:penny:resource-data-flow",
+   "@type": "CompositeState",
+   "label": "Data as things and properties",
+   "subjourneyRefs": [
+    "urn:ujg:penny:data-journey"
+   ]
+  },
+  {
+   "@id": "urn:ujg:penny:resource-file-flow",
+   "@type": "CompositeState",
+   "label": "File",
+   "subjourneyRefs": [
+    "urn:ujg:penny:file-journey"
+   ]
+  },
+  {
+   "@id": "urn:ujg:penny:resource-home-exit",
+   "@type": "JourneyExit",
+   "label": "Back to the start page"
+  },
+  {
+   "@id": "urn:ujg:penny:resource-t1",
+   "@type": "Transition",
+   "label": "It is a container",
+   "from": "urn:ujg:penny:resource-loading",
+   "to": "urn:ujg:penny:resource-folder-flow",
+   "tags": [
+    "primary"
+   ]
+  },
+  {
+   "@id": "urn:ujg:penny:resource-t2",
+   "@type": "Transition",
+   "label": "It can be served as Turtle",
+   "from": "urn:ujg:penny:resource-loading",
+   "to": "urn:ujg:penny:resource-data-flow"
+  },
+  {
+   "@id": "urn:ujg:penny:resource-t3",
+   "@type": "Transition",
+   "label": "Anything else",
+   "from": "urn:ujg:penny:resource-loading",
+   "to": "urn:ujg:penny:resource-file-flow"
+  },
+  {
+   "@id": "urn:ujg:penny:resource-t4",
+   "@type": "Transition",
+   "label": "Server answers 401 or 403",
+   "from": "urn:ujg:penny:resource-loading",
+   "to": "urn:ujg:penny:resource-denied",
+   "tags": [
+    "error"
+   ]
+  },
+  {
+   "@id": "urn:ujg:penny:resource-t5",
+   "@type": "Transition",
+   "label": "Server answers 404",
+   "from": "urn:ujg:penny:resource-loading",
+   "to": "urn:ujg:penny:resource-missing",
+   "tags": [
+    "error"
+   ]
+  },
+  {
+   "@id": "urn:ujg:penny:resource-t6",
+   "@type": "Transition",
+   "label": "Any other error",
+   "from": "urn:ujg:penny:resource-loading",
+   "to": "urn:ujg:penny:resource-unknown",
+   "tags": [
+    "error"
+   ]
+  },
+  {
+   "@id": "urn:ujg:penny:resource-t7",
+   "@type": "Transition",
+   "label": "Use the form below the message",
+   "from": "urn:ujg:penny:resource-denied",
+   "to": "urn:ujg:penny:resource-connect-flow"
+  },
+  {
+   "@id": "urn:ujg:penny:resource-t8",
+   "@type": "Transition",
+   "label": "Signed in: the same resource again",
+   "from": "urn:ujg:penny:resource-connect-flow",
+   "to": "urn:ujg:penny:resource-loading"
+  },
+  {
+   "@id": "urn:ujg:penny:resource-t9",
+   "@type": "Transition",
+   "label": "Not signed in",
+   "from": "urn:ujg:penny:resource-connect-flow",
+   "to": "urn:ujg:penny:resource-denied",
+   "tags": [
+    "cancel"
+   ]
+  },
+  {
+   "@id": "urn:ujg:penny:resource-t10",
+   "@type": "Transition",
+   "label": "Pencil: try another address",
+   "from": "urn:ujg:penny:resource-missing",
+   "to": "urn:ujg:penny:resource-address"
+  },
+  {
+   "@id": "urn:ujg:penny:resource-t11",
+   "@type": "Transition",
+   "label": "Pencil: try another address",
+   "from": "urn:ujg:penny:resource-unknown",
+   "to": "urn:ujg:penny:resource-address"
+  },
+  {
+   "@id": "urn:ujg:penny:resource-t12",
+   "@type": "Transition",
+   "label": "“Penny”",
+   "from": "urn:ujg:penny:resource-missing",
+   "to": "urn:ujg:penny:resource-home-exit",
+   "tags": [
+    "back"
+   ]
+  },
+  {
+   "@id": "urn:ujg:penny:resource-t13",
+   "@type": "Transition",
+   "label": "Open something in the folder, or another folder in the path",
+   "from": "urn:ujg:penny:resource-folder-flow",
+   "to": "urn:ujg:penny:resource-loading",
+   "tags": [
+    "primary"
+   ]
+  },
+  {
+   "@id": "urn:ujg:penny:resource-t14",
+   "@type": "Transition",
+   "label": "Follow a link to a resource on the same server or in the own pod (other links open a new tab)",
+   "from": "urn:ujg:penny:resource-data-flow",
+   "to": "urn:ujg:penny:resource-loading"
+  },
+  {
+   "@id": "urn:ujg:penny:resource-t15",
+   "@type": "Transition",
+   "label": "“Penny”",
+   "from": "urn:ujg:penny:resource-data-flow",
+   "to": "urn:ujg:penny:resource-home-exit",
+   "tags": [
+    "back"
+   ]
+  },
+  {
+   "@id": "urn:ujg:penny:resource-t16",
+   "@type": "Transition",
+   "label": "Click a folder in the path",
+   "from": "urn:ujg:penny:resource-file-flow",
+   "to": "urn:ujg:penny:resource-loading"
+  },
+  {
+   "@id": "urn:ujg:penny:resource-t17",
+   "@type": "Transition",
+   "label": "“Penny”",
+   "from": "urn:ujg:penny:resource-file-flow",
+   "to": "urn:ujg:penny:resource-home-exit",
+   "tags": [
+    "back"
+   ]
+  },
+  {
+   "@id": "urn:ujg:penny:resource-t18",
+   "@type": "Transition",
+   "label": "“Penny”",
+   "from": "urn:ujg:penny:resource-folder-flow",
+   "to": "urn:ujg:penny:resource-home-exit",
+   "tags": [
+    "back"
+   ]
+  },
+  {
+   "@id": "urn:ujg:penny:resource-t19",
+   "@type": "Transition",
+   "label": "“Expand tree view” (remembered for next time)",
+   "from": "urn:ujg:penny:resource-folder-flow",
+   "to": "urn:ujg:penny:resource-tree"
+  },
+  {
+   "@id": "urn:ujg:penny:resource-t20",
+   "@type": "Transition",
+   "label": "Click a folder or file",
+   "from": "urn:ujg:penny:resource-tree",
+   "to": "urn:ujg:penny:resource-loading"
+  },
+  {
+   "@id": "urn:ujg:penny:resource-t21",
+   "@type": "Transition",
+   "label": "“Collapse tree view”",
+   "from": "urn:ujg:penny:resource-tree",
+   "to": "urn:ujg:penny:resource-folder-flow",
+   "tags": [
+    "back"
+   ]
+  },
+  {
+   "@id": "urn:ujg:penny:resource-t22",
+   "@type": "Transition",
+   "label": "Pencil “View another Resource”",
+   "from": "urn:ujg:penny:resource-folder-flow",
+   "to": "urn:ujg:penny:resource-address"
+  },
+  {
+   "@id": "urn:ujg:penny:resource-t23",
+   "@type": "Transition",
+   "label": "“Go”",
+   "from": "urn:ujg:penny:resource-address",
+   "to": "urn:ujg:penny:resource-loading"
+  },
+  {
+   "@id": "urn:ujg:penny:resource-journey",
+   "@type": "Journey",
+   "label": "Look at a resource",
+   "defaultEntryRef": "urn:ujg:penny:resource-address-entry",
+   "entryRefs": [
+    "urn:ujg:penny:resource-address-entry"
+   ],
+   "stateRefs": [
+    "urn:ujg:penny:resource-loading",
+    "urn:ujg:penny:resource-denied",
+    "urn:ujg:penny:resource-missing",
+    "urn:ujg:penny:resource-unknown",
+    "urn:ujg:penny:resource-address",
+    "urn:ujg:penny:resource-tree",
+    "urn:ujg:penny:resource-connect-flow",
+    "urn:ujg:penny:resource-folder-flow",
+    "urn:ujg:penny:resource-data-flow",
+    "urn:ujg:penny:resource-file-flow"
+   ],
+   "transitionRefs": [
+    "urn:ujg:penny:resource-t1",
+    "urn:ujg:penny:resource-t2",
+    "urn:ujg:penny:resource-t3",
+    "urn:ujg:penny:resource-t4",
+    "urn:ujg:penny:resource-t5",
+    "urn:ujg:penny:resource-t6",
+    "urn:ujg:penny:resource-t7",
+    "urn:ujg:penny:resource-t8",
+    "urn:ujg:penny:resource-t9",
+    "urn:ujg:penny:resource-t10",
+    "urn:ujg:penny:resource-t11",
+    "urn:ujg:penny:resource-t12",
+    "urn:ujg:penny:resource-t13",
+    "urn:ujg:penny:resource-t14",
+    "urn:ujg:penny:resource-t15",
+    "urn:ujg:penny:resource-t16",
+    "urn:ujg:penny:resource-t17",
+    "urn:ujg:penny:resource-t18",
+    "urn:ujg:penny:resource-t19",
+    "urn:ujg:penny:resource-t20",
+    "urn:ujg:penny:resource-t21",
+    "urn:ujg:penny:resource-t22",
+    "urn:ujg:penny:resource-t23"
+   ],
+   "exitRefs": [
+    "urn:ujg:penny:resource-home-exit"
+   ]
+  },
+  {
+   "@id": "urn:ujg:penny:folder-open-entry",
+   "@type": "JourneyEntry",
+   "label": "Folder opened",
+   "stateRef": "urn:ujg:penny:folder-list"
+  },
+  {
+   "@id": "urn:ujg:penny:folder-list",
+   "@type": "State",
+   "label": "“Contained resources”: folders first, then files; below them “Add Resource” and “Upload file(s)” (only signed in), the folder’s own “Things”, “Linked Resources” and “Danger Zone”"
+  },
+  {
+   "@id": "urn:ujg:penny:folder-name",
+   "@type": "State",
+   "label": "“Add Resource”: field “e.g. resource-name or container-name/”; a / at the end makes a folder"
+  },
+  {
+   "@id": "urn:ujg:penny:folder-created",
+   "@type": "State",
+   "label": "“Resource created. View.”"
+  },
+  {
+   "@id": "urn:ujg:penny:folder-taken",
+   "@type": "State",
+   "label": "Name in use: nothing is said, the field stays",
+   "tags": [
+    "error"
+   ]
+  },
+  {
+   "@id": "urn:ujg:penny:folder-uploading",
+   "@type": "State",
+   "label": "Files are sent at once, without progress"
+  },
+  {
+   "@id": "urn:ujg:penny:folder-uploaded",
+   "@type": "State",
+   "label": "“File uploaded.” or “2 files uploaded.”"
+  },
+  {
+   "@id": "urn:ujg:penny:folder-upload-failed",
+   "@type": "State",
+   "label": "“You do not have permission to upload files in this Container.” or “Could not upload the file.”",
+   "tags": [
+    "error"
+   ]
+  },
+  {
+   "@id": "urn:ujg:penny:folder-zip-flow",
+   "@type": "CompositeState",
+   "label": "Download all as zip",
+   "subjourneyRefs": [
+    "urn:ujg:penny:zip-journey"
+   ]
+  },
+  {
+   "@id": "urn:ujg:penny:folder-delete-flow",
+   "@type": "CompositeState",
+   "label": "Delete",
+   "subjourneyRefs": [
+    "urn:ujg:penny:delete-journey"
+   ]
+  },
+  {
+   "@id": "urn:ujg:penny:folder-access-flow",
+   "@type": "CompositeState",
+   "label": "Access rights",
+   "subjourneyRefs": [
+    "urn:ujg:penny:access-journey"
+   ]
+  },
+  {
+   "@id": "urn:ujg:penny:folder-data-flow",
+   "@type": "CompositeState",
+   "label": "The folder’s own data",
+   "subjourneyRefs": [
+    "urn:ujg:penny:data-journey"
+   ]
+  },
+  {
+   "@id": "urn:ujg:penny:folder-open-exit",
+   "@type": "JourneyExit",
+   "label": "Another resource opened"
+  },
+  {
+   "@id": "urn:ujg:penny:folder-t1",
+   "@type": "Transition",
+   "label": "Click a folder or file",
+   "from": "urn:ujg:penny:folder-list",
+   "to": "urn:ujg:penny:folder-open-exit",
+   "tags": [
+    "primary"
+   ]
+  },
+  {
+   "@id": "urn:ujg:penny:folder-t2",
+   "@type": "Transition",
+   "label": "“Add Resource”",
+   "from": "urn:ujg:penny:folder-list",
+   "to": "urn:ujg:penny:folder-name"
+  },
+  {
+   "@id": "urn:ujg:penny:folder-t3",
+   "@type": "Transition",
+   "label": "Tick or Enter: an empty Turtle document (PUT with If-None-Match: *) or a folder",
+   "from": "urn:ujg:penny:folder-name",
+   "to": "urn:ujg:penny:folder-created",
+   "tags": [
+    "pod-write",
+    "outcome"
+   ]
+  },
+  {
+   "@id": "urn:ujg:penny:folder-t4",
+   "@type": "Transition",
+   "label": "The name already exists: the server refuses, Penny shows no message",
+   "from": "urn:ujg:penny:folder-name",
+   "to": "urn:ujg:penny:folder-taken",
+   "tags": [
+    "error"
+   ]
+  },
+  {
+   "@id": "urn:ujg:penny:folder-t5",
+   "@type": "Transition",
+   "label": "Try another name",
+   "from": "urn:ujg:penny:folder-taken",
+   "to": "urn:ujg:penny:folder-name"
+  },
+  {
+   "@id": "urn:ujg:penny:folder-t6",
+   "@type": "Transition",
+   "label": "Click elsewhere: field closes",
+   "from": "urn:ujg:penny:folder-name",
+   "to": "urn:ujg:penny:folder-list",
+   "tags": [
+    "cancel"
+   ]
+  },
+  {
+   "@id": "urn:ujg:penny:folder-t7",
+   "@type": "Transition",
+   "label": "“View.”",
+   "from": "urn:ujg:penny:folder-created",
+   "to": "urn:ujg:penny:folder-open-exit"
+  },
+  {
+   "@id": "urn:ujg:penny:folder-t8",
+   "@type": "Transition",
+   "label": "Message disappears after 5 s",
+   "from": "urn:ujg:penny:folder-created",
+   "to": "urn:ujg:penny:folder-list"
+  },
+  {
+   "@id": "urn:ujg:penny:folder-t9",
+   "@type": "Transition",
+   "label": "“Upload file(s)” or drop files on it (one or several, no folders)",
+   "from": "urn:ujg:penny:folder-list",
+   "to": "urn:ujg:penny:folder-uploading"
+  },
+  {
+   "@id": "urn:ujg:penny:folder-t10",
+   "@type": "Transition",
+   "label": "All sent (POST; the name is only a suggestion to the server)",
+   "from": "urn:ujg:penny:folder-uploading",
+   "to": "urn:ujg:penny:folder-uploaded",
+   "tags": [
+    "pod-write",
+    "outcome"
+   ]
+  },
+  {
+   "@id": "urn:ujg:penny:folder-t11",
+   "@type": "Transition",
+   "label": "At least one failed; which one isn’t said, the others are saved",
+   "from": "urn:ujg:penny:folder-uploading",
+   "to": "urn:ujg:penny:folder-upload-failed",
+   "tags": [
+    "error"
+   ]
+  },
+  {
+   "@id": "urn:ujg:penny:folder-t12",
+   "@type": "Transition",
+   "label": "The list is read again; a file whose name was in use has got another name from the server, Penny doesn’t say so",
+   "from": "urn:ujg:penny:folder-uploaded",
+   "to": "urn:ujg:penny:folder-list"
+  },
+  {
+   "@id": "urn:ujg:penny:folder-t13",
+   "@type": "Transition",
+   "label": "Back in the folder",
+   "from": "urn:ujg:penny:folder-upload-failed",
+   "to": "urn:ujg:penny:folder-list"
+  },
+  {
+   "@id": "urn:ujg:penny:folder-t14",
+   "@type": "Transition",
+   "label": "Arrow button “Download all”",
+   "from": "urn:ujg:penny:folder-list",
+   "to": "urn:ujg:penny:folder-zip-flow"
+  },
+  {
+   "@id": "urn:ujg:penny:folder-t15",
+   "@type": "Transition",
+   "label": "Done or cancelled",
+   "from": "urn:ujg:penny:folder-zip-flow",
+   "to": "urn:ujg:penny:folder-list",
+   "tags": [
+    "back"
+   ]
+  },
+  {
+   "@id": "urn:ujg:penny:folder-t16",
+   "@type": "Transition",
+   "label": "“Delete resource” in the “Danger Zone”",
+   "from": "urn:ujg:penny:folder-list",
+   "to": "urn:ujg:penny:folder-delete-flow"
+  },
+  {
+   "@id": "urn:ujg:penny:folder-t17",
+   "@type": "Transition",
+   "label": "Cancelled",
+   "from": "urn:ujg:penny:folder-delete-flow",
+   "to": "urn:ujg:penny:folder-list",
+   "tags": [
+    "cancel"
+   ]
+  },
+  {
+   "@id": "urn:ujg:penny:folder-t18",
+   "@type": "Transition",
+   "label": "Deleted",
+   "from": "urn:ujg:penny:folder-delete-flow",
+   "to": "urn:ujg:penny:folder-open-exit"
+  },
+  {
+   "@id": "urn:ujg:penny:folder-t19",
+   "@type": "Transition",
+   "label": "“Linked Resources”",
+   "from": "urn:ujg:penny:folder-list",
+   "to": "urn:ujg:penny:folder-access-flow"
+  },
+  {
+   "@id": "urn:ujg:penny:folder-t20",
+   "@type": "Transition",
+   "label": "Back to the folder",
+   "from": "urn:ujg:penny:folder-access-flow",
+   "to": "urn:ujg:penny:folder-list",
+   "tags": [
+    "back"
+   ]
+  },
+  {
+   "@id": "urn:ujg:penny:folder-t21",
+   "@type": "Transition",
+   "label": "“Things”",
+   "from": "urn:ujg:penny:folder-list",
+   "to": "urn:ujg:penny:folder-data-flow"
+  },
+  {
+   "@id": "urn:ujg:penny:folder-t22",
+   "@type": "Transition",
+   "label": "Back up",
+   "from": "urn:ujg:penny:folder-data-flow",
+   "to": "urn:ujg:penny:folder-list",
+   "tags": [
+    "back"
+   ]
+  },
+  {
+   "@id": "urn:ujg:penny:folder-journey",
+   "@type": "Journey",
+   "label": "Folder",
+   "defaultEntryRef": "urn:ujg:penny:folder-open-entry",
+   "entryRefs": [
+    "urn:ujg:penny:folder-open-entry"
+   ],
+   "stateRefs": [
+    "urn:ujg:penny:folder-list",
+    "urn:ujg:penny:folder-name",
+    "urn:ujg:penny:folder-created",
+    "urn:ujg:penny:folder-taken",
+    "urn:ujg:penny:folder-uploading",
+    "urn:ujg:penny:folder-uploaded",
+    "urn:ujg:penny:folder-upload-failed",
+    "urn:ujg:penny:folder-zip-flow",
+    "urn:ujg:penny:folder-delete-flow",
+    "urn:ujg:penny:folder-access-flow",
+    "urn:ujg:penny:folder-data-flow"
+   ],
+   "transitionRefs": [
+    "urn:ujg:penny:folder-t1",
+    "urn:ujg:penny:folder-t2",
+    "urn:ujg:penny:folder-t3",
+    "urn:ujg:penny:folder-t4",
+    "urn:ujg:penny:folder-t5",
+    "urn:ujg:penny:folder-t6",
+    "urn:ujg:penny:folder-t7",
+    "urn:ujg:penny:folder-t8",
+    "urn:ujg:penny:folder-t9",
+    "urn:ujg:penny:folder-t10",
+    "urn:ujg:penny:folder-t11",
+    "urn:ujg:penny:folder-t12",
+    "urn:ujg:penny:folder-t13",
+    "urn:ujg:penny:folder-t14",
+    "urn:ujg:penny:folder-t15",
+    "urn:ujg:penny:folder-t16",
+    "urn:ujg:penny:folder-t17",
+    "urn:ujg:penny:folder-t18",
+    "urn:ujg:penny:folder-t19",
+    "urn:ujg:penny:folder-t20",
+    "urn:ujg:penny:folder-t21",
+    "urn:ujg:penny:folder-t22"
+   ],
+   "exitRefs": [
+    "urn:ujg:penny:folder-open-exit"
+   ]
+  },
+  {
+   "@id": "urn:ujg:penny:data-open-entry",
+   "@type": "JourneyEntry",
+   "label": "Resource with data opened",
+   "stateRef": "urn:ujg:penny:data-things"
+  },
+  {
+   "@id": "urn:ujg:penny:data-things",
+   "@type": "State",
+   "label": "“Things”: one card per thing with its properties, each value with a bin (with write access); “New Thing”, “New property” and buttons for URL, String, Integer, Decimal, Datetime"
+  },
+  {
+   "@id": "urn:ujg:penny:data-empty",
+   "@type": "State",
+   "label": "“This resource is empty.”"
+  },
+  {
+   "@id": "urn:ujg:penny:data-thing-url",
+   "@type": "State",
+   "label": "“New Thing”: address of the thing, proposed as #<time stamp>"
+  },
+  {
+   "@id": "urn:ujg:penny:data-property",
+   "@type": "State",
+   "label": "“New property”: address of the property, with suggestions from known vocabularies"
+  },
+  {
+   "@id": "urn:ujg:penny:data-value",
+   "@type": "State",
+   "label": "Field for a value of the chosen type; “Set locale” for text"
+  },
+  {
+   "@id": "urn:ujg:penny:data-saved",
+   "@type": "State",
+   "label": "“Saved. Undo.”"
+  },
+  {
+   "@id": "urn:ujg:penny:data-refused",
+   "@type": "State",
+   "label": "“You do not have permission to do that.” (delete only)",
+   "tags": [
+    "error"
+   ]
+  },
+  {
+   "@id": "urn:ujg:penny:data-silent",
+   "@type": "State",
+   "label": "Adding a value failed: no message, the field is simply empty again",
+   "tags": [
+    "error"
+   ]
+  },
+  {
+   "@id": "urn:ujg:penny:data-turtle",
+   "@type": "State",
+   "label": "“Raw Turtle”: the whole document as text, “Warning: typos and other syntactic errors can make your data unreadable.”"
+  },
+  {
+   "@id": "urn:ujg:penny:data-turtle-error",
+   "@type": "State",
+   "label": "“There was an error saving your Turtle.”",
+   "tags": [
+    "error"
+   ]
+  },
+  {
+   "@id": "urn:ujg:penny:data-broken",
+   "@type": "State",
+   "label": "After a typo was saved: “An unknown error occurred.” The document can’t be shown, repaired or deleted here any more",
+   "tags": [
+    "error"
+   ]
+  },
+  {
+   "@id": "urn:ujg:penny:data-clientid",
+   "@type": "State",
+   "label": "A resource called clientid.jsonld that is empty or already a client identifier: form “Client Identifier” with name and redirect addresses"
+  },
+  {
+   "@id": "urn:ujg:penny:data-delete-flow",
+   "@type": "CompositeState",
+   "label": "Delete",
+   "subjourneyRefs": [
+    "urn:ujg:penny:delete-journey"
+   ]
+  },
+  {
+   "@id": "urn:ujg:penny:data-access-flow",
+   "@type": "CompositeState",
+   "label": "Access rights",
+   "subjourneyRefs": [
+    "urn:ujg:penny:access-journey"
+   ]
+  },
+  {
+   "@id": "urn:ujg:penny:data-leave-exit",
+   "@type": "JourneyExit",
+   "label": "Leave the resource"
+  },
+  {
+   "@id": "urn:ujg:penny:data-t1",
+   "@type": "Transition",
+   "label": "Follow a link, the path or “Penny”",
+   "from": "urn:ujg:penny:data-things",
+   "to": "urn:ujg:penny:data-leave-exit",
+   "tags": [
+    "primary"
+   ]
+  },
+  {
+   "@id": "urn:ujg:penny:data-t2",
+   "@type": "Transition",
+   "label": "Path or “Penny”",
+   "from": "urn:ujg:penny:data-empty",
+   "to": "urn:ujg:penny:data-leave-exit",
+   "tags": [
+    "back"
+   ]
+  },
+  {
+   "@id": "urn:ujg:penny:data-t3",
+   "@type": "Transition",
+   "label": "Nothing in it yet (just created)",
+   "from": "urn:ujg:penny:data-things",
+   "to": "urn:ujg:penny:data-empty"
+  },
+  {
+   "@id": "urn:ujg:penny:data-t4",
+   "@type": "Transition",
+   "label": "“New Thing”",
+   "from": "urn:ujg:penny:data-empty",
+   "to": "urn:ujg:penny:data-thing-url"
+  },
+  {
+   "@id": "urn:ujg:penny:data-t5",
+   "@type": "Transition",
+   "label": "“New Thing”",
+   "from": "urn:ujg:penny:data-things",
+   "to": "urn:ujg:penny:data-thing-url"
+  },
+  {
+   "@id": "urn:ujg:penny:data-t6",
+   "@type": "Transition",
+   "label": "Tick, then “New property”: nothing is saved before the first value",
+   "from": "urn:ujg:penny:data-thing-url",
+   "to": "urn:ujg:penny:data-property"
+  },
+  {
+   "@id": "urn:ujg:penny:data-t7",
+   "@type": "Transition",
+   "label": "“New property” on a thing",
+   "from": "urn:ujg:penny:data-things",
+   "to": "urn:ujg:penny:data-property"
+  },
+  {
+   "@id": "urn:ujg:penny:data-t8",
+   "@type": "Transition",
+   "label": "Tick, then choose the type",
+   "from": "urn:ujg:penny:data-property",
+   "to": "urn:ujg:penny:data-value"
+  },
+  {
+   "@id": "urn:ujg:penny:data-t9",
+   "@type": "Transition",
+   "label": "A type button below a property",
+   "from": "urn:ujg:penny:data-things",
+   "to": "urn:ujg:penny:data-value"
+  },
+  {
+   "@id": "urn:ujg:penny:data-t10",
+   "@type": "Transition",
+   "label": "Tick or Enter: only the change is sent (PATCH)",
+   "from": "urn:ujg:penny:data-value",
+   "to": "urn:ujg:penny:data-saved",
+   "tags": [
+    "pod-write",
+    "outcome"
+   ]
+  },
+  {
+   "@id": "urn:ujg:penny:data-t11",
+   "@type": "Transition",
+   "label": "Server refuses or fails",
+   "from": "urn:ujg:penny:data-value",
+   "to": "urn:ujg:penny:data-silent",
+   "tags": [
+    "error"
+   ]
+  },
+  {
+   "@id": "urn:ujg:penny:data-t12",
+   "@type": "Transition",
+   "label": "Type the value again",
+   "from": "urn:ujg:penny:data-silent",
+   "to": "urn:ujg:penny:data-value"
+  },
+  {
+   "@id": "urn:ujg:penny:data-t13",
+   "@type": "Transition",
+   "label": "Bin next to a value or on a whole thing: deleted without a question",
+   "from": "urn:ujg:penny:data-things",
+   "to": "urn:ujg:penny:data-saved",
+   "tags": [
+    "pod-write",
+    "delete"
+   ]
+  },
+  {
+   "@id": "urn:ujg:penny:data-t14",
+   "@type": "Transition",
+   "label": "Delete refused by the server (403)",
+   "from": "urn:ujg:penny:data-things",
+   "to": "urn:ujg:penny:data-refused",
+   "tags": [
+    "error"
+   ]
+  },
+  {
+   "@id": "urn:ujg:penny:data-t15",
+   "@type": "Transition",
+   "label": "Data unchanged",
+   "from": "urn:ujg:penny:data-refused",
+   "to": "urn:ujg:penny:data-things"
+  },
+  {
+   "@id": "urn:ujg:penny:data-t16",
+   "@type": "Transition",
+   "label": "“Undo.” puts the thing back, or the message goes after 5 s",
+   "from": "urn:ujg:penny:data-saved",
+   "to": "urn:ujg:penny:data-things"
+  },
+  {
+   "@id": "urn:ujg:penny:data-t17",
+   "@type": "Transition",
+   "label": "“Raw Turtle” in the “Danger Zone” (with write access)",
+   "from": "urn:ujg:penny:data-things",
+   "to": "urn:ujg:penny:data-turtle"
+  },
+  {
+   "@id": "urn:ujg:penny:data-t18",
+   "@type": "Transition",
+   "label": "“Save”: the whole document is replaced (PUT without a check for changes made elsewhere); “Saved. Undo.”",
+   "from": "urn:ujg:penny:data-turtle",
+   "to": "urn:ujg:penny:data-turtle",
+   "tags": [
+    "pod-write"
+   ]
+  },
+  {
+   "@id": "urn:ujg:penny:data-t19",
+   "@type": "Transition",
+   "label": "The server refuses the text or fails",
+   "from": "urn:ujg:penny:data-turtle",
+   "to": "urn:ujg:penny:data-turtle-error",
+   "tags": [
+    "error"
+   ]
+  },
+  {
+   "@id": "urn:ujg:penny:data-t20",
+   "@type": "Transition",
+   "label": "A typo that the server accepts: Penny says “Saved. Undo.”",
+   "from": "urn:ujg:penny:data-turtle",
+   "to": "urn:ujg:penny:data-broken",
+   "tags": [
+    "error",
+    "pod-write"
+   ]
+  },
+  {
+   "@id": "urn:ujg:penny:data-t21",
+   "@type": "Transition",
+   "label": "“Undo.” within 5 s writes the old text back",
+   "from": "urn:ujg:penny:data-broken",
+   "to": "urn:ujg:penny:data-things"
+  },
+  {
+   "@id": "urn:ujg:penny:data-t22",
+   "@type": "Transition",
+   "label": "Path or “Penny”",
+   "from": "urn:ujg:penny:data-broken",
+   "to": "urn:ujg:penny:data-leave-exit",
+   "tags": [
+    "back"
+   ]
+  },
+  {
+   "@id": "urn:ujg:penny:data-t23",
+   "@type": "Transition",
+   "label": "The text stays in the field",
+   "from": "urn:ujg:penny:data-turtle-error",
+   "to": "urn:ujg:penny:data-turtle"
+  },
+  {
+   "@id": "urn:ujg:penny:data-t24",
+   "@type": "Transition",
+   "label": "“Back to safety.”",
+   "from": "urn:ujg:penny:data-turtle",
+   "to": "urn:ujg:penny:data-things",
+   "tags": [
+    "back"
+   ]
+  },
+  {
+   "@id": "urn:ujg:penny:data-t25",
+   "@type": "Transition",
+   "label": "Open a clientid.jsonld",
+   "from": "urn:ujg:penny:data-things",
+   "to": "urn:ujg:penny:data-clientid"
+  },
+  {
+   "@id": "urn:ujg:penny:data-t26",
+   "@type": "Transition",
+   "label": "“Save”: written as JSON-LD, “Saved”",
+   "from": "urn:ujg:penny:data-clientid",
+   "to": "urn:ujg:penny:data-clientid",
+   "tags": [
+    "pod-write"
+   ]
+  },
+  {
+   "@id": "urn:ujg:penny:data-t27",
+   "@type": "Transition",
+   "label": "Path or “Penny”",
+   "from": "urn:ujg:penny:data-clientid",
+   "to": "urn:ujg:penny:data-leave-exit",
+   "tags": [
+    "back"
+   ]
+  },
+  {
+   "@id": "urn:ujg:penny:data-t28",
+   "@type": "Transition",
+   "label": "“Delete resource” in the “Danger Zone”",
+   "from": "urn:ujg:penny:data-things",
+   "to": "urn:ujg:penny:data-delete-flow"
+  },
+  {
+   "@id": "urn:ujg:penny:data-t29",
+   "@type": "Transition",
+   "label": "“Delete resource” in the “Danger Zone”",
+   "from": "urn:ujg:penny:data-empty",
+   "to": "urn:ujg:penny:data-delete-flow"
+  },
+  {
+   "@id": "urn:ujg:penny:data-t30",
+   "@type": "Transition",
+   "label": "Cancelled",
+   "from": "urn:ujg:penny:data-delete-flow",
+   "to": "urn:ujg:penny:data-things",
+   "tags": [
+    "cancel"
+   ]
+  },
+  {
+   "@id": "urn:ujg:penny:data-t31",
+   "@type": "Transition",
+   "label": "Deleted",
+   "from": "urn:ujg:penny:data-delete-flow",
+   "to": "urn:ujg:penny:data-leave-exit"
+  },
+  {
+   "@id": "urn:ujg:penny:data-t32",
+   "@type": "Transition",
+   "label": "“Linked Resources”",
+   "from": "urn:ujg:penny:data-things",
+   "to": "urn:ujg:penny:data-access-flow"
+  },
+  {
+   "@id": "urn:ujg:penny:data-t33",
+   "@type": "Transition",
+   "label": "Back to the resource",
+   "from": "urn:ujg:penny:data-access-flow",
+   "to": "urn:ujg:penny:data-things",
+   "tags": [
+    "back"
+   ]
+  },
+  {
+   "@id": "urn:ujg:penny:data-journey",
+   "@type": "Journey",
+   "label": "Data as things and properties",
+   "defaultEntryRef": "urn:ujg:penny:data-open-entry",
+   "entryRefs": [
+    "urn:ujg:penny:data-open-entry"
+   ],
+   "stateRefs": [
+    "urn:ujg:penny:data-things",
+    "urn:ujg:penny:data-empty",
+    "urn:ujg:penny:data-thing-url",
+    "urn:ujg:penny:data-property",
+    "urn:ujg:penny:data-value",
+    "urn:ujg:penny:data-saved",
+    "urn:ujg:penny:data-refused",
+    "urn:ujg:penny:data-silent",
+    "urn:ujg:penny:data-turtle",
+    "urn:ujg:penny:data-turtle-error",
+    "urn:ujg:penny:data-broken",
+    "urn:ujg:penny:data-clientid",
+    "urn:ujg:penny:data-delete-flow",
+    "urn:ujg:penny:data-access-flow"
+   ],
+   "transitionRefs": [
+    "urn:ujg:penny:data-t1",
+    "urn:ujg:penny:data-t2",
+    "urn:ujg:penny:data-t3",
+    "urn:ujg:penny:data-t4",
+    "urn:ujg:penny:data-t5",
+    "urn:ujg:penny:data-t6",
+    "urn:ujg:penny:data-t7",
+    "urn:ujg:penny:data-t8",
+    "urn:ujg:penny:data-t9",
+    "urn:ujg:penny:data-t10",
+    "urn:ujg:penny:data-t11",
+    "urn:ujg:penny:data-t12",
+    "urn:ujg:penny:data-t13",
+    "urn:ujg:penny:data-t14",
+    "urn:ujg:penny:data-t15",
+    "urn:ujg:penny:data-t16",
+    "urn:ujg:penny:data-t17",
+    "urn:ujg:penny:data-t18",
+    "urn:ujg:penny:data-t19",
+    "urn:ujg:penny:data-t20",
+    "urn:ujg:penny:data-t21",
+    "urn:ujg:penny:data-t22",
+    "urn:ujg:penny:data-t23",
+    "urn:ujg:penny:data-t24",
+    "urn:ujg:penny:data-t25",
+    "urn:ujg:penny:data-t26",
+    "urn:ujg:penny:data-t27",
+    "urn:ujg:penny:data-t28",
+    "urn:ujg:penny:data-t29",
+    "urn:ujg:penny:data-t30",
+    "urn:ujg:penny:data-t31",
+    "urn:ujg:penny:data-t32",
+    "urn:ujg:penny:data-t33"
+   ],
+   "exitRefs": [
+    "urn:ujg:penny:data-leave-exit"
+   ]
+  },
+  {
+   "@id": "urn:ujg:penny:file-open-entry",
+   "@type": "JourneyEntry",
+   "label": "File opened (already read completely)",
+   "stateRef": "urn:ujg:penny:file-file"
+  },
+  {
+   "@id": "urn:ujg:penny:file-file",
+   "@type": "State",
+   "label": "“File” with “Download” and, by type, nothing more (PDF, zip, …)"
+  },
+  {
+   "@id": "urn:ujg:penny:file-media",
+   "@type": "State",
+   "label": "“Image Preview”, “Audio Preview” or “Video Preview”"
+  },
+  {
+   "@id": "urn:ujg:penny:file-text",
+   "@type": "State",
+   "label": "“File Contents”: text or JSON; a field with “Save” if the person may write, otherwise only the text"
+  },
+  {
+   "@id": "urn:ujg:penny:file-saved",
+   "@type": "State",
+   "label": "“Saved. Undo.”"
+  },
+  {
+   "@id": "urn:ujg:penny:file-save-error",
+   "@type": "State",
+   "label": "“There was an error saving your text file.” or “…your JSON.”",
+   "tags": [
+    "error"
+   ]
+  },
+  {
+   "@id": "urn:ujg:penny:file-stuck",
+   "@type": "State",
+   "label": "Empty text file: a spinner that never ends, so it can’t be filled here",
+   "tags": [
+    "error"
+   ]
+  },
+  {
+   "@id": "urn:ujg:penny:file-delete-flow",
+   "@type": "CompositeState",
+   "label": "Delete",
+   "subjourneyRefs": [
+    "urn:ujg:penny:delete-journey"
+   ]
+  },
+  {
+   "@id": "urn:ujg:penny:file-access-flow",
+   "@type": "CompositeState",
+   "label": "Access rights",
+   "subjourneyRefs": [
+    "urn:ujg:penny:access-journey"
+   ]
+  },
+  {
+   "@id": "urn:ujg:penny:file-leave-exit",
+   "@type": "JourneyExit",
+   "label": "Leave the file"
+  },
+  {
+   "@id": "urn:ujg:penny:file-t1",
+   "@type": "Transition",
+   "label": "Picture, sound or video",
+   "from": "urn:ujg:penny:file-file",
+   "to": "urn:ujg:penny:file-media"
+  },
+  {
+   "@id": "urn:ujg:penny:file-t2",
+   "@type": "Transition",
+   "label": "text/… or application/json",
+   "from": "urn:ujg:penny:file-file",
+   "to": "urn:ujg:penny:file-text"
+  },
+  {
+   "@id": "urn:ujg:penny:file-t3",
+   "@type": "Transition",
+   "label": "Text file without content",
+   "from": "urn:ujg:penny:file-file",
+   "to": "urn:ujg:penny:file-stuck",
+   "tags": [
+    "error"
+   ]
+  },
+  {
+   "@id": "urn:ujg:penny:file-t4",
+   "@type": "Transition",
+   "label": "Path or “Penny”",
+   "from": "urn:ujg:penny:file-stuck",
+   "to": "urn:ujg:penny:file-leave-exit",
+   "tags": [
+    "back"
+   ]
+  },
+  {
+   "@id": "urn:ujg:penny:file-t5",
+   "@type": "Transition",
+   "label": "“Download”",
+   "from": "urn:ujg:penny:file-file",
+   "to": "urn:ujg:penny:file-file",
+   "tags": [
+    "outcome"
+   ]
+  },
+  {
+   "@id": "urn:ujg:penny:file-t6",
+   "@type": "Transition",
+   "label": "Path or “Penny”",
+   "from": "urn:ujg:penny:file-media",
+   "to": "urn:ujg:penny:file-leave-exit",
+   "tags": [
+    "back"
+   ]
+  },
+  {
+   "@id": "urn:ujg:penny:file-t7",
+   "@type": "Transition",
+   "label": "“Save”: the file is replaced (PUT without a check for changes made elsewhere)",
+   "from": "urn:ujg:penny:file-text",
+   "to": "urn:ujg:penny:file-saved",
+   "tags": [
+    "pod-write",
+    "outcome"
+   ]
+  },
+  {
+   "@id": "urn:ujg:penny:file-t8",
+   "@type": "Transition",
+   "label": "Server refuses",
+   "from": "urn:ujg:penny:file-text",
+   "to": "urn:ujg:penny:file-save-error",
+   "tags": [
+    "error"
+   ]
+  },
+  {
+   "@id": "urn:ujg:penny:file-t9",
+   "@type": "Transition",
+   "label": "Try again",
+   "from": "urn:ujg:penny:file-save-error",
+   "to": "urn:ujg:penny:file-text"
+  },
+  {
+   "@id": "urn:ujg:penny:file-t10",
+   "@type": "Transition",
+   "label": "“Undo.” writes the old text back, or the message goes",
+   "from": "urn:ujg:penny:file-saved",
+   "to": "urn:ujg:penny:file-text"
+  },
+  {
+   "@id": "urn:ujg:penny:file-t11",
+   "@type": "Transition",
+   "label": "Path or “Penny”; changes that weren’t saved are lost without a warning",
+   "from": "urn:ujg:penny:file-text",
+   "to": "urn:ujg:penny:file-leave-exit",
+   "tags": [
+    "back"
+   ]
+  },
+  {
+   "@id": "urn:ujg:penny:file-t12",
+   "@type": "Transition",
+   "label": "Path or “Penny”",
+   "from": "urn:ujg:penny:file-file",
+   "to": "urn:ujg:penny:file-leave-exit",
+   "tags": [
+    "back"
+   ]
+  },
+  {
+   "@id": "urn:ujg:penny:file-t13",
+   "@type": "Transition",
+   "label": "“Delete file” in the “Danger Zone” (with write access)",
+   "from": "urn:ujg:penny:file-file",
+   "to": "urn:ujg:penny:file-delete-flow"
+  },
+  {
+   "@id": "urn:ujg:penny:file-t14",
+   "@type": "Transition",
+   "label": "Cancelled",
+   "from": "urn:ujg:penny:file-delete-flow",
+   "to": "urn:ujg:penny:file-file",
+   "tags": [
+    "cancel"
+   ]
+  },
+  {
+   "@id": "urn:ujg:penny:file-t15",
+   "@type": "Transition",
+   "label": "Deleted: “This Resource does not exist.”",
+   "from": "urn:ujg:penny:file-delete-flow",
+   "to": "urn:ujg:penny:file-leave-exit"
+  },
+  {
+   "@id": "urn:ujg:penny:file-t16",
+   "@type": "Transition",
+   "label": "“Linked Resources”",
+   "from": "urn:ujg:penny:file-file",
+   "to": "urn:ujg:penny:file-access-flow"
+  },
+  {
+   "@id": "urn:ujg:penny:file-t17",
+   "@type": "Transition",
+   "label": "Back to the file",
+   "from": "urn:ujg:penny:file-access-flow",
+   "to": "urn:ujg:penny:file-file",
+   "tags": [
+    "back"
+   ]
+  },
+  {
+   "@id": "urn:ujg:penny:file-journey",
+   "@type": "Journey",
+   "label": "File",
+   "defaultEntryRef": "urn:ujg:penny:file-open-entry",
+   "entryRefs": [
+    "urn:ujg:penny:file-open-entry"
+   ],
+   "stateRefs": [
+    "urn:ujg:penny:file-file",
+    "urn:ujg:penny:file-media",
+    "urn:ujg:penny:file-text",
+    "urn:ujg:penny:file-saved",
+    "urn:ujg:penny:file-save-error",
+    "urn:ujg:penny:file-stuck",
+    "urn:ujg:penny:file-delete-flow",
+    "urn:ujg:penny:file-access-flow"
+   ],
+   "transitionRefs": [
+    "urn:ujg:penny:file-t1",
+    "urn:ujg:penny:file-t2",
+    "urn:ujg:penny:file-t3",
+    "urn:ujg:penny:file-t4",
+    "urn:ujg:penny:file-t5",
+    "urn:ujg:penny:file-t6",
+    "urn:ujg:penny:file-t7",
+    "urn:ujg:penny:file-t8",
+    "urn:ujg:penny:file-t9",
+    "urn:ujg:penny:file-t10",
+    "urn:ujg:penny:file-t11",
+    "urn:ujg:penny:file-t12",
+    "urn:ujg:penny:file-t13",
+    "urn:ujg:penny:file-t14",
+    "urn:ujg:penny:file-t15",
+    "urn:ujg:penny:file-t16",
+    "urn:ujg:penny:file-t17"
+   ],
+   "exitRefs": [
+    "urn:ujg:penny:file-leave-exit"
+   ]
+  },
+  {
+   "@id": "urn:ujg:penny:delete-ask-entry",
+   "@type": "JourneyEntry",
+   "label": "“Delete file” or “Delete resource”",
+   "stateRef": "urn:ujg:penny:delete-ask"
+  },
+  {
+   "@id": "urn:ujg:penny:delete-ask",
+   "@type": "State",
+   "label": "“Are you sure?” “… This can not be undone.” The name has to be typed before “Continue” works; for a folder with contents the text names the contents too"
+  },
+  {
+   "@id": "urn:ujg:penny:delete-working",
+   "@type": "State",
+   "label": "Folder: “Preparing deletion of …”, “Deleting …”, one item after the other, contents first"
+  },
+  {
+   "@id": "urn:ujg:penny:delete-done",
+   "@type": "State",
+   "label": "“File deleted.”, “Deleted ….” or “Deleted … and its contained resources.”"
+  },
+  {
+   "@id": "urn:ujg:penny:delete-failed",
+   "@type": "State",
+   "label": "“You are not allowed to delete this resource.” (for a folder it isn’t said which one) or “Could not delete the resource.”; what was deleted before the error stays deleted",
+   "tags": [
+    "error"
+   ]
+  },
+  {
+   "@id": "urn:ujg:penny:delete-deleted-exit",
+   "@type": "JourneyExit",
+   "label": "Deleted"
+  },
+  {
+   "@id": "urn:ujg:penny:delete-kept-exit",
+   "@type": "JourneyExit",
+   "label": "Not deleted"
+  },
+  {
+   "@id": "urn:ujg:penny:delete-t1",
+   "@type": "Transition",
+   "label": "“Cancel” or ×",
+   "from": "urn:ujg:penny:delete-ask",
+   "to": "urn:ujg:penny:delete-kept-exit",
+   "tags": [
+    "cancel"
+   ]
+  },
+  {
+   "@id": "urn:ujg:penny:delete-t2",
+   "@type": "Transition",
+   "label": "Type the name → “Continue”",
+   "from": "urn:ujg:penny:delete-ask",
+   "to": "urn:ujg:penny:delete-working",
+   "tags": [
+    "delete",
+    "pod-write",
+    "primary"
+   ]
+  },
+  {
+   "@id": "urn:ujg:penny:delete-t3",
+   "@type": "Transition",
+   "label": "Everything deleted",
+   "from": "urn:ujg:penny:delete-working",
+   "to": "urn:ujg:penny:delete-done",
+   "tags": [
+    "outcome"
+   ]
+  },
+  {
+   "@id": "urn:ujg:penny:delete-t4",
+   "@type": "Transition",
+   "label": "The server refuses one item",
+   "from": "urn:ujg:penny:delete-working",
+   "to": "urn:ujg:penny:delete-failed",
+   "tags": [
+    "error"
+   ]
+  },
+  {
+   "@id": "urn:ujg:penny:delete-t5",
+   "@type": "Transition",
+   "label": "The page now says “This Resource does not exist.”",
+   "from": "urn:ujg:penny:delete-done",
+   "to": "urn:ujg:penny:delete-deleted-exit"
+  },
+  {
+   "@id": "urn:ujg:penny:delete-t6",
+   "@type": "Transition",
+   "label": "Back to the resource",
+   "from": "urn:ujg:penny:delete-failed",
+   "to": "urn:ujg:penny:delete-kept-exit"
+  },
+  {
+   "@id": "urn:ujg:penny:delete-journey",
+   "@type": "Journey",
+   "label": "Delete",
+   "defaultEntryRef": "urn:ujg:penny:delete-ask-entry",
+   "entryRefs": [
+    "urn:ujg:penny:delete-ask-entry"
+   ],
+   "stateRefs": [
+    "urn:ujg:penny:delete-ask",
+    "urn:ujg:penny:delete-working",
+    "urn:ujg:penny:delete-done",
+    "urn:ujg:penny:delete-failed"
+   ],
+   "transitionRefs": [
+    "urn:ujg:penny:delete-t1",
+    "urn:ujg:penny:delete-t2",
+    "urn:ujg:penny:delete-t3",
+    "urn:ujg:penny:delete-t4",
+    "urn:ujg:penny:delete-t5",
+    "urn:ujg:penny:delete-t6"
+   ],
+   "exitRefs": [
+    "urn:ujg:penny:delete-deleted-exit",
+    "urn:ujg:penny:delete-kept-exit"
+   ]
+  },
+  {
+   "@id": "urn:ujg:penny:zip-start-entry",
+   "@type": "JourneyEntry",
+   "label": "“Download all”",
+   "stateRef": "urn:ujg:penny:zip-collect"
+  },
+  {
+   "@id": "urn:ujg:penny:zip-collect",
+   "@type": "State",
+   "label": "“Downloading …”: “Discovering contained Resources (… so far…)”, then “Downloading Resources (… of …)”; access control lists are included"
+  },
+  {
+   "@id": "urn:ujg:penny:zip-ready",
+   "@type": "State",
+   "label": "“Save …”; items that could not be read are listed under “Skipped”"
+  },
+  {
+   "@id": "urn:ujg:penny:zip-done-exit",
+   "@type": "JourneyExit",
+   "label": "Closed"
+  },
+  {
+   "@id": "urn:ujg:penny:zip-t1",
+   "@type": "Transition",
+   "label": "Everything read, zip made in the browser",
+   "from": "urn:ujg:penny:zip-collect",
+   "to": "urn:ujg:penny:zip-ready",
+   "tags": [
+    "primary"
+   ]
+  },
+  {
+   "@id": "urn:ujg:penny:zip-t2",
+   "@type": "Transition",
+   "label": "Close the dialog: download stops",
+   "from": "urn:ujg:penny:zip-collect",
+   "to": "urn:ujg:penny:zip-done-exit",
+   "tags": [
+    "cancel"
+   ]
+  },
+  {
+   "@id": "urn:ujg:penny:zip-t3",
+   "@type": "Transition",
+   "label": "“Save …”: file saved",
+   "from": "urn:ujg:penny:zip-ready",
+   "to": "urn:ujg:penny:zip-done-exit",
+   "tags": [
+    "outcome"
+   ]
+  },
+  {
+   "@id": "urn:ujg:penny:zip-t4",
+   "@type": "Transition",
+   "label": "Close without saving",
+   "from": "urn:ujg:penny:zip-ready",
+   "to": "urn:ujg:penny:zip-done-exit",
+   "tags": [
+    "cancel"
+   ]
+  },
+  {
+   "@id": "urn:ujg:penny:zip-journey",
+   "@type": "Journey",
+   "label": "Download all as zip",
+   "defaultEntryRef": "urn:ujg:penny:zip-start-entry",
+   "entryRefs": [
+    "urn:ujg:penny:zip-start-entry"
+   ],
+   "stateRefs": [
+    "urn:ujg:penny:zip-collect",
+    "urn:ujg:penny:zip-ready"
+   ],
+   "transitionRefs": [
+    "urn:ujg:penny:zip-t1",
+    "urn:ujg:penny:zip-t2",
+    "urn:ujg:penny:zip-t3",
+    "urn:ujg:penny:zip-t4"
+   ],
+   "exitRefs": [
+    "urn:ujg:penny:zip-done-exit"
+   ]
+  },
+  {
+   "@id": "urn:ujg:penny:access-section-entry",
+   "@type": "JourneyEntry",
+   "label": "“Linked Resources” of a folder, file or document",
+   "stateRef": "urn:ujg:penny:access-links"
+  },
+  {
+   "@id": "urn:ujg:penny:access-links",
+   "@type": "State",
+   "label": "WAC server: “Access Control List” if the resource has its own, otherwise “Add Access Control List”. ACP server: “Access Control Resource”"
+  },
+  {
+   "@id": "urn:ujg:penny:access-added",
+   "@type": "State",
+   "label": "“Access Control List created.”: a copy of the rules that applied so far"
+  },
+  {
+   "@id": "urn:ujg:penny:access-add-failed",
+   "@type": "State",
+   "label": "“Could not create an Access Control List.” or no permission",
+   "tags": [
+    "error"
+   ]
+  },
+  {
+   "@id": "urn:ujg:penny:access-rules",
+   "@type": "State",
+   "label": "WAC list: one card per rule, “Access Control for: …”, switches “The Resource”, “Contained Resources”, “Read”, “Append”, “Write”, “Control”, “Everyone”, and “And Agents:” with WebIDs"
+  },
+  {
+   "@id": "urn:ujg:penny:access-new-rule",
+   "@type": "State",
+   "label": "“New Thing” in the list: empty rule with “Convert to Access Control.”"
+  },
+  {
+   "@id": "urn:ujg:penny:access-saved",
+   "@type": "State",
+   "label": "“Saved. Undo.”: every switch is saved at once"
+  },
+  {
+   "@id": "urn:ujg:penny:access-guard",
+   "@type": "State",
+   "label": "“Change not applied; at least one Agent should have Control access to the Resource itself.”",
+   "tags": [
+    "error"
+   ]
+  },
+  {
+   "@id": "urn:ujg:penny:access-acr",
+   "@type": "State",
+   "label": "ACP: the policies as plain things and properties without switches; the person has to know the ACP vocabulary (from the code, not tested)"
+  },
+  {
+   "@id": "urn:ujg:penny:access-back-exit",
+   "@type": "JourneyExit",
+   "label": "Back to the resource"
+  },
+  {
+   "@id": "urn:ujg:penny:access-t1",
+   "@type": "Transition",
+   "label": "“Add Access Control List” (address from the server’s Link header)",
+   "from": "urn:ujg:penny:access-links",
+   "to": "urn:ujg:penny:access-added",
+   "tags": [
+    "pod-write"
+   ]
+  },
+  {
+   "@id": "urn:ujg:penny:access-t2",
+   "@type": "Transition",
+   "label": "Refused or failed",
+   "from": "urn:ujg:penny:access-links",
+   "to": "urn:ujg:penny:access-add-failed",
+   "tags": [
+    "error"
+   ]
+  },
+  {
+   "@id": "urn:ujg:penny:access-t3",
+   "@type": "Transition",
+   "label": "Try again",
+   "from": "urn:ujg:penny:access-add-failed",
+   "to": "urn:ujg:penny:access-links"
+  },
+  {
+   "@id": "urn:ujg:penny:access-t4",
+   "@type": "Transition",
+   "label": "“Access Control List”",
+   "from": "urn:ujg:penny:access-added",
+   "to": "urn:ujg:penny:access-rules"
+  },
+  {
+   "@id": "urn:ujg:penny:access-t5",
+   "@type": "Transition",
+   "label": "“Access Control List”",
+   "from": "urn:ujg:penny:access-links",
+   "to": "urn:ujg:penny:access-rules",
+   "tags": [
+    "primary"
+   ]
+  },
+  {
+   "@id": "urn:ujg:penny:access-t6",
+   "@type": "Transition",
+   "label": "“Access Control Resource”: only if the person may read it",
+   "from": "urn:ujg:penny:access-links",
+   "to": "urn:ujg:penny:access-acr"
+  },
+  {
+   "@id": "urn:ujg:penny:access-t7",
+   "@type": "Transition",
+   "label": "Path",
+   "from": "urn:ujg:penny:access-acr",
+   "to": "urn:ujg:penny:access-back-exit",
+   "tags": [
+    "back"
+   ]
+  },
+  {
+   "@id": "urn:ujg:penny:access-t8",
+   "@type": "Transition",
+   "label": "Type a WebID → tick: this person gets the rule’s rights; there are no contacts and no message to them",
+   "from": "urn:ujg:penny:access-rules",
+   "to": "urn:ujg:penny:access-saved",
+   "tags": [
+    "pod-write",
+    "outcome"
+   ]
+  },
+  {
+   "@id": "urn:ujg:penny:access-t9",
+   "@type": "Transition",
+   "label": "Switch “Everyone”: public or private again",
+   "from": "urn:ujg:penny:access-rules",
+   "to": "urn:ujg:penny:access-saved",
+   "tags": [
+    "pod-write"
+   ]
+  },
+  {
+   "@id": "urn:ujg:penny:access-t10",
+   "@type": "Transition",
+   "label": "Bin next to a WebID, or a right switched off: access taken away",
+   "from": "urn:ujg:penny:access-rules",
+   "to": "urn:ujg:penny:access-saved",
+   "tags": [
+    "pod-write",
+    "delete"
+   ]
+  },
+  {
+   "@id": "urn:ujg:penny:access-t11",
+   "@type": "Transition",
+   "label": "The change would leave nobody with “Control”",
+   "from": "urn:ujg:penny:access-rules",
+   "to": "urn:ujg:penny:access-guard",
+   "tags": [
+    "error"
+   ]
+  },
+  {
+   "@id": "urn:ujg:penny:access-t12",
+   "@type": "Transition",
+   "label": "Nothing was changed",
+   "from": "urn:ujg:penny:access-guard",
+   "to": "urn:ujg:penny:access-rules"
+  },
+  {
+   "@id": "urn:ujg:penny:access-t13",
+   "@type": "Transition",
+   "label": "“Undo.” or the next change",
+   "from": "urn:ujg:penny:access-saved",
+   "to": "urn:ujg:penny:access-rules"
+  },
+  {
+   "@id": "urn:ujg:penny:access-t14",
+   "@type": "Transition",
+   "label": "“New Thing”",
+   "from": "urn:ujg:penny:access-rules",
+   "to": "urn:ujg:penny:access-new-rule"
+  },
+  {
+   "@id": "urn:ujg:penny:access-t15",
+   "@type": "Transition",
+   "label": "“Convert to Access Control.”: a rule for the resource without people or rights",
+   "from": "urn:ujg:penny:access-new-rule",
+   "to": "urn:ujg:penny:access-saved",
+   "tags": [
+    "pod-write"
+   ]
+  },
+  {
+   "@id": "urn:ujg:penny:access-t16",
+   "@type": "Transition",
+   "label": "Click the address behind “Access Control for:” or the path",
+   "from": "urn:ujg:penny:access-rules",
+   "to": "urn:ujg:penny:access-back-exit",
+   "tags": [
+    "back"
+   ]
+  },
+  {
+   "@id": "urn:ujg:penny:access-t17",
+   "@type": "Transition",
+   "label": "Scroll up",
+   "from": "urn:ujg:penny:access-links",
+   "to": "urn:ujg:penny:access-back-exit",
+   "tags": [
+    "back"
+   ]
+  },
+  {
+   "@id": "urn:ujg:penny:access-journey",
+   "@type": "Journey",
+   "label": "Access rights",
+   "defaultEntryRef": "urn:ujg:penny:access-section-entry",
+   "entryRefs": [
+    "urn:ujg:penny:access-section-entry"
+   ],
+   "stateRefs": [
+    "urn:ujg:penny:access-links",
+    "urn:ujg:penny:access-added",
+    "urn:ujg:penny:access-add-failed",
+    "urn:ujg:penny:access-rules",
+    "urn:ujg:penny:access-new-rule",
+    "urn:ujg:penny:access-saved",
+    "urn:ujg:penny:access-guard",
+    "urn:ujg:penny:access-acr"
+   ],
+   "transitionRefs": [
+    "urn:ujg:penny:access-t1",
+    "urn:ujg:penny:access-t2",
+    "urn:ujg:penny:access-t3",
+    "urn:ujg:penny:access-t4",
+    "urn:ujg:penny:access-t5",
+    "urn:ujg:penny:access-t6",
+    "urn:ujg:penny:access-t7",
+    "urn:ujg:penny:access-t8",
+    "urn:ujg:penny:access-t9",
+    "urn:ujg:penny:access-t10",
+    "urn:ujg:penny:access-t11",
+    "urn:ujg:penny:access-t12",
+    "urn:ujg:penny:access-t13",
+    "urn:ujg:penny:access-t14",
+    "urn:ujg:penny:access-t15",
+    "urn:ujg:penny:access-t16",
+    "urn:ujg:penny:access-t17"
+   ],
+   "exitRefs": [
+    "urn:ujg:penny:access-back-exit"
+   ]
+  },
+  {
+   "@id": "urn:ujg:penny:app-starting-surface",
+   "@type": "Surface",
+   "graphNodeRef": "urn:ujg:penny:app-starting"
+  },
+  {
+   "@id": "urn:ujg:penny:app-home-out-surface",
+   "@type": "Surface",
+   "graphNodeRef": "urn:ujg:penny:app-home-out"
+  },
+  {
+   "@id": "urn:ujg:penny:app-home-in-surface",
+   "@type": "Surface",
+   "graphNodeRef": "urn:ujg:penny:app-home-in"
+  },
+  {
+   "@id": "urn:ujg:penny:connect-form-surface",
+   "@type": "Surface",
+   "graphNodeRef": "urn:ujg:penny:connect-form"
+  },
+  {
+   "@id": "urn:ujg:penny:connect-checking-surface",
+   "@type": "Surface",
+   "graphNodeRef": "urn:ujg:penny:connect-checking"
+  },
+  {
+   "@id": "urn:ujg:penny:connect-not-found-surface",
+   "@type": "Surface",
+   "graphNodeRef": "urn:ujg:penny:connect-not-found"
+  },
+  {
+   "@id": "urn:ujg:penny:connect-webid-surface",
+   "@type": "Surface",
+   "graphNodeRef": "urn:ujg:penny:connect-webid"
+  },
+  {
+   "@id": "urn:ujg:penny:connect-suggestion-surface",
+   "@type": "Surface",
+   "graphNodeRef": "urn:ujg:penny:connect-suggestion"
+  },
+  {
+   "@id": "urn:ujg:penny:connect-provider-surface",
+   "@type": "Surface",
+   "graphNodeRef": "urn:ujg:penny:connect-provider"
+  },
+  {
+   "@id": "urn:ujg:penny:resource-loading-surface",
+   "@type": "Surface",
+   "graphNodeRef": "urn:ujg:penny:resource-loading"
+  },
+  {
+   "@id": "urn:ujg:penny:resource-denied-surface",
+   "@type": "Surface",
+   "graphNodeRef": "urn:ujg:penny:resource-denied"
+  },
+  {
+   "@id": "urn:ujg:penny:resource-missing-surface",
+   "@type": "Surface",
+   "graphNodeRef": "urn:ujg:penny:resource-missing"
+  },
+  {
+   "@id": "urn:ujg:penny:resource-unknown-surface",
+   "@type": "Surface",
+   "graphNodeRef": "urn:ujg:penny:resource-unknown"
+  },
+  {
+   "@id": "urn:ujg:penny:resource-address-surface",
+   "@type": "Surface",
+   "graphNodeRef": "urn:ujg:penny:resource-address"
+  },
+  {
+   "@id": "urn:ujg:penny:resource-tree-surface",
+   "@type": "Surface",
+   "graphNodeRef": "urn:ujg:penny:resource-tree"
+  },
+  {
+   "@id": "urn:ujg:penny:folder-list-surface",
+   "@type": "Surface",
+   "graphNodeRef": "urn:ujg:penny:folder-list"
+  },
+  {
+   "@id": "urn:ujg:penny:folder-name-surface",
+   "@type": "Surface",
+   "graphNodeRef": "urn:ujg:penny:folder-name"
+  },
+  {
+   "@id": "urn:ujg:penny:folder-created-surface",
+   "@type": "Surface",
+   "graphNodeRef": "urn:ujg:penny:folder-created"
+  },
+  {
+   "@id": "urn:ujg:penny:folder-taken-surface",
+   "@type": "Surface",
+   "graphNodeRef": "urn:ujg:penny:folder-taken"
+  },
+  {
+   "@id": "urn:ujg:penny:folder-uploading-surface",
+   "@type": "Surface",
+   "graphNodeRef": "urn:ujg:penny:folder-uploading"
+  },
+  {
+   "@id": "urn:ujg:penny:folder-uploaded-surface",
+   "@type": "Surface",
+   "graphNodeRef": "urn:ujg:penny:folder-uploaded"
+  },
+  {
+   "@id": "urn:ujg:penny:folder-upload-failed-surface",
+   "@type": "Surface",
+   "graphNodeRef": "urn:ujg:penny:folder-upload-failed"
+  },
+  {
+   "@id": "urn:ujg:penny:data-things-surface",
+   "@type": "Surface",
+   "graphNodeRef": "urn:ujg:penny:data-things"
+  },
+  {
+   "@id": "urn:ujg:penny:data-empty-surface",
+   "@type": "Surface",
+   "graphNodeRef": "urn:ujg:penny:data-empty"
+  },
+  {
+   "@id": "urn:ujg:penny:data-thing-url-surface",
+   "@type": "Surface",
+   "graphNodeRef": "urn:ujg:penny:data-thing-url"
+  },
+  {
+   "@id": "urn:ujg:penny:data-property-surface",
+   "@type": "Surface",
+   "graphNodeRef": "urn:ujg:penny:data-property"
+  },
+  {
+   "@id": "urn:ujg:penny:data-value-surface",
+   "@type": "Surface",
+   "graphNodeRef": "urn:ujg:penny:data-value"
+  },
+  {
+   "@id": "urn:ujg:penny:data-saved-surface",
+   "@type": "Surface",
+   "graphNodeRef": "urn:ujg:penny:data-saved"
+  },
+  {
+   "@id": "urn:ujg:penny:data-refused-surface",
+   "@type": "Surface",
+   "graphNodeRef": "urn:ujg:penny:data-refused"
+  },
+  {
+   "@id": "urn:ujg:penny:data-silent-surface",
+   "@type": "Surface",
+   "graphNodeRef": "urn:ujg:penny:data-silent"
+  },
+  {
+   "@id": "urn:ujg:penny:data-turtle-surface",
+   "@type": "Surface",
+   "graphNodeRef": "urn:ujg:penny:data-turtle"
+  },
+  {
+   "@id": "urn:ujg:penny:data-turtle-error-surface",
+   "@type": "Surface",
+   "graphNodeRef": "urn:ujg:penny:data-turtle-error"
+  },
+  {
+   "@id": "urn:ujg:penny:data-broken-surface",
+   "@type": "Surface",
+   "graphNodeRef": "urn:ujg:penny:data-broken"
+  },
+  {
+   "@id": "urn:ujg:penny:data-clientid-surface",
+   "@type": "Surface",
+   "graphNodeRef": "urn:ujg:penny:data-clientid"
+  },
+  {
+   "@id": "urn:ujg:penny:file-file-surface",
+   "@type": "Surface",
+   "graphNodeRef": "urn:ujg:penny:file-file"
+  },
+  {
+   "@id": "urn:ujg:penny:file-media-surface",
+   "@type": "Surface",
+   "graphNodeRef": "urn:ujg:penny:file-media"
+  },
+  {
+   "@id": "urn:ujg:penny:file-text-surface",
+   "@type": "Surface",
+   "graphNodeRef": "urn:ujg:penny:file-text"
+  },
+  {
+   "@id": "urn:ujg:penny:file-saved-surface",
+   "@type": "Surface",
+   "graphNodeRef": "urn:ujg:penny:file-saved"
+  },
+  {
+   "@id": "urn:ujg:penny:file-save-error-surface",
+   "@type": "Surface",
+   "graphNodeRef": "urn:ujg:penny:file-save-error"
+  },
+  {
+   "@id": "urn:ujg:penny:file-stuck-surface",
+   "@type": "Surface",
+   "graphNodeRef": "urn:ujg:penny:file-stuck"
+  },
+  {
+   "@id": "urn:ujg:penny:delete-ask-surface",
+   "@type": "Surface",
+   "graphNodeRef": "urn:ujg:penny:delete-ask"
+  },
+  {
+   "@id": "urn:ujg:penny:delete-working-surface",
+   "@type": "Surface",
+   "graphNodeRef": "urn:ujg:penny:delete-working"
+  },
+  {
+   "@id": "urn:ujg:penny:delete-done-surface",
+   "@type": "Surface",
+   "graphNodeRef": "urn:ujg:penny:delete-done"
+  },
+  {
+   "@id": "urn:ujg:penny:delete-failed-surface",
+   "@type": "Surface",
+   "graphNodeRef": "urn:ujg:penny:delete-failed"
+  },
+  {
+   "@id": "urn:ujg:penny:zip-collect-surface",
+   "@type": "Surface",
+   "graphNodeRef": "urn:ujg:penny:zip-collect"
+  },
+  {
+   "@id": "urn:ujg:penny:zip-ready-surface",
+   "@type": "Surface",
+   "graphNodeRef": "urn:ujg:penny:zip-ready"
+  },
+  {
+   "@id": "urn:ujg:penny:access-links-surface",
+   "@type": "Surface",
+   "graphNodeRef": "urn:ujg:penny:access-links"
+  },
+  {
+   "@id": "urn:ujg:penny:access-added-surface",
+   "@type": "Surface",
+   "graphNodeRef": "urn:ujg:penny:access-added"
+  },
+  {
+   "@id": "urn:ujg:penny:access-add-failed-surface",
+   "@type": "Surface",
+   "graphNodeRef": "urn:ujg:penny:access-add-failed"
+  },
+  {
+   "@id": "urn:ujg:penny:access-rules-surface",
+   "@type": "Surface",
+   "graphNodeRef": "urn:ujg:penny:access-rules"
+  },
+  {
+   "@id": "urn:ujg:penny:access-new-rule-surface",
+   "@type": "Surface",
+   "graphNodeRef": "urn:ujg:penny:access-new-rule"
+  },
+  {
+   "@id": "urn:ujg:penny:access-saved-surface",
+   "@type": "Surface",
+   "graphNodeRef": "urn:ujg:penny:access-saved"
+  },
+  {
+   "@id": "urn:ujg:penny:access-guard-surface",
+   "@type": "Surface",
+   "graphNodeRef": "urn:ujg:penny:access-guard"
+  },
+  {
+   "@id": "urn:ujg:penny:access-acr-surface",
+   "@type": "Surface",
+   "graphNodeRef": "urn:ujg:penny:access-acr"
+  }
+ ]
+}

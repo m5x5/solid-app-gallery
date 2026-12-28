@@ -17,6 +17,7 @@ import { useProfileName } from "@/lib/avatars";
 import { loadPublicCommentsBy, type Comment } from "@/lib/solid-data";
 import { DiscoverCard } from "@/components/cards";
 import { useHead, JsonLd, appUrl, authorUrl, itemListJsonLd, breadcrumbJsonLd } from "@/lib/seo";
+import { isStepId, loadStepApps, stepPath } from "@/lib/journeys";
 import { Button } from "@/components/ui/button";
 
 // One entry in the activity timeline.
@@ -83,6 +84,12 @@ export function AuthorDetail() {
 
   const [comments, setComments] = useState<Comment[]>([]);
   const [commentsLoading, setCommentsLoading] = useState(false);
+  // Comments on a user journey's step name the step; this finds its app.
+  const [appOfStep, setAppOfStep] = useState<{ find: (stepId: string) => string | undefined }>();
+  const onSteps = comments.some((c) => isStepId(c.screenId));
+  useEffect(() => {
+    if (onSteps) loadStepApps().then((find) => setAppOfStep({ find }), () => {});
+  }, [onSteps]);
   useEffect(() => {
     if (!webId) return;
     let alive = true;
@@ -110,13 +117,13 @@ export function AuthorDetail() {
     for (const c of comments) {
       // screenId is `${app.id}::${frameIndex}` (see ScreenDetail).
       const sep = c.screenId.lastIndexOf("::");
-      const appId = sep > -1 ? c.screenId.slice(0, sep) : c.screenId;
+      const appId = isStepId(c.screenId) ? (appOfStep?.find(c.screenId) ?? "") : sep > -1 ? c.screenId.slice(0, sep) : c.screenId;
       const screenIndex = sep > -1 ? Number(c.screenId.slice(sep + 2)) || 0 : 0;
       const app = getApp(appId);
       items.push({ kind: "comment", at: c.created, comment: c, app, screenIndex });
     }
     return groupScreenshots(items.sort((a, b) => b.at.localeCompare(a.at)));
-  }, [submitted, screenshots, comments, apps]);
+  }, [submitted, screenshots, comments, apps, appOfStep]);
 
   // Where an activity card leads: the app for submissions, the exact screen for
   // screenshots, and the exact comment for comments.
@@ -124,6 +131,7 @@ export function AuthorDetail() {
     if (a.kind === "submitted") return `/app/${encodeURIComponent(a.app.id)}`;
     if (a.kind === "screenshot")
       return `/screen/${encodeURIComponent(a.app.id)}?i=${a.shots[0].index}`;
+    if (a.app && isStepId(a.comment.screenId)) return stepPath(a.app.id, a.comment.screenId, a.comment.id);
     if (a.app)
       return `/screen/${encodeURIComponent(a.app.id)}?i=${a.screenIndex}&c=${encodeURIComponent(a.comment.id)}`;
     return undefined;
@@ -202,12 +210,16 @@ export function AuthorDetail() {
           </div>
         </div>
         {webId && (
-          <Button asChild variant="outline" className="ml-auto">
-            <a href={webId} target="_blank" rel="noopener schema:sameAs">
-              <ExternalLink className="h-4 w-4" />
-              {/^https?:\/\/[^/]+\/profile\/card/.test(webId) ? "View Solid profile" : "View profile"}
-            </a>
-          </Button>
+          <div className="flex flex-wrap gap-2 sm:ml-auto">
+            {webId && (
+              <Button asChild variant="outline">
+                <a href={webId} target="_blank" rel="noopener schema:sameAs">
+                  <ExternalLink className="h-4 w-4" />
+                  {/^https?:\/\/[^/]+\/profile\/card/.test(webId) ? "View Solid profile" : "View profile"}
+                </a>
+              </Button>
+            )}
+          </div>
         )}
       </div>
 

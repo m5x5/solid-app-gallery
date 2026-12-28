@@ -627,7 +627,7 @@ export async function replaceCatalogScreenshot(
   file: File | Blob
 ): Promise<string> {
   const ttl = await (await solidFetch(CATALOG_URL)).text();
-  const store = new Store(new Parser().parse(ttl));
+  const store = new Store(new Parser({ baseIRI: CATALOG_URL }).parse(ttl));
   const nodes = store
     .getObjects(appId, EX + "screenshot", null)
     .map((o) => o.value)
@@ -892,7 +892,7 @@ export async function publishScreenshotsToCatalog(
 
   // Current catalog — used to number new screenshots after any existing ones.
   const ttl = await (await solidFetch(CATALOG_URL)).text();
-  const store = new Store(new Parser().parse(ttl));
+  const store = new Store(new Parser({ baseIRI: CATALOG_URL }).parse(ttl));
   let n = store.getObjects(appId, EX + "screenshot", null).length;
 
   const lines: string[] = [];
@@ -980,7 +980,7 @@ export async function reorderCatalogScreenshots(
   orderedContentUrls: string[]
 ): Promise<void> {
   const ttl = await (await solidFetch(CATALOG_URL)).text();
-  const store = new Store(new Parser().parse(ttl));
+  const store = new Store(new Parser({ baseIRI: CATALOG_URL }).parse(ttl));
   const nodes = store.getObjects(appId, EX + "screenshot", null).map((o) => o.value);
   if (nodes.length < 2) return;
 
@@ -1027,7 +1027,7 @@ export async function removeScreenshotFromCatalog(
   contentUrl: string
 ): Promise<boolean> {
   const ttl = await (await solidFetch(CATALOG_URL)).text();
-  const store = new Store(new Parser().parse(ttl));
+  const store = new Store(new Parser({ baseIRI: CATALOG_URL }).parse(ttl));
   const nodes = store
     .getObjects(appId, EX + "screenshot", null)
     .map((o) => o.value)
@@ -1058,7 +1058,7 @@ export async function retagCatalogScreenshot(
   tags: string[]
 ): Promise<boolean> {
   const ttl = await (await solidFetch(CATALOG_URL)).text();
-  const store = new Store(new Parser().parse(ttl));
+  const store = new Store(new Parser({ baseIRI: CATALOG_URL }).parse(ttl));
   const nodes = store
     .getObjects(appId, EX + "screenshot", null)
     .map((o) => o.value)
@@ -1496,7 +1496,7 @@ export async function loadDeletionInbox(): Promise<DeletionNotice[]> {
 // direct links and the admin can restore it.
 export async function markAppDeleted(appId: string, reason: string): Promise<void> {
   const ttl = await (await solidFetch(CATALOG_URL)).text();
-  const store = new Store(new Parser().parse(ttl));
+  const store = new Store(new Parser({ baseIRI: CATALOG_URL }).parse(ttl));
   const { namedNode, literal } = DataFactory;
   const S = namedNode(appId);
   store.removeQuads(store.getQuads(appId, EX + "deleted", null, null));
@@ -1516,7 +1516,7 @@ export async function markAppDeleted(appId: string, reason: string): Promise<voi
 // the detail page stays reachable and says why.
 export async function setAppExcluded(appId: string, reason: string | null): Promise<void> {
   const ttl = await (await solidFetch(CATALOG_URL)).text();
-  const store = new Store(new Parser().parse(ttl));
+  const store = new Store(new Parser({ baseIRI: CATALOG_URL }).parse(ttl));
   const { namedNode, literal } = DataFactory;
   store.removeQuads(store.getQuads(appId, EX + "excluded", null, null));
   if (reason) store.addQuad(namedNode(appId), namedNode(EX + "excluded"), literal(reason));
@@ -1530,7 +1530,7 @@ export async function setAppFlag(
   enabled: boolean
 ): Promise<void> {
   const ttl = await (await solidFetch(CATALOG_URL)).text();
-  const store = new Store(new Parser().parse(ttl));
+  const store = new Store(new Parser({ baseIRI: CATALOG_URL }).parse(ttl));
   const { namedNode, literal } = DataFactory;
   const subject = namedNode(appId);
   const predicate = EX + flag;
@@ -1546,7 +1546,7 @@ export async function setAppFlag(
 
 export async function restoreApp(appId: string): Promise<void> {
   const ttl = await (await solidFetch(CATALOG_URL)).text();
-  const store = new Store(new Parser().parse(ttl));
+  const store = new Store(new Parser({ baseIRI: CATALOG_URL }).parse(ttl));
   store.removeQuads(store.getQuads(appId, EX + "deleted", null, null));
   store.removeQuads(store.getQuads(appId, EX + "deletedReason", null, null));
   await writeCatalogStore(store);
@@ -1665,7 +1665,7 @@ export async function updateAppRecord(
   fields: AppRecordFields
 ): Promise<void> {
   const ttl = await (await solidFetch(CATALOG_URL)).text();
-  const store = new Store(new Parser().parse(ttl));
+  const store = new Store(new Parser({ baseIRI: CATALOG_URL }).parse(ttl));
   if (!store.getQuads(appId, null, null, null).length)
     throw new Error("App not found in catalog");
 
@@ -1707,7 +1707,7 @@ export async function addAppAuthor(
   role: "author" | "maintainer" = "author"
 ): Promise<void> {
   const ttl = await (await solidFetch(CATALOG_URL)).text();
-  const store = new Store(new Parser().parse(ttl));
+  const store = new Store(new Parser({ baseIRI: CATALOG_URL }).parse(ttl));
   const { namedNode } = DataFactory;
   if (!store.getQuads(appId, null, null, null).length) throw new Error("App not found in catalog");
   store.addQuad(namedNode(appId), namedNode(EX + role), namedNode(webId));
@@ -1721,7 +1721,7 @@ export async function setAppLinks(
   links: { landingPage?: string; repository?: string }
 ): Promise<void> {
   const ttl = await (await solidFetch(CATALOG_URL)).text();
-  const store = new Store(new Parser().parse(ttl));
+  const store = new Store(new Parser({ baseIRI: CATALOG_URL }).parse(ttl));
   const { namedNode } = DataFactory;
   if (!store.getQuads(appId, null, null, null).length) throw new Error("App not found in catalog");
   for (const [pred, val] of [
@@ -1737,7 +1737,7 @@ export async function setAppLinks(
 
 export async function removeAppAuthor(appId: string, agentId: string): Promise<void> {
   const ttl = await (await solidFetch(CATALOG_URL)).text();
-  const store = new Store(new Parser().parse(ttl));
+  const store = new Store(new Parser({ baseIRI: CATALOG_URL }).parse(ttl));
   const { namedNode } = DataFactory;
   for (const role of ["author", "maintainer"])
     store.removeQuads(store.getQuads(appId, EX + role, namedNode(agentId), null));
@@ -1750,7 +1750,7 @@ export async function publishSubmissionToCatalog(
   provenance?: { by?: string; at?: string }
 ): Promise<string> {
   const ttl = await (await solidFetch(CATALOG_URL)).text();
-  const store = new Store(new Parser().parse(ttl));
+  const store = new Store(new Parser({ baseIRI: CATALOG_URL }).parse(ttl));
 
   // Reuse the submission's own id so screenshots uploaded against it (and any
   // later edits) land on this same record. Notices without a usable id fall
