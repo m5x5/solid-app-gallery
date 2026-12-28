@@ -77,6 +77,19 @@
           "value": "*"
         }
       ]
+    },
+    {
+      "source": "/dataset.ttl",
+      "headers": [
+        {
+          "key": "Content-Type",
+          "value": "text/turtle"
+        },
+        {
+          "key": "Access-Control-Allow-Origin",
+          "value": "*"
+        }
+      ]
     }
   ],
   "rewrites": [
@@ -116,5 +129,12 @@
         "hostname": "pod.mpeters.dev"
       }
     ]
-  }
+  },
+  "redirects": [
+    {
+      "source": "/.well-known/void",
+      "destination": "/dataset.ttl",
+      "statusCode": 303
+    }
+  ]
 }

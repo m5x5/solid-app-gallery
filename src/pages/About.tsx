@@ -17,13 +17,11 @@ import {
 import { getProfileInfo } from "@/lib/avatars";
 import { apps, participation, categories, screenFrames } from "@/lib/apps";
 import {
-  ADMIN_POD,
   ADMIN_WEBID,
   CATALOG_URL,
   GALLERY_ROOT,
   SCREENS_BASE,
   VIDEOS_BASE,
-  ADMIN_INBOX,
 } from "@/config";
 
 type Moderator = { webId: string; name: string | null; isOwner: boolean };
@@ -52,25 +50,6 @@ function VocabLink({
     >
       {code ? <code>{children}</code> : children}
     </a>
-  );
-}
-
-// A pod resource the reader can open for themselves — the whole point of the
-// page is that nothing here is hidden behind the app.
-function PodLink({ href, label, children }: { href: string; label: string; children: string }) {
-  return (
-    <div className="flex flex-wrap items-baseline gap-x-3 gap-y-1 border-t border-border py-2.5 first:border-t-0">
-      <span className="w-40 shrink-0 text-sm font-medium">{label}</span>
-      <a
-        href={href}
-        target="_blank"
-        rel="noopener"
-        className="inline-flex min-w-0 items-center gap-1 break-all text-sm text-muted-foreground underline hover:text-foreground"
-      >
-        {children}
-        <ExternalLink className="h-3 w-3 shrink-0" />
-      </a>
-    </div>
   );
 }
 
@@ -358,29 +337,11 @@ export function About() {
         <p className="mt-1 max-w-3xl text-sm text-muted-foreground">
           The pod is the database. This site ships no catalog of its own — it
           knows one address and reads everything from there at run time, so the
-          data outlives the app and you can read it with any Solid client. Every
-          resource below is public and can be opened directly.
+          data outlives the app and you can read it with any Solid client.{" "}
+          <Link to="/data" className="underline hover:text-foreground">
+            All addresses, for you and for programs
+          </Link>
         </p>
-        <div className="mt-4 rounded-2xl bg-card p-4">
-          <PodLink href={ADMIN_POD} label="Pod">
-            {ADMIN_POD}
-          </PodLink>
-          <PodLink href={CATALOG_URL} label="Catalog (Turtle)">
-            {CATALOG_URL}
-          </PodLink>
-          <PodLink href={SCREENS_BASE} label="Screenshots">
-            {SCREENS_BASE}
-          </PodLink>
-          <PodLink href={VIDEOS_BASE} label="Videos">
-            {VIDEOS_BASE}
-          </PodLink>
-          <PodLink href={GALLERY_ROOT} label="Gallery root">
-            {GALLERY_ROOT}
-          </PodLink>
-          <PodLink href={ADMIN_INBOX} label="Notification inbox">
-            {ADMIN_INBOX}
-          </PodLink>
-        </div>
         <p className="mt-3 text-sm text-muted-foreground">
           Apps are <VocabLink href={`${SHAPES_DOC}#AppAssetsShape`}>ex:Software</VocabLink>{" "}
           records, screenshots{" "}

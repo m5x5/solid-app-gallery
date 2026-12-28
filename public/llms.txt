@@ -18,6 +18,8 @@ The gallery has no database of its own: the catalog is RDF/Turtle (`catalog.ttl`
 
 Every app has its own page at `/app/:id` (screenshots, description, links, published Application Capability shapes, and a shape derived from marked screen regions) and every screenshot has its own page at `/screen/:id`. Shapes can be viewed as LinkML, SHACL, or ShEx. Signed-in visitors can leave comments and draw a region around visible data to identify the RDF class or property the app shows or edits. Public comments and region annotations are written to the gallery's shared pod; private comments are written to the visitor's own pod. Every contributor has an author page at `/author/:id` showing their submissions and comments. Moderators additionally get a submission queue at `/review`.
 
+- [Data source](https://solid-app-gallery.mpeters.dev/data): every address the gallery reads from; as RDF (DCAT, VoID) at `/dataset.ttl`, also found through `/.well-known/void`.
+
 ## Querying the data
 
 The catalog is plain RDF, world-readable, no login required: `https://pod.mpeters.dev/test/solid-gallery/catalog.ttl`. The pod content-negotiates on the `Accept` header - `text/turtle` (default), `application/ld+json`, and `application/n-quads` all work:

@@ -1,0 +1,31 @@
+@prefix dcat: <http://www.w3.org/ns/dcat#>.
+@prefix dcterms: <http://purl.org/dc/terms/>.
+@prefix foaf: <http://xmlns.com/foaf/0.1/>.
+@prefix void: <http://rdfs.org/ns/void#>.
+
+# Where the Solid App Gallery's data is. For people: https://solid-app-gallery.mpeters.dev/data
+<> a void:DatasetDescription; foaf:primaryTopic <#gallery>.
+
+<#gallery> a dcat:Dataset, void:Dataset;
+  dcterms:title "Solid App Gallery"@en;
+  dcterms:description "Apps and services built on Solid, with screenshots, comments and marked data. Open RDF in a public Solid Pod; no account needed to read."@en;
+  dcat:landingPage <https://solid-app-gallery.mpeters.dev/data>;
+  foaf:homepage <https://solid-app-gallery.mpeters.dev/>;
+  void:vocabulary <http://example.org#>, <http://schema.org/>, <http://www.w3.org/ns/oa#>;
+  dcterms:conformsTo <https://solid-app-gallery.mpeters.dev/shapes/gallery-shacl>;
+  void:subset <#apps>, <#comments>, <#regions>;
+  dcat:distribution <#catalog-turtle>, <#catalog-jsonld>.
+
+<#apps> a dcat:Dataset, void:Dataset;
+  dcterms:title "Apps and their screenshots"@en;
+  void:dataDump <https://pod.mpeters.dev/test/solid-gallery/catalog.ttl>.
+<#comments> a dcat:Dataset, void:Dataset;
+  dcterms:title "Comments: an LDP container with one container per screen or journey step, each comment an oa:Annotation"@en;
+  void:rootResource <https://pod.mpeters.dev/test/solid-gallery/comments/>.
+<#regions> a dcat:Dataset, void:Dataset;
+  dcterms:title "Marked data: an LDP container with one container per app, each mark an oa:Annotation on a part of a screenshot"@en;
+  void:rootResource <https://pod.mpeters.dev/test/solid-gallery/regions/>.
+
+<#catalog-turtle> a dcat:Distribution; dcat:downloadURL <https://pod.mpeters.dev/test/solid-gallery/catalog.ttl>; dcterms:format "text/turtle".
+<#catalog-jsonld> a dcat:Distribution; dcat:accessURL <https://pod.mpeters.dev/test/solid-gallery/catalog.ttl>; dcterms:format "application/ld+json";
+  dcterms:description "Same address, with the header Accept: application/ld+json."@en.

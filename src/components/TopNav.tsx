@@ -15,6 +15,7 @@ import { useSolid } from "@/lib/solid-context";
 import { useBookmarks } from "@/lib/bookmarks";
 import { useInbox } from "@/lib/inbox";
 import { AuthDialog } from "@/components/AuthDialog";
+import { DataSourceIcon } from "@/components/DataSourceIcon";
 
 const PROFILE_RDFA_PREFIXES =
   "foaf: http://xmlns.com/foaf/0.1/ vcard: http://www.w3.org/2006/vcard/ns#";
@@ -135,6 +136,10 @@ export function TopNav() {
               <Bookmark className="h-4 w-4" />
               Bookmarks{bookmarkCount > 0 ? ` (${bookmarkCount})` : ""}
             </DropdownMenuItem>
+            <DropdownMenuItem onClick={() => navigate("/data")}>
+              <DataSourceIcon className="h-4 w-4" />
+              Data source
+            </DropdownMenuItem>
             {isLoggedIn && (
               <DropdownMenuItem onClick={() => navigate("/inbox")}>
                 <Bell className="h-4 w-4" />
@@ -155,6 +160,11 @@ export function TopNav() {
             </div>
           </DropdownMenuContent>
         </DropdownMenu>
+        <Button asChild variant="ghost" size="icon" className="hidden md:inline-flex">
+          <Link to="/data" aria-label="Data source" title="Data source: read this site as open data">
+            <DataSourceIcon className="h-5 w-5" />
+          </Link>
+        </Button>
         <Button
           asChild
           variant="ghost"

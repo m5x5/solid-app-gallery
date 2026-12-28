@@ -13,6 +13,7 @@ import { Inbox } from "@/pages/Inbox";
 import { ScreenDetail } from "@/pages/ScreenDetail";
 import { Review } from "@/pages/Review";
 import { About } from "@/pages/About";
+import { DataSource } from "@/pages/DataSource";
 import { useSolid } from "@/lib/solid-context";
 import { useEffect, useState } from "react";
 import { useDevice, type Device } from "@/lib/device-context";
@@ -111,6 +112,7 @@ export const routes: RouteObject[] = [
   { path: "/inbox", element: <Inbox /> },
   { path: "/review", element: <Review /> },
   { path: "/about", element: <About /> },
+  { path: "/data", element: <DataSource /> },
   { path: "/app/:id", element: <AppDetail /> },
   { path: "/author/:id", element: <AuthorDetail /> },
   { path: "/screen/:id", element: <ScreenDetail /> },
