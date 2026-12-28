@@ -1,8 +1,9 @@
 import type { ReactNode } from "react";
-import { accentFor, initialsFor, type App } from "@/lib/apps";
+import { accentFor, type App } from "@/lib/apps";
 import { cn } from "@/lib/utils";
 import { responsiveImg } from "@/lib/img";
 import { AnnotatedImage } from "./RegionOverlay";
+import { AppIconImage } from "@/components/AppIcon";
 
 // A browser-window mockup for desktop (landscape) screenshots — many Solid apps
 // are desktop-first, so wide captures get a window chrome instead of a phone.
@@ -41,7 +42,7 @@ export function DesktopFrame({
               height: 200,
               decoding: "async",
               loading: priority ? "eager" : "lazy",
-              ...(priority ? { fetchpriority: "high" } : {}),
+              ...(priority ? { fetchPriority: "high" } : {}),
             }}
           />
         </div>
@@ -53,7 +54,7 @@ export function DesktopFrame({
           height={200}
           decoding="async"
           loading={priority ? "eager" : "lazy"}
-          {...(priority ? { fetchpriority: "high" } : {})}
+          {...(priority ? { fetchPriority: "high" } : {})}
           className="aspect-[16/10] w-full bg-zinc-950 object-contain"
         />
       ) : (
@@ -65,11 +66,7 @@ export function DesktopFrame({
             className="flex h-12 w-12 items-center justify-center overflow-hidden rounded-xl text-base font-bold text-white"
             style={{ background: accentFor(app.id) }}
           >
-            {app.icon ? (
-              <img src={app.icon} alt="" className="h-full w-full object-cover" />
-            ) : (
-              initialsFor(app.name)
-            )}
+            <AppIconImage app={app} className="h-full w-full object-cover" />
           </span>
           <span className="text-sm font-semibold text-white">{app.name}</span>
           <span className="line-clamp-2 max-w-md text-xs text-white/55">

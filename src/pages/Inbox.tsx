@@ -5,6 +5,7 @@ import { useInbox } from "@/lib/inbox";
 import type { Activity, ActivityKind } from "@/lib/activity";
 import { Button } from "@/components/ui/button";
 import { cn } from "@/lib/utils";
+import { formatDateTime } from "@/lib/dates";
 
 const ICON: Record<ActivityKind, typeof Bell> = {
   comment: MessageSquare,
@@ -98,7 +99,7 @@ export function Inbox() {
                     )}
                     {a.published && (
                       <time dateTime={a.published} className="mt-1 block text-xs text-muted-foreground">
-                        {new Date(a.published).toLocaleString()}
+                        {formatDateTime(a.published)}
                       </time>
                     )}
                   </div>

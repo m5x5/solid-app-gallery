@@ -12,6 +12,7 @@ import { getApp, appBySource } from "@/lib/apps";
 import { listMySubmissions, withdrawMySubmission, type MySubmission } from "@/lib/solid-data";
 import { usePendingSubmissions } from "@/lib/use-pending-flush";
 import { removePending } from "@/lib/pending-submissions";
+import { formatDateTime } from "@/lib/dates";
 
 // What this visitor has submitted: entries still queued on this device (made
 // while logged out) followed by the ones already written to their pod.
@@ -98,7 +99,7 @@ export function MySubmissions() {
                 {isLoggedIn ? "Sending…" : "Waiting for login"}
               </span>
               <span className="ml-auto text-xs text-muted-foreground">
-                {new Date(p.created).toLocaleString()}
+                {formatDateTime(p.created)}
               </span>
             </Link>
             <DropdownMenu>
@@ -143,7 +144,7 @@ export function MySubmissions() {
                   {live ? "Published ✓" : "Submitted — in review"}
                 </span>
                 <span className="ml-auto text-xs text-muted-foreground">
-                  {m.created ? new Date(m.created).toLocaleString() : ""}
+                  {m.created ? formatDateTime(m.created) : ""}
                 </span>
               </Link>
               {live && (

@@ -18,9 +18,10 @@ import { useProfileName } from "@/lib/avatars";
 import { loadPublicCommentsBy, type Comment } from "@/lib/solid-data";
 import { DiscoverCard } from "@/components/cards";
 import { useHead, JsonLd, appUrl, authorUrl, itemListJsonLd, breadcrumbJsonLd } from "@/lib/seo";
-import { isStepId, loadStepApps, stepPath } from "@/lib/journeys";
 import { libraryProfileUrl } from "@/lib/library";
+import { isStepId, loadStepApps, stepPath } from "@/lib/journeys";
 import { Button } from "@/components/ui/button";
+import { formatDate } from "@/lib/dates";
 
 // One entry in the activity timeline.
 type Activity =
@@ -59,7 +60,7 @@ function when(iso: string): string {
   if (days < 1) return "today";
   if (days < 2) return "yesterday";
   if (days < 30) return `${Math.floor(days)} days ago`;
-  return d.toLocaleDateString();
+  return formatDate(d);
 }
 
 // A profile for any WebID (or catalog agent IRI): the apps they author or

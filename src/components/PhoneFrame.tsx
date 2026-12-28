@@ -1,9 +1,10 @@
 import type { ReactNode } from "react";
 import { Wifi, BatteryFull, Signal } from "lucide-react";
-import { accentFor, initialsFor, type App } from "@/lib/apps";
+import { accentFor, type App } from "@/lib/apps";
 import { cn } from "@/lib/utils";
 import { responsiveImg } from "@/lib/img";
 import { AnnotatedImage } from "./RegionOverlay";
+import { AppIconImage } from "@/components/AppIcon";
 
 // A phone mockup. If `image` is given it shows a real screenshot; otherwise a
 // synthetic "screen" generated from the app's identity (Mobbin-style placeholder).
@@ -49,7 +50,7 @@ export function PhoneFrame({
             height: 390,
             decoding: "async",
             loading: priority ? "eager" : "lazy",
-            ...(priority ? { fetchpriority: "high" } : {}),
+            ...(priority ? { fetchPriority: "high" } : {}),
           }}
         />
       ) : image ? (
@@ -60,7 +61,7 @@ export function PhoneFrame({
           height={390}
           decoding="async"
           loading={priority ? "eager" : "lazy"}
-          {...(priority ? { fetchpriority: "high" } : {})}
+          {...(priority ? { fetchPriority: "high" } : {})}
           className="h-full w-full object-cover"
         />
       ) : (
@@ -109,11 +110,7 @@ function SyntheticScreen({
               className="flex h-16 w-16 items-center justify-center overflow-hidden rounded-2xl text-lg font-bold text-white shadow-lg"
               style={{ background: accent }}
             >
-              {app.icon ? (
-                <img src={app.icon} alt="" className="h-full w-full object-cover" />
-              ) : (
-                initialsFor(app.name)
-              )}
+              <AppIconImage app={app} className="h-full w-full object-cover" />
             </div>
             <div className="text-sm font-semibold leading-tight text-white">
               {app.name}

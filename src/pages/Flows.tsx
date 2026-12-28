@@ -4,7 +4,6 @@ import { ChevronDown, ChevronRight, X } from "lucide-react";
 import {
   apps,
   categories,
-  initialsFor,
   screenFrames,
   frameTags,
   appHasTag,
@@ -21,6 +20,7 @@ import {
   DropdownMenuContent,
   DropdownMenuItem,
 } from "@/components/ui/dropdown-menu";
+import { AppIconImage } from "@/components/AppIcon";
 
 // A flow = the app's captured screens that belong to the selected action
 // (frames tagged with it), in capture order. Each frame keeps its index into
@@ -80,11 +80,7 @@ function FlowRow({ app, tags }: { app: App; tags: string[] }) {
           className="flex items-center gap-2 hover:underline"
         >
           <span className="flex h-5 w-5 items-center justify-center overflow-hidden rounded bg-secondary text-[9px] font-bold">
-            {app.icon ? (
-              <img src={app.icon} alt="" className="h-full w-full object-cover" />
-            ) : (
-              initialsFor(app.name)
-            )}
+            <AppIconImage app={app} className="h-full w-full object-cover" />
           </span>
           <span className="font-medium">{app.name}</span>
         </Link>

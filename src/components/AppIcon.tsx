@@ -9,6 +9,26 @@ function iconCandidates(app: Pick<App, "icon">): string[] {
   return app.icon ? [app.icon] : [];
 }
 
+// Just the image-or-initials inside an icon tile, for tiles with their own
+// look (the accent-coloured tiles in PhoneFrame/DesktopFrame). Falls back to
+// the initials when the icon fails (no icon, a dead site, a blocked image), so
+// a broken image never shows.
+export function AppIconImage({
+  app,
+  className = "h-full w-full object-contain",
+}: {
+  app: Pick<App, "id" | "name" | "icon">;
+  className?: string;
+}) {
+  const [failed, setFailed] = useState<string | null>(null);
+  const src = app.icon && failed !== app.icon ? app.icon : undefined;
+  return src ? (
+    <img src={src} alt="" loading="lazy" className={className} onError={() => setFailed(src)} />
+  ) : (
+    <>{initialsFor(app.name)}</>
+  );
+}
+
 export function AppIcon({
   app,
   size = 24,

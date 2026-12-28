@@ -14,6 +14,7 @@ import { AuthorAvatar } from "@/components/AuthorAvatar";
 import { cn } from "@/lib/utils";
 import type { App } from "@/lib/apps";
 import { notifyPeople, threadAudience } from "@/lib/activity";
+import { formatDate } from "@/lib/dates";
 
 type Tab = "all" | "private";
 
@@ -74,7 +75,7 @@ function githubIssueUrl(app: App, image: string | undefined, pathFor: (commentId
   if (!thread.length) return null;
   const link = new URL(pathFor(thread[0].id), window.location.origin);
   const quote = (c: Comment) =>
-    `> **${c.authorLabel}** · ${new Date(c.created).toLocaleDateString()}\n` +
+    `> **${c.authorLabel}** · ${formatDate(c.created)}\n` +
     c.text.trim().split("\n").map((l) => `> ${l}`).join("\n");
   const shot = image && !image.startsWith("blob:") && !image.startsWith("data:")
     ? `<img src="${new URL(image, window.location.origin).href}" alt="Screenshot of ${app.name}" width="320" />\n\n`
@@ -335,7 +336,7 @@ export function Comments({
                     >
                       {issueLabel(c.text)}
                     </a>
-                    · {new Date(c.created).toLocaleDateString()}
+                    · {formatDate(c.created)}
                     {canDelete(c) && (
                       <button
                         type="button"
@@ -360,7 +361,7 @@ export function Comments({
                   <span className="inline-flex items-center gap-1.5">
                     <RefreshCw className="h-3 w-3" />
                     <span className="font-medium text-foreground/80">{labelFor(c)}</span> uploaded a
-                    new version · {new Date(c.created).toLocaleDateString()}
+                    new version · {formatDate(c.created)}
                     {canDelete(c) && (
                       <button
                         type="button"
@@ -406,7 +407,7 @@ export function Comments({
                       <Globe className="h-3 w-3 text-muted-foreground" />
                     )}
                     <span className="text-xs text-muted-foreground">
-                      {new Date(c.created).toLocaleDateString()}
+                      {formatDate(c.created)}
                     </span>
                     {canDelete(c) && (
                       <button

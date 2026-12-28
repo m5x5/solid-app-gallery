@@ -42,6 +42,7 @@ import {
 import { AdminManager } from "@/components/AdminManager";
 import { notifyPeople, type ActivityKind } from "@/lib/activity";
 import { Button } from "@/components/ui/button";
+import { formatDate, formatDateTime, formatDayMonth, formatTime } from "@/lib/dates";
 
 const SCREEN_PATTERNS = ["Login", "Onboarding", "Dashboard", "Profile", "Signup"];
 
@@ -77,7 +78,7 @@ function SubmissionDetails({ notice: n }: { notice: SubmissionNotice }) {
         </Link>
       ),
     ],
-    ["Submitted", n.published && new Date(n.published).toLocaleString()],
+    ["Submitted", n.published && formatDateTime(n.published)],
     ["Record", link(n.submissionUrl)],
     ["ID", n.sub.id && <span className="break-all">{n.sub.id}</span>],
   ];
@@ -132,14 +133,14 @@ function groupUploads(list: UploadNotice[]): UploadGroup[] {
   return groups;
 }
 
-// "12 Aug, 14:03" / "12 Aug, 14:03 – 19:41" for a batch.
+// "12.08., 14:03" / "12.08., 14:03 – 19:41" for a batch.
 function groupWhen(items: UploadNotice[]): string {
   const stamps = items.map((i) => i.published).filter(Boolean).sort() as string[];
   if (!stamps.length) return "";
   const first = new Date(stamps[0]);
   const last = new Date(stamps[stamps.length - 1]);
-  const date = first.toLocaleDateString(undefined, { day: "numeric", month: "short" });
-  const t = (d: Date) => d.toLocaleTimeString(undefined, { hour: "2-digit", minute: "2-digit" });
+  const date = formatDayMonth(first);
+  const t = formatTime;
   return stamps.length > 1 && t(first) !== t(last)
     ? `${date}, ${t(first)} – ${t(last)}`
     : `${date}, ${t(first)}`;
@@ -174,6 +175,9 @@ export function Review() {
   // "nothing pending" states, which would otherwise hide a missing permission.
   const [inboxError, setInboxError] = useState("");
   const [busy, setBusy] = useState<string>("");
+  // Which action is running on the busy item, so only that button spins.
+  const [busyAction, setBusyAction] = useState<string>("");
+  const running = (id: string, action: string) => busy === id && busyAction === action;
   // Outcome of the last publish/dismiss, so a row vanishing from the queue is
   // never the only signal of what happened.
   const [result, setResult] = useState<{ text: string; appId?: string } | null>(null);
@@ -232,6 +236,7 @@ export function Review() {
   // to, so it reappears above without a page reload.
   async function restore(d: DismissedNotice) {
     setBusy(d.id);
+    setBusyAction("restore");
     setResult(null);
     try {
       await restoreNotice(d.id);
@@ -274,6 +279,7 @@ export function Review() {
   // takes the list), instead of one read-modify-write cycle per screenshot.
   async function publishGroup(g: UploadGroup) {
     setBusy(g.key);
+    setBusyAction("publish");
     setResult(null);
     const n = g.items.length;
     try {
@@ -314,6 +320,7 @@ export function Review() {
 
   async function dismissGroup(g: UploadGroup) {
     setBusy(g.key);
+    setBusyAction("dismiss");
     setResult(null);
     const n = g.items.length;
     try {
@@ -334,6 +341,7 @@ export function Review() {
 
   async function publishSubmission(n: SubmissionNotice) {
     setBusy(n.id);
+    setBusyAction("publish");
     setResult(null);
     try {
       const id = await publishSubmissionToCatalog(n.sub, n.submissionUrl, {
@@ -371,6 +379,7 @@ export function Review() {
     if (!window.confirm(`Mark "${app?.name || n.appId}" as deleted? It disappears from all listings (restorable from its page).`))
       return;
     setBusy(n.id);
+    setBusyAction("delete");
     setResult(null);
     try {
       await markAppDeleted(n.appId, n.reason);
@@ -395,6 +404,7 @@ export function Review() {
   async function approveModerator(r: ModeratorRequest) {
     if (!window.confirm(`Add ${actorLabel(r.actor)} (${r.actor}) to the moderators group?`)) return;
     setBusy(r.id);
+    setBusyAction("approve");
     setResult(null);
     try {
       await addAdmin(r.actor);
@@ -410,6 +420,7 @@ export function Review() {
   }
   async function dismissModerator(r: ModeratorRequest) {
     setBusy(r.id);
+    setBusyAction("dismiss");
     setResult(null);
     try {
       await archiveNotice(r.id, webId || undefined);
@@ -425,6 +436,7 @@ export function Review() {
 
   async function dismissDeletion(n: DeletionNotice) {
     setBusy(n.id);
+    setBusyAction("dismiss");
     setResult(null);
     try {
       await archiveNotice(n.id, webId || undefined);
@@ -442,6 +454,7 @@ export function Review() {
 
   async function dismissSubmission(n: SubmissionNotice) {
     setBusy(n.id);
+    setBusyAction("dismiss");
     setResult(null);
     try {
       await archiveNotice(n.id, webId || undefined);
@@ -528,15 +541,21 @@ export function Review() {
                 <div className="truncate text-xs text-muted-foreground">{r.actor}</div>
                 {r.message && <p className="mt-1 whitespace-pre-wrap text-sm">{r.message}</p>}
                 <div className="mt-1 text-sm text-muted-foreground">
-                  {r.published ? new Date(r.published).toLocaleString() : ""}
+                  {r.published ? formatDateTime(r.published) : ""}
                 </div>
               </div>
-              <Button onClick={() => approveModerator(r)} disabled={busy === r.id} className="gap-1.5">
+              <Button
+                onClick={() => approveModerator(r)}
+                disabled={busy === r.id}
+                loading={running(r.id, "approve")}
+                className="gap-1.5"
+              >
                 <Check className="h-4 w-4" /> Make moderator
               </Button>
               <Button
                 onClick={() => dismissModerator(r)}
                 disabled={busy === r.id}
+                loading={running(r.id, "dismiss")}
                 variant="outline"
                 className="gap-1.5"
               >
@@ -596,7 +615,7 @@ export function Review() {
                     <>
                       {" · "}
                       <time dateTime={n.published}>
-                        {new Date(n.published).toLocaleString()}
+                        {formatDateTime(n.published)}
                       </time>
                     </>
                   )}
@@ -622,13 +641,15 @@ export function Review() {
               <Button
                 onClick={() => publishSubmission(n)}
                 disabled={busy === n.id}
+                loading={running(n.id, "publish")}
                 className="gap-1.5"
               >
-                <Check className="h-4 w-4" /> Publish
+                <Check className="h-4 w-4" /> {running(n.id, "publish") ? "Publishing…" : "Publish"}
               </Button>
               <Button
                 onClick={() => dismissSubmission(n)}
                 disabled={busy === n.id}
+                loading={running(n.id, "dismiss")}
                 variant="outline"
                 className="gap-1.5"
               >
@@ -683,13 +704,14 @@ export function Review() {
                   <p className="mt-1 whitespace-pre-wrap text-sm">{n.reason || "(no reason given)"}</p>
                   <div className="mt-1 text-sm text-muted-foreground">
                     from {actorLabel(n.actor)}
-                    {n.published ? ` · ${new Date(n.published).toLocaleDateString()}` : ""}
+                    {n.published ? ` · ${formatDate(n.published)}` : ""}
                   </div>
                 </div>
                 {app && !app.deleted && (
                   <Button
                     onClick={() => deleteApp(n)}
                     disabled={busy === n.id}
+                    loading={running(n.id, "delete")}
                     variant="destructive"
                     className="gap-1.5"
                   >
@@ -699,6 +721,7 @@ export function Review() {
                 <Button
                   onClick={() => dismissDeletion(n)}
                   disabled={busy === n.id}
+                  loading={running(n.id, "dismiss")}
                   variant="outline"
                   className="gap-1.5"
                 >
@@ -801,14 +824,20 @@ export function Review() {
                   <Button
                     onClick={() => publishGroup(g)}
                     disabled={busy === g.key}
+                    loading={running(g.key, "publish")}
                     className="gap-1.5"
                   >
                     <Check className="h-4 w-4" />
-                    {multi ? `Publish all ${g.items.length}` : "Publish"}
+                    {running(g.key, "publish")
+                      ? "Publishing…"
+                      : multi
+                        ? `Publish all ${g.items.length}`
+                        : "Publish"}
                   </Button>
                   <Button
                     onClick={() => dismissGroup(g)}
                     disabled={busy === g.key}
+                    loading={running(g.key, "dismiss")}
                     variant="outline"
                     className="gap-1.5"
                   >
@@ -858,7 +887,7 @@ export function Review() {
                     <div className="truncate text-xs text-muted-foreground">
                       from {actorLabel(d.actor)}
                       {d.dismissedAt &&
-                        ` · dismissed ${new Date(d.dismissedAt).toLocaleDateString()}`}
+                        ` · dismissed ${formatDate(d.dismissedAt)}`}
                       {d.dismissedBy && ` by ${actorLabel(d.dismissedBy)}`}
                     </div>
                     {d.content && (
@@ -870,6 +899,7 @@ export function Review() {
                   <Button
                     onClick={() => restore(d)}
                     disabled={busy === d.id}
+                    loading={running(d.id, "restore")}
                     variant="outline"
                     size="sm"
                     className="gap-1.5"

@@ -1,6 +1,6 @@
 import { useMemo, useState } from "react";
 import { Link, useNavigate } from "react-router-dom";
-import { ImagePlus, ExternalLink, Github, Ban, MoreHorizontal } from "lucide-react";
+import { ImagePlus, ExternalLink, Ban, MoreHorizontal, Github } from "lucide-react";
 import {
   DropdownMenu,
   DropdownMenuTrigger,
@@ -10,7 +10,8 @@ import {
 import { useSolid } from "@/lib/solid-context";
 import { reloadCatalog } from "@/lib/apps";
 import { setAppExcluded, requestAppDeletion } from "@/lib/solid-data";
-import { needsContribution, initialsFor, type App } from "@/lib/apps";
+import { needsContribution, type App } from "@/lib/apps";
+import { AppIcon } from "@/components/AppIcon";
 import { MySubmissions } from "@/components/MySubmissions";
 import { ModeratorRequest } from "@/components/ModeratorRequest";
 import { armAppTransition } from "@/lib/transitions";
@@ -127,15 +128,8 @@ export function Participation() {
                     onClick={(e) => armAppTransition(e.currentTarget, a.id)}
                     className="flex min-w-0 flex-1 items-center gap-3"
                   >
-                    <span
-                      data-vt="icon"
-                      className="flex h-9 w-9 shrink-0 items-center justify-center overflow-hidden rounded-lg bg-secondary text-[11px] font-bold"
-                    >
-                      {a.icon ? (
-                        <img src={a.icon} alt="" className="h-full w-full object-cover" />
-                      ) : (
-                        initialsFor(a.name)
-                      )}
+                    <span data-vt="icon" className="flex shrink-0">
+                      <AppIcon app={a} size={36} rounded="rounded-lg" />
                     </span>
                     <div className="min-w-0 flex-1">
                       <div data-vt="name" className="truncate text-sm font-semibold">

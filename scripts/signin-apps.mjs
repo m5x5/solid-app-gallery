@@ -74,7 +74,7 @@ async function fillIdp(page) {
 async function completeCss(page) {
   // CSS credential page
   try {
-    await page.waitForURL(/home-server\.taild91db4\.ts\.net/, { timeout: 12000 });
+    await page.waitForURL((url) => url.host === new URL(POD.idp).host, { timeout: 12000 });
   } catch {
     return "no-redirect-to-idp";
   }
