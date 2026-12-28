@@ -1,0 +1,310 @@
+@prefix acl: <http://www.w3.org/ns/auth/acl#>.
+@prefix dcterms: <http://purl.org/dc/terms/>.
+@prefix foaf: <http://xmlns.com/foaf/0.1/>.
+@prefix ldp: <http://www.w3.org/ns/ldp#>.
+@prefix oa: <http://www.w3.org/ns/oa#>.
+@prefix pim: <http://www.w3.org/ns/pim/space#>.
+@prefix prb: <https://solid-resume-builder.app/vocab#>.
+@prefix schema: <https://schema.org/>.
+@prefix sdo: <http://schema.org/>.
+@prefix sh: <http://www.w3.org/ns/shacl#>.
+@prefix solid: <http://www.w3.org/ns/solid/terms#>.
+@prefix vcard: <http://www.w3.org/2006/vcard/ns#>.
+@prefix xsd: <http://www.w3.org/2001/XMLSchema#>.
+
+# What Pod Resume asks the pod for at each step of its journey. A step or transition has actions
+# (sdo:potentialAction); each names method, address and the shape of the data. Web annotations on a step
+# (oa:Annotation) say which terms its screen shows or lets you change.
+<> dcterms:title "Pod Resume: requests to the pod"@en;
+  dcterms:requires <pod-resume.ujg.jsonld>.
+
+<#app-dashboard-shown> a oa:Annotation; oa:motivatedBy oa:describing; oa:hasTarget <urn:ujg:pod-resume:app-dashboard>;
+  oa:hasBody vcard:fn, dcterms:title, dcterms:modified.
+<#profile-personal-edited> a oa:Annotation; oa:motivatedBy oa:editing; oa:hasTarget <urn:ujg:pod-resume:profile-personal>;
+  oa:hasBody vcard:fn, prb:headline, schema:description, vcard:hasEmail, prb:phone, vcard:locality, prb:linkedin, prb:github, prb:website.
+<#profile-experience-shown> a oa:Annotation; oa:motivatedBy oa:describing; oa:hasTarget <urn:ujg:pod-resume:profile-experience>;
+  oa:hasBody vcard:fn.
+<#profile-experience-edited> a oa:Annotation; oa:motivatedBy oa:editing; oa:hasTarget <urn:ujg:pod-resume:profile-experience>;
+  oa:hasBody schema:jobTitle, schema:name, schema:startDate, schema:endDate, prb:isCurrent, schema:description, prb:bullet.
+<#profile-education-shown> a oa:Annotation; oa:motivatedBy oa:describing; oa:hasTarget <urn:ujg:pod-resume:profile-education>;
+  oa:hasBody vcard:fn.
+<#profile-education-edited> a oa:Annotation; oa:motivatedBy oa:editing; oa:hasTarget <urn:ujg:pod-resume:profile-education>;
+  oa:hasBody schema:name, prb:degree, prb:field, prb:gpa, schema:startDate, schema:endDate.
+<#profile-skills-shown> a oa:Annotation; oa:motivatedBy oa:describing; oa:hasTarget <urn:ujg:pod-resume:profile-skills>;
+  oa:hasBody vcard:fn.
+<#profile-skills-edited> a oa:Annotation; oa:motivatedBy oa:editing; oa:hasTarget <urn:ujg:pod-resume:profile-skills>;
+  oa:hasBody schema:name, prb:skillLevel.
+<#profile-projects-shown> a oa:Annotation; oa:motivatedBy oa:describing; oa:hasTarget <urn:ujg:pod-resume:profile-projects>;
+  oa:hasBody vcard:fn.
+<#profile-projects-edited> a oa:Annotation; oa:motivatedBy oa:editing; oa:hasTarget <urn:ujg:pod-resume:profile-projects>;
+  oa:hasBody schema:name, schema:url, schema:description, prb:technology.
+<#profile-certifications-shown> a oa:Annotation; oa:motivatedBy oa:describing; oa:hasTarget <urn:ujg:pod-resume:profile-certifications>;
+  oa:hasBody vcard:fn.
+<#profile-certifications-edited> a oa:Annotation; oa:motivatedBy oa:editing; oa:hasTarget <urn:ujg:pod-resume:profile-certifications>;
+  oa:hasBody schema:name, prb:issuer, prb:certDate, schema:url.
+<#build-form-shown> a oa:Annotation; oa:motivatedBy oa:describing; oa:hasTarget <urn:ujg:pod-resume:build-form>;
+  oa:hasBody vcard:fn.
+<#build-form-edited> a oa:Annotation; oa:motivatedBy oa:editing; oa:hasTarget <urn:ujg:pod-resume:build-form>;
+  oa:hasBody dcterms:title, prb:jobDescription.
+<#build-template-shown> a oa:Annotation; oa:motivatedBy oa:describing; oa:hasTarget <urn:ujg:pod-resume:build-template>;
+  oa:hasBody vcard:fn, dcterms:title, prb:jobDescription.
+<#build-ai-shown> a oa:Annotation; oa:motivatedBy oa:describing; oa:hasTarget <urn:ujg:pod-resume:build-ai>;
+  oa:hasBody vcard:fn, dcterms:title, prb:jobDescription.
+<#preview-shown-shown> a oa:Annotation; oa:motivatedBy oa:describing; oa:hasTarget <urn:ujg:pod-resume:preview-shown>;
+  oa:hasBody vcard:fn, prb:headline, dcterms:title, prb:resumeContent, vcard:hasEmail, prb:phone, vcard:locality, prb:linkedin, prb:github, prb:website.
+<#preview-save-error-shown> a oa:Annotation; oa:motivatedBy oa:describing; oa:hasTarget <urn:ujg:pod-resume:preview-save-error>;
+  oa:hasBody vcard:fn, prb:headline, dcterms:title, prb:resumeContent, vcard:hasEmail, prb:phone, vcard:locality, prb:linkedin, prb:github, prb:website.
+<#resumes-list-shown> a oa:Annotation; oa:motivatedBy oa:describing; oa:hasTarget <urn:ujg:pod-resume:resumes-list>;
+  oa:hasBody vcard:fn, dcterms:title, prb:jobDescription, dcterms:modified.
+<#resumes-empty-shown> a oa:Annotation; oa:motivatedBy oa:describing; oa:hasTarget <urn:ujg:pod-resume:resumes-empty>;
+  oa:hasBody vcard:fn.
+<#resumes-confirm-shown> a oa:Annotation; oa:motivatedBy oa:describing; oa:hasTarget <urn:ujg:pod-resume:resumes-confirm>;
+  oa:hasBody dcterms:title.
+<#applications-list-shown> a oa:Annotation; oa:motivatedBy oa:describing; oa:hasTarget <urn:ujg:pod-resume:applications-list>;
+  oa:hasBody vcard:fn, schema:name, schema:jobTitle, vcard:locality, prb:appStatus, schema:startDate, prb:appResumeTitle, prb:appJobUrl, prb:appNotes.
+<#applications-empty-shown> a oa:Annotation; oa:motivatedBy oa:describing; oa:hasTarget <urn:ujg:pod-resume:applications-empty>;
+  oa:hasBody vcard:fn.
+<#applications-save-error-shown> a oa:Annotation; oa:motivatedBy oa:describing; oa:hasTarget <urn:ujg:pod-resume:applications-save-error>;
+  oa:hasBody vcard:fn.
+<#applications-form-shown> a oa:Annotation; oa:motivatedBy oa:describing; oa:hasTarget <urn:ujg:pod-resume:applications-form>;
+  oa:hasBody dcterms:title.
+<#applications-form-edited> a oa:Annotation; oa:motivatedBy oa:editing; oa:hasTarget <urn:ujg:pod-resume:applications-form>;
+  oa:hasBody schema:name, schema:jobTitle, vcard:locality, schema:startDate, prb:appJobUrl, prb:appStatus, prb:appResumeId, prb:appNotes.
+<#applications-confirm-shown> a oa:Annotation; oa:motivatedBy oa:describing; oa:hasTarget <urn:ujg:pod-resume:applications-confirm>;
+  oa:hasBody schema:name, schema:jobTitle.
+
+<urn:ujg:pod-resume:app-restoring> sdo:potentialAction <#app-restoring-1>.
+<#app-restoring-1> a sdo:ReadAction; sdo:position 1; sdo:description "Only to find out where the pod is. A name in it isn’t used."@en;
+  sdo:target [ a sdo:EntryPoint; sdo:httpMethod "GET"; sdo:urlTemplate "{webid}" ];
+  dcterms:conformsTo <#WebIDShape>.
+
+<urn:ujg:pod-resume:app-t3> sdo:potentialAction <#app-t3-1>.
+<#app-t3-1> a sdo:ReadAction; sdo:position 1; sdo:description "Names no storage, or can’t be read."@en;
+  sdo:target [ a sdo:EntryPoint; sdo:httpMethod "GET"; sdo:urlTemplate "{webid}" ];
+  dcterms:conformsTo <#WebIDShape>.
+
+<urn:ujg:pod-resume:app-dashboard> sdo:potentialAction <#app-dashboard-1>, <#app-dashboard-2>, <#app-dashboard-3>.
+<#app-dashboard-1> a sdo:ReadAction; sdo:position 1; sdo:description "Everything about you, in one file: person, positions, schools, skills, projects and certifications. Read once after signing in or reloading; the other pages use this copy."@en;
+  sdo:target [ a sdo:EntryPoint; sdo:httpMethod "GET"; sdo:urlTemplate "{pod}resume-builder/profile.ttl" ];
+  dcterms:conformsTo <#ProfileShape>.
+<#app-dashboard-2> a sdo:ReadAction; sdo:position 2; sdo:description "All resumes, in one file."@en;
+  sdo:target [ a sdo:EntryPoint; sdo:httpMethod "GET"; sdo:urlTemplate "{pod}resume-builder/resumes.ttl" ];
+  dcterms:conformsTo <#ResumeShape>.
+<#app-dashboard-3> a sdo:ReadAction; sdo:position 3; sdo:description "All job applications, in one file."@en;
+  sdo:target [ a sdo:EntryPoint; sdo:httpMethod "GET"; sdo:urlTemplate "{pod}resume-builder/applications.ttl" ];
+  dcterms:conformsTo <#JobApplicationShape>.
+
+<urn:ujg:pod-resume:profile-t15> sdo:potentialAction <#profile-t15-1>, <#profile-t15-2>, <#profile-t15-3>.
+<#profile-t15-1> a sdo:ReadAction; sdo:position 1; sdo:description "Is there a folder for the app already?"@en;
+  sdo:target [ a sdo:EntryPoint; sdo:httpMethod "HEAD"; sdo:urlTemplate "{pod}resume-builder/" ].
+<#profile-t15-2> a sdo:UpdateAction; sdo:position 2; sdo:description "Only the first time: creates the folder."@en;
+  sdo:target [ a sdo:EntryPoint; sdo:httpMethod "PUT"; sdo:urlTemplate "{pod}resume-builder/" ].
+<#profile-t15-3> a sdo:UpdateAction; sdo:position 3; sdo:description "The whole profile, with all tabs, in place of the old file. Changes made elsewhere in the meantime are lost."@en;
+  sdo:target [ a sdo:EntryPoint; sdo:httpMethod "PUT"; sdo:urlTemplate "{pod}resume-builder/profile.ttl" ];
+  dcterms:conformsTo <#ProfileShape>.
+
+<urn:ujg:pod-resume:profile-t16> sdo:potentialAction <#profile-t16-1>, <#profile-t16-2>.
+<#profile-t16-1> a sdo:ReadAction; sdo:position 1; sdo:description "Is there a folder for the app already?"@en;
+  sdo:target [ a sdo:EntryPoint; sdo:httpMethod "HEAD"; sdo:urlTemplate "{pod}resume-builder/" ].
+<#profile-t16-2> a sdo:UpdateAction; sdo:position 2; sdo:description "The whole profile, not only the skills. The shape shows how a skill is stored."@en;
+  sdo:target [ a sdo:EntryPoint; sdo:httpMethod "PUT"; sdo:urlTemplate "{pod}resume-builder/profile.ttl" ];
+  dcterms:conformsTo <#SkillShape>.
+
+<urn:ujg:pod-resume:profile-t12> sdo:potentialAction <#profile-t12-1>.
+<#profile-t12-1> a sdo:ReadAction; sdo:position 1; sdo:description "Fails. The form then stays empty, without a message. The shape shows how a certification is stored."@en;
+  sdo:target [ a sdo:EntryPoint; sdo:httpMethod "GET"; sdo:urlTemplate "{pod}resume-builder/profile.ttl" ];
+  dcterms:conformsTo <#CertificationShape>.
+
+<urn:ujg:pod-resume:profile-t13> sdo:potentialAction <#profile-t13-1>, <#profile-t13-2>.
+<#profile-t13-1> a sdo:ReadAction; sdo:position 1; sdo:description "Is there a folder for the app already?"@en;
+  sdo:target [ a sdo:EntryPoint; sdo:httpMethod "HEAD"; sdo:urlTemplate "{pod}resume-builder/" ].
+<#profile-t13-2> a sdo:UpdateAction; sdo:position 2; sdo:description "The almost empty form, in place of the old file: person, positions and all the rest are gone. The shape shows how a position is stored."@en;
+  sdo:target [ a sdo:EntryPoint; sdo:httpMethod "PUT"; sdo:urlTemplate "{pod}resume-builder/profile.ttl" ];
+  dcterms:conformsTo <#ExperienceShape>.
+
+<urn:ujg:pod-resume:profile-t18> sdo:potentialAction <#profile-t18-1>.
+<#profile-t18-1> a sdo:UpdateAction; sdo:position 1; sdo:description "Refused by the pod. The entries stay in the form. The shape shows how a school is stored."@en;
+  sdo:target [ a sdo:EntryPoint; sdo:httpMethod "PUT"; sdo:urlTemplate "{pod}resume-builder/profile.ttl" ];
+  dcterms:conformsTo <#EducationShape>.
+
+<urn:ujg:pod-resume:profile-t19> sdo:potentialAction <#profile-t19-1>, <#profile-t19-2>.
+<#profile-t19-1> a sdo:ReadAction; sdo:position 1; sdo:description "Is there a folder for the app already?"@en;
+  sdo:target [ a sdo:EntryPoint; sdo:httpMethod "HEAD"; sdo:urlTemplate "{pod}resume-builder/" ].
+<#profile-t19-2> a sdo:UpdateAction; sdo:position 2; sdo:description "The whole profile once more. The shape shows how a project is stored."@en;
+  sdo:target [ a sdo:EntryPoint; sdo:httpMethod "PUT"; sdo:urlTemplate "{pod}resume-builder/profile.ttl" ];
+  dcterms:conformsTo <#ProjectShape>.
+
+<urn:ujg:pod-resume:build-t8> sdo:potentialAction <#build-t8-1>, <#build-t8-2>, <#build-t8-3>.
+<#build-t8-1> a sdo:ReadAction; sdo:position 1; sdo:description "Is there a folder for the app already?"@en;
+  sdo:target [ a sdo:EntryPoint; sdo:httpMethod "HEAD"; sdo:urlTemplate "{pod}resume-builder/" ].
+<#build-t8-2> a sdo:ReadAction; sdo:position 2; sdo:description "Reads the file again, to change only one entry."@en;
+  sdo:target [ a sdo:EntryPoint; sdo:httpMethod "GET"; sdo:urlTemplate "{pod}resume-builder/resumes.ttl" ];
+  dcterms:conformsTo <#ResumeShape>.
+<#build-t8-3> a sdo:UpdateAction; sdo:position 3; sdo:description "Adds the new resume, without asking. The first time, when there is no file yet, it is a PUT."@en;
+  sdo:target [ a sdo:EntryPoint; sdo:httpMethod "PATCH"; sdo:urlTemplate "{pod}resume-builder/resumes.ttl" ];
+  dcterms:conformsTo <#ResumeShape>.
+
+<urn:ujg:pod-resume:build-t9> sdo:potentialAction <#build-t9-1>, <#build-t9-2>, <#build-t9-3>.
+<#build-t9-1> a sdo:ReadAction; sdo:position 1; sdo:description "Is there a folder for the app already?"@en;
+  sdo:target [ a sdo:EntryPoint; sdo:httpMethod "HEAD"; sdo:urlTemplate "{pod}resume-builder/" ].
+<#build-t9-2> a sdo:ReadAction; sdo:position 2; sdo:description "Reads the file again, to change only one entry."@en;
+  sdo:target [ a sdo:EntryPoint; sdo:httpMethod "GET"; sdo:urlTemplate "{pod}resume-builder/resumes.ttl" ];
+  dcterms:conformsTo <#ResumeShape>.
+<#build-t9-3> a sdo:UpdateAction; sdo:position 3; sdo:description "Adds the new resume, without asking. The first time, when there is no file yet, it is a PUT."@en;
+  sdo:target [ a sdo:EntryPoint; sdo:httpMethod "PATCH"; sdo:urlTemplate "{pod}resume-builder/resumes.ttl" ];
+  dcterms:conformsTo <#ResumeShape>.
+
+<urn:ujg:pod-resume:build-t10> sdo:potentialAction <#build-t10-1>.
+<#build-t10-1> a sdo:UpdateAction; sdo:position 1; sdo:description "Refused by the pod. The resume is only on this screen."@en;
+  sdo:target [ a sdo:EntryPoint; sdo:httpMethod "PATCH"; sdo:urlTemplate "{pod}resume-builder/resumes.ttl" ];
+  dcterms:conformsTo <#ResumeShape>.
+
+<urn:ujg:pod-resume:preview-t6> sdo:potentialAction <#preview-t6-1>, <#preview-t6-2>, <#preview-t6-3>.
+<#preview-t6-1> a sdo:ReadAction; sdo:position 1; sdo:description "Is there a folder for the app already?"@en;
+  sdo:target [ a sdo:EntryPoint; sdo:httpMethod "HEAD"; sdo:urlTemplate "{pod}resume-builder/" ].
+<#preview-t6-2> a sdo:ReadAction; sdo:position 2; sdo:description "Reads the file again, to change only one entry."@en;
+  sdo:target [ a sdo:EntryPoint; sdo:httpMethod "GET"; sdo:urlTemplate "{pod}resume-builder/resumes.ttl" ];
+  dcterms:conformsTo <#ResumeShape>.
+<#preview-t6-3> a sdo:UpdateAction; sdo:position 3; sdo:description "Saves the same resume once more. Only its time of change is new."@en;
+  sdo:target [ a sdo:EntryPoint; sdo:httpMethod "PATCH"; sdo:urlTemplate "{pod}resume-builder/resumes.ttl" ];
+  dcterms:conformsTo <#ResumeShape>.
+
+<urn:ujg:pod-resume:resumes-t3> sdo:potentialAction <#resumes-t3-1>, <#resumes-t3-2>, <#resumes-t3-3>.
+<#resumes-t3-1> a sdo:ReadAction; sdo:position 1; sdo:description "Is there a folder for the app already?"@en;
+  sdo:target [ a sdo:EntryPoint; sdo:httpMethod "HEAD"; sdo:urlTemplate "{pod}resume-builder/" ].
+<#resumes-t3-2> a sdo:ReadAction; sdo:position 2; sdo:description "Reads the file again, to change only one entry."@en;
+  sdo:target [ a sdo:EntryPoint; sdo:httpMethod "GET"; sdo:urlTemplate "{pod}resume-builder/resumes.ttl" ];
+  dcterms:conformsTo <#ResumeShape>.
+<#resumes-t3-3> a sdo:UpdateAction; sdo:position 3; sdo:description "Saves the same resume once more. Only its time of change is new."@en;
+  sdo:target [ a sdo:EntryPoint; sdo:httpMethod "PATCH"; sdo:urlTemplate "{pod}resume-builder/resumes.ttl" ];
+  dcterms:conformsTo <#ResumeShape>.
+
+<urn:ujg:pod-resume:preview-t7> sdo:potentialAction <#preview-t7-1>.
+<#preview-t7-1> a sdo:UpdateAction; sdo:position 1; sdo:description "Refused by the pod, but the button still says “Saved!”."@en;
+  sdo:target [ a sdo:EntryPoint; sdo:httpMethod "PATCH"; sdo:urlTemplate "{pod}resume-builder/resumes.ttl" ];
+  dcterms:conformsTo <#ResumeShape>.
+
+<urn:ujg:pod-resume:resumes-t6> sdo:potentialAction <#resumes-t6-1>, <#resumes-t6-2>.
+<#resumes-t6-1> a sdo:ReadAction; sdo:position 1; sdo:description "Reads the file again, to find the resume."@en;
+  sdo:target [ a sdo:EntryPoint; sdo:httpMethod "GET"; sdo:urlTemplate "{pod}resume-builder/resumes.ttl" ];
+  dcterms:conformsTo <#ResumeShape>.
+<#resumes-t6-2> a sdo:UpdateAction; sdo:position 2; sdo:description "Takes this resume out. The file stays."@en;
+  sdo:target [ a sdo:EntryPoint; sdo:httpMethod "PATCH"; sdo:urlTemplate "{pod}resume-builder/resumes.ttl" ];
+  dcterms:conformsTo <#ResumeShape>.
+
+<urn:ujg:pod-resume:resumes-t7> sdo:potentialAction <#resumes-t7-1>, <#resumes-t7-2>.
+<#resumes-t7-1> a sdo:ReadAction; sdo:position 1; sdo:description "Reads the file again, to find the resume."@en;
+  sdo:target [ a sdo:EntryPoint; sdo:httpMethod "GET"; sdo:urlTemplate "{pod}resume-builder/resumes.ttl" ];
+  dcterms:conformsTo <#ResumeShape>.
+<#resumes-t7-2> a sdo:UpdateAction; sdo:position 2; sdo:description "Takes this resume out. The file stays, without a resume in it."@en;
+  sdo:target [ a sdo:EntryPoint; sdo:httpMethod "PATCH"; sdo:urlTemplate "{pod}resume-builder/resumes.ttl" ];
+  dcterms:conformsTo <#ResumeShape>.
+
+<urn:ujg:pod-resume:resumes-t8> sdo:potentialAction <#resumes-t8-1>.
+<#resumes-t8-1> a sdo:UpdateAction; sdo:position 1; sdo:description "Refused by the pod. The resume stays."@en;
+  sdo:target [ a sdo:EntryPoint; sdo:httpMethod "PATCH"; sdo:urlTemplate "{pod}resume-builder/resumes.ttl" ];
+  dcterms:conformsTo <#ResumeShape>.
+
+<urn:ujg:pod-resume:applications-t4> sdo:potentialAction <#applications-t4-1>, <#applications-t4-2>, <#applications-t4-3>.
+<#applications-t4-1> a sdo:ReadAction; sdo:position 1; sdo:description "Is there a folder for the app already?"@en;
+  sdo:target [ a sdo:EntryPoint; sdo:httpMethod "HEAD"; sdo:urlTemplate "{pod}resume-builder/" ].
+<#applications-t4-2> a sdo:ReadAction; sdo:position 2; sdo:description "Reads the file again, to change only one entry."@en;
+  sdo:target [ a sdo:EntryPoint; sdo:httpMethod "GET"; sdo:urlTemplate "{pod}resume-builder/applications.ttl" ];
+  dcterms:conformsTo <#JobApplicationShape>.
+<#applications-t4-3> a sdo:UpdateAction; sdo:position 3; sdo:description "Adds the application, or changes the one you edited. The first time, when there is no file yet, it is a PUT."@en;
+  sdo:target [ a sdo:EntryPoint; sdo:httpMethod "PATCH"; sdo:urlTemplate "{pod}resume-builder/applications.ttl" ];
+  dcterms:conformsTo <#JobApplicationShape>.
+
+<urn:ujg:pod-resume:applications-t6> sdo:potentialAction <#applications-t6-1>.
+<#applications-t6-1> a sdo:UpdateAction; sdo:position 1; sdo:description "Refused by the pod. What you typed is lost."@en;
+  sdo:target [ a sdo:EntryPoint; sdo:httpMethod "PATCH"; sdo:urlTemplate "{pod}resume-builder/applications.ttl" ];
+  dcterms:conformsTo <#JobApplicationShape>.
+
+<urn:ujg:pod-resume:applications-t11> sdo:potentialAction <#applications-t11-1>, <#applications-t11-2>.
+<#applications-t11-1> a sdo:ReadAction; sdo:position 1; sdo:description "Reads the file again, to find the application."@en;
+  sdo:target [ a sdo:EntryPoint; sdo:httpMethod "GET"; sdo:urlTemplate "{pod}resume-builder/applications.ttl" ];
+  dcterms:conformsTo <#JobApplicationShape>.
+<#applications-t11-2> a sdo:UpdateAction; sdo:position 2; sdo:description "Takes this application out. The file stays."@en;
+  sdo:target [ a sdo:EntryPoint; sdo:httpMethod "PATCH"; sdo:urlTemplate "{pod}resume-builder/applications.ttl" ];
+  dcterms:conformsTo <#JobApplicationShape>.
+
+<#WebIDShape> a sh:NodeShape; sh:name "WebID";
+  sh:property [ sh:path pim:storage; sh:order 0; sh:nodeKind sh:IRI ].
+
+<#ProfileShape> a sh:NodeShape; sh:name "Profile";
+  sh:targetClass prb:Profile;
+  sh:property [ sh:path vcard:fn; sh:order 0; sh:datatype xsd:string; sh:minCount 1; sh:maxCount 1; sh:description "An empty field is saved as empty text. That is the same for every entry here."@en ];
+  sh:property [ sh:path prb:headline; sh:order 1; sh:datatype xsd:string; sh:minCount 1; sh:maxCount 1 ];
+  sh:property [ sh:path schema:description; sh:order 2; sh:datatype xsd:string; sh:minCount 1; sh:maxCount 1 ];
+  sh:property [ sh:path vcard:hasEmail; sh:order 3; sh:datatype xsd:string; sh:minCount 1; sh:maxCount 1 ];
+  sh:property [ sh:path prb:phone; sh:order 4; sh:datatype xsd:string; sh:minCount 1; sh:maxCount 1 ];
+  sh:property [ sh:path vcard:locality; sh:order 5; sh:datatype xsd:string; sh:minCount 1; sh:maxCount 1 ];
+  sh:property [ sh:path prb:linkedin; sh:order 6; sh:datatype xsd:string; sh:minCount 1; sh:maxCount 1 ];
+  sh:property [ sh:path prb:github; sh:order 7; sh:datatype xsd:string; sh:minCount 1; sh:maxCount 1 ];
+  sh:property [ sh:path prb:website; sh:order 8; sh:datatype xsd:string; sh:minCount 1; sh:maxCount 1 ].
+
+<#ExperienceShape> a sh:NodeShape; sh:name "Experience";
+  sh:targetClass prb:Experience;
+  sh:property [ sh:path schema:jobTitle; sh:order 0; sh:datatype xsd:string; sh:minCount 1; sh:maxCount 1 ];
+  sh:property [ sh:path schema:name; sh:order 1; sh:datatype xsd:string; sh:minCount 1; sh:maxCount 1; sh:description "The company."@en ];
+  sh:property [ sh:path schema:startDate; sh:order 2; sh:datatype xsd:string; sh:minCount 1; sh:maxCount 1; sh:description "Free text, as typed."@en ];
+  sh:property [ sh:path schema:endDate; sh:order 3; sh:datatype xsd:string; sh:minCount 1; sh:maxCount 1; sh:description "Free text, as typed."@en ];
+  sh:property [ sh:path prb:isCurrent; sh:order 4; sh:datatype xsd:string; sh:minCount 1; sh:maxCount 1; sh:description "“true” or “false”, as text."@en ];
+  sh:property [ sh:path schema:description; sh:order 5; sh:datatype xsd:string; sh:minCount 1; sh:maxCount 1 ];
+  sh:property [ sh:path prb:bullet; sh:order 6; sh:datatype xsd:string ];
+  sh:property [ sh:path prb:position; sh:order 7; sh:datatype xsd:string; sh:minCount 1; sh:maxCount 1; sh:description "The place in the list, counted from 0, as text."@en ].
+
+<#EducationShape> a sh:NodeShape; sh:name "Education";
+  sh:targetClass prb:Education;
+  sh:property [ sh:path schema:name; sh:order 0; sh:datatype xsd:string; sh:minCount 1; sh:maxCount 1; sh:description "The school or university."@en ];
+  sh:property [ sh:path prb:degree; sh:order 1; sh:datatype xsd:string; sh:minCount 1; sh:maxCount 1 ];
+  sh:property [ sh:path prb:field; sh:order 2; sh:datatype xsd:string; sh:minCount 1; sh:maxCount 1 ];
+  sh:property [ sh:path schema:startDate; sh:order 3; sh:datatype xsd:string; sh:minCount 1; sh:maxCount 1; sh:description "Free text, as typed."@en ];
+  sh:property [ sh:path schema:endDate; sh:order 4; sh:datatype xsd:string; sh:minCount 1; sh:maxCount 1; sh:description "Free text, as typed."@en ];
+  sh:property [ sh:path prb:gpa; sh:order 5; sh:datatype xsd:string; sh:minCount 1; sh:maxCount 1 ];
+  sh:property [ sh:path prb:position; sh:order 6; sh:datatype xsd:string; sh:minCount 1; sh:maxCount 1; sh:description "The place in the list, counted from 0, as text."@en ].
+
+<#SkillShape> a sh:NodeShape; sh:name "Skill";
+  sh:targetClass prb:Skill;
+  sh:property [ sh:path schema:name; sh:order 0; sh:datatype xsd:string; sh:minCount 1; sh:maxCount 1 ];
+  sh:property [ sh:path prb:skillLevel; sh:order 1; sh:datatype xsd:string; sh:minCount 1; sh:maxCount 1; sh:description "“Intermediate”, if none is chosen."@en ];
+  sh:property [ sh:path prb:skillCategory; sh:order 2; sh:datatype xsd:string; sh:minCount 1; sh:maxCount 1 ];
+  sh:property [ sh:path prb:position; sh:order 3; sh:datatype xsd:string; sh:minCount 1; sh:maxCount 1; sh:description "The place in the list, counted from 0, as text."@en ].
+
+<#ProjectShape> a sh:NodeShape; sh:name "Project";
+  sh:targetClass prb:Project;
+  sh:property [ sh:path schema:name; sh:order 0; sh:datatype xsd:string; sh:minCount 1; sh:maxCount 1 ];
+  sh:property [ sh:path schema:description; sh:order 1; sh:datatype xsd:string; sh:minCount 1; sh:maxCount 1 ];
+  sh:property [ sh:path schema:url; sh:order 2; sh:datatype xsd:string; sh:minCount 1; sh:maxCount 1 ];
+  sh:property [ sh:path prb:technology; sh:order 3; sh:datatype xsd:string ];
+  sh:property [ sh:path prb:position; sh:order 4; sh:datatype xsd:string; sh:minCount 1; sh:maxCount 1; sh:description "The place in the list, counted from 0, as text."@en ].
+
+<#CertificationShape> a sh:NodeShape; sh:name "Certification";
+  sh:targetClass prb:Certification;
+  sh:property [ sh:path schema:name; sh:order 0; sh:datatype xsd:string; sh:minCount 1; sh:maxCount 1 ];
+  sh:property [ sh:path prb:issuer; sh:order 1; sh:datatype xsd:string; sh:minCount 1; sh:maxCount 1 ];
+  sh:property [ sh:path prb:certDate; sh:order 2; sh:datatype xsd:string; sh:minCount 1; sh:maxCount 1 ];
+  sh:property [ sh:path schema:url; sh:order 3; sh:datatype xsd:string; sh:minCount 1; sh:maxCount 1 ];
+  sh:property [ sh:path prb:position; sh:order 4; sh:datatype xsd:string; sh:minCount 1; sh:maxCount 1; sh:description "The place in the list, counted from 0, as text."@en ].
+
+<#ResumeShape> a sh:NodeShape; sh:name "Resume";
+  sh:targetClass prb:Resume;
+  sh:property [ sh:path dcterms:title; sh:order 0; sh:datatype xsd:string; sh:minCount 1; sh:maxCount 1 ];
+  sh:property [ sh:path prb:jobDescription; sh:order 1; sh:datatype xsd:string; sh:minCount 1; sh:maxCount 1 ];
+  sh:property [ sh:path prb:resumeContent; sh:order 2; sh:datatype xsd:string; sh:minCount 1; sh:maxCount 1; sh:description "The whole generated resume, as JSON text inside the RDF."@en ];
+  sh:property [ sh:path dcterms:created; sh:order 3; sh:datatype xsd:string; sh:minCount 1; sh:maxCount 1; sh:description "Date and time as text."@en ];
+  sh:property [ sh:path dcterms:modified; sh:order 4; sh:datatype xsd:string; sh:minCount 1; sh:maxCount 1; sh:description "Date and time as text."@en ].
+
+<#JobApplicationShape> a sh:NodeShape; sh:name "JobApplication";
+  sh:targetClass prb:JobApplication;
+  sh:property [ sh:path schema:name; sh:order 0; sh:datatype xsd:string; sh:minCount 1; sh:maxCount 1; sh:description "The company."@en ];
+  sh:property [ sh:path schema:jobTitle; sh:order 1; sh:datatype xsd:string; sh:minCount 1; sh:maxCount 1 ];
+  sh:property [ sh:path vcard:locality; sh:order 2; sh:datatype xsd:string; sh:minCount 1; sh:maxCount 1 ];
+  sh:property [ sh:path prb:appJobUrl; sh:order 3; sh:datatype xsd:string; sh:minCount 1; sh:maxCount 1 ];
+  sh:property [ sh:path schema:startDate; sh:order 4; sh:datatype xsd:string; sh:minCount 1; sh:maxCount 1; sh:description "The day you applied."@en ];
+  sh:property [ sh:path prb:appStatus; sh:order 5; sh:datatype xsd:string; sh:minCount 1; sh:maxCount 1 ];
+  sh:property [ sh:path prb:appResumeId; sh:order 6; sh:datatype xsd:string; sh:minCount 1; sh:maxCount 1; sh:description "The id of the resume used, not a link to it."@en ];
+  sh:property [ sh:path prb:appResumeTitle; sh:order 7; sh:datatype xsd:string; sh:minCount 1; sh:maxCount 1; sh:description "A copy of its title."@en ];
+  sh:property [ sh:path prb:appNotes; sh:order 8; sh:datatype xsd:string; sh:minCount 1; sh:maxCount 1 ];
+  sh:property [ sh:path dcterms:created; sh:order 9; sh:datatype xsd:string; sh:minCount 1; sh:maxCount 1; sh:description "Date and time as text."@en ];
+  sh:property [ sh:path dcterms:modified; sh:order 10; sh:datatype xsd:string; sh:minCount 1; sh:maxCount 1; sh:description "Date and time as text."@en ].

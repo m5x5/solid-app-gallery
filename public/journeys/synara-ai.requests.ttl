@@ -1,0 +1,168 @@
+@prefix acl: <http://www.w3.org/ns/auth/acl#>.
+@prefix dcterms: <http://purl.org/dc/terms/>.
+@prefix foaf: <http://xmlns.com/foaf/0.1/>.
+@prefix ldp: <http://www.w3.org/ns/ldp#>.
+@prefix oa: <http://www.w3.org/ns/oa#>.
+@prefix pim: <http://www.w3.org/ns/pim/space#>.
+@prefix schema: <https://schema.org/>.
+@prefix sdo: <http://schema.org/>.
+@prefix sh: <http://www.w3.org/ns/shacl#>.
+@prefix solid: <http://www.w3.org/ns/solid/terms#>.
+@prefix vcard: <http://www.w3.org/2006/vcard/ns#>.
+@prefix xsd: <http://www.w3.org/2001/XMLSchema#>.
+
+# What Synara AI asks the pod for at each step of its journey. A step or transition has actions
+# (sdo:potentialAction); each names method, address and the shape of the data. Web annotations on a step
+# (oa:Annotation) say which terms its screen shows or lets you change.
+<> dcterms:title "Synara AI: requests to the pod"@en;
+  dcterms:requires <synara-ai.ujg.jsonld>.
+
+<#app-home-shown> a oa:Annotation; oa:motivatedBy oa:describing; oa:hasTarget <urn:ujg:synara-ai:app-home>;
+  oa:hasBody foaf:name.
+<#app-on-this-day-shown> a oa:Annotation; oa:motivatedBy oa:describing; oa:hasTarget <urn:ujg:synara-ai:app-on-this-day>;
+  oa:hasBody foaf:name.
+<#load-loading-shown> a oa:Annotation; oa:motivatedBy oa:describing; oa:hasTarget <urn:ujg:synara-ai:load-loading>;
+  oa:hasBody foaf:name.
+<#load-partial-shown> a oa:Annotation; oa:motivatedBy oa:describing; oa:hasTarget <urn:ujg:synara-ai:load-partial>;
+  oa:hasBody foaf:name.
+<#ask-none-shown> a oa:Annotation; oa:motivatedBy oa:describing; oa:hasTarget <urn:ujg:synara-ai:ask-none>;
+  oa:hasBody foaf:name.
+<#ask-asking-shown> a oa:Annotation; oa:motivatedBy oa:describing; oa:hasTarget <urn:ujg:synara-ai:ask-asking>;
+  oa:hasBody foaf:name.
+<#ask-answer-shown> a oa:Annotation; oa:motivatedBy oa:describing; oa:hasTarget <urn:ujg:synara-ai:ask-answer>;
+  oa:hasBody foaf:name.
+<#ask-error-shown> a oa:Annotation; oa:motivatedBy oa:describing; oa:hasTarget <urn:ujg:synara-ai:ask-error>;
+  oa:hasBody foaf:name.
+<#memories-calendar-shown> a oa:Annotation; oa:motivatedBy oa:describing; oa:hasTarget <urn:ujg:synara-ai:memories-calendar>;
+  oa:hasBody foaf:name.
+<#memories-day-shown> a oa:Annotation; oa:motivatedBy oa:describing; oa:hasTarget <urn:ujg:synara-ai:memories-day>;
+  oa:hasBody foaf:name.
+<#memories-list-shown> a oa:Annotation; oa:motivatedBy oa:describing; oa:hasTarget <urn:ujg:synara-ai:memories-list>;
+  oa:hasBody foaf:name.
+<#memories-empty-shown> a oa:Annotation; oa:motivatedBy oa:describing; oa:hasTarget <urn:ujg:synara-ai:memories-empty>;
+  oa:hasBody foaf:name.
+<#memories-no-match-shown> a oa:Annotation; oa:motivatedBy oa:describing; oa:hasTarget <urn:ujg:synara-ai:memories-no-match>;
+  oa:hasBody foaf:name.
+<#upload-drop-shown> a oa:Annotation; oa:motivatedBy oa:describing; oa:hasTarget <urn:ujg:synara-ai:upload-drop>;
+  oa:hasBody foaf:name.
+<#upload-error-shown> a oa:Annotation; oa:motivatedBy oa:describing; oa:hasTarget <urn:ujg:synara-ai:upload-error>;
+  oa:hasBody foaf:name.
+<#upload-preview-shown> a oa:Annotation; oa:motivatedBy oa:describing; oa:hasTarget <urn:ujg:synara-ai:upload-preview>;
+  oa:hasBody foaf:name.
+<#upload-uploading-shown> a oa:Annotation; oa:motivatedBy oa:describing; oa:hasTarget <urn:ujg:synara-ai:upload-uploading>;
+  oa:hasBody foaf:name.
+<#upload-done-shown> a oa:Annotation; oa:motivatedBy oa:describing; oa:hasTarget <urn:ujg:synara-ai:upload-done>;
+  oa:hasBody foaf:name.
+<#upload-partial-shown> a oa:Annotation; oa:motivatedBy oa:describing; oa:hasTarget <urn:ujg:synara-ai:upload-partial>;
+  oa:hasBody foaf:name.
+<#remember-form-shown> a oa:Annotation; oa:motivatedBy oa:describing; oa:hasTarget <urn:ujg:synara-ai:remember-form>;
+  oa:hasBody foaf:name.
+<#remember-error-shown> a oa:Annotation; oa:motivatedBy oa:describing; oa:hasTarget <urn:ujg:synara-ai:remember-error>;
+  oa:hasBody foaf:name.
+<#settings-types-shown> a oa:Annotation; oa:motivatedBy oa:describing; oa:hasTarget <urn:ujg:synara-ai:settings-types>;
+  oa:hasBody foaf:name.
+<#settings-bookmarklet-shown> a oa:Annotation; oa:motivatedBy oa:describing; oa:hasTarget <urn:ujg:synara-ai:settings-bookmarklet>;
+  oa:hasBody foaf:name.
+<#settings-privacy-shown> a oa:Annotation; oa:motivatedBy oa:describing; oa:hasTarget <urn:ujg:synara-ai:settings-privacy>;
+  oa:hasBody foaf:name.
+<#settings-page-shown> a oa:Annotation; oa:motivatedBy oa:describing; oa:hasTarget <urn:ujg:synara-ai:settings-page>;
+  oa:hasBody foaf:name, pim:storage.
+
+<urn:ujg:synara-ai:load-profile> sdo:potentialAction <#load-profile-1>.
+<#load-profile-1> a sdo:ReadAction; sdo:position 1; sdo:description "Your name and where the pod is."@en;
+  sdo:target [ a sdo:EntryPoint; sdo:httpMethod "GET"; sdo:urlTemplate "{webid}" ];
+  dcterms:conformsTo <#ProfileShape>.
+
+<urn:ujg:synara-ai:load-t2> sdo:potentialAction <#load-t2-1>.
+<#load-t2-1> a sdo:ReadAction; sdo:position 1; sdo:description "Fails, so nothing can be loaded or saved."@en;
+  sdo:target [ a sdo:EntryPoint; sdo:httpMethod "GET"; sdo:urlTemplate "{webid}" ];
+  dcterms:conformsTo <#ProfileShape>.
+
+<urn:ujg:synara-ai:load-loading> sdo:potentialAction <#load-loading-1>, <#load-loading-2>, <#load-loading-3>, <#load-loading-4>, <#load-loading-5>, <#load-loading-6>.
+<#load-loading-1> a sdo:ReadAction; sdo:position 1; sdo:description "Which kinds of memories there are."@en;
+  sdo:target [ a sdo:EntryPoint; sdo:httpMethod "GET"; sdo:urlTemplate "{pod}apps/synara/events/" ];
+  dcterms:conformsTo <#FolderShape>.
+<#load-loading-2> a sdo:ReadAction; sdo:position 2; sdo:description "Goes through all folders by kind, year and month, and by day for chats, to find the files."@en;
+  sdo:target [ a sdo:EntryPoint; sdo:httpMethod "GET"; sdo:urlTemplate "{pod}apps/synara/events/{type}/{year}/{month}/" ];
+  dcterms:conformsTo <#FolderShape>.
+<#load-loading-3> a sdo:ReadAction; sdo:position 3; sdo:description "The pages you visited on one day, saved by the browser extension. JSON, not RDF. A file this browser already has is skipped, unless it is from the last two days. Up to 25 files at a time."@en;
+  sdo:target [ a sdo:EntryPoint; sdo:httpMethod "GET"; sdo:urlTemplate "{pod}apps/synara/events/page.visit/{year}/{month}/{day}.json" ].
+<#load-loading-4> a sdo:ReadAction; sdo:position 4; sdo:description "The passages you marked on one day, saved by the browser extension. JSON, not RDF."@en;
+  sdo:target [ a sdo:EntryPoint; sdo:httpMethod "GET"; sdo:urlTemplate "{pod}apps/synara/events/highlight.created/{year}/{month}/{day}.json" ].
+<#load-loading-5> a sdo:ReadAction; sdo:position 5; sdo:description "The pages and notes you saved on one day. JSON, not RDF."@en;
+  sdo:target [ a sdo:EntryPoint; sdo:httpMethod "GET"; sdo:urlTemplate "{pod}apps/synara/events/memory.saved/{year}/{month}/{day}.json" ].
+<#load-loading-6> a sdo:ReadAction; sdo:position 6; sdo:description "One file per AI chat, with all its messages. JSON, not RDF."@en;
+  sdo:target [ a sdo:EntryPoint; sdo:httpMethod "GET"; sdo:urlTemplate "{pod}apps/synara/events/ai_chat.captured/{year}/{month}/{day}/{chat}.json" ].
+
+<urn:ujg:synara-ai:load-t5> sdo:potentialAction <#load-t5-1>.
+<#load-t5-1> a sdo:ReadAction; sdo:position 1; sdo:description "Not found. The app treats that as an empty memory."@en;
+  sdo:target [ a sdo:EntryPoint; sdo:httpMethod "GET"; sdo:urlTemplate "{pod}apps/synara/events/" ];
+  dcterms:conformsTo <#FolderShape>.
+
+<urn:ujg:synara-ai:load-t6> sdo:potentialAction <#load-t6-1>.
+<#load-t6-1> a sdo:ReadAction; sdo:position 1; sdo:description "Fails. The app leaves the file out and says nothing."@en;
+  sdo:target [ a sdo:EntryPoint; sdo:httpMethod "GET"; sdo:urlTemplate "{pod}apps/synara/events/page.visit/{year}/{month}/{day}.json" ].
+
+<urn:ujg:synara-ai:memories-t3> sdo:potentialAction <#memories-t3-1>, <#memories-t3-2>, <#memories-t3-3>, <#memories-t3-4>, <#memories-t3-5>, <#memories-t3-6>.
+<#memories-t3-1> a sdo:ReadAction; sdo:position 1; sdo:description "Only with “Refresh”: looks for new files. Changing the month sends nothing."@en;
+  sdo:target [ a sdo:EntryPoint; sdo:httpMethod "GET"; sdo:urlTemplate "{pod}apps/synara/events/" ];
+  dcterms:conformsTo <#FolderShape>.
+<#memories-t3-2> a sdo:ReadAction; sdo:position 2; sdo:description "Goes through all folders by kind, year and month, and by day for chats, to find the files."@en;
+  sdo:target [ a sdo:EntryPoint; sdo:httpMethod "GET"; sdo:urlTemplate "{pod}apps/synara/events/{type}/{year}/{month}/" ];
+  dcterms:conformsTo <#FolderShape>.
+<#memories-t3-3> a sdo:ReadAction; sdo:position 3; sdo:description "The pages you visited on one day, saved by the browser extension. JSON, not RDF. Again only new files and those of the last two days."@en;
+  sdo:target [ a sdo:EntryPoint; sdo:httpMethod "GET"; sdo:urlTemplate "{pod}apps/synara/events/page.visit/{year}/{month}/{day}.json" ].
+<#memories-t3-4> a sdo:ReadAction; sdo:position 4; sdo:description "The passages you marked on one day, saved by the browser extension. JSON, not RDF."@en;
+  sdo:target [ a sdo:EntryPoint; sdo:httpMethod "GET"; sdo:urlTemplate "{pod}apps/synara/events/highlight.created/{year}/{month}/{day}.json" ].
+<#memories-t3-5> a sdo:ReadAction; sdo:position 5; sdo:description "The pages and notes you saved on one day. JSON, not RDF."@en;
+  sdo:target [ a sdo:EntryPoint; sdo:httpMethod "GET"; sdo:urlTemplate "{pod}apps/synara/events/memory.saved/{year}/{month}/{day}.json" ].
+<#memories-t3-6> a sdo:ReadAction; sdo:position 6; sdo:description "One file per AI chat, with all its messages. JSON, not RDF."@en;
+  sdo:target [ a sdo:EntryPoint; sdo:httpMethod "GET"; sdo:urlTemplate "{pod}apps/synara/events/ai_chat.captured/{year}/{month}/{day}/{chat}.json" ].
+
+<urn:ujg:synara-ai:upload-t7> sdo:potentialAction <#upload-t7-1>, <#upload-t7-2>, <#upload-t7-3>.
+<#upload-t7-1> a sdo:ReadAction; sdo:position 1; sdo:description "Looks at every folder on the way, from apps/ down to the day of the chat."@en;
+  sdo:target [ a sdo:EntryPoint; sdo:httpMethod "GET"; sdo:urlTemplate "{pod}apps/synara/events/ai_chat.captured/{year}/{month}/{day}/" ];
+  dcterms:conformsTo <#FolderShape>.
+<#upload-t7-2> a sdo:UpdateAction; sdo:position 2; sdo:description "Creates each folder that is missing."@en;
+  sdo:target [ a sdo:EntryPoint; sdo:httpMethod "PUT"; sdo:urlTemplate "{pod}apps/synara/events/ai_chat.captured/{year}/{month}/{day}/" ].
+<#upload-t7-3> a sdo:UpdateAction; sdo:position 3; sdo:description "One file per chat, with all its messages. JSON, not RDF. The name comes from the chat’s id, so the same chat replaces its older copy without a question."@en;
+  sdo:target [ a sdo:EntryPoint; sdo:httpMethod "PUT"; sdo:urlTemplate "{pod}apps/synara/events/ai_chat.captured/{year}/{month}/{day}/{chat}.json" ].
+
+<urn:ujg:synara-ai:upload-t9> sdo:potentialAction <#upload-t9-1>.
+<#upload-t9-1> a sdo:UpdateAction; sdo:position 1; sdo:description "Refused by the pod. The other chats go on."@en;
+  sdo:target [ a sdo:EntryPoint; sdo:httpMethod "PUT"; sdo:urlTemplate "{pod}apps/synara/events/ai_chat.captured/{year}/{month}/{day}/{chat}.json" ].
+
+<urn:ujg:synara-ai:remember-t1> sdo:potentialAction <#remember-t1-1>, <#remember-t1-2>, <#remember-t1-3>, <#remember-t1-4>.
+<#remember-t1-1> a sdo:ReadAction; sdo:position 1; sdo:description "Looks at every folder on the way, from apps/ down to the month."@en;
+  sdo:target [ a sdo:EntryPoint; sdo:httpMethod "GET"; sdo:urlTemplate "{pod}apps/synara/events/memory.saved/{year}/{month}/" ];
+  dcterms:conformsTo <#FolderShape>.
+<#remember-t1-2> a sdo:UpdateAction; sdo:position 2; sdo:description "Creates each folder that is missing."@en;
+  sdo:target [ a sdo:EntryPoint; sdo:httpMethod "PUT"; sdo:urlTemplate "{pod}apps/synara/events/memory.saved/{year}/{month}/" ].
+<#remember-t1-3> a sdo:ReadAction; sdo:position 3; sdo:description "What was saved today so far. The day is counted in UTC, not in your time zone."@en;
+  sdo:target [ a sdo:EntryPoint; sdo:httpMethod "GET"; sdo:urlTemplate "{pod}apps/synara/events/memory.saved/{year}/{month}/{day}.json" ].
+<#remember-t1-4> a sdo:UpdateAction; sdo:position 4; sdo:description "The day’s whole file with the new page or note at the end. JSON, not RDF. If somebody changed the file in between, the app reads it again, up to three tries."@en;
+  sdo:target [ a sdo:EntryPoint; sdo:httpMethod "PUT"; sdo:urlTemplate "{pod}apps/synara/events/memory.saved/{year}/{month}/{day}.json" ].
+
+<urn:ujg:synara-ai:remember-t4> sdo:potentialAction <#remember-t4-1>, <#remember-t4-2>, <#remember-t4-3>, <#remember-t4-4>.
+<#remember-t4-1> a sdo:ReadAction; sdo:position 1; sdo:description "Looks at every folder on the way, from apps/ down to the month."@en;
+  sdo:target [ a sdo:EntryPoint; sdo:httpMethod "GET"; sdo:urlTemplate "{pod}apps/synara/events/memory.saved/{year}/{month}/" ];
+  dcterms:conformsTo <#FolderShape>.
+<#remember-t4-2> a sdo:UpdateAction; sdo:position 2; sdo:description "Creates each folder that is missing."@en;
+  sdo:target [ a sdo:EntryPoint; sdo:httpMethod "PUT"; sdo:urlTemplate "{pod}apps/synara/events/memory.saved/{year}/{month}/" ].
+<#remember-t4-3> a sdo:ReadAction; sdo:position 3; sdo:description "What was saved today so far. The day is counted in UTC, not in your time zone."@en;
+  sdo:target [ a sdo:EntryPoint; sdo:httpMethod "GET"; sdo:urlTemplate "{pod}apps/synara/events/memory.saved/{year}/{month}/{day}.json" ].
+<#remember-t4-4> a sdo:UpdateAction; sdo:position 4; sdo:description "The day’s whole file with the page at the end. JSON, not RDF."@en;
+  sdo:target [ a sdo:EntryPoint; sdo:httpMethod "PUT"; sdo:urlTemplate "{pod}apps/synara/events/memory.saved/{year}/{month}/{day}.json" ].
+
+<urn:ujg:synara-ai:remember-t5> sdo:potentialAction <#remember-t5-1>.
+<#remember-t5-1> a sdo:UpdateAction; sdo:position 1; sdo:description "Refused by the pod. The text stays in the form."@en;
+  sdo:target [ a sdo:EntryPoint; sdo:httpMethod "PUT"; sdo:urlTemplate "{pod}apps/synara/events/memory.saved/{year}/{month}/{day}.json" ].
+
+<#ProfileShape> a sh:NodeShape; sh:name "Profile";
+  sh:property [ sh:path pim:storage; sh:order 0; sh:nodeKind sh:IRI ];
+  sh:property [ sh:path foaf:name; sh:order 1; sh:datatype xsd:string; sh:maxCount 1 ];
+  sh:property [ sh:path vcard:fn; sh:order 2; sh:datatype xsd:string; sh:maxCount 1; sh:description "Used if there is no foaf:name."@en ].
+
+<#FolderShape> a sh:NodeShape; sh:name "Folder";
+  sh:targetClass ldp:Container;
+  sh:property [ sh:path ldp:contains; sh:order 0; sh:nodeKind sh:IRI ].

@@ -1,0 +1,2823 @@
+{
+ "@context": [
+  "https://ujg.specs.openuji.org/ed/ns/core.context.jsonld",
+  "https://ujg.specs.openuji.org/ed/ns/graph.context.jsonld",
+  "https://ujg.specs.openuji.org/ed/ns/surface.context.jsonld",
+  "https://solid-app-gallery.mpeters.dev/journeys/ujg-ref-keys.context.jsonld"
+ ],
+ "@id": "urn:ujg:innerpod",
+ "@type": "UJGDocument",
+ "nodes": [
+  {
+   "@id": "urn:ujg:innerpod:app",
+   "@type": "Touchpoint",
+   "label": "InnerPod (Flutter app: web, mobile, desktop)",
+   "journeyRefs": [
+    "urn:ujg:innerpod:app-journey",
+    "urn:ujg:innerpod:session-journey",
+    "urn:ujg:innerpod:bell-journey",
+    "urn:ujg:innerpod:text-journey",
+    "urn:ujg:innerpod:history-journey",
+    "urn:ujg:innerpod:about-journey",
+    "urn:ujg:innerpod:signin-journey",
+    "urn:ujg:innerpod:register-journey",
+    "urn:ujg:innerpod:setup-journey",
+    "urn:ujg:innerpod:keyprompt-journey",
+    "urn:ujg:innerpod:key-journey",
+    "urn:ujg:innerpod:account-journey",
+    "urn:ujg:innerpod:logout-journey"
+   ]
+  },
+  {
+   "@id": "urn:ujg:innerpod:idp",
+   "@type": "Touchpoint",
+   "label": "Pod provider (login page in the browser)",
+   "journeyRefs": [
+    "urn:ujg:innerpod:provider-journey"
+   ]
+  },
+  {
+   "@id": "urn:ujg:innerpod:pod",
+   "@type": "Touchpoint",
+   "label": "The user's Solid pod (folder innerpod/)",
+   "journeyRefs": [
+    "urn:ujg:innerpod:setup-journey",
+    "urn:ujg:innerpod:session-journey",
+    "urn:ujg:innerpod:history-journey",
+    "urn:ujg:innerpod:account-journey"
+   ]
+  },
+  {
+   "@id": "urn:ujg:innerpod:app-open-entry",
+   "@type": "JourneyEntry",
+   "label": "Open InnerPod (web, Android, iOS, Linux, macOS, Windows)",
+   "stateRef": "urn:ujg:innerpod:app-starting"
+  },
+  {
+   "@id": "urn:ujg:innerpod:app-starting",
+   "@type": "State",
+   "label": "Start: is there a saved login from this device?"
+  },
+  {
+   "@id": "urn:ujg:innerpod:app-home",
+   "@type": "State",
+   "label": "Signed out, page “Session”: timer, duration slider, “Intro”, “Start”, “Guided”, “Pause”, “Title”, “Description”. Menu “Session”, “Text”, “History”; status “Not Logged In”"
+  },
+  {
+   "@id": "urn:ujg:innerpod:app-home-in",
+   "@type": "State",
+   "label": "Signed in, the same page; status “Logged In”, pod address and state of the security key"
+  },
+  {
+   "@id": "urn:ujg:innerpod:app-session-flow",
+   "@type": "CompositeState",
+   "label": "Time a session",
+   "subjourneyRefs": [
+    "urn:ujg:innerpod:session-journey"
+   ]
+  },
+  {
+   "@id": "urn:ujg:innerpod:app-bell-flow",
+   "@type": "CompositeState",
+   "label": "Choose the bell",
+   "subjourneyRefs": [
+    "urn:ujg:innerpod:bell-journey"
+   ]
+  },
+  {
+   "@id": "urn:ujg:innerpod:app-text-flow",
+   "@type": "CompositeState",
+   "label": "Read the texts",
+   "subjourneyRefs": [
+    "urn:ujg:innerpod:text-journey"
+   ]
+  },
+  {
+   "@id": "urn:ujg:innerpod:app-history-flow",
+   "@type": "CompositeState",
+   "label": "History of sessions",
+   "subjourneyRefs": [
+    "urn:ujg:innerpod:history-journey"
+   ]
+  },
+  {
+   "@id": "urn:ujg:innerpod:app-signin-flow",
+   "@type": "CompositeState",
+   "label": "Log in to a pod (optional)",
+   "subjourneyRefs": [
+    "urn:ujg:innerpod:signin-journey"
+   ]
+  },
+  {
+   "@id": "urn:ujg:innerpod:app-key-flow",
+   "@type": "CompositeState",
+   "label": "Security Key Management",
+   "subjourneyRefs": [
+    "urn:ujg:innerpod:key-journey"
+   ]
+  },
+  {
+   "@id": "urn:ujg:innerpod:app-account-flow",
+   "@type": "CompositeState",
+   "label": "Profile menu",
+   "subjourneyRefs": [
+    "urn:ujg:innerpod:account-journey"
+   ]
+  },
+  {
+   "@id": "urn:ujg:innerpod:app-about-flow",
+   "@type": "CompositeState",
+   "label": "About InnerPod",
+   "subjourneyRefs": [
+    "urn:ujg:innerpod:about-journey"
+   ]
+  },
+  {
+   "@id": "urn:ujg:innerpod:app-logout-flow",
+   "@type": "CompositeState",
+   "label": "Logout",
+   "subjourneyRefs": [
+    "urn:ujg:innerpod:logout-journey"
+   ]
+  },
+  {
+   "@id": "urn:ujg:innerpod:app-t1",
+   "@type": "Transition",
+   "label": "Never logged in on this device: straight to the timer",
+   "from": "urn:ujg:innerpod:app-starting",
+   "to": "urn:ujg:innerpod:app-home",
+   "tags": [
+    "primary"
+   ]
+  },
+  {
+   "@id": "urn:ujg:innerpod:app-t2",
+   "@type": "Transition",
+   "label": "Saved login still valid",
+   "from": "urn:ujg:innerpod:app-starting",
+   "to": "urn:ujg:innerpod:app-home-in"
+  },
+  {
+   "@id": "urn:ujg:innerpod:app-t3",
+   "@type": "Transition",
+   "label": "A pod was used here before, but the login can't be restored: login page",
+   "from": "urn:ujg:innerpod:app-starting",
+   "to": "urn:ujg:innerpod:app-signin-flow"
+  },
+  {
+   "@id": "urn:ujg:innerpod:app-t4",
+   "@type": "Transition",
+   "label": "“Start”, “Intro” or “Guided”: no pod needed",
+   "from": "urn:ujg:innerpod:app-home",
+   "to": "urn:ujg:innerpod:app-session-flow",
+   "tags": [
+    "primary"
+   ]
+  },
+  {
+   "@id": "urn:ujg:innerpod:app-t5",
+   "@type": "Transition",
+   "label": "“Start”, “Intro” or “Guided”",
+   "from": "urn:ujg:innerpod:app-home-in",
+   "to": "urn:ujg:innerpod:app-session-flow",
+   "tags": [
+    "primary"
+   ]
+  },
+  {
+   "@id": "urn:ujg:innerpod:app-t6",
+   "@type": "Transition",
+   "label": "Session over (signed out)",
+   "from": "urn:ujg:innerpod:app-session-flow",
+   "to": "urn:ujg:innerpod:app-home",
+   "tags": [
+    "back"
+   ]
+  },
+  {
+   "@id": "urn:ujg:innerpod:app-t7",
+   "@type": "Transition",
+   "label": "Session over (signed in)",
+   "from": "urn:ujg:innerpod:app-session-flow",
+   "to": "urn:ujg:innerpod:app-home-in",
+   "tags": [
+    "back"
+   ]
+  },
+  {
+   "@id": "urn:ujg:innerpod:app-t8",
+   "@type": "Transition",
+   "label": "Bell button in the app bar",
+   "from": "urn:ujg:innerpod:app-home",
+   "to": "urn:ujg:innerpod:app-bell-flow"
+  },
+  {
+   "@id": "urn:ujg:innerpod:app-t9",
+   "@type": "Transition",
+   "label": "Bell button in the app bar",
+   "from": "urn:ujg:innerpod:app-home-in",
+   "to": "urn:ujg:innerpod:app-bell-flow"
+  },
+  {
+   "@id": "urn:ujg:innerpod:app-t10",
+   "@type": "Transition",
+   "label": "“Close” (signed out)",
+   "from": "urn:ujg:innerpod:app-bell-flow",
+   "to": "urn:ujg:innerpod:app-home",
+   "tags": [
+    "back"
+   ]
+  },
+  {
+   "@id": "urn:ujg:innerpod:app-t11",
+   "@type": "Transition",
+   "label": "“Close” (signed in)",
+   "from": "urn:ujg:innerpod:app-bell-flow",
+   "to": "urn:ujg:innerpod:app-home-in",
+   "tags": [
+    "back"
+   ]
+  },
+  {
+   "@id": "urn:ujg:innerpod:app-t12",
+   "@type": "Transition",
+   "label": "“Text”",
+   "from": "urn:ujg:innerpod:app-home",
+   "to": "urn:ujg:innerpod:app-text-flow"
+  },
+  {
+   "@id": "urn:ujg:innerpod:app-t13",
+   "@type": "Transition",
+   "label": "“Text”",
+   "from": "urn:ujg:innerpod:app-home-in",
+   "to": "urn:ujg:innerpod:app-text-flow"
+  },
+  {
+   "@id": "urn:ujg:innerpod:app-t14",
+   "@type": "Transition",
+   "label": "“Session” (signed out)",
+   "from": "urn:ujg:innerpod:app-text-flow",
+   "to": "urn:ujg:innerpod:app-home",
+   "tags": [
+    "back"
+   ]
+  },
+  {
+   "@id": "urn:ujg:innerpod:app-t15",
+   "@type": "Transition",
+   "label": "“Session” (signed in)",
+   "from": "urn:ujg:innerpod:app-text-flow",
+   "to": "urn:ujg:innerpod:app-home-in",
+   "tags": [
+    "back"
+   ]
+  },
+  {
+   "@id": "urn:ujg:innerpod:app-t16",
+   "@type": "Transition",
+   "label": "“History”",
+   "from": "urn:ujg:innerpod:app-home",
+   "to": "urn:ujg:innerpod:app-history-flow"
+  },
+  {
+   "@id": "urn:ujg:innerpod:app-t17",
+   "@type": "Transition",
+   "label": "“History”",
+   "from": "urn:ujg:innerpod:app-home-in",
+   "to": "urn:ujg:innerpod:app-history-flow"
+  },
+  {
+   "@id": "urn:ujg:innerpod:app-t18",
+   "@type": "Transition",
+   "label": "“Session” (signed out)",
+   "from": "urn:ujg:innerpod:app-history-flow",
+   "to": "urn:ujg:innerpod:app-home",
+   "tags": [
+    "back"
+   ]
+  },
+  {
+   "@id": "urn:ujg:innerpod:app-t19",
+   "@type": "Transition",
+   "label": "“Session” (signed in)",
+   "from": "urn:ujg:innerpod:app-history-flow",
+   "to": "urn:ujg:innerpod:app-home-in",
+   "tags": [
+    "back"
+   ]
+  },
+  {
+   "@id": "urn:ujg:innerpod:app-t20",
+   "@type": "Transition",
+   "label": "Tap “Not Logged In”",
+   "from": "urn:ujg:innerpod:app-home",
+   "to": "urn:ujg:innerpod:app-signin-flow"
+  },
+  {
+   "@id": "urn:ujg:innerpod:app-t21",
+   "@type": "Transition",
+   "label": "Logged in",
+   "from": "urn:ujg:innerpod:app-signin-flow",
+   "to": "urn:ujg:innerpod:app-home-in",
+   "tags": [
+    "outcome"
+   ]
+  },
+  {
+   "@id": "urn:ujg:innerpod:app-t22",
+   "@type": "Transition",
+   "label": "Closed without a login",
+   "from": "urn:ujg:innerpod:app-signin-flow",
+   "to": "urn:ujg:innerpod:app-home",
+   "tags": [
+    "cancel"
+   ]
+  },
+  {
+   "@id": "urn:ujg:innerpod:app-t23",
+   "@type": "Transition",
+   "label": "Tap “Security Key Not Cached”",
+   "from": "urn:ujg:innerpod:app-home",
+   "to": "urn:ujg:innerpod:app-key-flow"
+  },
+  {
+   "@id": "urn:ujg:innerpod:app-t24",
+   "@type": "Transition",
+   "label": "Tap the security key status",
+   "from": "urn:ujg:innerpod:app-home-in",
+   "to": "urn:ujg:innerpod:app-key-flow"
+  },
+  {
+   "@id": "urn:ujg:innerpod:app-t25",
+   "@type": "Transition",
+   "label": "Dialog closed (signed in)",
+   "from": "urn:ujg:innerpod:app-key-flow",
+   "to": "urn:ujg:innerpod:app-home-in",
+   "tags": [
+    "back"
+   ]
+  },
+  {
+   "@id": "urn:ujg:innerpod:app-t26",
+   "@type": "Transition",
+   "label": "Dialog closed (signed out)",
+   "from": "urn:ujg:innerpod:app-key-flow",
+   "to": "urn:ujg:innerpod:app-home",
+   "tags": [
+    "back"
+   ]
+  },
+  {
+   "@id": "urn:ujg:innerpod:app-t27",
+   "@type": "Transition",
+   "label": "Tap the profile picture",
+   "from": "urn:ujg:innerpod:app-home",
+   "to": "urn:ujg:innerpod:app-account-flow"
+  },
+  {
+   "@id": "urn:ujg:innerpod:app-t28",
+   "@type": "Transition",
+   "label": "Tap the profile picture",
+   "from": "urn:ujg:innerpod:app-home-in",
+   "to": "urn:ujg:innerpod:app-account-flow"
+  },
+  {
+   "@id": "urn:ujg:innerpod:app-t29",
+   "@type": "Transition",
+   "label": "Closed (signed in)",
+   "from": "urn:ujg:innerpod:app-account-flow",
+   "to": "urn:ujg:innerpod:app-home-in",
+   "tags": [
+    "back"
+   ]
+  },
+  {
+   "@id": "urn:ujg:innerpod:app-t30",
+   "@type": "Transition",
+   "label": "Closed (signed out)",
+   "from": "urn:ujg:innerpod:app-account-flow",
+   "to": "urn:ujg:innerpod:app-home",
+   "tags": [
+    "back"
+   ]
+  },
+  {
+   "@id": "urn:ujg:innerpod:app-t31",
+   "@type": "Transition",
+   "label": "“Login”",
+   "from": "urn:ujg:innerpod:app-account-flow",
+   "to": "urn:ujg:innerpod:app-signin-flow"
+  },
+  {
+   "@id": "urn:ujg:innerpod:app-t32",
+   "@type": "Transition",
+   "label": "“Logout”",
+   "from": "urn:ujg:innerpod:app-account-flow",
+   "to": "urn:ujg:innerpod:app-logout-flow"
+  },
+  {
+   "@id": "urn:ujg:innerpod:app-t33",
+   "@type": "Transition",
+   "label": "Tap ⓘ",
+   "from": "urn:ujg:innerpod:app-home",
+   "to": "urn:ujg:innerpod:app-about-flow"
+  },
+  {
+   "@id": "urn:ujg:innerpod:app-t34",
+   "@type": "Transition",
+   "label": "Tap ⓘ",
+   "from": "urn:ujg:innerpod:app-home-in",
+   "to": "urn:ujg:innerpod:app-about-flow"
+  },
+  {
+   "@id": "urn:ujg:innerpod:app-t35",
+   "@type": "Transition",
+   "label": "“Close” (signed out)",
+   "from": "urn:ujg:innerpod:app-about-flow",
+   "to": "urn:ujg:innerpod:app-home",
+   "tags": [
+    "back"
+   ]
+  },
+  {
+   "@id": "urn:ujg:innerpod:app-t36",
+   "@type": "Transition",
+   "label": "“Close” (signed in)",
+   "from": "urn:ujg:innerpod:app-about-flow",
+   "to": "urn:ujg:innerpod:app-home-in",
+   "tags": [
+    "back"
+   ]
+  },
+  {
+   "@id": "urn:ujg:innerpod:app-t37",
+   "@type": "Transition",
+   "label": "Tap “Logged In”",
+   "from": "urn:ujg:innerpod:app-home-in",
+   "to": "urn:ujg:innerpod:app-logout-flow"
+  },
+  {
+   "@id": "urn:ujg:innerpod:app-t38",
+   "@type": "Transition",
+   "label": "Logged out: login page",
+   "from": "urn:ujg:innerpod:app-logout-flow",
+   "to": "urn:ujg:innerpod:app-signin-flow"
+  },
+  {
+   "@id": "urn:ujg:innerpod:app-t39",
+   "@type": "Transition",
+   "label": "Still logged in",
+   "from": "urn:ujg:innerpod:app-logout-flow",
+   "to": "urn:ujg:innerpod:app-home-in",
+   "tags": [
+    "cancel"
+   ]
+  },
+  {
+   "@id": "urn:ujg:innerpod:app-journey",
+   "@type": "Journey",
+   "label": "InnerPod (start and main screen)",
+   "defaultEntryRef": "urn:ujg:innerpod:app-open-entry",
+   "entryRefs": [
+    "urn:ujg:innerpod:app-open-entry"
+   ],
+   "stateRefs": [
+    "urn:ujg:innerpod:app-starting",
+    "urn:ujg:innerpod:app-home",
+    "urn:ujg:innerpod:app-home-in",
+    "urn:ujg:innerpod:app-session-flow",
+    "urn:ujg:innerpod:app-bell-flow",
+    "urn:ujg:innerpod:app-text-flow",
+    "urn:ujg:innerpod:app-history-flow",
+    "urn:ujg:innerpod:app-signin-flow",
+    "urn:ujg:innerpod:app-key-flow",
+    "urn:ujg:innerpod:app-account-flow",
+    "urn:ujg:innerpod:app-about-flow",
+    "urn:ujg:innerpod:app-logout-flow"
+   ],
+   "transitionRefs": [
+    "urn:ujg:innerpod:app-t1",
+    "urn:ujg:innerpod:app-t2",
+    "urn:ujg:innerpod:app-t3",
+    "urn:ujg:innerpod:app-t4",
+    "urn:ujg:innerpod:app-t5",
+    "urn:ujg:innerpod:app-t6",
+    "urn:ujg:innerpod:app-t7",
+    "urn:ujg:innerpod:app-t8",
+    "urn:ujg:innerpod:app-t9",
+    "urn:ujg:innerpod:app-t10",
+    "urn:ujg:innerpod:app-t11",
+    "urn:ujg:innerpod:app-t12",
+    "urn:ujg:innerpod:app-t13",
+    "urn:ujg:innerpod:app-t14",
+    "urn:ujg:innerpod:app-t15",
+    "urn:ujg:innerpod:app-t16",
+    "urn:ujg:innerpod:app-t17",
+    "urn:ujg:innerpod:app-t18",
+    "urn:ujg:innerpod:app-t19",
+    "urn:ujg:innerpod:app-t20",
+    "urn:ujg:innerpod:app-t21",
+    "urn:ujg:innerpod:app-t22",
+    "urn:ujg:innerpod:app-t23",
+    "urn:ujg:innerpod:app-t24",
+    "urn:ujg:innerpod:app-t25",
+    "urn:ujg:innerpod:app-t26",
+    "urn:ujg:innerpod:app-t27",
+    "urn:ujg:innerpod:app-t28",
+    "urn:ujg:innerpod:app-t29",
+    "urn:ujg:innerpod:app-t30",
+    "urn:ujg:innerpod:app-t31",
+    "urn:ujg:innerpod:app-t32",
+    "urn:ujg:innerpod:app-t33",
+    "urn:ujg:innerpod:app-t34",
+    "urn:ujg:innerpod:app-t35",
+    "urn:ujg:innerpod:app-t36",
+    "urn:ujg:innerpod:app-t37",
+    "urn:ujg:innerpod:app-t38",
+    "urn:ujg:innerpod:app-t39"
+   ]
+  },
+  {
+   "@id": "urn:ujg:innerpod:session-start-entry",
+   "@type": "JourneyEntry",
+   "label": "“Start”: silence with three chimes at both ends",
+   "stateRef": "urn:ujg:innerpod:session-running"
+  },
+  {
+   "@id": "urn:ujg:innerpod:session-intro-entry",
+   "@type": "JourneyEntry",
+   "label": "“Intro”: a short spoken opening first",
+   "stateRef": "urn:ujg:innerpod:session-audio"
+  },
+  {
+   "@id": "urn:ujg:innerpod:session-guided-entry",
+   "@type": "JourneyEntry",
+   "label": "“Guided”: spoken instructions and music first, about 10 minutes longer",
+   "stateRef": "urn:ujg:innerpod:session-audio"
+  },
+  {
+   "@id": "urn:ujg:innerpod:session-audio",
+   "@type": "State",
+   "label": "Opening audio plays; the timer still shows the full time"
+  },
+  {
+   "@id": "urn:ujg:innerpod:session-running",
+   "@type": "State",
+   "label": "Countdown circle runs (1 to 30 minutes, at first 20); the screen stays on. The other pages can be opened meanwhile"
+  },
+  {
+   "@id": "urn:ujg:innerpod:session-paused",
+   "@type": "State",
+   "label": "Paused; the button says “Resume”"
+  },
+  {
+   "@id": "urn:ujg:innerpod:session-ending",
+   "@type": "State",
+   "label": "Time is up: closing bells, after “Guided” also music; only then is the session recorded"
+  },
+  {
+   "@id": "urn:ujg:innerpod:session-prompt",
+   "@type": "CompositeState",
+   "label": "Enter the security key",
+   "subjourneyRefs": [
+    "urn:ujg:innerpod:keyprompt-journey"
+   ]
+  },
+  {
+   "@id": "urn:ujg:innerpod:session-pod-exit",
+   "@type": "JourneyExit",
+   "label": "Recorded in the pod"
+  },
+  {
+   "@id": "urn:ujg:innerpod:session-device-exit",
+   "@type": "JourneyExit",
+   "label": "Recorded on this device only"
+  },
+  {
+   "@id": "urn:ujg:innerpod:session-stopped-exit",
+   "@type": "JourneyExit",
+   "label": "Stopped, nothing recorded"
+  },
+  {
+   "@id": "urn:ujg:innerpod:session-t1",
+   "@type": "Transition",
+   "label": "Audio over: chimes, countdown starts",
+   "from": "urn:ujg:innerpod:session-audio",
+   "to": "urn:ujg:innerpod:session-running",
+   "tags": [
+    "primary"
+   ]
+  },
+  {
+   "@id": "urn:ujg:innerpod:session-t2",
+   "@type": "Transition",
+   "label": "“Pause”",
+   "from": "urn:ujg:innerpod:session-running",
+   "to": "urn:ujg:innerpod:session-paused"
+  },
+  {
+   "@id": "urn:ujg:innerpod:session-t3",
+   "@type": "Transition",
+   "label": "“Resume”",
+   "from": "urn:ujg:innerpod:session-paused",
+   "to": "urn:ujg:innerpod:session-running"
+  },
+  {
+   "@id": "urn:ujg:innerpod:session-t4",
+   "@type": "Transition",
+   "label": "Move the duration slider",
+   "from": "urn:ujg:innerpod:session-audio",
+   "to": "urn:ujg:innerpod:session-stopped-exit",
+   "tags": [
+    "cancel"
+   ]
+  },
+  {
+   "@id": "urn:ujg:innerpod:session-t5",
+   "@type": "Transition",
+   "label": "Move the duration slider: the running session is dropped without a question",
+   "from": "urn:ujg:innerpod:session-running",
+   "to": "urn:ujg:innerpod:session-stopped-exit",
+   "tags": [
+    "cancel"
+   ]
+  },
+  {
+   "@id": "urn:ujg:innerpod:session-t6",
+   "@type": "Transition",
+   "label": "“Start” again: starts over, the first attempt isn't recorded",
+   "from": "urn:ujg:innerpod:session-running",
+   "to": "urn:ujg:innerpod:session-running"
+  },
+  {
+   "@id": "urn:ujg:innerpod:session-t7",
+   "@type": "Transition",
+   "label": "Countdown at zero",
+   "from": "urn:ujg:innerpod:session-running",
+   "to": "urn:ujg:innerpod:session-ending",
+   "tags": [
+    "primary"
+   ]
+  },
+  {
+   "@id": "urn:ujg:innerpod:session-t8",
+   "@type": "Transition",
+   "label": "Signed in: added to innerpod/data/sessions.ttl, encrypted, with start, end, kind, duration and title. The description typed beside the timer is lost",
+   "from": "urn:ujg:innerpod:session-ending",
+   "to": "urn:ujg:innerpod:session-pod-exit",
+   "tags": [
+    "primary",
+    "outcome",
+    "pod-write"
+   ]
+  },
+  {
+   "@id": "urn:ujg:innerpod:session-t9",
+   "@type": "Transition",
+   "label": "Signed in, but the security key isn't cached",
+   "from": "urn:ujg:innerpod:session-ending",
+   "to": "urn:ujg:innerpod:session-prompt"
+  },
+  {
+   "@id": "urn:ujg:innerpod:session-t10",
+   "@type": "Transition",
+   "label": "Key accepted",
+   "from": "urn:ujg:innerpod:session-prompt",
+   "to": "urn:ujg:innerpod:session-pod-exit",
+   "tags": [
+    "outcome",
+    "pod-write"
+   ]
+  },
+  {
+   "@id": "urn:ujg:innerpod:session-t11",
+   "@type": "Transition",
+   "label": "Signed out: kept on this device without encryption; here too the description is lost",
+   "from": "urn:ujg:innerpod:session-ending",
+   "to": "urn:ujg:innerpod:session-device-exit",
+   "tags": [
+    "outcome"
+   ]
+  },
+  {
+   "@id": "urn:ujg:innerpod:session-t12",
+   "@type": "Transition",
+   "label": "Signed in, but the pod refuses or can't be reached: kept on this device, without a message",
+   "from": "urn:ujg:innerpod:session-ending",
+   "to": "urn:ujg:innerpod:session-device-exit",
+   "tags": [
+    "error"
+   ]
+  },
+  {
+   "@id": "urn:ujg:innerpod:session-t13",
+   "@type": "Transition",
+   "label": "Not accepted or cancelled: InnerPod tries again; without a key nothing reaches the pod (not tested)",
+   "from": "urn:ujg:innerpod:session-prompt",
+   "to": "urn:ujg:innerpod:session-device-exit",
+   "tags": [
+    "error"
+   ]
+  },
+  {
+   "@id": "urn:ujg:innerpod:session-journey",
+   "@type": "Journey",
+   "label": "Time a session",
+   "defaultEntryRef": "urn:ujg:innerpod:session-start-entry",
+   "entryRefs": [
+    "urn:ujg:innerpod:session-start-entry",
+    "urn:ujg:innerpod:session-intro-entry",
+    "urn:ujg:innerpod:session-guided-entry"
+   ],
+   "stateRefs": [
+    "urn:ujg:innerpod:session-audio",
+    "urn:ujg:innerpod:session-running",
+    "urn:ujg:innerpod:session-paused",
+    "urn:ujg:innerpod:session-ending",
+    "urn:ujg:innerpod:session-prompt"
+   ],
+   "transitionRefs": [
+    "urn:ujg:innerpod:session-t1",
+    "urn:ujg:innerpod:session-t2",
+    "urn:ujg:innerpod:session-t3",
+    "urn:ujg:innerpod:session-t4",
+    "urn:ujg:innerpod:session-t5",
+    "urn:ujg:innerpod:session-t6",
+    "urn:ujg:innerpod:session-t7",
+    "urn:ujg:innerpod:session-t8",
+    "urn:ujg:innerpod:session-t9",
+    "urn:ujg:innerpod:session-t10",
+    "urn:ujg:innerpod:session-t11",
+    "urn:ujg:innerpod:session-t12",
+    "urn:ujg:innerpod:session-t13"
+   ],
+   "exitRefs": [
+    "urn:ujg:innerpod:session-pod-exit",
+    "urn:ujg:innerpod:session-device-exit",
+    "urn:ujg:innerpod:session-stopped-exit"
+   ]
+  },
+  {
+   "@id": "urn:ujg:innerpod:bell-open-entry",
+   "@type": "JourneyEntry",
+   "label": "Bell button",
+   "stateRef": "urn:ujg:innerpod:bell-choose"
+  },
+  {
+   "@id": "urn:ujg:innerpod:bell-choose",
+   "@type": "State",
+   "label": "“Session Bell”: “Small Bowl”, “Deep”, “Bright”, “Temple”, “Singing Bowl”, “Cup”, each with a description and a preview button"
+  },
+  {
+   "@id": "urn:ujg:innerpod:bell-closed-exit",
+   "@type": "JourneyExit",
+   "label": "“Close”"
+  },
+  {
+   "@id": "urn:ujg:innerpod:bell-t1",
+   "@type": "Transition",
+   "label": "Preview button: hear the bell without choosing it; tap again to stop",
+   "from": "urn:ujg:innerpod:bell-choose",
+   "to": "urn:ujg:innerpod:bell-choose"
+  },
+  {
+   "@id": "urn:ujg:innerpod:bell-t2",
+   "@type": "Transition",
+   "label": "Pick a bell and close: remembered on this device only",
+   "from": "urn:ujg:innerpod:bell-choose",
+   "to": "urn:ujg:innerpod:bell-closed-exit",
+   "tags": [
+    "primary",
+    "outcome"
+   ]
+  },
+  {
+   "@id": "urn:ujg:innerpod:bell-t3",
+   "@type": "Transition",
+   "label": "“Close” without a change",
+   "from": "urn:ujg:innerpod:bell-choose",
+   "to": "urn:ujg:innerpod:bell-closed-exit",
+   "tags": [
+    "back"
+   ]
+  },
+  {
+   "@id": "urn:ujg:innerpod:bell-journey",
+   "@type": "Journey",
+   "label": "Choose the bell",
+   "defaultEntryRef": "urn:ujg:innerpod:bell-open-entry",
+   "entryRefs": [
+    "urn:ujg:innerpod:bell-open-entry"
+   ],
+   "stateRefs": [
+    "urn:ujg:innerpod:bell-choose"
+   ],
+   "transitionRefs": [
+    "urn:ujg:innerpod:bell-t1",
+    "urn:ujg:innerpod:bell-t2",
+    "urn:ujg:innerpod:bell-t3"
+   ],
+   "exitRefs": [
+    "urn:ujg:innerpod:bell-closed-exit"
+   ]
+  },
+  {
+   "@id": "urn:ujg:innerpod:text-open-entry",
+   "@type": "JourneyEntry",
+   "label": "“Text”",
+   "stateRef": "urn:ujg:innerpod:text-guide"
+  },
+  {
+   "@id": "urn:ujg:innerpod:text-guide",
+   "@type": "State",
+   "label": "“Guide”: “How to Meditate” by John Main"
+  },
+  {
+   "@id": "urn:ujg:innerpod:text-prayers",
+   "@type": "State",
+   "label": "“Opening” and “Closing”: Christian prayers for the start and end of a group session"
+  },
+  {
+   "@id": "urn:ujg:innerpod:text-wisdom",
+   "@type": "State",
+   "label": "“Wisdom”: quotations from Buddha and the gospels"
+  },
+  {
+   "@id": "urn:ujg:innerpod:text-left-exit",
+   "@type": "JourneyExit",
+   "label": "Another page"
+  },
+  {
+   "@id": "urn:ujg:innerpod:text-t1",
+   "@type": "Transition",
+   "label": "“Opening” or “Closing”",
+   "from": "urn:ujg:innerpod:text-guide",
+   "to": "urn:ujg:innerpod:text-prayers"
+  },
+  {
+   "@id": "urn:ujg:innerpod:text-t2",
+   "@type": "Transition",
+   "label": "“Wisdom”",
+   "from": "urn:ujg:innerpod:text-guide",
+   "to": "urn:ujg:innerpod:text-wisdom"
+  },
+  {
+   "@id": "urn:ujg:innerpod:text-t3",
+   "@type": "Transition",
+   "label": "“Guide”",
+   "from": "urn:ujg:innerpod:text-prayers",
+   "to": "urn:ujg:innerpod:text-guide",
+   "tags": [
+    "back"
+   ]
+  },
+  {
+   "@id": "urn:ujg:innerpod:text-t4",
+   "@type": "Transition",
+   "label": "“Guide”",
+   "from": "urn:ujg:innerpod:text-wisdom",
+   "to": "urn:ujg:innerpod:text-guide",
+   "tags": [
+    "back"
+   ]
+  },
+  {
+   "@id": "urn:ujg:innerpod:text-t5",
+   "@type": "Transition",
+   "label": "“Session” or “History”",
+   "from": "urn:ujg:innerpod:text-guide",
+   "to": "urn:ujg:innerpod:text-left-exit",
+   "tags": [
+    "back"
+   ]
+  },
+  {
+   "@id": "urn:ujg:innerpod:text-journey",
+   "@type": "Journey",
+   "label": "Read the texts",
+   "defaultEntryRef": "urn:ujg:innerpod:text-open-entry",
+   "entryRefs": [
+    "urn:ujg:innerpod:text-open-entry"
+   ],
+   "stateRefs": [
+    "urn:ujg:innerpod:text-guide",
+    "urn:ujg:innerpod:text-prayers",
+    "urn:ujg:innerpod:text-wisdom"
+   ],
+   "transitionRefs": [
+    "urn:ujg:innerpod:text-t1",
+    "urn:ujg:innerpod:text-t2",
+    "urn:ujg:innerpod:text-t3",
+    "urn:ujg:innerpod:text-t4",
+    "urn:ujg:innerpod:text-t5"
+   ],
+   "exitRefs": [
+    "urn:ujg:innerpod:text-left-exit"
+   ]
+  },
+  {
+   "@id": "urn:ujg:innerpod:history-open-entry",
+   "@type": "JourneyEntry",
+   "label": "“History”",
+   "stateRef": "urn:ujg:innerpod:history-loading"
+  },
+  {
+   "@id": "urn:ujg:innerpod:history-loading",
+   "@type": "State",
+   "label": "Spinner while the sessions on the device and in the pod are read"
+  },
+  {
+   "@id": "urn:ujg:innerpod:history-empty",
+   "@type": "State",
+   "label": "Signed out and nothing recorded: “No sessions available. Please login to view the session history.”"
+  },
+  {
+   "@id": "urn:ujg:innerpod:history-none",
+   "@type": "State",
+   "label": "Signed in and nothing recorded: “No sessions recorded yet.”"
+  },
+  {
+   "@id": "urn:ujg:innerpod:history-list",
+   "@type": "State",
+   "label": "Statistics (sessions, days, “of expected” at two a day, a calendar of about 62 weeks) and one card per session with date, title, times and length. Buttons: export, import, delete all, refresh"
+  },
+  {
+   "@id": "urn:ujg:innerpod:history-local",
+   "@type": "State",
+   "label": "Card of a session kept on this device: it also has a cloud button, “Save to your Pod”"
+  },
+  {
+   "@id": "urn:ujg:innerpod:history-needlogin",
+   "@type": "State",
+   "label": "“Please log in first to save to your Pod.”, “… to back up your history.” or “… to restore your history.”"
+  },
+  {
+   "@id": "urn:ujg:innerpod:history-prompt",
+   "@type": "CompositeState",
+   "label": "Enter the security key",
+   "subjourneyRefs": [
+    "urn:ujg:innerpod:keyprompt-journey"
+   ]
+  },
+  {
+   "@id": "urn:ujg:innerpod:history-edit",
+   "@type": "State",
+   "label": "“Edit Session”: “Title”, “Description”, “Start”, “End”, “Cancel”, “Save Changes”"
+  },
+  {
+   "@id": "urn:ujg:innerpod:history-lost",
+   "@type": "State",
+   "label": "The card after such an edit: the title is cut off or replaced by the kind of session, the description may be gone"
+  },
+  {
+   "@id": "urn:ujg:innerpod:history-delete",
+   "@type": "State",
+   "label": "“Delete Session”: “Are you sure you want to delete this session? This action cannot be undone.”"
+  },
+  {
+   "@id": "urn:ujg:innerpod:history-deleteall",
+   "@type": "State",
+   "label": "“Delete All Sessions”: “Are you sure you want to delete ALL sessions? This action cannot be undone.”"
+  },
+  {
+   "@id": "urn:ujg:innerpod:history-imported",
+   "@type": "State",
+   "label": "“Imported … sessions.” or “No new sessions to import.”"
+  },
+  {
+   "@id": "urn:ujg:innerpod:history-failed",
+   "@type": "State",
+   "label": "Message such as “Could not save to Pod. Try again.”, “Failed to delete the session. Try again.” or “Could not import history. Try again.”"
+  },
+  {
+   "@id": "urn:ujg:innerpod:history-left-exit",
+   "@type": "JourneyExit",
+   "label": "Another page"
+  },
+  {
+   "@id": "urn:ujg:innerpod:history-t1",
+   "@type": "Transition",
+   "label": "Sessions found",
+   "from": "urn:ujg:innerpod:history-loading",
+   "to": "urn:ujg:innerpod:history-list",
+   "tags": [
+    "primary"
+   ]
+  },
+  {
+   "@id": "urn:ujg:innerpod:history-t2",
+   "@type": "Transition",
+   "label": "Sessions found that are only on this device",
+   "from": "urn:ujg:innerpod:history-loading",
+   "to": "urn:ujg:innerpod:history-local"
+  },
+  {
+   "@id": "urn:ujg:innerpod:history-t3",
+   "@type": "Transition",
+   "label": "Signed out, none",
+   "from": "urn:ujg:innerpod:history-loading",
+   "to": "urn:ujg:innerpod:history-empty"
+  },
+  {
+   "@id": "urn:ujg:innerpod:history-t4",
+   "@type": "Transition",
+   "label": "Signed in, none",
+   "from": "urn:ujg:innerpod:history-loading",
+   "to": "urn:ujg:innerpod:history-none"
+  },
+  {
+   "@id": "urn:ujg:innerpod:history-t5",
+   "@type": "Transition",
+   "label": "Signed in, but the security key isn't cached",
+   "from": "urn:ujg:innerpod:history-loading",
+   "to": "urn:ujg:innerpod:history-prompt"
+  },
+  {
+   "@id": "urn:ujg:innerpod:history-t6",
+   "@type": "Transition",
+   "label": "Key entered",
+   "from": "urn:ujg:innerpod:history-prompt",
+   "to": "urn:ujg:innerpod:history-loading"
+  },
+  {
+   "@id": "urn:ujg:innerpod:history-t7",
+   "@type": "Transition",
+   "label": "Pod can't be read: no message, it looks as if there were no sessions",
+   "from": "urn:ujg:innerpod:history-loading",
+   "to": "urn:ujg:innerpod:history-none",
+   "tags": [
+    "error"
+   ]
+  },
+  {
+   "@id": "urn:ujg:innerpod:history-t8",
+   "@type": "Transition",
+   "label": "Refresh button",
+   "from": "urn:ujg:innerpod:history-list",
+   "to": "urn:ujg:innerpod:history-loading"
+  },
+  {
+   "@id": "urn:ujg:innerpod:history-t9",
+   "@type": "Transition",
+   "label": "Import button: choose a .ttl backup",
+   "from": "urn:ujg:innerpod:history-none",
+   "to": "urn:ujg:innerpod:history-imported",
+   "tags": [
+    "pod-write"
+   ]
+  },
+  {
+   "@id": "urn:ujg:innerpod:history-t10",
+   "@type": "Transition",
+   "label": "Cloud button (signed in): session moves from the device into the pod",
+   "from": "urn:ujg:innerpod:history-local",
+   "to": "urn:ujg:innerpod:history-loading",
+   "tags": [
+    "primary",
+    "outcome",
+    "pod-write"
+   ]
+  },
+  {
+   "@id": "urn:ujg:innerpod:history-t11",
+   "@type": "Transition",
+   "label": "Cloud button without a login",
+   "from": "urn:ujg:innerpod:history-local",
+   "to": "urn:ujg:innerpod:history-needlogin",
+   "tags": [
+    "error"
+   ]
+  },
+  {
+   "@id": "urn:ujg:innerpod:history-t12",
+   "@type": "Transition",
+   "label": "Export or import button without a login",
+   "from": "urn:ujg:innerpod:history-empty",
+   "to": "urn:ujg:innerpod:history-needlogin",
+   "tags": [
+    "error"
+   ]
+  },
+  {
+   "@id": "urn:ujg:innerpod:history-t13",
+   "@type": "Transition",
+   "label": "Message disappears",
+   "from": "urn:ujg:innerpod:history-needlogin",
+   "to": "urn:ujg:innerpod:history-local"
+  },
+  {
+   "@id": "urn:ujg:innerpod:history-t14",
+   "@type": "Transition",
+   "label": "Message disappears, nothing recorded yet",
+   "from": "urn:ujg:innerpod:history-needlogin",
+   "to": "urn:ujg:innerpod:history-empty"
+  },
+  {
+   "@id": "urn:ujg:innerpod:history-t15",
+   "@type": "Transition",
+   "label": "Tap a card or its pencil",
+   "from": "urn:ujg:innerpod:history-list",
+   "to": "urn:ujg:innerpod:history-edit"
+  },
+  {
+   "@id": "urn:ujg:innerpod:history-t16",
+   "@type": "Transition",
+   "label": "Tap a card or its pencil",
+   "from": "urn:ujg:innerpod:history-local",
+   "to": "urn:ujg:innerpod:history-edit"
+  },
+  {
+   "@id": "urn:ujg:innerpod:history-t17",
+   "@type": "Transition",
+   "label": "“Save Changes” for a session in the pod",
+   "from": "urn:ujg:innerpod:history-edit",
+   "to": "urn:ujg:innerpod:history-loading",
+   "tags": [
+    "outcome",
+    "pod-write"
+   ]
+  },
+  {
+   "@id": "urn:ujg:innerpod:history-t18",
+   "@type": "Transition",
+   "label": "“Save Changes” for a session kept on this device: nothing changes and no message appears",
+   "from": "urn:ujg:innerpod:history-edit",
+   "to": "urn:ujg:innerpod:history-local",
+   "tags": [
+    "error"
+   ]
+  },
+  {
+   "@id": "urn:ujg:innerpod:history-t19",
+   "@type": "Transition",
+   "label": "End before start: “End time must be after start time.”",
+   "from": "urn:ujg:innerpod:history-edit",
+   "to": "urn:ujg:innerpod:history-edit",
+   "tags": [
+    "error"
+   ]
+  },
+  {
+   "@id": "urn:ujg:innerpod:history-t20",
+   "@type": "Transition",
+   "label": "“Save Changes” with a full stop and a space, or a quotation mark, in the title or description (“Walk to St. Ives”)",
+   "from": "urn:ujg:innerpod:history-edit",
+   "to": "urn:ujg:innerpod:history-lost",
+   "tags": [
+    "error",
+    "pod-write"
+   ]
+  },
+  {
+   "@id": "urn:ujg:innerpod:history-t21",
+   "@type": "Transition",
+   "label": "Type it again without them",
+   "from": "urn:ujg:innerpod:history-lost",
+   "to": "urn:ujg:innerpod:history-edit"
+  },
+  {
+   "@id": "urn:ujg:innerpod:history-t22",
+   "@type": "Transition",
+   "label": "“Cancel”",
+   "from": "urn:ujg:innerpod:history-edit",
+   "to": "urn:ujg:innerpod:history-list",
+   "tags": [
+    "cancel"
+   ]
+  },
+  {
+   "@id": "urn:ujg:innerpod:history-t23",
+   "@type": "Transition",
+   "label": "Bin on a card",
+   "from": "urn:ujg:innerpod:history-list",
+   "to": "urn:ujg:innerpod:history-delete",
+   "tags": [
+    "delete"
+   ]
+  },
+  {
+   "@id": "urn:ujg:innerpod:history-t24",
+   "@type": "Transition",
+   "label": "Bin on a card",
+   "from": "urn:ujg:innerpod:history-local",
+   "to": "urn:ujg:innerpod:history-delete",
+   "tags": [
+    "delete"
+   ]
+  },
+  {
+   "@id": "urn:ujg:innerpod:history-t25",
+   "@type": "Transition",
+   "label": "“Delete”",
+   "from": "urn:ujg:innerpod:history-delete",
+   "to": "urn:ujg:innerpod:history-loading",
+   "tags": [
+    "delete",
+    "pod-write"
+   ]
+  },
+  {
+   "@id": "urn:ujg:innerpod:history-t26",
+   "@type": "Transition",
+   "label": "“Cancel”",
+   "from": "urn:ujg:innerpod:history-delete",
+   "to": "urn:ujg:innerpod:history-list",
+   "tags": [
+    "cancel"
+   ]
+  },
+  {
+   "@id": "urn:ujg:innerpod:history-t27",
+   "@type": "Transition",
+   "label": "Red bin button",
+   "from": "urn:ujg:innerpod:history-list",
+   "to": "urn:ujg:innerpod:history-deleteall",
+   "tags": [
+    "delete"
+   ]
+  },
+  {
+   "@id": "urn:ujg:innerpod:history-t28",
+   "@type": "Transition",
+   "label": "“Delete All”: empties the list in the pod. Sessions kept on this device stay",
+   "from": "urn:ujg:innerpod:history-deleteall",
+   "to": "urn:ujg:innerpod:history-loading",
+   "tags": [
+    "delete",
+    "pod-write"
+   ]
+  },
+  {
+   "@id": "urn:ujg:innerpod:history-t29",
+   "@type": "Transition",
+   "label": "“Delete All” without a login: “Failed to delete all sessions. Try again.”",
+   "from": "urn:ujg:innerpod:history-deleteall",
+   "to": "urn:ujg:innerpod:history-failed",
+   "tags": [
+    "error"
+   ]
+  },
+  {
+   "@id": "urn:ujg:innerpod:history-t30",
+   "@type": "Transition",
+   "label": "“Cancel”",
+   "from": "urn:ujg:innerpod:history-deleteall",
+   "to": "urn:ujg:innerpod:history-list",
+   "tags": [
+    "cancel"
+   ]
+  },
+  {
+   "@id": "urn:ujg:innerpod:history-t31",
+   "@type": "Transition",
+   "label": "Export button: innerpod_sessions_….ttl, a plain text file without encryption. The web version shows no message afterwards",
+   "from": "urn:ujg:innerpod:history-list",
+   "to": "urn:ujg:innerpod:history-list",
+   "tags": [
+    "outcome"
+   ]
+  },
+  {
+   "@id": "urn:ujg:innerpod:history-t32",
+   "@type": "Transition",
+   "label": "Import button: sessions with a new start time are added, existing ones stay",
+   "from": "urn:ujg:innerpod:history-list",
+   "to": "urn:ujg:innerpod:history-imported",
+   "tags": [
+    "pod-write"
+   ]
+  },
+  {
+   "@id": "urn:ujg:innerpod:history-t33",
+   "@type": "Transition",
+   "label": "Message disappears",
+   "from": "urn:ujg:innerpod:history-imported",
+   "to": "urn:ujg:innerpod:history-list"
+  },
+  {
+   "@id": "urn:ujg:innerpod:history-t34",
+   "@type": "Transition",
+   "label": "The pod refuses to save, delete, export or import",
+   "from": "urn:ujg:innerpod:history-list",
+   "to": "urn:ujg:innerpod:history-failed",
+   "tags": [
+    "error"
+   ]
+  },
+  {
+   "@id": "urn:ujg:innerpod:history-t35",
+   "@type": "Transition",
+   "label": "Refresh button",
+   "from": "urn:ujg:innerpod:history-failed",
+   "to": "urn:ujg:innerpod:history-loading"
+  },
+  {
+   "@id": "urn:ujg:innerpod:history-t36",
+   "@type": "Transition",
+   "label": "Another page",
+   "from": "urn:ujg:innerpod:history-empty",
+   "to": "urn:ujg:innerpod:history-left-exit",
+   "tags": [
+    "back"
+   ]
+  },
+  {
+   "@id": "urn:ujg:innerpod:history-t37",
+   "@type": "Transition",
+   "label": "Another page",
+   "from": "urn:ujg:innerpod:history-none",
+   "to": "urn:ujg:innerpod:history-left-exit",
+   "tags": [
+    "back"
+   ]
+  },
+  {
+   "@id": "urn:ujg:innerpod:history-t38",
+   "@type": "Transition",
+   "label": "Another page",
+   "from": "urn:ujg:innerpod:history-list",
+   "to": "urn:ujg:innerpod:history-left-exit",
+   "tags": [
+    "back"
+   ]
+  },
+  {
+   "@id": "urn:ujg:innerpod:history-t39",
+   "@type": "Transition",
+   "label": "Another page",
+   "from": "urn:ujg:innerpod:history-local",
+   "to": "urn:ujg:innerpod:history-left-exit",
+   "tags": [
+    "back"
+   ]
+  },
+  {
+   "@id": "urn:ujg:innerpod:history-journey",
+   "@type": "Journey",
+   "label": "History of sessions",
+   "defaultEntryRef": "urn:ujg:innerpod:history-open-entry",
+   "entryRefs": [
+    "urn:ujg:innerpod:history-open-entry"
+   ],
+   "stateRefs": [
+    "urn:ujg:innerpod:history-loading",
+    "urn:ujg:innerpod:history-empty",
+    "urn:ujg:innerpod:history-none",
+    "urn:ujg:innerpod:history-list",
+    "urn:ujg:innerpod:history-local",
+    "urn:ujg:innerpod:history-needlogin",
+    "urn:ujg:innerpod:history-prompt",
+    "urn:ujg:innerpod:history-edit",
+    "urn:ujg:innerpod:history-lost",
+    "urn:ujg:innerpod:history-delete",
+    "urn:ujg:innerpod:history-deleteall",
+    "urn:ujg:innerpod:history-imported",
+    "urn:ujg:innerpod:history-failed"
+   ],
+   "transitionRefs": [
+    "urn:ujg:innerpod:history-t1",
+    "urn:ujg:innerpod:history-t2",
+    "urn:ujg:innerpod:history-t3",
+    "urn:ujg:innerpod:history-t4",
+    "urn:ujg:innerpod:history-t5",
+    "urn:ujg:innerpod:history-t6",
+    "urn:ujg:innerpod:history-t7",
+    "urn:ujg:innerpod:history-t8",
+    "urn:ujg:innerpod:history-t9",
+    "urn:ujg:innerpod:history-t10",
+    "urn:ujg:innerpod:history-t11",
+    "urn:ujg:innerpod:history-t12",
+    "urn:ujg:innerpod:history-t13",
+    "urn:ujg:innerpod:history-t14",
+    "urn:ujg:innerpod:history-t15",
+    "urn:ujg:innerpod:history-t16",
+    "urn:ujg:innerpod:history-t17",
+    "urn:ujg:innerpod:history-t18",
+    "urn:ujg:innerpod:history-t19",
+    "urn:ujg:innerpod:history-t20",
+    "urn:ujg:innerpod:history-t21",
+    "urn:ujg:innerpod:history-t22",
+    "urn:ujg:innerpod:history-t23",
+    "urn:ujg:innerpod:history-t24",
+    "urn:ujg:innerpod:history-t25",
+    "urn:ujg:innerpod:history-t26",
+    "urn:ujg:innerpod:history-t27",
+    "urn:ujg:innerpod:history-t28",
+    "urn:ujg:innerpod:history-t29",
+    "urn:ujg:innerpod:history-t30",
+    "urn:ujg:innerpod:history-t31",
+    "urn:ujg:innerpod:history-t32",
+    "urn:ujg:innerpod:history-t33",
+    "urn:ujg:innerpod:history-t34",
+    "urn:ujg:innerpod:history-t35",
+    "urn:ujg:innerpod:history-t36",
+    "urn:ujg:innerpod:history-t37",
+    "urn:ujg:innerpod:history-t38",
+    "urn:ujg:innerpod:history-t39"
+   ],
+   "exitRefs": [
+    "urn:ujg:innerpod:history-left-exit"
+   ]
+  },
+  {
+   "@id": "urn:ujg:innerpod:about-open-entry",
+   "@type": "JourneyEntry",
+   "label": "Tap ⓘ",
+   "stateRef": "urn:ujg:innerpod:about-about"
+  },
+  {
+   "@id": "urn:ujg:innerpod:about-about",
+   "@type": "State",
+   "label": "Version, purpose, links to the web app, GitHub and the author, “View licenses”; “Feedback” is switched off"
+  },
+  {
+   "@id": "urn:ujg:innerpod:about-closed-exit",
+   "@type": "JourneyExit",
+   "label": "Closed"
+  },
+  {
+   "@id": "urn:ujg:innerpod:about-t1",
+   "@type": "Transition",
+   "label": "“Close”",
+   "from": "urn:ujg:innerpod:about-about",
+   "to": "urn:ujg:innerpod:about-closed-exit",
+   "tags": [
+    "back"
+   ]
+  },
+  {
+   "@id": "urn:ujg:innerpod:about-journey",
+   "@type": "Journey",
+   "label": "About InnerPod",
+   "defaultEntryRef": "urn:ujg:innerpod:about-open-entry",
+   "entryRefs": [
+    "urn:ujg:innerpod:about-open-entry"
+   ],
+   "stateRefs": [
+    "urn:ujg:innerpod:about-about"
+   ],
+   "transitionRefs": [
+    "urn:ujg:innerpod:about-t1"
+   ],
+   "exitRefs": [
+    "urn:ujg:innerpod:about-closed-exit"
+   ]
+  },
+  {
+   "@id": "urn:ujg:innerpod:signin-page-entry",
+   "@type": "JourneyEntry",
+   "label": "Login page",
+   "stateRef": "urn:ujg:innerpod:signin-page"
+  },
+  {
+   "@id": "urn:ujg:innerpod:signin-page",
+   "@type": "State",
+   "label": "Login page: “Solid Server” (address or WebID; at first https://pods.solidcommunity.au, later the last one used), “Login”, “Register”, “Stay signed in” (ticked), “Try another WebID”, × to go on without a pod"
+  },
+  {
+   "@id": "urn:ujg:innerpod:signin-servers",
+   "@type": "State",
+   "label": "List of known servers under the field; any other address can be typed"
+  },
+  {
+   "@id": "urn:ujg:innerpod:signin-register-flow",
+   "@type": "CompositeState",
+   "label": "Register: create account and pod",
+   "subjourneyRefs": [
+    "urn:ujg:innerpod:register-journey"
+   ]
+  },
+  {
+   "@id": "urn:ujg:innerpod:signin-waiting",
+   "@type": "State",
+   "label": "“Logging in...” with “Cancel”; “Please complete the login process in your browser...”"
+  },
+  {
+   "@id": "urn:ujg:innerpod:signin-provider",
+   "@type": "CompositeState",
+   "label": "Login and consent at the pod provider",
+   "subjourneyRefs": [
+    "urn:ujg:innerpod:provider-journey"
+   ]
+  },
+  {
+   "@id": "urn:ujg:innerpod:signin-checking",
+   "@type": "State",
+   "label": "InnerPod checks whether its folders and key files exist in the pod; the login page stays on screen"
+  },
+  {
+   "@id": "urn:ujg:innerpod:signin-setup-flow",
+   "@type": "CompositeState",
+   "label": "Set up the pod for InnerPod",
+   "subjourneyRefs": [
+    "urn:ujg:innerpod:setup-journey"
+   ]
+  },
+  {
+   "@id": "urn:ujg:innerpod:signin-prompt",
+   "@type": "CompositeState",
+   "label": "Enter the security key",
+   "subjourneyRefs": [
+    "urn:ujg:innerpod:keyprompt-journey"
+   ]
+  },
+  {
+   "@id": "urn:ujg:innerpod:signin-failed",
+   "@type": "State",
+   "label": "Login page with a message: “Unable to authenticate with …” or “Unable to check your Pod.” plus the likely cause"
+  },
+  {
+   "@id": "urn:ujg:innerpod:signin-done-exit",
+   "@type": "JourneyExit",
+   "label": "Logged in, in the app"
+  },
+  {
+   "@id": "urn:ujg:innerpod:signin-closed-exit",
+   "@type": "JourneyExit",
+   "label": "In the app without a login"
+  },
+  {
+   "@id": "urn:ujg:innerpod:signin-t1",
+   "@type": "Transition",
+   "label": "Tap the arrow in “Solid Server”",
+   "from": "urn:ujg:innerpod:signin-page",
+   "to": "urn:ujg:innerpod:signin-servers"
+  },
+  {
+   "@id": "urn:ujg:innerpod:signin-t2",
+   "@type": "Transition",
+   "label": "Pick a server or go on typing",
+   "from": "urn:ujg:innerpod:signin-servers",
+   "to": "urn:ujg:innerpod:signin-page"
+  },
+  {
+   "@id": "urn:ujg:innerpod:signin-t3",
+   "@type": "Transition",
+   "label": "“Register”",
+   "from": "urn:ujg:innerpod:signin-page",
+   "to": "urn:ujg:innerpod:signin-register-flow"
+  },
+  {
+   "@id": "urn:ujg:innerpod:signin-t4",
+   "@type": "Transition",
+   "label": "Account created or dialog closed",
+   "from": "urn:ujg:innerpod:signin-register-flow",
+   "to": "urn:ujg:innerpod:signin-page"
+  },
+  {
+   "@id": "urn:ujg:innerpod:signin-t5",
+   "@type": "Transition",
+   "label": "“Login” or Enter",
+   "from": "urn:ujg:innerpod:signin-page",
+   "to": "urn:ujg:innerpod:signin-waiting",
+   "tags": [
+    "primary"
+   ]
+  },
+  {
+   "@id": "urn:ujg:innerpod:signin-t6",
+   "@type": "Transition",
+   "label": "“Try another WebID”: drops the saved login first",
+   "from": "urn:ujg:innerpod:signin-page",
+   "to": "urn:ujg:innerpod:signin-waiting"
+  },
+  {
+   "@id": "urn:ujg:innerpod:signin-t7",
+   "@type": "Transition",
+   "label": "“Login” with a login still valid for this server",
+   "from": "urn:ujg:innerpod:signin-page",
+   "to": "urn:ujg:innerpod:signin-checking"
+  },
+  {
+   "@id": "urn:ujg:innerpod:signin-t8",
+   "@type": "Transition",
+   "label": "Browser opens the provider",
+   "from": "urn:ujg:innerpod:signin-waiting",
+   "to": "urn:ujg:innerpod:signin-provider",
+   "tags": [
+    "primary"
+   ]
+  },
+  {
+   "@id": "urn:ujg:innerpod:signin-t9",
+   "@type": "Transition",
+   "label": "“Cancel”",
+   "from": "urn:ujg:innerpod:signin-waiting",
+   "to": "urn:ujg:innerpod:signin-page",
+   "tags": [
+    "cancel"
+   ]
+  },
+  {
+   "@id": "urn:ujg:innerpod:signin-t10",
+   "@type": "Transition",
+   "label": "Server can't be reached or offers no Solid login",
+   "from": "urn:ujg:innerpod:signin-waiting",
+   "to": "urn:ujg:innerpod:signin-failed",
+   "tags": [
+    "error"
+   ]
+  },
+  {
+   "@id": "urn:ujg:innerpod:signin-t11",
+   "@type": "Transition",
+   "label": "Provider sends the user back to InnerPod",
+   "from": "urn:ujg:innerpod:signin-provider",
+   "to": "urn:ujg:innerpod:signin-checking",
+   "tags": [
+    "primary"
+   ]
+  },
+  {
+   "@id": "urn:ujg:innerpod:signin-t12",
+   "@type": "Transition",
+   "label": "Login window closed or login refused",
+   "from": "urn:ujg:innerpod:signin-provider",
+   "to": "urn:ujg:innerpod:signin-failed",
+   "tags": [
+    "error"
+   ]
+  },
+  {
+   "@id": "urn:ujg:innerpod:signin-t13",
+   "@type": "Transition",
+   "label": "Pod can't be checked",
+   "from": "urn:ujg:innerpod:signin-checking",
+   "to": "urn:ujg:innerpod:signin-failed",
+   "tags": [
+    "error"
+   ]
+  },
+  {
+   "@id": "urn:ujg:innerpod:signin-t14",
+   "@type": "Transition",
+   "label": "“Login” again",
+   "from": "urn:ujg:innerpod:signin-failed",
+   "to": "urn:ujg:innerpod:signin-waiting"
+  },
+  {
+   "@id": "urn:ujg:innerpod:signin-t15",
+   "@type": "Transition",
+   "label": "Tap ×",
+   "from": "urn:ujg:innerpod:signin-failed",
+   "to": "urn:ujg:innerpod:signin-closed-exit",
+   "tags": [
+    "cancel"
+   ]
+  },
+  {
+   "@id": "urn:ujg:innerpod:signin-t16",
+   "@type": "Transition",
+   "label": "First time, or folders missing: set-up page opens",
+   "from": "urn:ujg:innerpod:signin-checking",
+   "to": "urn:ujg:innerpod:signin-setup-flow"
+  },
+  {
+   "@id": "urn:ujg:innerpod:signin-t17",
+   "@type": "Transition",
+   "label": "Pod is set up; the new security key is cached",
+   "from": "urn:ujg:innerpod:signin-setup-flow",
+   "to": "urn:ujg:innerpod:signin-done-exit",
+   "tags": [
+    "outcome"
+   ]
+  },
+  {
+   "@id": "urn:ujg:innerpod:signin-t18",
+   "@type": "Transition",
+   "label": "Back arrow",
+   "from": "urn:ujg:innerpod:signin-setup-flow",
+   "to": "urn:ujg:innerpod:signin-page",
+   "tags": [
+    "back"
+   ]
+  },
+  {
+   "@id": "urn:ujg:innerpod:signin-t19",
+   "@type": "Transition",
+   "label": "“LOGOUT” confirmed on the set-up page",
+   "from": "urn:ujg:innerpod:signin-setup-flow",
+   "to": "urn:ujg:innerpod:signin-closed-exit",
+   "tags": [
+    "cancel"
+   ]
+  },
+  {
+   "@id": "urn:ujg:innerpod:signin-t20",
+   "@type": "Transition",
+   "label": "Everything there, but the security key isn't cached on this device",
+   "from": "urn:ujg:innerpod:signin-checking",
+   "to": "urn:ujg:innerpod:signin-prompt"
+  },
+  {
+   "@id": "urn:ujg:innerpod:signin-t21",
+   "@type": "Transition",
+   "label": "Everything there and the security key is cached",
+   "from": "urn:ujg:innerpod:signin-checking",
+   "to": "urn:ujg:innerpod:signin-done-exit",
+   "tags": [
+    "primary",
+    "outcome"
+   ]
+  },
+  {
+   "@id": "urn:ujg:innerpod:signin-t22",
+   "@type": "Transition",
+   "label": "Key accepted, or “Cancel”: the app opens either way",
+   "from": "urn:ujg:innerpod:signin-prompt",
+   "to": "urn:ujg:innerpod:signin-done-exit",
+   "tags": [
+    "outcome"
+   ]
+  },
+  {
+   "@id": "urn:ujg:innerpod:signin-t23",
+   "@type": "Transition",
+   "label": "Tap ×",
+   "from": "urn:ujg:innerpod:signin-page",
+   "to": "urn:ujg:innerpod:signin-closed-exit",
+   "tags": [
+    "cancel"
+   ]
+  },
+  {
+   "@id": "urn:ujg:innerpod:signin-journey",
+   "@type": "Journey",
+   "label": "Log in to a pod",
+   "defaultEntryRef": "urn:ujg:innerpod:signin-page-entry",
+   "entryRefs": [
+    "urn:ujg:innerpod:signin-page-entry"
+   ],
+   "stateRefs": [
+    "urn:ujg:innerpod:signin-page",
+    "urn:ujg:innerpod:signin-servers",
+    "urn:ujg:innerpod:signin-register-flow",
+    "urn:ujg:innerpod:signin-waiting",
+    "urn:ujg:innerpod:signin-provider",
+    "urn:ujg:innerpod:signin-checking",
+    "urn:ujg:innerpod:signin-setup-flow",
+    "urn:ujg:innerpod:signin-prompt",
+    "urn:ujg:innerpod:signin-failed"
+   ],
+   "transitionRefs": [
+    "urn:ujg:innerpod:signin-t1",
+    "urn:ujg:innerpod:signin-t2",
+    "urn:ujg:innerpod:signin-t3",
+    "urn:ujg:innerpod:signin-t4",
+    "urn:ujg:innerpod:signin-t5",
+    "urn:ujg:innerpod:signin-t6",
+    "urn:ujg:innerpod:signin-t7",
+    "urn:ujg:innerpod:signin-t8",
+    "urn:ujg:innerpod:signin-t9",
+    "urn:ujg:innerpod:signin-t10",
+    "urn:ujg:innerpod:signin-t11",
+    "urn:ujg:innerpod:signin-t12",
+    "urn:ujg:innerpod:signin-t13",
+    "urn:ujg:innerpod:signin-t14",
+    "urn:ujg:innerpod:signin-t15",
+    "urn:ujg:innerpod:signin-t16",
+    "urn:ujg:innerpod:signin-t17",
+    "urn:ujg:innerpod:signin-t18",
+    "urn:ujg:innerpod:signin-t19",
+    "urn:ujg:innerpod:signin-t20",
+    "urn:ujg:innerpod:signin-t21",
+    "urn:ujg:innerpod:signin-t22",
+    "urn:ujg:innerpod:signin-t23"
+   ],
+   "exitRefs": [
+    "urn:ujg:innerpod:signin-done-exit",
+    "urn:ujg:innerpod:signin-closed-exit"
+   ]
+  },
+  {
+   "@id": "urn:ujg:innerpod:provider-arrive-entry",
+   "@type": "JourneyEntry",
+   "label": "Arrive from InnerPod",
+   "stateRef": "urn:ujg:innerpod:provider-login"
+  },
+  {
+   "@id": "urn:ujg:innerpod:provider-login",
+   "@type": "State",
+   "label": "The provider's own login page"
+  },
+  {
+   "@id": "urn:ujg:innerpod:provider-consent",
+   "@type": "State",
+   "label": "The provider's consent page; InnerPod asks for openid, profile, offline_access and webid"
+  },
+  {
+   "@id": "urn:ujg:innerpod:provider-ok-exit",
+   "@type": "JourneyExit",
+   "label": "Allowed: back to InnerPod"
+  },
+  {
+   "@id": "urn:ujg:innerpod:provider-no-exit",
+   "@type": "JourneyExit",
+   "label": "Not allowed or window closed"
+  },
+  {
+   "@id": "urn:ujg:innerpod:provider-t1",
+   "@type": "Transition",
+   "label": "Log in",
+   "from": "urn:ujg:innerpod:provider-login",
+   "to": "urn:ujg:innerpod:provider-consent",
+   "tags": [
+    "primary"
+   ]
+  },
+  {
+   "@id": "urn:ujg:innerpod:provider-t2",
+   "@type": "Transition",
+   "label": "Allow InnerPod",
+   "from": "urn:ujg:innerpod:provider-consent",
+   "to": "urn:ujg:innerpod:provider-ok-exit",
+   "tags": [
+    "primary"
+   ]
+  },
+  {
+   "@id": "urn:ujg:innerpod:provider-t3",
+   "@type": "Transition",
+   "label": "Close the window",
+   "from": "urn:ujg:innerpod:provider-login",
+   "to": "urn:ujg:innerpod:provider-no-exit",
+   "tags": [
+    "cancel"
+   ]
+  },
+  {
+   "@id": "urn:ujg:innerpod:provider-t4",
+   "@type": "Transition",
+   "label": "Refuse or close the window",
+   "from": "urn:ujg:innerpod:provider-consent",
+   "to": "urn:ujg:innerpod:provider-no-exit",
+   "tags": [
+    "cancel"
+   ]
+  },
+  {
+   "@id": "urn:ujg:innerpod:provider-journey",
+   "@type": "Journey",
+   "label": "Login at the pod provider (browser)",
+   "defaultEntryRef": "urn:ujg:innerpod:provider-arrive-entry",
+   "entryRefs": [
+    "urn:ujg:innerpod:provider-arrive-entry"
+   ],
+   "stateRefs": [
+    "urn:ujg:innerpod:provider-login",
+    "urn:ujg:innerpod:provider-consent"
+   ],
+   "transitionRefs": [
+    "urn:ujg:innerpod:provider-t1",
+    "urn:ujg:innerpod:provider-t2",
+    "urn:ujg:innerpod:provider-t3",
+    "urn:ujg:innerpod:provider-t4"
+   ],
+   "exitRefs": [
+    "urn:ujg:innerpod:provider-ok-exit",
+    "urn:ujg:innerpod:provider-no-exit"
+   ]
+  },
+  {
+   "@id": "urn:ujg:innerpod:register-open-entry",
+   "@type": "JourneyEntry",
+   "label": "“Register” on the login page",
+   "stateRef": "urn:ujg:innerpod:register-form"
+  },
+  {
+   "@id": "urn:ujg:innerpod:register-form",
+   "@type": "State",
+   "label": "Dialog “Create Account” for the chosen server: “Email Address”, “Password”, “Repeat Password”, “Pod Name”, with a warning that free servers are “experimental and at your own risk”"
+  },
+  {
+   "@id": "urn:ujg:innerpod:register-closed-exit",
+   "@type": "JourneyExit",
+   "label": "Back on the login page"
+  },
+  {
+   "@id": "urn:ujg:innerpod:register-t1",
+   "@type": "Transition",
+   "label": "“Submit”: account and pod created",
+   "from": "urn:ujg:innerpod:register-form",
+   "to": "urn:ujg:innerpod:register-closed-exit",
+   "tags": [
+    "primary",
+    "outcome"
+   ]
+  },
+  {
+   "@id": "urn:ujg:innerpod:register-t2",
+   "@type": "Transition",
+   "label": "“Submit” with an email already registered: “An account with that email already exists on this server.”",
+   "from": "urn:ujg:innerpod:register-form",
+   "to": "urn:ujg:innerpod:register-form",
+   "tags": [
+    "error"
+   ]
+  },
+  {
+   "@id": "urn:ujg:innerpod:register-t3",
+   "@type": "Transition",
+   "label": "“This Solid server does not support account creation from within an app.”",
+   "from": "urn:ujg:innerpod:register-form",
+   "to": "urn:ujg:innerpod:register-closed-exit",
+   "tags": [
+    "error"
+   ]
+  },
+  {
+   "@id": "urn:ujg:innerpod:register-t4",
+   "@type": "Transition",
+   "label": "“Cancel”",
+   "from": "urn:ujg:innerpod:register-form",
+   "to": "urn:ujg:innerpod:register-closed-exit",
+   "tags": [
+    "cancel"
+   ]
+  },
+  {
+   "@id": "urn:ujg:innerpod:register-journey",
+   "@type": "Journey",
+   "label": "Register: create an account and pod",
+   "defaultEntryRef": "urn:ujg:innerpod:register-open-entry",
+   "entryRefs": [
+    "urn:ujg:innerpod:register-open-entry"
+   ],
+   "stateRefs": [
+    "urn:ujg:innerpod:register-form"
+   ],
+   "transitionRefs": [
+    "urn:ujg:innerpod:register-t1",
+    "urn:ujg:innerpod:register-t2",
+    "urn:ujg:innerpod:register-t3",
+    "urn:ujg:innerpod:register-t4"
+   ],
+   "exitRefs": [
+    "urn:ujg:innerpod:register-closed-exit"
+   ]
+  },
+  {
+   "@id": "urn:ujg:innerpod:setup-wizard-entry",
+   "@type": "JourneyEntry",
+   "label": "First login, or InnerPod folders missing",
+   "stateRef": "urn:ujg:innerpod:setup-new"
+  },
+  {
+   "@id": "urn:ujg:innerpod:setup-new",
+   "@type": "State",
+   "label": "“Welcome to the Solid Personal Online Datastore Setup Wizard for InnerPod”: choose a “SECURITY KEY” and “RETYPE SECURITY KEY” (once only when the pod already has a key). “Please remember this security key as it is required to access the data from your Pod.”"
+  },
+  {
+   "@id": "urn:ujg:innerpod:setup-resources",
+   "@type": "State",
+   "label": "“RESOURCES”: list of the folders and files to be created"
+  },
+  {
+   "@id": "urn:ujg:innerpod:setup-creating",
+   "@type": "State",
+   "label": "“Creating resources...”: folder innerpod/ with data, encryption, sharing, shared, logs, notifications and profile. Access is set with WAC (.acl files): each folder gets its own rules"
+  },
+  {
+   "@id": "urn:ujg:innerpod:setup-done-exit",
+   "@type": "JourneyExit",
+   "label": "Pod ready, security key cached"
+  },
+  {
+   "@id": "urn:ujg:innerpod:setup-back-exit",
+   "@type": "JourneyExit",
+   "label": "Back to the login page"
+  },
+  {
+   "@id": "urn:ujg:innerpod:setup-loggedout-exit",
+   "@type": "JourneyExit",
+   "label": "Logged out, in the app"
+  },
+  {
+   "@id": "urn:ujg:innerpod:setup-t1",
+   "@type": "Transition",
+   "label": "“SUBMIT”",
+   "from": "urn:ujg:innerpod:setup-new",
+   "to": "urn:ujg:innerpod:setup-creating",
+   "tags": [
+    "primary",
+    "pod-write"
+   ]
+  },
+  {
+   "@id": "urn:ujg:innerpod:setup-t2",
+   "@type": "Transition",
+   "label": "“Security keys do not match”",
+   "from": "urn:ujg:innerpod:setup-new",
+   "to": "urn:ujg:innerpod:setup-new",
+   "tags": [
+    "error"
+   ]
+  },
+  {
+   "@id": "urn:ujg:innerpod:setup-t3",
+   "@type": "Transition",
+   "label": "“RESOURCES”",
+   "from": "urn:ujg:innerpod:setup-new",
+   "to": "urn:ujg:innerpod:setup-resources"
+  },
+  {
+   "@id": "urn:ujg:innerpod:setup-t4",
+   "@type": "Transition",
+   "label": "Close the list",
+   "from": "urn:ujg:innerpod:setup-resources",
+   "to": "urn:ujg:innerpod:setup-new",
+   "tags": [
+    "back"
+   ]
+  },
+  {
+   "@id": "urn:ujg:innerpod:setup-t5",
+   "@type": "Transition",
+   "label": "Created",
+   "from": "urn:ujg:innerpod:setup-creating",
+   "to": "urn:ujg:innerpod:setup-done-exit",
+   "tags": [
+    "primary",
+    "outcome"
+   ]
+  },
+  {
+   "@id": "urn:ujg:innerpod:setup-t6",
+   "@type": "Transition",
+   "label": "“Setup failed: …”. On a server without WAC writing the .acl files may fail here: the code knows no ACP",
+   "from": "urn:ujg:innerpod:setup-creating",
+   "to": "urn:ujg:innerpod:setup-new",
+   "tags": [
+    "error"
+   ]
+  },
+  {
+   "@id": "urn:ujg:innerpod:setup-t7",
+   "@type": "Transition",
+   "label": "Back arrow",
+   "from": "urn:ujg:innerpod:setup-new",
+   "to": "urn:ujg:innerpod:setup-back-exit",
+   "tags": [
+    "back"
+   ]
+  },
+  {
+   "@id": "urn:ujg:innerpod:setup-t8",
+   "@type": "Transition",
+   "label": "“LOGOUT”, then “OK”",
+   "from": "urn:ujg:innerpod:setup-new",
+   "to": "urn:ujg:innerpod:setup-loggedout-exit",
+   "tags": [
+    "cancel"
+   ]
+  },
+  {
+   "@id": "urn:ujg:innerpod:setup-journey",
+   "@type": "Journey",
+   "label": "Set up the pod for InnerPod",
+   "defaultEntryRef": "urn:ujg:innerpod:setup-wizard-entry",
+   "entryRefs": [
+    "urn:ujg:innerpod:setup-wizard-entry"
+   ],
+   "stateRefs": [
+    "urn:ujg:innerpod:setup-new",
+    "urn:ujg:innerpod:setup-resources",
+    "urn:ujg:innerpod:setup-creating"
+   ],
+   "transitionRefs": [
+    "urn:ujg:innerpod:setup-t1",
+    "urn:ujg:innerpod:setup-t2",
+    "urn:ujg:innerpod:setup-t3",
+    "urn:ujg:innerpod:setup-t4",
+    "urn:ujg:innerpod:setup-t5",
+    "urn:ujg:innerpod:setup-t6",
+    "urn:ujg:innerpod:setup-t7",
+    "urn:ujg:innerpod:setup-t8"
+   ],
+   "exitRefs": [
+    "urn:ujg:innerpod:setup-done-exit",
+    "urn:ujg:innerpod:setup-back-exit",
+    "urn:ujg:innerpod:setup-loggedout-exit"
+   ]
+  },
+  {
+   "@id": "urn:ujg:innerpod:keyprompt-ask-entry",
+   "@type": "JourneyEntry",
+   "label": "A step needs the security key and it isn't cached",
+   "stateRef": "urn:ujg:innerpod:keyprompt-page"
+  },
+  {
+   "@id": "urn:ujg:innerpod:keyprompt-page",
+   "@type": "State",
+   "label": "Page “Security Key”: “Currently logged in as:” WebID; “Each app has its own security key …”; one field, “Submit”, “Cancel”"
+  },
+  {
+   "@id": "urn:ujg:innerpod:keyprompt-wrong",
+   "@type": "State",
+   "label": "“Incorrect Security Key” at the field"
+  },
+  {
+   "@id": "urn:ujg:innerpod:keyprompt-ok-exit",
+   "@type": "JourneyExit",
+   "label": "Key cached on this device"
+  },
+  {
+   "@id": "urn:ujg:innerpod:keyprompt-none-exit",
+   "@type": "JourneyExit",
+   "label": "Continue without the key"
+  },
+  {
+   "@id": "urn:ujg:innerpod:keyprompt-t1",
+   "@type": "Transition",
+   "label": "“Submit” with the right key",
+   "from": "urn:ujg:innerpod:keyprompt-page",
+   "to": "urn:ujg:innerpod:keyprompt-ok-exit",
+   "tags": [
+    "primary",
+    "outcome"
+   ]
+  },
+  {
+   "@id": "urn:ujg:innerpod:keyprompt-t2",
+   "@type": "Transition",
+   "label": "“Submit” with a wrong key",
+   "from": "urn:ujg:innerpod:keyprompt-page",
+   "to": "urn:ujg:innerpod:keyprompt-wrong",
+   "tags": [
+    "error"
+   ]
+  },
+  {
+   "@id": "urn:ujg:innerpod:keyprompt-t3",
+   "@type": "Transition",
+   "label": "Type it again",
+   "from": "urn:ujg:innerpod:keyprompt-wrong",
+   "to": "urn:ujg:innerpod:keyprompt-page"
+  },
+  {
+   "@id": "urn:ujg:innerpod:keyprompt-t4",
+   "@type": "Transition",
+   "label": "“Cancel”: InnerPod opens without the key; it asks again when it needs it. A forgotten key can't be reset",
+   "from": "urn:ujg:innerpod:keyprompt-page",
+   "to": "urn:ujg:innerpod:keyprompt-none-exit",
+   "tags": [
+    "cancel"
+   ]
+  },
+  {
+   "@id": "urn:ujg:innerpod:keyprompt-journey",
+   "@type": "Journey",
+   "label": "Enter the security key",
+   "defaultEntryRef": "urn:ujg:innerpod:keyprompt-ask-entry",
+   "entryRefs": [
+    "urn:ujg:innerpod:keyprompt-ask-entry"
+   ],
+   "stateRefs": [
+    "urn:ujg:innerpod:keyprompt-page",
+    "urn:ujg:innerpod:keyprompt-wrong"
+   ],
+   "transitionRefs": [
+    "urn:ujg:innerpod:keyprompt-t1",
+    "urn:ujg:innerpod:keyprompt-t2",
+    "urn:ujg:innerpod:keyprompt-t3",
+    "urn:ujg:innerpod:keyprompt-t4"
+   ],
+   "exitRefs": [
+    "urn:ujg:innerpod:keyprompt-ok-exit",
+    "urn:ujg:innerpod:keyprompt-none-exit"
+   ]
+  },
+  {
+   "@id": "urn:ujg:innerpod:key-tap-entry",
+   "@type": "JourneyEntry",
+   "label": "Tap the security key status",
+   "stateRef": "urn:ujg:innerpod:key-cached"
+  },
+  {
+   "@id": "urn:ujg:innerpod:key-nokey-entry",
+   "@type": "JourneyEntry",
+   "label": "Tap “Security Key Not Cached”",
+   "stateRef": "urn:ujg:innerpod:key-uncached"
+  },
+  {
+   "@id": "urn:ujg:innerpod:key-cached",
+   "@type": "State",
+   "label": "Dialog with “Show Security Key” (what is stored to check it, not the key), “Change Security Key”, “Clear Cached Security Key”, “Close”"
+  },
+  {
+   "@id": "urn:ujg:innerpod:key-uncached",
+   "@type": "State",
+   "label": "Not cached: “Cache Security Key” and “Close”; without a login “Login Required” instead"
+  },
+  {
+   "@id": "urn:ujg:innerpod:key-change",
+   "@type": "State",
+   "label": "“Change Security Key”: current key, new key, new key again"
+  },
+  {
+   "@id": "urn:ujg:innerpod:key-closed-exit",
+   "@type": "JourneyExit",
+   "label": "Dialog closed"
+  },
+  {
+   "@id": "urn:ujg:innerpod:key-t1",
+   "@type": "Transition",
+   "label": "“Change Security Key”",
+   "from": "urn:ujg:innerpod:key-cached",
+   "to": "urn:ujg:innerpod:key-change"
+  },
+  {
+   "@id": "urn:ujg:innerpod:key-t2",
+   "@type": "Transition",
+   "label": "“Submit”: “Successfully changed the security key!”",
+   "from": "urn:ujg:innerpod:key-change",
+   "to": "urn:ujg:innerpod:key-closed-exit",
+   "tags": [
+    "outcome",
+    "pod-write"
+   ]
+  },
+  {
+   "@id": "urn:ujg:innerpod:key-t3",
+   "@type": "Transition",
+   "label": "“Cancel”, or “Incorrect current security key!”",
+   "from": "urn:ujg:innerpod:key-change",
+   "to": "urn:ujg:innerpod:key-cached",
+   "tags": [
+    "cancel"
+   ]
+  },
+  {
+   "@id": "urn:ujg:innerpod:key-t4",
+   "@type": "Transition",
+   "label": "“Clear Cached Security Key”, then “Clear”: removed from this device, not from the pod",
+   "from": "urn:ujg:innerpod:key-cached",
+   "to": "urn:ujg:innerpod:key-uncached",
+   "tags": [
+    "delete"
+   ]
+  },
+  {
+   "@id": "urn:ujg:innerpod:key-t5",
+   "@type": "Transition",
+   "label": "“Cache Security Key” and enter the right key",
+   "from": "urn:ujg:innerpod:key-uncached",
+   "to": "urn:ujg:innerpod:key-closed-exit",
+   "tags": [
+    "outcome"
+   ]
+  },
+  {
+   "@id": "urn:ujg:innerpod:key-t6",
+   "@type": "Transition",
+   "label": "Wrong key: “Invalid Security Key”",
+   "from": "urn:ujg:innerpod:key-uncached",
+   "to": "urn:ujg:innerpod:key-uncached",
+   "tags": [
+    "error"
+   ]
+  },
+  {
+   "@id": "urn:ujg:innerpod:key-t7",
+   "@type": "Transition",
+   "label": "“Close”",
+   "from": "urn:ujg:innerpod:key-cached",
+   "to": "urn:ujg:innerpod:key-closed-exit",
+   "tags": [
+    "back"
+   ]
+  },
+  {
+   "@id": "urn:ujg:innerpod:key-t8",
+   "@type": "Transition",
+   "label": "“Close”",
+   "from": "urn:ujg:innerpod:key-uncached",
+   "to": "urn:ujg:innerpod:key-closed-exit",
+   "tags": [
+    "back"
+   ]
+  },
+  {
+   "@id": "urn:ujg:innerpod:key-journey",
+   "@type": "Journey",
+   "label": "Security Key Management",
+   "defaultEntryRef": "urn:ujg:innerpod:key-tap-entry",
+   "entryRefs": [
+    "urn:ujg:innerpod:key-tap-entry",
+    "urn:ujg:innerpod:key-nokey-entry"
+   ],
+   "stateRefs": [
+    "urn:ujg:innerpod:key-cached",
+    "urn:ujg:innerpod:key-uncached",
+    "urn:ujg:innerpod:key-change"
+   ],
+   "transitionRefs": [
+    "urn:ujg:innerpod:key-t1",
+    "urn:ujg:innerpod:key-t2",
+    "urn:ujg:innerpod:key-t3",
+    "urn:ujg:innerpod:key-t4",
+    "urn:ujg:innerpod:key-t5",
+    "urn:ujg:innerpod:key-t6",
+    "urn:ujg:innerpod:key-t7",
+    "urn:ujg:innerpod:key-t8"
+   ],
+   "exitRefs": [
+    "urn:ujg:innerpod:key-closed-exit"
+   ]
+  },
+  {
+   "@id": "urn:ujg:innerpod:account-open-entry",
+   "@type": "JourneyEntry",
+   "label": "Tap the profile picture",
+   "stateRef": "urn:ujg:innerpod:account-menu"
+  },
+  {
+   "@id": "urn:ujg:innerpod:account-menu",
+   "@type": "State",
+   "label": "Menu: “Profile”, “Change Pod Password”, “Backup Pod”, “Logout”; signed out only “Profile” and “Login”"
+  },
+  {
+   "@id": "urn:ujg:innerpod:account-profile",
+   "@type": "State",
+   "label": "“Edit Profile”: photo, “Display Name”, “Private” (encrypted, the default) or “Public” (plain text, readable by everyone), and settings kept on the device"
+  },
+  {
+   "@id": "urn:ujg:innerpod:account-password",
+   "@type": "State",
+   "label": "“Change Pod Password”: email, current and new password of the pod account, not the security key"
+  },
+  {
+   "@id": "urn:ujg:innerpod:account-backup",
+   "@type": "State",
+   "label": "“Backup”: “Export Backup” saves InnerPod's data folder as an encrypted .solidbak file, “Import Backup” restores it and replaces what is there"
+  },
+  {
+   "@id": "urn:ujg:innerpod:account-closed-exit",
+   "@type": "JourneyExit",
+   "label": "Menu or dialog closed"
+  },
+  {
+   "@id": "urn:ujg:innerpod:account-login-exit",
+   "@type": "JourneyExit",
+   "label": "“Login”"
+  },
+  {
+   "@id": "urn:ujg:innerpod:account-logout-exit",
+   "@type": "JourneyExit",
+   "label": "“Logout”"
+  },
+  {
+   "@id": "urn:ujg:innerpod:account-t1",
+   "@type": "Transition",
+   "label": "“Profile”",
+   "from": "urn:ujg:innerpod:account-menu",
+   "to": "urn:ujg:innerpod:account-profile",
+   "tags": [
+    "primary"
+   ]
+  },
+  {
+   "@id": "urn:ujg:innerpod:account-t2",
+   "@type": "Transition",
+   "label": "“Save”: stored in the pod, or on the device when signed out",
+   "from": "urn:ujg:innerpod:account-profile",
+   "to": "urn:ujg:innerpod:account-closed-exit",
+   "tags": [
+    "outcome",
+    "pod-write"
+   ]
+  },
+  {
+   "@id": "urn:ujg:innerpod:account-t3",
+   "@type": "Transition",
+   "label": "“Cancel”",
+   "from": "urn:ujg:innerpod:account-profile",
+   "to": "urn:ujg:innerpod:account-closed-exit",
+   "tags": [
+    "cancel"
+   ]
+  },
+  {
+   "@id": "urn:ujg:innerpod:account-t4",
+   "@type": "Transition",
+   "label": "“Change Pod Password”",
+   "from": "urn:ujg:innerpod:account-menu",
+   "to": "urn:ujg:innerpod:account-password"
+  },
+  {
+   "@id": "urn:ujg:innerpod:account-t5",
+   "@type": "Transition",
+   "label": "“Submit”: “Successfully changed the account password!”",
+   "from": "urn:ujg:innerpod:account-password",
+   "to": "urn:ujg:innerpod:account-closed-exit",
+   "tags": [
+    "outcome"
+   ]
+  },
+  {
+   "@id": "urn:ujg:innerpod:account-t6",
+   "@type": "Transition",
+   "label": "“Incorrect email or current password!”",
+   "from": "urn:ujg:innerpod:account-password",
+   "to": "urn:ujg:innerpod:account-password",
+   "tags": [
+    "error"
+   ]
+  },
+  {
+   "@id": "urn:ujg:innerpod:account-t7",
+   "@type": "Transition",
+   "label": "“Cancel”",
+   "from": "urn:ujg:innerpod:account-password",
+   "to": "urn:ujg:innerpod:account-closed-exit",
+   "tags": [
+    "cancel"
+   ]
+  },
+  {
+   "@id": "urn:ujg:innerpod:account-t8",
+   "@type": "Transition",
+   "label": "“Backup Pod”",
+   "from": "urn:ujg:innerpod:account-menu",
+   "to": "urn:ujg:innerpod:account-backup"
+  },
+  {
+   "@id": "urn:ujg:innerpod:account-t9",
+   "@type": "Transition",
+   "label": "Exported, or restored and the page reloaded",
+   "from": "urn:ujg:innerpod:account-backup",
+   "to": "urn:ujg:innerpod:account-closed-exit",
+   "tags": [
+    "outcome",
+    "pod-write"
+   ]
+  },
+  {
+   "@id": "urn:ujg:innerpod:account-t10",
+   "@type": "Transition",
+   "label": "“Incorrect security key.” or a backup of another app",
+   "from": "urn:ujg:innerpod:account-backup",
+   "to": "urn:ujg:innerpod:account-backup",
+   "tags": [
+    "error"
+   ]
+  },
+  {
+   "@id": "urn:ujg:innerpod:account-t11",
+   "@type": "Transition",
+   "label": "“Close”",
+   "from": "urn:ujg:innerpod:account-backup",
+   "to": "urn:ujg:innerpod:account-closed-exit",
+   "tags": [
+    "back"
+   ]
+  },
+  {
+   "@id": "urn:ujg:innerpod:account-t12",
+   "@type": "Transition",
+   "label": "“Login”",
+   "from": "urn:ujg:innerpod:account-menu",
+   "to": "urn:ujg:innerpod:account-login-exit"
+  },
+  {
+   "@id": "urn:ujg:innerpod:account-t13",
+   "@type": "Transition",
+   "label": "“Logout”",
+   "from": "urn:ujg:innerpod:account-menu",
+   "to": "urn:ujg:innerpod:account-logout-exit"
+  },
+  {
+   "@id": "urn:ujg:innerpod:account-t14",
+   "@type": "Transition",
+   "label": "Click elsewhere",
+   "from": "urn:ujg:innerpod:account-menu",
+   "to": "urn:ujg:innerpod:account-closed-exit",
+   "tags": [
+    "back"
+   ]
+  },
+  {
+   "@id": "urn:ujg:innerpod:account-journey",
+   "@type": "Journey",
+   "label": "Profile menu: profile, password, backup",
+   "defaultEntryRef": "urn:ujg:innerpod:account-open-entry",
+   "entryRefs": [
+    "urn:ujg:innerpod:account-open-entry"
+   ],
+   "stateRefs": [
+    "urn:ujg:innerpod:account-menu",
+    "urn:ujg:innerpod:account-profile",
+    "urn:ujg:innerpod:account-password",
+    "urn:ujg:innerpod:account-backup"
+   ],
+   "transitionRefs": [
+    "urn:ujg:innerpod:account-t1",
+    "urn:ujg:innerpod:account-t2",
+    "urn:ujg:innerpod:account-t3",
+    "urn:ujg:innerpod:account-t4",
+    "urn:ujg:innerpod:account-t5",
+    "urn:ujg:innerpod:account-t6",
+    "urn:ujg:innerpod:account-t7",
+    "urn:ujg:innerpod:account-t8",
+    "urn:ujg:innerpod:account-t9",
+    "urn:ujg:innerpod:account-t10",
+    "urn:ujg:innerpod:account-t11",
+    "urn:ujg:innerpod:account-t12",
+    "urn:ujg:innerpod:account-t13",
+    "urn:ujg:innerpod:account-t14"
+   ],
+   "exitRefs": [
+    "urn:ujg:innerpod:account-closed-exit",
+    "urn:ujg:innerpod:account-login-exit",
+    "urn:ujg:innerpod:account-logout-exit"
+   ]
+  },
+  {
+   "@id": "urn:ujg:innerpod:logout-open-entry",
+   "@type": "JourneyEntry",
+   "label": "“Logout”",
+   "stateRef": "urn:ujg:innerpod:logout-confirm"
+  },
+  {
+   "@id": "urn:ujg:innerpod:logout-confirm",
+   "@type": "State",
+   "label": "“Confirm”: “Logout … from …?”"
+  },
+  {
+   "@id": "urn:ujg:innerpod:logout-out-exit",
+   "@type": "JourneyExit",
+   "label": "Logged out; the cached security key is removed too"
+  },
+  {
+   "@id": "urn:ujg:innerpod:logout-stay-exit",
+   "@type": "JourneyExit",
+   "label": "Still in the app"
+  },
+  {
+   "@id": "urn:ujg:innerpod:logout-t1",
+   "@type": "Transition",
+   "label": "“OK”",
+   "from": "urn:ujg:innerpod:logout-confirm",
+   "to": "urn:ujg:innerpod:logout-out-exit",
+   "tags": [
+    "primary",
+    "outcome"
+   ]
+  },
+  {
+   "@id": "urn:ujg:innerpod:logout-t2",
+   "@type": "Transition",
+   "label": "“Cancel”",
+   "from": "urn:ujg:innerpod:logout-confirm",
+   "to": "urn:ujg:innerpod:logout-stay-exit",
+   "tags": [
+    "cancel"
+   ]
+  },
+  {
+   "@id": "urn:ujg:innerpod:logout-journey",
+   "@type": "Journey",
+   "label": "Logout",
+   "defaultEntryRef": "urn:ujg:innerpod:logout-open-entry",
+   "entryRefs": [
+    "urn:ujg:innerpod:logout-open-entry"
+   ],
+   "stateRefs": [
+    "urn:ujg:innerpod:logout-confirm"
+   ],
+   "transitionRefs": [
+    "urn:ujg:innerpod:logout-t1",
+    "urn:ujg:innerpod:logout-t2"
+   ],
+   "exitRefs": [
+    "urn:ujg:innerpod:logout-out-exit",
+    "urn:ujg:innerpod:logout-stay-exit"
+   ]
+  },
+  {
+   "@id": "urn:ujg:innerpod:app-starting-surface",
+   "@type": "Surface",
+   "graphNodeRef": "urn:ujg:innerpod:app-starting"
+  },
+  {
+   "@id": "urn:ujg:innerpod:app-home-surface",
+   "@type": "Surface",
+   "graphNodeRef": "urn:ujg:innerpod:app-home"
+  },
+  {
+   "@id": "urn:ujg:innerpod:app-home-in-surface",
+   "@type": "Surface",
+   "graphNodeRef": "urn:ujg:innerpod:app-home-in"
+  },
+  {
+   "@id": "urn:ujg:innerpod:session-audio-surface",
+   "@type": "Surface",
+   "graphNodeRef": "urn:ujg:innerpod:session-audio"
+  },
+  {
+   "@id": "urn:ujg:innerpod:session-running-surface",
+   "@type": "Surface",
+   "graphNodeRef": "urn:ujg:innerpod:session-running"
+  },
+  {
+   "@id": "urn:ujg:innerpod:session-paused-surface",
+   "@type": "Surface",
+   "graphNodeRef": "urn:ujg:innerpod:session-paused"
+  },
+  {
+   "@id": "urn:ujg:innerpod:session-ending-surface",
+   "@type": "Surface",
+   "graphNodeRef": "urn:ujg:innerpod:session-ending"
+  },
+  {
+   "@id": "urn:ujg:innerpod:bell-choose-surface",
+   "@type": "Surface",
+   "graphNodeRef": "urn:ujg:innerpod:bell-choose"
+  },
+  {
+   "@id": "urn:ujg:innerpod:text-guide-surface",
+   "@type": "Surface",
+   "graphNodeRef": "urn:ujg:innerpod:text-guide"
+  },
+  {
+   "@id": "urn:ujg:innerpod:text-prayers-surface",
+   "@type": "Surface",
+   "graphNodeRef": "urn:ujg:innerpod:text-prayers"
+  },
+  {
+   "@id": "urn:ujg:innerpod:text-wisdom-surface",
+   "@type": "Surface",
+   "graphNodeRef": "urn:ujg:innerpod:text-wisdom"
+  },
+  {
+   "@id": "urn:ujg:innerpod:history-loading-surface",
+   "@type": "Surface",
+   "graphNodeRef": "urn:ujg:innerpod:history-loading"
+  },
+  {
+   "@id": "urn:ujg:innerpod:history-empty-surface",
+   "@type": "Surface",
+   "graphNodeRef": "urn:ujg:innerpod:history-empty"
+  },
+  {
+   "@id": "urn:ujg:innerpod:history-none-surface",
+   "@type": "Surface",
+   "graphNodeRef": "urn:ujg:innerpod:history-none"
+  },
+  {
+   "@id": "urn:ujg:innerpod:history-list-surface",
+   "@type": "Surface",
+   "graphNodeRef": "urn:ujg:innerpod:history-list"
+  },
+  {
+   "@id": "urn:ujg:innerpod:history-local-surface",
+   "@type": "Surface",
+   "graphNodeRef": "urn:ujg:innerpod:history-local"
+  },
+  {
+   "@id": "urn:ujg:innerpod:history-needlogin-surface",
+   "@type": "Surface",
+   "graphNodeRef": "urn:ujg:innerpod:history-needlogin"
+  },
+  {
+   "@id": "urn:ujg:innerpod:history-edit-surface",
+   "@type": "Surface",
+   "graphNodeRef": "urn:ujg:innerpod:history-edit"
+  },
+  {
+   "@id": "urn:ujg:innerpod:history-lost-surface",
+   "@type": "Surface",
+   "graphNodeRef": "urn:ujg:innerpod:history-lost"
+  },
+  {
+   "@id": "urn:ujg:innerpod:history-delete-surface",
+   "@type": "Surface",
+   "graphNodeRef": "urn:ujg:innerpod:history-delete"
+  },
+  {
+   "@id": "urn:ujg:innerpod:history-deleteall-surface",
+   "@type": "Surface",
+   "graphNodeRef": "urn:ujg:innerpod:history-deleteall"
+  },
+  {
+   "@id": "urn:ujg:innerpod:history-imported-surface",
+   "@type": "Surface",
+   "graphNodeRef": "urn:ujg:innerpod:history-imported"
+  },
+  {
+   "@id": "urn:ujg:innerpod:history-failed-surface",
+   "@type": "Surface",
+   "graphNodeRef": "urn:ujg:innerpod:history-failed"
+  },
+  {
+   "@id": "urn:ujg:innerpod:about-about-surface",
+   "@type": "Surface",
+   "graphNodeRef": "urn:ujg:innerpod:about-about"
+  },
+  {
+   "@id": "urn:ujg:innerpod:signin-page-surface",
+   "@type": "Surface",
+   "graphNodeRef": "urn:ujg:innerpod:signin-page"
+  },
+  {
+   "@id": "urn:ujg:innerpod:signin-servers-surface",
+   "@type": "Surface",
+   "graphNodeRef": "urn:ujg:innerpod:signin-servers"
+  },
+  {
+   "@id": "urn:ujg:innerpod:signin-waiting-surface",
+   "@type": "Surface",
+   "graphNodeRef": "urn:ujg:innerpod:signin-waiting"
+  },
+  {
+   "@id": "urn:ujg:innerpod:signin-checking-surface",
+   "@type": "Surface",
+   "graphNodeRef": "urn:ujg:innerpod:signin-checking"
+  },
+  {
+   "@id": "urn:ujg:innerpod:signin-failed-surface",
+   "@type": "Surface",
+   "graphNodeRef": "urn:ujg:innerpod:signin-failed"
+  },
+  {
+   "@id": "urn:ujg:innerpod:provider-login-surface",
+   "@type": "Surface",
+   "graphNodeRef": "urn:ujg:innerpod:provider-login"
+  },
+  {
+   "@id": "urn:ujg:innerpod:provider-consent-surface",
+   "@type": "Surface",
+   "graphNodeRef": "urn:ujg:innerpod:provider-consent"
+  },
+  {
+   "@id": "urn:ujg:innerpod:register-form-surface",
+   "@type": "Surface",
+   "graphNodeRef": "urn:ujg:innerpod:register-form"
+  },
+  {
+   "@id": "urn:ujg:innerpod:setup-new-surface",
+   "@type": "Surface",
+   "graphNodeRef": "urn:ujg:innerpod:setup-new"
+  },
+  {
+   "@id": "urn:ujg:innerpod:setup-resources-surface",
+   "@type": "Surface",
+   "graphNodeRef": "urn:ujg:innerpod:setup-resources"
+  },
+  {
+   "@id": "urn:ujg:innerpod:setup-creating-surface",
+   "@type": "Surface",
+   "graphNodeRef": "urn:ujg:innerpod:setup-creating"
+  },
+  {
+   "@id": "urn:ujg:innerpod:keyprompt-page-surface",
+   "@type": "Surface",
+   "graphNodeRef": "urn:ujg:innerpod:keyprompt-page"
+  },
+  {
+   "@id": "urn:ujg:innerpod:keyprompt-wrong-surface",
+   "@type": "Surface",
+   "graphNodeRef": "urn:ujg:innerpod:keyprompt-wrong"
+  },
+  {
+   "@id": "urn:ujg:innerpod:key-cached-surface",
+   "@type": "Surface",
+   "graphNodeRef": "urn:ujg:innerpod:key-cached"
+  },
+  {
+   "@id": "urn:ujg:innerpod:key-uncached-surface",
+   "@type": "Surface",
+   "graphNodeRef": "urn:ujg:innerpod:key-uncached"
+  },
+  {
+   "@id": "urn:ujg:innerpod:key-change-surface",
+   "@type": "Surface",
+   "graphNodeRef": "urn:ujg:innerpod:key-change"
+  },
+  {
+   "@id": "urn:ujg:innerpod:account-menu-surface",
+   "@type": "Surface",
+   "graphNodeRef": "urn:ujg:innerpod:account-menu"
+  },
+  {
+   "@id": "urn:ujg:innerpod:account-profile-surface",
+   "@type": "Surface",
+   "graphNodeRef": "urn:ujg:innerpod:account-profile"
+  },
+  {
+   "@id": "urn:ujg:innerpod:account-password-surface",
+   "@type": "Surface",
+   "graphNodeRef": "urn:ujg:innerpod:account-password"
+  },
+  {
+   "@id": "urn:ujg:innerpod:account-backup-surface",
+   "@type": "Surface",
+   "graphNodeRef": "urn:ujg:innerpod:account-backup"
+  },
+  {
+   "@id": "urn:ujg:innerpod:logout-confirm-surface",
+   "@type": "Surface",
+   "graphNodeRef": "urn:ujg:innerpod:logout-confirm"
+  }
+ ]
+}

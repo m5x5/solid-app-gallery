@@ -1,0 +1,217 @@
+@prefix acl: <http://www.w3.org/ns/auth/acl#>.
+@prefix dcterms: <http://purl.org/dc/terms/>.
+@prefix foaf: <http://xmlns.com/foaf/0.1/>.
+@prefix ldp: <http://www.w3.org/ns/ldp#>.
+@prefix oa: <http://www.w3.org/ns/oa#>.
+@prefix pim: <http://www.w3.org/ns/pim/space#>.
+@prefix schema: <https://schema.org/>.
+@prefix sdo: <http://schema.org/>.
+@prefix sh: <http://www.w3.org/ns/shacl#>.
+@prefix solid: <http://www.w3.org/ns/solid/terms#>.
+@prefix vcard: <http://www.w3.org/2006/vcard/ns#>.
+@prefix xsd: <http://www.w3.org/2001/XMLSchema#>.
+@prefix yarrabah: <http://yarrabah.net/predicates/terms#>.
+
+# What SecureDialog asks the pod for at each step of its journey. A step or transition has actions
+# (sdo:potentialAction); each names method, address and the shape of the data. Web annotations on a step
+# (oa:Annotation) say which terms its screen shows or lets you change.
+<> dcterms:title "SecureDialog: requests to the pod"@en;
+  dcterms:source <https://github.com/kimishidairessha/secureDiaLog/tree/d1305cbf98b20f2be5d1a604bb256c4be62f6451>;
+  dcterms:requires <securedialog.ujg.jsonld>.
+
+<#settings-page-shown> a oa:Annotation; oa:motivatedBy oa:describing; oa:hasTarget <urn:ujg:securedialog:settings-page>;
+  oa:hasBody foaf:lastObTime.
+<#settings-location-shown> a oa:Annotation; oa:motivatedBy oa:describing; oa:hasTarget <urn:ujg:securedialog:settings-location>;
+  oa:hasBody foaf:lastObTime.
+
+<urn:ujg:securedialog:signin-t5> sdo:potentialAction <#signin-t5-1>.
+<#signin-t5-1> a sdo:ReadAction; sdo:position 1; sdo:description "Finds out where you log in. The address is made from what you typed."@en;
+  sdo:target [ a sdo:EntryPoint; sdo:httpMethod "GET"; sdo:urlTemplate "{webid}" ];
+  dcterms:source <https://github.com/kimishidairessha/secureDiaLog/blob/d1305cbf98b20f2be5d1a604bb256c4be62f6451/lib/net/login_page_net.dart#L37>.
+
+<urn:ujg:securedialog:signin-t3> sdo:potentialAction <#signin-t3-1>.
+<#signin-t3-1> a sdo:ReadAction; sdo:position 1; sdo:description "There is no answer."@en;
+  sdo:target [ a sdo:EntryPoint; sdo:httpMethod "GET"; sdo:urlTemplate "{webid}" ];
+  dcterms:source <https://github.com/kimishidairessha/secureDiaLog/blob/d1305cbf98b20f2be5d1a604bb256c4be62f6451/lib/net/login_page_net.dart#L37>.
+
+<urn:ujg:securedialog:key-t1> sdo:potentialAction <#key-t1-1>, <#key-t1-2>, <#key-t1-3>.
+<#key-t1-1> a sdo:ReadAction; sdo:position 1; sdo:description "Not there, so the key you typed becomes the key, whatever was used before."@en;
+  sdo:target [ a sdo:EntryPoint; sdo:httpMethod "GET"; sdo:urlTemplate "{pod}encryption/enc-keys.ttl" ];
+  dcterms:conformsTo <#EncryptionKeysShape>;
+  dcterms:source <https://github.com/kimishidairessha/secureDiaLog/blob/d1305cbf98b20f2be5d1a604bb256c4be62f6451/lib/utils/encrpt_utils.dart#L43>.
+<#key-t1-2> a sdo:CreateAction; sdo:position 2; sdo:description "Creates the folder encryption at the top of the pod, not in the app’s own folder."@en;
+  sdo:target [ a sdo:EntryPoint; sdo:httpMethod "POST"; sdo:urlTemplate "{pod}" ];
+  dcterms:source <https://github.com/kimishidairessha/secureDiaLog/blob/d1305cbf98b20f2be5d1a604bb256c4be62f6451/lib/utils/encrpt_utils.dart#L44>.
+<#key-t1-3> a sdo:CreateAction; sdo:position 3; sdo:description "Creates enc-keys.ttl in it, with a check value for the key. The key stays on this device."@en;
+  sdo:target [ a sdo:EntryPoint; sdo:httpMethod "POST"; sdo:urlTemplate "{pod}encryption" ];
+  dcterms:conformsTo <#EncryptionKeysShape>;
+  dcterms:source <https://github.com/kimishidairessha/secureDiaLog/blob/d1305cbf98b20f2be5d1a604bb256c4be62f6451/lib/utils/encrpt_utils.dart#L44>.
+
+<urn:ujg:securedialog:key-t2> sdo:potentialAction <#key-t2-1>.
+<#key-t2-1> a sdo:ReadAction; sdo:position 1; sdo:description "The check value fits the key you typed."@en;
+  sdo:target [ a sdo:EntryPoint; sdo:httpMethod "GET"; sdo:urlTemplate "{pod}encryption/enc-keys.ttl" ];
+  dcterms:conformsTo <#EncryptionKeysShape>;
+  dcterms:source <https://github.com/kimishidairessha/secureDiaLog/blob/d1305cbf98b20f2be5d1a604bb256c4be62f6451/lib/utils/encrpt_utils.dart#L48>.
+
+<urn:ujg:securedialog:key-t3> sdo:potentialAction <#key-t3-1>.
+<#key-t3-1> a sdo:ReadAction; sdo:position 1; sdo:description "The check value doesn’t fit the key you typed."@en;
+  sdo:target [ a sdo:EntryPoint; sdo:httpMethod "GET"; sdo:urlTemplate "{pod}encryption/enc-keys.ttl" ];
+  dcterms:conformsTo <#EncryptionKeysShape>;
+  dcterms:source <https://github.com/kimishidairessha/secureDiaLog/blob/d1305cbf98b20f2be5d1a604bb256c4be62f6451/lib/utils/encrpt_utils.dart#L48>.
+
+<urn:ujg:securedialog:app-home> sdo:potentialAction <#app-home-1>, <#app-home-2>, <#app-home-3>, <#app-home-4>, <#app-home-5>.
+<#app-home-1> a sdo:ReadAction; sdo:position 1; sdo:description "Is the app’s folder there?"@en;
+  sdo:target [ a sdo:EntryPoint; sdo:httpMethod "GET"; sdo:urlTemplate "{pod}" ];
+  dcterms:source <https://github.com/kimishidairessha/secureDiaLog/blob/d1305cbf98b20f2be5d1a604bb256c4be62f6451/lib/service/home_page_service.dart#L66>.
+<#app-home-2> a sdo:ReadAction; sdo:position 2; sdo:description "Is there a folder with surveys?"@en;
+  sdo:target [ a sdo:EntryPoint; sdo:httpMethod "GET"; sdo:urlTemplate "{pod}secureDiaLog/" ];
+  dcterms:source <https://github.com/kimishidairessha/secureDiaLog/blob/d1305cbf98b20f2be5d1a604bb256c4be62f6451/lib/service/home_page_service.dart#L74>.
+<#app-home-3> a sdo:ReadAction; sdo:position 3; sdo:description "Which surveys there are."@en;
+  sdo:target [ a sdo:EntryPoint; sdo:httpMethod "GET"; sdo:urlTemplate "{pod}secureDiaLog/survey/" ];
+  dcterms:source <https://github.com/kimishidairessha/secureDiaLog/blob/d1305cbf98b20f2be5d1a604bb256c4be62f6451/lib/service/home_page_service.dart#L78>.
+<#app-home-4> a sdo:ReadAction; sdo:position 4; sdo:description "Every survey. The app prepares all its pages at once, so it reads the same files several times."@en;
+  sdo:target [ a sdo:EntryPoint; sdo:httpMethod "GET"; sdo:urlTemplate "{pod}secureDiaLog/survey/{time}" ];
+  dcterms:source <https://github.com/kimishidairessha/secureDiaLog/blob/d1305cbf98b20f2be5d1a604bb256c4be62f6451/lib/service/home_page_service.dart#L87>.
+<#app-home-5> a sdo:ReadAction; sdo:position 5; sdo:description "When was the last survey?"@en;
+  sdo:target [ a sdo:EntryPoint; sdo:httpMethod "GET"; sdo:urlTemplate "{pod}secureDiaLog/common" ];
+  dcterms:conformsTo <#LastSurveyShape>;
+  dcterms:source <https://github.com/kimishidairessha/secureDiaLog/blob/d1305cbf98b20f2be5d1a604bb256c4be62f6451/lib/service/home_page_service.dart#L481>.
+
+<urn:ujg:securedialog:app-t4> sdo:potentialAction <#app-t4-1>.
+<#app-t4-1> a sdo:ReadAction; sdo:position 1; sdo:description "Finds no folder of the app, so nothing opens."@en;
+  sdo:target [ a sdo:EntryPoint; sdo:httpMethod "GET"; sdo:urlTemplate "{pod}" ];
+  dcterms:source <https://github.com/kimishidairessha/secureDiaLog/blob/d1305cbf98b20f2be5d1a604bb256c4be62f6451/lib/service/home_page_service.dart#L66>.
+
+<urn:ujg:securedialog:survey-t6> sdo:potentialAction <#survey-t6-1>, <#survey-t6-2>, <#survey-t6-3>, <#survey-t6-4>, <#survey-t6-5>, <#survey-t6-6>, <#survey-t6-7>, <#survey-t6-8>.
+<#survey-t6-1> a sdo:ReadAction; sdo:position 1; sdo:description "Is the app’s folder there?"@en;
+  sdo:target [ a sdo:EntryPoint; sdo:httpMethod "GET"; sdo:urlTemplate "{pod}" ];
+  dcterms:source <https://github.com/kimishidairessha/secureDiaLog/blob/d1305cbf98b20f2be5d1a604bb256c4be62f6451/lib/service/home_page_service.dart#L322>.
+<#survey-t6-2> a sdo:CreateAction; sdo:position 2; sdo:description "Only the first time: creates the folder secureDiaLog."@en;
+  sdo:target [ a sdo:EntryPoint; sdo:httpMethod "POST"; sdo:urlTemplate "{pod}" ];
+  dcterms:source <https://github.com/kimishidairessha/secureDiaLog/blob/d1305cbf98b20f2be5d1a604bb256c4be62f6451/lib/service/home_page_service.dart#L324>.
+<#survey-t6-3> a sdo:ReadAction; sdo:position 3; sdo:description "Are the folder for surveys and the file with the last date there?"@en;
+  sdo:target [ a sdo:EntryPoint; sdo:httpMethod "GET"; sdo:urlTemplate "{pod}secureDiaLog/" ];
+  dcterms:source <https://github.com/kimishidairessha/secureDiaLog/blob/d1305cbf98b20f2be5d1a604bb256c4be62f6451/lib/service/home_page_service.dart#L329>.
+<#survey-t6-4> a sdo:CreateAction; sdo:position 4; sdo:description "Only the first time: creates the folder survey, and the file common."@en;
+  sdo:target [ a sdo:EntryPoint; sdo:httpMethod "POST"; sdo:urlTemplate "{pod}secureDiaLog/" ];
+  dcterms:source <https://github.com/kimishidairessha/secureDiaLog/blob/d1305cbf98b20f2be5d1a604bb256c4be62f6451/lib/service/home_page_service.dart#L331>.
+<#survey-t6-5> a sdo:CreateAction; sdo:position 5; sdo:description "A new, empty file, named after date and time."@en;
+  sdo:target [ a sdo:EntryPoint; sdo:httpMethod "POST"; sdo:urlTemplate "{pod}secureDiaLog/survey/" ];
+  dcterms:source <https://github.com/kimishidairessha/secureDiaLog/blob/d1305cbf98b20f2be5d1a604bb256c4be62f6451/lib/service/home_page_service.dart#L336>.
+<#survey-t6-6> a sdo:UpdateAction; sdo:position 6; sdo:description "Eleven requests, one per value: seven answers (also empty ones), time, device and a place, two values. If no place is known, it is a fixed point near Canberra. The names of the values are encrypted too, so there are no terms to list. On some servers the file name ends in .ttl."@en;
+  sdo:target [ a sdo:EntryPoint; sdo:httpMethod "PATCH"; sdo:urlTemplate "{pod}secureDiaLog/survey/{time}" ];
+  dcterms:source <https://github.com/kimishidairessha/secureDiaLog/blob/d1305cbf98b20f2be5d1a604bb256c4be62f6451/lib/service/home_page_service.dart#L347>.
+<#survey-t6-7> a sdo:ReadAction; sdo:position 7; sdo:description "The date of the survey before."@en;
+  sdo:target [ a sdo:EntryPoint; sdo:httpMethod "GET"; sdo:urlTemplate "{pod}secureDiaLog/common" ];
+  dcterms:conformsTo <#LastSurveyShape>;
+  dcterms:source <https://github.com/kimishidairessha/secureDiaLog/blob/d1305cbf98b20f2be5d1a604bb256c4be62f6451/lib/service/home_page_service.dart#L443>.
+<#survey-t6-8> a sdo:UpdateAction; sdo:position 8; sdo:description "Replaces it with the date of this one. Not encrypted."@en;
+  sdo:target [ a sdo:EntryPoint; sdo:httpMethod "PATCH"; sdo:urlTemplate "{pod}secureDiaLog/common" ];
+  dcterms:conformsTo <#LastSurveyShape>;
+  dcterms:source <https://github.com/kimishidairessha/secureDiaLog/blob/d1305cbf98b20f2be5d1a604bb256c4be62f6451/lib/service/home_page_service.dart#L455>.
+
+<urn:ujg:securedialog:survey-again> sdo:potentialAction <#survey-again-1>, <#survey-again-2>.
+<#survey-again-1> a sdo:ReadAction; sdo:position 1; sdo:description "Which surveys there are."@en;
+  sdo:target [ a sdo:EntryPoint; sdo:httpMethod "GET"; sdo:urlTemplate "{pod}secureDiaLog/survey/" ];
+  dcterms:source <https://github.com/kimishidairessha/secureDiaLog/blob/d1305cbf98b20f2be5d1a604bb256c4be62f6451/lib/service/home_page_service.dart#L78>.
+<#survey-again-2> a sdo:ReadAction; sdo:position 2; sdo:description "Every survey, only to see when the last one was."@en;
+  sdo:target [ a sdo:EntryPoint; sdo:httpMethod "GET"; sdo:urlTemplate "{pod}secureDiaLog/survey/{time}" ];
+  dcterms:source <https://github.com/kimishidairessha/secureDiaLog/blob/d1305cbf98b20f2be5d1a604bb256c4be62f6451/lib/service/home_page_service.dart#L87>.
+
+<urn:ujg:securedialog:charts-page> sdo:potentialAction <#charts-page-1>, <#charts-page-2>, <#charts-page-3>, <#charts-page-4>.
+<#charts-page-1> a sdo:ReadAction; sdo:position 1; sdo:description "Is the app’s folder there?"@en;
+  sdo:target [ a sdo:EntryPoint; sdo:httpMethod "GET"; sdo:urlTemplate "{pod}" ];
+  dcterms:source <https://github.com/kimishidairessha/secureDiaLog/blob/d1305cbf98b20f2be5d1a604bb256c4be62f6451/lib/service/home_page_service.dart#L66>.
+<#charts-page-2> a sdo:ReadAction; sdo:position 2; sdo:description "Is there a folder with surveys?"@en;
+  sdo:target [ a sdo:EntryPoint; sdo:httpMethod "GET"; sdo:urlTemplate "{pod}secureDiaLog/" ];
+  dcterms:source <https://github.com/kimishidairessha/secureDiaLog/blob/d1305cbf98b20f2be5d1a604bb256c4be62f6451/lib/service/home_page_service.dart#L74>.
+<#charts-page-3> a sdo:ReadAction; sdo:position 3; sdo:description "Which surveys there are."@en;
+  sdo:target [ a sdo:EntryPoint; sdo:httpMethod "GET"; sdo:urlTemplate "{pod}secureDiaLog/survey/" ];
+  dcterms:source <https://github.com/kimishidairessha/secureDiaLog/blob/d1305cbf98b20f2be5d1a604bb256c4be62f6451/lib/service/home_page_service.dart#L78>.
+<#charts-page-4> a sdo:ReadAction; sdo:position 4; sdo:description "Every survey, to draw the charts."@en;
+  sdo:target [ a sdo:EntryPoint; sdo:httpMethod "GET"; sdo:urlTemplate "{pod}secureDiaLog/survey/{time}" ];
+  dcterms:source <https://github.com/kimishidairessha/secureDiaLog/blob/d1305cbf98b20f2be5d1a604bb256c4be62f6451/lib/service/home_page_service.dart#L87>.
+
+<urn:ujg:securedialog:data-table> sdo:potentialAction <#data-table-1>, <#data-table-2>, <#data-table-3>, <#data-table-4>.
+<#data-table-1> a sdo:ReadAction; sdo:position 1; sdo:description "Is the app’s folder there?"@en;
+  sdo:target [ a sdo:EntryPoint; sdo:httpMethod "GET"; sdo:urlTemplate "{pod}" ];
+  dcterms:source <https://github.com/kimishidairessha/secureDiaLog/blob/d1305cbf98b20f2be5d1a604bb256c4be62f6451/lib/service/home_page_service.dart#L66>.
+<#data-table-2> a sdo:ReadAction; sdo:position 2; sdo:description "Is there a folder with surveys?"@en;
+  sdo:target [ a sdo:EntryPoint; sdo:httpMethod "GET"; sdo:urlTemplate "{pod}secureDiaLog/" ];
+  dcterms:source <https://github.com/kimishidairessha/secureDiaLog/blob/d1305cbf98b20f2be5d1a604bb256c4be62f6451/lib/service/home_page_service.dart#L74>.
+<#data-table-3> a sdo:ReadAction; sdo:position 3; sdo:description "Which surveys there are."@en;
+  sdo:target [ a sdo:EntryPoint; sdo:httpMethod "GET"; sdo:urlTemplate "{pod}secureDiaLog/survey/" ];
+  dcterms:source <https://github.com/kimishidairessha/secureDiaLog/blob/d1305cbf98b20f2be5d1a604bb256c4be62f6451/lib/service/home_page_service.dart#L78>.
+<#data-table-4> a sdo:ReadAction; sdo:position 4; sdo:description "Every survey, for the rows."@en;
+  sdo:target [ a sdo:EntryPoint; sdo:httpMethod "GET"; sdo:urlTemplate "{pod}secureDiaLog/survey/{time}" ];
+  dcterms:source <https://github.com/kimishidairessha/secureDiaLog/blob/d1305cbf98b20f2be5d1a604bb256c4be62f6451/lib/service/home_page_service.dart#L87>.
+
+<urn:ujg:securedialog:charts-nodata> sdo:potentialAction <#charts-nodata-1>.
+<#charts-nodata-1> a sdo:ReadAction; sdo:position 1; sdo:description "Finds no folder of the app yet."@en;
+  sdo:target [ a sdo:EntryPoint; sdo:httpMethod "GET"; sdo:urlTemplate "{pod}" ];
+  dcterms:source <https://github.com/kimishidairessha/secureDiaLog/blob/d1305cbf98b20f2be5d1a604bb256c4be62f6451/lib/service/home_page_service.dart#L66>.
+
+<urn:ujg:securedialog:data-nodata> sdo:potentialAction <#data-nodata-1>.
+<#data-nodata-1> a sdo:ReadAction; sdo:position 1; sdo:description "Finds no folder of the app yet."@en;
+  sdo:target [ a sdo:EntryPoint; sdo:httpMethod "GET"; sdo:urlTemplate "{pod}" ];
+  dcterms:source <https://github.com/kimishidairessha/secureDiaLog/blob/d1305cbf98b20f2be5d1a604bb256c4be62f6451/lib/service/home_page_service.dart#L66>.
+
+<urn:ujg:securedialog:data-unreadable> sdo:potentialAction <#data-unreadable-1>.
+<#data-unreadable-1> a sdo:ReadAction; sdo:position 1; sdo:description "The surveys are there, but the key in use doesn’t open them."@en;
+  sdo:target [ a sdo:EntryPoint; sdo:httpMethod "GET"; sdo:urlTemplate "{pod}secureDiaLog/survey/{time}" ];
+  dcterms:source <https://github.com/kimishidairessha/secureDiaLog/blob/d1305cbf98b20f2be5d1a604bb256c4be62f6451/lib/service/home_page_service.dart#L87>.
+
+<urn:ujg:securedialog:data-t5> sdo:potentialAction <#data-t5-1>, <#data-t5-2>.
+<#data-t5-1> a sdo:ReadAction; sdo:position 1; sdo:description "Looks for the file with this date and time."@en;
+  sdo:target [ a sdo:EntryPoint; sdo:httpMethod "GET"; sdo:urlTemplate "{pod}secureDiaLog/survey/" ];
+  dcterms:source <https://github.com/kimishidairessha/secureDiaLog/blob/d1305cbf98b20f2be5d1a604bb256c4be62f6451/lib/service/home_page_service.dart#L262>.
+<#data-t5-2> a sdo:DeleteAction; sdo:position 2; sdo:description "The survey’s file is gone for good."@en;
+  sdo:target [ a sdo:EntryPoint; sdo:httpMethod "DELETE"; sdo:urlTemplate "{pod}secureDiaLog/survey/{time}" ];
+  dcterms:source <https://github.com/kimishidairessha/secureDiaLog/blob/d1305cbf98b20f2be5d1a604bb256c4be62f6451/lib/service/home_page_service.dart#L271>.
+
+<urn:ujg:securedialog:settings-page> sdo:potentialAction <#settings-page-1>, <#settings-page-2>, <#settings-page-3>.
+<#settings-page-1> a sdo:ReadAction; sdo:position 1; sdo:description "Is the app’s folder there?"@en;
+  sdo:target [ a sdo:EntryPoint; sdo:httpMethod "GET"; sdo:urlTemplate "{pod}" ];
+  dcterms:source <https://github.com/kimishidairessha/secureDiaLog/blob/d1305cbf98b20f2be5d1a604bb256c4be62f6451/lib/service/home_page_service.dart#L469>.
+<#settings-page-2> a sdo:ReadAction; sdo:position 2; sdo:description "Is there a file with the last date?"@en;
+  sdo:target [ a sdo:EntryPoint; sdo:httpMethod "GET"; sdo:urlTemplate "{pod}secureDiaLog/" ];
+  dcterms:source <https://github.com/kimishidairessha/secureDiaLog/blob/d1305cbf98b20f2be5d1a604bb256c4be62f6451/lib/service/home_page_service.dart#L475>.
+<#settings-page-3> a sdo:ReadAction; sdo:position 3; sdo:description "For “Last Survey Time”."@en;
+  sdo:target [ a sdo:EntryPoint; sdo:httpMethod "GET"; sdo:urlTemplate "{pod}secureDiaLog/common" ];
+  dcterms:conformsTo <#LastSurveyShape>;
+  dcterms:source <https://github.com/kimishidairessha/secureDiaLog/blob/d1305cbf98b20f2be5d1a604bb256c4be62f6451/lib/service/home_page_service.dart#L481>.
+
+<urn:ujg:securedialog:settings-t7> sdo:potentialAction <#settings-t7-1>, <#settings-t7-2>, <#settings-t7-3>.
+<#settings-t7-1> a sdo:ReadAction; sdo:position 1; sdo:description "Checks the key once more."@en;
+  sdo:target [ a sdo:EntryPoint; sdo:httpMethod "GET"; sdo:urlTemplate "{pod}encryption/enc-keys.ttl" ];
+  dcterms:conformsTo <#EncryptionKeysShape>;
+  dcterms:source <https://github.com/kimishidairessha/secureDiaLog/blob/d1305cbf98b20f2be5d1a604bb256c4be62f6451/lib/utils/encrpt_utils.dart#L63>.
+<#settings-t7-2> a sdo:DeleteAction; sdo:position 2; sdo:description "Deletes the check value. The surveys stay, still encrypted with your key."@en;
+  sdo:target [ a sdo:EntryPoint; sdo:httpMethod "DELETE"; sdo:urlTemplate "{pod}encryption/enc-keys.ttl" ];
+  dcterms:conformsTo <#EncryptionKeysShape>;
+  dcterms:source <https://github.com/kimishidairessha/secureDiaLog/blob/d1305cbf98b20f2be5d1a604bb256c4be62f6451/lib/utils/encrpt_utils.dart#L63>.
+<#settings-t7-3> a sdo:DeleteAction; sdo:position 3; sdo:description "And its folder."@en;
+  sdo:target [ a sdo:EntryPoint; sdo:httpMethod "DELETE"; sdo:urlTemplate "{pod}encryption/" ];
+  dcterms:source <https://github.com/kimishidairessha/secureDiaLog/blob/d1305cbf98b20f2be5d1a604bb256c4be62f6451/lib/utils/encrpt_utils.dart#L63>.
+
+<urn:ujg:securedialog:charts-t4> sdo:potentialAction <#charts-t4-1>, <#charts-t4-2>, <#charts-t4-3>.
+<#charts-t4-1> a sdo:ReadAction; sdo:position 1; sdo:description "Checks the key once more."@en;
+  sdo:target [ a sdo:EntryPoint; sdo:httpMethod "GET"; sdo:urlTemplate "{pod}encryption/enc-keys.ttl" ];
+  dcterms:conformsTo <#EncryptionKeysShape>;
+  dcterms:source <https://github.com/kimishidairessha/secureDiaLog/blob/d1305cbf98b20f2be5d1a604bb256c4be62f6451/lib/utils/encrpt_utils.dart#L63>.
+<#charts-t4-2> a sdo:DeleteAction; sdo:position 2; sdo:description "Deletes the check value. The surveys stay, still encrypted with your key."@en;
+  sdo:target [ a sdo:EntryPoint; sdo:httpMethod "DELETE"; sdo:urlTemplate "{pod}encryption/enc-keys.ttl" ];
+  dcterms:conformsTo <#EncryptionKeysShape>;
+  dcterms:source <https://github.com/kimishidairessha/secureDiaLog/blob/d1305cbf98b20f2be5d1a604bb256c4be62f6451/lib/utils/encrpt_utils.dart#L63>.
+<#charts-t4-3> a sdo:DeleteAction; sdo:position 3; sdo:description "And its folder."@en;
+  sdo:target [ a sdo:EntryPoint; sdo:httpMethod "DELETE"; sdo:urlTemplate "{pod}encryption/" ];
+  dcterms:source <https://github.com/kimishidairessha/secureDiaLog/blob/d1305cbf98b20f2be5d1a604bb256c4be62f6451/lib/utils/encrpt_utils.dart#L63>.
+
+<#EncryptionKeysShape> a sh:NodeShape; sh:name "EncryptionKeys";
+  sh:property [ sh:path dcterms:title; sh:order 0; sh:datatype xsd:string; sh:minCount 1; sh:maxCount 1 ];
+  sh:property [ sh:path yarrabah:encKey; sh:order 1; sh:datatype xsd:string; sh:minCount 1; sh:maxCount 1; sh:description "A check value: tells whether a typed key is right."@en ];
+  sh:property [ sh:path yarrabah:encFiles; sh:order 2; sh:datatype xsd:string; sh:minCount 1; sh:maxCount 1; sh:description "Stays empty in this app."@en ];
+  sh:property [ sh:path yarrabah:ivVal; sh:order 3; sh:datatype xsd:string; sh:minCount 1; sh:maxCount 1; sh:description "Stays empty in this app."@en ].
+
+<#LastSurveyShape> a sh:NodeShape; sh:name "LastSurvey";
+  sh:property [ sh:path foaf:lastObTime; sh:order 0; sh:datatype xsd:string; sh:maxCount 1; sh:description "Date and time of the last survey, as one row of digits. The name is the app’s own, although the address is FOAF’s."@en ].

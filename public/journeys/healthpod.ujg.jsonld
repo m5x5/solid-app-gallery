@@ -1,0 +1,4844 @@
+{
+ "@context": [
+  "https://ujg.specs.openuji.org/ed/ns/core.context.jsonld",
+  "https://ujg.specs.openuji.org/ed/ns/graph.context.jsonld",
+  "https://ujg.specs.openuji.org/ed/ns/surface.context.jsonld",
+  "https://solid-app-gallery.mpeters.dev/journeys/ujg-ref-keys.context.jsonld"
+ ],
+ "@id": "urn:ujg:healthpod",
+ "@type": "UJGDocument",
+ "nodes": [
+  {
+   "@id": "urn:ujg:healthpod:web",
+   "@type": "Touchpoint",
+   "label": "HealthPod (web, healthpod.solidcommunity.au; also Android, iOS, Linux, macOS, Windows)",
+   "journeyRefs": [
+    "urn:ujg:healthpod:app-journey",
+    "urn:ujg:healthpod:home-journey",
+    "urn:ujg:healthpod:record-journey",
+    "urn:ujg:healthpod:data-journey",
+    "urn:ujg:healthpod:medical-journey",
+    "urn:ujg:healthpod:analyse-journey",
+    "urn:ujg:healthpod:pathology-journey",
+    "urn:ujg:healthpod:appointments-journey",
+    "urn:ujg:healthpod:activity-journey",
+    "urn:ujg:healthpod:measures-journey",
+    "urn:ujg:healthpod:files-journey",
+    "urn:ujg:healthpod:support-journey",
+    "urn:ujg:healthpod:signin-journey",
+    "urn:ujg:healthpod:register-journey",
+    "urn:ujg:healthpod:setup-journey",
+    "urn:ujg:healthpod:keyprompt-journey",
+    "urn:ujg:healthpod:key-journey",
+    "urn:ujg:healthpod:profile-journey",
+    "urn:ujg:healthpod:password-journey",
+    "urn:ujg:healthpod:backup-journey",
+    "urn:ujg:healthpod:about-journey",
+    "urn:ujg:healthpod:logout-journey"
+   ]
+  },
+  {
+   "@id": "urn:ujg:healthpod:provider-site",
+   "@type": "Touchpoint",
+   "label": "Website of the pod provider",
+   "journeyRefs": [
+    "urn:ujg:healthpod:provider-journey"
+   ]
+  },
+  {
+   "@id": "urn:ujg:healthpod:analyser",
+   "@type": "Touchpoint",
+   "label": "Analyser pod and service (solid.dev.empwr.au)",
+   "journeyRefs": [
+    "urn:ujg:healthpod:analyse-journey"
+   ]
+  },
+  {
+   "@id": "urn:ujg:healthpod:app-open-entry",
+   "@type": "JourneyEntry",
+   "label": "Open HealthPod (web, Android, iOS, Linux, macOS, Windows)",
+   "stateRef": "urn:ujg:healthpod:app-starting"
+  },
+  {
+   "@id": "urn:ujg:healthpod:app-starting",
+   "@type": "State",
+   "label": "Spinner: a saved login is restored and the pod's HealthPod folders are checked"
+  },
+  {
+   "@id": "urn:ujg:healthpod:app-home-flow",
+   "@type": "CompositeState",
+   "label": "Home: overview, health plan, private details",
+   "subjourneyRefs": [
+    "urn:ujg:healthpod:home-journey"
+   ]
+  },
+  {
+   "@id": "urn:ujg:healthpod:app-appointments-flow",
+   "@type": "CompositeState",
+   "label": "Home, tab “Appointments”",
+   "subjourneyRefs": [
+    "urn:ujg:healthpod:appointments-journey"
+   ]
+  },
+  {
+   "@id": "urn:ujg:healthpod:app-activity-flow",
+   "@type": "CompositeState",
+   "label": "Home, tab “Activity”",
+   "subjourneyRefs": [
+    "urn:ujg:healthpod:activity-journey"
+   ]
+  },
+  {
+   "@id": "urn:ujg:healthpod:app-measures-flow",
+   "@type": "CompositeState",
+   "label": "Home, tab “Profile”: body measurements",
+   "subjourneyRefs": [
+    "urn:ujg:healthpod:measures-journey"
+   ]
+  },
+  {
+   "@id": "urn:ujg:healthpod:app-medical-flow",
+   "@type": "CompositeState",
+   "label": "Medical: heart, medications, vaccinations",
+   "subjourneyRefs": [
+    "urn:ujg:healthpod:medical-journey"
+   ]
+  },
+  {
+   "@id": "urn:ujg:healthpod:app-pathology-flow",
+   "@type": "CompositeState",
+   "label": "Medical, tab “Pathology”",
+   "subjourneyRefs": [
+    "urn:ujg:healthpod:pathology-journey"
+   ]
+  },
+  {
+   "@id": "urn:ujg:healthpod:app-files-flow",
+   "@type": "CompositeState",
+   "label": "Files",
+   "subjourneyRefs": [
+    "urn:ujg:healthpod:files-journey"
+   ]
+  },
+  {
+   "@id": "urn:ujg:healthpod:app-support-flow",
+   "@type": "CompositeState",
+   "label": "Support: health information",
+   "subjourneyRefs": [
+    "urn:ujg:healthpod:support-journey"
+   ]
+  },
+  {
+   "@id": "urn:ujg:healthpod:app-signin-flow",
+   "@type": "CompositeState",
+   "label": "Log in to a pod",
+   "subjourneyRefs": [
+    "urn:ujg:healthpod:signin-journey"
+   ]
+  },
+  {
+   "@id": "urn:ujg:healthpod:app-key-flow",
+   "@type": "CompositeState",
+   "label": "Security Key Management",
+   "subjourneyRefs": [
+    "urn:ujg:healthpod:key-journey"
+   ]
+  },
+  {
+   "@id": "urn:ujg:healthpod:app-profile-flow",
+   "@type": "CompositeState",
+   "label": "Profile and settings",
+   "subjourneyRefs": [
+    "urn:ujg:healthpod:profile-journey"
+   ]
+  },
+  {
+   "@id": "urn:ujg:healthpod:app-password-flow",
+   "@type": "CompositeState",
+   "label": "Change Pod Password",
+   "subjourneyRefs": [
+    "urn:ujg:healthpod:password-journey"
+   ]
+  },
+  {
+   "@id": "urn:ujg:healthpod:app-backup-flow",
+   "@type": "CompositeState",
+   "label": "Backup Pod",
+   "subjourneyRefs": [
+    "urn:ujg:healthpod:backup-journey"
+   ]
+  },
+  {
+   "@id": "urn:ujg:healthpod:app-about-flow",
+   "@type": "CompositeState",
+   "label": "About HealthPod",
+   "subjourneyRefs": [
+    "urn:ujg:healthpod:about-journey"
+   ]
+  },
+  {
+   "@id": "urn:ujg:healthpod:app-logout-flow",
+   "@type": "CompositeState",
+   "label": "Logout",
+   "subjourneyRefs": [
+    "urn:ujg:healthpod:logout-journey"
+   ]
+  },
+  {
+   "@id": "urn:ujg:healthpod:app-t1",
+   "@type": "Transition",
+   "label": "Never logged in here: straight into the app; or saved login still valid",
+   "from": "urn:ujg:healthpod:app-starting",
+   "to": "urn:ujg:healthpod:app-home-flow",
+   "tags": [
+    "primary"
+   ]
+  },
+  {
+   "@id": "urn:ujg:healthpod:app-t2",
+   "@type": "Transition",
+   "label": "A pod was used here before, but the login can't be restored or folders are missing",
+   "from": "urn:ujg:healthpod:app-starting",
+   "to": "urn:ujg:healthpod:app-signin-flow",
+   "tags": [
+    "error"
+   ]
+  },
+  {
+   "@id": "urn:ujg:healthpod:app-t3",
+   "@type": "Transition",
+   "label": "Profile picture → “Login”, or tap “Not Logged In”",
+   "from": "urn:ujg:healthpod:app-home-flow",
+   "to": "urn:ujg:healthpod:app-signin-flow"
+  },
+  {
+   "@id": "urn:ujg:healthpod:app-t4",
+   "@type": "Transition",
+   "label": "Logged in; or closed with ×: look around without a pod",
+   "from": "urn:ujg:healthpod:app-signin-flow",
+   "to": "urn:ujg:healthpod:app-home-flow",
+   "tags": [
+    "outcome"
+   ]
+  },
+  {
+   "@id": "urn:ujg:healthpod:app-t5",
+   "@type": "Transition",
+   "label": "“Appointments”",
+   "from": "urn:ujg:healthpod:app-home-flow",
+   "to": "urn:ujg:healthpod:app-appointments-flow"
+  },
+  {
+   "@id": "urn:ujg:healthpod:app-t6",
+   "@type": "Transition",
+   "label": "Another tab",
+   "from": "urn:ujg:healthpod:app-appointments-flow",
+   "to": "urn:ujg:healthpod:app-home-flow",
+   "tags": [
+    "back"
+   ]
+  },
+  {
+   "@id": "urn:ujg:healthpod:app-t7",
+   "@type": "Transition",
+   "label": "“Activity”",
+   "from": "urn:ujg:healthpod:app-home-flow",
+   "to": "urn:ujg:healthpod:app-activity-flow"
+  },
+  {
+   "@id": "urn:ujg:healthpod:app-t8",
+   "@type": "Transition",
+   "label": "Another tab",
+   "from": "urn:ujg:healthpod:app-activity-flow",
+   "to": "urn:ujg:healthpod:app-home-flow",
+   "tags": [
+    "back"
+   ]
+  },
+  {
+   "@id": "urn:ujg:healthpod:app-t9",
+   "@type": "Transition",
+   "label": "“Profile”",
+   "from": "urn:ujg:healthpod:app-home-flow",
+   "to": "urn:ujg:healthpod:app-measures-flow"
+  },
+  {
+   "@id": "urn:ujg:healthpod:app-t10",
+   "@type": "Transition",
+   "label": "Another tab",
+   "from": "urn:ujg:healthpod:app-measures-flow",
+   "to": "urn:ujg:healthpod:app-home-flow",
+   "tags": [
+    "back"
+   ]
+  },
+  {
+   "@id": "urn:ujg:healthpod:app-t11",
+   "@type": "Transition",
+   "label": "“Medical”",
+   "from": "urn:ujg:healthpod:app-home-flow",
+   "to": "urn:ujg:healthpod:app-medical-flow",
+   "tags": [
+    "primary"
+   ]
+  },
+  {
+   "@id": "urn:ujg:healthpod:app-t12",
+   "@type": "Transition",
+   "label": "“Home”",
+   "from": "urn:ujg:healthpod:app-medical-flow",
+   "to": "urn:ujg:healthpod:app-home-flow",
+   "tags": [
+    "back"
+   ]
+  },
+  {
+   "@id": "urn:ujg:healthpod:app-t13",
+   "@type": "Transition",
+   "label": "“Medical” → “Pathology”",
+   "from": "urn:ujg:healthpod:app-home-flow",
+   "to": "urn:ujg:healthpod:app-pathology-flow"
+  },
+  {
+   "@id": "urn:ujg:healthpod:app-t14",
+   "@type": "Transition",
+   "label": "“Home”",
+   "from": "urn:ujg:healthpod:app-pathology-flow",
+   "to": "urn:ujg:healthpod:app-home-flow",
+   "tags": [
+    "back"
+   ]
+  },
+  {
+   "@id": "urn:ujg:healthpod:app-t15",
+   "@type": "Transition",
+   "label": "“Files”",
+   "from": "urn:ujg:healthpod:app-home-flow",
+   "to": "urn:ujg:healthpod:app-files-flow"
+  },
+  {
+   "@id": "urn:ujg:healthpod:app-t16",
+   "@type": "Transition",
+   "label": "“Home”",
+   "from": "urn:ujg:healthpod:app-files-flow",
+   "to": "urn:ujg:healthpod:app-home-flow",
+   "tags": [
+    "back"
+   ]
+  },
+  {
+   "@id": "urn:ujg:healthpod:app-t17",
+   "@type": "Transition",
+   "label": "“Support”",
+   "from": "urn:ujg:healthpod:app-home-flow",
+   "to": "urn:ujg:healthpod:app-support-flow"
+  },
+  {
+   "@id": "urn:ujg:healthpod:app-t18",
+   "@type": "Transition",
+   "label": "“Home”",
+   "from": "urn:ujg:healthpod:app-support-flow",
+   "to": "urn:ujg:healthpod:app-home-flow",
+   "tags": [
+    "back"
+   ]
+  },
+  {
+   "@id": "urn:ujg:healthpod:app-t19",
+   "@type": "Transition",
+   "label": "Tap “Security Key Cached for Session” or “Security Key Not Cached” in the status bar",
+   "from": "urn:ujg:healthpod:app-home-flow",
+   "to": "urn:ujg:healthpod:app-key-flow"
+  },
+  {
+   "@id": "urn:ujg:healthpod:app-t20",
+   "@type": "Transition",
+   "label": "Dialog closed",
+   "from": "urn:ujg:healthpod:app-key-flow",
+   "to": "urn:ujg:healthpod:app-home-flow",
+   "tags": [
+    "back"
+   ]
+  },
+  {
+   "@id": "urn:ujg:healthpod:app-t21",
+   "@type": "Transition",
+   "label": "“Log In” in “Login Required”",
+   "from": "urn:ujg:healthpod:app-key-flow",
+   "to": "urn:ujg:healthpod:app-signin-flow"
+  },
+  {
+   "@id": "urn:ujg:healthpod:app-t22",
+   "@type": "Transition",
+   "label": "Profile picture → “Profile”",
+   "from": "urn:ujg:healthpod:app-home-flow",
+   "to": "urn:ujg:healthpod:app-profile-flow"
+  },
+  {
+   "@id": "urn:ujg:healthpod:app-t23",
+   "@type": "Transition",
+   "label": "Dialog closed",
+   "from": "urn:ujg:healthpod:app-profile-flow",
+   "to": "urn:ujg:healthpod:app-home-flow",
+   "tags": [
+    "back"
+   ]
+  },
+  {
+   "@id": "urn:ujg:healthpod:app-t24",
+   "@type": "Transition",
+   "label": "Profile picture → “Change Pod Password”",
+   "from": "urn:ujg:healthpod:app-home-flow",
+   "to": "urn:ujg:healthpod:app-password-flow"
+  },
+  {
+   "@id": "urn:ujg:healthpod:app-t25",
+   "@type": "Transition",
+   "label": "Dialog closed",
+   "from": "urn:ujg:healthpod:app-password-flow",
+   "to": "urn:ujg:healthpod:app-home-flow",
+   "tags": [
+    "back"
+   ]
+  },
+  {
+   "@id": "urn:ujg:healthpod:app-t26",
+   "@type": "Transition",
+   "label": "Profile picture → “Backup Pod”",
+   "from": "urn:ujg:healthpod:app-home-flow",
+   "to": "urn:ujg:healthpod:app-backup-flow"
+  },
+  {
+   "@id": "urn:ujg:healthpod:app-t27",
+   "@type": "Transition",
+   "label": "Dialog closed",
+   "from": "urn:ujg:healthpod:app-backup-flow",
+   "to": "urn:ujg:healthpod:app-home-flow",
+   "tags": [
+    "back"
+   ]
+  },
+  {
+   "@id": "urn:ujg:healthpod:app-t28",
+   "@type": "Transition",
+   "label": "Tap ⓘ in the app bar",
+   "from": "urn:ujg:healthpod:app-home-flow",
+   "to": "urn:ujg:healthpod:app-about-flow"
+  },
+  {
+   "@id": "urn:ujg:healthpod:app-t29",
+   "@type": "Transition",
+   "label": "Closed",
+   "from": "urn:ujg:healthpod:app-about-flow",
+   "to": "urn:ujg:healthpod:app-home-flow",
+   "tags": [
+    "back"
+   ]
+  },
+  {
+   "@id": "urn:ujg:healthpod:app-t30",
+   "@type": "Transition",
+   "label": "Profile picture → “Logout”, or tap “Logged In”",
+   "from": "urn:ujg:healthpod:app-home-flow",
+   "to": "urn:ujg:healthpod:app-logout-flow"
+  },
+  {
+   "@id": "urn:ujg:healthpod:app-t31",
+   "@type": "Transition",
+   "label": "Logged out: login page",
+   "from": "urn:ujg:healthpod:app-logout-flow",
+   "to": "urn:ujg:healthpod:app-signin-flow"
+  },
+  {
+   "@id": "urn:ujg:healthpod:app-t32",
+   "@type": "Transition",
+   "label": "Still logged in",
+   "from": "urn:ujg:healthpod:app-logout-flow",
+   "to": "urn:ujg:healthpod:app-home-flow",
+   "tags": [
+    "cancel"
+   ]
+  },
+  {
+   "@id": "urn:ujg:healthpod:app-journey",
+   "@type": "Journey",
+   "label": "HealthPod (start and main screen)",
+   "defaultEntryRef": "urn:ujg:healthpod:app-open-entry",
+   "entryRefs": [
+    "urn:ujg:healthpod:app-open-entry"
+   ],
+   "stateRefs": [
+    "urn:ujg:healthpod:app-starting",
+    "urn:ujg:healthpod:app-home-flow",
+    "urn:ujg:healthpod:app-appointments-flow",
+    "urn:ujg:healthpod:app-activity-flow",
+    "urn:ujg:healthpod:app-measures-flow",
+    "urn:ujg:healthpod:app-medical-flow",
+    "urn:ujg:healthpod:app-pathology-flow",
+    "urn:ujg:healthpod:app-files-flow",
+    "urn:ujg:healthpod:app-support-flow",
+    "urn:ujg:healthpod:app-signin-flow",
+    "urn:ujg:healthpod:app-key-flow",
+    "urn:ujg:healthpod:app-profile-flow",
+    "urn:ujg:healthpod:app-password-flow",
+    "urn:ujg:healthpod:app-backup-flow",
+    "urn:ujg:healthpod:app-about-flow",
+    "urn:ujg:healthpod:app-logout-flow"
+   ],
+   "transitionRefs": [
+    "urn:ujg:healthpod:app-t1",
+    "urn:ujg:healthpod:app-t2",
+    "urn:ujg:healthpod:app-t3",
+    "urn:ujg:healthpod:app-t4",
+    "urn:ujg:healthpod:app-t5",
+    "urn:ujg:healthpod:app-t6",
+    "urn:ujg:healthpod:app-t7",
+    "urn:ujg:healthpod:app-t8",
+    "urn:ujg:healthpod:app-t9",
+    "urn:ujg:healthpod:app-t10",
+    "urn:ujg:healthpod:app-t11",
+    "urn:ujg:healthpod:app-t12",
+    "urn:ujg:healthpod:app-t13",
+    "urn:ujg:healthpod:app-t14",
+    "urn:ujg:healthpod:app-t15",
+    "urn:ujg:healthpod:app-t16",
+    "urn:ujg:healthpod:app-t17",
+    "urn:ujg:healthpod:app-t18",
+    "urn:ujg:healthpod:app-t19",
+    "urn:ujg:healthpod:app-t20",
+    "urn:ujg:healthpod:app-t21",
+    "urn:ujg:healthpod:app-t22",
+    "urn:ujg:healthpod:app-t23",
+    "urn:ujg:healthpod:app-t24",
+    "urn:ujg:healthpod:app-t25",
+    "urn:ujg:healthpod:app-t26",
+    "urn:ujg:healthpod:app-t27",
+    "urn:ujg:healthpod:app-t28",
+    "urn:ujg:healthpod:app-t29",
+    "urn:ujg:healthpod:app-t30",
+    "urn:ujg:healthpod:app-t31",
+    "urn:ujg:healthpod:app-t32"
+   ]
+  },
+  {
+   "@id": "urn:ujg:healthpod:home-open-entry",
+   "@type": "JourneyEntry",
+   "label": "“Home”, tab “Overview”",
+   "stateRef": "urn:ujg:healthpod:home-overview"
+  },
+  {
+   "@id": "urn:ujg:healthpod:home-signedout",
+   "@type": "State",
+   "label": "Not logged in: the same cards, empty"
+  },
+  {
+   "@id": "urn:ujg:healthpod:home-overview",
+   "@type": "State",
+   "label": "“Your Personal Health Data Management System”: cards “Medical Appointments”, “Private Details” and “My Health Management Plan”"
+  },
+  {
+   "@id": "urn:ujg:healthpod:home-manage",
+   "@type": "State",
+   "label": "“Manage Appointments”: “Add Appointment”, “Import” and “Export” (both “coming soon”)"
+  },
+  {
+   "@id": "urn:ujg:healthpod:home-plan",
+   "@type": "State",
+   "label": "“Edit Health Management Plan”: list of items, “Add Item”, order and delete"
+  },
+  {
+   "@id": "urn:ujg:healthpod:home-plansaved",
+   "@type": "State",
+   "label": "“Health plan saved successfully”; the card shows the items"
+  },
+  {
+   "@id": "urn:ujg:healthpod:home-details",
+   "@type": "State",
+   "label": "“Edit Private Details”: name, address, phone, emergency contact and number, email, date of birth, gender"
+  },
+  {
+   "@id": "urn:ujg:healthpod:home-noname",
+   "@type": "State",
+   "label": "“Name is required” (also checked: email and phone numbers)"
+  },
+  {
+   "@id": "urn:ujg:healthpod:home-filled",
+   "@type": "State",
+   "label": "“Private Details” with name and address"
+  },
+  {
+   "@id": "urn:ujg:healthpod:home-left-exit",
+   "@type": "JourneyExit",
+   "label": "Another tab or page"
+  },
+  {
+   "@id": "urn:ujg:healthpod:home-t1",
+   "@type": "Transition",
+   "label": "No login",
+   "from": "urn:ujg:healthpod:home-overview",
+   "to": "urn:ujg:healthpod:home-signedout"
+  },
+  {
+   "@id": "urn:ujg:healthpod:home-t2",
+   "@type": "Transition",
+   "label": "Log in, or look at another page",
+   "from": "urn:ujg:healthpod:home-signedout",
+   "to": "urn:ujg:healthpod:home-left-exit"
+  },
+  {
+   "@id": "urn:ujg:healthpod:home-t3",
+   "@type": "Transition",
+   "label": "Pencil in “My Health Management Plan”",
+   "from": "urn:ujg:healthpod:home-overview",
+   "to": "urn:ujg:healthpod:home-plan",
+   "tags": [
+    "primary"
+   ]
+  },
+  {
+   "@id": "urn:ujg:healthpod:home-t4",
+   "@type": "Transition",
+   "label": "“Save”",
+   "from": "urn:ujg:healthpod:home-plan",
+   "to": "urn:ujg:healthpod:home-plansaved",
+   "tags": [
+    "primary",
+    "outcome",
+    "pod-write"
+   ]
+  },
+  {
+   "@id": "urn:ujg:healthpod:home-t5",
+   "@type": "Transition",
+   "label": "“Cancel”",
+   "from": "urn:ujg:healthpod:home-plan",
+   "to": "urn:ujg:healthpod:home-overview",
+   "tags": [
+    "cancel"
+   ]
+  },
+  {
+   "@id": "urn:ujg:healthpod:home-t6",
+   "@type": "Transition",
+   "label": "Message disappears",
+   "from": "urn:ujg:healthpod:home-plansaved",
+   "to": "urn:ujg:healthpod:home-overview",
+   "tags": [
+    "back"
+   ]
+  },
+  {
+   "@id": "urn:ujg:healthpod:home-t7",
+   "@type": "Transition",
+   "label": "Pencil in “Private Details”",
+   "from": "urn:ujg:healthpod:home-overview",
+   "to": "urn:ujg:healthpod:home-details"
+  },
+  {
+   "@id": "urn:ujg:healthpod:home-t8",
+   "@type": "Transition",
+   "label": "“Save”: encrypted into healthpod/data/profile/",
+   "from": "urn:ujg:healthpod:home-details",
+   "to": "urn:ujg:healthpod:home-filled",
+   "tags": [
+    "outcome",
+    "pod-write"
+   ]
+  },
+  {
+   "@id": "urn:ujg:healthpod:home-t9",
+   "@type": "Transition",
+   "label": "“Save” without a name",
+   "from": "urn:ujg:healthpod:home-details",
+   "to": "urn:ujg:healthpod:home-noname",
+   "tags": [
+    "error"
+   ]
+  },
+  {
+   "@id": "urn:ujg:healthpod:home-t10",
+   "@type": "Transition",
+   "label": "Fill in the name",
+   "from": "urn:ujg:healthpod:home-noname",
+   "to": "urn:ujg:healthpod:home-details",
+   "tags": [
+    "back"
+   ]
+  },
+  {
+   "@id": "urn:ujg:healthpod:home-t11",
+   "@type": "Transition",
+   "label": "“Cancel”",
+   "from": "urn:ujg:healthpod:home-details",
+   "to": "urn:ujg:healthpod:home-overview",
+   "tags": [
+    "cancel"
+   ]
+  },
+  {
+   "@id": "urn:ujg:healthpod:home-t12",
+   "@type": "Transition",
+   "label": "Go on",
+   "from": "urn:ujg:healthpod:home-filled",
+   "to": "urn:ujg:healthpod:home-left-exit"
+  },
+  {
+   "@id": "urn:ujg:healthpod:home-t13",
+   "@type": "Transition",
+   "label": "Pencil in “Medical Appointments”",
+   "from": "urn:ujg:healthpod:home-overview",
+   "to": "urn:ujg:healthpod:home-manage"
+  },
+  {
+   "@id": "urn:ujg:healthpod:home-t14",
+   "@type": "Transition",
+   "label": "“Save” or “Cancel”",
+   "from": "urn:ujg:healthpod:home-manage",
+   "to": "urn:ujg:healthpod:home-overview",
+   "tags": [
+    "back"
+   ]
+  },
+  {
+   "@id": "urn:ujg:healthpod:home-t15",
+   "@type": "Transition",
+   "label": "Another tab or page",
+   "from": "urn:ujg:healthpod:home-overview",
+   "to": "urn:ujg:healthpod:home-left-exit",
+   "tags": [
+    "back"
+   ]
+  },
+  {
+   "@id": "urn:ujg:healthpod:home-journey",
+   "@type": "Journey",
+   "label": "Home: overview, health plan, private details",
+   "defaultEntryRef": "urn:ujg:healthpod:home-open-entry",
+   "entryRefs": [
+    "urn:ujg:healthpod:home-open-entry"
+   ],
+   "stateRefs": [
+    "urn:ujg:healthpod:home-signedout",
+    "urn:ujg:healthpod:home-overview",
+    "urn:ujg:healthpod:home-manage",
+    "urn:ujg:healthpod:home-plan",
+    "urn:ujg:healthpod:home-plansaved",
+    "urn:ujg:healthpod:home-details",
+    "urn:ujg:healthpod:home-noname",
+    "urn:ujg:healthpod:home-filled"
+   ],
+   "transitionRefs": [
+    "urn:ujg:healthpod:home-t1",
+    "urn:ujg:healthpod:home-t2",
+    "urn:ujg:healthpod:home-t3",
+    "urn:ujg:healthpod:home-t4",
+    "urn:ujg:healthpod:home-t5",
+    "urn:ujg:healthpod:home-t6",
+    "urn:ujg:healthpod:home-t7",
+    "urn:ujg:healthpod:home-t8",
+    "urn:ujg:healthpod:home-t9",
+    "urn:ujg:healthpod:home-t10",
+    "urn:ujg:healthpod:home-t11",
+    "urn:ujg:healthpod:home-t12",
+    "urn:ujg:healthpod:home-t13",
+    "urn:ujg:healthpod:home-t14",
+    "urn:ujg:healthpod:home-t15"
+   ],
+   "exitRefs": [
+    "urn:ujg:healthpod:home-left-exit"
+   ]
+  },
+  {
+   "@id": "urn:ujg:healthpod:record-add-entry",
+   "@type": "JourneyEntry",
+   "label": "“Add” in a tab",
+   "stateRef": "urn:ujg:healthpod:record-form"
+  },
+  {
+   "@id": "urn:ujg:healthpod:record-form",
+   "@type": "State",
+   "label": "Questions for this kind of record; for “Heart”: systolic, diastolic, heart rate, notes. “Submit” and ×"
+  },
+  {
+   "@id": "urn:ujg:healthpod:record-empty",
+   "@type": "State",
+   "label": "“Please enter a value” at each required question"
+  },
+  {
+   "@id": "urn:ujg:healthpod:record-saved",
+   "@type": "State",
+   "label": "“Reading saved to your Pod.” (or “Medication”, “Appointment”, “Activity”, “Health profile” …); the form empties for the next record"
+  },
+  {
+   "@id": "urn:ujg:healthpod:record-nologin",
+   "@type": "State",
+   "label": "Web, not logged in: “Save Failed”: “… Log in to your Pod to save data on the web.”"
+  },
+  {
+   "@id": "urn:ujg:healthpod:record-back-exit",
+   "@type": "JourneyExit",
+   "label": "Back in the tab, which is loaded again"
+  },
+  {
+   "@id": "urn:ujg:healthpod:record-t1",
+   "@type": "Transition",
+   "label": "“Submit” with required answers missing",
+   "from": "urn:ujg:healthpod:record-form",
+   "to": "urn:ujg:healthpod:record-empty",
+   "tags": [
+    "error"
+   ]
+  },
+  {
+   "@id": "urn:ujg:healthpod:record-t2",
+   "@type": "Transition",
+   "label": "Fill them in",
+   "from": "urn:ujg:healthpod:record-empty",
+   "to": "urn:ujg:healthpod:record-form",
+   "tags": [
+    "back"
+   ]
+  },
+  {
+   "@id": "urn:ujg:healthpod:record-t3",
+   "@type": "Transition",
+   "label": "“Submit”: one encrypted file per record in healthpod/data/",
+   "from": "urn:ujg:healthpod:record-form",
+   "to": "urn:ujg:healthpod:record-saved",
+   "tags": [
+    "primary",
+    "outcome",
+    "pod-write"
+   ]
+  },
+  {
+   "@id": "urn:ujg:healthpod:record-t4",
+   "@type": "Transition",
+   "label": "“Submit” in the browser without a login",
+   "from": "urn:ujg:healthpod:record-form",
+   "to": "urn:ujg:healthpod:record-nologin",
+   "tags": [
+    "error"
+   ]
+  },
+  {
+   "@id": "urn:ujg:healthpod:record-t5",
+   "@type": "Transition",
+   "label": "“OK”; the form is emptied 5 seconds after “Submit”, although nothing was saved",
+   "from": "urn:ujg:healthpod:record-nologin",
+   "to": "urn:ujg:healthpod:record-form",
+   "tags": [
+    "back"
+   ]
+  },
+  {
+   "@id": "urn:ujg:healthpod:record-t6",
+   "@type": "Transition",
+   "label": "Installed app without a login: “Reading saved on this device. It moves to your Pod when you next log in.”",
+   "from": "urn:ujg:healthpod:record-form",
+   "to": "urn:ujg:healthpod:record-saved",
+   "tags": [
+    "outcome"
+   ]
+  },
+  {
+   "@id": "urn:ujg:healthpod:record-t7",
+   "@type": "Transition",
+   "label": "Next record",
+   "from": "urn:ujg:healthpod:record-saved",
+   "to": "urn:ujg:healthpod:record-form"
+  },
+  {
+   "@id": "urn:ujg:healthpod:record-t8",
+   "@type": "Transition",
+   "label": "×",
+   "from": "urn:ujg:healthpod:record-saved",
+   "to": "urn:ujg:healthpod:record-back-exit",
+   "tags": [
+    "back"
+   ]
+  },
+  {
+   "@id": "urn:ujg:healthpod:record-t9",
+   "@type": "Transition",
+   "label": "×: without a question, answers are dropped",
+   "from": "urn:ujg:healthpod:record-form",
+   "to": "urn:ujg:healthpod:record-back-exit",
+   "tags": [
+    "cancel"
+   ]
+  },
+  {
+   "@id": "urn:ujg:healthpod:record-journey",
+   "@type": "Journey",
+   "label": "Add a record",
+   "defaultEntryRef": "urn:ujg:healthpod:record-add-entry",
+   "entryRefs": [
+    "urn:ujg:healthpod:record-add-entry"
+   ],
+   "stateRefs": [
+    "urn:ujg:healthpod:record-form",
+    "urn:ujg:healthpod:record-empty",
+    "urn:ujg:healthpod:record-saved",
+    "urn:ujg:healthpod:record-nologin"
+   ],
+   "transitionRefs": [
+    "urn:ujg:healthpod:record-t1",
+    "urn:ujg:healthpod:record-t2",
+    "urn:ujg:healthpod:record-t3",
+    "urn:ujg:healthpod:record-t4",
+    "urn:ujg:healthpod:record-t5",
+    "urn:ujg:healthpod:record-t6",
+    "urn:ujg:healthpod:record-t7",
+    "urn:ujg:healthpod:record-t8",
+    "urn:ujg:healthpod:record-t9"
+   ],
+   "exitRefs": [
+    "urn:ujg:healthpod:record-back-exit"
+   ]
+  },
+  {
+   "@id": "urn:ujg:healthpod:data-open-entry",
+   "@type": "JourneyEntry",
+   "label": "“Data” in a tab",
+   "stateRef": "urn:ujg:healthpod:data-table"
+  },
+  {
+   "@id": "urn:ujg:healthpod:data-table",
+   "@type": "State",
+   "label": "All records of this kind with number, pencil and bin; “Add New …”"
+  },
+  {
+   "@id": "urn:ujg:healthpod:data-edit",
+   "@type": "State",
+   "label": "The row can be changed: save or ×"
+  },
+  {
+   "@id": "urn:ujg:healthpod:data-lost",
+   "@type": "State",
+   "label": "“Error saving reading: …”: the pod refused the changed record. The old one was deleted first, so it is gone"
+  },
+  {
+   "@id": "urn:ujg:healthpod:data-confirm",
+   "@type": "State",
+   "label": "“Delete blood pressure reading”: “Remove this blood pressure reading from your pod? It cannot be recovered.”"
+  },
+  {
+   "@id": "urn:ujg:healthpod:data-deleted",
+   "@type": "State",
+   "label": "“Blood pressure reading deleted successfully.”"
+  },
+  {
+   "@id": "urn:ujg:healthpod:data-back-exit",
+   "@type": "JourneyExit",
+   "label": "Back in the tab, which is loaded again"
+  },
+  {
+   "@id": "urn:ujg:healthpod:data-t1",
+   "@type": "Transition",
+   "label": "Pencil, or “Add New …”",
+   "from": "urn:ujg:healthpod:data-table",
+   "to": "urn:ujg:healthpod:data-edit",
+   "tags": [
+    "primary"
+   ]
+  },
+  {
+   "@id": "urn:ujg:healthpod:data-t2",
+   "@type": "Transition",
+   "label": "Save: old file deleted, new one written",
+   "from": "urn:ujg:healthpod:data-edit",
+   "to": "urn:ujg:healthpod:data-table",
+   "tags": [
+    "primary",
+    "outcome",
+    "pod-write"
+   ]
+  },
+  {
+   "@id": "urn:ujg:healthpod:data-t3",
+   "@type": "Transition",
+   "label": "×",
+   "from": "urn:ujg:healthpod:data-edit",
+   "to": "urn:ujg:healthpod:data-table",
+   "tags": [
+    "cancel"
+   ]
+  },
+  {
+   "@id": "urn:ujg:healthpod:data-t4",
+   "@type": "Transition",
+   "label": "Save fails",
+   "from": "urn:ujg:healthpod:data-edit",
+   "to": "urn:ujg:healthpod:data-lost",
+   "tags": [
+    "error"
+   ]
+  },
+  {
+   "@id": "urn:ujg:healthpod:data-t5",
+   "@type": "Transition",
+   "label": "Enter the record again",
+   "from": "urn:ujg:healthpod:data-lost",
+   "to": "urn:ujg:healthpod:data-table",
+   "tags": [
+    "back"
+   ]
+  },
+  {
+   "@id": "urn:ujg:healthpod:data-t6",
+   "@type": "Transition",
+   "label": "Bin",
+   "from": "urn:ujg:healthpod:data-table",
+   "to": "urn:ujg:healthpod:data-confirm"
+  },
+  {
+   "@id": "urn:ujg:healthpod:data-t7",
+   "@type": "Transition",
+   "label": "“Delete”",
+   "from": "urn:ujg:healthpod:data-confirm",
+   "to": "urn:ujg:healthpod:data-deleted",
+   "tags": [
+    "delete",
+    "pod-write"
+   ]
+  },
+  {
+   "@id": "urn:ujg:healthpod:data-t8",
+   "@type": "Transition",
+   "label": "“Cancel”",
+   "from": "urn:ujg:healthpod:data-confirm",
+   "to": "urn:ujg:healthpod:data-table",
+   "tags": [
+    "cancel"
+   ]
+  },
+  {
+   "@id": "urn:ujg:healthpod:data-t9",
+   "@type": "Transition",
+   "label": "Message disappears",
+   "from": "urn:ujg:healthpod:data-deleted",
+   "to": "urn:ujg:healthpod:data-table",
+   "tags": [
+    "back"
+   ]
+  },
+  {
+   "@id": "urn:ujg:healthpod:data-t10",
+   "@type": "Transition",
+   "label": "×",
+   "from": "urn:ujg:healthpod:data-table",
+   "to": "urn:ujg:healthpod:data-back-exit",
+   "tags": [
+    "back"
+   ]
+  },
+  {
+   "@id": "urn:ujg:healthpod:data-journey",
+   "@type": "Journey",
+   "label": "Table of saved records",
+   "defaultEntryRef": "urn:ujg:healthpod:data-open-entry",
+   "entryRefs": [
+    "urn:ujg:healthpod:data-open-entry"
+   ],
+   "stateRefs": [
+    "urn:ujg:healthpod:data-table",
+    "urn:ujg:healthpod:data-edit",
+    "urn:ujg:healthpod:data-lost",
+    "urn:ujg:healthpod:data-confirm",
+    "urn:ujg:healthpod:data-deleted"
+   ],
+   "transitionRefs": [
+    "urn:ujg:healthpod:data-t1",
+    "urn:ujg:healthpod:data-t2",
+    "urn:ujg:healthpod:data-t3",
+    "urn:ujg:healthpod:data-t4",
+    "urn:ujg:healthpod:data-t5",
+    "urn:ujg:healthpod:data-t6",
+    "urn:ujg:healthpod:data-t7",
+    "urn:ujg:healthpod:data-t8",
+    "urn:ujg:healthpod:data-t9",
+    "urn:ujg:healthpod:data-t10"
+   ],
+   "exitRefs": [
+    "urn:ujg:healthpod:data-back-exit"
+   ]
+  },
+  {
+   "@id": "urn:ujg:healthpod:medical-open-entry",
+   "@type": "JourneyEntry",
+   "label": "“Medical”",
+   "stateRef": "urn:ujg:healthpod:medical-heart"
+  },
+  {
+   "@id": "urn:ujg:healthpod:medical-none",
+   "@type": "State",
+   "label": "“Heart” without readings: “No data available”"
+  },
+  {
+   "@id": "urn:ujg:healthpod:medical-heart",
+   "@type": "State",
+   "label": "“Heart”: “Blood Pressure Trends” and “Heart Rate” as charts with average, minimum and maximum; buttons for what is shown, “Analyse” and a link to more information"
+  },
+  {
+   "@id": "urn:ujg:healthpod:medical-medexample",
+   "@type": "State",
+   "label": "“Medications” without own entries: four examples (“Example: Lisinopril” …)"
+  },
+  {
+   "@id": "urn:ujg:healthpod:medical-medications",
+   "@type": "State",
+   "label": "“Medications”: timeline of one's own medications"
+  },
+  {
+   "@id": "urn:ujg:healthpod:medical-vacexample",
+   "@type": "State",
+   "label": "“Vaccinations” without own entries: examples (“Example: COVID-19 Booster” …)"
+  },
+  {
+   "@id": "urn:ujg:healthpod:medical-vaccinations",
+   "@type": "State",
+   "label": "“Vaccinations”: “Vaccination History”"
+  },
+  {
+   "@id": "urn:ujg:healthpod:medical-add-flow",
+   "@type": "CompositeState",
+   "label": "Add a record",
+   "subjourneyRefs": [
+    "urn:ujg:healthpod:record-journey"
+   ]
+  },
+  {
+   "@id": "urn:ujg:healthpod:medical-data-flow",
+   "@type": "CompositeState",
+   "label": "Table of saved records",
+   "subjourneyRefs": [
+    "urn:ujg:healthpod:data-journey"
+   ]
+  },
+  {
+   "@id": "urn:ujg:healthpod:medical-analyse-flow",
+   "@type": "CompositeState",
+   "label": "Have the blood pressure analysed",
+   "subjourneyRefs": [
+    "urn:ujg:healthpod:analyse-journey"
+   ]
+  },
+  {
+   "@id": "urn:ujg:healthpod:medical-left-exit",
+   "@type": "JourneyExit",
+   "label": "Another page"
+  },
+  {
+   "@id": "urn:ujg:healthpod:medical-t1",
+   "@type": "Transition",
+   "label": "No readings yet, or not logged in",
+   "from": "urn:ujg:healthpod:medical-heart",
+   "to": "urn:ujg:healthpod:medical-none"
+  },
+  {
+   "@id": "urn:ujg:healthpod:medical-t2",
+   "@type": "Transition",
+   "label": "“Add”",
+   "from": "urn:ujg:healthpod:medical-none",
+   "to": "urn:ujg:healthpod:medical-add-flow",
+   "tags": [
+    "primary"
+   ]
+  },
+  {
+   "@id": "urn:ujg:healthpod:medical-t3",
+   "@type": "Transition",
+   "label": "“Add”",
+   "from": "urn:ujg:healthpod:medical-heart",
+   "to": "urn:ujg:healthpod:medical-add-flow",
+   "tags": [
+    "primary"
+   ]
+  },
+  {
+   "@id": "urn:ujg:healthpod:medical-t4",
+   "@type": "Transition",
+   "label": "Closed, on “Heart”",
+   "from": "urn:ujg:healthpod:medical-add-flow",
+   "to": "urn:ujg:healthpod:medical-heart",
+   "tags": [
+    "outcome"
+   ]
+  },
+  {
+   "@id": "urn:ujg:healthpod:medical-t5",
+   "@type": "Transition",
+   "label": "“Data”",
+   "from": "urn:ujg:healthpod:medical-heart",
+   "to": "urn:ujg:healthpod:medical-data-flow"
+  },
+  {
+   "@id": "urn:ujg:healthpod:medical-t6",
+   "@type": "Transition",
+   "label": "Closed",
+   "from": "urn:ujg:healthpod:medical-data-flow",
+   "to": "urn:ujg:healthpod:medical-heart",
+   "tags": [
+    "back"
+   ]
+  },
+  {
+   "@id": "urn:ujg:healthpod:medical-t7",
+   "@type": "Transition",
+   "label": "“Analyse” (chart button)",
+   "from": "urn:ujg:healthpod:medical-heart",
+   "to": "urn:ujg:healthpod:medical-analyse-flow"
+  },
+  {
+   "@id": "urn:ujg:healthpod:medical-t8",
+   "@type": "Transition",
+   "label": "Finished or cancelled",
+   "from": "urn:ujg:healthpod:medical-analyse-flow",
+   "to": "urn:ujg:healthpod:medical-heart",
+   "tags": [
+    "back"
+   ]
+  },
+  {
+   "@id": "urn:ujg:healthpod:medical-t9",
+   "@type": "Transition",
+   "label": "“Medications”, nothing entered yet",
+   "from": "urn:ujg:healthpod:medical-heart",
+   "to": "urn:ujg:healthpod:medical-medexample"
+  },
+  {
+   "@id": "urn:ujg:healthpod:medical-t10",
+   "@type": "Transition",
+   "label": "“Add”",
+   "from": "urn:ujg:healthpod:medical-medexample",
+   "to": "urn:ujg:healthpod:medical-add-flow"
+  },
+  {
+   "@id": "urn:ujg:healthpod:medical-t11",
+   "@type": "Transition",
+   "label": "Closed, on “Medications”: the examples are gone",
+   "from": "urn:ujg:healthpod:medical-add-flow",
+   "to": "urn:ujg:healthpod:medical-medications",
+   "tags": [
+    "outcome"
+   ]
+  },
+  {
+   "@id": "urn:ujg:healthpod:medical-t12",
+   "@type": "Transition",
+   "label": "“Medications”",
+   "from": "urn:ujg:healthpod:medical-heart",
+   "to": "urn:ujg:healthpod:medical-medications"
+  },
+  {
+   "@id": "urn:ujg:healthpod:medical-t13",
+   "@type": "Transition",
+   "label": "“Data”",
+   "from": "urn:ujg:healthpod:medical-medications",
+   "to": "urn:ujg:healthpod:medical-data-flow"
+  },
+  {
+   "@id": "urn:ujg:healthpod:medical-t14",
+   "@type": "Transition",
+   "label": "“Vaccinations”, nothing entered yet",
+   "from": "urn:ujg:healthpod:medical-medications",
+   "to": "urn:ujg:healthpod:medical-vacexample"
+  },
+  {
+   "@id": "urn:ujg:healthpod:medical-t15",
+   "@type": "Transition",
+   "label": "“Add”",
+   "from": "urn:ujg:healthpod:medical-vacexample",
+   "to": "urn:ujg:healthpod:medical-add-flow"
+  },
+  {
+   "@id": "urn:ujg:healthpod:medical-t16",
+   "@type": "Transition",
+   "label": "Closed, on “Vaccinations”",
+   "from": "urn:ujg:healthpod:medical-add-flow",
+   "to": "urn:ujg:healthpod:medical-vaccinations",
+   "tags": [
+    "outcome"
+   ]
+  },
+  {
+   "@id": "urn:ujg:healthpod:medical-t17",
+   "@type": "Transition",
+   "label": "“Data”",
+   "from": "urn:ujg:healthpod:medical-vaccinations",
+   "to": "urn:ujg:healthpod:medical-data-flow"
+  },
+  {
+   "@id": "urn:ujg:healthpod:medical-t18",
+   "@type": "Transition",
+   "label": "“Heart”",
+   "from": "urn:ujg:healthpod:medical-vaccinations",
+   "to": "urn:ujg:healthpod:medical-heart",
+   "tags": [
+    "back"
+   ]
+  },
+  {
+   "@id": "urn:ujg:healthpod:medical-t19",
+   "@type": "Transition",
+   "label": "“Pathology” or another page",
+   "from": "urn:ujg:healthpod:medical-heart",
+   "to": "urn:ujg:healthpod:medical-left-exit",
+   "tags": [
+    "back"
+   ]
+  },
+  {
+   "@id": "urn:ujg:healthpod:medical-journey",
+   "@type": "Journey",
+   "label": "Medical: heart, medications, vaccinations",
+   "defaultEntryRef": "urn:ujg:healthpod:medical-open-entry",
+   "entryRefs": [
+    "urn:ujg:healthpod:medical-open-entry"
+   ],
+   "stateRefs": [
+    "urn:ujg:healthpod:medical-none",
+    "urn:ujg:healthpod:medical-heart",
+    "urn:ujg:healthpod:medical-medexample",
+    "urn:ujg:healthpod:medical-medications",
+    "urn:ujg:healthpod:medical-vacexample",
+    "urn:ujg:healthpod:medical-vaccinations",
+    "urn:ujg:healthpod:medical-add-flow",
+    "urn:ujg:healthpod:medical-data-flow",
+    "urn:ujg:healthpod:medical-analyse-flow"
+   ],
+   "transitionRefs": [
+    "urn:ujg:healthpod:medical-t1",
+    "urn:ujg:healthpod:medical-t2",
+    "urn:ujg:healthpod:medical-t3",
+    "urn:ujg:healthpod:medical-t4",
+    "urn:ujg:healthpod:medical-t5",
+    "urn:ujg:healthpod:medical-t6",
+    "urn:ujg:healthpod:medical-t7",
+    "urn:ujg:healthpod:medical-t8",
+    "urn:ujg:healthpod:medical-t9",
+    "urn:ujg:healthpod:medical-t10",
+    "urn:ujg:healthpod:medical-t11",
+    "urn:ujg:healthpod:medical-t12",
+    "urn:ujg:healthpod:medical-t13",
+    "urn:ujg:healthpod:medical-t14",
+    "urn:ujg:healthpod:medical-t15",
+    "urn:ujg:healthpod:medical-t16",
+    "urn:ujg:healthpod:medical-t17",
+    "urn:ujg:healthpod:medical-t18",
+    "urn:ujg:healthpod:medical-t19"
+   ],
+   "exitRefs": [
+    "urn:ujg:healthpod:medical-left-exit"
+   ]
+  },
+  {
+   "@id": "urn:ujg:healthpod:analyse-tap-entry",
+   "@type": "JourneyEntry",
+   "label": "“Analyse”",
+   "stateRef": "urn:ujg:healthpod:analyse-ask"
+  },
+  {
+   "@id": "urn:ujg:healthpod:analyse-ask",
+   "@type": "State",
+   "label": "“Analyse your blood pressure”: says that the folder with all readings, also later ones, will be shared with the pod https://solid.dev.empwr.au/Analyser/profile/card#me to work out an average of all contributors. “Past Analyses”, “Revoke Permissions”, “Analyse”"
+  },
+  {
+   "@id": "urn:ujg:healthpod:analyse-failed",
+   "@type": "State",
+   "label": "“The request to the Analyser failed.” Nothing has been shared"
+  },
+  {
+   "@id": "urn:ujg:healthpod:analyse-sharing",
+   "@type": "State",
+   "label": "The readings are shared with the Analyser (read access to the folder, and its key)"
+  },
+  {
+   "@id": "urn:ujg:healthpod:analyse-running",
+   "@type": "State",
+   "label": "The Analyser works; pressing the button again cancels"
+  },
+  {
+   "@id": "urn:ujg:healthpod:analyse-result",
+   "@type": "State",
+   "label": "“Blood pressure analysis”: chart and averages, “You” and “Everyone”"
+  },
+  {
+   "@id": "urn:ujg:healthpod:analyse-past",
+   "@type": "State",
+   "label": "“Past analyses”: open or delete earlier ones"
+  },
+  {
+   "@id": "urn:ujg:healthpod:analyse-revoke",
+   "@type": "State",
+   "label": "“Revoke permissions”: “Revoke Analyser access to all of your blood pressure observations?”"
+  },
+  {
+   "@id": "urn:ujg:healthpod:analyse-back-exit",
+   "@type": "JourneyExit",
+   "label": "Back to “Heart”"
+  },
+  {
+   "@id": "urn:ujg:healthpod:analyse-t1",
+   "@type": "Transition",
+   "label": "“Analyse” in the web version: the app calls the Analyser's address with http://, which the browser doesn't allow from an https page",
+   "from": "urn:ujg:healthpod:analyse-ask",
+   "to": "urn:ujg:healthpod:analyse-failed",
+   "tags": [
+    "error"
+   ]
+  },
+  {
+   "@id": "urn:ujg:healthpod:analyse-t2",
+   "@type": "Transition",
+   "label": "Message disappears",
+   "from": "urn:ujg:healthpod:analyse-failed",
+   "to": "urn:ujg:healthpod:analyse-back-exit",
+   "tags": [
+    "back"
+   ]
+  },
+  {
+   "@id": "urn:ujg:healthpod:analyse-t3",
+   "@type": "Transition",
+   "label": "“Analyse” in an installed app, Analyser ready",
+   "from": "urn:ujg:healthpod:analyse-ask",
+   "to": "urn:ujg:healthpod:analyse-sharing",
+   "tags": [
+    "primary",
+    "pod-write"
+   ]
+  },
+  {
+   "@id": "urn:ujg:healthpod:analyse-t4",
+   "@type": "Transition",
+   "label": "Shared",
+   "from": "urn:ujg:healthpod:analyse-sharing",
+   "to": "urn:ujg:healthpod:analyse-running",
+   "tags": [
+    "primary"
+   ]
+  },
+  {
+   "@id": "urn:ujg:healthpod:analyse-t5",
+   "@type": "Transition",
+   "label": "Cancelled, or sharing fails",
+   "from": "urn:ujg:healthpod:analyse-sharing",
+   "to": "urn:ujg:healthpod:analyse-back-exit",
+   "tags": [
+    "cancel"
+   ]
+  },
+  {
+   "@id": "urn:ujg:healthpod:analyse-t6",
+   "@type": "Transition",
+   "label": "Result read and kept in the pod",
+   "from": "urn:ujg:healthpod:analyse-running",
+   "to": "urn:ujg:healthpod:analyse-result",
+   "tags": [
+    "primary",
+    "outcome",
+    "pod-write"
+   ]
+  },
+  {
+   "@id": "urn:ujg:healthpod:analyse-t7",
+   "@type": "Transition",
+   "label": "Cancelled or failed; the readings stay shared until access is revoked",
+   "from": "urn:ujg:healthpod:analyse-running",
+   "to": "urn:ujg:healthpod:analyse-back-exit",
+   "tags": [
+    "error"
+   ]
+  },
+  {
+   "@id": "urn:ujg:healthpod:analyse-t8",
+   "@type": "Transition",
+   "label": "“Close”",
+   "from": "urn:ujg:healthpod:analyse-result",
+   "to": "urn:ujg:healthpod:analyse-back-exit",
+   "tags": [
+    "back"
+   ]
+  },
+  {
+   "@id": "urn:ujg:healthpod:analyse-t9",
+   "@type": "Transition",
+   "label": "“Past Analyses”",
+   "from": "urn:ujg:healthpod:analyse-ask",
+   "to": "urn:ujg:healthpod:analyse-past"
+  },
+  {
+   "@id": "urn:ujg:healthpod:analyse-t10",
+   "@type": "Transition",
+   "label": "Tap an analysis",
+   "from": "urn:ujg:healthpod:analyse-past",
+   "to": "urn:ujg:healthpod:analyse-result"
+  },
+  {
+   "@id": "urn:ujg:healthpod:analyse-t11",
+   "@type": "Transition",
+   "label": "Delete one, with a question first",
+   "from": "urn:ujg:healthpod:analyse-past",
+   "to": "urn:ujg:healthpod:analyse-past",
+   "tags": [
+    "delete",
+    "pod-write"
+   ]
+  },
+  {
+   "@id": "urn:ujg:healthpod:analyse-t12",
+   "@type": "Transition",
+   "label": "“Close”",
+   "from": "urn:ujg:healthpod:analyse-past",
+   "to": "urn:ujg:healthpod:analyse-back-exit",
+   "tags": [
+    "back"
+   ]
+  },
+  {
+   "@id": "urn:ujg:healthpod:analyse-t13",
+   "@type": "Transition",
+   "label": "“Revoke Permissions”",
+   "from": "urn:ujg:healthpod:analyse-ask",
+   "to": "urn:ujg:healthpod:analyse-revoke"
+  },
+  {
+   "@id": "urn:ujg:healthpod:analyse-t14",
+   "@type": "Transition",
+   "label": "“Revoke”: “Revoked Analyser access to … observations.”",
+   "from": "urn:ujg:healthpod:analyse-revoke",
+   "to": "urn:ujg:healthpod:analyse-back-exit",
+   "tags": [
+    "outcome",
+    "pod-write"
+   ]
+  },
+  {
+   "@id": "urn:ujg:healthpod:analyse-t15",
+   "@type": "Transition",
+   "label": "“Cancel”",
+   "from": "urn:ujg:healthpod:analyse-revoke",
+   "to": "urn:ujg:healthpod:analyse-ask",
+   "tags": [
+    "cancel"
+   ]
+  },
+  {
+   "@id": "urn:ujg:healthpod:analyse-t16",
+   "@type": "Transition",
+   "label": "“Cancel”",
+   "from": "urn:ujg:healthpod:analyse-ask",
+   "to": "urn:ujg:healthpod:analyse-back-exit",
+   "tags": [
+    "cancel"
+   ]
+  },
+  {
+   "@id": "urn:ujg:healthpod:analyse-journey",
+   "@type": "Journey",
+   "label": "Have the blood pressure analysed (sharing with the Analyser)",
+   "defaultEntryRef": "urn:ujg:healthpod:analyse-tap-entry",
+   "entryRefs": [
+    "urn:ujg:healthpod:analyse-tap-entry"
+   ],
+   "stateRefs": [
+    "urn:ujg:healthpod:analyse-ask",
+    "urn:ujg:healthpod:analyse-failed",
+    "urn:ujg:healthpod:analyse-sharing",
+    "urn:ujg:healthpod:analyse-running",
+    "urn:ujg:healthpod:analyse-result",
+    "urn:ujg:healthpod:analyse-past",
+    "urn:ujg:healthpod:analyse-revoke"
+   ],
+   "transitionRefs": [
+    "urn:ujg:healthpod:analyse-t1",
+    "urn:ujg:healthpod:analyse-t2",
+    "urn:ujg:healthpod:analyse-t3",
+    "urn:ujg:healthpod:analyse-t4",
+    "urn:ujg:healthpod:analyse-t5",
+    "urn:ujg:healthpod:analyse-t6",
+    "urn:ujg:healthpod:analyse-t7",
+    "urn:ujg:healthpod:analyse-t8",
+    "urn:ujg:healthpod:analyse-t9",
+    "urn:ujg:healthpod:analyse-t10",
+    "urn:ujg:healthpod:analyse-t11",
+    "urn:ujg:healthpod:analyse-t12",
+    "urn:ujg:healthpod:analyse-t13",
+    "urn:ujg:healthpod:analyse-t14",
+    "urn:ujg:healthpod:analyse-t15",
+    "urn:ujg:healthpod:analyse-t16"
+   ],
+   "exitRefs": [
+    "urn:ujg:healthpod:analyse-back-exit"
+   ]
+  },
+  {
+   "@id": "urn:ujg:healthpod:pathology-open-entry",
+   "@type": "JourneyEntry",
+   "label": "“Medical” → “Pathology”",
+   "stateRef": "urn:ujg:healthpod:pathology-none"
+  },
+  {
+   "@id": "urn:ujg:healthpod:pathology-none",
+   "@type": "State",
+   "label": "“No pathology reports found.” “Upload reports using the Add button.”"
+  },
+  {
+   "@id": "urn:ujg:healthpod:pathology-upload",
+   "@type": "State",
+   "label": "“Upload Pathology Report”: “Select PDF File”"
+  },
+  {
+   "@id": "urn:ujg:healthpod:pathology-nothing",
+   "@type": "State",
+   "label": "Web version: after choosing a file nothing happens, and there is no message"
+  },
+  {
+   "@id": "urn:ujg:healthpod:pathology-list",
+   "@type": "State",
+   "label": "Installed app: “Pathology Reports”, newest first"
+  },
+  {
+   "@id": "urn:ujg:healthpod:pathology-report",
+   "@type": "State",
+   "label": "The PDF, with a button to extract the results"
+  },
+  {
+   "@id": "urn:ujg:healthpod:pathology-send",
+   "@type": "State",
+   "label": "“Data Processing Confirmation”: “The report will be sent to the analysis server for processing. Do you wish to proceed?” (address in the code: http://localhost:8000, a server on the same device)"
+  },
+  {
+   "@id": "urn:ujg:healthpod:pathology-extracted",
+   "@type": "State",
+   "label": "“Extraction Complete”: number of tests, saved encrypted in the pod"
+  },
+  {
+   "@id": "urn:ujg:healthpod:pathology-left-exit",
+   "@type": "JourneyExit",
+   "label": "Another tab or page"
+  },
+  {
+   "@id": "urn:ujg:healthpod:pathology-t1",
+   "@type": "Transition",
+   "label": "“Add”",
+   "from": "urn:ujg:healthpod:pathology-none",
+   "to": "urn:ujg:healthpod:pathology-upload",
+   "tags": [
+    "primary"
+   ]
+  },
+  {
+   "@id": "urn:ujg:healthpod:pathology-t2",
+   "@type": "Transition",
+   "label": "Choose a PDF in the browser",
+   "from": "urn:ujg:healthpod:pathology-upload",
+   "to": "urn:ujg:healthpod:pathology-nothing",
+   "tags": [
+    "error"
+   ]
+  },
+  {
+   "@id": "urn:ujg:healthpod:pathology-t3",
+   "@type": "Transition",
+   "label": "×",
+   "from": "urn:ujg:healthpod:pathology-nothing",
+   "to": "urn:ujg:healthpod:pathology-none",
+   "tags": [
+    "back"
+   ]
+  },
+  {
+   "@id": "urn:ujg:healthpod:pathology-t4",
+   "@type": "Transition",
+   "label": "Choose a PDF in an installed app: stored encrypted in healthpod/data/pathology/",
+   "from": "urn:ujg:healthpod:pathology-upload",
+   "to": "urn:ujg:healthpod:pathology-list",
+   "tags": [
+    "primary",
+    "outcome",
+    "pod-write"
+   ]
+  },
+  {
+   "@id": "urn:ujg:healthpod:pathology-t5",
+   "@type": "Transition",
+   "label": "×",
+   "from": "urn:ujg:healthpod:pathology-upload",
+   "to": "urn:ujg:healthpod:pathology-none",
+   "tags": [
+    "cancel"
+   ]
+  },
+  {
+   "@id": "urn:ujg:healthpod:pathology-t6",
+   "@type": "Transition",
+   "label": "Tap a report",
+   "from": "urn:ujg:healthpod:pathology-list",
+   "to": "urn:ujg:healthpod:pathology-report"
+  },
+  {
+   "@id": "urn:ujg:healthpod:pathology-t7",
+   "@type": "Transition",
+   "label": "Extract the results",
+   "from": "urn:ujg:healthpod:pathology-report",
+   "to": "urn:ujg:healthpod:pathology-send"
+  },
+  {
+   "@id": "urn:ujg:healthpod:pathology-t8",
+   "@type": "Transition",
+   "label": "“Confirm”",
+   "from": "urn:ujg:healthpod:pathology-send",
+   "to": "urn:ujg:healthpod:pathology-extracted",
+   "tags": [
+    "outcome",
+    "pod-write"
+   ]
+  },
+  {
+   "@id": "urn:ujg:healthpod:pathology-t9",
+   "@type": "Transition",
+   "label": "“Cancel”",
+   "from": "urn:ujg:healthpod:pathology-send",
+   "to": "urn:ujg:healthpod:pathology-report",
+   "tags": [
+    "cancel"
+   ]
+  },
+  {
+   "@id": "urn:ujg:healthpod:pathology-t10",
+   "@type": "Transition",
+   "label": "“Extraction failed: …”, for example because no such server is running",
+   "from": "urn:ujg:healthpod:pathology-send",
+   "to": "urn:ujg:healthpod:pathology-report",
+   "tags": [
+    "error"
+   ]
+  },
+  {
+   "@id": "urn:ujg:healthpod:pathology-t11",
+   "@type": "Transition",
+   "label": "“OK”",
+   "from": "urn:ujg:healthpod:pathology-extracted",
+   "to": "urn:ujg:healthpod:pathology-report",
+   "tags": [
+    "back"
+   ]
+  },
+  {
+   "@id": "urn:ujg:healthpod:pathology-t12",
+   "@type": "Transition",
+   "label": "Back arrow",
+   "from": "urn:ujg:healthpod:pathology-report",
+   "to": "urn:ujg:healthpod:pathology-list",
+   "tags": [
+    "back"
+   ]
+  },
+  {
+   "@id": "urn:ujg:healthpod:pathology-t13",
+   "@type": "Transition",
+   "label": "“Data” → “Delete report”, after a question",
+   "from": "urn:ujg:healthpod:pathology-list",
+   "to": "urn:ujg:healthpod:pathology-list",
+   "tags": [
+    "delete",
+    "pod-write"
+   ]
+  },
+  {
+   "@id": "urn:ujg:healthpod:pathology-t14",
+   "@type": "Transition",
+   "label": "Another tab or page",
+   "from": "urn:ujg:healthpod:pathology-none",
+   "to": "urn:ujg:healthpod:pathology-left-exit",
+   "tags": [
+    "back"
+   ]
+  },
+  {
+   "@id": "urn:ujg:healthpod:pathology-t15",
+   "@type": "Transition",
+   "label": "Another tab or page",
+   "from": "urn:ujg:healthpod:pathology-list",
+   "to": "urn:ujg:healthpod:pathology-left-exit",
+   "tags": [
+    "back"
+   ]
+  },
+  {
+   "@id": "urn:ujg:healthpod:pathology-journey",
+   "@type": "Journey",
+   "label": "Pathology reports",
+   "defaultEntryRef": "urn:ujg:healthpod:pathology-open-entry",
+   "entryRefs": [
+    "urn:ujg:healthpod:pathology-open-entry"
+   ],
+   "stateRefs": [
+    "urn:ujg:healthpod:pathology-none",
+    "urn:ujg:healthpod:pathology-upload",
+    "urn:ujg:healthpod:pathology-nothing",
+    "urn:ujg:healthpod:pathology-list",
+    "urn:ujg:healthpod:pathology-report",
+    "urn:ujg:healthpod:pathology-send",
+    "urn:ujg:healthpod:pathology-extracted"
+   ],
+   "transitionRefs": [
+    "urn:ujg:healthpod:pathology-t1",
+    "urn:ujg:healthpod:pathology-t2",
+    "urn:ujg:healthpod:pathology-t3",
+    "urn:ujg:healthpod:pathology-t4",
+    "urn:ujg:healthpod:pathology-t5",
+    "urn:ujg:healthpod:pathology-t6",
+    "urn:ujg:healthpod:pathology-t7",
+    "urn:ujg:healthpod:pathology-t8",
+    "urn:ujg:healthpod:pathology-t9",
+    "urn:ujg:healthpod:pathology-t10",
+    "urn:ujg:healthpod:pathology-t11",
+    "urn:ujg:healthpod:pathology-t12",
+    "urn:ujg:healthpod:pathology-t13",
+    "urn:ujg:healthpod:pathology-t14",
+    "urn:ujg:healthpod:pathology-t15"
+   ],
+   "exitRefs": [
+    "urn:ujg:healthpod:pathology-left-exit"
+   ]
+  },
+  {
+   "@id": "urn:ujg:healthpod:appointments-tab-entry",
+   "@type": "JourneyEntry",
+   "label": "Tab “Appointments”",
+   "stateRef": "urn:ujg:healthpod:appointments-calendar"
+  },
+  {
+   "@id": "urn:ujg:healthpod:appointments-calendar",
+   "@type": "State",
+   "label": "Calendar of the month, below it “Appointments in …”; “Add”, “Data” and +"
+  },
+  {
+   "@id": "urn:ujg:healthpod:appointments-saved",
+   "@type": "State",
+   "label": "“Appointment saved to your Pod.”"
+  },
+  {
+   "@id": "urn:ujg:healthpod:appointments-missing",
+   "@type": "State",
+   "label": "Web version: the saved appointment appears neither in the calendar nor in the table (“0 appointments”)"
+  },
+  {
+   "@id": "urn:ujg:healthpod:appointments-stuck",
+   "@type": "State",
+   "label": "Web version: “Add Appointment” stays open after “Save”, nothing is stored and there is no message"
+  },
+  {
+   "@id": "urn:ujg:healthpod:appointments-shown",
+   "@type": "State",
+   "label": "Installed app: appointment in the calendar; tap it to change or delete it, or to copy it to the activities"
+  },
+  {
+   "@id": "urn:ujg:healthpod:appointments-left-exit",
+   "@type": "JourneyExit",
+   "label": "Another tab or page"
+  },
+  {
+   "@id": "urn:ujg:healthpod:appointments-t1",
+   "@type": "Transition",
+   "label": "“Add”, fill in, “Submit”",
+   "from": "urn:ujg:healthpod:appointments-calendar",
+   "to": "urn:ujg:healthpod:appointments-saved",
+   "tags": [
+    "primary",
+    "pod-write"
+   ]
+  },
+  {
+   "@id": "urn:ujg:healthpod:appointments-t2",
+   "@type": "Transition",
+   "label": "× in the browser",
+   "from": "urn:ujg:healthpod:appointments-saved",
+   "to": "urn:ujg:healthpod:appointments-missing",
+   "tags": [
+    "error"
+   ]
+  },
+  {
+   "@id": "urn:ujg:healthpod:appointments-t3",
+   "@type": "Transition",
+   "label": "× in an installed app",
+   "from": "urn:ujg:healthpod:appointments-saved",
+   "to": "urn:ujg:healthpod:appointments-shown",
+   "tags": [
+    "primary",
+    "outcome"
+   ]
+  },
+  {
+   "@id": "urn:ujg:healthpod:appointments-t4",
+   "@type": "Transition",
+   "label": "The file stays in the pod; “Files” shows it",
+   "from": "urn:ujg:healthpod:appointments-missing",
+   "to": "urn:ujg:healthpod:appointments-calendar",
+   "tags": [
+    "back"
+   ]
+  },
+  {
+   "@id": "urn:ujg:healthpod:appointments-t5",
+   "@type": "Transition",
+   "label": "+, title, “Save” in the browser",
+   "from": "urn:ujg:healthpod:appointments-calendar",
+   "to": "urn:ujg:healthpod:appointments-stuck",
+   "tags": [
+    "error"
+   ]
+  },
+  {
+   "@id": "urn:ujg:healthpod:appointments-t6",
+   "@type": "Transition",
+   "label": "“Cancel”",
+   "from": "urn:ujg:healthpod:appointments-stuck",
+   "to": "urn:ujg:healthpod:appointments-calendar",
+   "tags": [
+    "cancel"
+   ]
+  },
+  {
+   "@id": "urn:ujg:healthpod:appointments-t7",
+   "@type": "Transition",
+   "label": "+, title, “Save” in an installed app",
+   "from": "urn:ujg:healthpod:appointments-calendar",
+   "to": "urn:ujg:healthpod:appointments-shown",
+   "tags": [
+    "outcome",
+    "pod-write"
+   ]
+  },
+  {
+   "@id": "urn:ujg:healthpod:appointments-t8",
+   "@type": "Transition",
+   "label": "Changed, or deleted after “Delete Appointment”",
+   "from": "urn:ujg:healthpod:appointments-shown",
+   "to": "urn:ujg:healthpod:appointments-calendar",
+   "tags": [
+    "delete",
+    "pod-write"
+   ]
+  },
+  {
+   "@id": "urn:ujg:healthpod:appointments-t9",
+   "@type": "Transition",
+   "label": "Another tab or page",
+   "from": "urn:ujg:healthpod:appointments-shown",
+   "to": "urn:ujg:healthpod:appointments-left-exit"
+  },
+  {
+   "@id": "urn:ujg:healthpod:appointments-t10",
+   "@type": "Transition",
+   "label": "Other month or year, “Today”",
+   "from": "urn:ujg:healthpod:appointments-calendar",
+   "to": "urn:ujg:healthpod:appointments-calendar"
+  },
+  {
+   "@id": "urn:ujg:healthpod:appointments-t11",
+   "@type": "Transition",
+   "label": "Another tab or page",
+   "from": "urn:ujg:healthpod:appointments-calendar",
+   "to": "urn:ujg:healthpod:appointments-left-exit",
+   "tags": [
+    "back"
+   ]
+  },
+  {
+   "@id": "urn:ujg:healthpod:appointments-journey",
+   "@type": "Journey",
+   "label": "Appointments",
+   "defaultEntryRef": "urn:ujg:healthpod:appointments-tab-entry",
+   "entryRefs": [
+    "urn:ujg:healthpod:appointments-tab-entry"
+   ],
+   "stateRefs": [
+    "urn:ujg:healthpod:appointments-calendar",
+    "urn:ujg:healthpod:appointments-saved",
+    "urn:ujg:healthpod:appointments-missing",
+    "urn:ujg:healthpod:appointments-stuck",
+    "urn:ujg:healthpod:appointments-shown"
+   ],
+   "transitionRefs": [
+    "urn:ujg:healthpod:appointments-t1",
+    "urn:ujg:healthpod:appointments-t2",
+    "urn:ujg:healthpod:appointments-t3",
+    "urn:ujg:healthpod:appointments-t4",
+    "urn:ujg:healthpod:appointments-t5",
+    "urn:ujg:healthpod:appointments-t6",
+    "urn:ujg:healthpod:appointments-t7",
+    "urn:ujg:healthpod:appointments-t8",
+    "urn:ujg:healthpod:appointments-t9",
+    "urn:ujg:healthpod:appointments-t10",
+    "urn:ujg:healthpod:appointments-t11"
+   ],
+   "exitRefs": [
+    "urn:ujg:healthpod:appointments-left-exit"
+   ]
+  },
+  {
+   "@id": "urn:ujg:healthpod:activity-tab-entry",
+   "@type": "JourneyEntry",
+   "label": "Tab “Activity”",
+   "stateRef": "urn:ujg:healthpod:activity-none"
+  },
+  {
+   "@id": "urn:ujg:healthpod:activity-none",
+   "@type": "State",
+   "label": "“No activities yet. Add one from the Add pop up.”"
+  },
+  {
+   "@id": "urn:ujg:healthpod:activity-list",
+   "@type": "State",
+   "label": "Activities by month, with place, time and a pencil"
+  },
+  {
+   "@id": "urn:ujg:healthpod:activity-add-flow",
+   "@type": "CompositeState",
+   "label": "Add an activity",
+   "subjourneyRefs": [
+    "urn:ujg:healthpod:record-journey"
+   ]
+  },
+  {
+   "@id": "urn:ujg:healthpod:activity-data-flow",
+   "@type": "CompositeState",
+   "label": "Table of activities",
+   "subjourneyRefs": [
+    "urn:ujg:healthpod:data-journey"
+   ]
+  },
+  {
+   "@id": "urn:ujg:healthpod:activity-left-exit",
+   "@type": "JourneyExit",
+   "label": "Another tab or page"
+  },
+  {
+   "@id": "urn:ujg:healthpod:activity-t1",
+   "@type": "Transition",
+   "label": "“Add”",
+   "from": "urn:ujg:healthpod:activity-none",
+   "to": "urn:ujg:healthpod:activity-add-flow",
+   "tags": [
+    "primary"
+   ]
+  },
+  {
+   "@id": "urn:ujg:healthpod:activity-t2",
+   "@type": "Transition",
+   "label": "Saved and closed",
+   "from": "urn:ujg:healthpod:activity-add-flow",
+   "to": "urn:ujg:healthpod:activity-list",
+   "tags": [
+    "primary",
+    "outcome"
+   ]
+  },
+  {
+   "@id": "urn:ujg:healthpod:activity-t3",
+   "@type": "Transition",
+   "label": "Closed without saving",
+   "from": "urn:ujg:healthpod:activity-add-flow",
+   "to": "urn:ujg:healthpod:activity-none",
+   "tags": [
+    "cancel"
+   ]
+  },
+  {
+   "@id": "urn:ujg:healthpod:activity-t4",
+   "@type": "Transition",
+   "label": "“Add”",
+   "from": "urn:ujg:healthpod:activity-list",
+   "to": "urn:ujg:healthpod:activity-add-flow"
+  },
+  {
+   "@id": "urn:ujg:healthpod:activity-t5",
+   "@type": "Transition",
+   "label": "“Data”",
+   "from": "urn:ujg:healthpod:activity-list",
+   "to": "urn:ujg:healthpod:activity-data-flow"
+  },
+  {
+   "@id": "urn:ujg:healthpod:activity-t6",
+   "@type": "Transition",
+   "label": "Closed",
+   "from": "urn:ujg:healthpod:activity-data-flow",
+   "to": "urn:ujg:healthpod:activity-list",
+   "tags": [
+    "back"
+   ]
+  },
+  {
+   "@id": "urn:ujg:healthpod:activity-t7",
+   "@type": "Transition",
+   "label": "Pencil: change it (“Edit Activity”)",
+   "from": "urn:ujg:healthpod:activity-list",
+   "to": "urn:ujg:healthpod:activity-list",
+   "tags": [
+    "pod-write"
+   ]
+  },
+  {
+   "@id": "urn:ujg:healthpod:activity-t8",
+   "@type": "Transition",
+   "label": "Another tab or page",
+   "from": "urn:ujg:healthpod:activity-none",
+   "to": "urn:ujg:healthpod:activity-left-exit",
+   "tags": [
+    "back"
+   ]
+  },
+  {
+   "@id": "urn:ujg:healthpod:activity-t9",
+   "@type": "Transition",
+   "label": "Another tab or page",
+   "from": "urn:ujg:healthpod:activity-list",
+   "to": "urn:ujg:healthpod:activity-left-exit",
+   "tags": [
+    "back"
+   ]
+  },
+  {
+   "@id": "urn:ujg:healthpod:activity-journey",
+   "@type": "Journey",
+   "label": "Activity diary",
+   "defaultEntryRef": "urn:ujg:healthpod:activity-tab-entry",
+   "entryRefs": [
+    "urn:ujg:healthpod:activity-tab-entry"
+   ],
+   "stateRefs": [
+    "urn:ujg:healthpod:activity-none",
+    "urn:ujg:healthpod:activity-list",
+    "urn:ujg:healthpod:activity-add-flow",
+    "urn:ujg:healthpod:activity-data-flow"
+   ],
+   "transitionRefs": [
+    "urn:ujg:healthpod:activity-t1",
+    "urn:ujg:healthpod:activity-t2",
+    "urn:ujg:healthpod:activity-t3",
+    "urn:ujg:healthpod:activity-t4",
+    "urn:ujg:healthpod:activity-t5",
+    "urn:ujg:healthpod:activity-t6",
+    "urn:ujg:healthpod:activity-t7",
+    "urn:ujg:healthpod:activity-t8",
+    "urn:ujg:healthpod:activity-t9"
+   ],
+   "exitRefs": [
+    "urn:ujg:healthpod:activity-left-exit"
+   ]
+  },
+  {
+   "@id": "urn:ujg:healthpod:measures-tab-entry",
+   "@type": "JourneyEntry",
+   "label": "Tab “Profile”",
+   "stateRef": "urn:ujg:healthpod:measures-none"
+  },
+  {
+   "@id": "urn:ujg:healthpod:measures-none",
+   "@type": "State",
+   "label": "“No measurements recorded yet. …”: weight, height, waist, hip, age, BMI and waist/hip are empty"
+  },
+  {
+   "@id": "urn:ujg:healthpod:measures-summary",
+   "@type": "State",
+   "label": "“Health Profile”: latest values, BMI with a word such as “Healthy weight”, waist/hip ratio; links to explanations on other websites"
+  },
+  {
+   "@id": "urn:ujg:healthpod:measures-add-flow",
+   "@type": "CompositeState",
+   "label": "Add measurements",
+   "subjourneyRefs": [
+    "urn:ujg:healthpod:record-journey"
+   ]
+  },
+  {
+   "@id": "urn:ujg:healthpod:measures-data-flow",
+   "@type": "CompositeState",
+   "label": "Table of measurements",
+   "subjourneyRefs": [
+    "urn:ujg:healthpod:data-journey"
+   ]
+  },
+  {
+   "@id": "urn:ujg:healthpod:measures-left-exit",
+   "@type": "JourneyExit",
+   "label": "Another tab or page"
+  },
+  {
+   "@id": "urn:ujg:healthpod:measures-t1",
+   "@type": "Transition",
+   "label": "“Add”",
+   "from": "urn:ujg:healthpod:measures-none",
+   "to": "urn:ujg:healthpod:measures-add-flow",
+   "tags": [
+    "primary"
+   ]
+  },
+  {
+   "@id": "urn:ujg:healthpod:measures-t2",
+   "@type": "Transition",
+   "label": "Saved and closed",
+   "from": "urn:ujg:healthpod:measures-add-flow",
+   "to": "urn:ujg:healthpod:measures-summary",
+   "tags": [
+    "primary",
+    "outcome"
+   ]
+  },
+  {
+   "@id": "urn:ujg:healthpod:measures-t3",
+   "@type": "Transition",
+   "label": "Closed without saving",
+   "from": "urn:ujg:healthpod:measures-add-flow",
+   "to": "urn:ujg:healthpod:measures-none",
+   "tags": [
+    "cancel"
+   ]
+  },
+  {
+   "@id": "urn:ujg:healthpod:measures-t4",
+   "@type": "Transition",
+   "label": "“Add”",
+   "from": "urn:ujg:healthpod:measures-summary",
+   "to": "urn:ujg:healthpod:measures-add-flow"
+  },
+  {
+   "@id": "urn:ujg:healthpod:measures-t5",
+   "@type": "Transition",
+   "label": "“Data”",
+   "from": "urn:ujg:healthpod:measures-summary",
+   "to": "urn:ujg:healthpod:measures-data-flow"
+  },
+  {
+   "@id": "urn:ujg:healthpod:measures-t6",
+   "@type": "Transition",
+   "label": "Closed",
+   "from": "urn:ujg:healthpod:measures-data-flow",
+   "to": "urn:ujg:healthpod:measures-summary",
+   "tags": [
+    "back"
+   ]
+  },
+  {
+   "@id": "urn:ujg:healthpod:measures-t7",
+   "@type": "Transition",
+   "label": "Another tab or page",
+   "from": "urn:ujg:healthpod:measures-none",
+   "to": "urn:ujg:healthpod:measures-left-exit",
+   "tags": [
+    "back"
+   ]
+  },
+  {
+   "@id": "urn:ujg:healthpod:measures-t8",
+   "@type": "Transition",
+   "label": "Another tab or page",
+   "from": "urn:ujg:healthpod:measures-summary",
+   "to": "urn:ujg:healthpod:measures-left-exit",
+   "tags": [
+    "back"
+   ]
+  },
+  {
+   "@id": "urn:ujg:healthpod:measures-journey",
+   "@type": "Journey",
+   "label": "Body measurements",
+   "defaultEntryRef": "urn:ujg:healthpod:measures-tab-entry",
+   "entryRefs": [
+    "urn:ujg:healthpod:measures-tab-entry"
+   ],
+   "stateRefs": [
+    "urn:ujg:healthpod:measures-none",
+    "urn:ujg:healthpod:measures-summary",
+    "urn:ujg:healthpod:measures-add-flow",
+    "urn:ujg:healthpod:measures-data-flow"
+   ],
+   "transitionRefs": [
+    "urn:ujg:healthpod:measures-t1",
+    "urn:ujg:healthpod:measures-t2",
+    "urn:ujg:healthpod:measures-t3",
+    "urn:ujg:healthpod:measures-t4",
+    "urn:ujg:healthpod:measures-t5",
+    "urn:ujg:healthpod:measures-t6",
+    "urn:ujg:healthpod:measures-t7",
+    "urn:ujg:healthpod:measures-t8"
+   ],
+   "exitRefs": [
+    "urn:ujg:healthpod:measures-left-exit"
+   ]
+  },
+  {
+   "@id": "urn:ujg:healthpod:files-open-entry",
+   "@type": "JourneyEntry",
+   "label": "“Files”",
+   "stateRef": "urn:ujg:healthpod:files-folder"
+  },
+  {
+   "@id": "urn:ujg:healthpod:files-nopod",
+   "@type": "State",
+   "label": "“Not connected to any Pod”"
+  },
+  {
+   "@id": "urn:ujg:healthpod:files-folder",
+   "@type": "State",
+   "label": "Folder of the tab last used, with toolbar; on the right “Upload Files” with upload, CSV import and CSV export, the CSV columns, “Visualise JSON from Pod” and “Visualise Local JSON”. There is no button for sharing"
+  },
+  {
+   "@id": "urn:ujg:healthpod:files-nothing",
+   "@type": "State",
+   "label": "Web version: after choosing a file or a CSV nothing happens, and there is no message"
+  },
+  {
+   "@id": "urn:ujg:healthpod:files-imported",
+   "@type": "State",
+   "label": "Installed app: rows of the CSV added as records"
+  },
+  {
+   "@id": "urn:ujg:healthpod:files-selected",
+   "@type": "State",
+   "label": "File ticked: download, print, delete and others become available"
+  },
+  {
+   "@id": "urn:ujg:healthpod:files-delete",
+   "@type": "State",
+   "label": "“Confirm Delete”: “Are you sure you want to delete …?”"
+  },
+  {
+   "@id": "urn:ujg:healthpod:files-left-exit",
+   "@type": "JourneyExit",
+   "label": "Another page"
+  },
+  {
+   "@id": "urn:ujg:healthpod:files-t1",
+   "@type": "Transition",
+   "label": "Not logged in",
+   "from": "urn:ujg:healthpod:files-folder",
+   "to": "urn:ujg:healthpod:files-nopod",
+   "tags": [
+    "error"
+   ]
+  },
+  {
+   "@id": "urn:ujg:healthpod:files-t2",
+   "@type": "Transition",
+   "label": "Log in, or another page",
+   "from": "urn:ujg:healthpod:files-nopod",
+   "to": "urn:ujg:healthpod:files-left-exit"
+  },
+  {
+   "@id": "urn:ujg:healthpod:files-t3",
+   "@type": "Transition",
+   "label": "Open a folder, go up, sort, reload",
+   "from": "urn:ujg:healthpod:files-folder",
+   "to": "urn:ujg:healthpod:files-folder"
+  },
+  {
+   "@id": "urn:ujg:healthpod:files-t4",
+   "@type": "Transition",
+   "label": "CSV export: saves for example blood_pressure_data.csv, not encrypted",
+   "from": "urn:ujg:healthpod:files-folder",
+   "to": "urn:ujg:healthpod:files-folder",
+   "tags": [
+    "outcome"
+   ]
+  },
+  {
+   "@id": "urn:ujg:healthpod:files-t5",
+   "@type": "Transition",
+   "label": "Upload or CSV import in the browser",
+   "from": "urn:ujg:healthpod:files-folder",
+   "to": "urn:ujg:healthpod:files-nothing",
+   "tags": [
+    "error"
+   ]
+  },
+  {
+   "@id": "urn:ujg:healthpod:files-t6",
+   "@type": "Transition",
+   "label": "Go on",
+   "from": "urn:ujg:healthpod:files-nothing",
+   "to": "urn:ujg:healthpod:files-folder",
+   "tags": [
+    "back"
+   ]
+  },
+  {
+   "@id": "urn:ujg:healthpod:files-t7",
+   "@type": "Transition",
+   "label": "CSV import in an installed app",
+   "from": "urn:ujg:healthpod:files-folder",
+   "to": "urn:ujg:healthpod:files-imported",
+   "tags": [
+    "outcome",
+    "pod-write"
+   ]
+  },
+  {
+   "@id": "urn:ujg:healthpod:files-t8",
+   "@type": "Transition",
+   "label": "Folder is loaded again",
+   "from": "urn:ujg:healthpod:files-imported",
+   "to": "urn:ujg:healthpod:files-folder",
+   "tags": [
+    "back"
+   ]
+  },
+  {
+   "@id": "urn:ujg:healthpod:files-t9",
+   "@type": "Transition",
+   "label": "Tick a file",
+   "from": "urn:ujg:healthpod:files-folder",
+   "to": "urn:ujg:healthpod:files-selected",
+   "tags": [
+    "primary"
+   ]
+  },
+  {
+   "@id": "urn:ujg:healthpod:files-t10",
+   "@type": "Transition",
+   "label": "Download it, decrypted",
+   "from": "urn:ujg:healthpod:files-selected",
+   "to": "urn:ujg:healthpod:files-folder",
+   "tags": [
+    "primary",
+    "outcome"
+   ]
+  },
+  {
+   "@id": "urn:ujg:healthpod:files-t11",
+   "@type": "Transition",
+   "label": "Bin",
+   "from": "urn:ujg:healthpod:files-selected",
+   "to": "urn:ujg:healthpod:files-delete",
+   "tags": [
+    "delete"
+   ]
+  },
+  {
+   "@id": "urn:ujg:healthpod:files-t12",
+   "@type": "Transition",
+   "label": "Confirm",
+   "from": "urn:ujg:healthpod:files-delete",
+   "to": "urn:ujg:healthpod:files-folder",
+   "tags": [
+    "delete",
+    "pod-write"
+   ]
+  },
+  {
+   "@id": "urn:ujg:healthpod:files-t13",
+   "@type": "Transition",
+   "label": "Cancel",
+   "from": "urn:ujg:healthpod:files-delete",
+   "to": "urn:ujg:healthpod:files-selected",
+   "tags": [
+    "cancel"
+   ]
+  },
+  {
+   "@id": "urn:ujg:healthpod:files-t14",
+   "@type": "Transition",
+   "label": "Another page",
+   "from": "urn:ujg:healthpod:files-folder",
+   "to": "urn:ujg:healthpod:files-left-exit",
+   "tags": [
+    "back"
+   ]
+  },
+  {
+   "@id": "urn:ujg:healthpod:files-journey",
+   "@type": "Journey",
+   "label": "Files: the folders behind the data",
+   "defaultEntryRef": "urn:ujg:healthpod:files-open-entry",
+   "entryRefs": [
+    "urn:ujg:healthpod:files-open-entry"
+   ],
+   "stateRefs": [
+    "urn:ujg:healthpod:files-nopod",
+    "urn:ujg:healthpod:files-folder",
+    "urn:ujg:healthpod:files-nothing",
+    "urn:ujg:healthpod:files-imported",
+    "urn:ujg:healthpod:files-selected",
+    "urn:ujg:healthpod:files-delete"
+   ],
+   "transitionRefs": [
+    "urn:ujg:healthpod:files-t1",
+    "urn:ujg:healthpod:files-t2",
+    "urn:ujg:healthpod:files-t3",
+    "urn:ujg:healthpod:files-t4",
+    "urn:ujg:healthpod:files-t5",
+    "urn:ujg:healthpod:files-t6",
+    "urn:ujg:healthpod:files-t7",
+    "urn:ujg:healthpod:files-t8",
+    "urn:ujg:healthpod:files-t9",
+    "urn:ujg:healthpod:files-t10",
+    "urn:ujg:healthpod:files-t11",
+    "urn:ujg:healthpod:files-t12",
+    "urn:ujg:healthpod:files-t13",
+    "urn:ujg:healthpod:files-t14"
+   ],
+   "exitRefs": [
+    "urn:ujg:healthpod:files-left-exit"
+   ]
+  },
+  {
+   "@id": "urn:ujg:healthpod:support-open-entry",
+   "@type": "JourneyEntry",
+   "label": "“Support”",
+   "stateRef": "urn:ujg:healthpod:support-page"
+  },
+  {
+   "@id": "urn:ujg:healthpod:support-page",
+   "@type": "State",
+   "label": "“Health Resources”: “Blood Pressure Guide”, “Vaccination Information”, links to “WHO Health Topics” and “Health Direct”, “BMI Calculator”, “Health Goal Tracker”"
+  },
+  {
+   "@id": "urn:ujg:healthpod:support-guide",
+   "@type": "State",
+   "label": "“Blood Pressure Guide” or “Vaccination Information”, with a source to read on"
+  },
+  {
+   "@id": "urn:ujg:healthpod:support-soon",
+   "@type": "State",
+   "label": "“BMI Calculator” and “Health Goal Tracker”: “… functionality coming soon!”"
+  },
+  {
+   "@id": "urn:ujg:healthpod:support-left-exit",
+   "@type": "JourneyExit",
+   "label": "Another page"
+  },
+  {
+   "@id": "urn:ujg:healthpod:support-web-exit",
+   "@type": "JourneyExit",
+   "label": "Website of the WHO or Health Direct in the browser"
+  },
+  {
+   "@id": "urn:ujg:healthpod:support-t1",
+   "@type": "Transition",
+   "label": "Tap a guide",
+   "from": "urn:ujg:healthpod:support-page",
+   "to": "urn:ujg:healthpod:support-guide",
+   "tags": [
+    "primary",
+    "outcome"
+   ]
+  },
+  {
+   "@id": "urn:ujg:healthpod:support-t2",
+   "@type": "Transition",
+   "label": "“OK”",
+   "from": "urn:ujg:healthpod:support-guide",
+   "to": "urn:ujg:healthpod:support-page",
+   "tags": [
+    "back"
+   ]
+  },
+  {
+   "@id": "urn:ujg:healthpod:support-t3",
+   "@type": "Transition",
+   "label": "Tap a tool",
+   "from": "urn:ujg:healthpod:support-page",
+   "to": "urn:ujg:healthpod:support-soon"
+  },
+  {
+   "@id": "urn:ujg:healthpod:support-t4",
+   "@type": "Transition",
+   "label": "“OK”",
+   "from": "urn:ujg:healthpod:support-soon",
+   "to": "urn:ujg:healthpod:support-page",
+   "tags": [
+    "back"
+   ]
+  },
+  {
+   "@id": "urn:ujg:healthpod:support-t5",
+   "@type": "Transition",
+   "label": "Tap a link",
+   "from": "urn:ujg:healthpod:support-page",
+   "to": "urn:ujg:healthpod:support-web-exit"
+  },
+  {
+   "@id": "urn:ujg:healthpod:support-t6",
+   "@type": "Transition",
+   "label": "Another page",
+   "from": "urn:ujg:healthpod:support-page",
+   "to": "urn:ujg:healthpod:support-left-exit",
+   "tags": [
+    "back"
+   ]
+  },
+  {
+   "@id": "urn:ujg:healthpod:support-journey",
+   "@type": "Journey",
+   "label": "Support: health information",
+   "defaultEntryRef": "urn:ujg:healthpod:support-open-entry",
+   "entryRefs": [
+    "urn:ujg:healthpod:support-open-entry"
+   ],
+   "stateRefs": [
+    "urn:ujg:healthpod:support-page",
+    "urn:ujg:healthpod:support-guide",
+    "urn:ujg:healthpod:support-soon"
+   ],
+   "transitionRefs": [
+    "urn:ujg:healthpod:support-t1",
+    "urn:ujg:healthpod:support-t2",
+    "urn:ujg:healthpod:support-t3",
+    "urn:ujg:healthpod:support-t4",
+    "urn:ujg:healthpod:support-t5",
+    "urn:ujg:healthpod:support-t6"
+   ],
+   "exitRefs": [
+    "urn:ujg:healthpod:support-left-exit",
+    "urn:ujg:healthpod:support-web-exit"
+   ]
+  },
+  {
+   "@id": "urn:ujg:healthpod:signin-page-entry",
+   "@type": "JourneyEntry",
+   "label": "Login page",
+   "stateRef": "urn:ujg:healthpod:signin-page"
+  },
+  {
+   "@id": "urn:ujg:healthpod:signin-page",
+   "@type": "State",
+   "label": "Login page: “Solid Server” field (address or WebID; at first https://pods.solidcommunity.au, later the last one used), “Login”, “Register”, “Stay signed in” (ticked), “Try another WebID”"
+  },
+  {
+   "@id": "urn:ujg:healthpod:signin-servers",
+   "@type": "State",
+   "label": "List of 12 known servers under the field"
+  },
+  {
+   "@id": "urn:ujg:healthpod:signin-register-flow",
+   "@type": "CompositeState",
+   "label": "Register: create account and pod",
+   "subjourneyRefs": [
+    "urn:ujg:healthpod:register-journey"
+   ]
+  },
+  {
+   "@id": "urn:ujg:healthpod:signin-waiting",
+   "@type": "State",
+   "label": "“Logging in...” with “Cancel”; “Please complete the login process in your browser...”"
+  },
+  {
+   "@id": "urn:ujg:healthpod:signin-provider",
+   "@type": "CompositeState",
+   "label": "Login and consent at the pod provider",
+   "subjourneyRefs": [
+    "urn:ujg:healthpod:provider-journey"
+   ]
+  },
+  {
+   "@id": "urn:ujg:healthpod:signin-checking",
+   "@type": "State",
+   "label": "HealthPod checks whether all its folders and key files exist in the pod; the login page stays on screen without any sign of progress"
+  },
+  {
+   "@id": "urn:ujg:healthpod:signin-setup-flow",
+   "@type": "CompositeState",
+   "label": "Set up the pod for HealthPod",
+   "subjourneyRefs": [
+    "urn:ujg:healthpod:setup-journey"
+   ]
+  },
+  {
+   "@id": "urn:ujg:healthpod:signin-prompt",
+   "@type": "CompositeState",
+   "label": "Enter the security key",
+   "subjourneyRefs": [
+    "urn:ujg:healthpod:keyprompt-journey"
+   ]
+  },
+  {
+   "@id": "urn:ujg:healthpod:signin-failed",
+   "@type": "State",
+   "label": "Login page with a message: “Unable to authenticate with …” or “Unable to check your Pod.” plus the likely cause (no internet, server name not found, server not responding, login window closed)"
+  },
+  {
+   "@id": "urn:ujg:healthpod:signin-storage",
+   "@type": "State",
+   "label": "Dialog “Cannot access secure storage”: system keyring locked or blocked, with instructions for Linux and snap"
+  },
+  {
+   "@id": "urn:ujg:healthpod:signin-done-exit",
+   "@type": "JourneyExit",
+   "label": "Logged in, in the app"
+  },
+  {
+   "@id": "urn:ujg:healthpod:signin-closed-exit",
+   "@type": "JourneyExit",
+   "label": "In the app without a login"
+  },
+  {
+   "@id": "urn:ujg:healthpod:signin-t1",
+   "@type": "Transition",
+   "label": "Tap the arrow in “Solid Server”",
+   "from": "urn:ujg:healthpod:signin-page",
+   "to": "urn:ujg:healthpod:signin-servers"
+  },
+  {
+   "@id": "urn:ujg:healthpod:signin-t2",
+   "@type": "Transition",
+   "label": "Pick a server",
+   "from": "urn:ujg:healthpod:signin-servers",
+   "to": "urn:ujg:healthpod:signin-page"
+  },
+  {
+   "@id": "urn:ujg:healthpod:signin-t3",
+   "@type": "Transition",
+   "label": "Untick “Stay signed in”: the login is cleared at the next start",
+   "from": "urn:ujg:healthpod:signin-page",
+   "to": "urn:ujg:healthpod:signin-page"
+  },
+  {
+   "@id": "urn:ujg:healthpod:signin-t4",
+   "@type": "Transition",
+   "label": "“Register”",
+   "from": "urn:ujg:healthpod:signin-page",
+   "to": "urn:ujg:healthpod:signin-register-flow"
+  },
+  {
+   "@id": "urn:ujg:healthpod:signin-t5",
+   "@type": "Transition",
+   "label": "Account created or dialog closed",
+   "from": "urn:ujg:healthpod:signin-register-flow",
+   "to": "urn:ujg:healthpod:signin-page"
+  },
+  {
+   "@id": "urn:ujg:healthpod:signin-t6",
+   "@type": "Transition",
+   "label": "“Login” or Enter",
+   "from": "urn:ujg:healthpod:signin-page",
+   "to": "urn:ujg:healthpod:signin-waiting",
+   "tags": [
+    "primary"
+   ]
+  },
+  {
+   "@id": "urn:ujg:healthpod:signin-t7",
+   "@type": "Transition",
+   "label": "“Try another WebID”: drops the saved login first",
+   "from": "urn:ujg:healthpod:signin-page",
+   "to": "urn:ujg:healthpod:signin-waiting"
+  },
+  {
+   "@id": "urn:ujg:healthpod:signin-t8",
+   "@type": "Transition",
+   "label": "“Login” with a login still valid for this server: “Logged in with your previously saved session.”",
+   "from": "urn:ujg:healthpod:signin-page",
+   "to": "urn:ujg:healthpod:signin-checking"
+  },
+  {
+   "@id": "urn:ujg:healthpod:signin-t9",
+   "@type": "Transition",
+   "label": "“Login” while the system's secure storage can't be read",
+   "from": "urn:ujg:healthpod:signin-page",
+   "to": "urn:ujg:healthpod:signin-storage",
+   "tags": [
+    "error"
+   ]
+  },
+  {
+   "@id": "urn:ujg:healthpod:signin-t10",
+   "@type": "Transition",
+   "label": "“OK”",
+   "from": "urn:ujg:healthpod:signin-storage",
+   "to": "urn:ujg:healthpod:signin-page",
+   "tags": [
+    "back"
+   ]
+  },
+  {
+   "@id": "urn:ujg:healthpod:signin-t11",
+   "@type": "Transition",
+   "label": "Browser opens the provider",
+   "from": "urn:ujg:healthpod:signin-waiting",
+   "to": "urn:ujg:healthpod:signin-provider",
+   "tags": [
+    "primary"
+   ]
+  },
+  {
+   "@id": "urn:ujg:healthpod:signin-t12",
+   "@type": "Transition",
+   "label": "“Cancel”",
+   "from": "urn:ujg:healthpod:signin-waiting",
+   "to": "urn:ujg:healthpod:signin-page",
+   "tags": [
+    "cancel"
+   ]
+  },
+  {
+   "@id": "urn:ujg:healthpod:signin-t13",
+   "@type": "Transition",
+   "label": "Provider sends the user back to HealthPod",
+   "from": "urn:ujg:healthpod:signin-provider",
+   "to": "urn:ujg:healthpod:signin-checking",
+   "tags": [
+    "primary"
+   ]
+  },
+  {
+   "@id": "urn:ujg:healthpod:signin-t14",
+   "@type": "Transition",
+   "label": "Login window closed or login refused",
+   "from": "urn:ujg:healthpod:signin-provider",
+   "to": "urn:ujg:healthpod:signin-failed",
+   "tags": [
+    "error"
+   ]
+  },
+  {
+   "@id": "urn:ujg:healthpod:signin-t15",
+   "@type": "Transition",
+   "label": "Pod can't be checked",
+   "from": "urn:ujg:healthpod:signin-checking",
+   "to": "urn:ujg:healthpod:signin-failed",
+   "tags": [
+    "error"
+   ]
+  },
+  {
+   "@id": "urn:ujg:healthpod:signin-t16",
+   "@type": "Transition",
+   "label": "“Login” again",
+   "from": "urn:ujg:healthpod:signin-failed",
+   "to": "urn:ujg:healthpod:signin-waiting"
+  },
+  {
+   "@id": "urn:ujg:healthpod:signin-t17",
+   "@type": "Transition",
+   "label": "Tap ×",
+   "from": "urn:ujg:healthpod:signin-failed",
+   "to": "urn:ujg:healthpod:signin-closed-exit",
+   "tags": [
+    "cancel"
+   ]
+  },
+  {
+   "@id": "urn:ujg:healthpod:signin-t18",
+   "@type": "Transition",
+   "label": "First time, or folders missing: setup or update page opens",
+   "from": "urn:ujg:healthpod:signin-checking",
+   "to": "urn:ujg:healthpod:signin-setup-flow"
+  },
+  {
+   "@id": "urn:ujg:healthpod:signin-t19",
+   "@type": "Transition",
+   "label": "Pod is set up; the new security key is cached",
+   "from": "urn:ujg:healthpod:signin-setup-flow",
+   "to": "urn:ujg:healthpod:signin-done-exit",
+   "tags": [
+    "outcome"
+   ]
+  },
+  {
+   "@id": "urn:ujg:healthpod:signin-t20",
+   "@type": "Transition",
+   "label": "Back arrow",
+   "from": "urn:ujg:healthpod:signin-setup-flow",
+   "to": "urn:ujg:healthpod:signin-page",
+   "tags": [
+    "back"
+   ]
+  },
+  {
+   "@id": "urn:ujg:healthpod:signin-t21",
+   "@type": "Transition",
+   "label": "“LOGOUT” confirmed on the setup page",
+   "from": "urn:ujg:healthpod:signin-setup-flow",
+   "to": "urn:ujg:healthpod:signin-closed-exit",
+   "tags": [
+    "cancel"
+   ]
+  },
+  {
+   "@id": "urn:ujg:healthpod:signin-t22",
+   "@type": "Transition",
+   "label": "Everything there, but the security key isn't cached on this device",
+   "from": "urn:ujg:healthpod:signin-checking",
+   "to": "urn:ujg:healthpod:signin-prompt"
+  },
+  {
+   "@id": "urn:ujg:healthpod:signin-t23",
+   "@type": "Transition",
+   "label": "Everything there and the security key is cached",
+   "from": "urn:ujg:healthpod:signin-checking",
+   "to": "urn:ujg:healthpod:signin-done-exit",
+   "tags": [
+    "primary",
+    "outcome"
+   ]
+  },
+  {
+   "@id": "urn:ujg:healthpod:signin-t24",
+   "@type": "Transition",
+   "label": "Key accepted, or “Cancel”: the app opens either way, then without the key",
+   "from": "urn:ujg:healthpod:signin-prompt",
+   "to": "urn:ujg:healthpod:signin-done-exit",
+   "tags": [
+    "outcome"
+   ]
+  },
+  {
+   "@id": "urn:ujg:healthpod:signin-t25",
+   "@type": "Transition",
+   "label": "Tap ×: “Close the login page and use the app without logging in.”",
+   "from": "urn:ujg:healthpod:signin-page",
+   "to": "urn:ujg:healthpod:signin-closed-exit",
+   "tags": [
+    "cancel"
+   ]
+  },
+  {
+   "@id": "urn:ujg:healthpod:signin-journey",
+   "@type": "Journey",
+   "label": "Log in to a pod",
+   "defaultEntryRef": "urn:ujg:healthpod:signin-page-entry",
+   "entryRefs": [
+    "urn:ujg:healthpod:signin-page-entry"
+   ],
+   "stateRefs": [
+    "urn:ujg:healthpod:signin-page",
+    "urn:ujg:healthpod:signin-servers",
+    "urn:ujg:healthpod:signin-register-flow",
+    "urn:ujg:healthpod:signin-waiting",
+    "urn:ujg:healthpod:signin-provider",
+    "urn:ujg:healthpod:signin-checking",
+    "urn:ujg:healthpod:signin-setup-flow",
+    "urn:ujg:healthpod:signin-prompt",
+    "urn:ujg:healthpod:signin-failed",
+    "urn:ujg:healthpod:signin-storage"
+   ],
+   "transitionRefs": [
+    "urn:ujg:healthpod:signin-t1",
+    "urn:ujg:healthpod:signin-t2",
+    "urn:ujg:healthpod:signin-t3",
+    "urn:ujg:healthpod:signin-t4",
+    "urn:ujg:healthpod:signin-t5",
+    "urn:ujg:healthpod:signin-t6",
+    "urn:ujg:healthpod:signin-t7",
+    "urn:ujg:healthpod:signin-t8",
+    "urn:ujg:healthpod:signin-t9",
+    "urn:ujg:healthpod:signin-t10",
+    "urn:ujg:healthpod:signin-t11",
+    "urn:ujg:healthpod:signin-t12",
+    "urn:ujg:healthpod:signin-t13",
+    "urn:ujg:healthpod:signin-t14",
+    "urn:ujg:healthpod:signin-t15",
+    "urn:ujg:healthpod:signin-t16",
+    "urn:ujg:healthpod:signin-t17",
+    "urn:ujg:healthpod:signin-t18",
+    "urn:ujg:healthpod:signin-t19",
+    "urn:ujg:healthpod:signin-t20",
+    "urn:ujg:healthpod:signin-t21",
+    "urn:ujg:healthpod:signin-t22",
+    "urn:ujg:healthpod:signin-t23",
+    "urn:ujg:healthpod:signin-t24",
+    "urn:ujg:healthpod:signin-t25"
+   ],
+   "exitRefs": [
+    "urn:ujg:healthpod:signin-done-exit",
+    "urn:ujg:healthpod:signin-closed-exit"
+   ]
+  },
+  {
+   "@id": "urn:ujg:healthpod:provider-arrive-entry",
+   "@type": "JourneyEntry",
+   "label": "Arrive from HealthPod",
+   "stateRef": "urn:ujg:healthpod:provider-login"
+  },
+  {
+   "@id": "urn:ujg:healthpod:provider-login",
+   "@type": "State",
+   "label": "The provider's own login and consent page; HealthPod asks for openid, profile, offline_access and webid"
+  },
+  {
+   "@id": "urn:ujg:healthpod:provider-ok-exit",
+   "@type": "JourneyExit",
+   "label": "Allowed: back to HealthPod"
+  },
+  {
+   "@id": "urn:ujg:healthpod:provider-no-exit",
+   "@type": "JourneyExit",
+   "label": "Not allowed or window closed"
+  },
+  {
+   "@id": "urn:ujg:healthpod:provider-t1",
+   "@type": "Transition",
+   "label": "Log in and allow HealthPod",
+   "from": "urn:ujg:healthpod:provider-login",
+   "to": "urn:ujg:healthpod:provider-ok-exit",
+   "tags": [
+    "primary"
+   ]
+  },
+  {
+   "@id": "urn:ujg:healthpod:provider-t2",
+   "@type": "Transition",
+   "label": "Refuse or close the window",
+   "from": "urn:ujg:healthpod:provider-login",
+   "to": "urn:ujg:healthpod:provider-no-exit",
+   "tags": [
+    "cancel"
+   ]
+  },
+  {
+   "@id": "urn:ujg:healthpod:provider-journey",
+   "@type": "Journey",
+   "label": "Login at the pod provider (browser)",
+   "defaultEntryRef": "urn:ujg:healthpod:provider-arrive-entry",
+   "entryRefs": [
+    "urn:ujg:healthpod:provider-arrive-entry"
+   ],
+   "stateRefs": [
+    "urn:ujg:healthpod:provider-login"
+   ],
+   "transitionRefs": [
+    "urn:ujg:healthpod:provider-t1",
+    "urn:ujg:healthpod:provider-t2"
+   ],
+   "exitRefs": [
+    "urn:ujg:healthpod:provider-ok-exit",
+    "urn:ujg:healthpod:provider-no-exit"
+   ]
+  },
+  {
+   "@id": "urn:ujg:healthpod:register-open-entry",
+   "@type": "JourneyEntry",
+   "label": "“Register” on the login page",
+   "stateRef": "urn:ujg:healthpod:register-form"
+  },
+  {
+   "@id": "urn:ujg:healthpod:register-form",
+   "@type": "State",
+   "label": "Dialog “Create Account” for the chosen server: “Email Address”, “Password”, “Repeat Password”, “Pod Name”, and a warning that free servers are “experimental and at your own risk”"
+  },
+  {
+   "@id": "urn:ujg:healthpod:register-exists",
+   "@type": "State",
+   "label": "“An account with that email already exists on this server.”; the dialog stays open"
+  },
+  {
+   "@id": "urn:ujg:healthpod:register-closed-exit",
+   "@type": "JourneyExit",
+   "label": "Back on the login page"
+  },
+  {
+   "@id": "urn:ujg:healthpod:register-t1",
+   "@type": "Transition",
+   "label": "“Submit” stays off until all fields are valid (password at least 8 characters)",
+   "from": "urn:ujg:healthpod:register-form",
+   "to": "urn:ujg:healthpod:register-form"
+  },
+  {
+   "@id": "urn:ujg:healthpod:register-t2",
+   "@type": "Transition",
+   "label": "“Submit”: “Account and Pod created successfully!” with the pod's address, or “Account created successfully! You can now log in.”",
+   "from": "urn:ujg:healthpod:register-form",
+   "to": "urn:ujg:healthpod:register-closed-exit",
+   "tags": [
+    "primary",
+    "outcome"
+   ]
+  },
+  {
+   "@id": "urn:ujg:healthpod:register-t3",
+   "@type": "Transition",
+   "label": "“Submit” with an email already registered",
+   "from": "urn:ujg:healthpod:register-form",
+   "to": "urn:ujg:healthpod:register-exists",
+   "tags": [
+    "error"
+   ]
+  },
+  {
+   "@id": "urn:ujg:healthpod:register-t4",
+   "@type": "Transition",
+   "label": "Change the email",
+   "from": "urn:ujg:healthpod:register-exists",
+   "to": "urn:ujg:healthpod:register-form"
+  },
+  {
+   "@id": "urn:ujg:healthpod:register-t5",
+   "@type": "Transition",
+   "label": "“This Solid server does not support account creation from within an app.” (only works with Community Solid Server accounts; the same message appears when the server can't be reached)",
+   "from": "urn:ujg:healthpod:register-form",
+   "to": "urn:ujg:healthpod:register-closed-exit",
+   "tags": [
+    "error"
+   ]
+  },
+  {
+   "@id": "urn:ujg:healthpod:register-t6",
+   "@type": "Transition",
+   "label": "“Cancel”",
+   "from": "urn:ujg:healthpod:register-form",
+   "to": "urn:ujg:healthpod:register-closed-exit",
+   "tags": [
+    "cancel"
+   ]
+  },
+  {
+   "@id": "urn:ujg:healthpod:register-journey",
+   "@type": "Journey",
+   "label": "Register: create an account and pod",
+   "defaultEntryRef": "urn:ujg:healthpod:register-open-entry",
+   "entryRefs": [
+    "urn:ujg:healthpod:register-open-entry"
+   ],
+   "stateRefs": [
+    "urn:ujg:healthpod:register-form",
+    "urn:ujg:healthpod:register-exists"
+   ],
+   "transitionRefs": [
+    "urn:ujg:healthpod:register-t1",
+    "urn:ujg:healthpod:register-t2",
+    "urn:ujg:healthpod:register-t3",
+    "urn:ujg:healthpod:register-t4",
+    "urn:ujg:healthpod:register-t5",
+    "urn:ujg:healthpod:register-t6"
+   ],
+   "exitRefs": [
+    "urn:ujg:healthpod:register-closed-exit"
+   ]
+  },
+  {
+   "@id": "urn:ujg:healthpod:setup-wizard-entry",
+   "@type": "JourneyEntry",
+   "label": "First login, or HealthPod folders missing",
+   "stateRef": "urn:ujg:healthpod:setup-new"
+  },
+  {
+   "@id": "urn:ujg:healthpod:setup-update-entry",
+   "@type": "JourneyEntry",
+   "label": "HealthPod key already in the pod, other folders missing",
+   "stateRef": "urn:ujg:healthpod:setup-update"
+  },
+  {
+   "@id": "urn:ujg:healthpod:setup-new",
+   "@type": "State",
+   "label": "“Welcome to the Solid Personal Online Datastore Setup Wizard”: choose a “SECURITY KEY” and “RETYPE SECURITY KEY”. It encrypts the files; “Please remember this security key as it is required to access the data from your Pod.”"
+  },
+  {
+   "@id": "urn:ujg:healthpod:setup-update",
+   "@type": "State",
+   "label": "“… Update Wizard”: enter the existing security key once; no files are lost"
+  },
+  {
+   "@id": "urn:ujg:healthpod:setup-resources",
+   "@type": "State",
+   "label": "“RESOURCES”: list of the folders and files to be created"
+  },
+  {
+   "@id": "urn:ujg:healthpod:setup-creating",
+   "@type": "State",
+   "label": "“Creating resources...”: folder healthpod/ with data, encryption, sharing, shared, logs, notifications, profile. Access is set with WAC (.acl files): each folder gets its own rules"
+  },
+  {
+   "@id": "urn:ujg:healthpod:setup-logout",
+   "@type": "State",
+   "label": "“Confirm”: log out of the server?"
+  },
+  {
+   "@id": "urn:ujg:healthpod:setup-done-exit",
+   "@type": "JourneyExit",
+   "label": "Pod ready, security key cached"
+  },
+  {
+   "@id": "urn:ujg:healthpod:setup-back-exit",
+   "@type": "JourneyExit",
+   "label": "Back to the login page"
+  },
+  {
+   "@id": "urn:ujg:healthpod:setup-loggedout-exit",
+   "@type": "JourneyExit",
+   "label": "Logged out, in the app"
+  },
+  {
+   "@id": "urn:ujg:healthpod:setup-t1",
+   "@type": "Transition",
+   "label": "“SUBMIT”",
+   "from": "urn:ujg:healthpod:setup-new",
+   "to": "urn:ujg:healthpod:setup-creating",
+   "tags": [
+    "primary",
+    "pod-write"
+   ]
+  },
+  {
+   "@id": "urn:ujg:healthpod:setup-t2",
+   "@type": "Transition",
+   "label": "Keys differ: “Security keys do not match”",
+   "from": "urn:ujg:healthpod:setup-new",
+   "to": "urn:ujg:healthpod:setup-new",
+   "tags": [
+    "error"
+   ]
+  },
+  {
+   "@id": "urn:ujg:healthpod:setup-t3",
+   "@type": "Transition",
+   "label": "“SUBMIT”",
+   "from": "urn:ujg:healthpod:setup-update",
+   "to": "urn:ujg:healthpod:setup-creating",
+   "tags": [
+    "pod-write"
+   ]
+  },
+  {
+   "@id": "urn:ujg:healthpod:setup-t4",
+   "@type": "Transition",
+   "label": "“RESOURCES”",
+   "from": "urn:ujg:healthpod:setup-new",
+   "to": "urn:ujg:healthpod:setup-resources"
+  },
+  {
+   "@id": "urn:ujg:healthpod:setup-t5",
+   "@type": "Transition",
+   "label": "Close the list",
+   "from": "urn:ujg:healthpod:setup-resources",
+   "to": "urn:ujg:healthpod:setup-new",
+   "tags": [
+    "back"
+   ]
+  },
+  {
+   "@id": "urn:ujg:healthpod:setup-t6",
+   "@type": "Transition",
+   "label": "Created",
+   "from": "urn:ujg:healthpod:setup-creating",
+   "to": "urn:ujg:healthpod:setup-done-exit",
+   "tags": [
+    "primary",
+    "outcome"
+   ]
+  },
+  {
+   "@id": "urn:ujg:healthpod:setup-t7",
+   "@type": "Transition",
+   "label": "“Setup failed: …” (first setup). Without WAC, writing the .acl files may fail here: the code knows no ACP",
+   "from": "urn:ujg:healthpod:setup-creating",
+   "to": "urn:ujg:healthpod:setup-new",
+   "tags": [
+    "error"
+   ]
+  },
+  {
+   "@id": "urn:ujg:healthpod:setup-t8",
+   "@type": "Transition",
+   "label": "“Setup failed: …”, for example because the existing key is wrong",
+   "from": "urn:ujg:healthpod:setup-creating",
+   "to": "urn:ujg:healthpod:setup-update",
+   "tags": [
+    "error"
+   ]
+  },
+  {
+   "@id": "urn:ujg:healthpod:setup-t9",
+   "@type": "Transition",
+   "label": "Back arrow",
+   "from": "urn:ujg:healthpod:setup-new",
+   "to": "urn:ujg:healthpod:setup-back-exit",
+   "tags": [
+    "back"
+   ]
+  },
+  {
+   "@id": "urn:ujg:healthpod:setup-t10",
+   "@type": "Transition",
+   "label": "Back arrow",
+   "from": "urn:ujg:healthpod:setup-update",
+   "to": "urn:ujg:healthpod:setup-back-exit",
+   "tags": [
+    "back"
+   ]
+  },
+  {
+   "@id": "urn:ujg:healthpod:setup-t11",
+   "@type": "Transition",
+   "label": "“LOGOUT”",
+   "from": "urn:ujg:healthpod:setup-new",
+   "to": "urn:ujg:healthpod:setup-logout"
+  },
+  {
+   "@id": "urn:ujg:healthpod:setup-t12",
+   "@type": "Transition",
+   "label": "“LOGOUT”",
+   "from": "urn:ujg:healthpod:setup-update",
+   "to": "urn:ujg:healthpod:setup-logout"
+  },
+  {
+   "@id": "urn:ujg:healthpod:setup-t13",
+   "@type": "Transition",
+   "label": "“OK”",
+   "from": "urn:ujg:healthpod:setup-logout",
+   "to": "urn:ujg:healthpod:setup-loggedout-exit"
+  },
+  {
+   "@id": "urn:ujg:healthpod:setup-t14",
+   "@type": "Transition",
+   "label": "“Cancel” (back to the page the user was on)",
+   "from": "urn:ujg:healthpod:setup-logout",
+   "to": "urn:ujg:healthpod:setup-new",
+   "tags": [
+    "cancel"
+   ]
+  },
+  {
+   "@id": "urn:ujg:healthpod:setup-journey",
+   "@type": "Journey",
+   "label": "Set up the pod for HealthPod",
+   "defaultEntryRef": "urn:ujg:healthpod:setup-wizard-entry",
+   "entryRefs": [
+    "urn:ujg:healthpod:setup-wizard-entry",
+    "urn:ujg:healthpod:setup-update-entry"
+   ],
+   "stateRefs": [
+    "urn:ujg:healthpod:setup-new",
+    "urn:ujg:healthpod:setup-update",
+    "urn:ujg:healthpod:setup-resources",
+    "urn:ujg:healthpod:setup-creating",
+    "urn:ujg:healthpod:setup-logout"
+   ],
+   "transitionRefs": [
+    "urn:ujg:healthpod:setup-t1",
+    "urn:ujg:healthpod:setup-t2",
+    "urn:ujg:healthpod:setup-t3",
+    "urn:ujg:healthpod:setup-t4",
+    "urn:ujg:healthpod:setup-t5",
+    "urn:ujg:healthpod:setup-t6",
+    "urn:ujg:healthpod:setup-t7",
+    "urn:ujg:healthpod:setup-t8",
+    "urn:ujg:healthpod:setup-t9",
+    "urn:ujg:healthpod:setup-t10",
+    "urn:ujg:healthpod:setup-t11",
+    "urn:ujg:healthpod:setup-t12",
+    "urn:ujg:healthpod:setup-t13",
+    "urn:ujg:healthpod:setup-t14"
+   ],
+   "exitRefs": [
+    "urn:ujg:healthpod:setup-done-exit",
+    "urn:ujg:healthpod:setup-back-exit",
+    "urn:ujg:healthpod:setup-loggedout-exit"
+   ]
+  },
+  {
+   "@id": "urn:ujg:healthpod:keyprompt-ask-entry",
+   "@type": "JourneyEntry",
+   "label": "A step needs the security key and it isn't cached",
+   "stateRef": "urn:ujg:healthpod:keyprompt-page"
+  },
+  {
+   "@id": "urn:ujg:healthpod:keyprompt-page",
+   "@type": "State",
+   "label": "Page “Security Key”: “Currently logged in as:” WebID; “Each app has its own security key …”; one field, “Submit”, “Cancel”"
+  },
+  {
+   "@id": "urn:ujg:healthpod:keyprompt-wrong",
+   "@type": "State",
+   "label": "“Incorrect Security Key” at the field"
+  },
+  {
+   "@id": "urn:ujg:healthpod:keyprompt-missing",
+   "@type": "State",
+   "label": "Dialog “Pod Not Initialised”: no HealthPod keys on the server; “Please log out and log in again to run the setup …”"
+  },
+  {
+   "@id": "urn:ujg:healthpod:keyprompt-ok-exit",
+   "@type": "JourneyExit",
+   "label": "Key cached on this device"
+  },
+  {
+   "@id": "urn:ujg:healthpod:keyprompt-none-exit",
+   "@type": "JourneyExit",
+   "label": "Continue without the key"
+  },
+  {
+   "@id": "urn:ujg:healthpod:keyprompt-t1",
+   "@type": "Transition",
+   "label": "“Submit” with the right key",
+   "from": "urn:ujg:healthpod:keyprompt-page",
+   "to": "urn:ujg:healthpod:keyprompt-ok-exit",
+   "tags": [
+    "primary",
+    "outcome"
+   ]
+  },
+  {
+   "@id": "urn:ujg:healthpod:keyprompt-t2",
+   "@type": "Transition",
+   "label": "“Submit” with a wrong key",
+   "from": "urn:ujg:healthpod:keyprompt-page",
+   "to": "urn:ujg:healthpod:keyprompt-wrong",
+   "tags": [
+    "error"
+   ]
+  },
+  {
+   "@id": "urn:ujg:healthpod:keyprompt-t3",
+   "@type": "Transition",
+   "label": "Type it again",
+   "from": "urn:ujg:healthpod:keyprompt-wrong",
+   "to": "urn:ujg:healthpod:keyprompt-page"
+  },
+  {
+   "@id": "urn:ujg:healthpod:keyprompt-t4",
+   "@type": "Transition",
+   "label": "Key file not found in the pod: shown instead of the page",
+   "from": "urn:ujg:healthpod:keyprompt-page",
+   "to": "urn:ujg:healthpod:keyprompt-missing",
+   "tags": [
+    "error"
+   ]
+  },
+  {
+   "@id": "urn:ujg:healthpod:keyprompt-t5",
+   "@type": "Transition",
+   "label": "“OK”",
+   "from": "urn:ujg:healthpod:keyprompt-missing",
+   "to": "urn:ujg:healthpod:keyprompt-none-exit"
+  },
+  {
+   "@id": "urn:ujg:healthpod:keyprompt-t6",
+   "@type": "Transition",
+   "label": "“Cancel”. There is no way to reset a forgotten key",
+   "from": "urn:ujg:healthpod:keyprompt-page",
+   "to": "urn:ujg:healthpod:keyprompt-none-exit",
+   "tags": [
+    "cancel"
+   ]
+  },
+  {
+   "@id": "urn:ujg:healthpod:keyprompt-journey",
+   "@type": "Journey",
+   "label": "Enter the security key",
+   "defaultEntryRef": "urn:ujg:healthpod:keyprompt-ask-entry",
+   "entryRefs": [
+    "urn:ujg:healthpod:keyprompt-ask-entry"
+   ],
+   "stateRefs": [
+    "urn:ujg:healthpod:keyprompt-page",
+    "urn:ujg:healthpod:keyprompt-wrong",
+    "urn:ujg:healthpod:keyprompt-missing"
+   ],
+   "transitionRefs": [
+    "urn:ujg:healthpod:keyprompt-t1",
+    "urn:ujg:healthpod:keyprompt-t2",
+    "urn:ujg:healthpod:keyprompt-t3",
+    "urn:ujg:healthpod:keyprompt-t4",
+    "urn:ujg:healthpod:keyprompt-t5",
+    "urn:ujg:healthpod:keyprompt-t6"
+   ],
+   "exitRefs": [
+    "urn:ujg:healthpod:keyprompt-ok-exit",
+    "urn:ujg:healthpod:keyprompt-none-exit"
+   ]
+  },
+  {
+   "@id": "urn:ujg:healthpod:key-tap-entry",
+   "@type": "JourneyEntry",
+   "label": "Tap the security key status",
+   "stateRef": "urn:ujg:healthpod:key-checking"
+  },
+  {
+   "@id": "urn:ujg:healthpod:key-checking",
+   "@type": "State",
+   "label": "Is the user logged in?"
+  },
+  {
+   "@id": "urn:ujg:healthpod:key-login",
+   "@type": "State",
+   "label": "“Login Required”: “Please log in to your Pod first before caching the security key.”"
+  },
+  {
+   "@id": "urn:ujg:healthpod:key-cached",
+   "@type": "State",
+   "label": "Dialog with “Show Security Key”, “Change Security Key”, “Clear Cached Security Key”, “Close”"
+  },
+  {
+   "@id": "urn:ujg:healthpod:key-uncached",
+   "@type": "State",
+   "label": "Dialog with “Cache Security Key” and “Close”"
+  },
+  {
+   "@id": "urn:ujg:healthpod:key-show",
+   "@type": "State",
+   "label": "Table from the key file in the pod; the key itself can't be shown, only what is stored to check it"
+  },
+  {
+   "@id": "urn:ujg:healthpod:key-change",
+   "@type": "State",
+   "label": "“Change Security Key”: current key, new key, new key again"
+  },
+  {
+   "@id": "urn:ujg:healthpod:key-clear",
+   "@type": "State",
+   "label": "“Are you sure you want to clear the locally cached security key?”"
+  },
+  {
+   "@id": "urn:ujg:healthpod:key-enter",
+   "@type": "State",
+   "label": "“Cache Security Key”: enter the key, “Cancel”, “Cache”"
+  },
+  {
+   "@id": "urn:ujg:healthpod:key-invalid",
+   "@type": "State",
+   "label": "“Invalid Security Key”"
+  },
+  {
+   "@id": "urn:ujg:healthpod:key-closed-exit",
+   "@type": "JourneyExit",
+   "label": "Dialog closed"
+  },
+  {
+   "@id": "urn:ujg:healthpod:key-cancelled-exit",
+   "@type": "JourneyExit",
+   "label": "Still not logged in"
+  },
+  {
+   "@id": "urn:ujg:healthpod:key-login-exit",
+   "@type": "JourneyExit",
+   "label": "To the login page"
+  },
+  {
+   "@id": "urn:ujg:healthpod:key-t1",
+   "@type": "Transition",
+   "label": "Not logged in",
+   "from": "urn:ujg:healthpod:key-checking",
+   "to": "urn:ujg:healthpod:key-login",
+   "tags": [
+    "error"
+   ]
+  },
+  {
+   "@id": "urn:ujg:healthpod:key-t2",
+   "@type": "Transition",
+   "label": "“Log In”",
+   "from": "urn:ujg:healthpod:key-login",
+   "to": "urn:ujg:healthpod:key-login-exit"
+  },
+  {
+   "@id": "urn:ujg:healthpod:key-t3",
+   "@type": "Transition",
+   "label": "“Cancel”",
+   "from": "urn:ujg:healthpod:key-login",
+   "to": "urn:ujg:healthpod:key-cancelled-exit",
+   "tags": [
+    "cancel"
+   ]
+  },
+  {
+   "@id": "urn:ujg:healthpod:key-t4",
+   "@type": "Transition",
+   "label": "Logged in, key cached",
+   "from": "urn:ujg:healthpod:key-checking",
+   "to": "urn:ujg:healthpod:key-cached",
+   "tags": [
+    "primary"
+   ]
+  },
+  {
+   "@id": "urn:ujg:healthpod:key-t5",
+   "@type": "Transition",
+   "label": "Logged in, no key cached",
+   "from": "urn:ujg:healthpod:key-checking",
+   "to": "urn:ujg:healthpod:key-uncached"
+  },
+  {
+   "@id": "urn:ujg:healthpod:key-t6",
+   "@type": "Transition",
+   "label": "“Show Security Key”",
+   "from": "urn:ujg:healthpod:key-cached",
+   "to": "urn:ujg:healthpod:key-show"
+  },
+  {
+   "@id": "urn:ujg:healthpod:key-t7",
+   "@type": "Transition",
+   "label": "“Close”",
+   "from": "urn:ujg:healthpod:key-show",
+   "to": "urn:ujg:healthpod:key-cached",
+   "tags": [
+    "back"
+   ]
+  },
+  {
+   "@id": "urn:ujg:healthpod:key-t8",
+   "@type": "Transition",
+   "label": "“Change Security Key”",
+   "from": "urn:ujg:healthpod:key-cached",
+   "to": "urn:ujg:healthpod:key-change"
+  },
+  {
+   "@id": "urn:ujg:healthpod:key-t9",
+   "@type": "Transition",
+   "label": "“Submit”: “Successfully changed the security key!”",
+   "from": "urn:ujg:healthpod:key-change",
+   "to": "urn:ujg:healthpod:key-closed-exit",
+   "tags": [
+    "outcome",
+    "pod-write"
+   ]
+  },
+  {
+   "@id": "urn:ujg:healthpod:key-t10",
+   "@type": "Transition",
+   "label": "“Incorrect current security key!” or “Failed to change security key! …”",
+   "from": "urn:ujg:healthpod:key-change",
+   "to": "urn:ujg:healthpod:key-cached",
+   "tags": [
+    "error"
+   ]
+  },
+  {
+   "@id": "urn:ujg:healthpod:key-t11",
+   "@type": "Transition",
+   "label": "“Cancel”",
+   "from": "urn:ujg:healthpod:key-change",
+   "to": "urn:ujg:healthpod:key-cached",
+   "tags": [
+    "cancel"
+   ]
+  },
+  {
+   "@id": "urn:ujg:healthpod:key-t12",
+   "@type": "Transition",
+   "label": "“Clear Cached Security Key”",
+   "from": "urn:ujg:healthpod:key-cached",
+   "to": "urn:ujg:healthpod:key-clear"
+  },
+  {
+   "@id": "urn:ujg:healthpod:key-t13",
+   "@type": "Transition",
+   "label": "“Clear”: removed from this device, not from the pod",
+   "from": "urn:ujg:healthpod:key-clear",
+   "to": "urn:ujg:healthpod:key-closed-exit",
+   "tags": [
+    "delete"
+   ]
+  },
+  {
+   "@id": "urn:ujg:healthpod:key-t14",
+   "@type": "Transition",
+   "label": "“Cancel”",
+   "from": "urn:ujg:healthpod:key-clear",
+   "to": "urn:ujg:healthpod:key-cached",
+   "tags": [
+    "cancel"
+   ]
+  },
+  {
+   "@id": "urn:ujg:healthpod:key-t15",
+   "@type": "Transition",
+   "label": "“Cache Security Key”",
+   "from": "urn:ujg:healthpod:key-uncached",
+   "to": "urn:ujg:healthpod:key-enter"
+  },
+  {
+   "@id": "urn:ujg:healthpod:key-t16",
+   "@type": "Transition",
+   "label": "“Cache” with the right key",
+   "from": "urn:ujg:healthpod:key-enter",
+   "to": "urn:ujg:healthpod:key-closed-exit",
+   "tags": [
+    "outcome"
+   ]
+  },
+  {
+   "@id": "urn:ujg:healthpod:key-t17",
+   "@type": "Transition",
+   "label": "“Cache” with a wrong key",
+   "from": "urn:ujg:healthpod:key-enter",
+   "to": "urn:ujg:healthpod:key-invalid",
+   "tags": [
+    "error"
+   ]
+  },
+  {
+   "@id": "urn:ujg:healthpod:key-t18",
+   "@type": "Transition",
+   "label": "“OK”",
+   "from": "urn:ujg:healthpod:key-invalid",
+   "to": "urn:ujg:healthpod:key-uncached",
+   "tags": [
+    "back"
+   ]
+  },
+  {
+   "@id": "urn:ujg:healthpod:key-t19",
+   "@type": "Transition",
+   "label": "“Cancel”",
+   "from": "urn:ujg:healthpod:key-enter",
+   "to": "urn:ujg:healthpod:key-uncached",
+   "tags": [
+    "cancel"
+   ]
+  },
+  {
+   "@id": "urn:ujg:healthpod:key-t20",
+   "@type": "Transition",
+   "label": "“Close”",
+   "from": "urn:ujg:healthpod:key-cached",
+   "to": "urn:ujg:healthpod:key-closed-exit",
+   "tags": [
+    "back"
+   ]
+  },
+  {
+   "@id": "urn:ujg:healthpod:key-t21",
+   "@type": "Transition",
+   "label": "“Close”",
+   "from": "urn:ujg:healthpod:key-uncached",
+   "to": "urn:ujg:healthpod:key-closed-exit",
+   "tags": [
+    "back"
+   ]
+  },
+  {
+   "@id": "urn:ujg:healthpod:key-journey",
+   "@type": "Journey",
+   "label": "Security Key Management",
+   "defaultEntryRef": "urn:ujg:healthpod:key-tap-entry",
+   "entryRefs": [
+    "urn:ujg:healthpod:key-tap-entry"
+   ],
+   "stateRefs": [
+    "urn:ujg:healthpod:key-checking",
+    "urn:ujg:healthpod:key-login",
+    "urn:ujg:healthpod:key-cached",
+    "urn:ujg:healthpod:key-uncached",
+    "urn:ujg:healthpod:key-show",
+    "urn:ujg:healthpod:key-change",
+    "urn:ujg:healthpod:key-clear",
+    "urn:ujg:healthpod:key-enter",
+    "urn:ujg:healthpod:key-invalid"
+   ],
+   "transitionRefs": [
+    "urn:ujg:healthpod:key-t1",
+    "urn:ujg:healthpod:key-t2",
+    "urn:ujg:healthpod:key-t3",
+    "urn:ujg:healthpod:key-t4",
+    "urn:ujg:healthpod:key-t5",
+    "urn:ujg:healthpod:key-t6",
+    "urn:ujg:healthpod:key-t7",
+    "urn:ujg:healthpod:key-t8",
+    "urn:ujg:healthpod:key-t9",
+    "urn:ujg:healthpod:key-t10",
+    "urn:ujg:healthpod:key-t11",
+    "urn:ujg:healthpod:key-t12",
+    "urn:ujg:healthpod:key-t13",
+    "urn:ujg:healthpod:key-t14",
+    "urn:ujg:healthpod:key-t15",
+    "urn:ujg:healthpod:key-t16",
+    "urn:ujg:healthpod:key-t17",
+    "urn:ujg:healthpod:key-t18",
+    "urn:ujg:healthpod:key-t19",
+    "urn:ujg:healthpod:key-t20",
+    "urn:ujg:healthpod:key-t21"
+   ],
+   "exitRefs": [
+    "urn:ujg:healthpod:key-closed-exit",
+    "urn:ujg:healthpod:key-cancelled-exit",
+    "urn:ujg:healthpod:key-login-exit"
+   ]
+  },
+  {
+   "@id": "urn:ujg:healthpod:profile-open-entry",
+   "@type": "JourneyEntry",
+   "label": "“Profile”",
+   "stateRef": "urn:ujg:healthpod:profile-edit"
+  },
+  {
+   "@id": "urn:ujg:healthpod:profile-edit",
+   "@type": "State",
+   "label": "“Edit Profile”: photo, “Display Name”, “Profile visibility” (only when logged in), and settings: “Button Order”, “Menu Layout”, “Window Size” (desktop), “Login Page”; “Default” resets the settings"
+  },
+  {
+   "@id": "urn:ujg:healthpod:profile-photo",
+   "@type": "State",
+   "label": "Choose a png or jpg under 2 MB and crop it"
+  },
+  {
+   "@id": "urn:ujg:healthpod:profile-public",
+   "@type": "State",
+   "label": "“Public”: “Stored as plaintext linked data; readable by anyone with the URL.” (WAC, public read on healthpod/profile/)"
+  },
+  {
+   "@id": "urn:ujg:healthpod:profile-closed-exit",
+   "@type": "JourneyExit",
+   "label": "Dialog closed"
+  },
+  {
+   "@id": "urn:ujg:healthpod:profile-t1",
+   "@type": "Transition",
+   "label": "“Upload Photo” or “Change Photo”",
+   "from": "urn:ujg:healthpod:profile-edit",
+   "to": "urn:ujg:healthpod:profile-photo"
+  },
+  {
+   "@id": "urn:ujg:healthpod:profile-t2",
+   "@type": "Transition",
+   "label": "“Confirm” or “Cancel”",
+   "from": "urn:ujg:healthpod:profile-photo",
+   "to": "urn:ujg:healthpod:profile-edit"
+  },
+  {
+   "@id": "urn:ujg:healthpod:profile-t3",
+   "@type": "Transition",
+   "label": "“Image must be smaller than 2 MB”",
+   "from": "urn:ujg:healthpod:profile-photo",
+   "to": "urn:ujg:healthpod:profile-edit",
+   "tags": [
+    "error"
+   ]
+  },
+  {
+   "@id": "urn:ujg:healthpod:profile-t4",
+   "@type": "Transition",
+   "label": "Switch from “Private” (encrypted, the default) to “Public”",
+   "from": "urn:ujg:healthpod:profile-edit",
+   "to": "urn:ujg:healthpod:profile-public"
+  },
+  {
+   "@id": "urn:ujg:healthpod:profile-t5",
+   "@type": "Transition",
+   "label": "Switch back to “Private”",
+   "from": "urn:ujg:healthpod:profile-public",
+   "to": "urn:ujg:healthpod:profile-edit",
+   "tags": [
+    "back"
+   ]
+  },
+  {
+   "@id": "urn:ujg:healthpod:profile-t6",
+   "@type": "Transition",
+   "label": "“Save”",
+   "from": "urn:ujg:healthpod:profile-public",
+   "to": "urn:ujg:healthpod:profile-closed-exit",
+   "tags": [
+    "pod-write"
+   ]
+  },
+  {
+   "@id": "urn:ujg:healthpod:profile-t7",
+   "@type": "Transition",
+   "label": "“Save”: profile goes to the pod, or stays on the device when signed out; settings always stay on the device",
+   "from": "urn:ujg:healthpod:profile-edit",
+   "to": "urn:ujg:healthpod:profile-closed-exit",
+   "tags": [
+    "primary",
+    "outcome",
+    "pod-write"
+   ]
+  },
+  {
+   "@id": "urn:ujg:healthpod:profile-t8",
+   "@type": "Transition",
+   "label": "“Failed to save profile: …”",
+   "from": "urn:ujg:healthpod:profile-edit",
+   "to": "urn:ujg:healthpod:profile-edit",
+   "tags": [
+    "error"
+   ]
+  },
+  {
+   "@id": "urn:ujg:healthpod:profile-t9",
+   "@type": "Transition",
+   "label": "“Cancel”",
+   "from": "urn:ujg:healthpod:profile-edit",
+   "to": "urn:ujg:healthpod:profile-closed-exit",
+   "tags": [
+    "cancel"
+   ]
+  },
+  {
+   "@id": "urn:ujg:healthpod:profile-journey",
+   "@type": "Journey",
+   "label": "Profile and settings",
+   "defaultEntryRef": "urn:ujg:healthpod:profile-open-entry",
+   "entryRefs": [
+    "urn:ujg:healthpod:profile-open-entry"
+   ],
+   "stateRefs": [
+    "urn:ujg:healthpod:profile-edit",
+    "urn:ujg:healthpod:profile-photo",
+    "urn:ujg:healthpod:profile-public"
+   ],
+   "transitionRefs": [
+    "urn:ujg:healthpod:profile-t1",
+    "urn:ujg:healthpod:profile-t2",
+    "urn:ujg:healthpod:profile-t3",
+    "urn:ujg:healthpod:profile-t4",
+    "urn:ujg:healthpod:profile-t5",
+    "urn:ujg:healthpod:profile-t6",
+    "urn:ujg:healthpod:profile-t7",
+    "urn:ujg:healthpod:profile-t8",
+    "urn:ujg:healthpod:profile-t9"
+   ],
+   "exitRefs": [
+    "urn:ujg:healthpod:profile-closed-exit"
+   ]
+  },
+  {
+   "@id": "urn:ujg:healthpod:password-open-entry",
+   "@type": "JourneyEntry",
+   "label": "“Change Pod Password”",
+   "stateRef": "urn:ujg:healthpod:password-form"
+  },
+  {
+   "@id": "urn:ujg:healthpod:password-form",
+   "@type": "State",
+   "label": "“Account Email Address”, “Current Password”, “New Password”, “Repeat New Password”. It is the pod account's password, not the security key, and applies to all apps"
+  },
+  {
+   "@id": "urn:ujg:healthpod:password-closed-exit",
+   "@type": "JourneyExit",
+   "label": "Dialog closed"
+  },
+  {
+   "@id": "urn:ujg:healthpod:password-t1",
+   "@type": "Transition",
+   "label": "“Submit”: “Successfully changed the account password!”",
+   "from": "urn:ujg:healthpod:password-form",
+   "to": "urn:ujg:healthpod:password-closed-exit",
+   "tags": [
+    "primary",
+    "outcome"
+   ]
+  },
+  {
+   "@id": "urn:ujg:healthpod:password-t2",
+   "@type": "Transition",
+   "label": "“Incorrect email or current password!”",
+   "from": "urn:ujg:healthpod:password-form",
+   "to": "urn:ujg:healthpod:password-form",
+   "tags": [
+    "error"
+   ]
+  },
+  {
+   "@id": "urn:ujg:healthpod:password-t3",
+   "@type": "Transition",
+   "label": "“This Solid server does not support changing the password from within an app.”",
+   "from": "urn:ujg:healthpod:password-form",
+   "to": "urn:ujg:healthpod:password-closed-exit",
+   "tags": [
+    "error"
+   ]
+  },
+  {
+   "@id": "urn:ujg:healthpod:password-t4",
+   "@type": "Transition",
+   "label": "“Cancel”",
+   "from": "urn:ujg:healthpod:password-form",
+   "to": "urn:ujg:healthpod:password-closed-exit",
+   "tags": [
+    "cancel"
+   ]
+  },
+  {
+   "@id": "urn:ujg:healthpod:password-journey",
+   "@type": "Journey",
+   "label": "Change Pod Password",
+   "defaultEntryRef": "urn:ujg:healthpod:password-open-entry",
+   "entryRefs": [
+    "urn:ujg:healthpod:password-open-entry"
+   ],
+   "stateRefs": [
+    "urn:ujg:healthpod:password-form"
+   ],
+   "transitionRefs": [
+    "urn:ujg:healthpod:password-t1",
+    "urn:ujg:healthpod:password-t2",
+    "urn:ujg:healthpod:password-t3",
+    "urn:ujg:healthpod:password-t4"
+   ],
+   "exitRefs": [
+    "urn:ujg:healthpod:password-closed-exit"
+   ]
+  },
+  {
+   "@id": "urn:ujg:healthpod:backup-open-entry",
+   "@type": "JourneyEntry",
+   "label": "“Backup Pod”",
+   "stateRef": "urn:ujg:healthpod:backup-dialog"
+  },
+  {
+   "@id": "urn:ujg:healthpod:backup-dialog",
+   "@type": "State",
+   "label": "Dialog “Backup”: “Export Backup”, “Import Backup”, “Close”"
+  },
+  {
+   "@id": "urn:ujg:healthpod:backup-export",
+   "@type": "State",
+   "label": "“Export Backup”: enter the security key; the file will be encrypted with it. Files that can't be read as text, such as photos, are left out without a message"
+  },
+  {
+   "@id": "urn:ujg:healthpod:backup-warn",
+   "@type": "State",
+   "label": "“Restart Required”: restoring replaces the contents of HealthPod's data folder"
+  },
+  {
+   "@id": "urn:ujg:healthpod:backup-import",
+   "@type": "State",
+   "label": "Backup file (.solidbak) chosen: enter its “Original Security Key” and the “Current Security Key”"
+  },
+  {
+   "@id": "urn:ujg:healthpod:backup-restart",
+   "@type": "State",
+   "label": "“Close and Reopen” (web: “Reload Required”): “Restored … files.”"
+  },
+  {
+   "@id": "urn:ujg:healthpod:backup-error",
+   "@type": "State",
+   "label": "Message in the dialog: “Incorrect security key.”, “This backup was created by a different application …”, “Backup failed: …”, “Restore failed: …”"
+  },
+  {
+   "@id": "urn:ujg:healthpod:backup-closed-exit",
+   "@type": "JourneyExit",
+   "label": "Dialog closed"
+  },
+  {
+   "@id": "urn:ujg:healthpod:backup-quit-exit",
+   "@type": "JourneyExit",
+   "label": "App closed; open it again by hand"
+  },
+  {
+   "@id": "urn:ujg:healthpod:backup-t1",
+   "@type": "Transition",
+   "label": "“Export Backup”",
+   "from": "urn:ujg:healthpod:backup-dialog",
+   "to": "urn:ujg:healthpod:backup-export",
+   "tags": [
+    "primary"
+   ]
+  },
+  {
+   "@id": "urn:ujg:healthpod:backup-t2",
+   "@type": "Transition",
+   "label": "“Continue” and save: “Backed up … files to …”",
+   "from": "urn:ujg:healthpod:backup-export",
+   "to": "urn:ujg:healthpod:backup-dialog",
+   "tags": [
+    "primary",
+    "outcome"
+   ]
+  },
+  {
+   "@id": "urn:ujg:healthpod:backup-t3",
+   "@type": "Transition",
+   "label": "Web: the browser saves the file, but HealthPod says “Backup cancelled.”",
+   "from": "urn:ujg:healthpod:backup-export",
+   "to": "urn:ujg:healthpod:backup-dialog",
+   "tags": [
+    "error"
+   ]
+  },
+  {
+   "@id": "urn:ujg:healthpod:backup-t4",
+   "@type": "Transition",
+   "label": "“Cancel”, or save dialog closed",
+   "from": "urn:ujg:healthpod:backup-export",
+   "to": "urn:ujg:healthpod:backup-dialog",
+   "tags": [
+    "cancel"
+   ]
+  },
+  {
+   "@id": "urn:ujg:healthpod:backup-t5",
+   "@type": "Transition",
+   "label": "Wrong key or reading fails",
+   "from": "urn:ujg:healthpod:backup-export",
+   "to": "urn:ujg:healthpod:backup-error",
+   "tags": [
+    "error"
+   ]
+  },
+  {
+   "@id": "urn:ujg:healthpod:backup-t6",
+   "@type": "Transition",
+   "label": "“Import Backup”",
+   "from": "urn:ujg:healthpod:backup-dialog",
+   "to": "urn:ujg:healthpod:backup-warn"
+  },
+  {
+   "@id": "urn:ujg:healthpod:backup-t7",
+   "@type": "Transition",
+   "label": "“Continue”, then choose the file",
+   "from": "urn:ujg:healthpod:backup-warn",
+   "to": "urn:ujg:healthpod:backup-import"
+  },
+  {
+   "@id": "urn:ujg:healthpod:backup-t8",
+   "@type": "Transition",
+   "label": "“Cancel”: “Import cancelled.”",
+   "from": "urn:ujg:healthpod:backup-warn",
+   "to": "urn:ujg:healthpod:backup-dialog",
+   "tags": [
+    "cancel"
+   ]
+  },
+  {
+   "@id": "urn:ujg:healthpod:backup-t9",
+   "@type": "Transition",
+   "label": "Not a HealthPod backup",
+   "from": "urn:ujg:healthpod:backup-warn",
+   "to": "urn:ujg:healthpod:backup-error",
+   "tags": [
+    "error"
+   ]
+  },
+  {
+   "@id": "urn:ujg:healthpod:backup-t10",
+   "@type": "Transition",
+   "label": "“Continue”: files not in the backup are deleted, also photos the export left out; the others are overwritten",
+   "from": "urn:ujg:healthpod:backup-import",
+   "to": "urn:ujg:healthpod:backup-restart",
+   "tags": [
+    "outcome",
+    "pod-write",
+    "delete"
+   ]
+  },
+  {
+   "@id": "urn:ujg:healthpod:backup-t11",
+   "@type": "Transition",
+   "label": "“Cancel”: “Import cancelled.”",
+   "from": "urn:ujg:healthpod:backup-import",
+   "to": "urn:ujg:healthpod:backup-dialog",
+   "tags": [
+    "cancel"
+   ]
+  },
+  {
+   "@id": "urn:ujg:healthpod:backup-t12",
+   "@type": "Transition",
+   "label": "Wrong key",
+   "from": "urn:ujg:healthpod:backup-import",
+   "to": "urn:ujg:healthpod:backup-error",
+   "tags": [
+    "error"
+   ]
+  },
+  {
+   "@id": "urn:ujg:healthpod:backup-t13",
+   "@type": "Transition",
+   "label": "Try again",
+   "from": "urn:ujg:healthpod:backup-error",
+   "to": "urn:ujg:healthpod:backup-dialog",
+   "tags": [
+    "back"
+   ]
+  },
+  {
+   "@id": "urn:ujg:healthpod:backup-t14",
+   "@type": "Transition",
+   "label": "“Close App”",
+   "from": "urn:ujg:healthpod:backup-restart",
+   "to": "urn:ujg:healthpod:backup-quit-exit"
+  },
+  {
+   "@id": "urn:ujg:healthpod:backup-t15",
+   "@type": "Transition",
+   "label": "Web: “OK”, then reload the page",
+   "from": "urn:ujg:healthpod:backup-restart",
+   "to": "urn:ujg:healthpod:backup-closed-exit"
+  },
+  {
+   "@id": "urn:ujg:healthpod:backup-t16",
+   "@type": "Transition",
+   "label": "“Close”",
+   "from": "urn:ujg:healthpod:backup-dialog",
+   "to": "urn:ujg:healthpod:backup-closed-exit",
+   "tags": [
+    "back"
+   ]
+  },
+  {
+   "@id": "urn:ujg:healthpod:backup-journey",
+   "@type": "Journey",
+   "label": "Backup Pod: export and restore HealthPod's data folder",
+   "defaultEntryRef": "urn:ujg:healthpod:backup-open-entry",
+   "entryRefs": [
+    "urn:ujg:healthpod:backup-open-entry"
+   ],
+   "stateRefs": [
+    "urn:ujg:healthpod:backup-dialog",
+    "urn:ujg:healthpod:backup-export",
+    "urn:ujg:healthpod:backup-warn",
+    "urn:ujg:healthpod:backup-import",
+    "urn:ujg:healthpod:backup-restart",
+    "urn:ujg:healthpod:backup-error"
+   ],
+   "transitionRefs": [
+    "urn:ujg:healthpod:backup-t1",
+    "urn:ujg:healthpod:backup-t2",
+    "urn:ujg:healthpod:backup-t3",
+    "urn:ujg:healthpod:backup-t4",
+    "urn:ujg:healthpod:backup-t5",
+    "urn:ujg:healthpod:backup-t6",
+    "urn:ujg:healthpod:backup-t7",
+    "urn:ujg:healthpod:backup-t8",
+    "urn:ujg:healthpod:backup-t9",
+    "urn:ujg:healthpod:backup-t10",
+    "urn:ujg:healthpod:backup-t11",
+    "urn:ujg:healthpod:backup-t12",
+    "urn:ujg:healthpod:backup-t13",
+    "urn:ujg:healthpod:backup-t14",
+    "urn:ujg:healthpod:backup-t15",
+    "urn:ujg:healthpod:backup-t16"
+   ],
+   "exitRefs": [
+    "urn:ujg:healthpod:backup-closed-exit",
+    "urn:ujg:healthpod:backup-quit-exit"
+   ]
+  },
+  {
+   "@id": "urn:ujg:healthpod:about-open-entry",
+   "@type": "JourneyEntry",
+   "label": "Tap ⓘ",
+   "stateRef": "urn:ujg:healthpod:about-about"
+  },
+  {
+   "@id": "urn:ujg:healthpod:about-about",
+   "@type": "State",
+   "label": "About HealthPod: version, description, links; “Feedback” is switched off"
+  },
+  {
+   "@id": "urn:ujg:healthpod:about-closed-exit",
+   "@type": "JourneyExit",
+   "label": "Closed"
+  },
+  {
+   "@id": "urn:ujg:healthpod:about-licenses",
+   "@type": "State",
+   "label": "Licences of the libraries used"
+  },
+  {
+   "@id": "urn:ujg:healthpod:about-t1",
+   "@type": "Transition",
+   "label": "“View licenses”",
+   "from": "urn:ujg:healthpod:about-about",
+   "to": "urn:ujg:healthpod:about-licenses"
+  },
+  {
+   "@id": "urn:ujg:healthpod:about-t2",
+   "@type": "Transition",
+   "label": "Back",
+   "from": "urn:ujg:healthpod:about-licenses",
+   "to": "urn:ujg:healthpod:about-about",
+   "tags": [
+    "back"
+   ]
+  },
+  {
+   "@id": "urn:ujg:healthpod:about-t3",
+   "@type": "Transition",
+   "label": "Close",
+   "from": "urn:ujg:healthpod:about-about",
+   "to": "urn:ujg:healthpod:about-closed-exit",
+   "tags": [
+    "back"
+   ]
+  },
+  {
+   "@id": "urn:ujg:healthpod:about-journey",
+   "@type": "Journey",
+   "label": "About HealthPod",
+   "defaultEntryRef": "urn:ujg:healthpod:about-open-entry",
+   "entryRefs": [
+    "urn:ujg:healthpod:about-open-entry"
+   ],
+   "stateRefs": [
+    "urn:ujg:healthpod:about-about",
+    "urn:ujg:healthpod:about-licenses"
+   ],
+   "transitionRefs": [
+    "urn:ujg:healthpod:about-t1",
+    "urn:ujg:healthpod:about-t2",
+    "urn:ujg:healthpod:about-t3"
+   ],
+   "exitRefs": [
+    "urn:ujg:healthpod:about-closed-exit"
+   ]
+  },
+  {
+   "@id": "urn:ujg:healthpod:logout-open-entry",
+   "@type": "JourneyEntry",
+   "label": "“Logout”",
+   "stateRef": "urn:ujg:healthpod:logout-confirm"
+  },
+  {
+   "@id": "urn:ujg:healthpod:logout-confirm",
+   "@type": "State",
+   "label": "“Confirm”: “Logout … from …?”"
+  },
+  {
+   "@id": "urn:ujg:healthpod:logout-failed",
+   "@type": "State",
+   "label": "“Logging out failed”"
+  },
+  {
+   "@id": "urn:ujg:healthpod:logout-out-exit",
+   "@type": "JourneyExit",
+   "label": "Logged out; the cached security key is removed too"
+  },
+  {
+   "@id": "urn:ujg:healthpod:logout-stay-exit",
+   "@type": "JourneyExit",
+   "label": "Still in the app"
+  },
+  {
+   "@id": "urn:ujg:healthpod:logout-t1",
+   "@type": "Transition",
+   "label": "“OK”",
+   "from": "urn:ujg:healthpod:logout-confirm",
+   "to": "urn:ujg:healthpod:logout-out-exit",
+   "tags": [
+    "primary",
+    "outcome"
+   ]
+  },
+  {
+   "@id": "urn:ujg:healthpod:logout-t2",
+   "@type": "Transition",
+   "label": "“Cancel”",
+   "from": "urn:ujg:healthpod:logout-confirm",
+   "to": "urn:ujg:healthpod:logout-stay-exit",
+   "tags": [
+    "cancel"
+   ]
+  },
+  {
+   "@id": "urn:ujg:healthpod:logout-t3",
+   "@type": "Transition",
+   "label": "“OK”, but the login data can't be removed",
+   "from": "urn:ujg:healthpod:logout-confirm",
+   "to": "urn:ujg:healthpod:logout-failed",
+   "tags": [
+    "error"
+   ]
+  },
+  {
+   "@id": "urn:ujg:healthpod:logout-t4",
+   "@type": "Transition",
+   "label": "“Dismiss”",
+   "from": "urn:ujg:healthpod:logout-failed",
+   "to": "urn:ujg:healthpod:logout-stay-exit",
+   "tags": [
+    "back"
+   ]
+  },
+  {
+   "@id": "urn:ujg:healthpod:logout-journey",
+   "@type": "Journey",
+   "label": "Logout",
+   "defaultEntryRef": "urn:ujg:healthpod:logout-open-entry",
+   "entryRefs": [
+    "urn:ujg:healthpod:logout-open-entry"
+   ],
+   "stateRefs": [
+    "urn:ujg:healthpod:logout-confirm",
+    "urn:ujg:healthpod:logout-failed"
+   ],
+   "transitionRefs": [
+    "urn:ujg:healthpod:logout-t1",
+    "urn:ujg:healthpod:logout-t2",
+    "urn:ujg:healthpod:logout-t3",
+    "urn:ujg:healthpod:logout-t4"
+   ],
+   "exitRefs": [
+    "urn:ujg:healthpod:logout-out-exit",
+    "urn:ujg:healthpod:logout-stay-exit"
+   ]
+  },
+  {
+   "@id": "urn:ujg:healthpod:app-starting-surface",
+   "@type": "Surface",
+   "graphNodeRef": "urn:ujg:healthpod:app-starting"
+  },
+  {
+   "@id": "urn:ujg:healthpod:home-signedout-surface",
+   "@type": "Surface",
+   "graphNodeRef": "urn:ujg:healthpod:home-signedout"
+  },
+  {
+   "@id": "urn:ujg:healthpod:home-overview-surface",
+   "@type": "Surface",
+   "graphNodeRef": "urn:ujg:healthpod:home-overview"
+  },
+  {
+   "@id": "urn:ujg:healthpod:home-manage-surface",
+   "@type": "Surface",
+   "graphNodeRef": "urn:ujg:healthpod:home-manage"
+  },
+  {
+   "@id": "urn:ujg:healthpod:home-plan-surface",
+   "@type": "Surface",
+   "graphNodeRef": "urn:ujg:healthpod:home-plan"
+  },
+  {
+   "@id": "urn:ujg:healthpod:home-plansaved-surface",
+   "@type": "Surface",
+   "graphNodeRef": "urn:ujg:healthpod:home-plansaved"
+  },
+  {
+   "@id": "urn:ujg:healthpod:home-details-surface",
+   "@type": "Surface",
+   "graphNodeRef": "urn:ujg:healthpod:home-details"
+  },
+  {
+   "@id": "urn:ujg:healthpod:home-noname-surface",
+   "@type": "Surface",
+   "graphNodeRef": "urn:ujg:healthpod:home-noname"
+  },
+  {
+   "@id": "urn:ujg:healthpod:home-filled-surface",
+   "@type": "Surface",
+   "graphNodeRef": "urn:ujg:healthpod:home-filled"
+  },
+  {
+   "@id": "urn:ujg:healthpod:record-form-surface",
+   "@type": "Surface",
+   "graphNodeRef": "urn:ujg:healthpod:record-form"
+  },
+  {
+   "@id": "urn:ujg:healthpod:record-empty-surface",
+   "@type": "Surface",
+   "graphNodeRef": "urn:ujg:healthpod:record-empty"
+  },
+  {
+   "@id": "urn:ujg:healthpod:record-saved-surface",
+   "@type": "Surface",
+   "graphNodeRef": "urn:ujg:healthpod:record-saved"
+  },
+  {
+   "@id": "urn:ujg:healthpod:record-nologin-surface",
+   "@type": "Surface",
+   "graphNodeRef": "urn:ujg:healthpod:record-nologin"
+  },
+  {
+   "@id": "urn:ujg:healthpod:data-table-surface",
+   "@type": "Surface",
+   "graphNodeRef": "urn:ujg:healthpod:data-table"
+  },
+  {
+   "@id": "urn:ujg:healthpod:data-edit-surface",
+   "@type": "Surface",
+   "graphNodeRef": "urn:ujg:healthpod:data-edit"
+  },
+  {
+   "@id": "urn:ujg:healthpod:data-lost-surface",
+   "@type": "Surface",
+   "graphNodeRef": "urn:ujg:healthpod:data-lost"
+  },
+  {
+   "@id": "urn:ujg:healthpod:data-confirm-surface",
+   "@type": "Surface",
+   "graphNodeRef": "urn:ujg:healthpod:data-confirm"
+  },
+  {
+   "@id": "urn:ujg:healthpod:data-deleted-surface",
+   "@type": "Surface",
+   "graphNodeRef": "urn:ujg:healthpod:data-deleted"
+  },
+  {
+   "@id": "urn:ujg:healthpod:medical-none-surface",
+   "@type": "Surface",
+   "graphNodeRef": "urn:ujg:healthpod:medical-none"
+  },
+  {
+   "@id": "urn:ujg:healthpod:medical-heart-surface",
+   "@type": "Surface",
+   "graphNodeRef": "urn:ujg:healthpod:medical-heart"
+  },
+  {
+   "@id": "urn:ujg:healthpod:medical-medexample-surface",
+   "@type": "Surface",
+   "graphNodeRef": "urn:ujg:healthpod:medical-medexample"
+  },
+  {
+   "@id": "urn:ujg:healthpod:medical-medications-surface",
+   "@type": "Surface",
+   "graphNodeRef": "urn:ujg:healthpod:medical-medications"
+  },
+  {
+   "@id": "urn:ujg:healthpod:medical-vacexample-surface",
+   "@type": "Surface",
+   "graphNodeRef": "urn:ujg:healthpod:medical-vacexample"
+  },
+  {
+   "@id": "urn:ujg:healthpod:medical-vaccinations-surface",
+   "@type": "Surface",
+   "graphNodeRef": "urn:ujg:healthpod:medical-vaccinations"
+  },
+  {
+   "@id": "urn:ujg:healthpod:analyse-ask-surface",
+   "@type": "Surface",
+   "graphNodeRef": "urn:ujg:healthpod:analyse-ask"
+  },
+  {
+   "@id": "urn:ujg:healthpod:analyse-failed-surface",
+   "@type": "Surface",
+   "graphNodeRef": "urn:ujg:healthpod:analyse-failed"
+  },
+  {
+   "@id": "urn:ujg:healthpod:analyse-sharing-surface",
+   "@type": "Surface",
+   "graphNodeRef": "urn:ujg:healthpod:analyse-sharing"
+  },
+  {
+   "@id": "urn:ujg:healthpod:analyse-running-surface",
+   "@type": "Surface",
+   "graphNodeRef": "urn:ujg:healthpod:analyse-running"
+  },
+  {
+   "@id": "urn:ujg:healthpod:analyse-result-surface",
+   "@type": "Surface",
+   "graphNodeRef": "urn:ujg:healthpod:analyse-result"
+  },
+  {
+   "@id": "urn:ujg:healthpod:analyse-past-surface",
+   "@type": "Surface",
+   "graphNodeRef": "urn:ujg:healthpod:analyse-past"
+  },
+  {
+   "@id": "urn:ujg:healthpod:analyse-revoke-surface",
+   "@type": "Surface",
+   "graphNodeRef": "urn:ujg:healthpod:analyse-revoke"
+  },
+  {
+   "@id": "urn:ujg:healthpod:pathology-none-surface",
+   "@type": "Surface",
+   "graphNodeRef": "urn:ujg:healthpod:pathology-none"
+  },
+  {
+   "@id": "urn:ujg:healthpod:pathology-upload-surface",
+   "@type": "Surface",
+   "graphNodeRef": "urn:ujg:healthpod:pathology-upload"
+  },
+  {
+   "@id": "urn:ujg:healthpod:pathology-nothing-surface",
+   "@type": "Surface",
+   "graphNodeRef": "urn:ujg:healthpod:pathology-nothing"
+  },
+  {
+   "@id": "urn:ujg:healthpod:pathology-list-surface",
+   "@type": "Surface",
+   "graphNodeRef": "urn:ujg:healthpod:pathology-list"
+  },
+  {
+   "@id": "urn:ujg:healthpod:pathology-report-surface",
+   "@type": "Surface",
+   "graphNodeRef": "urn:ujg:healthpod:pathology-report"
+  },
+  {
+   "@id": "urn:ujg:healthpod:pathology-send-surface",
+   "@type": "Surface",
+   "graphNodeRef": "urn:ujg:healthpod:pathology-send"
+  },
+  {
+   "@id": "urn:ujg:healthpod:pathology-extracted-surface",
+   "@type": "Surface",
+   "graphNodeRef": "urn:ujg:healthpod:pathology-extracted"
+  },
+  {
+   "@id": "urn:ujg:healthpod:appointments-calendar-surface",
+   "@type": "Surface",
+   "graphNodeRef": "urn:ujg:healthpod:appointments-calendar"
+  },
+  {
+   "@id": "urn:ujg:healthpod:appointments-saved-surface",
+   "@type": "Surface",
+   "graphNodeRef": "urn:ujg:healthpod:appointments-saved"
+  },
+  {
+   "@id": "urn:ujg:healthpod:appointments-missing-surface",
+   "@type": "Surface",
+   "graphNodeRef": "urn:ujg:healthpod:appointments-missing"
+  },
+  {
+   "@id": "urn:ujg:healthpod:appointments-stuck-surface",
+   "@type": "Surface",
+   "graphNodeRef": "urn:ujg:healthpod:appointments-stuck"
+  },
+  {
+   "@id": "urn:ujg:healthpod:appointments-shown-surface",
+   "@type": "Surface",
+   "graphNodeRef": "urn:ujg:healthpod:appointments-shown"
+  },
+  {
+   "@id": "urn:ujg:healthpod:activity-none-surface",
+   "@type": "Surface",
+   "graphNodeRef": "urn:ujg:healthpod:activity-none"
+  },
+  {
+   "@id": "urn:ujg:healthpod:activity-list-surface",
+   "@type": "Surface",
+   "graphNodeRef": "urn:ujg:healthpod:activity-list"
+  },
+  {
+   "@id": "urn:ujg:healthpod:measures-none-surface",
+   "@type": "Surface",
+   "graphNodeRef": "urn:ujg:healthpod:measures-none"
+  },
+  {
+   "@id": "urn:ujg:healthpod:measures-summary-surface",
+   "@type": "Surface",
+   "graphNodeRef": "urn:ujg:healthpod:measures-summary"
+  },
+  {
+   "@id": "urn:ujg:healthpod:files-nopod-surface",
+   "@type": "Surface",
+   "graphNodeRef": "urn:ujg:healthpod:files-nopod"
+  },
+  {
+   "@id": "urn:ujg:healthpod:files-folder-surface",
+   "@type": "Surface",
+   "graphNodeRef": "urn:ujg:healthpod:files-folder"
+  },
+  {
+   "@id": "urn:ujg:healthpod:files-nothing-surface",
+   "@type": "Surface",
+   "graphNodeRef": "urn:ujg:healthpod:files-nothing"
+  },
+  {
+   "@id": "urn:ujg:healthpod:files-imported-surface",
+   "@type": "Surface",
+   "graphNodeRef": "urn:ujg:healthpod:files-imported"
+  },
+  {
+   "@id": "urn:ujg:healthpod:files-selected-surface",
+   "@type": "Surface",
+   "graphNodeRef": "urn:ujg:healthpod:files-selected"
+  },
+  {
+   "@id": "urn:ujg:healthpod:files-delete-surface",
+   "@type": "Surface",
+   "graphNodeRef": "urn:ujg:healthpod:files-delete"
+  },
+  {
+   "@id": "urn:ujg:healthpod:support-page-surface",
+   "@type": "Surface",
+   "graphNodeRef": "urn:ujg:healthpod:support-page"
+  },
+  {
+   "@id": "urn:ujg:healthpod:support-guide-surface",
+   "@type": "Surface",
+   "graphNodeRef": "urn:ujg:healthpod:support-guide"
+  },
+  {
+   "@id": "urn:ujg:healthpod:support-soon-surface",
+   "@type": "Surface",
+   "graphNodeRef": "urn:ujg:healthpod:support-soon"
+  },
+  {
+   "@id": "urn:ujg:healthpod:signin-page-surface",
+   "@type": "Surface",
+   "graphNodeRef": "urn:ujg:healthpod:signin-page"
+  },
+  {
+   "@id": "urn:ujg:healthpod:signin-servers-surface",
+   "@type": "Surface",
+   "graphNodeRef": "urn:ujg:healthpod:signin-servers"
+  },
+  {
+   "@id": "urn:ujg:healthpod:signin-waiting-surface",
+   "@type": "Surface",
+   "graphNodeRef": "urn:ujg:healthpod:signin-waiting"
+  },
+  {
+   "@id": "urn:ujg:healthpod:signin-checking-surface",
+   "@type": "Surface",
+   "graphNodeRef": "urn:ujg:healthpod:signin-checking"
+  },
+  {
+   "@id": "urn:ujg:healthpod:signin-failed-surface",
+   "@type": "Surface",
+   "graphNodeRef": "urn:ujg:healthpod:signin-failed"
+  },
+  {
+   "@id": "urn:ujg:healthpod:signin-storage-surface",
+   "@type": "Surface",
+   "graphNodeRef": "urn:ujg:healthpod:signin-storage"
+  },
+  {
+   "@id": "urn:ujg:healthpod:provider-login-surface",
+   "@type": "Surface",
+   "graphNodeRef": "urn:ujg:healthpod:provider-login"
+  },
+  {
+   "@id": "urn:ujg:healthpod:register-form-surface",
+   "@type": "Surface",
+   "graphNodeRef": "urn:ujg:healthpod:register-form"
+  },
+  {
+   "@id": "urn:ujg:healthpod:register-exists-surface",
+   "@type": "Surface",
+   "graphNodeRef": "urn:ujg:healthpod:register-exists"
+  },
+  {
+   "@id": "urn:ujg:healthpod:setup-new-surface",
+   "@type": "Surface",
+   "graphNodeRef": "urn:ujg:healthpod:setup-new"
+  },
+  {
+   "@id": "urn:ujg:healthpod:setup-update-surface",
+   "@type": "Surface",
+   "graphNodeRef": "urn:ujg:healthpod:setup-update"
+  },
+  {
+   "@id": "urn:ujg:healthpod:setup-resources-surface",
+   "@type": "Surface",
+   "graphNodeRef": "urn:ujg:healthpod:setup-resources"
+  },
+  {
+   "@id": "urn:ujg:healthpod:setup-creating-surface",
+   "@type": "Surface",
+   "graphNodeRef": "urn:ujg:healthpod:setup-creating"
+  },
+  {
+   "@id": "urn:ujg:healthpod:setup-logout-surface",
+   "@type": "Surface",
+   "graphNodeRef": "urn:ujg:healthpod:setup-logout"
+  },
+  {
+   "@id": "urn:ujg:healthpod:keyprompt-page-surface",
+   "@type": "Surface",
+   "graphNodeRef": "urn:ujg:healthpod:keyprompt-page"
+  },
+  {
+   "@id": "urn:ujg:healthpod:keyprompt-wrong-surface",
+   "@type": "Surface",
+   "graphNodeRef": "urn:ujg:healthpod:keyprompt-wrong"
+  },
+  {
+   "@id": "urn:ujg:healthpod:keyprompt-missing-surface",
+   "@type": "Surface",
+   "graphNodeRef": "urn:ujg:healthpod:keyprompt-missing"
+  },
+  {
+   "@id": "urn:ujg:healthpod:key-checking-surface",
+   "@type": "Surface",
+   "graphNodeRef": "urn:ujg:healthpod:key-checking"
+  },
+  {
+   "@id": "urn:ujg:healthpod:key-login-surface",
+   "@type": "Surface",
+   "graphNodeRef": "urn:ujg:healthpod:key-login"
+  },
+  {
+   "@id": "urn:ujg:healthpod:key-cached-surface",
+   "@type": "Surface",
+   "graphNodeRef": "urn:ujg:healthpod:key-cached"
+  },
+  {
+   "@id": "urn:ujg:healthpod:key-uncached-surface",
+   "@type": "Surface",
+   "graphNodeRef": "urn:ujg:healthpod:key-uncached"
+  },
+  {
+   "@id": "urn:ujg:healthpod:key-show-surface",
+   "@type": "Surface",
+   "graphNodeRef": "urn:ujg:healthpod:key-show"
+  },
+  {
+   "@id": "urn:ujg:healthpod:key-change-surface",
+   "@type": "Surface",
+   "graphNodeRef": "urn:ujg:healthpod:key-change"
+  },
+  {
+   "@id": "urn:ujg:healthpod:key-clear-surface",
+   "@type": "Surface",
+   "graphNodeRef": "urn:ujg:healthpod:key-clear"
+  },
+  {
+   "@id": "urn:ujg:healthpod:key-enter-surface",
+   "@type": "Surface",
+   "graphNodeRef": "urn:ujg:healthpod:key-enter"
+  },
+  {
+   "@id": "urn:ujg:healthpod:key-invalid-surface",
+   "@type": "Surface",
+   "graphNodeRef": "urn:ujg:healthpod:key-invalid"
+  },
+  {
+   "@id": "urn:ujg:healthpod:profile-edit-surface",
+   "@type": "Surface",
+   "graphNodeRef": "urn:ujg:healthpod:profile-edit"
+  },
+  {
+   "@id": "urn:ujg:healthpod:profile-photo-surface",
+   "@type": "Surface",
+   "graphNodeRef": "urn:ujg:healthpod:profile-photo"
+  },
+  {
+   "@id": "urn:ujg:healthpod:profile-public-surface",
+   "@type": "Surface",
+   "graphNodeRef": "urn:ujg:healthpod:profile-public"
+  },
+  {
+   "@id": "urn:ujg:healthpod:password-form-surface",
+   "@type": "Surface",
+   "graphNodeRef": "urn:ujg:healthpod:password-form"
+  },
+  {
+   "@id": "urn:ujg:healthpod:backup-dialog-surface",
+   "@type": "Surface",
+   "graphNodeRef": "urn:ujg:healthpod:backup-dialog"
+  },
+  {
+   "@id": "urn:ujg:healthpod:backup-export-surface",
+   "@type": "Surface",
+   "graphNodeRef": "urn:ujg:healthpod:backup-export"
+  },
+  {
+   "@id": "urn:ujg:healthpod:backup-warn-surface",
+   "@type": "Surface",
+   "graphNodeRef": "urn:ujg:healthpod:backup-warn"
+  },
+  {
+   "@id": "urn:ujg:healthpod:backup-import-surface",
+   "@type": "Surface",
+   "graphNodeRef": "urn:ujg:healthpod:backup-import"
+  },
+  {
+   "@id": "urn:ujg:healthpod:backup-restart-surface",
+   "@type": "Surface",
+   "graphNodeRef": "urn:ujg:healthpod:backup-restart"
+  },
+  {
+   "@id": "urn:ujg:healthpod:backup-error-surface",
+   "@type": "Surface",
+   "graphNodeRef": "urn:ujg:healthpod:backup-error"
+  },
+  {
+   "@id": "urn:ujg:healthpod:about-about-surface",
+   "@type": "Surface",
+   "graphNodeRef": "urn:ujg:healthpod:about-about"
+  },
+  {
+   "@id": "urn:ujg:healthpod:about-licenses-surface",
+   "@type": "Surface",
+   "graphNodeRef": "urn:ujg:healthpod:about-licenses"
+  },
+  {
+   "@id": "urn:ujg:healthpod:logout-confirm-surface",
+   "@type": "Surface",
+   "graphNodeRef": "urn:ujg:healthpod:logout-confirm"
+  },
+  {
+   "@id": "urn:ujg:healthpod:logout-failed-surface",
+   "@type": "Surface",
+   "graphNodeRef": "urn:ujg:healthpod:logout-failed"
+  }
+ ]
+}

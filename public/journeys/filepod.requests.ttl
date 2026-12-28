@@ -1,0 +1,528 @@
+@prefix acl: <http://www.w3.org/ns/auth/acl#>.
+@prefix anu: <https://solidcommunity.au/predicates/terms#>.
+@prefix anudata: <https://solidcommunity.au/predicates/data#>.
+@prefix dcterms: <http://purl.org/dc/terms/>.
+@prefix foaf: <http://xmlns.com/foaf/0.1/>.
+@prefix ldp: <http://www.w3.org/ns/ldp#>.
+@prefix oa: <http://www.w3.org/ns/oa#>.
+@prefix pim: <http://www.w3.org/ns/pim/space#>.
+@prefix schema: <https://schema.org/>.
+@prefix sdo: <http://schema.org/>.
+@prefix sh: <http://www.w3.org/ns/shacl#>.
+@prefix solid: <http://www.w3.org/ns/solid/terms#>.
+@prefix vcard: <http://www.w3.org/2006/vcard/ns#>.
+@prefix xsd: <http://www.w3.org/2001/XMLSchema#>.
+
+# What FilePod asks the pod for at each step of its journey. A step or transition has actions
+# (sdo:potentialAction); each names method, address and the shape of the data. Web annotations on a step
+# (oa:Annotation) say which terms its screen shows or lets you change.
+<> dcterms:title "FilePod: requests to the pod"@en;
+  dcterms:source <https://github.com/anusii/filepod/tree/f6e9bf11fbd5e8156f616882a053b183e2bce82c>;
+  dcterms:requires <filepod.ujg.jsonld>.
+
+<#app-home-in-shown> a oa:Annotation; oa:motivatedBy oa:describing; oa:hasTarget <urn:ujg:filepod:app-home-in>;
+  oa:hasBody vcard:hasPhoto.
+<#key-show-shown> a oa:Annotation; oa:motivatedBy oa:describing; oa:hasTarget <urn:ujg:filepod:key-show>;
+  oa:hasBody anu:encKey, anu:iv, anu:prvKey, anu:salt, anu:keyVersion.
+<#profile-edit-edited> a oa:Annotation; oa:motivatedBy oa:editing; oa:hasTarget <urn:ujg:filepod:profile-edit>;
+  oa:hasBody foaf:name, vcard:hasPhoto.
+<#profile-public-edited> a oa:Annotation; oa:motivatedBy oa:editing; oa:hasTarget <urn:ujg:filepod:profile-public>;
+  oa:hasBody foaf:name, vcard:hasPhoto.
+<#profile-photo-edited> a oa:Annotation; oa:motivatedBy oa:editing; oa:hasTarget <urn:ujg:filepod:profile-photo>;
+  oa:hasBody vcard:hasPhoto.
+
+<urn:ujg:filepod:app-starting> sdo:potentialAction <#app-starting-1>, <#app-starting-2>, <#app-starting-3>, <#app-starting-4>, <#app-starting-5>, <#app-starting-6>, <#app-starting-7>, <#app-starting-8>, <#app-starting-9>, <#app-starting-10>, <#app-starting-11>, <#app-starting-12>.
+<#app-starting-1> a sdo:ReadAction; sdo:position 1; sdo:description "Fetched when the saved login is restored. The pod’s address isn’t taken from it: the app works it out from the WebID’s own address."@en;
+  sdo:target [ a sdo:EntryPoint; sdo:httpMethod "GET"; sdo:urlTemplate "{webid}" ];
+  dcterms:source <https://github.com/anusii/solidpod/blob/7f5b70a2cec473f6ff28b096835bd6cd052b5764/lib/src/solid/authenticate.dart#L247>.
+<#app-starting-2> a sdo:ReadAction; sdo:position 2; sdo:description "Is the app’s folder there?"@en;
+  sdo:target [ a sdo:EntryPoint; sdo:httpMethod "GET"; sdo:urlTemplate "{pod}filepod/" ];
+  dcterms:source <https://github.com/anusii/solidpod/blob/7f5b70a2cec473f6ff28b096835bd6cd052b5764/lib/src/solid/api/rest_api.dart#L133>.
+<#app-starting-3> a sdo:ReadAction; sdo:position 3; sdo:description "Is each folder there? data, encryption, sharing, shared, logs, notifications and profile."@en;
+  sdo:target [ a sdo:EntryPoint; sdo:httpMethod "GET"; sdo:urlTemplate "{pod}filepod/{folder}/" ];
+  dcterms:source <https://github.com/anusii/solidpod/blob/7f5b70a2cec473f6ff28b096835bd6cd052b5764/lib/src/solid/api/rest_api.dart#L133>.
+<#app-starting-4> a sdo:ReadAction; sdo:position 4; sdo:description "Is it there? If not, the setup page opens; if only other files are missing, the update page."@en;
+  sdo:target [ a sdo:EntryPoint; sdo:httpMethod "GET"; sdo:urlTemplate "{pod}filepod/encryption/enc-keys.ttl" ];
+  dcterms:conformsTo <#KeyFileShape>;
+  dcterms:source <https://github.com/anusii/solidpod/blob/7f5b70a2cec473f6ff28b096835bd6cd052b5764/lib/src/solid/api/rest_api.dart#L133>.
+<#app-starting-5> a sdo:ReadAction; sdo:position 5; sdo:description "Is it there?"@en;
+  sdo:target [ a sdo:EntryPoint; sdo:httpMethod "GET"; sdo:urlTemplate "{pod}filepod/encryption/ind-keys.ttl" ];
+  dcterms:conformsTo <#FileKeyShape>;
+  dcterms:source <https://github.com/anusii/solidpod/blob/7f5b70a2cec473f6ff28b096835bd6cd052b5764/lib/src/solid/api/rest_api.dart#L133>.
+<#app-starting-6> a sdo:ReadAction; sdo:position 6; sdo:description "Is it there?"@en;
+  sdo:target [ a sdo:EntryPoint; sdo:httpMethod "GET"; sdo:urlTemplate "{pod}filepod/sharing/public-key.ttl" ];
+  dcterms:conformsTo <#PublicKeyShape>;
+  dcterms:source <https://github.com/anusii/solidpod/blob/7f5b70a2cec473f6ff28b096835bd6cd052b5764/lib/src/solid/api/rest_api.dart#L133>.
+<#app-starting-7> a sdo:ReadAction; sdo:position 7; sdo:description "Is it there?"@en;
+  sdo:target [ a sdo:EntryPoint; sdo:httpMethod "GET"; sdo:urlTemplate "{pod}filepod/logs/permissions-log.ttl" ];
+  dcterms:conformsTo <#LogEntryShape>;
+  dcterms:source <https://github.com/anusii/solidpod/blob/7f5b70a2cec473f6ff28b096835bd6cd052b5764/lib/src/solid/api/rest_api.dart#L133>.
+<#app-starting-8> a sdo:ReadAction; sdo:position 8; sdo:description "Are its access rules there?"@en;
+  sdo:target [ a sdo:EntryPoint; sdo:httpMethod "GET"; sdo:urlTemplate "{pod}filepod/sharing/public-key.ttl.acl" ];
+  dcterms:conformsTo <#AuthorizationShape>;
+  dcterms:source <https://github.com/anusii/solidpod/blob/7f5b70a2cec473f6ff28b096835bd6cd052b5764/lib/src/solid/api/rest_api.dart#L133>.
+<#app-starting-9> a sdo:ReadAction; sdo:position 9; sdo:description "Are its access rules there?"@en;
+  sdo:target [ a sdo:EntryPoint; sdo:httpMethod "GET"; sdo:urlTemplate "{pod}filepod/logs/permissions-log.ttl.acl" ];
+  dcterms:conformsTo <#AuthorizationShape>;
+  dcterms:source <https://github.com/anusii/solidpod/blob/7f5b70a2cec473f6ff28b096835bd6cd052b5764/lib/src/solid/api/rest_api.dart#L133>.
+<#app-starting-10> a sdo:ReadAction; sdo:position 10; sdo:description "Are its access rules there?"@en;
+  sdo:target [ a sdo:EntryPoint; sdo:httpMethod "GET"; sdo:urlTemplate "{pod}filepod/shared/.acl" ];
+  dcterms:conformsTo <#AuthorizationShape>;
+  dcterms:source <https://github.com/anusii/solidpod/blob/7f5b70a2cec473f6ff28b096835bd6cd052b5764/lib/src/solid/api/rest_api.dart#L133>.
+<#app-starting-11> a sdo:ReadAction; sdo:position 11; sdo:description "Are its access rules there?"@en;
+  sdo:target [ a sdo:EntryPoint; sdo:httpMethod "GET"; sdo:urlTemplate "{pod}filepod/notifications/.acl" ];
+  dcterms:conformsTo <#AuthorizationShape>;
+  dcterms:source <https://github.com/anusii/solidpod/blob/7f5b70a2cec473f6ff28b096835bd6cd052b5764/lib/src/solid/api/rest_api.dart#L133>.
+<#app-starting-12> a sdo:ReadAction; sdo:position 12; sdo:description "Are its access rules there?"@en;
+  sdo:target [ a sdo:EntryPoint; sdo:httpMethod "GET"; sdo:urlTemplate "{pod}filepod/profile/.acl" ];
+  dcterms:conformsTo <#AuthorizationShape>;
+  dcterms:source <https://github.com/anusii/solidpod/blob/7f5b70a2cec473f6ff28b096835bd6cd052b5764/lib/src/solid/api/rest_api.dart#L133>.
+
+<urn:ujg:filepod:signin-checking> sdo:potentialAction <#signin-checking-1>, <#signin-checking-2>, <#signin-checking-3>, <#signin-checking-4>, <#signin-checking-5>, <#signin-checking-6>, <#signin-checking-7>, <#signin-checking-8>, <#signin-checking-9>, <#signin-checking-10>, <#signin-checking-11>, <#signin-checking-12>.
+<#signin-checking-1> a sdo:ReadAction; sdo:position 1; sdo:description "Fetched right after the login. The pod’s address isn’t taken from it: the app works it out from the WebID’s own address."@en;
+  sdo:target [ a sdo:EntryPoint; sdo:httpMethod "GET"; sdo:urlTemplate "{webid}" ];
+  dcterms:source <https://github.com/anusii/solidpod/blob/7f5b70a2cec473f6ff28b096835bd6cd052b5764/lib/src/solid/authenticate.dart#L247>.
+<#signin-checking-2> a sdo:ReadAction; sdo:position 2; sdo:description "Is the app’s folder there?"@en;
+  sdo:target [ a sdo:EntryPoint; sdo:httpMethod "GET"; sdo:urlTemplate "{pod}filepod/" ];
+  dcterms:source <https://github.com/anusii/solidpod/blob/7f5b70a2cec473f6ff28b096835bd6cd052b5764/lib/src/solid/api/rest_api.dart#L133>.
+<#signin-checking-3> a sdo:ReadAction; sdo:position 3; sdo:description "Is each folder there? data, encryption, sharing, shared, logs, notifications and profile."@en;
+  sdo:target [ a sdo:EntryPoint; sdo:httpMethod "GET"; sdo:urlTemplate "{pod}filepod/{folder}/" ];
+  dcterms:source <https://github.com/anusii/solidpod/blob/7f5b70a2cec473f6ff28b096835bd6cd052b5764/lib/src/solid/api/rest_api.dart#L133>.
+<#signin-checking-4> a sdo:ReadAction; sdo:position 4; sdo:description "Is it there? If not, the setup page opens; if only other files are missing, the update page."@en;
+  sdo:target [ a sdo:EntryPoint; sdo:httpMethod "GET"; sdo:urlTemplate "{pod}filepod/encryption/enc-keys.ttl" ];
+  dcterms:conformsTo <#KeyFileShape>;
+  dcterms:source <https://github.com/anusii/solidpod/blob/7f5b70a2cec473f6ff28b096835bd6cd052b5764/lib/src/solid/api/rest_api.dart#L133>.
+<#signin-checking-5> a sdo:ReadAction; sdo:position 5; sdo:description "Is it there?"@en;
+  sdo:target [ a sdo:EntryPoint; sdo:httpMethod "GET"; sdo:urlTemplate "{pod}filepod/encryption/ind-keys.ttl" ];
+  dcterms:conformsTo <#FileKeyShape>;
+  dcterms:source <https://github.com/anusii/solidpod/blob/7f5b70a2cec473f6ff28b096835bd6cd052b5764/lib/src/solid/api/rest_api.dart#L133>.
+<#signin-checking-6> a sdo:ReadAction; sdo:position 6; sdo:description "Is it there?"@en;
+  sdo:target [ a sdo:EntryPoint; sdo:httpMethod "GET"; sdo:urlTemplate "{pod}filepod/sharing/public-key.ttl" ];
+  dcterms:conformsTo <#PublicKeyShape>;
+  dcterms:source <https://github.com/anusii/solidpod/blob/7f5b70a2cec473f6ff28b096835bd6cd052b5764/lib/src/solid/api/rest_api.dart#L133>.
+<#signin-checking-7> a sdo:ReadAction; sdo:position 7; sdo:description "Is it there?"@en;
+  sdo:target [ a sdo:EntryPoint; sdo:httpMethod "GET"; sdo:urlTemplate "{pod}filepod/logs/permissions-log.ttl" ];
+  dcterms:conformsTo <#LogEntryShape>;
+  dcterms:source <https://github.com/anusii/solidpod/blob/7f5b70a2cec473f6ff28b096835bd6cd052b5764/lib/src/solid/api/rest_api.dart#L133>.
+<#signin-checking-8> a sdo:ReadAction; sdo:position 8; sdo:description "Are its access rules there?"@en;
+  sdo:target [ a sdo:EntryPoint; sdo:httpMethod "GET"; sdo:urlTemplate "{pod}filepod/sharing/public-key.ttl.acl" ];
+  dcterms:conformsTo <#AuthorizationShape>;
+  dcterms:source <https://github.com/anusii/solidpod/blob/7f5b70a2cec473f6ff28b096835bd6cd052b5764/lib/src/solid/api/rest_api.dart#L133>.
+<#signin-checking-9> a sdo:ReadAction; sdo:position 9; sdo:description "Are its access rules there?"@en;
+  sdo:target [ a sdo:EntryPoint; sdo:httpMethod "GET"; sdo:urlTemplate "{pod}filepod/logs/permissions-log.ttl.acl" ];
+  dcterms:conformsTo <#AuthorizationShape>;
+  dcterms:source <https://github.com/anusii/solidpod/blob/7f5b70a2cec473f6ff28b096835bd6cd052b5764/lib/src/solid/api/rest_api.dart#L133>.
+<#signin-checking-10> a sdo:ReadAction; sdo:position 10; sdo:description "Are its access rules there?"@en;
+  sdo:target [ a sdo:EntryPoint; sdo:httpMethod "GET"; sdo:urlTemplate "{pod}filepod/shared/.acl" ];
+  dcterms:conformsTo <#AuthorizationShape>;
+  dcterms:source <https://github.com/anusii/solidpod/blob/7f5b70a2cec473f6ff28b096835bd6cd052b5764/lib/src/solid/api/rest_api.dart#L133>.
+<#signin-checking-11> a sdo:ReadAction; sdo:position 11; sdo:description "Are its access rules there?"@en;
+  sdo:target [ a sdo:EntryPoint; sdo:httpMethod "GET"; sdo:urlTemplate "{pod}filepod/notifications/.acl" ];
+  dcterms:conformsTo <#AuthorizationShape>;
+  dcterms:source <https://github.com/anusii/solidpod/blob/7f5b70a2cec473f6ff28b096835bd6cd052b5764/lib/src/solid/api/rest_api.dart#L133>.
+<#signin-checking-12> a sdo:ReadAction; sdo:position 12; sdo:description "Are its access rules there?"@en;
+  sdo:target [ a sdo:EntryPoint; sdo:httpMethod "GET"; sdo:urlTemplate "{pod}filepod/profile/.acl" ];
+  dcterms:conformsTo <#AuthorizationShape>;
+  dcterms:source <https://github.com/anusii/solidpod/blob/7f5b70a2cec473f6ff28b096835bd6cd052b5764/lib/src/solid/api/rest_api.dart#L133>.
+
+<urn:ujg:filepod:setup-t1> sdo:potentialAction <#setup-t1-1>, <#setup-t1-2>, <#setup-t1-3>, <#setup-t1-4>, <#setup-t1-5>, <#setup-t1-6>, <#setup-t1-7>, <#setup-t1-8>, <#setup-t1-9>, <#setup-t1-10>, <#setup-t1-11>.
+<#setup-t1-1> a sdo:CreateAction; sdo:position 1; sdo:description "Creates the app’s folder."@en;
+  sdo:target [ a sdo:EntryPoint; sdo:httpMethod "POST"; sdo:urlTemplate "{pod}" ];
+  dcterms:source <https://github.com/anusii/solidpod/blob/7f5b70a2cec473f6ff28b096835bd6cd052b5764/lib/src/solid/utils/init_helper.dart#L243>.
+<#setup-t1-2> a sdo:CreateAction; sdo:position 2; sdo:description "Creates seven folders in it: data, encryption, sharing, shared, logs, notifications and profile."@en;
+  sdo:target [ a sdo:EntryPoint; sdo:httpMethod "POST"; sdo:urlTemplate "{pod}filepod/" ];
+  dcterms:source <https://github.com/anusii/solidpod/blob/7f5b70a2cec473f6ff28b096835bd6cd052b5764/lib/src/solid/utils/init_helper.dart#L243>.
+<#setup-t1-3> a sdo:UpdateAction; sdo:position 3; sdo:description "What is needed to check the security key, and the new private key, encrypted. The security key itself never goes to the pod."@en;
+  sdo:target [ a sdo:EntryPoint; sdo:httpMethod "PUT"; sdo:urlTemplate "{pod}filepod/encryption/enc-keys.ttl" ];
+  dcterms:conformsTo <#KeyFileShape>;
+  dcterms:source <https://github.com/anusii/solidpod/blob/7f5b70a2cec473f6ff28b096835bd6cd052b5764/lib/src/solid/utils/key_operations.dart#L127>.
+<#setup-t1-4> a sdo:UpdateAction; sdo:position 4; sdo:description "The list of file keys, still empty."@en;
+  sdo:target [ a sdo:EntryPoint; sdo:httpMethod "PUT"; sdo:urlTemplate "{pod}filepod/encryption/ind-keys.ttl" ];
+  dcterms:conformsTo <#FileKeyShape>;
+  dcterms:source <https://github.com/anusii/solidpod/blob/7f5b70a2cec473f6ff28b096835bd6cd052b5764/lib/src/solid/utils/key_manager.dart#L187>.
+<#setup-t1-5> a sdo:UpdateAction; sdo:position 5; sdo:description "The public key. Others need it to share something with you."@en;
+  sdo:target [ a sdo:EntryPoint; sdo:httpMethod "PUT"; sdo:urlTemplate "{pod}filepod/sharing/public-key.ttl" ];
+  dcterms:conformsTo <#PublicKeyShape>;
+  dcterms:source <https://github.com/anusii/solidpod/blob/7f5b70a2cec473f6ff28b096835bd6cd052b5764/lib/src/solid/utils/key_operations.dart#L159>.
+<#setup-t1-6> a sdo:UpdateAction; sdo:position 6; sdo:description "Everyone may read the public key."@en;
+  sdo:target [ a sdo:EntryPoint; sdo:httpMethod "PUT"; sdo:urlTemplate "{pod}filepod/sharing/public-key.ttl.acl" ];
+  dcterms:conformsTo <#AuthorizationShape>;
+  dcterms:source <https://github.com/anusii/solidpod/blob/7f5b70a2cec473f6ff28b096835bd6cd052b5764/lib/src/solid/utils/init_helper.dart#L298>.
+<#setup-t1-7> a sdo:CreateAction; sdo:position 7; sdo:description "Creates the empty log of access given and taken back."@en;
+  sdo:target [ a sdo:EntryPoint; sdo:httpMethod "POST"; sdo:urlTemplate "{pod}filepod/logs/" ];
+  dcterms:conformsTo <#PermissionLogShape>;
+  dcterms:source <https://github.com/anusii/solidpod/blob/7f5b70a2cec473f6ff28b096835bd6cd052b5764/lib/src/solid/utils/init_helper.dart#L334>.
+<#setup-t1-8> a sdo:UpdateAction; sdo:position 8; sdo:description "Everyone may add to the log, so that others can note what they share with you."@en;
+  sdo:target [ a sdo:EntryPoint; sdo:httpMethod "PUT"; sdo:urlTemplate "{pod}filepod/logs/permissions-log.ttl.acl" ];
+  dcterms:conformsTo <#AuthorizationShape>;
+  dcterms:source <https://github.com/anusii/solidpod/blob/7f5b70a2cec473f6ff28b096835bd6cd052b5764/lib/src/solid/utils/init_helper.dart#L300>.
+<#setup-t1-9> a sdo:UpdateAction; sdo:position 9; sdo:description "The access rules of this folder. Others put the keys for shared files here."@en;
+  sdo:target [ a sdo:EntryPoint; sdo:httpMethod "PUT"; sdo:urlTemplate "{pod}filepod/shared/.acl" ];
+  dcterms:conformsTo <#AuthorizationShape>;
+  dcterms:source <https://github.com/anusii/solidpod/blob/7f5b70a2cec473f6ff28b096835bd6cd052b5764/lib/src/solid/utils/init_helper.dart#L318>.
+<#setup-t1-10> a sdo:UpdateAction; sdo:position 10; sdo:description "Everyone may add messages, only you may read them."@en;
+  sdo:target [ a sdo:EntryPoint; sdo:httpMethod "PUT"; sdo:urlTemplate "{pod}filepod/notifications/.acl" ];
+  dcterms:conformsTo <#AuthorizationShape>;
+  dcterms:source <https://github.com/anusii/solidpod/blob/7f5b70a2cec473f6ff28b096835bd6cd052b5764/lib/src/solid/utils/init_helper.dart#L315>.
+<#setup-t1-11> a sdo:UpdateAction; sdo:position 11; sdo:description "Only you."@en;
+  sdo:target [ a sdo:EntryPoint; sdo:httpMethod "PUT"; sdo:urlTemplate "{pod}filepod/profile/.acl" ];
+  dcterms:conformsTo <#AuthorizationShape>;
+  dcterms:source <https://github.com/anusii/solidpod/blob/7f5b70a2cec473f6ff28b096835bd6cd052b5764/lib/src/solid/utils/init_helper.dart#L320>.
+
+<urn:ujg:filepod:setup-t3> sdo:potentialAction <#setup-t3-1>, <#setup-t3-2>, <#setup-t3-3>.
+<#setup-t3-1> a sdo:ReadAction; sdo:position 1; sdo:description "Checks the security key you typed, on this device."@en;
+  sdo:target [ a sdo:EntryPoint; sdo:httpMethod "GET"; sdo:urlTemplate "{pod}filepod/encryption/enc-keys.ttl" ];
+  dcterms:conformsTo <#KeyFileShape>;
+  dcterms:source <https://github.com/anusii/solidpod/blob/7f5b70a2cec473f6ff28b096835bd6cd052b5764/lib/src/solid/utils/init_helper.dart#L270>.
+<#setup-t3-2> a sdo:CreateAction; sdo:position 2; sdo:description "Only the folders that are missing."@en;
+  sdo:target [ a sdo:EntryPoint; sdo:httpMethod "POST"; sdo:urlTemplate "{pod}filepod/" ];
+  dcterms:source <https://github.com/anusii/solidpod/blob/7f5b70a2cec473f6ff28b096835bd6cd052b5764/lib/src/solid/utils/init_helper.dart#L243>.
+<#setup-t3-3> a sdo:UpdateAction; sdo:position 3; sdo:description "Only access rules that are missing. Your files stay as they are."@en;
+  sdo:target [ a sdo:EntryPoint; sdo:httpMethod "PUT"; sdo:urlTemplate "{pod}filepod/{folder}/.acl" ];
+  dcterms:conformsTo <#AuthorizationShape>;
+  dcterms:source <https://github.com/anusii/solidpod/blob/7f5b70a2cec473f6ff28b096835bd6cd052b5764/lib/src/solid/utils/init_helper.dart#L338>.
+
+<urn:ujg:filepod:app-home-in> sdo:potentialAction <#app-home-in-1>, <#app-home-in-2>, <#app-home-in-3>, <#app-home-in-4>.
+<#app-home-in-1> a sdo:ReadAction; sdo:position 1; sdo:description "Is the folder there? It is made again if not."@en;
+  sdo:target [ a sdo:EntryPoint; sdo:httpMethod "GET"; sdo:urlTemplate "{pod}filepod/profile/" ];
+  dcterms:source <https://github.com/anusii/solidui/blob/acf555da0e8555f0716f5c09d395abe6ac80d034/lib/src/services/solid_profile_service.dart#L121>.
+<#app-home-in-2> a sdo:ReadAction; sdo:position 2; sdo:description "Are its access rules there?"@en;
+  sdo:target [ a sdo:EntryPoint; sdo:httpMethod "GET"; sdo:urlTemplate "{pod}filepod/profile/.acl" ];
+  dcterms:conformsTo <#AuthorizationShape>;
+  dcterms:source <https://github.com/anusii/solidui/blob/acf555da0e8555f0716f5c09d395abe6ac80d034/lib/src/services/solid_profile_service.dart#L135>.
+<#app-home-in-3> a sdo:ReadAction; sdo:position 3; sdo:description "Your name, only for this app. Your WebID profile isn’t used. Encrypted, unless you made it public."@en;
+  sdo:target [ a sdo:EntryPoint; sdo:httpMethod "GET"; sdo:urlTemplate "{pod}filepod/profile/display-name.ttl" ];
+  dcterms:conformsTo <#ProfileNameShape>;
+  dcterms:source <https://github.com/anusii/solidui/blob/acf555da0e8555f0716f5c09d395abe6ac80d034/lib/src/services/solid_profile_service.dart#L230>.
+<#app-home-in-4> a sdo:ReadAction; sdo:position 4; sdo:description "Your photo, only for this app. Encrypted, unless you made it public."@en;
+  sdo:target [ a sdo:EntryPoint; sdo:httpMethod "GET"; sdo:urlTemplate "{pod}filepod/profile/avatar.ttl" ];
+  dcterms:conformsTo <#ProfilePhotoShape>;
+  dcterms:source <https://github.com/anusii/solidui/blob/acf555da0e8555f0716f5c09d395abe6ac80d034/lib/src/services/solid_profile_service.dart#L209>.
+
+<urn:ujg:filepod:keyprompt-page> sdo:potentialAction <#keyprompt-page-1>.
+<#keyprompt-page-1> a sdo:ReadAction; sdo:position 1; sdo:description "Is there a key file at all? Without one, no key could be right."@en;
+  sdo:target [ a sdo:EntryPoint; sdo:httpMethod "GET"; sdo:urlTemplate "{pod}filepod/encryption/enc-keys.ttl" ];
+  dcterms:conformsTo <#KeyFileShape>;
+  dcterms:source <https://github.com/anusii/solidui/blob/acf555da0e8555f0716f5c09d395abe6ac80d034/lib/src/utils/solid_pod_helpers.dart#L170>.
+
+<urn:ujg:filepod:keyprompt-t1> sdo:potentialAction <#keyprompt-t1-1>, <#keyprompt-t1-2>, <#keyprompt-t1-3>.
+<#keyprompt-t1-1> a sdo:ReadAction; sdo:position 1; sdo:description "Checks the key on this device. What you type is never sent."@en;
+  sdo:target [ a sdo:EntryPoint; sdo:httpMethod "GET"; sdo:urlTemplate "{pod}filepod/encryption/enc-keys.ttl" ];
+  dcterms:conformsTo <#KeyFileShape>;
+  dcterms:source <https://github.com/anusii/solidpod/blob/7f5b70a2cec473f6ff28b096835bd6cd052b5764/lib/src/solid/utils/key_operations.dart#L100>.
+<#keyprompt-t1-2> a sdo:UpdateAction; sdo:position 2; sdo:description "Only once, if the pod was set up with an older version: moves to the newer encryption without asking."@en;
+  sdo:target [ a sdo:EntryPoint; sdo:httpMethod "PUT"; sdo:urlTemplate "{pod}filepod/encryption/enc-keys.ttl" ];
+  dcterms:conformsTo <#KeyFileShape>;
+  dcterms:source <https://github.com/anusii/solidpod/blob/7f5b70a2cec473f6ff28b096835bd6cd052b5764/lib/src/solid/utils/key_manager.dart#L283>.
+<#keyprompt-t1-3> a sdo:UpdateAction; sdo:position 3; sdo:description "Only then: every file key, encrypted anew."@en;
+  sdo:target [ a sdo:EntryPoint; sdo:httpMethod "PUT"; sdo:urlTemplate "{pod}filepod/encryption/ind-keys.ttl" ];
+  dcterms:conformsTo <#FileKeyShape>;
+  dcterms:source <https://github.com/anusii/solidpod/blob/7f5b70a2cec473f6ff28b096835bd6cd052b5764/lib/src/solid/utils/key_manager.dart#L283>.
+
+<urn:ujg:filepod:keyprompt-t2> sdo:potentialAction <#keyprompt-t2-1>.
+<#keyprompt-t2-1> a sdo:ReadAction; sdo:position 1; sdo:description "Checks the key on this device: it doesn’t fit. Later tries need no new request."@en;
+  sdo:target [ a sdo:EntryPoint; sdo:httpMethod "GET"; sdo:urlTemplate "{pod}filepod/encryption/enc-keys.ttl" ];
+  dcterms:conformsTo <#KeyFileShape>;
+  dcterms:source <https://github.com/anusii/solidpod/blob/7f5b70a2cec473f6ff28b096835bd6cd052b5764/lib/src/solid/utils/key_operations.dart#L100>.
+
+<urn:ujg:filepod:keyprompt-t4> sdo:potentialAction <#keyprompt-t4-1>.
+<#keyprompt-t4-1> a sdo:ReadAction; sdo:position 1; sdo:description "Not found: the app’s key file is missing."@en;
+  sdo:target [ a sdo:EntryPoint; sdo:httpMethod "GET"; sdo:urlTemplate "{pod}filepod/encryption/enc-keys.ttl" ];
+  dcterms:source <https://github.com/anusii/solidui/blob/acf555da0e8555f0716f5c09d395abe6ac80d034/lib/src/utils/solid_pod_helpers.dart#L170>.
+
+<urn:ujg:filepod:key-show> sdo:potentialAction <#key-show-1>, <#key-show-2>.
+<#key-show-1> a sdo:ReadAction; sdo:position 1; sdo:description "Is it there?"@en;
+  sdo:target [ a sdo:EntryPoint; sdo:httpMethod "HEAD"; sdo:urlTemplate "{pod}filepod/encryption/enc-keys.ttl" ];
+  dcterms:source <https://github.com/anusii/solidui/blob/acf555da0e8555f0716f5c09d395abe6ac80d034/lib/src/widgets/solid_security_key_view_dialogs.dart#L61>.
+<#key-show-2> a sdo:ReadAction; sdo:position 2; sdo:description "What is stored for checking the key. The key itself isn’t in the pod, so it can’t be shown."@en;
+  sdo:target [ a sdo:EntryPoint; sdo:httpMethod "GET"; sdo:urlTemplate "{pod}filepod/encryption/enc-keys.ttl" ];
+  dcterms:conformsTo <#KeyFileShape>;
+  dcterms:source <https://github.com/anusii/solidui/blob/acf555da0e8555f0716f5c09d395abe6ac80d034/lib/src/widgets/solid_security_key_view_dialogs.dart#L61>.
+
+<urn:ujg:filepod:key-t9> sdo:potentialAction <#key-t9-1>, <#key-t9-2>, <#key-t9-3>.
+<#key-t9-1> a sdo:ReadAction; sdo:position 1; sdo:description "All file keys, if they weren’t read yet."@en;
+  sdo:target [ a sdo:EntryPoint; sdo:httpMethod "GET"; sdo:urlTemplate "{pod}filepod/encryption/ind-keys.ttl" ];
+  dcterms:conformsTo <#FileKeyShape>;
+  dcterms:source <https://github.com/anusii/solidpod/blob/7f5b70a2cec473f6ff28b096835bd6cd052b5764/lib/src/solid/utils/key_manager.dart#L305>.
+<#key-t9-2> a sdo:UpdateAction; sdo:position 2; sdo:description "The private key, encrypted with the new security key."@en;
+  sdo:target [ a sdo:EntryPoint; sdo:httpMethod "PUT"; sdo:urlTemplate "{pod}filepod/encryption/enc-keys.ttl" ];
+  dcterms:conformsTo <#KeyFileShape>;
+  dcterms:source <https://github.com/anusii/solidpod/blob/7f5b70a2cec473f6ff28b096835bd6cd052b5764/lib/src/solid/utils/key_manager.dart#L181>.
+<#key-t9-3> a sdo:UpdateAction; sdo:position 3; sdo:description "Every file key, encrypted anew. The files themselves stay as they are."@en;
+  sdo:target [ a sdo:EntryPoint; sdo:httpMethod "PUT"; sdo:urlTemplate "{pod}filepod/encryption/ind-keys.ttl" ];
+  dcterms:conformsTo <#FileKeyShape>;
+  dcterms:source <https://github.com/anusii/solidpod/blob/7f5b70a2cec473f6ff28b096835bd6cd052b5764/lib/src/solid/utils/key_manager.dart#L342>.
+
+<urn:ujg:filepod:key-t16> sdo:potentialAction <#key-t16-1>, <#key-t16-2>, <#key-t16-3>.
+<#key-t16-1> a sdo:ReadAction; sdo:position 1; sdo:description "Checks the key on this device. What you type is never sent."@en;
+  sdo:target [ a sdo:EntryPoint; sdo:httpMethod "GET"; sdo:urlTemplate "{pod}filepod/encryption/enc-keys.ttl" ];
+  dcterms:conformsTo <#KeyFileShape>;
+  dcterms:source <https://github.com/anusii/solidpod/blob/7f5b70a2cec473f6ff28b096835bd6cd052b5764/lib/src/solid/utils/key_operations.dart#L100>.
+<#key-t16-2> a sdo:UpdateAction; sdo:position 2; sdo:description "Only once, if the pod was set up with an older version: moves to the newer encryption without asking."@en;
+  sdo:target [ a sdo:EntryPoint; sdo:httpMethod "PUT"; sdo:urlTemplate "{pod}filepod/encryption/enc-keys.ttl" ];
+  dcterms:conformsTo <#KeyFileShape>;
+  dcterms:source <https://github.com/anusii/solidpod/blob/7f5b70a2cec473f6ff28b096835bd6cd052b5764/lib/src/solid/utils/key_manager.dart#L283>.
+<#key-t16-3> a sdo:UpdateAction; sdo:position 3; sdo:description "Only then: every file key, encrypted anew."@en;
+  sdo:target [ a sdo:EntryPoint; sdo:httpMethod "PUT"; sdo:urlTemplate "{pod}filepod/encryption/ind-keys.ttl" ];
+  dcterms:conformsTo <#FileKeyShape>;
+  dcterms:source <https://github.com/anusii/solidpod/blob/7f5b70a2cec473f6ff28b096835bd6cd052b5764/lib/src/solid/utils/key_manager.dart#L283>.
+
+<urn:ujg:filepod:key-t17> sdo:potentialAction <#key-t17-1>.
+<#key-t17-1> a sdo:ReadAction; sdo:position 1; sdo:description "Checks the key on this device: it doesn’t fit. Later tries need no new request."@en;
+  sdo:target [ a sdo:EntryPoint; sdo:httpMethod "GET"; sdo:urlTemplate "{pod}filepod/encryption/enc-keys.ttl" ];
+  dcterms:conformsTo <#KeyFileShape>;
+  dcterms:source <https://github.com/anusii/solidpod/blob/7f5b70a2cec473f6ff28b096835bd6cd052b5764/lib/src/solid/utils/key_operations.dart#L100>.
+
+<urn:ujg:filepod:files-loading> sdo:potentialAction <#files-loading-1>, <#files-loading-2>, <#files-loading-3>.
+<#files-loading-1> a sdo:ReadAction; sdo:position 1; sdo:description "What is in the open folder. At first the app’s own folder “data”."@en;
+  sdo:target [ a sdo:EntryPoint; sdo:httpMethod "GET"; sdo:urlTemplate "{pod}filepod/data/" ];
+  dcterms:source <https://github.com/anusii/solidui/blob/acf555da0e8555f0716f5c09d395abe6ac80d034/lib/src/widgets/solid_file_browser_navigation.dart#L184>.
+<#files-loading-2> a sdo:ReadAction; sdo:position 2; sdo:description "Each file that ends in .ttl, in full, only to see whether it is there. Other files are left out of the list."@en;
+  sdo:target [ a sdo:EntryPoint; sdo:httpMethod "GET"; sdo:urlTemplate "{pod}filepod/data/{file}" ];
+  dcterms:source <https://github.com/anusii/solidpod/blob/7f5b70a2cec473f6ff28b096835bd6cd052b5764/lib/src/solid/read_res_metadata.dart#L53>.
+<#files-loading-3> a sdo:ReadAction; sdo:position 3; sdo:description "Each of these files again, for the date in the list."@en;
+  sdo:target [ a sdo:EntryPoint; sdo:httpMethod "HEAD"; sdo:urlTemplate "{pod}filepod/data/{file}" ];
+  dcterms:source <https://github.com/anusii/solidpod/blob/7f5b70a2cec473f6ff28b096835bd6cd052b5764/lib/src/solid/read_res_metadata.dart#L70>.
+
+<urn:ujg:filepod:files-loading-all> sdo:potentialAction <#files-loading-all-1>, <#files-loading-all-2>, <#files-loading-all-3>.
+<#files-loading-all-1> a sdo:ReadAction; sdo:position 1; sdo:description "What is in the open folder. At first the top of the pod, with the folders of all apps."@en;
+  sdo:target [ a sdo:EntryPoint; sdo:httpMethod "GET"; sdo:urlTemplate "{pod}" ];
+  dcterms:source <https://github.com/anusii/solidui/blob/acf555da0e8555f0716f5c09d395abe6ac80d034/lib/src/widgets/solid_file_browser_navigation.dart#L184>.
+<#files-loading-all-2> a sdo:ReadAction; sdo:position 2; sdo:description "Each file that ends in .ttl, in full, only to see whether it is there. Other files are left out of the list."@en;
+  sdo:target [ a sdo:EntryPoint; sdo:httpMethod "GET"; sdo:urlTemplate "{pod}{file}" ];
+  dcterms:source <https://github.com/anusii/solidpod/blob/7f5b70a2cec473f6ff28b096835bd6cd052b5764/lib/src/solid/read_res_metadata.dart#L53>.
+<#files-loading-all-3> a sdo:ReadAction; sdo:position 3; sdo:description "Each of these files again, for the date in the list."@en;
+  sdo:target [ a sdo:EntryPoint; sdo:httpMethod "HEAD"; sdo:urlTemplate "{pod}{file}" ];
+  dcterms:source <https://github.com/anusii/solidpod/blob/7f5b70a2cec473f6ff28b096835bd6cd052b5764/lib/src/solid/read_res_metadata.dart#L70>.
+
+<urn:ujg:filepod:files-list> sdo:potentialAction <#files-list-1>.
+<#files-list-1> a sdo:ReadAction; sdo:position 1; sdo:description "Each folder in the list, to count what is in it. This runs while the list is already on screen."@en;
+  sdo:target [ a sdo:EntryPoint; sdo:httpMethod "GET"; sdo:urlTemplate "{pod}filepod/data/{folder}/" ];
+  dcterms:source <https://github.com/anusii/solidui/blob/acf555da0e8555f0716f5c09d395abe6ac80d034/lib/src/utils/file_operations.dart#L193>.
+
+<urn:ujg:filepod:files-list-all> sdo:potentialAction <#files-list-all-1>.
+<#files-list-all-1> a sdo:ReadAction; sdo:position 1; sdo:description "Each folder in the list, to count what is in it. This runs while the list is already on screen."@en;
+  sdo:target [ a sdo:EntryPoint; sdo:httpMethod "GET"; sdo:urlTemplate "{pod}{folder}/" ];
+  dcterms:source <https://github.com/anusii/solidui/blob/acf555da0e8555f0716f5c09d395abe6ac80d034/lib/src/utils/file_operations.dart#L193>.
+
+<urn:ujg:filepod:files-t4> sdo:potentialAction <#files-t4-1>.
+<#files-t4-1> a sdo:ReadAction; sdo:position 1; sdo:description "Refused by the pod, for example."@en;
+  sdo:target [ a sdo:EntryPoint; sdo:httpMethod "GET"; sdo:urlTemplate "{pod}filepod/data/{folder}/" ];
+  dcterms:source <https://github.com/anusii/solidui/blob/acf555da0e8555f0716f5c09d395abe6ac80d034/lib/src/widgets/solid_file_browser_navigation.dart#L184>.
+
+<urn:ujg:filepod:files-t6> sdo:potentialAction <#files-t6-1>.
+<#files-t6-1> a sdo:ReadAction; sdo:position 1; sdo:description "Refused by the pod, for example."@en;
+  sdo:target [ a sdo:EntryPoint; sdo:httpMethod "GET"; sdo:urlTemplate "{pod}{folder}/" ];
+  dcterms:source <https://github.com/anusii/solidui/blob/acf555da0e8555f0716f5c09d395abe6ac80d034/lib/src/widgets/solid_file_browser_navigation.dart#L184>.
+
+<urn:ujg:filepod:sharing-own> sdo:potentialAction <#sharing-own-1>.
+<#sharing-own-1> a sdo:ReadAction; sdo:position 1; sdo:description "Only your own pod. The app never looks into somebody else’s."@en;
+  sdo:target [ a sdo:EntryPoint; sdo:httpMethod "GET"; sdo:urlTemplate "{pod}" ];
+  dcterms:source <https://github.com/anusii/solidui/blob/acf555da0e8555f0716f5c09d395abe6ac80d034/lib/src/widgets/solid_file_browser_navigation.dart#L184>.
+
+<urn:ujg:filepod:folder-creating> sdo:potentialAction <#folder-creating-1>, <#folder-creating-2>, <#folder-creating-3>.
+<#folder-creating-1> a sdo:CreateAction; sdo:position 1; sdo:description "Creates the folder in the open folder."@en;
+  sdo:target [ a sdo:EntryPoint; sdo:httpMethod "POST"; sdo:urlTemplate "{pod}filepod/data/" ];
+  dcterms:source <https://github.com/anusii/solidpod/blob/7f5b70a2cec473f6ff28b096835bd6cd052b5764/lib/src/solid/utils/misc.dart#L185>.
+<#folder-creating-2> a sdo:ReadAction; sdo:position 2; sdo:description "Has it its own access rules?"@en;
+  sdo:target [ a sdo:EntryPoint; sdo:httpMethod "GET"; sdo:urlTemplate "{pod}filepod/data/{folder}/.acl" ];
+  dcterms:conformsTo <#AuthorizationShape>;
+  dcterms:source <https://github.com/anusii/solidpod/blob/7f5b70a2cec473f6ff28b096835bd6cd052b5764/lib/src/solid/utils/misc.dart#L193>.
+<#folder-creating-3> a sdo:UpdateAction; sdo:position 3; sdo:description "Only you, also for everything in the folder."@en;
+  sdo:target [ a sdo:EntryPoint; sdo:httpMethod "PUT"; sdo:urlTemplate "{pod}filepod/data/{folder}/.acl" ];
+  dcterms:conformsTo <#AuthorizationShape>;
+  dcterms:source <https://github.com/anusii/solidpod/blob/7f5b70a2cec473f6ff28b096835bd6cd052b5764/lib/src/solid/utils/misc.dart#L197>.
+
+<urn:ujg:filepod:upload-writing> sdo:potentialAction <#upload-writing-1>, <#upload-writing-2>, <#upload-writing-3>, <#upload-writing-4>, <#upload-writing-5>.
+<#upload-writing-1> a sdo:UpdateAction; sdo:position 1; sdo:description "The file’s own key, added to the list of all file keys. The whole list is written again."@en;
+  sdo:target [ a sdo:EntryPoint; sdo:httpMethod "PUT"; sdo:urlTemplate "{pod}filepod/encryption/ind-keys.ttl" ];
+  dcterms:conformsTo <#FileKeyShape>;
+  dcterms:source <https://github.com/anusii/solidpod/blob/7f5b70a2cec473f6ff28b096835bd6cd052b5764/lib/src/solid/write_pod.dart#L157>.
+<#upload-writing-2> a sdo:ReadAction; sdo:position 2; sdo:description "Is there already a file with this name?"@en;
+  sdo:target [ a sdo:EntryPoint; sdo:httpMethod "HEAD"; sdo:urlTemplate "{pod}filepod/data/{file}.enc.ttl" ];
+  dcterms:source <https://github.com/anusii/solidpod/blob/7f5b70a2cec473f6ff28b096835bd6cd052b5764/lib/src/solid/write_pod.dart#L170>.
+<#upload-writing-3> a sdo:UpdateAction; sdo:position 3; sdo:description "The whole file, encrypted, inside a Turtle file. Not reached in the web version."@en;
+  sdo:target [ a sdo:EntryPoint; sdo:httpMethod "PUT"; sdo:urlTemplate "{pod}filepod/data/{file}.enc.ttl" ];
+  dcterms:conformsTo <#EncryptedFileShape>;
+  dcterms:source <https://github.com/anusii/solidui/blob/acf555da0e8555f0716f5c09d395abe6ac80d034/lib/src/utils/solid_file_operations_upload.dart#L174>.
+<#upload-writing-4> a sdo:ReadAction; sdo:position 4; sdo:description "Has the file its own access rules?"@en;
+  sdo:target [ a sdo:EntryPoint; sdo:httpMethod "HEAD"; sdo:urlTemplate "{pod}filepod/data/{file}.enc.ttl.acl" ];
+  dcterms:source <https://github.com/anusii/solidpod/blob/7f5b70a2cec473f6ff28b096835bd6cd052b5764/lib/src/solid/write_pod.dart#L221>.
+<#upload-writing-5> a sdo:UpdateAction; sdo:position 5; sdo:description "Only you."@en;
+  sdo:target [ a sdo:EntryPoint; sdo:httpMethod "PUT"; sdo:urlTemplate "{pod}filepod/data/{file}.enc.ttl.acl" ];
+  dcterms:conformsTo <#AuthorizationShape>;
+  dcterms:source <https://github.com/anusii/solidpod/blob/7f5b70a2cec473f6ff28b096835bd6cd052b5764/lib/src/solid/write_pod.dart#L223>.
+
+<urn:ujg:filepod:upload-t11> sdo:potentialAction <#upload-t11-1>.
+<#upload-t11-1> a sdo:ReadAction; sdo:position 1; sdo:description "There is a file with this name, so nothing is written."@en;
+  sdo:target [ a sdo:EntryPoint; sdo:httpMethod "HEAD"; sdo:urlTemplate "{pod}filepod/data/{file}.enc.ttl" ];
+  dcterms:source <https://github.com/anusii/solidpod/blob/7f5b70a2cec473f6ff28b096835bd6cd052b5764/lib/src/solid/write_pod.dart#L170>.
+
+<urn:ujg:filepod:download-reading> sdo:potentialAction <#download-reading-1>, <#download-reading-2>, <#download-reading-3>.
+<#download-reading-1> a sdo:ReadAction; sdo:position 1; sdo:description "Is it there, and may the app read it?"@en;
+  sdo:target [ a sdo:EntryPoint; sdo:httpMethod "HEAD"; sdo:urlTemplate "{pod}filepod/data/{file}" ];
+  dcterms:source <https://github.com/anusii/solidui/blob/acf555da0e8555f0716f5c09d395abe6ac80d034/lib/src/utils/solid_file_operations_download.dart#L181>.
+<#download-reading-2> a sdo:ReadAction; sdo:position 2; sdo:description "The file. If it is encrypted, the app decrypts it on this device."@en;
+  sdo:target [ a sdo:EntryPoint; sdo:httpMethod "GET"; sdo:urlTemplate "{pod}filepod/data/{file}" ];
+  dcterms:conformsTo <#EncryptedFileShape>;
+  dcterms:source <https://github.com/anusii/solidui/blob/acf555da0e8555f0716f5c09d395abe6ac80d034/lib/src/utils/solid_file_operations_download.dart#L181>.
+<#download-reading-3> a sdo:ReadAction; sdo:position 3; sdo:description "Only for a folder: what is in it, also further down. Then every file is read."@en;
+  sdo:target [ a sdo:EntryPoint; sdo:httpMethod "GET"; sdo:urlTemplate "{pod}filepod/data/{folder}/" ];
+  dcterms:source <https://github.com/anusii/solidpod/blob/7f5b70a2cec473f6ff28b096835bd6cd052b5764/lib/src/solid/utils/download_helper.dart#L237>.
+
+<urn:ujg:filepod:download-t8> sdo:potentialAction <#download-t8-1>.
+<#download-t8-1> a sdo:ReadAction; sdo:position 1; sdo:description "Refused by the pod, or not found."@en;
+  sdo:target [ a sdo:EntryPoint; sdo:httpMethod "HEAD"; sdo:urlTemplate "{pod}filepod/data/{file}" ];
+  dcterms:source <https://github.com/anusii/solidui/blob/acf555da0e8555f0716f5c09d395abe6ac80d034/lib/src/utils/solid_file_operations_download.dart#L181>.
+
+<urn:ujg:filepod:print-preparing> sdo:potentialAction <#print-preparing-1>, <#print-preparing-2>.
+<#print-preparing-1> a sdo:ReadAction; sdo:position 1; sdo:description "Is it there, and may the app read it?"@en;
+  sdo:target [ a sdo:EntryPoint; sdo:httpMethod "HEAD"; sdo:urlTemplate "{pod}filepod/data/{file}" ];
+  dcterms:source <https://github.com/anusii/solidui/blob/acf555da0e8555f0716f5c09d395abe6ac80d034/lib/src/utils/solid_file_operations_print.dart#L423>.
+<#print-preparing-2> a sdo:ReadAction; sdo:position 2; sdo:description "The file. The app decrypts it and turns it into a PDF on this device."@en;
+  sdo:target [ a sdo:EntryPoint; sdo:httpMethod "GET"; sdo:urlTemplate "{pod}filepod/data/{file}" ];
+  dcterms:conformsTo <#EncryptedFileShape>;
+  dcterms:source <https://github.com/anusii/solidui/blob/acf555da0e8555f0716f5c09d395abe6ac80d034/lib/src/utils/solid_file_operations_print.dart#L423>.
+
+<urn:ujg:filepod:delete-deleting> sdo:potentialAction <#delete-deleting-1>, <#delete-deleting-2>, <#delete-deleting-3>, <#delete-deleting-4>, <#delete-deleting-5>, <#delete-deleting-6>, <#delete-deleting-7>, <#delete-deleting-8>.
+<#delete-deleting-1> a sdo:ReadAction; sdo:position 1; sdo:description "Who has access? It is taken away from everyone else first."@en;
+  sdo:target [ a sdo:EntryPoint; sdo:httpMethod "GET"; sdo:urlTemplate "{pod}filepod/data/{file}.acl" ];
+  dcterms:conformsTo <#AuthorizationShape>;
+  dcterms:source <https://github.com/anusii/solidpod/blob/7f5b70a2cec473f6ff28b096835bd6cd052b5764/lib/src/solid/utils/delete_helper.dart#L256>.
+<#delete-deleting-2> a sdo:DeleteAction; sdo:position 2; sdo:description "The file is gone for good; there is no bin."@en;
+  sdo:target [ a sdo:EntryPoint; sdo:httpMethod "DELETE"; sdo:urlTemplate "{pod}filepod/data/{file}" ];
+  dcterms:source <https://github.com/anusii/solidpod/blob/7f5b70a2cec473f6ff28b096835bd6cd052b5764/lib/src/solid/utils/delete_helper.dart#L268>.
+<#delete-deleting-3> a sdo:UpdateAction; sdo:position 3; sdo:description "The list of file keys without this one."@en;
+  sdo:target [ a sdo:EntryPoint; sdo:httpMethod "PUT"; sdo:urlTemplate "{pod}filepod/encryption/ind-keys.ttl" ];
+  dcterms:conformsTo <#FileKeyShape>;
+  dcterms:source <https://github.com/anusii/solidpod/blob/7f5b70a2cec473f6ff28b096835bd6cd052b5764/lib/src/solid/utils/delete_helper.dart#L274>.
+<#delete-deleting-4> a sdo:ReadAction; sdo:position 4; sdo:description "Only for a folder: what is in it, also further down."@en;
+  sdo:target [ a sdo:EntryPoint; sdo:httpMethod "GET"; sdo:urlTemplate "{pod}filepod/data/{folder}/" ];
+  dcterms:source <https://github.com/anusii/solidpod/blob/7f5b70a2cec473f6ff28b096835bd6cd052b5764/lib/src/solid/utils/delete_helper.dart#L112>.
+<#delete-deleting-5> a sdo:DeleteAction; sdo:position 5; sdo:description "The access rules of each file in the folder."@en;
+  sdo:target [ a sdo:EntryPoint; sdo:httpMethod "DELETE"; sdo:urlTemplate "{pod}filepod/data/{folder}/{file}.acl" ];
+  dcterms:source <https://github.com/anusii/solidpod/blob/7f5b70a2cec473f6ff28b096835bd6cd052b5764/lib/src/solid/utils/delete_helper.dart#L136>.
+<#delete-deleting-6> a sdo:DeleteAction; sdo:position 6; sdo:description "Each file in the folder. Their keys stay in the list of file keys."@en;
+  sdo:target [ a sdo:EntryPoint; sdo:httpMethod "DELETE"; sdo:urlTemplate "{pod}filepod/data/{folder}/{file}" ];
+  dcterms:source <https://github.com/anusii/solidpod/blob/7f5b70a2cec473f6ff28b096835bd6cd052b5764/lib/src/solid/utils/delete_helper.dart#L142>.
+<#delete-deleting-7> a sdo:DeleteAction; sdo:position 7; sdo:description "The access rules of the folder."@en;
+  sdo:target [ a sdo:EntryPoint; sdo:httpMethod "DELETE"; sdo:urlTemplate "{pod}filepod/data/{folder}/.acl" ];
+  dcterms:source <https://github.com/anusii/solidpod/blob/7f5b70a2cec473f6ff28b096835bd6cd052b5764/lib/src/solid/utils/delete_helper.dart#L152>.
+<#delete-deleting-8> a sdo:DeleteAction; sdo:position 8; sdo:description "The empty folder, last of all."@en;
+  sdo:target [ a sdo:EntryPoint; sdo:httpMethod "DELETE"; sdo:urlTemplate "{pod}filepod/data/{folder}/" ];
+  dcterms:source <https://github.com/anusii/solidpod/blob/7f5b70a2cec473f6ff28b096835bd6cd052b5764/lib/src/solid/utils/delete_helper.dart#L83>.
+
+<urn:ujg:filepod:profile-t6> sdo:potentialAction <#profile-t6-1>, <#profile-t6-2>, <#profile-t6-3>.
+<#profile-t6-1> a sdo:UpdateAction; sdo:position 1; sdo:description "The photo, no longer encrypted."@en;
+  sdo:target [ a sdo:EntryPoint; sdo:httpMethod "PUT"; sdo:urlTemplate "{pod}filepod/profile/avatar.ttl" ];
+  dcterms:conformsTo <#ProfilePhotoShape>;
+  dcterms:source <https://github.com/anusii/solidui/blob/acf555da0e8555f0716f5c09d395abe6ac80d034/lib/src/services/solid_profile_service.dart#L264>.
+<#profile-t6-2> a sdo:UpdateAction; sdo:position 2; sdo:description "The name, no longer encrypted."@en;
+  sdo:target [ a sdo:EntryPoint; sdo:httpMethod "PUT"; sdo:urlTemplate "{pod}filepod/profile/display-name.ttl" ];
+  dcterms:conformsTo <#ProfileNameShape>;
+  dcterms:source <https://github.com/anusii/solidui/blob/acf555da0e8555f0716f5c09d395abe6ac80d034/lib/src/services/solid_profile_service.dart#L313>.
+<#profile-t6-3> a sdo:UpdateAction; sdo:position 3; sdo:description "Everyone may read the whole folder."@en;
+  sdo:target [ a sdo:EntryPoint; sdo:httpMethod "PUT"; sdo:urlTemplate "{pod}filepod/profile/.acl" ];
+  dcterms:conformsTo <#AuthorizationShape>;
+  dcterms:source <https://github.com/anusii/solidui/blob/acf555da0e8555f0716f5c09d395abe6ac80d034/lib/src/services/solid_profile_service.dart#L359>.
+
+<urn:ujg:filepod:profile-t7> sdo:potentialAction <#profile-t7-1>, <#profile-t7-2>, <#profile-t7-3>, <#profile-t7-4>, <#profile-t7-5>.
+<#profile-t7-1> a sdo:UpdateAction; sdo:position 1; sdo:description "Only the first time: a key each for name and photo."@en;
+  sdo:target [ a sdo:EntryPoint; sdo:httpMethod "PUT"; sdo:urlTemplate "{pod}filepod/encryption/ind-keys.ttl" ];
+  dcterms:conformsTo <#FileKeyShape>;
+  dcterms:source <https://github.com/anusii/solidpod/blob/7f5b70a2cec473f6ff28b096835bd6cd052b5764/lib/src/solid/utils/key_inheritance.dart#L92>.
+<#profile-t7-2> a sdo:UpdateAction; sdo:position 2; sdo:description "Only if you changed it. The photo, encrypted."@en;
+  sdo:target [ a sdo:EntryPoint; sdo:httpMethod "PUT"; sdo:urlTemplate "{pod}filepod/profile/avatar.ttl" ];
+  dcterms:conformsTo <#EncryptedFileShape>;
+  dcterms:source <https://github.com/anusii/solidui/blob/acf555da0e8555f0716f5c09d395abe6ac80d034/lib/src/services/solid_profile_service.dart#L264>.
+<#profile-t7-3> a sdo:UpdateAction; sdo:position 3; sdo:description "Only if you changed it. The name, encrypted."@en;
+  sdo:target [ a sdo:EntryPoint; sdo:httpMethod "PUT"; sdo:urlTemplate "{pod}filepod/profile/display-name.ttl" ];
+  dcterms:conformsTo <#EncryptedFileShape>;
+  dcterms:source <https://github.com/anusii/solidui/blob/acf555da0e8555f0716f5c09d395abe6ac80d034/lib/src/services/solid_profile_service.dart#L313>.
+<#profile-t7-4> a sdo:UpdateAction; sdo:position 4; sdo:description "Only if you changed the visibility: only you may read the folder again."@en;
+  sdo:target [ a sdo:EntryPoint; sdo:httpMethod "PUT"; sdo:urlTemplate "{pod}filepod/profile/.acl" ];
+  dcterms:conformsTo <#AuthorizationShape>;
+  dcterms:source <https://github.com/anusii/solidui/blob/acf555da0e8555f0716f5c09d395abe6ac80d034/lib/src/services/solid_profile_service.dart#L359>.
+<#profile-t7-5> a sdo:DeleteAction; sdo:position 5; sdo:description "Only if you removed the photo."@en;
+  sdo:target [ a sdo:EntryPoint; sdo:httpMethod "DELETE"; sdo:urlTemplate "{pod}filepod/profile/avatar.ttl" ];
+  dcterms:source <https://github.com/anusii/solidui/blob/acf555da0e8555f0716f5c09d395abe6ac80d034/lib/src/services/solid_profile_service.dart#L289>.
+
+<urn:ujg:filepod:backup-t2> sdo:potentialAction <#backup-t2-1>, <#backup-t2-2>, <#backup-t2-3>.
+<#backup-t2-1> a sdo:ReadAction; sdo:position 1; sdo:description "Checks the security key you typed."@en;
+  sdo:target [ a sdo:EntryPoint; sdo:httpMethod "GET"; sdo:urlTemplate "{pod}filepod/encryption/enc-keys.ttl" ];
+  dcterms:conformsTo <#KeyFileShape>;
+  dcterms:source <https://github.com/anusii/solidui/blob/acf555da0e8555f0716f5c09d395abe6ac80d034/lib/src/services/solid_backup_service.dart#L155>.
+<#backup-t2-2> a sdo:ReadAction; sdo:position 2; sdo:description "Which files there are, also in the folders below."@en;
+  sdo:target [ a sdo:EntryPoint; sdo:httpMethod "GET"; sdo:urlTemplate "{pod}filepod/data/" ];
+  dcterms:source <https://github.com/anusii/solidui/blob/acf555da0e8555f0716f5c09d395abe6ac80d034/lib/src/services/solid_backup_service.dart#L160>.
+<#backup-t2-3> a sdo:ReadAction; sdo:position 3; sdo:description "Every file. The app decrypts them, packs them into one file and encrypts that with the same security key. Nothing is written to the pod."@en;
+  sdo:target [ a sdo:EntryPoint; sdo:httpMethod "GET"; sdo:urlTemplate "{pod}filepod/data/{file}" ];
+  dcterms:conformsTo <#EncryptedFileShape>;
+  dcterms:source <https://github.com/anusii/solidui/blob/acf555da0e8555f0716f5c09d395abe6ac80d034/lib/src/services/solid_backup_service.dart#L174>.
+
+<urn:ujg:filepod:backup-t10> sdo:potentialAction <#backup-t10-1>, <#backup-t10-2>, <#backup-t10-3>, <#backup-t10-4>, <#backup-t10-5>.
+<#backup-t10-1> a sdo:ReadAction; sdo:position 1; sdo:description "Checks the current security key."@en;
+  sdo:target [ a sdo:EntryPoint; sdo:httpMethod "GET"; sdo:urlTemplate "{pod}filepod/encryption/enc-keys.ttl" ];
+  dcterms:conformsTo <#KeyFileShape>;
+  dcterms:source <https://github.com/anusii/solidui/blob/acf555da0e8555f0716f5c09d395abe6ac80d034/lib/src/services/solid_backup_service.dart#L361>.
+<#backup-t10-2> a sdo:ReadAction; sdo:position 2; sdo:description "Which files there are now."@en;
+  sdo:target [ a sdo:EntryPoint; sdo:httpMethod "GET"; sdo:urlTemplate "{pod}filepod/data/" ];
+  dcterms:source <https://github.com/anusii/solidui/blob/acf555da0e8555f0716f5c09d395abe6ac80d034/lib/src/services/solid_backup_service.dart#L398>.
+<#backup-t10-3> a sdo:DeleteAction; sdo:position 3; sdo:description "Every file that isn’t in the backup."@en;
+  sdo:target [ a sdo:EntryPoint; sdo:httpMethod "DELETE"; sdo:urlTemplate "{pod}filepod/data/{file}" ];
+  dcterms:source <https://github.com/anusii/solidui/blob/acf555da0e8555f0716f5c09d395abe6ac80d034/lib/src/services/solid_backup_service.dart#L421>.
+<#backup-t10-4> a sdo:UpdateAction; sdo:position 4; sdo:description "The list of file keys, without the deleted files and with any new ones."@en;
+  sdo:target [ a sdo:EntryPoint; sdo:httpMethod "PUT"; sdo:urlTemplate "{pod}filepod/encryption/ind-keys.ttl" ];
+  dcterms:conformsTo <#FileKeyShape>;
+  dcterms:source <https://github.com/anusii/solidpod/blob/7f5b70a2cec473f6ff28b096835bd6cd052b5764/lib/src/solid/utils/delete_helper.dart#L274>.
+<#backup-t10-5> a sdo:UpdateAction; sdo:position 5; sdo:description "Every file from the backup. A file of the same name is replaced."@en;
+  sdo:target [ a sdo:EntryPoint; sdo:httpMethod "PUT"; sdo:urlTemplate "{pod}filepod/data/{file}" ];
+  dcterms:conformsTo <#EncryptedFileShape>;
+  dcterms:source <https://github.com/anusii/solidui/blob/acf555da0e8555f0716f5c09d395abe6ac80d034/lib/src/services/solid_backup_service.dart#L445>.
+
+<#KeyFileShape> a sh:NodeShape; sh:name "KeyFile";
+  sh:property [ sh:path dcterms:title; sh:order 0; sh:datatype xsd:string; sh:minCount 1; sh:maxCount 1 ];
+  sh:property [ sh:path anu:encKey; sh:order 1; sh:datatype xsd:string; sh:minCount 1; sh:maxCount 1; sh:description "Only for checking the security key you type. The key itself is not in the pod."@en ];
+  sh:property [ sh:path anu:iv; sh:order 2; sh:datatype xsd:string; sh:minCount 1; sh:maxCount 1 ];
+  sh:property [ sh:path anu:prvKey; sh:order 3; sh:datatype xsd:string; sh:minCount 1; sh:maxCount 1; sh:description "Your private key, encrypted with the security key."@en ];
+  sh:property [ sh:path anu:salt; sh:order 4; sh:datatype xsd:string; sh:maxCount 1 ];
+  sh:property [ sh:path anu:keyVersion; sh:order 5; sh:datatype xsd:string; sh:maxCount 1 ].
+
+<#FileKeyShape> a sh:NodeShape; sh:name "FileKey";
+  sh:property [ sh:path anu:path; sh:order 0; sh:datatype xsd:string; sh:minCount 1; sh:maxCount 1 ];
+  sh:property [ sh:path anu:iv; sh:order 1; sh:datatype xsd:string; sh:minCount 1; sh:maxCount 1 ];
+  sh:property [ sh:path anu:sessionKey; sh:order 2; sh:datatype xsd:string; sh:minCount 1; sh:maxCount 1; sh:description "The key of this one file, encrypted with the security key."@en ].
+
+<#PublicKeyShape> a sh:NodeShape; sh:name "PublicKey";
+  sh:property [ sh:path dcterms:title; sh:order 0; sh:datatype xsd:string; sh:minCount 1; sh:maxCount 1 ];
+  sh:property [ sh:path anu:pubKey; sh:order 1; sh:datatype xsd:string; sh:minCount 1; sh:maxCount 1 ].
+
+<#LogEntryShape> a sh:NodeShape; sh:name "LogEntry";
+  sh:property [ sh:path anudata:log; sh:order 0; sh:datatype xsd:string; sh:minCount 1; sh:maxCount 1; sh:description "One line of text: time, file, owner, grant or revoke, who did it, for whom, which rights."@en ].
+
+<#AuthorizationShape> a sh:NodeShape; sh:name "Authorization";
+  sh:targetClass acl:Authorization;
+  sh:property [ sh:path acl:accessTo; sh:order 0; sh:nodeKind sh:IRI; sh:minCount 1; sh:maxCount 1 ];
+  sh:property [ sh:path acl:default; sh:order 1; sh:nodeKind sh:IRI; sh:maxCount 1; sh:description "Only for a folder: also for everything in it."@en ];
+  sh:property [ sh:path acl:agent; sh:order 2; sh:nodeKind sh:IRI ];
+  sh:property [ sh:path acl:agentGroup; sh:order 3; sh:nodeKind sh:IRI ];
+  sh:property [ sh:path acl:agentClass; sh:order 4; sh:nodeKind sh:IRI ];
+  sh:property [ sh:path acl:mode; sh:order 5; sh:nodeKind sh:IRI; sh:minCount 1; sh:maxCount 1 ].
+
+<#PermissionLogShape> a sh:NodeShape; sh:name "PermissionLog";
+  sh:targetClass foaf:PersonalProfileDocument;
+  sh:property [ sh:path dcterms:title; sh:order 0; sh:datatype xsd:string; sh:minCount 1; sh:maxCount 1 ].
+
+<#ProfileNameShape> a sh:NodeShape; sh:name "ProfileName";
+  sh:property [ sh:path foaf:name; sh:order 0; sh:datatype xsd:string; sh:minCount 1; sh:maxCount 1 ];
+  sh:property [ sh:path vcard:fn; sh:order 1; sh:datatype xsd:string; sh:minCount 1; sh:maxCount 1 ].
+
+<#ProfilePhotoShape> a sh:NodeShape; sh:name "ProfilePhoto";
+  sh:property [ sh:path vcard:hasPhoto; sh:order 0; sh:nodeKind sh:IRI; sh:minCount 1; sh:maxCount 1; sh:description "The picture itself, as a data: address."@en ].
+
+<#EncryptedFileShape> a sh:NodeShape; sh:name "EncryptedFile";
+  sh:property [ sh:path anu:path; sh:order 0; sh:datatype xsd:string; sh:minCount 1; sh:maxCount 1; sh:description "Where the file is in the pod."@en ];
+  sh:property [ sh:path anu:iv; sh:order 1; sh:datatype xsd:string; sh:minCount 1; sh:maxCount 1 ];
+  sh:property [ sh:path anu:encData; sh:order 2; sh:datatype xsd:string; sh:minCount 1; sh:maxCount 1; sh:description "The whole content, encrypted."@en ];
+  sh:property [ sh:path anu:encVersion; sh:order 3; sh:datatype xsd:string; sh:maxCount 1; sh:description "Missing in files from older versions."@en ];
+  sh:property [ sh:path anu:inheritKeyFrom; sh:order 4; sh:datatype xsd:string; sh:maxCount 1; sh:description "Only if the key belongs to the folder."@en ].

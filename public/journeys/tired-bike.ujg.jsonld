@@ -1,0 +1,2531 @@
+{
+ "@context": [
+  "https://ujg.specs.openuji.org/ed/ns/core.context.jsonld",
+  "https://ujg.specs.openuji.org/ed/ns/graph.context.jsonld",
+  "https://ujg.specs.openuji.org/ed/ns/surface.context.jsonld",
+  "https://solid-app-gallery.mpeters.dev/journeys/ujg-ref-keys.context.jsonld"
+ ],
+ "@id": "urn:ujg:tired-bike",
+ "@type": "UJGDocument",
+ "nodes": [
+  {
+   "@id": "urn:ujg:tired-bike:web",
+   "@type": "Touchpoint",
+   "label": "Tired Bike (web, tired.bike)",
+   "journeyRefs": [
+    "urn:ujg:tired-bike:app-journey",
+    "urn:ujg:tired-bike:signin-journey",
+    "urn:ujg:tired-bike:setup-journey",
+    "urn:ujg:tired-bike:tour-journey",
+    "urn:ujg:tired-bike:travel-journey",
+    "urn:ujg:tired-bike:host-journey",
+    "urn:ujg:tired-bike:messages-journey",
+    "urn:ujg:tired-bike:profile-journey",
+    "urn:ujg:tired-bike:contacts-journey",
+    "urn:ujg:tired-bike:info-journey"
+   ]
+  },
+  {
+   "@id": "urn:ujg:tired-bike:app-open-entry",
+   "@type": "JourneyEntry",
+   "label": "Open tired.bike, or any address in it",
+   "stateRef": "urn:ujg:tired-bike:app-loading"
+  },
+  {
+   "@id": "urn:ujg:tired-bike:app-loading",
+   "@type": "State",
+   "label": "“Loading...” while an earlier sign-in is restored"
+  },
+  {
+   "@id": "urn:ujg:tired-bike:app-home",
+   "@type": "State",
+   "label": "Signed out: “Why couldn't the bicycle stand up by itself?”, the community's description, “Sign in”, “Community Terms”, “Privacy”. Name, logo and texts come from the community's own pod (community.tired.bike)"
+  },
+  {
+   "@id": "urn:ujg:tired-bike:app-bare",
+   "@type": "State",
+   "label": "Signed out while the community's pod can't be reached: only “Sign in” and the footer, no message"
+  },
+  {
+   "@id": "urn:ujg:tired-bike:app-main",
+   "@type": "State",
+   "label": "Signed in: “travel”, “host” and “messages” with the number of new ones"
+  },
+  {
+   "@id": "urn:ujg:tired-bike:app-menu",
+   "@type": "State",
+   "label": "Menu behind the own picture: profile, “edit profile”, “messages”, “contacts”, “my hosting”, “sign out”"
+  },
+  {
+   "@id": "urn:ujg:tired-bike:app-expired",
+   "@type": "State",
+   "label": "Dialog “Your session has expired. Please sign in again.” with a provider field and “Later”"
+  },
+  {
+   "@id": "urn:ujg:tired-bike:app-signin-flow",
+   "@type": "CompositeState",
+   "label": "Sign in with a Solid provider or WebID",
+   "subjourneyRefs": [
+    "urn:ujg:tired-bike:signin-journey"
+   ]
+  },
+  {
+   "@id": "urn:ujg:tired-bike:app-setup-flow",
+   "@type": "CompositeState",
+   "label": "Set up the pod and join the community",
+   "subjourneyRefs": [
+    "urn:ujg:tired-bike:setup-journey"
+   ]
+  },
+  {
+   "@id": "urn:ujg:tired-bike:app-tour-flow",
+   "@type": "CompositeState",
+   "label": "Getting started panel",
+   "subjourneyRefs": [
+    "urn:ujg:tired-bike:tour-journey"
+   ]
+  },
+  {
+   "@id": "urn:ujg:tired-bike:app-travel-flow",
+   "@type": "CompositeState",
+   "label": "Find hosts on the map",
+   "subjourneyRefs": [
+    "urn:ujg:tired-bike:travel-journey"
+   ]
+  },
+  {
+   "@id": "urn:ujg:tired-bike:app-host-flow",
+   "@type": "CompositeState",
+   "label": "Offer accommodation",
+   "subjourneyRefs": [
+    "urn:ujg:tired-bike:host-journey"
+   ]
+  },
+  {
+   "@id": "urn:ujg:tired-bike:app-messages-flow",
+   "@type": "CompositeState",
+   "label": "Conversations",
+   "subjourneyRefs": [
+    "urn:ujg:tired-bike:messages-journey"
+   ]
+  },
+  {
+   "@id": "urn:ujg:tired-bike:app-profile-flow",
+   "@type": "CompositeState",
+   "label": "Profiles",
+   "subjourneyRefs": [
+    "urn:ujg:tired-bike:profile-journey"
+   ]
+  },
+  {
+   "@id": "urn:ujg:tired-bike:app-contacts-flow",
+   "@type": "CompositeState",
+   "label": "Contacts",
+   "subjourneyRefs": [
+    "urn:ujg:tired-bike:contacts-journey"
+   ]
+  },
+  {
+   "@id": "urn:ujg:tired-bike:app-info-flow",
+   "@type": "CompositeState",
+   "label": "Terms, privacy and other pages",
+   "subjourneyRefs": [
+    "urn:ujg:tired-bike:info-journey"
+   ]
+  },
+  {
+   "@id": "urn:ujg:tired-bike:app-t1",
+   "@type": "Transition",
+   "label": "Not signed in",
+   "from": "urn:ujg:tired-bike:app-loading",
+   "to": "urn:ujg:tired-bike:app-home",
+   "tags": [
+    "primary"
+   ]
+  },
+  {
+   "@id": "urn:ujg:tired-bike:app-t2",
+   "@type": "Transition",
+   "label": "Not signed in and the community's pod doesn't answer",
+   "from": "urn:ujg:tired-bike:app-loading",
+   "to": "urn:ujg:tired-bike:app-bare",
+   "tags": [
+    "error"
+   ]
+  },
+  {
+   "@id": "urn:ujg:tired-bike:app-t3",
+   "@type": "Transition",
+   "label": "Sign-in restored: the pod's set-up is checked, then back to the page last open",
+   "from": "urn:ujg:tired-bike:app-loading",
+   "to": "urn:ujg:tired-bike:app-setup-flow"
+  },
+  {
+   "@id": "urn:ujg:tired-bike:app-t4",
+   "@type": "Transition",
+   "label": "Language “en” or “cs”, light or dark theme",
+   "from": "urn:ujg:tired-bike:app-home",
+   "to": "urn:ujg:tired-bike:app-home"
+  },
+  {
+   "@id": "urn:ujg:tired-bike:app-t5",
+   "@type": "Transition",
+   "label": "“Sign in”, also on any inner address opened signed out",
+   "from": "urn:ujg:tired-bike:app-home",
+   "to": "urn:ujg:tired-bike:app-signin-flow",
+   "tags": [
+    "primary"
+   ]
+  },
+  {
+   "@id": "urn:ujg:tired-bike:app-t6",
+   "@type": "Transition",
+   "label": "“Sign in”",
+   "from": "urn:ujg:tired-bike:app-bare",
+   "to": "urn:ujg:tired-bike:app-signin-flow"
+  },
+  {
+   "@id": "urn:ujg:tired-bike:app-t7",
+   "@type": "Transition",
+   "label": "Dialog closed",
+   "from": "urn:ujg:tired-bike:app-signin-flow",
+   "to": "urn:ujg:tired-bike:app-home",
+   "tags": [
+    "cancel"
+   ]
+  },
+  {
+   "@id": "urn:ujg:tired-bike:app-t8",
+   "@type": "Transition",
+   "label": "Back from the provider, signed in",
+   "from": "urn:ujg:tired-bike:app-signin-flow",
+   "to": "urn:ujg:tired-bike:app-setup-flow",
+   "tags": [
+    "primary"
+   ]
+  },
+  {
+   "@id": "urn:ujg:tired-bike:app-t9",
+   "@type": "Transition",
+   "label": "Everything is set up, first time on this browser",
+   "from": "urn:ujg:tired-bike:app-setup-flow",
+   "to": "urn:ujg:tired-bike:app-tour-flow",
+   "tags": [
+    "primary"
+   ]
+  },
+  {
+   "@id": "urn:ujg:tired-bike:app-t10",
+   "@type": "Transition",
+   "label": "Everything was set up before",
+   "from": "urn:ujg:tired-bike:app-setup-flow",
+   "to": "urn:ujg:tired-bike:app-main",
+   "tags": [
+    "outcome"
+   ]
+  },
+  {
+   "@id": "urn:ujg:tired-bike:app-t11",
+   "@type": "Transition",
+   "label": "“sign out” in the menu instead of setting up",
+   "from": "urn:ujg:tired-bike:app-setup-flow",
+   "to": "urn:ujg:tired-bike:app-home",
+   "tags": [
+    "cancel"
+   ]
+  },
+  {
+   "@id": "urn:ujg:tired-bike:app-t12",
+   "@type": "Transition",
+   "label": "Skipped or finished",
+   "from": "urn:ujg:tired-bike:app-tour-flow",
+   "to": "urn:ujg:tired-bike:app-main",
+   "tags": [
+    "primary"
+   ]
+  },
+  {
+   "@id": "urn:ujg:tired-bike:app-t13",
+   "@type": "Transition",
+   "label": "“Community Terms” or “Privacy”",
+   "from": "urn:ujg:tired-bike:app-home",
+   "to": "urn:ujg:tired-bike:app-info-flow"
+  },
+  {
+   "@id": "urn:ujg:tired-bike:app-t14",
+   "@type": "Transition",
+   "label": "Logo, or the browser's back button (signed out)",
+   "from": "urn:ujg:tired-bike:app-info-flow",
+   "to": "urn:ujg:tired-bike:app-home",
+   "tags": [
+    "back"
+   ]
+  },
+  {
+   "@id": "urn:ujg:tired-bike:app-t15",
+   "@type": "Transition",
+   "label": "Logo, or the browser's back button (signed in)",
+   "from": "urn:ujg:tired-bike:app-info-flow",
+   "to": "urn:ujg:tired-bike:app-main",
+   "tags": [
+    "back"
+   ]
+  },
+  {
+   "@id": "urn:ujg:tired-bike:app-t16",
+   "@type": "Transition",
+   "label": "“travel”",
+   "from": "urn:ujg:tired-bike:app-main",
+   "to": "urn:ujg:tired-bike:app-travel-flow",
+   "tags": [
+    "primary"
+   ]
+  },
+  {
+   "@id": "urn:ujg:tired-bike:app-t17",
+   "@type": "Transition",
+   "label": "Logo",
+   "from": "urn:ujg:tired-bike:app-travel-flow",
+   "to": "urn:ujg:tired-bike:app-main",
+   "tags": [
+    "back"
+   ]
+  },
+  {
+   "@id": "urn:ujg:tired-bike:app-t18",
+   "@type": "Transition",
+   "label": "“Write a message” to a host",
+   "from": "urn:ujg:tired-bike:app-travel-flow",
+   "to": "urn:ujg:tired-bike:app-messages-flow"
+  },
+  {
+   "@id": "urn:ujg:tired-bike:app-t19",
+   "@type": "Transition",
+   "label": "Click the host's name",
+   "from": "urn:ujg:tired-bike:app-travel-flow",
+   "to": "urn:ujg:tired-bike:app-profile-flow"
+  },
+  {
+   "@id": "urn:ujg:tired-bike:app-t20",
+   "@type": "Transition",
+   "label": "“host”",
+   "from": "urn:ujg:tired-bike:app-main",
+   "to": "urn:ujg:tired-bike:app-host-flow"
+  },
+  {
+   "@id": "urn:ujg:tired-bike:app-t21",
+   "@type": "Transition",
+   "label": "Logo",
+   "from": "urn:ujg:tired-bike:app-host-flow",
+   "to": "urn:ujg:tired-bike:app-main",
+   "tags": [
+    "back"
+   ]
+  },
+  {
+   "@id": "urn:ujg:tired-bike:app-t22",
+   "@type": "Transition",
+   "label": "“messages”",
+   "from": "urn:ujg:tired-bike:app-main",
+   "to": "urn:ujg:tired-bike:app-messages-flow"
+  },
+  {
+   "@id": "urn:ujg:tired-bike:app-t23",
+   "@type": "Transition",
+   "label": "Logo",
+   "from": "urn:ujg:tired-bike:app-messages-flow",
+   "to": "urn:ujg:tired-bike:app-main",
+   "tags": [
+    "back"
+   ]
+  },
+  {
+   "@id": "urn:ujg:tired-bike:app-t24",
+   "@type": "Transition",
+   "label": "Click the own picture",
+   "from": "urn:ujg:tired-bike:app-main",
+   "to": "urn:ujg:tired-bike:app-menu"
+  },
+  {
+   "@id": "urn:ujg:tired-bike:app-t25",
+   "@type": "Transition",
+   "label": "Click elsewhere",
+   "from": "urn:ujg:tired-bike:app-menu",
+   "to": "urn:ujg:tired-bike:app-main",
+   "tags": [
+    "back"
+   ]
+  },
+  {
+   "@id": "urn:ujg:tired-bike:app-t26",
+   "@type": "Transition",
+   "label": "Own name or “edit profile”",
+   "from": "urn:ujg:tired-bike:app-menu",
+   "to": "urn:ujg:tired-bike:app-profile-flow"
+  },
+  {
+   "@id": "urn:ujg:tired-bike:app-t27",
+   "@type": "Transition",
+   "label": "“contacts”",
+   "from": "urn:ujg:tired-bike:app-menu",
+   "to": "urn:ujg:tired-bike:app-contacts-flow"
+  },
+  {
+   "@id": "urn:ujg:tired-bike:app-t28",
+   "@type": "Transition",
+   "label": "“messages”",
+   "from": "urn:ujg:tired-bike:app-menu",
+   "to": "urn:ujg:tired-bike:app-messages-flow"
+  },
+  {
+   "@id": "urn:ujg:tired-bike:app-t29",
+   "@type": "Transition",
+   "label": "“my hosting”",
+   "from": "urn:ujg:tired-bike:app-menu",
+   "to": "urn:ujg:tired-bike:app-host-flow"
+  },
+  {
+   "@id": "urn:ujg:tired-bike:app-t30",
+   "@type": "Transition",
+   "label": "“sign out”; the browser remembers the last provider",
+   "from": "urn:ujg:tired-bike:app-menu",
+   "to": "urn:ujg:tired-bike:app-home"
+  },
+  {
+   "@id": "urn:ujg:tired-bike:app-t31",
+   "@type": "Transition",
+   "label": "Logo",
+   "from": "urn:ujg:tired-bike:app-profile-flow",
+   "to": "urn:ujg:tired-bike:app-main",
+   "tags": [
+    "back"
+   ]
+  },
+  {
+   "@id": "urn:ujg:tired-bike:app-t32",
+   "@type": "Transition",
+   "label": "“Write a message”",
+   "from": "urn:ujg:tired-bike:app-profile-flow",
+   "to": "urn:ujg:tired-bike:app-messages-flow"
+  },
+  {
+   "@id": "urn:ujg:tired-bike:app-t33",
+   "@type": "Transition",
+   "label": "“contacts”",
+   "from": "urn:ujg:tired-bike:app-profile-flow",
+   "to": "urn:ujg:tired-bike:app-contacts-flow"
+  },
+  {
+   "@id": "urn:ujg:tired-bike:app-t34",
+   "@type": "Transition",
+   "label": "Click a person",
+   "from": "urn:ujg:tired-bike:app-contacts-flow",
+   "to": "urn:ujg:tired-bike:app-profile-flow"
+  },
+  {
+   "@id": "urn:ujg:tired-bike:app-t35",
+   "@type": "Transition",
+   "label": "Logo",
+   "from": "urn:ujg:tired-bike:app-contacts-flow",
+   "to": "urn:ujg:tired-bike:app-main",
+   "tags": [
+    "back"
+   ]
+  },
+  {
+   "@id": "urn:ujg:tired-bike:app-t36",
+   "@type": "Transition",
+   "label": "The session ends while the app is open",
+   "from": "urn:ujg:tired-bike:app-main",
+   "to": "urn:ujg:tired-bike:app-expired",
+   "tags": [
+    "error"
+   ]
+  },
+  {
+   "@id": "urn:ujg:tired-bike:app-t37",
+   "@type": "Transition",
+   "label": "Sign in again, back to the same page",
+   "from": "urn:ujg:tired-bike:app-expired",
+   "to": "urn:ujg:tired-bike:app-setup-flow"
+  },
+  {
+   "@id": "urn:ujg:tired-bike:app-t38",
+   "@type": "Transition",
+   "label": "“Later”; a “Session Expired!” button stays, requests to the pod may fail",
+   "from": "urn:ujg:tired-bike:app-expired",
+   "to": "urn:ujg:tired-bike:app-main",
+   "tags": [
+    "cancel"
+   ]
+  },
+  {
+   "@id": "urn:ujg:tired-bike:app-journey",
+   "@type": "Journey",
+   "label": "Tired Bike (start and main screen)",
+   "defaultEntryRef": "urn:ujg:tired-bike:app-open-entry",
+   "entryRefs": [
+    "urn:ujg:tired-bike:app-open-entry"
+   ],
+   "stateRefs": [
+    "urn:ujg:tired-bike:app-loading",
+    "urn:ujg:tired-bike:app-home",
+    "urn:ujg:tired-bike:app-bare",
+    "urn:ujg:tired-bike:app-main",
+    "urn:ujg:tired-bike:app-menu",
+    "urn:ujg:tired-bike:app-expired",
+    "urn:ujg:tired-bike:app-signin-flow",
+    "urn:ujg:tired-bike:app-setup-flow",
+    "urn:ujg:tired-bike:app-tour-flow",
+    "urn:ujg:tired-bike:app-travel-flow",
+    "urn:ujg:tired-bike:app-host-flow",
+    "urn:ujg:tired-bike:app-messages-flow",
+    "urn:ujg:tired-bike:app-profile-flow",
+    "urn:ujg:tired-bike:app-contacts-flow",
+    "urn:ujg:tired-bike:app-info-flow"
+   ],
+   "transitionRefs": [
+    "urn:ujg:tired-bike:app-t1",
+    "urn:ujg:tired-bike:app-t2",
+    "urn:ujg:tired-bike:app-t3",
+    "urn:ujg:tired-bike:app-t4",
+    "urn:ujg:tired-bike:app-t5",
+    "urn:ujg:tired-bike:app-t6",
+    "urn:ujg:tired-bike:app-t7",
+    "urn:ujg:tired-bike:app-t8",
+    "urn:ujg:tired-bike:app-t9",
+    "urn:ujg:tired-bike:app-t10",
+    "urn:ujg:tired-bike:app-t11",
+    "urn:ujg:tired-bike:app-t12",
+    "urn:ujg:tired-bike:app-t13",
+    "urn:ujg:tired-bike:app-t14",
+    "urn:ujg:tired-bike:app-t15",
+    "urn:ujg:tired-bike:app-t16",
+    "urn:ujg:tired-bike:app-t17",
+    "urn:ujg:tired-bike:app-t18",
+    "urn:ujg:tired-bike:app-t19",
+    "urn:ujg:tired-bike:app-t20",
+    "urn:ujg:tired-bike:app-t21",
+    "urn:ujg:tired-bike:app-t22",
+    "urn:ujg:tired-bike:app-t23",
+    "urn:ujg:tired-bike:app-t24",
+    "urn:ujg:tired-bike:app-t25",
+    "urn:ujg:tired-bike:app-t26",
+    "urn:ujg:tired-bike:app-t27",
+    "urn:ujg:tired-bike:app-t28",
+    "urn:ujg:tired-bike:app-t29",
+    "urn:ujg:tired-bike:app-t30",
+    "urn:ujg:tired-bike:app-t31",
+    "urn:ujg:tired-bike:app-t32",
+    "urn:ujg:tired-bike:app-t33",
+    "urn:ujg:tired-bike:app-t34",
+    "urn:ujg:tired-bike:app-t35",
+    "urn:ujg:tired-bike:app-t36",
+    "urn:ujg:tired-bike:app-t37",
+    "urn:ujg:tired-bike:app-t38"
+   ]
+  },
+  {
+   "@id": "urn:ujg:tired-bike:signin-click-entry",
+   "@type": "JourneyEntry",
+   "label": "“Sign in”",
+   "stateRef": "urn:ujg:tired-bike:signin-dialog"
+  },
+  {
+   "@id": "urn:ujg:tired-bike:signin-dialog",
+   "@type": "State",
+   "label": "Dialog “Sign in to Tired Bike”: “Choose your Solid provider or WebID” with solidcommunity.net, solidweb.me and “more”; text field; “By continuing, you agree to our Community Terms of Service and Privacy Notice.”"
+  },
+  {
+   "@id": "urn:ujg:tired-bike:signin-more",
+   "@type": "State",
+   "label": "Seven providers to choose from"
+  },
+  {
+   "@id": "urn:ujg:tired-bike:signin-typed",
+   "@type": "State",
+   "label": "Own provider or WebID typed in, “Continue” is active"
+  },
+  {
+   "@id": "urn:ujg:tired-bike:signin-join",
+   "@type": "State",
+   "label": "“Join Tired Bike”: a pod is needed; links to seven providers' registration, “host your own Pod”, help"
+  },
+  {
+   "@id": "urn:ujg:tired-bike:signin-resolving",
+   "@type": "State",
+   "label": "A WebID is read to find its provider; otherwise the input itself is taken as the provider"
+  },
+  {
+   "@id": "urn:ujg:tired-bike:signin-alert",
+   "@type": "State",
+   "label": "Browser message “We didn't succeed with redirecting to the issuer at …” with the reason, or “Something went wrong.”"
+  },
+  {
+   "@id": "urn:ujg:tired-bike:signin-provider",
+   "@type": "State",
+   "label": "The provider's own login and consent page; the app asks for openid, profile, offline_access and webid"
+  },
+  {
+   "@id": "urn:ujg:tired-bike:signin-done-exit",
+   "@type": "JourneyExit",
+   "label": "Signed in"
+  },
+  {
+   "@id": "urn:ujg:tired-bike:signin-closed-exit",
+   "@type": "JourneyExit",
+   "label": "Dialog closed"
+  },
+  {
+   "@id": "urn:ujg:tired-bike:signin-t1",
+   "@type": "Transition",
+   "label": "“more”",
+   "from": "urn:ujg:tired-bike:signin-dialog",
+   "to": "urn:ujg:tired-bike:signin-more"
+  },
+  {
+   "@id": "urn:ujg:tired-bike:signin-t2",
+   "@type": "Transition",
+   "label": "Pick a provider or type any address",
+   "from": "urn:ujg:tired-bike:signin-dialog",
+   "to": "urn:ujg:tired-bike:signin-typed",
+   "tags": [
+    "primary"
+   ]
+  },
+  {
+   "@id": "urn:ujg:tired-bike:signin-t3",
+   "@type": "Transition",
+   "label": "Pick a provider or type any address",
+   "from": "urn:ujg:tired-bike:signin-more",
+   "to": "urn:ujg:tired-bike:signin-typed"
+  },
+  {
+   "@id": "urn:ujg:tired-bike:signin-t4",
+   "@type": "Transition",
+   "label": "“Don't have a Solid Pod yet?”",
+   "from": "urn:ujg:tired-bike:signin-dialog",
+   "to": "urn:ujg:tired-bike:signin-join"
+  },
+  {
+   "@id": "urn:ujg:tired-bike:signin-t5",
+   "@type": "Transition",
+   "label": "A provider: its registration opens in a new tab and is remembered for the sign-in",
+   "from": "urn:ujg:tired-bike:signin-join",
+   "to": "urn:ujg:tired-bike:signin-join"
+  },
+  {
+   "@id": "urn:ujg:tired-bike:signin-t6",
+   "@type": "Transition",
+   "label": "Close the dialog",
+   "from": "urn:ujg:tired-bike:signin-join",
+   "to": "urn:ujg:tired-bike:signin-dialog",
+   "tags": [
+    "back"
+   ]
+  },
+  {
+   "@id": "urn:ujg:tired-bike:signin-t7",
+   "@type": "Transition",
+   "label": "“Continue”: agrees to the terms and the privacy notice",
+   "from": "urn:ujg:tired-bike:signin-typed",
+   "to": "urn:ujg:tired-bike:signin-resolving",
+   "tags": [
+    "primary"
+   ]
+  },
+  {
+   "@id": "urn:ujg:tired-bike:signin-t8",
+   "@type": "Transition",
+   "label": "Provider found",
+   "from": "urn:ujg:tired-bike:signin-resolving",
+   "to": "urn:ujg:tired-bike:signin-provider",
+   "tags": [
+    "primary"
+   ]
+  },
+  {
+   "@id": "urn:ujg:tired-bike:signin-t9",
+   "@type": "Transition",
+   "label": "Provider doesn't answer or isn't one",
+   "from": "urn:ujg:tired-bike:signin-resolving",
+   "to": "urn:ujg:tired-bike:signin-alert",
+   "tags": [
+    "error"
+   ]
+  },
+  {
+   "@id": "urn:ujg:tired-bike:signin-t10",
+   "@type": "Transition",
+   "label": "“OK”; the input is still there",
+   "from": "urn:ujg:tired-bike:signin-alert",
+   "to": "urn:ujg:tired-bike:signin-typed",
+   "tags": [
+    "back"
+   ]
+  },
+  {
+   "@id": "urn:ujg:tired-bike:signin-t11",
+   "@type": "Transition",
+   "label": "Log in and allow the app",
+   "from": "urn:ujg:tired-bike:signin-provider",
+   "to": "urn:ujg:tired-bike:signin-done-exit",
+   "tags": [
+    "primary",
+    "outcome"
+   ]
+  },
+  {
+   "@id": "urn:ujg:tired-bike:signin-t12",
+   "@type": "Transition",
+   "label": "Refuse or go back",
+   "from": "urn:ujg:tired-bike:signin-provider",
+   "to": "urn:ujg:tired-bike:signin-closed-exit",
+   "tags": [
+    "cancel"
+   ]
+  },
+  {
+   "@id": "urn:ujg:tired-bike:signin-t13",
+   "@type": "Transition",
+   "label": "Esc or click beside the dialog",
+   "from": "urn:ujg:tired-bike:signin-dialog",
+   "to": "urn:ujg:tired-bike:signin-closed-exit",
+   "tags": [
+    "cancel"
+   ]
+  },
+  {
+   "@id": "urn:ujg:tired-bike:signin-journey",
+   "@type": "Journey",
+   "label": "Sign in with a Solid provider or WebID",
+   "defaultEntryRef": "urn:ujg:tired-bike:signin-click-entry",
+   "entryRefs": [
+    "urn:ujg:tired-bike:signin-click-entry"
+   ],
+   "stateRefs": [
+    "urn:ujg:tired-bike:signin-dialog",
+    "urn:ujg:tired-bike:signin-more",
+    "urn:ujg:tired-bike:signin-typed",
+    "urn:ujg:tired-bike:signin-join",
+    "urn:ujg:tired-bike:signin-resolving",
+    "urn:ujg:tired-bike:signin-alert",
+    "urn:ujg:tired-bike:signin-provider"
+   ],
+   "transitionRefs": [
+    "urn:ujg:tired-bike:signin-t1",
+    "urn:ujg:tired-bike:signin-t2",
+    "urn:ujg:tired-bike:signin-t3",
+    "urn:ujg:tired-bike:signin-t4",
+    "urn:ujg:tired-bike:signin-t5",
+    "urn:ujg:tired-bike:signin-t6",
+    "urn:ujg:tired-bike:signin-t7",
+    "urn:ujg:tired-bike:signin-t8",
+    "urn:ujg:tired-bike:signin-t9",
+    "urn:ujg:tired-bike:signin-t10",
+    "urn:ujg:tired-bike:signin-t11",
+    "urn:ujg:tired-bike:signin-t12",
+    "urn:ujg:tired-bike:signin-t13"
+   ],
+   "exitRefs": [
+    "urn:ujg:tired-bike:signin-done-exit",
+    "urn:ujg:tired-bike:signin-closed-exit"
+   ]
+  },
+  {
+   "@id": "urn:ujg:tired-bike:setup-signedin-entry",
+   "@type": "JourneyEntry",
+   "label": "Signed in",
+   "stateRef": "urn:ujg:tired-bike:setup-checking"
+  },
+  {
+   "@id": "urn:ujg:tired-bike:setup-checking",
+   "@type": "State",
+   "label": "Three steps with spinners: the app looks for type indexes, preferences file, inbox, membership, community profile and verified email. The page asked for is already visible below"
+  },
+  {
+   "@id": "urn:ujg:tired-bike:setup-pod",
+   "@type": "State",
+   "label": "Step 1 “Prepare Pod”: what is missing is listed with its address, which can be changed (“Create preferences file:”, “Create public type index:”, “Create private type index:”, “Create inbox:”)"
+  },
+  {
+   "@id": "urn:ujg:tired-bike:setup-nostorage",
+   "@type": "State",
+   "label": "“No storage found”: no pod storage could be found from the WebID; no way on"
+  },
+  {
+   "@id": "urn:ujg:tired-bike:setup-community",
+   "@type": "State",
+   "label": "Step 2 “Join Community”: “Join community Tired Bike” and where the community profile is kept (hospex/tiredbike/card), or link one from another SolidCouch community"
+  },
+  {
+   "@id": "urn:ujg:tired-bike:setup-email",
+   "@type": "State",
+   "label": "Step 3 “Set Up Notifications”: “Enter your email address:”, “Send Confirmation Email”. The step can't be skipped"
+  },
+  {
+   "@id": "urn:ujg:tired-bike:setup-sent",
+   "@type": "State",
+   "label": "“A confirmation email has been sent to …” Sending again is possible after 60 seconds"
+  },
+  {
+   "@id": "urn:ujg:tired-bike:setup-failed",
+   "@type": "State",
+   "label": "Message that stays: “Request failed: …” or “Something went wrong: …”. With ACP, Solid's other permission system: “We could not find WAC link for …”"
+  },
+  {
+   "@id": "urn:ujg:tired-bike:setup-done-exit",
+   "@type": "JourneyExit",
+   "label": "Everything is set up"
+  },
+  {
+   "@id": "urn:ujg:tired-bike:setup-signout-exit",
+   "@type": "JourneyExit",
+   "label": "Signed out"
+  },
+  {
+   "@id": "urn:ujg:tired-bike:setup-t1",
+   "@type": "Transition",
+   "label": "Nothing is missing",
+   "from": "urn:ujg:tired-bike:setup-checking",
+   "to": "urn:ujg:tired-bike:setup-done-exit",
+   "tags": [
+    "outcome"
+   ]
+  },
+  {
+   "@id": "urn:ujg:tired-bike:setup-t2",
+   "@type": "Transition",
+   "label": "Something is missing in the pod",
+   "from": "urn:ujg:tired-bike:setup-checking",
+   "to": "urn:ujg:tired-bike:setup-pod",
+   "tags": [
+    "primary"
+   ]
+  },
+  {
+   "@id": "urn:ujg:tired-bike:setup-t3",
+   "@type": "Transition",
+   "label": "The pod is fine, but not a member yet",
+   "from": "urn:ujg:tired-bike:setup-checking",
+   "to": "urn:ujg:tired-bike:setup-community"
+  },
+  {
+   "@id": "urn:ujg:tired-bike:setup-t4",
+   "@type": "Transition",
+   "label": "Only the verified email is missing, or the notification service can't be reached",
+   "from": "urn:ujg:tired-bike:setup-checking",
+   "to": "urn:ujg:tired-bike:setup-email"
+  },
+  {
+   "@id": "urn:ujg:tired-bike:setup-t5",
+   "@type": "Transition",
+   "label": "No storage found",
+   "from": "urn:ujg:tired-bike:setup-checking",
+   "to": "urn:ujg:tired-bike:setup-nostorage",
+   "tags": [
+    "error"
+   ]
+  },
+  {
+   "@id": "urn:ujg:tired-bike:setup-t6",
+   "@type": "Transition",
+   "label": "“sign out”",
+   "from": "urn:ujg:tired-bike:setup-nostorage",
+   "to": "urn:ujg:tired-bike:setup-signout-exit",
+   "tags": [
+    "cancel"
+   ]
+  },
+  {
+   "@id": "urn:ujg:tired-bike:setup-t7",
+   "@type": "Transition",
+   "label": "“Confirm and Continue”: files, permissions (WAC) and links in the WebID document are written",
+   "from": "urn:ujg:tired-bike:setup-pod",
+   "to": "urn:ujg:tired-bike:setup-community",
+   "tags": [
+    "primary",
+    "pod-write"
+   ]
+  },
+  {
+   "@id": "urn:ujg:tired-bike:setup-t8",
+   "@type": "Transition",
+   "label": "The pod refuses, or has no WAC",
+   "from": "urn:ujg:tired-bike:setup-pod",
+   "to": "urn:ujg:tired-bike:setup-failed",
+   "tags": [
+    "error"
+   ]
+  },
+  {
+   "@id": "urn:ujg:tired-bike:setup-t9",
+   "@type": "Transition",
+   "label": "“Confirm and Continue”: community profile readable for all members; “Join request sent” to the community's inbox, which adds the WebID to a public member list",
+   "from": "urn:ujg:tired-bike:setup-community",
+   "to": "urn:ujg:tired-bike:setup-email",
+   "tags": [
+    "primary",
+    "pod-write"
+   ]
+  },
+  {
+   "@id": "urn:ujg:tired-bike:setup-t10",
+   "@type": "Transition",
+   "label": "The pod or the community's inbox refuses",
+   "from": "urn:ujg:tired-bike:setup-community",
+   "to": "urn:ujg:tired-bike:setup-failed",
+   "tags": [
+    "error"
+   ]
+  },
+  {
+   "@id": "urn:ujg:tired-bike:setup-t11",
+   "@type": "Transition",
+   "label": "Try step 1 again",
+   "from": "urn:ujg:tired-bike:setup-failed",
+   "to": "urn:ujg:tired-bike:setup-pod"
+  },
+  {
+   "@id": "urn:ujg:tired-bike:setup-t12",
+   "@type": "Transition",
+   "label": "Try step 2 again",
+   "from": "urn:ujg:tired-bike:setup-failed",
+   "to": "urn:ujg:tired-bike:setup-community"
+  },
+  {
+   "@id": "urn:ujg:tired-bike:setup-t13",
+   "@type": "Transition",
+   "label": "Try step 3 again",
+   "from": "urn:ujg:tired-bike:setup-failed",
+   "to": "urn:ujg:tired-bike:setup-email"
+  },
+  {
+   "@id": "urn:ujg:tired-bike:setup-t14",
+   "@type": "Transition",
+   "label": "“Send Confirmation Email”: the address is saved in the pod, the community's notification service may read it and the community profile",
+   "from": "urn:ujg:tired-bike:setup-email",
+   "to": "urn:ujg:tired-bike:setup-sent",
+   "tags": [
+    "primary",
+    "pod-write"
+   ]
+  },
+  {
+   "@id": "urn:ujg:tired-bike:setup-t15",
+   "@type": "Transition",
+   "label": "The pod or the notification service refuses",
+   "from": "urn:ujg:tired-bike:setup-email",
+   "to": "urn:ujg:tired-bike:setup-failed",
+   "tags": [
+    "error"
+   ]
+  },
+  {
+   "@id": "urn:ujg:tired-bike:setup-t16",
+   "@type": "Transition",
+   "label": "“Resend Confirmation Email”",
+   "from": "urn:ujg:tired-bike:setup-sent",
+   "to": "urn:ujg:tired-bike:setup-sent"
+  },
+  {
+   "@id": "urn:ujg:tired-bike:setup-t17",
+   "@type": "Transition",
+   "label": "“Finish Setup” before the link in the email was followed",
+   "from": "urn:ujg:tired-bike:setup-sent",
+   "to": "urn:ujg:tired-bike:setup-email",
+   "tags": [
+    "error"
+   ]
+  },
+  {
+   "@id": "urn:ujg:tired-bike:setup-t18",
+   "@type": "Transition",
+   "label": "Link in the email followed, “Finish Setup”",
+   "from": "urn:ujg:tired-bike:setup-sent",
+   "to": "urn:ujg:tired-bike:setup-done-exit",
+   "tags": [
+    "primary",
+    "outcome"
+   ]
+  },
+  {
+   "@id": "urn:ujg:tired-bike:setup-t19",
+   "@type": "Transition",
+   "label": "“sign out”",
+   "from": "urn:ujg:tired-bike:setup-pod",
+   "to": "urn:ujg:tired-bike:setup-signout-exit",
+   "tags": [
+    "cancel"
+   ]
+  },
+  {
+   "@id": "urn:ujg:tired-bike:setup-t20",
+   "@type": "Transition",
+   "label": "“sign out”",
+   "from": "urn:ujg:tired-bike:setup-community",
+   "to": "urn:ujg:tired-bike:setup-signout-exit",
+   "tags": [
+    "cancel"
+   ]
+  },
+  {
+   "@id": "urn:ujg:tired-bike:setup-t21",
+   "@type": "Transition",
+   "label": "“sign out”",
+   "from": "urn:ujg:tired-bike:setup-email",
+   "to": "urn:ujg:tired-bike:setup-signout-exit",
+   "tags": [
+    "cancel"
+   ]
+  },
+  {
+   "@id": "urn:ujg:tired-bike:setup-journey",
+   "@type": "Journey",
+   "label": "Set up the pod and join the community",
+   "defaultEntryRef": "urn:ujg:tired-bike:setup-signedin-entry",
+   "entryRefs": [
+    "urn:ujg:tired-bike:setup-signedin-entry"
+   ],
+   "stateRefs": [
+    "urn:ujg:tired-bike:setup-checking",
+    "urn:ujg:tired-bike:setup-pod",
+    "urn:ujg:tired-bike:setup-nostorage",
+    "urn:ujg:tired-bike:setup-community",
+    "urn:ujg:tired-bike:setup-email",
+    "urn:ujg:tired-bike:setup-sent",
+    "urn:ujg:tired-bike:setup-failed"
+   ],
+   "transitionRefs": [
+    "urn:ujg:tired-bike:setup-t1",
+    "urn:ujg:tired-bike:setup-t2",
+    "urn:ujg:tired-bike:setup-t3",
+    "urn:ujg:tired-bike:setup-t4",
+    "urn:ujg:tired-bike:setup-t5",
+    "urn:ujg:tired-bike:setup-t6",
+    "urn:ujg:tired-bike:setup-t7",
+    "urn:ujg:tired-bike:setup-t8",
+    "urn:ujg:tired-bike:setup-t9",
+    "urn:ujg:tired-bike:setup-t10",
+    "urn:ujg:tired-bike:setup-t11",
+    "urn:ujg:tired-bike:setup-t12",
+    "urn:ujg:tired-bike:setup-t13",
+    "urn:ujg:tired-bike:setup-t14",
+    "urn:ujg:tired-bike:setup-t15",
+    "urn:ujg:tired-bike:setup-t16",
+    "urn:ujg:tired-bike:setup-t17",
+    "urn:ujg:tired-bike:setup-t18",
+    "urn:ujg:tired-bike:setup-t19",
+    "urn:ujg:tired-bike:setup-t20",
+    "urn:ujg:tired-bike:setup-t21"
+   ],
+   "exitRefs": [
+    "urn:ujg:tired-bike:setup-done-exit",
+    "urn:ujg:tired-bike:setup-signout-exit"
+   ]
+  },
+  {
+   "@id": "urn:ujg:tired-bike:tour-first-entry",
+   "@type": "JourneyEntry",
+   "label": "Set-up finished",
+   "stateRef": "urn:ujg:tired-bike:tour-welcome"
+  },
+  {
+   "@id": "urn:ujg:tired-bike:tour-welcome",
+   "@type": "State",
+   "label": "“Welcome to Tired Bike!”, “Get started”"
+  },
+  {
+   "@id": "urn:ujg:tired-bike:tour-introduce",
+   "@type": "State",
+   "label": "“Introduce yourself — it builds trust”, above “Edit profile”"
+  },
+  {
+   "@id": "urn:ujg:tired-bike:tour-welcoming",
+   "@type": "State",
+   "label": "“Welcome travellers to your home — if you can”, above the own offers"
+  },
+  {
+   "@id": "urn:ujg:tired-bike:tour-find",
+   "@type": "State",
+   "label": "“Find people to stay with”, above the map"
+  },
+  {
+   "@id": "urn:ujg:tired-bike:tour-end-exit",
+   "@type": "JourneyExit",
+   "label": "Panel closed"
+  },
+  {
+   "@id": "urn:ujg:tired-bike:tour-t1",
+   "@type": "Transition",
+   "label": "“Get started”",
+   "from": "urn:ujg:tired-bike:tour-welcome",
+   "to": "urn:ujg:tired-bike:tour-introduce",
+   "tags": [
+    "primary"
+   ]
+  },
+  {
+   "@id": "urn:ujg:tired-bike:tour-t2",
+   "@type": "Transition",
+   "label": "“Next”",
+   "from": "urn:ujg:tired-bike:tour-introduce",
+   "to": "urn:ujg:tired-bike:tour-welcoming",
+   "tags": [
+    "primary"
+   ]
+  },
+  {
+   "@id": "urn:ujg:tired-bike:tour-t3",
+   "@type": "Transition",
+   "label": "“Next”",
+   "from": "urn:ujg:tired-bike:tour-welcoming",
+   "to": "urn:ujg:tired-bike:tour-find",
+   "tags": [
+    "primary"
+   ]
+  },
+  {
+   "@id": "urn:ujg:tired-bike:tour-t4",
+   "@type": "Transition",
+   "label": "“Finish”",
+   "from": "urn:ujg:tired-bike:tour-find",
+   "to": "urn:ujg:tired-bike:tour-end-exit",
+   "tags": [
+    "primary",
+    "outcome"
+   ]
+  },
+  {
+   "@id": "urn:ujg:tired-bike:tour-t5",
+   "@type": "Transition",
+   "label": "× “Skip getting started”, possible in every step",
+   "from": "urn:ujg:tired-bike:tour-welcome",
+   "to": "urn:ujg:tired-bike:tour-end-exit",
+   "tags": [
+    "cancel"
+   ]
+  },
+  {
+   "@id": "urn:ujg:tired-bike:tour-journey",
+   "@type": "Journey",
+   "label": "Getting started panel",
+   "defaultEntryRef": "urn:ujg:tired-bike:tour-first-entry",
+   "entryRefs": [
+    "urn:ujg:tired-bike:tour-first-entry"
+   ],
+   "stateRefs": [
+    "urn:ujg:tired-bike:tour-welcome",
+    "urn:ujg:tired-bike:tour-introduce",
+    "urn:ujg:tired-bike:tour-welcoming",
+    "urn:ujg:tired-bike:tour-find"
+   ],
+   "transitionRefs": [
+    "urn:ujg:tired-bike:tour-t1",
+    "urn:ujg:tired-bike:tour-t2",
+    "urn:ujg:tired-bike:tour-t3",
+    "urn:ujg:tired-bike:tour-t4",
+    "urn:ujg:tired-bike:tour-t5"
+   ],
+   "exitRefs": [
+    "urn:ujg:tired-bike:tour-end-exit"
+   ]
+  },
+  {
+   "@id": "urn:ujg:tired-bike:travel-open-entry",
+   "@type": "JourneyEntry",
+   "label": "“travel”",
+   "stateRef": "urn:ujg:tired-bike:travel-map"
+  },
+  {
+   "@id": "urn:ujg:tired-bike:travel-map",
+   "@type": "State",
+   "label": "World map (CyclOSM) with a marker for each offer, close ones grouped; progress bar while searching"
+  },
+  {
+   "@id": "urn:ujg:tired-bike:travel-slow",
+   "@type": "State",
+   "label": "Index not reachable: the app reads the pods of all members one after the other instead, without saying so"
+  },
+  {
+   "@id": "urn:ujg:tired-bike:travel-offer",
+   "@type": "State",
+   "label": "Offer beside the map: the host's picture and name, description, “Write a message”"
+  },
+  {
+   "@id": "urn:ujg:tired-bike:travel-gone",
+   "@type": "State",
+   "label": "Offer that can't be read: “Loading...” or an empty profile, no error (reported as issue 207)"
+  },
+  {
+   "@id": "urn:ujg:tired-bike:travel-leave-exit",
+   "@type": "JourneyExit",
+   "label": "Leave the map"
+  },
+  {
+   "@id": "urn:ujg:tired-bike:travel-write-exit",
+   "@type": "JourneyExit",
+   "label": "Write to the host"
+  },
+  {
+   "@id": "urn:ujg:tired-bike:travel-person-exit",
+   "@type": "JourneyExit",
+   "label": "Host's profile"
+  },
+  {
+   "@id": "urn:ujg:tired-bike:travel-t1",
+   "@type": "Transition",
+   "label": "Move, zoom, or “My location”: only offers in view are asked from the community's index",
+   "from": "urn:ujg:tired-bike:travel-map",
+   "to": "urn:ujg:tired-bike:travel-map",
+   "tags": [
+    "primary"
+   ]
+  },
+  {
+   "@id": "urn:ujg:tired-bike:travel-t2",
+   "@type": "Transition",
+   "label": "The index answers with an error",
+   "from": "urn:ujg:tired-bike:travel-map",
+   "to": "urn:ujg:tired-bike:travel-slow",
+   "tags": [
+    "error"
+   ]
+  },
+  {
+   "@id": "urn:ujg:tired-bike:travel-t3",
+   "@type": "Transition",
+   "label": "Click a marker",
+   "from": "urn:ujg:tired-bike:travel-slow",
+   "to": "urn:ujg:tired-bike:travel-offer"
+  },
+  {
+   "@id": "urn:ujg:tired-bike:travel-t4",
+   "@type": "Transition",
+   "label": "Logo",
+   "from": "urn:ujg:tired-bike:travel-slow",
+   "to": "urn:ujg:tired-bike:travel-leave-exit",
+   "tags": [
+    "back"
+   ]
+  },
+  {
+   "@id": "urn:ujg:tired-bike:travel-t5",
+   "@type": "Transition",
+   "label": "Click a marker",
+   "from": "urn:ujg:tired-bike:travel-map",
+   "to": "urn:ujg:tired-bike:travel-offer",
+   "tags": [
+    "primary"
+   ]
+  },
+  {
+   "@id": "urn:ujg:tired-bike:travel-t6",
+   "@type": "Transition",
+   "label": "Click the marker of a host whose pod is down",
+   "from": "urn:ujg:tired-bike:travel-map",
+   "to": "urn:ujg:tired-bike:travel-gone",
+   "tags": [
+    "error"
+   ]
+  },
+  {
+   "@id": "urn:ujg:tired-bike:travel-t7",
+   "@type": "Transition",
+   "label": "×",
+   "from": "urn:ujg:tired-bike:travel-gone",
+   "to": "urn:ujg:tired-bike:travel-map",
+   "tags": [
+    "back"
+   ]
+  },
+  {
+   "@id": "urn:ujg:tired-bike:travel-t8",
+   "@type": "Transition",
+   "label": "× “Close hosting preview”",
+   "from": "urn:ujg:tired-bike:travel-offer",
+   "to": "urn:ujg:tired-bike:travel-map",
+   "tags": [
+    "back"
+   ]
+  },
+  {
+   "@id": "urn:ujg:tired-bike:travel-t9",
+   "@type": "Transition",
+   "label": "“Write a message” (not on own offers)",
+   "from": "urn:ujg:tired-bike:travel-offer",
+   "to": "urn:ujg:tired-bike:travel-write-exit",
+   "tags": [
+    "primary",
+    "outcome"
+   ]
+  },
+  {
+   "@id": "urn:ujg:tired-bike:travel-t10",
+   "@type": "Transition",
+   "label": "Click the host's name",
+   "from": "urn:ujg:tired-bike:travel-offer",
+   "to": "urn:ujg:tired-bike:travel-person-exit"
+  },
+  {
+   "@id": "urn:ujg:tired-bike:travel-t11",
+   "@type": "Transition",
+   "label": "Logo",
+   "from": "urn:ujg:tired-bike:travel-map",
+   "to": "urn:ujg:tired-bike:travel-leave-exit",
+   "tags": [
+    "back"
+   ]
+  },
+  {
+   "@id": "urn:ujg:tired-bike:travel-journey",
+   "@type": "Journey",
+   "label": "Find hosts on the map",
+   "defaultEntryRef": "urn:ujg:tired-bike:travel-open-entry",
+   "entryRefs": [
+    "urn:ujg:tired-bike:travel-open-entry"
+   ],
+   "stateRefs": [
+    "urn:ujg:tired-bike:travel-map",
+    "urn:ujg:tired-bike:travel-slow",
+    "urn:ujg:tired-bike:travel-offer",
+    "urn:ujg:tired-bike:travel-gone"
+   ],
+   "transitionRefs": [
+    "urn:ujg:tired-bike:travel-t1",
+    "urn:ujg:tired-bike:travel-t2",
+    "urn:ujg:tired-bike:travel-t3",
+    "urn:ujg:tired-bike:travel-t4",
+    "urn:ujg:tired-bike:travel-t5",
+    "urn:ujg:tired-bike:travel-t6",
+    "urn:ujg:tired-bike:travel-t7",
+    "urn:ujg:tired-bike:travel-t8",
+    "urn:ujg:tired-bike:travel-t9",
+    "urn:ujg:tired-bike:travel-t10",
+    "urn:ujg:tired-bike:travel-t11"
+   ],
+   "exitRefs": [
+    "urn:ujg:tired-bike:travel-leave-exit",
+    "urn:ujg:tired-bike:travel-write-exit",
+    "urn:ujg:tired-bike:travel-person-exit"
+   ]
+  },
+  {
+   "@id": "urn:ujg:tired-bike:host-open-entry",
+   "@type": "JourneyEntry",
+   "label": "“host” or “my hosting”",
+   "stateRef": "urn:ujg:tired-bike:host-offers"
+  },
+  {
+   "@id": "urn:ujg:tired-bike:host-offers",
+   "@type": "State",
+   "label": "“My Accommodation Offers”: each with map, description, link to the file in the pod, “Edit”, “Delete”; “Add Accommodation”"
+  },
+  {
+   "@id": "urn:ujg:tired-bike:host-form",
+   "@type": "State",
+   "label": "Form: move the map to the place (“For safety, share only approximate location”), “About your hosting” in one or more languages"
+  },
+  {
+   "@id": "urn:ujg:tired-bike:host-invalid",
+   "@type": "State",
+   "label": "“Please move map to your hosting location” or “This field is required”"
+  },
+  {
+   "@id": "urn:ujg:tired-bike:host-saved",
+   "@type": "State",
+   "label": "Offer is in the pod; the community's index is told its address"
+  },
+  {
+   "@id": "urn:ujg:tired-bike:host-noindex",
+   "@type": "State",
+   "label": "Offer is in the pod, but “Something went wrong.”: the index didn't take it, so it isn't on the map as long as the index works"
+  },
+  {
+   "@id": "urn:ujg:tired-bike:host-ask",
+   "@type": "State",
+   "label": "Browser question “Do you really want to delete the accommodation?”"
+  },
+  {
+   "@id": "urn:ujg:tired-bike:host-leave-exit",
+   "@type": "JourneyExit",
+   "label": "Leave the offers"
+  },
+  {
+   "@id": "urn:ujg:tired-bike:host-t1",
+   "@type": "Transition",
+   "label": "“Add Accommodation” or “Edit”",
+   "from": "urn:ujg:tired-bike:host-offers",
+   "to": "urn:ujg:tired-bike:host-form",
+   "tags": [
+    "primary"
+   ]
+  },
+  {
+   "@id": "urn:ujg:tired-bike:host-t2",
+   "@type": "Transition",
+   "label": "“Cancel”",
+   "from": "urn:ujg:tired-bike:host-form",
+   "to": "urn:ujg:tired-bike:host-offers",
+   "tags": [
+    "cancel"
+   ]
+  },
+  {
+   "@id": "urn:ujg:tired-bike:host-t3",
+   "@type": "Transition",
+   "label": "“Save” with something missing",
+   "from": "urn:ujg:tired-bike:host-form",
+   "to": "urn:ujg:tired-bike:host-invalid",
+   "tags": [
+    "error"
+   ]
+  },
+  {
+   "@id": "urn:ujg:tired-bike:host-t4",
+   "@type": "Transition",
+   "label": "Fill it in",
+   "from": "urn:ujg:tired-bike:host-invalid",
+   "to": "urn:ujg:tired-bike:host-form"
+  },
+  {
+   "@id": "urn:ujg:tired-bike:host-t5",
+   "@type": "Transition",
+   "label": "“Save”: own file in the community folder, linked from the community profile",
+   "from": "urn:ujg:tired-bike:host-form",
+   "to": "urn:ujg:tired-bike:host-saved",
+   "tags": [
+    "primary",
+    "outcome",
+    "pod-write"
+   ]
+  },
+  {
+   "@id": "urn:ujg:tired-bike:host-t6",
+   "@type": "Transition",
+   "label": "“Save” while the index can't be reached",
+   "from": "urn:ujg:tired-bike:host-form",
+   "to": "urn:ujg:tired-bike:host-noindex",
+   "tags": [
+    "error",
+    "pod-write"
+   ]
+  },
+  {
+   "@id": "urn:ujg:tired-bike:host-t7",
+   "@type": "Transition",
+   "label": "Back in the list",
+   "from": "urn:ujg:tired-bike:host-saved",
+   "to": "urn:ujg:tired-bike:host-offers",
+   "tags": [
+    "back"
+   ]
+  },
+  {
+   "@id": "urn:ujg:tired-bike:host-t8",
+   "@type": "Transition",
+   "label": "Back in the list",
+   "from": "urn:ujg:tired-bike:host-noindex",
+   "to": "urn:ujg:tired-bike:host-offers",
+   "tags": [
+    "back"
+   ]
+  },
+  {
+   "@id": "urn:ujg:tired-bike:host-t9",
+   "@type": "Transition",
+   "label": "“Delete”",
+   "from": "urn:ujg:tired-bike:host-offers",
+   "to": "urn:ujg:tired-bike:host-ask"
+  },
+  {
+   "@id": "urn:ujg:tired-bike:host-t10",
+   "@type": "Transition",
+   "label": "Cancel",
+   "from": "urn:ujg:tired-bike:host-ask",
+   "to": "urn:ujg:tired-bike:host-offers",
+   "tags": [
+    "cancel"
+   ]
+  },
+  {
+   "@id": "urn:ujg:tired-bike:host-t11",
+   "@type": "Transition",
+   "label": "OK: the file and its link are removed, the index is told",
+   "from": "urn:ujg:tired-bike:host-ask",
+   "to": "urn:ujg:tired-bike:host-offers",
+   "tags": [
+    "delete",
+    "pod-write"
+   ]
+  },
+  {
+   "@id": "urn:ujg:tired-bike:host-t12",
+   "@type": "Transition",
+   "label": "Logo or menu",
+   "from": "urn:ujg:tired-bike:host-offers",
+   "to": "urn:ujg:tired-bike:host-leave-exit",
+   "tags": [
+    "back"
+   ]
+  },
+  {
+   "@id": "urn:ujg:tired-bike:host-journey",
+   "@type": "Journey",
+   "label": "Offer accommodation",
+   "defaultEntryRef": "urn:ujg:tired-bike:host-open-entry",
+   "entryRefs": [
+    "urn:ujg:tired-bike:host-open-entry"
+   ],
+   "stateRefs": [
+    "urn:ujg:tired-bike:host-offers",
+    "urn:ujg:tired-bike:host-form",
+    "urn:ujg:tired-bike:host-invalid",
+    "urn:ujg:tired-bike:host-saved",
+    "urn:ujg:tired-bike:host-noindex",
+    "urn:ujg:tired-bike:host-ask"
+   ],
+   "transitionRefs": [
+    "urn:ujg:tired-bike:host-t1",
+    "urn:ujg:tired-bike:host-t2",
+    "urn:ujg:tired-bike:host-t3",
+    "urn:ujg:tired-bike:host-t4",
+    "urn:ujg:tired-bike:host-t5",
+    "urn:ujg:tired-bike:host-t6",
+    "urn:ujg:tired-bike:host-t7",
+    "urn:ujg:tired-bike:host-t8",
+    "urn:ujg:tired-bike:host-t9",
+    "urn:ujg:tired-bike:host-t10",
+    "urn:ujg:tired-bike:host-t11",
+    "urn:ujg:tired-bike:host-t12"
+   ],
+   "exitRefs": [
+    "urn:ujg:tired-bike:host-leave-exit"
+   ]
+  },
+  {
+   "@id": "urn:ujg:tired-bike:messages-open-entry",
+   "@type": "JourneyEntry",
+   "label": "“messages”, or “Write a message” to somebody",
+   "stateRef": "urn:ujg:tired-bike:messages-list"
+  },
+  {
+   "@id": "urn:ujg:tired-bike:messages-list",
+   "@type": "State",
+   "label": "“Conversations”, or “Conversations with …” with “Start a new conversation” and “All conversations”; unread ones and invitations are marked"
+  },
+  {
+   "@id": "urn:ujg:tired-bike:messages-new",
+   "@type": "State",
+   "label": "“New conversation with …”: “Title” and “Send a message…”, both needed"
+  },
+  {
+   "@id": "urn:ujg:tired-bike:messages-chat",
+   "@type": "State",
+   "label": "Conversation: messages by day, people, field “Send a message…”"
+  },
+  {
+   "@id": "urn:ujg:tired-bike:messages-invite",
+   "@type": "State",
+   "label": "Conversation started by somebody else, in that person's pod: “Continue” or “Ignore”"
+  },
+  {
+   "@id": "urn:ujg:tired-bike:messages-nochat",
+   "@type": "State",
+   "label": "“There doesn't seem to be a chat here.”: address wrong or not readable"
+  },
+  {
+   "@id": "urn:ujg:tired-bike:messages-old",
+   "@type": "State",
+   "label": "Conversation in the old format: readable, “This chat has outdated format. Please start a new one.”"
+  },
+  {
+   "@id": "urn:ujg:tired-bike:messages-failed",
+   "@type": "State",
+   "label": "Message that something failed: “Creating channel failed”, “Sending message failed: …”, “Sending Linked Data Notification failed.” or “Sending Email Notification failed.” The message itself may still be saved"
+  },
+  {
+   "@id": "urn:ujg:tired-bike:messages-leave-exit",
+   "@type": "JourneyExit",
+   "label": "Leave the conversations"
+  },
+  {
+   "@id": "urn:ujg:tired-bike:messages-t1",
+   "@type": "Transition",
+   "label": "Click a conversation",
+   "from": "urn:ujg:tired-bike:messages-list",
+   "to": "urn:ujg:tired-bike:messages-chat",
+   "tags": [
+    "primary"
+   ]
+  },
+  {
+   "@id": "urn:ujg:tired-bike:messages-t2",
+   "@type": "Transition",
+   "label": "Click an invitation",
+   "from": "urn:ujg:tired-bike:messages-list",
+   "to": "urn:ujg:tired-bike:messages-invite"
+  },
+  {
+   "@id": "urn:ujg:tired-bike:messages-t3",
+   "@type": "Transition",
+   "label": "“Start a new conversation” (only when coming from a person)",
+   "from": "urn:ujg:tired-bike:messages-list",
+   "to": "urn:ujg:tired-bike:messages-new"
+  },
+  {
+   "@id": "urn:ujg:tired-bike:messages-t4",
+   "@type": "Transition",
+   "label": "Click an old conversation",
+   "from": "urn:ujg:tired-bike:messages-list",
+   "to": "urn:ujg:tired-bike:messages-old"
+  },
+  {
+   "@id": "urn:ujg:tired-bike:messages-t5",
+   "@type": "Transition",
+   "label": "Open an address that isn't a conversation",
+   "from": "urn:ujg:tired-bike:messages-list",
+   "to": "urn:ujg:tired-bike:messages-nochat",
+   "tags": [
+    "error"
+   ]
+  },
+  {
+   "@id": "urn:ujg:tired-bike:messages-t6",
+   "@type": "Transition",
+   "label": "Back",
+   "from": "urn:ujg:tired-bike:messages-nochat",
+   "to": "urn:ujg:tired-bike:messages-list",
+   "tags": [
+    "back"
+   ]
+  },
+  {
+   "@id": "urn:ujg:tired-bike:messages-t7",
+   "@type": "Transition",
+   "label": "“start a new one”",
+   "from": "urn:ujg:tired-bike:messages-old",
+   "to": "urn:ujg:tired-bike:messages-new"
+  },
+  {
+   "@id": "urn:ujg:tired-bike:messages-t8",
+   "@type": "Transition",
+   "label": "Back to the list",
+   "from": "urn:ujg:tired-bike:messages-old",
+   "to": "urn:ujg:tired-bike:messages-list",
+   "tags": [
+    "back"
+   ]
+  },
+  {
+   "@id": "urn:ujg:tired-bike:messages-t9",
+   "@type": "Transition",
+   "label": "Send: the conversation is created in the sender's pod; the other person may read and add, by WAC",
+   "from": "urn:ujg:tired-bike:messages-new",
+   "to": "urn:ujg:tired-bike:messages-chat",
+   "tags": [
+    "primary",
+    "outcome",
+    "pod-write"
+   ]
+  },
+  {
+   "@id": "urn:ujg:tired-bike:messages-t10",
+   "@type": "Transition",
+   "label": "The pod refuses",
+   "from": "urn:ujg:tired-bike:messages-new",
+   "to": "urn:ujg:tired-bike:messages-failed",
+   "tags": [
+    "error"
+   ]
+  },
+  {
+   "@id": "urn:ujg:tired-bike:messages-t11",
+   "@type": "Transition",
+   "label": "Send: saved in the pod of whoever started the conversation, a copy goes to the other person's inbox and, for the email, with names and text to the community's notification service",
+   "from": "urn:ujg:tired-bike:messages-chat",
+   "to": "urn:ujg:tired-bike:messages-chat",
+   "tags": [
+    "primary",
+    "pod-write"
+   ]
+  },
+  {
+   "@id": "urn:ujg:tired-bike:messages-t12",
+   "@type": "Transition",
+   "label": "Saving or one of the two notifications fails",
+   "from": "urn:ujg:tired-bike:messages-chat",
+   "to": "urn:ujg:tired-bike:messages-failed",
+   "tags": [
+    "error"
+   ]
+  },
+  {
+   "@id": "urn:ujg:tired-bike:messages-t13",
+   "@type": "Transition",
+   "label": "Go on",
+   "from": "urn:ujg:tired-bike:messages-failed",
+   "to": "urn:ujg:tired-bike:messages-chat",
+   "tags": [
+    "back"
+   ]
+  },
+  {
+   "@id": "urn:ujg:tired-bike:messages-t14",
+   "@type": "Transition",
+   "label": "“Continue”: join and remember the conversation in the own private type index",
+   "from": "urn:ujg:tired-bike:messages-invite",
+   "to": "urn:ujg:tired-bike:messages-chat",
+   "tags": [
+    "outcome",
+    "pod-write"
+   ]
+  },
+  {
+   "@id": "urn:ujg:tired-bike:messages-t15",
+   "@type": "Transition",
+   "label": "“Ignore”: the invitation is deleted from the own inbox",
+   "from": "urn:ujg:tired-bike:messages-invite",
+   "to": "urn:ujg:tired-bike:messages-list",
+   "tags": [
+    "delete",
+    "pod-write"
+   ]
+  },
+  {
+   "@id": "urn:ujg:tired-bike:messages-t16",
+   "@type": "Transition",
+   "label": "Widen the list",
+   "from": "urn:ujg:tired-bike:messages-chat",
+   "to": "urn:ujg:tired-bike:messages-list",
+   "tags": [
+    "back"
+   ]
+  },
+  {
+   "@id": "urn:ujg:tired-bike:messages-t17",
+   "@type": "Transition",
+   "label": "Logo or menu",
+   "from": "urn:ujg:tired-bike:messages-list",
+   "to": "urn:ujg:tired-bike:messages-leave-exit",
+   "tags": [
+    "back"
+   ]
+  },
+  {
+   "@id": "urn:ujg:tired-bike:messages-journey",
+   "@type": "Journey",
+   "label": "Conversations",
+   "defaultEntryRef": "urn:ujg:tired-bike:messages-open-entry",
+   "entryRefs": [
+    "urn:ujg:tired-bike:messages-open-entry"
+   ],
+   "stateRefs": [
+    "urn:ujg:tired-bike:messages-list",
+    "urn:ujg:tired-bike:messages-new",
+    "urn:ujg:tired-bike:messages-chat",
+    "urn:ujg:tired-bike:messages-invite",
+    "urn:ujg:tired-bike:messages-nochat",
+    "urn:ujg:tired-bike:messages-old",
+    "urn:ujg:tired-bike:messages-failed"
+   ],
+   "transitionRefs": [
+    "urn:ujg:tired-bike:messages-t1",
+    "urn:ujg:tired-bike:messages-t2",
+    "urn:ujg:tired-bike:messages-t3",
+    "urn:ujg:tired-bike:messages-t4",
+    "urn:ujg:tired-bike:messages-t5",
+    "urn:ujg:tired-bike:messages-t6",
+    "urn:ujg:tired-bike:messages-t7",
+    "urn:ujg:tired-bike:messages-t8",
+    "urn:ujg:tired-bike:messages-t9",
+    "urn:ujg:tired-bike:messages-t10",
+    "urn:ujg:tired-bike:messages-t11",
+    "urn:ujg:tired-bike:messages-t12",
+    "urn:ujg:tired-bike:messages-t13",
+    "urn:ujg:tired-bike:messages-t14",
+    "urn:ujg:tired-bike:messages-t15",
+    "urn:ujg:tired-bike:messages-t16",
+    "urn:ujg:tired-bike:messages-t17"
+   ],
+   "exitRefs": [
+    "urn:ujg:tired-bike:messages-leave-exit"
+   ]
+  },
+  {
+   "@id": "urn:ujg:tired-bike:profile-open-entry",
+   "@type": "JourneyEntry",
+   "label": "Own name in the menu, or somebody's name",
+   "stateRef": "urn:ujg:tired-bike:profile-own"
+  },
+  {
+   "@id": "urn:ujg:tired-bike:profile-other-entry",
+   "@type": "JourneyEntry",
+   "label": "Somebody's name or picture",
+   "stateRef": "urn:ujg:tired-bike:profile-person"
+  },
+  {
+   "@id": "urn:ujg:tired-bike:profile-edit-entry",
+   "@type": "JourneyEntry",
+   "label": "“edit profile”",
+   "stateRef": "urn:ujg:tired-bike:profile-form"
+  },
+  {
+   "@id": "urn:ujg:tired-bike:profile-own",
+   "@type": "State",
+   "label": "Own profile: picture, name, WebID, “edit profile”, “contacts”, interests"
+  },
+  {
+   "@id": "urn:ujg:tired-bike:profile-person",
+   "@type": "State",
+   "label": "Somebody's profile: “Write a message”, “contacts”, contact state, interests (shared ones stand out)"
+  },
+  {
+   "@id": "urn:ujg:tired-bike:profile-form",
+   "@type": "State",
+   "label": "“Edit profile”: photo, name, “About me” in one or more languages, “Save changes”; “Interests” with search"
+  },
+  {
+   "@id": "urn:ujg:tired-bike:profile-search",
+   "@type": "State",
+   "label": "“Search interest...”: suggestions from Wikidata while typing"
+  },
+  {
+   "@id": "urn:ujg:tired-bike:profile-failed",
+   "@type": "State",
+   "label": "“Something went wrong.” with the reason; stays until closed"
+  },
+  {
+   "@id": "urn:ujg:tired-bike:profile-write-exit",
+   "@type": "JourneyExit",
+   "label": "Write a message"
+  },
+  {
+   "@id": "urn:ujg:tired-bike:profile-contacts-exit",
+   "@type": "JourneyExit",
+   "label": "Contacts"
+  },
+  {
+   "@id": "urn:ujg:tired-bike:profile-leave-exit",
+   "@type": "JourneyExit",
+   "label": "Leave the profile"
+  },
+  {
+   "@id": "urn:ujg:tired-bike:profile-t1",
+   "@type": "Transition",
+   "label": "“edit profile”",
+   "from": "urn:ujg:tired-bike:profile-own",
+   "to": "urn:ujg:tired-bike:profile-form",
+   "tags": [
+    "primary"
+   ]
+  },
+  {
+   "@id": "urn:ujg:tired-bike:profile-t2",
+   "@type": "Transition",
+   "label": "“Save changes”: saved in the community folder, readable for members and contacts; an old photo is deleted",
+   "from": "urn:ujg:tired-bike:profile-form",
+   "to": "urn:ujg:tired-bike:profile-own",
+   "tags": [
+    "primary",
+    "outcome",
+    "pod-write"
+   ]
+  },
+  {
+   "@id": "urn:ujg:tired-bike:profile-t3",
+   "@type": "Transition",
+   "label": "The pod refuses",
+   "from": "urn:ujg:tired-bike:profile-form",
+   "to": "urn:ujg:tired-bike:profile-failed",
+   "tags": [
+    "error"
+   ]
+  },
+  {
+   "@id": "urn:ujg:tired-bike:profile-t4",
+   "@type": "Transition",
+   "label": "Try again",
+   "from": "urn:ujg:tired-bike:profile-failed",
+   "to": "urn:ujg:tired-bike:profile-form",
+   "tags": [
+    "back"
+   ]
+  },
+  {
+   "@id": "urn:ujg:tired-bike:profile-t5",
+   "@type": "Transition",
+   "label": "Type an interest; each search goes to Wikidata",
+   "from": "urn:ujg:tired-bike:profile-form",
+   "to": "urn:ujg:tired-bike:profile-search"
+  },
+  {
+   "@id": "urn:ujg:tired-bike:profile-t6",
+   "@type": "Transition",
+   "label": "Pick one: saved at once in the public WebID document, which the form doesn't say (issue 82)",
+   "from": "urn:ujg:tired-bike:profile-search",
+   "to": "urn:ujg:tired-bike:profile-form",
+   "tags": [
+    "pod-write"
+   ]
+  },
+  {
+   "@id": "urn:ujg:tired-bike:profile-t7",
+   "@type": "Transition",
+   "label": "× on an interest removes it",
+   "from": "urn:ujg:tired-bike:profile-form",
+   "to": "urn:ujg:tired-bike:profile-form",
+   "tags": [
+    "delete",
+    "pod-write"
+   ]
+  },
+  {
+   "@id": "urn:ujg:tired-bike:profile-t8",
+   "@type": "Transition",
+   "label": "“Write a message”",
+   "from": "urn:ujg:tired-bike:profile-person",
+   "to": "urn:ujg:tired-bike:profile-write-exit",
+   "tags": [
+    "primary"
+   ]
+  },
+  {
+   "@id": "urn:ujg:tired-bike:profile-t9",
+   "@type": "Transition",
+   "label": "“Add to my contacts”, “See contact invitation” or “contacts”",
+   "from": "urn:ujg:tired-bike:profile-person",
+   "to": "urn:ujg:tired-bike:profile-contacts-exit"
+  },
+  {
+   "@id": "urn:ujg:tired-bike:profile-t10",
+   "@type": "Transition",
+   "label": "“contacts”",
+   "from": "urn:ujg:tired-bike:profile-own",
+   "to": "urn:ujg:tired-bike:profile-contacts-exit"
+  },
+  {
+   "@id": "urn:ujg:tired-bike:profile-t11",
+   "@type": "Transition",
+   "label": "Logo or menu",
+   "from": "urn:ujg:tired-bike:profile-person",
+   "to": "urn:ujg:tired-bike:profile-leave-exit",
+   "tags": [
+    "back"
+   ]
+  },
+  {
+   "@id": "urn:ujg:tired-bike:profile-t12",
+   "@type": "Transition",
+   "label": "Logo or menu",
+   "from": "urn:ujg:tired-bike:profile-own",
+   "to": "urn:ujg:tired-bike:profile-leave-exit",
+   "tags": [
+    "back"
+   ]
+  },
+  {
+   "@id": "urn:ujg:tired-bike:profile-journey",
+   "@type": "Journey",
+   "label": "Profiles",
+   "defaultEntryRef": "urn:ujg:tired-bike:profile-open-entry",
+   "entryRefs": [
+    "urn:ujg:tired-bike:profile-open-entry",
+    "urn:ujg:tired-bike:profile-other-entry",
+    "urn:ujg:tired-bike:profile-edit-entry"
+   ],
+   "stateRefs": [
+    "urn:ujg:tired-bike:profile-own",
+    "urn:ujg:tired-bike:profile-person",
+    "urn:ujg:tired-bike:profile-form",
+    "urn:ujg:tired-bike:profile-search",
+    "urn:ujg:tired-bike:profile-failed"
+   ],
+   "transitionRefs": [
+    "urn:ujg:tired-bike:profile-t1",
+    "urn:ujg:tired-bike:profile-t2",
+    "urn:ujg:tired-bike:profile-t3",
+    "urn:ujg:tired-bike:profile-t4",
+    "urn:ujg:tired-bike:profile-t5",
+    "urn:ujg:tired-bike:profile-t6",
+    "urn:ujg:tired-bike:profile-t7",
+    "urn:ujg:tired-bike:profile-t8",
+    "urn:ujg:tired-bike:profile-t9",
+    "urn:ujg:tired-bike:profile-t10",
+    "urn:ujg:tired-bike:profile-t11",
+    "urn:ujg:tired-bike:profile-t12"
+   ],
+   "exitRefs": [
+    "urn:ujg:tired-bike:profile-write-exit",
+    "urn:ujg:tired-bike:profile-contacts-exit",
+    "urn:ujg:tired-bike:profile-leave-exit"
+   ]
+  },
+  {
+   "@id": "urn:ujg:tired-bike:contacts-list-entry",
+   "@type": "JourneyEntry",
+   "label": "“contacts”",
+   "stateRef": "urn:ujg:tired-bike:contacts-list"
+  },
+  {
+   "@id": "urn:ujg:tired-bike:contacts-add-entry",
+   "@type": "JourneyEntry",
+   "label": "“Add to my contacts” on a profile",
+   "stateRef": "urn:ujg:tired-bike:contacts-form"
+  },
+  {
+   "@id": "urn:ujg:tired-bike:contacts-list",
+   "@type": "State",
+   "label": "“Contacts of …”: people, own open requests as “pending” or with “process”; on other people's list only confirmed contacts"
+  },
+  {
+   "@id": "urn:ujg:tired-bike:contacts-form",
+   "@type": "State",
+   "label": "“Add person as a contact”: “Please invite only people you know personally.”, text “Hi! I'd like to add you as a contact!”"
+  },
+  {
+   "@id": "urn:ujg:tired-bike:contacts-sent",
+   "@type": "State",
+   "label": "“Contact request sent”: the other person finds it in the app; no email is sent"
+  },
+  {
+   "@id": "urn:ujg:tired-bike:contacts-request",
+   "@type": "State",
+   "label": "“Contact request from …” with the text, “Ignore” and “Accept”"
+  },
+  {
+   "@id": "urn:ujg:tired-bike:contacts-failed",
+   "@type": "State",
+   "label": "“Something went wrong.” with the reason; earlier steps are not undone"
+  },
+  {
+   "@id": "urn:ujg:tired-bike:contacts-leave-exit",
+   "@type": "JourneyExit",
+   "label": "Leave the contacts"
+  },
+  {
+   "@id": "urn:ujg:tired-bike:contacts-t1",
+   "@type": "Transition",
+   "label": "“Send contact invitation”: the acquaintance is noted in the public WebID document, a request goes to the other inbox, and the person may read the own community folder",
+   "from": "urn:ujg:tired-bike:contacts-form",
+   "to": "urn:ujg:tired-bike:contacts-sent",
+   "tags": [
+    "primary",
+    "pod-write"
+   ]
+  },
+  {
+   "@id": "urn:ujg:tired-bike:contacts-t2",
+   "@type": "Transition",
+   "label": "One of the steps is refused",
+   "from": "urn:ujg:tired-bike:contacts-form",
+   "to": "urn:ujg:tired-bike:contacts-failed",
+   "tags": [
+    "error"
+   ]
+  },
+  {
+   "@id": "urn:ujg:tired-bike:contacts-t3",
+   "@type": "Transition",
+   "label": "“Cancel”",
+   "from": "urn:ujg:tired-bike:contacts-form",
+   "to": "urn:ujg:tired-bike:contacts-leave-exit",
+   "tags": [
+    "cancel"
+   ]
+  },
+  {
+   "@id": "urn:ujg:tired-bike:contacts-t4",
+   "@type": "Transition",
+   "label": "Close the dialog",
+   "from": "urn:ujg:tired-bike:contacts-failed",
+   "to": "urn:ujg:tired-bike:contacts-leave-exit",
+   "tags": [
+    "back"
+   ]
+  },
+  {
+   "@id": "urn:ujg:tired-bike:contacts-t5",
+   "@type": "Transition",
+   "label": "Done",
+   "from": "urn:ujg:tired-bike:contacts-sent",
+   "to": "urn:ujg:tired-bike:contacts-leave-exit",
+   "tags": [
+    "outcome"
+   ]
+  },
+  {
+   "@id": "urn:ujg:tired-bike:contacts-t6",
+   "@type": "Transition",
+   "label": "“process”, or “See contact invitation” on the profile",
+   "from": "urn:ujg:tired-bike:contacts-list",
+   "to": "urn:ujg:tired-bike:contacts-request"
+  },
+  {
+   "@id": "urn:ujg:tired-bike:contacts-t7",
+   "@type": "Transition",
+   "label": "“Accept”: noted in the own WebID document too, the person may read the own community folder",
+   "from": "urn:ujg:tired-bike:contacts-request",
+   "to": "urn:ujg:tired-bike:contacts-list",
+   "tags": [
+    "primary",
+    "outcome",
+    "pod-write"
+   ]
+  },
+  {
+   "@id": "urn:ujg:tired-bike:contacts-t8",
+   "@type": "Transition",
+   "label": "“Ignore”: the request is deleted, the sender isn't told",
+   "from": "urn:ujg:tired-bike:contacts-request",
+   "to": "urn:ujg:tired-bike:contacts-list",
+   "tags": [
+    "delete",
+    "pod-write"
+   ]
+  },
+  {
+   "@id": "urn:ujg:tired-bike:contacts-t9",
+   "@type": "Transition",
+   "label": "The pod refuses",
+   "from": "urn:ujg:tired-bike:contacts-request",
+   "to": "urn:ujg:tired-bike:contacts-failed",
+   "tags": [
+    "error"
+   ]
+  },
+  {
+   "@id": "urn:ujg:tired-bike:contacts-t10",
+   "@type": "Transition",
+   "label": "Click a person, logo or menu",
+   "from": "urn:ujg:tired-bike:contacts-list",
+   "to": "urn:ujg:tired-bike:contacts-leave-exit",
+   "tags": [
+    "back"
+   ]
+  },
+  {
+   "@id": "urn:ujg:tired-bike:contacts-journey",
+   "@type": "Journey",
+   "label": "Contacts",
+   "defaultEntryRef": "urn:ujg:tired-bike:contacts-list-entry",
+   "entryRefs": [
+    "urn:ujg:tired-bike:contacts-list-entry",
+    "urn:ujg:tired-bike:contacts-add-entry"
+   ],
+   "stateRefs": [
+    "urn:ujg:tired-bike:contacts-list",
+    "urn:ujg:tired-bike:contacts-form",
+    "urn:ujg:tired-bike:contacts-sent",
+    "urn:ujg:tired-bike:contacts-request",
+    "urn:ujg:tired-bike:contacts-failed"
+   ],
+   "transitionRefs": [
+    "urn:ujg:tired-bike:contacts-t1",
+    "urn:ujg:tired-bike:contacts-t2",
+    "urn:ujg:tired-bike:contacts-t3",
+    "urn:ujg:tired-bike:contacts-t4",
+    "urn:ujg:tired-bike:contacts-t5",
+    "urn:ujg:tired-bike:contacts-t6",
+    "urn:ujg:tired-bike:contacts-t7",
+    "urn:ujg:tired-bike:contacts-t8",
+    "urn:ujg:tired-bike:contacts-t9",
+    "urn:ujg:tired-bike:contacts-t10"
+   ],
+   "exitRefs": [
+    "urn:ujg:tired-bike:contacts-leave-exit"
+   ]
+  },
+  {
+   "@id": "urn:ujg:tired-bike:info-terms-entry",
+   "@type": "JourneyEntry",
+   "label": "“Community Terms”",
+   "stateRef": "urn:ujg:tired-bike:info-terms"
+  },
+  {
+   "@id": "urn:ujg:tired-bike:info-privacy-entry",
+   "@type": "JourneyEntry",
+   "label": "“Privacy”",
+   "stateRef": "urn:ujg:tired-bike:info-privacy"
+  },
+  {
+   "@id": "urn:ujg:tired-bike:info-about-entry",
+   "@type": "JourneyEntry",
+   "label": "Address /about (not linked)",
+   "stateRef": "urn:ujg:tired-bike:info-about"
+  },
+  {
+   "@id": "urn:ujg:tired-bike:info-wrong-entry",
+   "@type": "JourneyEntry",
+   "label": "Unknown address",
+   "stateRef": "urn:ujg:tired-bike:info-notfound"
+  },
+  {
+   "@id": "urn:ujg:tired-bike:info-terms",
+   "@type": "State",
+   "label": "“Community Terms for Tired Bike”: rules, safety, SparkPost as email service, who runs it"
+  },
+  {
+   "@id": "urn:ujg:tired-bike:info-privacy",
+   "@type": "State",
+   "label": "“Privacy Notice”: what the community's list, index and notification service keep or process"
+  },
+  {
+   "@id": "urn:ujg:tired-bike:info-about",
+   "@type": "State",
+   "label": "“About”: “WIP”"
+  },
+  {
+   "@id": "urn:ujg:tired-bike:info-notfound",
+   "@type": "State",
+   "label": "“404”"
+  },
+  {
+   "@id": "urn:ujg:tired-bike:info-back-exit",
+   "@type": "JourneyExit",
+   "label": "Back in the app"
+  },
+  {
+   "@id": "urn:ujg:tired-bike:info-t1",
+   "@type": "Transition",
+   "label": "Logo, or back",
+   "from": "urn:ujg:tired-bike:info-terms",
+   "to": "urn:ujg:tired-bike:info-back-exit",
+   "tags": [
+    "back"
+   ]
+  },
+  {
+   "@id": "urn:ujg:tired-bike:info-t2",
+   "@type": "Transition",
+   "label": "Logo, or back",
+   "from": "urn:ujg:tired-bike:info-privacy",
+   "to": "urn:ujg:tired-bike:info-back-exit",
+   "tags": [
+    "back"
+   ]
+  },
+  {
+   "@id": "urn:ujg:tired-bike:info-t3",
+   "@type": "Transition",
+   "label": "Logo, or back",
+   "from": "urn:ujg:tired-bike:info-about",
+   "to": "urn:ujg:tired-bike:info-back-exit",
+   "tags": [
+    "back"
+   ]
+  },
+  {
+   "@id": "urn:ujg:tired-bike:info-t4",
+   "@type": "Transition",
+   "label": "Logo, or back",
+   "from": "urn:ujg:tired-bike:info-notfound",
+   "to": "urn:ujg:tired-bike:info-back-exit",
+   "tags": [
+    "back"
+   ]
+  },
+  {
+   "@id": "urn:ujg:tired-bike:info-journey",
+   "@type": "Journey",
+   "label": "Terms, privacy and other pages",
+   "defaultEntryRef": "urn:ujg:tired-bike:info-terms-entry",
+   "entryRefs": [
+    "urn:ujg:tired-bike:info-terms-entry",
+    "urn:ujg:tired-bike:info-privacy-entry",
+    "urn:ujg:tired-bike:info-about-entry",
+    "urn:ujg:tired-bike:info-wrong-entry"
+   ],
+   "stateRefs": [
+    "urn:ujg:tired-bike:info-terms",
+    "urn:ujg:tired-bike:info-privacy",
+    "urn:ujg:tired-bike:info-about",
+    "urn:ujg:tired-bike:info-notfound"
+   ],
+   "transitionRefs": [
+    "urn:ujg:tired-bike:info-t1",
+    "urn:ujg:tired-bike:info-t2",
+    "urn:ujg:tired-bike:info-t3",
+    "urn:ujg:tired-bike:info-t4"
+   ],
+   "exitRefs": [
+    "urn:ujg:tired-bike:info-back-exit"
+   ]
+  },
+  {
+   "@id": "urn:ujg:tired-bike:app-loading-surface",
+   "@type": "Surface",
+   "graphNodeRef": "urn:ujg:tired-bike:app-loading"
+  },
+  {
+   "@id": "urn:ujg:tired-bike:app-home-surface",
+   "@type": "Surface",
+   "graphNodeRef": "urn:ujg:tired-bike:app-home"
+  },
+  {
+   "@id": "urn:ujg:tired-bike:app-bare-surface",
+   "@type": "Surface",
+   "graphNodeRef": "urn:ujg:tired-bike:app-bare"
+  },
+  {
+   "@id": "urn:ujg:tired-bike:app-main-surface",
+   "@type": "Surface",
+   "graphNodeRef": "urn:ujg:tired-bike:app-main"
+  },
+  {
+   "@id": "urn:ujg:tired-bike:app-menu-surface",
+   "@type": "Surface",
+   "graphNodeRef": "urn:ujg:tired-bike:app-menu"
+  },
+  {
+   "@id": "urn:ujg:tired-bike:app-expired-surface",
+   "@type": "Surface",
+   "graphNodeRef": "urn:ujg:tired-bike:app-expired"
+  },
+  {
+   "@id": "urn:ujg:tired-bike:signin-dialog-surface",
+   "@type": "Surface",
+   "graphNodeRef": "urn:ujg:tired-bike:signin-dialog"
+  },
+  {
+   "@id": "urn:ujg:tired-bike:signin-more-surface",
+   "@type": "Surface",
+   "graphNodeRef": "urn:ujg:tired-bike:signin-more"
+  },
+  {
+   "@id": "urn:ujg:tired-bike:signin-typed-surface",
+   "@type": "Surface",
+   "graphNodeRef": "urn:ujg:tired-bike:signin-typed"
+  },
+  {
+   "@id": "urn:ujg:tired-bike:signin-join-surface",
+   "@type": "Surface",
+   "graphNodeRef": "urn:ujg:tired-bike:signin-join"
+  },
+  {
+   "@id": "urn:ujg:tired-bike:signin-resolving-surface",
+   "@type": "Surface",
+   "graphNodeRef": "urn:ujg:tired-bike:signin-resolving"
+  },
+  {
+   "@id": "urn:ujg:tired-bike:signin-alert-surface",
+   "@type": "Surface",
+   "graphNodeRef": "urn:ujg:tired-bike:signin-alert"
+  },
+  {
+   "@id": "urn:ujg:tired-bike:signin-provider-surface",
+   "@type": "Surface",
+   "graphNodeRef": "urn:ujg:tired-bike:signin-provider"
+  },
+  {
+   "@id": "urn:ujg:tired-bike:setup-checking-surface",
+   "@type": "Surface",
+   "graphNodeRef": "urn:ujg:tired-bike:setup-checking"
+  },
+  {
+   "@id": "urn:ujg:tired-bike:setup-pod-surface",
+   "@type": "Surface",
+   "graphNodeRef": "urn:ujg:tired-bike:setup-pod"
+  },
+  {
+   "@id": "urn:ujg:tired-bike:setup-nostorage-surface",
+   "@type": "Surface",
+   "graphNodeRef": "urn:ujg:tired-bike:setup-nostorage"
+  },
+  {
+   "@id": "urn:ujg:tired-bike:setup-community-surface",
+   "@type": "Surface",
+   "graphNodeRef": "urn:ujg:tired-bike:setup-community"
+  },
+  {
+   "@id": "urn:ujg:tired-bike:setup-email-surface",
+   "@type": "Surface",
+   "graphNodeRef": "urn:ujg:tired-bike:setup-email"
+  },
+  {
+   "@id": "urn:ujg:tired-bike:setup-sent-surface",
+   "@type": "Surface",
+   "graphNodeRef": "urn:ujg:tired-bike:setup-sent"
+  },
+  {
+   "@id": "urn:ujg:tired-bike:setup-failed-surface",
+   "@type": "Surface",
+   "graphNodeRef": "urn:ujg:tired-bike:setup-failed"
+  },
+  {
+   "@id": "urn:ujg:tired-bike:tour-welcome-surface",
+   "@type": "Surface",
+   "graphNodeRef": "urn:ujg:tired-bike:tour-welcome"
+  },
+  {
+   "@id": "urn:ujg:tired-bike:tour-introduce-surface",
+   "@type": "Surface",
+   "graphNodeRef": "urn:ujg:tired-bike:tour-introduce"
+  },
+  {
+   "@id": "urn:ujg:tired-bike:tour-welcoming-surface",
+   "@type": "Surface",
+   "graphNodeRef": "urn:ujg:tired-bike:tour-welcoming"
+  },
+  {
+   "@id": "urn:ujg:tired-bike:tour-find-surface",
+   "@type": "Surface",
+   "graphNodeRef": "urn:ujg:tired-bike:tour-find"
+  },
+  {
+   "@id": "urn:ujg:tired-bike:travel-map-surface",
+   "@type": "Surface",
+   "graphNodeRef": "urn:ujg:tired-bike:travel-map"
+  },
+  {
+   "@id": "urn:ujg:tired-bike:travel-slow-surface",
+   "@type": "Surface",
+   "graphNodeRef": "urn:ujg:tired-bike:travel-slow"
+  },
+  {
+   "@id": "urn:ujg:tired-bike:travel-offer-surface",
+   "@type": "Surface",
+   "graphNodeRef": "urn:ujg:tired-bike:travel-offer"
+  },
+  {
+   "@id": "urn:ujg:tired-bike:travel-gone-surface",
+   "@type": "Surface",
+   "graphNodeRef": "urn:ujg:tired-bike:travel-gone"
+  },
+  {
+   "@id": "urn:ujg:tired-bike:host-offers-surface",
+   "@type": "Surface",
+   "graphNodeRef": "urn:ujg:tired-bike:host-offers"
+  },
+  {
+   "@id": "urn:ujg:tired-bike:host-form-surface",
+   "@type": "Surface",
+   "graphNodeRef": "urn:ujg:tired-bike:host-form"
+  },
+  {
+   "@id": "urn:ujg:tired-bike:host-invalid-surface",
+   "@type": "Surface",
+   "graphNodeRef": "urn:ujg:tired-bike:host-invalid"
+  },
+  {
+   "@id": "urn:ujg:tired-bike:host-saved-surface",
+   "@type": "Surface",
+   "graphNodeRef": "urn:ujg:tired-bike:host-saved"
+  },
+  {
+   "@id": "urn:ujg:tired-bike:host-noindex-surface",
+   "@type": "Surface",
+   "graphNodeRef": "urn:ujg:tired-bike:host-noindex"
+  },
+  {
+   "@id": "urn:ujg:tired-bike:host-ask-surface",
+   "@type": "Surface",
+   "graphNodeRef": "urn:ujg:tired-bike:host-ask"
+  },
+  {
+   "@id": "urn:ujg:tired-bike:messages-list-surface",
+   "@type": "Surface",
+   "graphNodeRef": "urn:ujg:tired-bike:messages-list"
+  },
+  {
+   "@id": "urn:ujg:tired-bike:messages-new-surface",
+   "@type": "Surface",
+   "graphNodeRef": "urn:ujg:tired-bike:messages-new"
+  },
+  {
+   "@id": "urn:ujg:tired-bike:messages-chat-surface",
+   "@type": "Surface",
+   "graphNodeRef": "urn:ujg:tired-bike:messages-chat"
+  },
+  {
+   "@id": "urn:ujg:tired-bike:messages-invite-surface",
+   "@type": "Surface",
+   "graphNodeRef": "urn:ujg:tired-bike:messages-invite"
+  },
+  {
+   "@id": "urn:ujg:tired-bike:messages-nochat-surface",
+   "@type": "Surface",
+   "graphNodeRef": "urn:ujg:tired-bike:messages-nochat"
+  },
+  {
+   "@id": "urn:ujg:tired-bike:messages-old-surface",
+   "@type": "Surface",
+   "graphNodeRef": "urn:ujg:tired-bike:messages-old"
+  },
+  {
+   "@id": "urn:ujg:tired-bike:messages-failed-surface",
+   "@type": "Surface",
+   "graphNodeRef": "urn:ujg:tired-bike:messages-failed"
+  },
+  {
+   "@id": "urn:ujg:tired-bike:profile-own-surface",
+   "@type": "Surface",
+   "graphNodeRef": "urn:ujg:tired-bike:profile-own"
+  },
+  {
+   "@id": "urn:ujg:tired-bike:profile-person-surface",
+   "@type": "Surface",
+   "graphNodeRef": "urn:ujg:tired-bike:profile-person"
+  },
+  {
+   "@id": "urn:ujg:tired-bike:profile-form-surface",
+   "@type": "Surface",
+   "graphNodeRef": "urn:ujg:tired-bike:profile-form"
+  },
+  {
+   "@id": "urn:ujg:tired-bike:profile-search-surface",
+   "@type": "Surface",
+   "graphNodeRef": "urn:ujg:tired-bike:profile-search"
+  },
+  {
+   "@id": "urn:ujg:tired-bike:profile-failed-surface",
+   "@type": "Surface",
+   "graphNodeRef": "urn:ujg:tired-bike:profile-failed"
+  },
+  {
+   "@id": "urn:ujg:tired-bike:contacts-list-surface",
+   "@type": "Surface",
+   "graphNodeRef": "urn:ujg:tired-bike:contacts-list"
+  },
+  {
+   "@id": "urn:ujg:tired-bike:contacts-form-surface",
+   "@type": "Surface",
+   "graphNodeRef": "urn:ujg:tired-bike:contacts-form"
+  },
+  {
+   "@id": "urn:ujg:tired-bike:contacts-sent-surface",
+   "@type": "Surface",
+   "graphNodeRef": "urn:ujg:tired-bike:contacts-sent"
+  },
+  {
+   "@id": "urn:ujg:tired-bike:contacts-request-surface",
+   "@type": "Surface",
+   "graphNodeRef": "urn:ujg:tired-bike:contacts-request"
+  },
+  {
+   "@id": "urn:ujg:tired-bike:contacts-failed-surface",
+   "@type": "Surface",
+   "graphNodeRef": "urn:ujg:tired-bike:contacts-failed"
+  },
+  {
+   "@id": "urn:ujg:tired-bike:info-terms-surface",
+   "@type": "Surface",
+   "graphNodeRef": "urn:ujg:tired-bike:info-terms"
+  },
+  {
+   "@id": "urn:ujg:tired-bike:info-privacy-surface",
+   "@type": "Surface",
+   "graphNodeRef": "urn:ujg:tired-bike:info-privacy"
+  },
+  {
+   "@id": "urn:ujg:tired-bike:info-about-surface",
+   "@type": "Surface",
+   "graphNodeRef": "urn:ujg:tired-bike:info-about"
+  },
+  {
+   "@id": "urn:ujg:tired-bike:info-notfound-surface",
+   "@type": "Surface",
+   "graphNodeRef": "urn:ujg:tired-bike:info-notfound"
+  }
+ ]
+}

@@ -1,0 +1,762 @@
+@prefix acl: <http://www.w3.org/ns/auth/acl#>.
+@prefix billipod: <https://billipod.solidcommunity.au/ont/>.
+@prefix data: <https://solidcommunity.au/predicates/data#>.
+@prefix dcterms: <http://purl.org/dc/terms/>.
+@prefix foaf: <http://xmlns.com/foaf/0.1/>.
+@prefix ldp: <http://www.w3.org/ns/ldp#>.
+@prefix oa: <http://www.w3.org/ns/oa#>.
+@prefix pim: <http://www.w3.org/ns/pim/space#>.
+@prefix schema: <https://schema.org/>.
+@prefix sdo: <http://schema.org/>.
+@prefix sh: <http://www.w3.org/ns/shacl#>.
+@prefix solid: <http://www.w3.org/ns/solid/terms#>.
+@prefix terms: <https://solidcommunity.au/predicates/terms#>.
+@prefix vcard: <http://www.w3.org/2006/vcard/ns#>.
+@prefix xsd: <http://www.w3.org/2001/XMLSchema#>.
+
+# What BilliPod asks the pod for at each step of its journey. A step or transition has actions
+# (sdo:potentialAction); each names method, address and the shape of the data. Web annotations on a step
+# (oa:Annotation) say which terms its screen shows or lets you change.
+<> dcterms:title "BilliPod: requests to the pod"@en;
+  dcterms:source <https://github.com/gjwgit/billipod/tree/c16508dfdb2f8c0eb4b86e3749d601eaaaf5560a>;
+  dcterms:requires <billipod.ujg.jsonld>.
+
+<#account-profile-edited> a oa:Annotation; oa:motivatedBy oa:editing; oa:hasTarget <urn:ujg:billipod:account-profile>;
+  oa:hasBody foaf:name, vcard:hasPhoto, acl:agentClass.
+<#bills-list-shown> a oa:Annotation; oa:motivatedBy oa:describing; oa:hasTarget <urn:ujg:billipod:bills-list>;
+  oa:hasBody billipod:bills.
+<#bills-search-shown> a oa:Annotation; oa:motivatedBy oa:describing; oa:hasTarget <urn:ujg:billipod:bills-search>;
+  oa:hasBody billipod:bills.
+<#actions-expected-shown> a oa:Annotation; oa:motivatedBy oa:describing; oa:hasTarget <urn:ujg:billipod:actions-expected>;
+  oa:hasBody billipod:bills.
+<#actions-scheduled-shown> a oa:Annotation; oa:motivatedBy oa:describing; oa:hasTarget <urn:ujg:billipod:actions-scheduled>;
+  oa:hasBody billipod:bills.
+<#actions-past-shown> a oa:Annotation; oa:motivatedBy oa:describing; oa:hasTarget <urn:ujg:billipod:actions-past>;
+  oa:hasBody billipod:bills.
+<#actions-paid-shown> a oa:Annotation; oa:motivatedBy oa:describing; oa:hasTarget <urn:ujg:billipod:actions-paid>;
+  oa:hasBody billipod:bills.
+<#actions-next-shown> a oa:Annotation; oa:motivatedBy oa:describing; oa:hasTarget <urn:ujg:billipod:actions-next>;
+  oa:hasBody billipod:bills.
+<#actions-copy-shown> a oa:Annotation; oa:motivatedBy oa:describing; oa:hasTarget <urn:ujg:billipod:actions-copy>;
+  oa:hasBody billipod:bills.
+<#actions-delete-shown> a oa:Annotation; oa:motivatedBy oa:describing; oa:hasTarget <urn:ujg:billipod:actions-delete>;
+  oa:hasBody billipod:bills.
+<#files-pdf-shown> a oa:Annotation; oa:motivatedBy oa:describing; oa:hasTarget <urn:ujg:billipod:files-pdf>;
+  oa:hasBody billipod:bills.
+<#sharing-theirs-shown> a oa:Annotation; oa:motivatedBy oa:describing; oa:hasTarget <urn:ujg:billipod:sharing-theirs>;
+  oa:hasBody billipod:bills.
+<#sharing-theirdelete-shown> a oa:Annotation; oa:motivatedBy oa:describing; oa:hasTarget <urn:ujg:billipod:sharing-theirdelete>;
+  oa:hasBody billipod:bills.
+<#edit-new-edited> a oa:Annotation; oa:motivatedBy oa:editing; oa:hasTarget <urn:ujg:billipod:edit-new>;
+  oa:hasBody billipod:bills.
+<#edit-bill-edited> a oa:Annotation; oa:motivatedBy oa:editing; oa:hasTarget <urn:ujg:billipod:edit-bill>;
+  oa:hasBody billipod:bills.
+<#edit-unsaved-edited> a oa:Annotation; oa:motivatedBy oa:editing; oa:hasTarget <urn:ujg:billipod:edit-unsaved>;
+  oa:hasBody billipod:bills.
+<#edit-notsaved-edited> a oa:Annotation; oa:motivatedBy oa:editing; oa:hasTarget <urn:ujg:billipod:edit-notsaved>;
+  oa:hasBody billipod:bills.
+<#edit-refused-edited> a oa:Annotation; oa:motivatedBy oa:editing; oa:hasTarget <urn:ujg:billipod:edit-refused>;
+  oa:hasBody billipod:bills.
+<#sharing-received-shown> a oa:Annotation; oa:motivatedBy oa:describing; oa:hasTarget <urn:ujg:billipod:sharing-received>;
+  oa:hasBody data:log.
+<#share-dialog-edited> a oa:Annotation; oa:motivatedBy oa:editing; oa:hasTarget <urn:ujg:billipod:share-dialog>;
+  oa:hasBody acl:agent, acl:agentClass, vcard:hasMember, acl:mode.
+<#share-access-shown> a oa:Annotation; oa:motivatedBy oa:describing; oa:hasTarget <urn:ujg:billipod:share-access>;
+  oa:hasBody acl:agent, acl:agentClass, acl:agentGroup, acl:mode, data:log.
+<#share-revoke-shown> a oa:Annotation; oa:motivatedBy oa:describing; oa:hasTarget <urn:ujg:billipod:share-revoke>;
+  oa:hasBody acl:agent, acl:mode.
+
+<urn:ujg:billipod:app-starting> sdo:potentialAction <#app-starting-1>, <#app-starting-2>, <#app-starting-3>, <#app-starting-4>, <#app-starting-5>, <#app-starting-6>, <#app-starting-7>, <#app-starting-8>, <#app-starting-9>, <#app-starting-10>, <#app-starting-11>, <#app-starting-12>.
+<#app-starting-1> a sdo:ReadAction; sdo:position 1; sdo:description "Only with a saved login: reads the profile, to see that the login still works."@en;
+  sdo:target [ a sdo:EntryPoint; sdo:httpMethod "GET"; sdo:urlTemplate "{webid}" ].
+<#app-starting-2> a sdo:ReadAction; sdo:position 2; sdo:description "Is the app’s folder there?"@en;
+  sdo:target [ a sdo:EntryPoint; sdo:httpMethod "GET"; sdo:urlTemplate "{pod}billipod/" ].
+<#app-starting-3> a sdo:ReadAction; sdo:position 3; sdo:description "And its parts: data, encryption, sharing, shared, logs, notifications and profile? If one is missing, the set-up page opens."@en;
+  sdo:target [ a sdo:EntryPoint; sdo:httpMethod "GET"; sdo:urlTemplate "{pod}billipod/{part}/" ].
+<#app-starting-4> a sdo:ReadAction; sdo:position 4; sdo:description "Is the file with the encrypted private key there?"@en;
+  sdo:target [ a sdo:EntryPoint; sdo:httpMethod "GET"; sdo:urlTemplate "{pod}billipod/encryption/enc-keys.ttl" ];
+  dcterms:conformsTo <#EncryptionKeysShape>.
+<#app-starting-5> a sdo:ReadAction; sdo:position 5; sdo:description "Is the file with the keys of the single files there?"@en;
+  sdo:target [ a sdo:EntryPoint; sdo:httpMethod "GET"; sdo:urlTemplate "{pod}billipod/encryption/ind-keys.ttl" ];
+  dcterms:conformsTo <#FileKeysShape>.
+<#app-starting-6> a sdo:ReadAction; sdo:position 6; sdo:description "Is the public key there?"@en;
+  sdo:target [ a sdo:EntryPoint; sdo:httpMethod "GET"; sdo:urlTemplate "{pod}billipod/sharing/public-key.ttl" ];
+  dcterms:conformsTo <#PublicKeyShape>.
+<#app-starting-7> a sdo:ReadAction; sdo:position 7; sdo:description "Is the log of permissions there?"@en;
+  sdo:target [ a sdo:EntryPoint; sdo:httpMethod "GET"; sdo:urlTemplate "{pod}billipod/logs/permissions-log.ttl" ];
+  dcterms:conformsTo <#PermissionsLogShape>.
+<#app-starting-8> a sdo:ReadAction; sdo:position 8; sdo:description "Are its permissions there?"@en;
+  sdo:target [ a sdo:EntryPoint; sdo:httpMethod "GET"; sdo:urlTemplate "{pod}billipod/sharing/public-key.ttl.acl" ];
+  dcterms:conformsTo <#AuthorizationShape>.
+<#app-starting-9> a sdo:ReadAction; sdo:position 9; sdo:description "Are its permissions there?"@en;
+  sdo:target [ a sdo:EntryPoint; sdo:httpMethod "GET"; sdo:urlTemplate "{pod}billipod/logs/permissions-log.ttl.acl" ];
+  dcterms:conformsTo <#AuthorizationShape>.
+<#app-starting-10> a sdo:ReadAction; sdo:position 10; sdo:description "Are its permissions there?"@en;
+  sdo:target [ a sdo:EntryPoint; sdo:httpMethod "GET"; sdo:urlTemplate "{pod}billipod/shared/.acl" ];
+  dcterms:conformsTo <#AuthorizationShape>.
+<#app-starting-11> a sdo:ReadAction; sdo:position 11; sdo:description "Are its permissions there?"@en;
+  sdo:target [ a sdo:EntryPoint; sdo:httpMethod "GET"; sdo:urlTemplate "{pod}billipod/notifications/.acl" ];
+  dcterms:conformsTo <#AuthorizationShape>.
+<#app-starting-12> a sdo:ReadAction; sdo:position 12; sdo:description "Are its permissions there?"@en;
+  sdo:target [ a sdo:EntryPoint; sdo:httpMethod "GET"; sdo:urlTemplate "{pod}billipod/profile/.acl" ];
+  dcterms:conformsTo <#AuthorizationShape>.
+
+<urn:ujg:billipod:signin-checking> sdo:potentialAction <#signin-checking-1>, <#signin-checking-2>, <#signin-checking-3>, <#signin-checking-4>, <#signin-checking-5>, <#signin-checking-6>, <#signin-checking-7>, <#signin-checking-8>, <#signin-checking-9>, <#signin-checking-10>, <#signin-checking-11>, <#signin-checking-12>.
+<#signin-checking-1> a sdo:ReadAction; sdo:position 1; sdo:description "Reads the profile right after the login."@en;
+  sdo:target [ a sdo:EntryPoint; sdo:httpMethod "GET"; sdo:urlTemplate "{webid}" ].
+<#signin-checking-2> a sdo:ReadAction; sdo:position 2; sdo:description "Is the app’s folder there?"@en;
+  sdo:target [ a sdo:EntryPoint; sdo:httpMethod "GET"; sdo:urlTemplate "{pod}billipod/" ].
+<#signin-checking-3> a sdo:ReadAction; sdo:position 3; sdo:description "And its parts: data, encryption, sharing, shared, logs, notifications and profile? If one is missing, the set-up page opens."@en;
+  sdo:target [ a sdo:EntryPoint; sdo:httpMethod "GET"; sdo:urlTemplate "{pod}billipod/{part}/" ].
+<#signin-checking-4> a sdo:ReadAction; sdo:position 4; sdo:description "Is the file with the encrypted private key there?"@en;
+  sdo:target [ a sdo:EntryPoint; sdo:httpMethod "GET"; sdo:urlTemplate "{pod}billipod/encryption/enc-keys.ttl" ];
+  dcterms:conformsTo <#EncryptionKeysShape>.
+<#signin-checking-5> a sdo:ReadAction; sdo:position 5; sdo:description "Is the file with the keys of the single files there?"@en;
+  sdo:target [ a sdo:EntryPoint; sdo:httpMethod "GET"; sdo:urlTemplate "{pod}billipod/encryption/ind-keys.ttl" ];
+  dcterms:conformsTo <#FileKeysShape>.
+<#signin-checking-6> a sdo:ReadAction; sdo:position 6; sdo:description "Is the public key there?"@en;
+  sdo:target [ a sdo:EntryPoint; sdo:httpMethod "GET"; sdo:urlTemplate "{pod}billipod/sharing/public-key.ttl" ];
+  dcterms:conformsTo <#PublicKeyShape>.
+<#signin-checking-7> a sdo:ReadAction; sdo:position 7; sdo:description "Is the log of permissions there?"@en;
+  sdo:target [ a sdo:EntryPoint; sdo:httpMethod "GET"; sdo:urlTemplate "{pod}billipod/logs/permissions-log.ttl" ];
+  dcterms:conformsTo <#PermissionsLogShape>.
+<#signin-checking-8> a sdo:ReadAction; sdo:position 8; sdo:description "Are its permissions there?"@en;
+  sdo:target [ a sdo:EntryPoint; sdo:httpMethod "GET"; sdo:urlTemplate "{pod}billipod/sharing/public-key.ttl.acl" ];
+  dcterms:conformsTo <#AuthorizationShape>.
+<#signin-checking-9> a sdo:ReadAction; sdo:position 9; sdo:description "Are its permissions there?"@en;
+  sdo:target [ a sdo:EntryPoint; sdo:httpMethod "GET"; sdo:urlTemplate "{pod}billipod/logs/permissions-log.ttl.acl" ];
+  dcterms:conformsTo <#AuthorizationShape>.
+<#signin-checking-10> a sdo:ReadAction; sdo:position 10; sdo:description "Are its permissions there?"@en;
+  sdo:target [ a sdo:EntryPoint; sdo:httpMethod "GET"; sdo:urlTemplate "{pod}billipod/shared/.acl" ];
+  dcterms:conformsTo <#AuthorizationShape>.
+<#signin-checking-11> a sdo:ReadAction; sdo:position 11; sdo:description "Are its permissions there?"@en;
+  sdo:target [ a sdo:EntryPoint; sdo:httpMethod "GET"; sdo:urlTemplate "{pod}billipod/notifications/.acl" ];
+  dcterms:conformsTo <#AuthorizationShape>.
+<#signin-checking-12> a sdo:ReadAction; sdo:position 12; sdo:description "Are its permissions there?"@en;
+  sdo:target [ a sdo:EntryPoint; sdo:httpMethod "GET"; sdo:urlTemplate "{pod}billipod/profile/.acl" ];
+  dcterms:conformsTo <#AuthorizationShape>.
+
+<urn:ujg:billipod:bills-list> sdo:potentialAction <#bills-list-1>, <#bills-list-2>, <#bills-list-3>, <#bills-list-4>, <#bills-list-5>, <#bills-list-6>, <#bills-list-7>, <#bills-list-8>, <#bills-list-9>.
+<#bills-list-1> a sdo:ReadAction; sdo:position 1; sdo:description "Is the profile folder there? If not, it is made."@en;
+  sdo:target [ a sdo:EntryPoint; sdo:httpMethod "GET"; sdo:urlTemplate "{pod}billipod/profile/" ].
+<#bills-list-2> a sdo:ReadAction; sdo:position 2; sdo:description "Are its permissions there?"@en;
+  sdo:target [ a sdo:EntryPoint; sdo:httpMethod "GET"; sdo:urlTemplate "{pod}billipod/profile/.acl" ];
+  dcterms:conformsTo <#AuthorizationShape>.
+<#bills-list-3> a sdo:ReadAction; sdo:position 3; sdo:description "Your display name in this app. Not there until you set one."@en;
+  sdo:target [ a sdo:EntryPoint; sdo:httpMethod "GET"; sdo:urlTemplate "{pod}billipod/profile/display-name.ttl" ];
+  dcterms:conformsTo <#DisplayNameShape>.
+<#bills-list-4> a sdo:ReadAction; sdo:position 4; sdo:description "Your picture in this app. Not there until you set one."@en;
+  sdo:target [ a sdo:EntryPoint; sdo:httpMethod "GET"; sdo:urlTemplate "{pod}billipod/profile/avatar.ttl" ];
+  dcterms:conformsTo <#ProfilePictureShape>.
+<#bills-list-5> a sdo:ReadAction; sdo:position 5; sdo:description "After the login: is there a file with bills?"@en;
+  sdo:target [ a sdo:EntryPoint; sdo:httpMethod "HEAD"; sdo:urlTemplate "{pod}billipod/data/bills.ttl" ];
+  dcterms:source <https://github.com/gjwgit/billipod/blob/c16508dfdb2f8c0eb4b86e3749d601eaaaf5560a/lib/services/pod_service.dart#L76>.
+<#bills-list-6> a sdo:ReadAction; sdo:position 6; sdo:description "All bills. One file holds them all."@en;
+  sdo:target [ a sdo:EntryPoint; sdo:httpMethod "GET"; sdo:urlTemplate "{pod}billipod/data/bills.ttl" ];
+  dcterms:conformsTo <#BillsFileShape>;
+  dcterms:source <https://github.com/gjwgit/billipod/blob/c16508dfdb2f8c0eb4b86e3749d601eaaaf5560a/lib/services/pod_service.dart#L76>.
+<#bills-list-7> a sdo:ReadAction; sdo:position 7; sdo:description "The key that opens the file."@en;
+  sdo:target [ a sdo:EntryPoint; sdo:httpMethod "GET"; sdo:urlTemplate "{pod}billipod/encryption/ind-keys.ttl" ];
+  dcterms:conformsTo <#FileKeysShape>;
+  dcterms:source <https://github.com/gjwgit/billipod/blob/c16508dfdb2f8c0eb4b86e3749d601eaaaf5560a/lib/services/pod_service.dart#L76>.
+<#bills-list-8> a sdo:ReadAction; sdo:position 8; sdo:description "Has anybody shared their bills with you? Other people’s apps note it here."@en;
+  sdo:target [ a sdo:EntryPoint; sdo:httpMethod "GET"; sdo:urlTemplate "{pod}billipod/logs/permissions-log.ttl" ];
+  dcterms:conformsTo <#PermissionLineShape>;
+  dcterms:source <https://github.com/gjwgit/billipod/blob/c16508dfdb2f8c0eb4b86e3749d601eaaaf5560a/lib/services/shared_sources.dart#L68>.
+<#bills-list-9> a sdo:ReadAction; sdo:position 9; sdo:description "Then their bills too, one file per person. They appear in the same list."@en;
+  sdo:target [ a sdo:EntryPoint; sdo:httpMethod "GET"; sdo:urlTemplate "{ownerPod}billipod/data/bills.ttl" ];
+  dcterms:conformsTo <#BillsFileShape>;
+  dcterms:source <https://github.com/gjwgit/billipod/blob/c16508dfdb2f8c0eb4b86e3749d601eaaaf5560a/lib/services/shared_sources.dart#L104>.
+
+<urn:ujg:billipod:setup-creating> sdo:potentialAction <#setup-creating-1>, <#setup-creating-2>, <#setup-creating-3>, <#setup-creating-4>, <#setup-creating-5>, <#setup-creating-6>, <#setup-creating-7>, <#setup-creating-8>, <#setup-creating-9>, <#setup-creating-10>, <#setup-creating-11>, <#setup-creating-12>.
+<#setup-creating-1> a sdo:ReadAction; sdo:position 1; sdo:description "Does the pod already have a security key for this app? Then that key is kept."@en;
+  sdo:target [ a sdo:EntryPoint; sdo:httpMethod "GET"; sdo:urlTemplate "{pod}billipod/encryption/" ].
+<#setup-creating-2> a sdo:CreateAction; sdo:position 2; sdo:description "Creates the folder billipod."@en;
+  sdo:target [ a sdo:EntryPoint; sdo:httpMethod "POST"; sdo:urlTemplate "{pod}" ].
+<#setup-creating-3> a sdo:CreateAction; sdo:position 3; sdo:description "Creates the folders in it: sharing, shared, data, encryption, logs, notifications and profile."@en;
+  sdo:target [ a sdo:EntryPoint; sdo:httpMethod "POST"; sdo:urlTemplate "{pod}billipod/" ].
+<#setup-creating-4> a sdo:UpdateAction; sdo:position 4; sdo:description "A new private key, encrypted with your security key."@en;
+  sdo:target [ a sdo:EntryPoint; sdo:httpMethod "PUT"; sdo:urlTemplate "{pod}billipod/encryption/enc-keys.ttl" ];
+  dcterms:conformsTo <#EncryptionKeysShape>.
+<#setup-creating-5> a sdo:UpdateAction; sdo:position 5; sdo:description "The list of keys for single files, still empty."@en;
+  sdo:target [ a sdo:EntryPoint; sdo:httpMethod "PUT"; sdo:urlTemplate "{pod}billipod/encryption/ind-keys.ttl" ];
+  dcterms:conformsTo <#FileKeysShape>.
+<#setup-creating-6> a sdo:UpdateAction; sdo:position 6; sdo:description "The public key that goes with it."@en;
+  sdo:target [ a sdo:EntryPoint; sdo:httpMethod "PUT"; sdo:urlTemplate "{pod}billipod/sharing/public-key.ttl" ];
+  dcterms:conformsTo <#PublicKeyShape>.
+<#setup-creating-7> a sdo:UpdateAction; sdo:position 7; sdo:description "Everybody may read the public key."@en;
+  sdo:target [ a sdo:EntryPoint; sdo:httpMethod "PUT"; sdo:urlTemplate "{pod}billipod/sharing/public-key.ttl.acl" ];
+  dcterms:conformsTo <#AuthorizationShape>.
+<#setup-creating-8> a sdo:CreateAction; sdo:position 8; sdo:description "Creates the log of permissions, permissions-log.ttl, with just a title."@en;
+  sdo:target [ a sdo:EntryPoint; sdo:httpMethod "POST"; sdo:urlTemplate "{pod}billipod/logs/" ];
+  dcterms:conformsTo <#PermissionsLogShape>.
+<#setup-creating-9> a sdo:UpdateAction; sdo:position 9; sdo:description "Everybody may add to the log; only you can read it."@en;
+  sdo:target [ a sdo:EntryPoint; sdo:httpMethod "PUT"; sdo:urlTemplate "{pod}billipod/logs/permissions-log.ttl.acl" ];
+  dcterms:conformsTo <#AuthorizationShape>.
+<#setup-creating-10> a sdo:UpdateAction; sdo:position 10; sdo:description "The access rules of this folder."@en;
+  sdo:target [ a sdo:EntryPoint; sdo:httpMethod "PUT"; sdo:urlTemplate "{pod}billipod/shared/.acl" ];
+  dcterms:conformsTo <#AuthorizationShape>.
+<#setup-creating-11> a sdo:UpdateAction; sdo:position 11; sdo:description "Everybody may add to this folder; only you can read it."@en;
+  sdo:target [ a sdo:EntryPoint; sdo:httpMethod "PUT"; sdo:urlTemplate "{pod}billipod/notifications/.acl" ];
+  dcterms:conformsTo <#AuthorizationShape>.
+<#setup-creating-12> a sdo:UpdateAction; sdo:position 12; sdo:description "Only you."@en;
+  sdo:target [ a sdo:EntryPoint; sdo:httpMethod "PUT"; sdo:urlTemplate "{pod}billipod/profile/.acl" ];
+  dcterms:conformsTo <#AuthorizationShape>.
+
+<urn:ujg:billipod:keyprompt-t1> sdo:potentialAction <#keyprompt-t1-1>, <#keyprompt-t1-2>, <#keyprompt-t1-3>.
+<#keyprompt-t1-1> a sdo:ReadAction; sdo:position 1; sdo:description "The check value, to see that the key is right. The key you typed stays on this device."@en;
+  sdo:target [ a sdo:EntryPoint; sdo:httpMethod "GET"; sdo:urlTemplate "{pod}billipod/encryption/enc-keys.ttl" ];
+  dcterms:conformsTo <#EncryptionKeysShape>.
+<#keyprompt-t1-2> a sdo:UpdateAction; sdo:position 2; sdo:description "Only for a pod set up with an older version: encrypts the private key in the newer way."@en;
+  sdo:target [ a sdo:EntryPoint; sdo:httpMethod "PUT"; sdo:urlTemplate "{pod}billipod/encryption/enc-keys.ttl" ];
+  dcterms:conformsTo <#EncryptionKeysShape>.
+<#keyprompt-t1-3> a sdo:UpdateAction; sdo:position 3; sdo:description "Only then: the keys of all files, encrypted again."@en;
+  sdo:target [ a sdo:EntryPoint; sdo:httpMethod "PUT"; sdo:urlTemplate "{pod}billipod/encryption/ind-keys.ttl" ];
+  dcterms:conformsTo <#FileKeysShape>.
+
+<urn:ujg:billipod:keyprompt-t2> sdo:potentialAction <#keyprompt-t2-1>.
+<#keyprompt-t2-1> a sdo:ReadAction; sdo:position 1; sdo:description "The check value: the key you typed doesn’t match it."@en;
+  sdo:target [ a sdo:EntryPoint; sdo:httpMethod "GET"; sdo:urlTemplate "{pod}billipod/encryption/enc-keys.ttl" ];
+  dcterms:conformsTo <#EncryptionKeysShape>.
+
+<urn:ujg:billipod:account-t6> sdo:potentialAction <#account-t6-1>, <#account-t6-2>, <#account-t6-3>.
+<#account-t6-1> a sdo:ReadAction; sdo:position 1; sdo:description "The check value, to see that the current key is right."@en;
+  sdo:target [ a sdo:EntryPoint; sdo:httpMethod "GET"; sdo:urlTemplate "{pod}billipod/encryption/enc-keys.ttl" ];
+  dcterms:conformsTo <#EncryptionKeysShape>.
+<#account-t6-2> a sdo:UpdateAction; sdo:position 2; sdo:description "The private key, encrypted with the new security key."@en;
+  sdo:target [ a sdo:EntryPoint; sdo:httpMethod "PUT"; sdo:urlTemplate "{pod}billipod/encryption/enc-keys.ttl" ];
+  dcterms:conformsTo <#EncryptionKeysShape>.
+<#account-t6-3> a sdo:UpdateAction; sdo:position 3; sdo:description "The keys of all files, encrypted with the new security key. The files themselves don’t change."@en;
+  sdo:target [ a sdo:EntryPoint; sdo:httpMethod "PUT"; sdo:urlTemplate "{pod}billipod/encryption/ind-keys.ttl" ];
+  dcterms:conformsTo <#FileKeysShape>.
+
+<urn:ujg:billipod:account-t2> sdo:potentialAction <#account-t2-1>, <#account-t2-2>, <#account-t2-3>, <#account-t2-4>, <#account-t2-5>.
+<#account-t2-1> a sdo:UpdateAction; sdo:position 1; sdo:description "Only for “Private”, the first time: a key for the name and one for the picture."@en;
+  sdo:target [ a sdo:EntryPoint; sdo:httpMethod "PUT"; sdo:urlTemplate "{pod}billipod/encryption/ind-keys.ttl" ];
+  dcterms:conformsTo <#FileKeysShape>.
+<#account-t2-2> a sdo:UpdateAction; sdo:position 2; sdo:description "The new name. “Private” encrypts the file, “Public” leaves it as plain RDF. Your WebID profile stays as it is."@en;
+  sdo:target [ a sdo:EntryPoint; sdo:httpMethod "PUT"; sdo:urlTemplate "{pod}billipod/profile/display-name.ttl" ];
+  dcterms:conformsTo <#DisplayNameShape>.
+<#account-t2-3> a sdo:UpdateAction; sdo:position 3; sdo:description "The new picture, in the same way."@en;
+  sdo:target [ a sdo:EntryPoint; sdo:httpMethod "PUT"; sdo:urlTemplate "{pod}billipod/profile/avatar.ttl" ];
+  dcterms:conformsTo <#ProfilePictureShape>.
+<#account-t2-4> a sdo:DeleteAction; sdo:position 4; sdo:description "Only if you removed the picture."@en;
+  sdo:target [ a sdo:EntryPoint; sdo:httpMethod "DELETE"; sdo:urlTemplate "{pod}billipod/profile/avatar.ttl" ];
+  dcterms:conformsTo <#ProfilePictureShape>.
+<#account-t2-5> a sdo:UpdateAction; sdo:position 5; sdo:description "Only if you switched between “Private” and “Public”: “Public” lets everybody read the folder."@en;
+  sdo:target [ a sdo:EntryPoint; sdo:httpMethod "PUT"; sdo:urlTemplate "{pod}billipod/profile/.acl" ];
+  dcterms:conformsTo <#AuthorizationShape>.
+
+<urn:ujg:billipod:bills-empty> sdo:potentialAction <#bills-empty-1>.
+<#bills-empty-1> a sdo:ReadAction; sdo:position 1; sdo:description "Is there a file with bills? Not until you save the first one."@en;
+  sdo:target [ a sdo:EntryPoint; sdo:httpMethod "HEAD"; sdo:urlTemplate "{pod}billipod/data/bills.ttl" ];
+  dcterms:source <https://github.com/gjwgit/billipod/blob/c16508dfdb2f8c0eb4b86e3749d601eaaaf5560a/lib/services/pod_service.dart#L76>.
+
+<urn:ujg:billipod:bills-t4> sdo:potentialAction <#bills-t4-1>, <#bills-t4-2>, <#bills-t4-3>, <#bills-t4-4>, <#bills-t4-5>.
+<#bills-t4-1> a sdo:ReadAction; sdo:position 1; sdo:description "Are there bills in the pod already?"@en;
+  sdo:target [ a sdo:EntryPoint; sdo:httpMethod "HEAD"; sdo:urlTemplate "{pod}billipod/data/bills.ttl" ];
+  dcterms:source <https://github.com/gjwgit/billipod/blob/c16508dfdb2f8c0eb4b86e3749d601eaaaf5560a/lib/services/pod_service.dart#L76>.
+<#bills-t4-2> a sdo:UpdateAction; sdo:position 2; sdo:description "Only the first time: a key for the file with the bills."@en;
+  sdo:target [ a sdo:EntryPoint; sdo:httpMethod "PUT"; sdo:urlTemplate "{pod}billipod/encryption/ind-keys.ttl" ];
+  dcterms:conformsTo <#FileKeysShape>;
+  dcterms:source <https://github.com/gjwgit/billipod/blob/c16508dfdb2f8c0eb4b86e3749d601eaaaf5560a/lib/services/app_provider.dart#L238>.
+<#bills-t4-3> a sdo:UpdateAction; sdo:position 3; sdo:description "The bills of this browser, added to those in the pod. After that they are deleted from the browser."@en;
+  sdo:target [ a sdo:EntryPoint; sdo:httpMethod "PUT"; sdo:urlTemplate "{pod}billipod/data/bills.ttl" ];
+  dcterms:conformsTo <#BillsFileShape>;
+  dcterms:source <https://github.com/gjwgit/billipod/blob/c16508dfdb2f8c0eb4b86e3749d601eaaaf5560a/lib/services/app_provider.dart#L238>.
+<#bills-t4-4> a sdo:ReadAction; sdo:position 4; sdo:description "Does the file have its own permissions?"@en;
+  sdo:target [ a sdo:EntryPoint; sdo:httpMethod "HEAD"; sdo:urlTemplate "{pod}billipod/data/bills.ttl.acl" ];
+  dcterms:source <https://github.com/gjwgit/billipod/blob/c16508dfdb2f8c0eb4b86e3749d601eaaaf5560a/lib/services/app_provider.dart#L238>.
+<#bills-t4-5> a sdo:UpdateAction; sdo:position 5; sdo:description "Only the first time: nobody but you."@en;
+  sdo:target [ a sdo:EntryPoint; sdo:httpMethod "PUT"; sdo:urlTemplate "{pod}billipod/data/bills.ttl.acl" ];
+  dcterms:conformsTo <#AuthorizationShape>;
+  dcterms:source <https://github.com/gjwgit/billipod/blob/c16508dfdb2f8c0eb4b86e3749d601eaaaf5560a/lib/services/app_provider.dart#L238>.
+
+<urn:ujg:billipod:bills-t14> sdo:potentialAction <#bills-t14-1>, <#bills-t14-2>, <#bills-t14-3>.
+<#bills-t14-1> a sdo:ReadAction; sdo:position 1; sdo:description "Is the file there?"@en;
+  sdo:target [ a sdo:EntryPoint; sdo:httpMethod "HEAD"; sdo:urlTemplate "{pod}billipod/data/bills.ttl" ];
+  dcterms:source <https://github.com/gjwgit/billipod/blob/c16508dfdb2f8c0eb4b86e3749d601eaaaf5560a/lib/services/app_provider.dart#L262>.
+<#bills-t14-2> a sdo:ReadAction; sdo:position 2; sdo:description "All bills again. Nothing is different."@en;
+  sdo:target [ a sdo:EntryPoint; sdo:httpMethod "GET"; sdo:urlTemplate "{pod}billipod/data/bills.ttl" ];
+  dcterms:conformsTo <#BillsFileShape>;
+  dcterms:source <https://github.com/gjwgit/billipod/blob/c16508dfdb2f8c0eb4b86e3749d601eaaaf5560a/lib/services/app_provider.dart#L262>.
+<#bills-t14-3> a sdo:ReadAction; sdo:position 3; sdo:description "Has anybody shared their bills with you?"@en;
+  sdo:target [ a sdo:EntryPoint; sdo:httpMethod "GET"; sdo:urlTemplate "{pod}billipod/logs/permissions-log.ttl" ];
+  dcterms:conformsTo <#PermissionLineShape>;
+  dcterms:source <https://github.com/gjwgit/billipod/blob/c16508dfdb2f8c0eb4b86e3749d601eaaaf5560a/lib/services/shared_sources.dart#L68>.
+
+<urn:ujg:billipod:bills-t16> sdo:potentialAction <#bills-t16-1>, <#bills-t16-2>, <#bills-t16-3>.
+<#bills-t16-1> a sdo:ReadAction; sdo:position 1; sdo:description "Is the file there?"@en;
+  sdo:target [ a sdo:EntryPoint; sdo:httpMethod "HEAD"; sdo:urlTemplate "{pod}billipod/data/bills.ttl" ];
+  dcterms:source <https://github.com/gjwgit/billipod/blob/c16508dfdb2f8c0eb4b86e3749d601eaaaf5560a/lib/services/app_provider.dart#L262>.
+<#bills-t16-2> a sdo:ReadAction; sdo:position 2; sdo:description "All bills again. They replace the list on the screen."@en;
+  sdo:target [ a sdo:EntryPoint; sdo:httpMethod "GET"; sdo:urlTemplate "{pod}billipod/data/bills.ttl" ];
+  dcterms:conformsTo <#BillsFileShape>;
+  dcterms:source <https://github.com/gjwgit/billipod/blob/c16508dfdb2f8c0eb4b86e3749d601eaaaf5560a/lib/services/app_provider.dart#L262>.
+<#bills-t16-3> a sdo:ReadAction; sdo:position 3; sdo:description "Has anybody shared their bills with you?"@en;
+  sdo:target [ a sdo:EntryPoint; sdo:httpMethod "GET"; sdo:urlTemplate "{pod}billipod/logs/permissions-log.ttl" ];
+  dcterms:conformsTo <#PermissionLineShape>;
+  dcterms:source <https://github.com/gjwgit/billipod/blob/c16508dfdb2f8c0eb4b86e3749d601eaaaf5560a/lib/services/shared_sources.dart#L68>.
+
+<urn:ujg:billipod:bills-t18> sdo:potentialAction <#bills-t18-1>.
+<#bills-t18-1> a sdo:ReadAction; sdo:position 1; sdo:description "Refused by the pod, but the message says that nothing has changed."@en;
+  sdo:target [ a sdo:EntryPoint; sdo:httpMethod "GET"; sdo:urlTemplate "{pod}billipod/data/bills.ttl" ];
+  dcterms:conformsTo <#BillsFileShape>;
+  dcterms:source <https://github.com/gjwgit/billipod/blob/c16508dfdb2f8c0eb4b86e3749d601eaaaf5560a/lib/services/pod_service.dart#L76>.
+
+<urn:ujg:billipod:bills-unread> sdo:potentialAction <#bills-unread-1>.
+<#bills-unread-1> a sdo:ReadAction; sdo:position 1; sdo:description "Refused by the pod. The page looks as if there were no bills."@en;
+  sdo:target [ a sdo:EntryPoint; sdo:httpMethod "GET"; sdo:urlTemplate "{pod}billipod/data/bills.ttl" ];
+  dcterms:conformsTo <#BillsFileShape>;
+  dcterms:source <https://github.com/gjwgit/billipod/blob/c16508dfdb2f8c0eb4b86e3749d601eaaaf5560a/lib/services/pod_service.dart#L76>.
+
+<urn:ujg:billipod:edit-t1> sdo:potentialAction <#edit-t1-1>, <#edit-t1-2>, <#edit-t1-3>, <#edit-t1-4>, <#edit-t1-5>.
+<#edit-t1-1> a sdo:ReadAction; sdo:position 1; sdo:description "Is the file there? What is in it isn’t compared."@en;
+  sdo:target [ a sdo:EntryPoint; sdo:httpMethod "HEAD"; sdo:urlTemplate "{pod}billipod/data/bills.ttl" ];
+  dcterms:source <https://github.com/gjwgit/billipod/blob/c16508dfdb2f8c0eb4b86e3749d601eaaaf5560a/lib/screens/all_screen.dart#L217>.
+<#edit-t1-2> a sdo:UpdateAction; sdo:position 2; sdo:description "Only for the very first bill: a key for the file."@en;
+  sdo:target [ a sdo:EntryPoint; sdo:httpMethod "PUT"; sdo:urlTemplate "{pod}billipod/encryption/ind-keys.ttl" ];
+  dcterms:conformsTo <#FileKeysShape>;
+  dcterms:source <https://github.com/gjwgit/billipod/blob/c16508dfdb2f8c0eb4b86e3749d601eaaaf5560a/lib/screens/all_screen.dart#L217>.
+<#edit-t1-3> a sdo:UpdateAction; sdo:position 3; sdo:description "All bills again, with the new one. A bill saved in another window since the last refresh is lost."@en;
+  sdo:target [ a sdo:EntryPoint; sdo:httpMethod "PUT"; sdo:urlTemplate "{pod}billipod/data/bills.ttl" ];
+  dcterms:conformsTo <#BillsFileShape>;
+  dcterms:source <https://github.com/gjwgit/billipod/blob/c16508dfdb2f8c0eb4b86e3749d601eaaaf5560a/lib/screens/all_screen.dart#L217>.
+<#edit-t1-4> a sdo:ReadAction; sdo:position 4; sdo:description "Does the file have its own permissions?"@en;
+  sdo:target [ a sdo:EntryPoint; sdo:httpMethod "HEAD"; sdo:urlTemplate "{pod}billipod/data/bills.ttl.acl" ];
+  dcterms:source <https://github.com/gjwgit/billipod/blob/c16508dfdb2f8c0eb4b86e3749d601eaaaf5560a/lib/screens/all_screen.dart#L217>.
+<#edit-t1-5> a sdo:UpdateAction; sdo:position 5; sdo:description "Only for the very first bill: nobody but you."@en;
+  sdo:target [ a sdo:EntryPoint; sdo:httpMethod "PUT"; sdo:urlTemplate "{pod}billipod/data/bills.ttl.acl" ];
+  dcterms:conformsTo <#AuthorizationShape>;
+  dcterms:source <https://github.com/gjwgit/billipod/blob/c16508dfdb2f8c0eb4b86e3749d601eaaaf5560a/lib/screens/all_screen.dart#L217>.
+
+<urn:ujg:billipod:edit-t6> sdo:potentialAction <#edit-t6-1>, <#edit-t6-2>, <#edit-t6-3>.
+<#edit-t6-1> a sdo:ReadAction; sdo:position 1; sdo:description "Is the file there? What is in it isn’t compared."@en;
+  sdo:target [ a sdo:EntryPoint; sdo:httpMethod "HEAD"; sdo:urlTemplate "{pod}billipod/data/bills.ttl" ];
+  dcterms:source <https://github.com/gjwgit/billipod/blob/c16508dfdb2f8c0eb4b86e3749d601eaaaf5560a/lib/screens/bill_screen_mixin.dart#L167>.
+<#edit-t6-2> a sdo:UpdateAction; sdo:position 2; sdo:description "All bills again, with the changed one."@en;
+  sdo:target [ a sdo:EntryPoint; sdo:httpMethod "PUT"; sdo:urlTemplate "{pod}billipod/data/bills.ttl" ];
+  dcterms:conformsTo <#BillsFileShape>;
+  dcterms:source <https://github.com/gjwgit/billipod/blob/c16508dfdb2f8c0eb4b86e3749d601eaaaf5560a/lib/screens/bill_screen_mixin.dart#L167>.
+<#edit-t6-3> a sdo:ReadAction; sdo:position 3; sdo:description "Does the file have its own permissions?"@en;
+  sdo:target [ a sdo:EntryPoint; sdo:httpMethod "HEAD"; sdo:urlTemplate "{pod}billipod/data/bills.ttl.acl" ];
+  dcterms:source <https://github.com/gjwgit/billipod/blob/c16508dfdb2f8c0eb4b86e3749d601eaaaf5560a/lib/screens/bill_screen_mixin.dart#L167>.
+
+<urn:ujg:billipod:edit-t12> sdo:potentialAction <#edit-t12-1>, <#edit-t12-2>, <#edit-t12-3>.
+<#edit-t12-1> a sdo:ReadAction; sdo:position 1; sdo:description "Is the file there? What is in it isn’t compared."@en;
+  sdo:target [ a sdo:EntryPoint; sdo:httpMethod "HEAD"; sdo:urlTemplate "{pod}billipod/data/bills.ttl" ];
+  dcterms:source <https://github.com/gjwgit/billipod/blob/c16508dfdb2f8c0eb4b86e3749d601eaaaf5560a/lib/screens/bill_screen_mixin.dart#L167>.
+<#edit-t12-2> a sdo:UpdateAction; sdo:position 2; sdo:description "All bills again, with the new or changed one."@en;
+  sdo:target [ a sdo:EntryPoint; sdo:httpMethod "PUT"; sdo:urlTemplate "{pod}billipod/data/bills.ttl" ];
+  dcterms:conformsTo <#BillsFileShape>;
+  dcterms:source <https://github.com/gjwgit/billipod/blob/c16508dfdb2f8c0eb4b86e3749d601eaaaf5560a/lib/screens/bill_screen_mixin.dart#L167>.
+<#edit-t12-3> a sdo:ReadAction; sdo:position 3; sdo:description "Does the file have its own permissions?"@en;
+  sdo:target [ a sdo:EntryPoint; sdo:httpMethod "HEAD"; sdo:urlTemplate "{pod}billipod/data/bills.ttl.acl" ];
+  dcterms:source <https://github.com/gjwgit/billipod/blob/c16508dfdb2f8c0eb4b86e3749d601eaaaf5560a/lib/screens/bill_screen_mixin.dart#L167>.
+
+<urn:ujg:billipod:edit-t4> sdo:potentialAction <#edit-t4-1>.
+<#edit-t4-1> a sdo:UpdateAction; sdo:position 1; sdo:description "Refused by the pod. The bill stays in the list on the screen, although it isn’t in the pod."@en;
+  sdo:target [ a sdo:EntryPoint; sdo:httpMethod "PUT"; sdo:urlTemplate "{pod}billipod/data/bills.ttl" ];
+  dcterms:conformsTo <#BillsFileShape>;
+  dcterms:source <https://github.com/gjwgit/billipod/blob/c16508dfdb2f8c0eb4b86e3749d601eaaaf5560a/lib/screens/all_screen.dart#L217>.
+
+<urn:ujg:billipod:edit-t9> sdo:potentialAction <#edit-t9-1>.
+<#edit-t9-1> a sdo:UpdateAction; sdo:position 1; sdo:description "Refused by the pod. The bill stays in the list on the screen, although it isn’t in the pod."@en;
+  sdo:target [ a sdo:EntryPoint; sdo:httpMethod "PUT"; sdo:urlTemplate "{pod}billipod/data/bills.ttl" ];
+  dcterms:conformsTo <#BillsFileShape>;
+  dcterms:source <https://github.com/gjwgit/billipod/blob/c16508dfdb2f8c0eb4b86e3749d601eaaaf5560a/lib/screens/bill_screen_mixin.dart#L167>.
+
+<urn:ujg:billipod:actions-t1> sdo:potentialAction <#actions-t1-1>, <#actions-t1-2>, <#actions-t1-3>.
+<#actions-t1-1> a sdo:ReadAction; sdo:position 1; sdo:description "Is the file there? What is in it isn’t compared."@en;
+  sdo:target [ a sdo:EntryPoint; sdo:httpMethod "HEAD"; sdo:urlTemplate "{pod}billipod/data/bills.ttl" ];
+  dcterms:source <https://github.com/gjwgit/billipod/blob/c16508dfdb2f8c0eb4b86e3749d601eaaaf5560a/lib/screens/expected_screen.dart#L229>.
+<#actions-t1-2> a sdo:UpdateAction; sdo:position 2; sdo:description "All bills again. This one is now “Scheduled”."@en;
+  sdo:target [ a sdo:EntryPoint; sdo:httpMethod "PUT"; sdo:urlTemplate "{pod}billipod/data/bills.ttl" ];
+  dcterms:conformsTo <#BillsFileShape>;
+  dcterms:source <https://github.com/gjwgit/billipod/blob/c16508dfdb2f8c0eb4b86e3749d601eaaaf5560a/lib/screens/expected_screen.dart#L229>.
+<#actions-t1-3> a sdo:ReadAction; sdo:position 3; sdo:description "Does the file have its own permissions?"@en;
+  sdo:target [ a sdo:EntryPoint; sdo:httpMethod "HEAD"; sdo:urlTemplate "{pod}billipod/data/bills.ttl.acl" ];
+  dcterms:source <https://github.com/gjwgit/billipod/blob/c16508dfdb2f8c0eb4b86e3749d601eaaaf5560a/lib/screens/expected_screen.dart#L229>.
+
+<urn:ujg:billipod:actions-t2> sdo:potentialAction <#actions-t2-1>, <#actions-t2-2>, <#actions-t2-3>.
+<#actions-t2-1> a sdo:ReadAction; sdo:position 1; sdo:description "Is the file there? What is in it isn’t compared."@en;
+  sdo:target [ a sdo:EntryPoint; sdo:httpMethod "HEAD"; sdo:urlTemplate "{pod}billipod/data/bills.ttl" ];
+  dcterms:source <https://github.com/gjwgit/billipod/blob/c16508dfdb2f8c0eb4b86e3749d601eaaaf5560a/lib/screens/scheduled_screen.dart#L250>.
+<#actions-t2-2> a sdo:UpdateAction; sdo:position 2; sdo:description "All bills again. This one is “Expected” again."@en;
+  sdo:target [ a sdo:EntryPoint; sdo:httpMethod "PUT"; sdo:urlTemplate "{pod}billipod/data/bills.ttl" ];
+  dcterms:conformsTo <#BillsFileShape>;
+  dcterms:source <https://github.com/gjwgit/billipod/blob/c16508dfdb2f8c0eb4b86e3749d601eaaaf5560a/lib/screens/scheduled_screen.dart#L250>.
+<#actions-t2-3> a sdo:ReadAction; sdo:position 3; sdo:description "Does the file have its own permissions?"@en;
+  sdo:target [ a sdo:EntryPoint; sdo:httpMethod "HEAD"; sdo:urlTemplate "{pod}billipod/data/bills.ttl.acl" ];
+  dcterms:source <https://github.com/gjwgit/billipod/blob/c16508dfdb2f8c0eb4b86e3749d601eaaaf5560a/lib/screens/scheduled_screen.dart#L250>.
+
+<urn:ujg:billipod:actions-t5> sdo:potentialAction <#actions-t5-1>, <#actions-t5-2>, <#actions-t5-3>.
+<#actions-t5-1> a sdo:ReadAction; sdo:position 1; sdo:description "Is the file there? What is in it isn’t compared."@en;
+  sdo:target [ a sdo:EntryPoint; sdo:httpMethod "HEAD"; sdo:urlTemplate "{pod}billipod/data/bills.ttl" ];
+  dcterms:source <https://github.com/gjwgit/billipod/blob/c16508dfdb2f8c0eb4b86e3749d601eaaaf5560a/lib/screens/bill_screen_mixin.dart#L204>.
+<#actions-t5-2> a sdo:UpdateAction; sdo:position 2; sdo:description "All bills again. This one is paid, with today’s date. It is saved before the question about the next bill."@en;
+  sdo:target [ a sdo:EntryPoint; sdo:httpMethod "PUT"; sdo:urlTemplate "{pod}billipod/data/bills.ttl" ];
+  dcterms:conformsTo <#BillsFileShape>;
+  dcterms:source <https://github.com/gjwgit/billipod/blob/c16508dfdb2f8c0eb4b86e3749d601eaaaf5560a/lib/screens/bill_screen_mixin.dart#L204>.
+<#actions-t5-3> a sdo:ReadAction; sdo:position 3; sdo:description "Does the file have its own permissions?"@en;
+  sdo:target [ a sdo:EntryPoint; sdo:httpMethod "HEAD"; sdo:urlTemplate "{pod}billipod/data/bills.ttl.acl" ];
+  dcterms:source <https://github.com/gjwgit/billipod/blob/c16508dfdb2f8c0eb4b86e3749d601eaaaf5560a/lib/screens/bill_screen_mixin.dart#L204>.
+
+<urn:ujg:billipod:actions-t6> sdo:potentialAction <#actions-t6-1>, <#actions-t6-2>, <#actions-t6-3>.
+<#actions-t6-1> a sdo:ReadAction; sdo:position 1; sdo:description "Is the file there? What is in it isn’t compared."@en;
+  sdo:target [ a sdo:EntryPoint; sdo:httpMethod "HEAD"; sdo:urlTemplate "{pod}billipod/data/bills.ttl" ];
+  dcterms:source <https://github.com/gjwgit/billipod/blob/c16508dfdb2f8c0eb4b86e3749d601eaaaf5560a/lib/screens/bill_screen_mixin.dart#L204>.
+<#actions-t6-2> a sdo:UpdateAction; sdo:position 2; sdo:description "All bills again. This one is paid, with today’s date."@en;
+  sdo:target [ a sdo:EntryPoint; sdo:httpMethod "PUT"; sdo:urlTemplate "{pod}billipod/data/bills.ttl" ];
+  dcterms:conformsTo <#BillsFileShape>;
+  dcterms:source <https://github.com/gjwgit/billipod/blob/c16508dfdb2f8c0eb4b86e3749d601eaaaf5560a/lib/screens/bill_screen_mixin.dart#L204>.
+<#actions-t6-3> a sdo:ReadAction; sdo:position 3; sdo:description "Does the file have its own permissions?"@en;
+  sdo:target [ a sdo:EntryPoint; sdo:httpMethod "HEAD"; sdo:urlTemplate "{pod}billipod/data/bills.ttl.acl" ];
+  dcterms:source <https://github.com/gjwgit/billipod/blob/c16508dfdb2f8c0eb4b86e3749d601eaaaf5560a/lib/screens/bill_screen_mixin.dart#L204>.
+
+<urn:ujg:billipod:actions-t7> sdo:potentialAction <#actions-t7-1>, <#actions-t7-2>, <#actions-t7-3>.
+<#actions-t7-1> a sdo:ReadAction; sdo:position 1; sdo:description "Is the file there? What is in it isn’t compared."@en;
+  sdo:target [ a sdo:EntryPoint; sdo:httpMethod "HEAD"; sdo:urlTemplate "{pod}billipod/data/bills.ttl" ];
+  dcterms:source <https://github.com/gjwgit/billipod/blob/c16508dfdb2f8c0eb4b86e3749d601eaaaf5560a/lib/screens/bill_screen_mixin.dart#L338>.
+<#actions-t7-2> a sdo:UpdateAction; sdo:position 2; sdo:description "All bills again, with the next one."@en;
+  sdo:target [ a sdo:EntryPoint; sdo:httpMethod "PUT"; sdo:urlTemplate "{pod}billipod/data/bills.ttl" ];
+  dcterms:conformsTo <#BillsFileShape>;
+  dcterms:source <https://github.com/gjwgit/billipod/blob/c16508dfdb2f8c0eb4b86e3749d601eaaaf5560a/lib/screens/bill_screen_mixin.dart#L338>.
+<#actions-t7-3> a sdo:ReadAction; sdo:position 3; sdo:description "Does the file have its own permissions?"@en;
+  sdo:target [ a sdo:EntryPoint; sdo:httpMethod "HEAD"; sdo:urlTemplate "{pod}billipod/data/bills.ttl.acl" ];
+  dcterms:source <https://github.com/gjwgit/billipod/blob/c16508dfdb2f8c0eb4b86e3749d601eaaaf5560a/lib/screens/bill_screen_mixin.dart#L338>.
+
+<urn:ujg:billipod:actions-t9> sdo:potentialAction <#actions-t9-1>, <#actions-t9-2>, <#actions-t9-3>.
+<#actions-t9-1> a sdo:ReadAction; sdo:position 1; sdo:description "Is the file there? What is in it isn’t compared."@en;
+  sdo:target [ a sdo:EntryPoint; sdo:httpMethod "HEAD"; sdo:urlTemplate "{pod}billipod/data/bills.ttl" ];
+  dcterms:source <https://github.com/gjwgit/billipod/blob/c16508dfdb2f8c0eb4b86e3749d601eaaaf5560a/lib/screens/expected_screen.dart#L211>.
+<#actions-t9-2> a sdo:UpdateAction; sdo:position 2; sdo:description "All bills again, just for the star."@en;
+  sdo:target [ a sdo:EntryPoint; sdo:httpMethod "PUT"; sdo:urlTemplate "{pod}billipod/data/bills.ttl" ];
+  dcterms:conformsTo <#BillsFileShape>;
+  dcterms:source <https://github.com/gjwgit/billipod/blob/c16508dfdb2f8c0eb4b86e3749d601eaaaf5560a/lib/screens/expected_screen.dart#L211>.
+<#actions-t9-3> a sdo:ReadAction; sdo:position 3; sdo:description "Does the file have its own permissions?"@en;
+  sdo:target [ a sdo:EntryPoint; sdo:httpMethod "HEAD"; sdo:urlTemplate "{pod}billipod/data/bills.ttl.acl" ];
+  dcterms:source <https://github.com/gjwgit/billipod/blob/c16508dfdb2f8c0eb4b86e3749d601eaaaf5560a/lib/screens/expected_screen.dart#L211>.
+
+<urn:ujg:billipod:actions-t11> sdo:potentialAction <#actions-t11-1>, <#actions-t11-2>, <#actions-t11-3>.
+<#actions-t11-1> a sdo:ReadAction; sdo:position 1; sdo:description "Is the file there? What is in it isn’t compared."@en;
+  sdo:target [ a sdo:EntryPoint; sdo:httpMethod "HEAD"; sdo:urlTemplate "{pod}billipod/data/bills.ttl" ];
+  dcterms:source <https://github.com/gjwgit/billipod/blob/c16508dfdb2f8c0eb4b86e3749d601eaaaf5560a/lib/screens/bill_screen_mixin.dart#L338>.
+<#actions-t11-2> a sdo:UpdateAction; sdo:position 2; sdo:description "All bills again, with the copies."@en;
+  sdo:target [ a sdo:EntryPoint; sdo:httpMethod "PUT"; sdo:urlTemplate "{pod}billipod/data/bills.ttl" ];
+  dcterms:conformsTo <#BillsFileShape>;
+  dcterms:source <https://github.com/gjwgit/billipod/blob/c16508dfdb2f8c0eb4b86e3749d601eaaaf5560a/lib/screens/bill_screen_mixin.dart#L338>.
+<#actions-t11-3> a sdo:ReadAction; sdo:position 3; sdo:description "Does the file have its own permissions?"@en;
+  sdo:target [ a sdo:EntryPoint; sdo:httpMethod "HEAD"; sdo:urlTemplate "{pod}billipod/data/bills.ttl.acl" ];
+  dcterms:source <https://github.com/gjwgit/billipod/blob/c16508dfdb2f8c0eb4b86e3749d601eaaaf5560a/lib/screens/bill_screen_mixin.dart#L338>.
+
+<urn:ujg:billipod:actions-t14> sdo:potentialAction <#actions-t14-1>, <#actions-t14-2>, <#actions-t14-3>.
+<#actions-t14-1> a sdo:ReadAction; sdo:position 1; sdo:description "Is the file there? What is in it isn’t compared."@en;
+  sdo:target [ a sdo:EntryPoint; sdo:httpMethod "HEAD"; sdo:urlTemplate "{pod}billipod/data/bills.ttl" ];
+  dcterms:source <https://github.com/gjwgit/billipod/blob/c16508dfdb2f8c0eb4b86e3749d601eaaaf5560a/lib/screens/bill_screen_mixin.dart#L282>.
+<#actions-t14-2> a sdo:UpdateAction; sdo:position 2; sdo:description "All bills again, without this one."@en;
+  sdo:target [ a sdo:EntryPoint; sdo:httpMethod "PUT"; sdo:urlTemplate "{pod}billipod/data/bills.ttl" ];
+  dcterms:conformsTo <#BillsFileShape>;
+  dcterms:source <https://github.com/gjwgit/billipod/blob/c16508dfdb2f8c0eb4b86e3749d601eaaaf5560a/lib/screens/bill_screen_mixin.dart#L282>.
+<#actions-t14-3> a sdo:ReadAction; sdo:position 3; sdo:description "Does the file have its own permissions?"@en;
+  sdo:target [ a sdo:EntryPoint; sdo:httpMethod "HEAD"; sdo:urlTemplate "{pod}billipod/data/bills.ttl.acl" ];
+  dcterms:source <https://github.com/gjwgit/billipod/blob/c16508dfdb2f8c0eb4b86e3749d601eaaaf5560a/lib/screens/bill_screen_mixin.dart#L282>.
+
+<urn:ujg:billipod:files-t7> sdo:potentialAction <#files-t7-1>, <#files-t7-2>, <#files-t7-3>.
+<#files-t7-1> a sdo:ReadAction; sdo:position 1; sdo:description "Is the file there? What is in it isn’t compared."@en;
+  sdo:target [ a sdo:EntryPoint; sdo:httpMethod "HEAD"; sdo:urlTemplate "{pod}billipod/data/bills.ttl" ];
+  dcterms:source <https://github.com/gjwgit/billipod/blob/c16508dfdb2f8c0eb4b86e3749d601eaaaf5560a/lib/screens/import_screen.dart#L280>.
+<#files-t7-2> a sdo:UpdateAction; sdo:position 2; sdo:description "All bills again, with those from the file that weren’t there yet."@en;
+  sdo:target [ a sdo:EntryPoint; sdo:httpMethod "PUT"; sdo:urlTemplate "{pod}billipod/data/bills.ttl" ];
+  dcterms:conformsTo <#BillsFileShape>;
+  dcterms:source <https://github.com/gjwgit/billipod/blob/c16508dfdb2f8c0eb4b86e3749d601eaaaf5560a/lib/screens/import_screen.dart#L280>.
+<#files-t7-3> a sdo:ReadAction; sdo:position 3; sdo:description "Does the file have its own permissions?"@en;
+  sdo:target [ a sdo:EntryPoint; sdo:httpMethod "HEAD"; sdo:urlTemplate "{pod}billipod/data/bills.ttl.acl" ];
+  dcterms:source <https://github.com/gjwgit/billipod/blob/c16508dfdb2f8c0eb4b86e3749d601eaaaf5560a/lib/screens/import_screen.dart#L280>.
+
+<urn:ujg:billipod:sharing-received> sdo:potentialAction <#sharing-received-1>.
+<#sharing-received-1> a sdo:ReadAction; sdo:position 1; sdo:description "Your own log. Other people’s apps add a line here when they share with you."@en;
+  sdo:target [ a sdo:EntryPoint; sdo:httpMethod "GET"; sdo:urlTemplate "{pod}billipod/logs/permissions-log.ttl" ];
+  dcterms:conformsTo <#PermissionLineShape>;
+  dcterms:source <https://github.com/gjwgit/billipod/blob/c16508dfdb2f8c0eb4b86e3749d601eaaaf5560a/lib/screens/share_screen.dart#L102>.
+
+<urn:ujg:billipod:sharing-t6> sdo:potentialAction <#sharing-t6-1>.
+<#sharing-t6-1> a sdo:ReadAction; sdo:position 1; sdo:description "The same once more."@en;
+  sdo:target [ a sdo:EntryPoint; sdo:httpMethod "GET"; sdo:urlTemplate "{pod}billipod/logs/permissions-log.ttl" ];
+  dcterms:conformsTo <#PermissionLineShape>;
+  dcterms:source <https://github.com/gjwgit/billipod/blob/c16508dfdb2f8c0eb4b86e3749d601eaaaf5560a/lib/screens/share_screen.dart#L102>.
+
+<urn:ujg:billipod:sharing-theirs> sdo:potentialAction <#sharing-theirs-1>, <#sharing-theirs-2>.
+<#sharing-theirs-1> a sdo:ReadAction; sdo:position 1; sdo:description "Their bills, read from their pod."@en;
+  sdo:target [ a sdo:EntryPoint; sdo:httpMethod "GET"; sdo:urlTemplate "{ownerPod}billipod/data/bills.ttl" ];
+  dcterms:conformsTo <#BillsFileShape>;
+  dcterms:source <https://github.com/gjwgit/billipod/blob/c16508dfdb2f8c0eb4b86e3749d601eaaaf5560a/lib/screens/shared_bills_view_screen.dart#L70>.
+<#sharing-theirs-2> a sdo:ReadAction; sdo:position 2; sdo:description "The key that opens them. Their app left it in your pod, encrypted for you."@en;
+  sdo:target [ a sdo:EntryPoint; sdo:httpMethod "GET"; sdo:urlTemplate "{pod}billipod/shared/shared-keys.ttl" ];
+  dcterms:conformsTo <#SharedKeysShape>;
+  dcterms:source <https://github.com/gjwgit/billipod/blob/c16508dfdb2f8c0eb4b86e3749d601eaaaf5560a/lib/screens/shared_bills_view_screen.dart#L70>.
+
+<urn:ujg:billipod:sharing-t8> sdo:potentialAction <#sharing-t8-1>, <#sharing-t8-2>.
+<#sharing-t8-1> a sdo:ReadAction; sdo:position 1; sdo:description "Is the file still there, and is it encrypted?"@en;
+  sdo:target [ a sdo:EntryPoint; sdo:httpMethod "GET"; sdo:urlTemplate "{ownerPod}billipod/data/bills.ttl" ];
+  dcterms:conformsTo <#BillsFileShape>;
+  dcterms:source <https://github.com/gjwgit/billipod/blob/c16508dfdb2f8c0eb4b86e3749d601eaaaf5560a/lib/screens/shared_bills_view_screen.dart#L90>.
+<#sharing-t8-2> a sdo:UpdateAction; sdo:position 2; sdo:description "All their bills again, with your change. Replaces the whole file in their pod."@en;
+  sdo:target [ a sdo:EntryPoint; sdo:httpMethod "PUT"; sdo:urlTemplate "{ownerPod}billipod/data/bills.ttl" ];
+  dcterms:conformsTo <#BillsFileShape>;
+  dcterms:source <https://github.com/gjwgit/billipod/blob/c16508dfdb2f8c0eb4b86e3749d601eaaaf5560a/lib/screens/shared_bills_view_screen.dart#L90>.
+
+<urn:ujg:billipod:sharing-t10> sdo:potentialAction <#sharing-t10-1>, <#sharing-t10-2>.
+<#sharing-t10-1> a sdo:ReadAction; sdo:position 1; sdo:description "Is the file still there, and is it encrypted?"@en;
+  sdo:target [ a sdo:EntryPoint; sdo:httpMethod "GET"; sdo:urlTemplate "{ownerPod}billipod/data/bills.ttl" ];
+  dcterms:conformsTo <#BillsFileShape>;
+  dcterms:source <https://github.com/gjwgit/billipod/blob/c16508dfdb2f8c0eb4b86e3749d601eaaaf5560a/lib/screens/shared_bills_view_screen.dart#L90>.
+<#sharing-t10-2> a sdo:UpdateAction; sdo:position 2; sdo:description "All their bills again, without this one."@en;
+  sdo:target [ a sdo:EntryPoint; sdo:httpMethod "PUT"; sdo:urlTemplate "{ownerPod}billipod/data/bills.ttl" ];
+  dcterms:conformsTo <#BillsFileShape>;
+  dcterms:source <https://github.com/gjwgit/billipod/blob/c16508dfdb2f8c0eb4b86e3749d601eaaaf5560a/lib/screens/shared_bills_view_screen.dart#L90>.
+
+<urn:ujg:billipod:sharing-t12> sdo:potentialAction <#sharing-t12-1>.
+<#sharing-t12-1> a sdo:UpdateAction; sdo:position 1; sdo:description "Refused by their pod, for example because you may only read."@en;
+  sdo:target [ a sdo:EntryPoint; sdo:httpMethod "PUT"; sdo:urlTemplate "{ownerPod}billipod/data/bills.ttl" ];
+  dcterms:conformsTo <#BillsFileShape>;
+  dcterms:source <https://github.com/gjwgit/billipod/blob/c16508dfdb2f8c0eb4b86e3749d601eaaaf5560a/lib/screens/shared_bills_view_screen.dart#L90>.
+
+<urn:ujg:billipod:share-page> sdo:potentialAction <#share-page-1>, <#share-page-2>, <#share-page-3>.
+<#share-page-1> a sdo:ReadAction; sdo:position 1; sdo:description "Is there a file to share?"@en;
+  sdo:target [ a sdo:EntryPoint; sdo:httpMethod "GET"; sdo:urlTemplate "{pod}billipod/data/bills.ttl" ];
+  dcterms:source <https://github.com/gjwgit/billipod/blob/c16508dfdb2f8c0eb4b86e3749d601eaaaf5560a/lib/screens/share_screen.dart#L73>.
+<#share-page-2> a sdo:ReadAction; sdo:position 2; sdo:description "Who may use it now."@en;
+  sdo:target [ a sdo:EntryPoint; sdo:httpMethod "GET"; sdo:urlTemplate "{pod}billipod/data/bills.ttl.acl" ];
+  dcterms:conformsTo <#AuthorizationShape>;
+  dcterms:source <https://github.com/gjwgit/billipod/blob/c16508dfdb2f8c0eb4b86e3749d601eaaaf5560a/lib/screens/share_screen.dart#L73>.
+<#share-page-3> a sdo:ReadAction; sdo:position 3; sdo:description "What was given and taken back before."@en;
+  sdo:target [ a sdo:EntryPoint; sdo:httpMethod "GET"; sdo:urlTemplate "{pod}billipod/logs/permissions-log.ttl" ];
+  dcterms:conformsTo <#PermissionLineShape>;
+  dcterms:source <https://github.com/gjwgit/billipod/blob/c16508dfdb2f8c0eb4b86e3749d601eaaaf5560a/lib/screens/share_screen.dart#L73>.
+
+<urn:ujg:billipod:share-dialog> sdo:potentialAction <#share-dialog-1>, <#share-dialog-2>, <#share-dialog-3>.
+<#share-dialog-1> a sdo:ReadAction; sdo:position 1; sdo:description "Groups you used before, to choose from. JSON. Not there until the first group."@en;
+  sdo:target [ a sdo:EntryPoint; sdo:httpMethod "HEAD"; sdo:urlTemplate "{pod}billipod/data/shared_groups.json" ];
+  dcterms:source <https://github.com/gjwgit/billipod/blob/c16508dfdb2f8c0eb4b86e3749d601eaaaf5560a/lib/screens/share_screen.dart#L73>.
+<#share-dialog-2> a sdo:ReadAction; sdo:position 2; sdo:description "Which files there are."@en;
+  sdo:target [ a sdo:EntryPoint; sdo:httpMethod "GET"; sdo:urlTemplate "{pod}billipod/data/" ];
+  dcterms:source <https://github.com/gjwgit/billipod/blob/c16508dfdb2f8c0eb4b86e3749d601eaaaf5560a/lib/screens/share_screen.dart#L73>.
+<#share-dialog-3> a sdo:ReadAction; sdo:position 3; sdo:description "The permissions of these files, to suggest people you shared with before."@en;
+  sdo:target [ a sdo:EntryPoint; sdo:httpMethod "GET"; sdo:urlTemplate "{pod}billipod/data/bills.ttl.acl" ];
+  dcterms:conformsTo <#AuthorizationShape>;
+  dcterms:source <https://github.com/gjwgit/billipod/blob/c16508dfdb2f8c0eb4b86e3749d601eaaaf5560a/lib/screens/share_screen.dart#L73>.
+
+<urn:ujg:billipod:share-t5> sdo:potentialAction <#share-t5-1>.
+<#share-t5-1> a sdo:ReadAction; sdo:position 1; sdo:description "In the recipient’s pod: not there, because they never set up BilliPod. Nothing is shared."@en;
+  sdo:target [ a sdo:EntryPoint; sdo:httpMethod "GET"; sdo:urlTemplate "{personPod}billipod/shared/" ];
+  dcterms:source <https://github.com/gjwgit/billipod/blob/c16508dfdb2f8c0eb4b86e3749d601eaaaf5560a/lib/screens/share_screen.dart#L73>.
+
+<urn:ujg:billipod:share-t7> sdo:potentialAction <#share-t7-1>, <#share-t7-2>, <#share-t7-3>, <#share-t7-4>, <#share-t7-5>, <#share-t7-6>, <#share-t7-7>, <#share-t7-8>, <#share-t7-9>, <#share-t7-10>, <#share-t7-11>, <#share-t7-12>, <#share-t7-13>, <#share-t7-14>, <#share-t7-15>.
+<#share-t7-1> a sdo:ReadAction; sdo:position 1; sdo:description "In the recipient’s pod: have they set up BilliPod too?"@en;
+  sdo:target [ a sdo:EntryPoint; sdo:httpMethod "GET"; sdo:urlTemplate "{personPod}billipod/shared/" ];
+  dcterms:source <https://github.com/gjwgit/billipod/blob/c16508dfdb2f8c0eb4b86e3749d601eaaaf5560a/lib/screens/share_screen.dart#L73>.
+<#share-t7-2> a sdo:ReadAction; sdo:position 2; sdo:description "The current permissions, to add to them."@en;
+  sdo:target [ a sdo:EntryPoint; sdo:httpMethod "GET"; sdo:urlTemplate "{pod}billipod/data/bills.ttl.acl" ];
+  dcterms:conformsTo <#AuthorizationShape>;
+  dcterms:source <https://github.com/gjwgit/billipod/blob/c16508dfdb2f8c0eb4b86e3749d601eaaaf5560a/lib/screens/share_screen.dart#L73>.
+<#share-t7-3> a sdo:UpdateAction; sdo:position 3; sdo:description "Only for a group: a file with its members."@en;
+  sdo:target [ a sdo:EntryPoint; sdo:httpMethod "PUT"; sdo:urlTemplate "{pod}billipod/data/{group}.ttl" ];
+  dcterms:conformsTo <#GroupShape>;
+  dcterms:source <https://github.com/gjwgit/billipod/blob/c16508dfdb2f8c0eb4b86e3749d601eaaaf5560a/lib/screens/share_screen.dart#L73>.
+<#share-t7-4> a sdo:UpdateAction; sdo:position 4; sdo:description "The permissions with the new recipient."@en;
+  sdo:target [ a sdo:EntryPoint; sdo:httpMethod "PUT"; sdo:urlTemplate "{pod}billipod/data/bills.ttl.acl" ];
+  dcterms:conformsTo <#AuthorizationShape>;
+  dcterms:source <https://github.com/gjwgit/billipod/blob/c16508dfdb2f8c0eb4b86e3749d601eaaaf5560a/lib/screens/share_screen.dart#L73>.
+<#share-t7-5> a sdo:ReadAction; sdo:position 5; sdo:description "The recipient’s public key, to encrypt the file’s key for them."@en;
+  sdo:target [ a sdo:EntryPoint; sdo:httpMethod "GET"; sdo:urlTemplate "{personPod}billipod/sharing/public-key.ttl" ];
+  dcterms:conformsTo <#PublicKeyShape>;
+  dcterms:source <https://github.com/gjwgit/billipod/blob/c16508dfdb2f8c0eb4b86e3749d601eaaaf5560a/lib/screens/share_screen.dart#L73>.
+<#share-t7-6> a sdo:UpdateAction; sdo:position 6; sdo:description "In the recipient’s pod, the first time somebody shares with them: the file’s key and address, encrypted for them."@en;
+  sdo:target [ a sdo:EntryPoint; sdo:httpMethod "PUT"; sdo:urlTemplate "{personPod}billipod/shared/shared-keys.ttl" ];
+  dcterms:conformsTo <#SharedKeysShape>;
+  dcterms:source <https://github.com/gjwgit/billipod/blob/c16508dfdb2f8c0eb4b86e3749d601eaaaf5560a/lib/screens/share_screen.dart#L73>.
+<#share-t7-7> a sdo:UpdateAction; sdo:position 7; sdo:description "If that file is there already: adds the entry to it."@en;
+  sdo:target [ a sdo:EntryPoint; sdo:httpMethod "PATCH"; sdo:urlTemplate "{personPod}billipod/shared/shared-keys.ttl" ];
+  dcterms:conformsTo <#SharedKeysShape>;
+  dcterms:source <https://github.com/gjwgit/billipod/blob/c16508dfdb2f8c0eb4b86e3749d601eaaaf5560a/lib/screens/share_screen.dart#L73>.
+<#share-t7-8> a sdo:UpdateAction; sdo:position 8; sdo:description "Adds a line to your log."@en;
+  sdo:target [ a sdo:EntryPoint; sdo:httpMethod "PATCH"; sdo:urlTemplate "{pod}billipod/logs/permissions-log.ttl" ];
+  dcterms:conformsTo <#PermissionLineShape>;
+  dcterms:source <https://github.com/gjwgit/billipod/blob/c16508dfdb2f8c0eb4b86e3749d601eaaaf5560a/lib/screens/share_screen.dart#L73>.
+<#share-t7-9> a sdo:UpdateAction; sdo:position 9; sdo:description "Adds the same line to the recipient’s log, in their pod. That is how their app finds the bills."@en;
+  sdo:target [ a sdo:EntryPoint; sdo:httpMethod "PATCH"; sdo:urlTemplate "{personPod}billipod/logs/permissions-log.ttl" ];
+  dcterms:conformsTo <#PermissionLineShape>;
+  dcterms:source <https://github.com/gjwgit/billipod/blob/c16508dfdb2f8c0eb4b86e3749d601eaaaf5560a/lib/screens/share_screen.dart#L73>.
+<#share-t7-10> a sdo:ReadAction; sdo:position 10; sdo:description "Does this WebID exist? A notification follows."@en;
+  sdo:target [ a sdo:EntryPoint; sdo:httpMethod "GET"; sdo:urlTemplate "{theirWebid}" ];
+  dcterms:source <https://github.com/gjwgit/billipod/blob/c16508dfdb2f8c0eb4b86e3749d601eaaaf5560a/lib/screens/share_screen.dart#L73>.
+<#share-t7-11> a sdo:UpdateAction; sdo:position 11; sdo:description "Only the first time: a key for messages to this person, encrypted. JSON."@en;
+  sdo:target [ a sdo:EntryPoint; sdo:httpMethod "PUT"; sdo:urlTemplate "{pod}billipod/encryption/notification-{person}.json" ];
+  dcterms:source <https://github.com/gjwgit/billipod/blob/c16508dfdb2f8c0eb4b86e3749d601eaaaf5560a/lib/screens/share_screen.dart#L73>.
+<#share-t7-12> a sdo:UpdateAction; sdo:position 12; sdo:description "The notification. It stays in your pod, encrypted. JSON."@en;
+  sdo:target [ a sdo:EntryPoint; sdo:httpMethod "PUT"; sdo:urlTemplate "{pod}billipod/notifications/{person}.json" ];
+  dcterms:source <https://github.com/gjwgit/billipod/blob/c16508dfdb2f8c0eb4b86e3749d601eaaaf5560a/lib/screens/share_screen.dart#L73>.
+<#share-t7-13> a sdo:UpdateAction; sdo:position 13; sdo:description "This person may read it."@en;
+  sdo:target [ a sdo:EntryPoint; sdo:httpMethod "PUT"; sdo:urlTemplate "{pod}billipod/notifications/{person}.json.acl" ];
+  dcterms:conformsTo <#AuthorizationShape>;
+  dcterms:source <https://github.com/gjwgit/billipod/blob/c16508dfdb2f8c0eb4b86e3749d601eaaaf5560a/lib/screens/share_screen.dart#L73>.
+<#share-t7-14> a sdo:CreateAction; sdo:position 14; sdo:description "Only the first time: an invitation in their pod, with the key for the messages, encrypted for them. JSON."@en;
+  sdo:target [ a sdo:EntryPoint; sdo:httpMethod "POST"; sdo:urlTemplate "{personPod}billipod/notifications/" ];
+  dcterms:source <https://github.com/gjwgit/billipod/blob/c16508dfdb2f8c0eb4b86e3749d601eaaaf5560a/lib/screens/share_screen.dart#L73>.
+<#share-t7-15> a sdo:UpdateAction; sdo:position 15; sdo:description "Only for a group: remembers it for next time. JSON."@en;
+  sdo:target [ a sdo:EntryPoint; sdo:httpMethod "PUT"; sdo:urlTemplate "{pod}billipod/data/shared_groups.json" ];
+  dcterms:source <https://github.com/gjwgit/billipod/blob/c16508dfdb2f8c0eb4b86e3749d601eaaaf5560a/lib/screens/share_screen.dart#L73>.
+
+<urn:ujg:billipod:share-t9> sdo:potentialAction <#share-t9-1>, <#share-t9-2>, <#share-t9-3>, <#share-t9-4>, <#share-t9-5>.
+<#share-t9-1> a sdo:ReadAction; sdo:position 1; sdo:description "The current permissions, to add to them."@en;
+  sdo:target [ a sdo:EntryPoint; sdo:httpMethod "GET"; sdo:urlTemplate "{pod}billipod/data/bills.ttl.acl" ];
+  dcterms:conformsTo <#AuthorizationShape>;
+  dcterms:source <https://github.com/gjwgit/billipod/blob/c16508dfdb2f8c0eb4b86e3749d601eaaaf5560a/lib/screens/share_screen.dart#L73>.
+<#share-t9-2> a sdo:UpdateAction; sdo:position 2; sdo:description "Now everybody, or everybody with a login, has the chosen rights."@en;
+  sdo:target [ a sdo:EntryPoint; sdo:httpMethod "PUT"; sdo:urlTemplate "{pod}billipod/data/bills.ttl.acl" ];
+  dcterms:conformsTo <#AuthorizationShape>;
+  dcterms:source <https://github.com/gjwgit/billipod/blob/c16508dfdb2f8c0eb4b86e3749d601eaaaf5560a/lib/screens/share_screen.dart#L73>.
+<#share-t9-3> a sdo:ReadAction; sdo:position 3; sdo:description "The encrypted bills."@en;
+  sdo:target [ a sdo:EntryPoint; sdo:httpMethod "GET"; sdo:urlTemplate "{pod}billipod/data/bills.ttl" ];
+  dcterms:conformsTo <#BillsFileShape>;
+  dcterms:source <https://github.com/gjwgit/billipod/blob/c16508dfdb2f8c0eb4b86e3749d601eaaaf5560a/lib/screens/share_screen.dart#L73>.
+<#share-t9-4> a sdo:UpdateAction; sdo:position 4; sdo:description "All bills, no longer encrypted."@en;
+  sdo:target [ a sdo:EntryPoint; sdo:httpMethod "PUT"; sdo:urlTemplate "{pod}billipod/data/bills.ttl" ];
+  dcterms:conformsTo <#BillListShape>;
+  dcterms:source <https://github.com/gjwgit/billipod/blob/c16508dfdb2f8c0eb4b86e3749d601eaaaf5560a/lib/screens/share_screen.dart#L73>.
+<#share-t9-5> a sdo:UpdateAction; sdo:position 5; sdo:description "Adds a line to your log."@en;
+  sdo:target [ a sdo:EntryPoint; sdo:httpMethod "PATCH"; sdo:urlTemplate "{pod}billipod/logs/permissions-log.ttl" ];
+  dcterms:conformsTo <#PermissionLineShape>;
+  dcterms:source <https://github.com/gjwgit/billipod/blob/c16508dfdb2f8c0eb4b86e3749d601eaaaf5560a/lib/screens/share_screen.dart#L73>.
+
+<urn:ujg:billipod:share-t12> sdo:potentialAction <#share-t12-1>, <#share-t12-2>.
+<#share-t12-1> a sdo:ReadAction; sdo:position 1; sdo:description "Is the file there?"@en;
+  sdo:target [ a sdo:EntryPoint; sdo:httpMethod "HEAD"; sdo:urlTemplate "{pod}billipod/data/bills.ttl" ];
+  dcterms:source <https://github.com/gjwgit/billipod/blob/c16508dfdb2f8c0eb4b86e3749d601eaaaf5560a/lib/services/pod_service.dart#L59>.
+<#share-t12-2> a sdo:UpdateAction; sdo:position 2; sdo:description "All bills, encrypted again. The permissions stay, but others can’t open the file any more."@en;
+  sdo:target [ a sdo:EntryPoint; sdo:httpMethod "PUT"; sdo:urlTemplate "{pod}billipod/data/bills.ttl" ];
+  dcterms:conformsTo <#BillsFileShape>;
+  dcterms:source <https://github.com/gjwgit/billipod/blob/c16508dfdb2f8c0eb4b86e3749d601eaaaf5560a/lib/services/pod_service.dart#L59>.
+
+<urn:ujg:billipod:share-access> sdo:potentialAction <#share-access-1>, <#share-access-2>.
+<#share-access-1> a sdo:ReadAction; sdo:position 1; sdo:description "Who may use the file now."@en;
+  sdo:target [ a sdo:EntryPoint; sdo:httpMethod "GET"; sdo:urlTemplate "{pod}billipod/data/bills.ttl.acl" ];
+  dcterms:conformsTo <#AuthorizationShape>;
+  dcterms:source <https://github.com/gjwgit/billipod/blob/c16508dfdb2f8c0eb4b86e3749d601eaaaf5560a/lib/screens/share_screen.dart#L73>.
+<#share-access-2> a sdo:ReadAction; sdo:position 2; sdo:description "The history: who gave or took what, and when."@en;
+  sdo:target [ a sdo:EntryPoint; sdo:httpMethod "GET"; sdo:urlTemplate "{pod}billipod/logs/permissions-log.ttl" ];
+  dcterms:conformsTo <#PermissionLineShape>;
+  dcterms:source <https://github.com/gjwgit/billipod/blob/c16508dfdb2f8c0eb4b86e3749d601eaaaf5560a/lib/screens/share_screen.dart#L73>.
+
+<urn:ujg:billipod:share-t15> sdo:potentialAction <#share-t15-1>, <#share-t15-2>, <#share-t15-3>, <#share-t15-4>, <#share-t15-5>, <#share-t15-6>, <#share-t15-7>, <#share-t15-8>, <#share-t15-9>.
+<#share-t15-1> a sdo:ReadAction; sdo:position 1; sdo:description "Is the file still there?"@en;
+  sdo:target [ a sdo:EntryPoint; sdo:httpMethod "GET"; sdo:urlTemplate "{pod}billipod/data/bills.ttl" ];
+  dcterms:source <https://github.com/gjwgit/billipod/blob/c16508dfdb2f8c0eb4b86e3749d601eaaaf5560a/lib/screens/share_screen.dart#L73>.
+<#share-t15-2> a sdo:ReadAction; sdo:position 2; sdo:description "Only for “Public”: is there a key for everybody, from an older version?"@en;
+  sdo:target [ a sdo:EntryPoint; sdo:httpMethod "GET"; sdo:urlTemplate "{pod}billipod/sharing/public-ind-keys.ttl" ];
+  dcterms:source <https://github.com/gjwgit/billipod/blob/c16508dfdb2f8c0eb4b86e3749d601eaaaf5560a/lib/screens/share_screen.dart#L73>.
+<#share-t15-3> a sdo:UpdateAction; sdo:position 3; sdo:description "Only for a person or group, in the recipient’s pod: takes the entry for this file out again."@en;
+  sdo:target [ a sdo:EntryPoint; sdo:httpMethod "PATCH"; sdo:urlTemplate "{personPod}billipod/shared/shared-keys.ttl" ];
+  dcterms:conformsTo <#SharedKeysShape>;
+  dcterms:source <https://github.com/gjwgit/billipod/blob/c16508dfdb2f8c0eb4b86e3749d601eaaaf5560a/lib/screens/share_screen.dart#L73>.
+<#share-t15-4> a sdo:ReadAction; sdo:position 4; sdo:description "The current permissions."@en;
+  sdo:target [ a sdo:EntryPoint; sdo:httpMethod "GET"; sdo:urlTemplate "{pod}billipod/data/bills.ttl.acl" ];
+  dcterms:conformsTo <#AuthorizationShape>;
+  dcterms:source <https://github.com/gjwgit/billipod/blob/c16508dfdb2f8c0eb4b86e3749d601eaaaf5560a/lib/screens/share_screen.dart#L73>.
+<#share-t15-5> a sdo:DeleteAction; sdo:position 5; sdo:description "Only for a group: its file is deleted."@en;
+  sdo:target [ a sdo:EntryPoint; sdo:httpMethod "DELETE"; sdo:urlTemplate "{pod}billipod/data/{group}.ttl" ];
+  dcterms:conformsTo <#GroupShape>;
+  dcterms:source <https://github.com/gjwgit/billipod/blob/c16508dfdb2f8c0eb4b86e3749d601eaaaf5560a/lib/screens/share_screen.dart#L73>.
+<#share-t15-6> a sdo:UpdateAction; sdo:position 6; sdo:description "The permissions without this recipient. All their rights go at once."@en;
+  sdo:target [ a sdo:EntryPoint; sdo:httpMethod "PUT"; sdo:urlTemplate "{pod}billipod/data/bills.ttl.acl" ];
+  dcterms:conformsTo <#AuthorizationShape>;
+  dcterms:source <https://github.com/gjwgit/billipod/blob/c16508dfdb2f8c0eb4b86e3749d601eaaaf5560a/lib/screens/share_screen.dart#L73>.
+<#share-t15-7> a sdo:UpdateAction; sdo:position 7; sdo:description "Only if the file isn’t encrypted at the moment: encrypts it again."@en;
+  sdo:target [ a sdo:EntryPoint; sdo:httpMethod "PUT"; sdo:urlTemplate "{pod}billipod/data/bills.ttl" ];
+  dcterms:conformsTo <#BillsFileShape>;
+  dcterms:source <https://github.com/gjwgit/billipod/blob/c16508dfdb2f8c0eb4b86e3749d601eaaaf5560a/lib/screens/share_screen.dart#L73>.
+<#share-t15-8> a sdo:UpdateAction; sdo:position 8; sdo:description "Adds a line to your log."@en;
+  sdo:target [ a sdo:EntryPoint; sdo:httpMethod "PATCH"; sdo:urlTemplate "{pod}billipod/logs/permissions-log.ttl" ];
+  dcterms:conformsTo <#PermissionLineShape>;
+  dcterms:source <https://github.com/gjwgit/billipod/blob/c16508dfdb2f8c0eb4b86e3749d601eaaaf5560a/lib/screens/share_screen.dart#L73>.
+<#share-t15-9> a sdo:UpdateAction; sdo:position 9; sdo:description "Only for a person or group: the same line in the recipient’s log, in their pod."@en;
+  sdo:target [ a sdo:EntryPoint; sdo:httpMethod "PATCH"; sdo:urlTemplate "{personPod}billipod/logs/permissions-log.ttl" ];
+  dcterms:conformsTo <#PermissionLineShape>;
+  dcterms:source <https://github.com/gjwgit/billipod/blob/c16508dfdb2f8c0eb4b86e3749d601eaaaf5560a/lib/screens/share_screen.dart#L73>.
+
+<urn:ujg:billipod:account-backup> sdo:potentialAction <#account-backup-1>, <#account-backup-2>, <#account-backup-3>, <#account-backup-4>, <#account-backup-5>.
+<#account-backup-1> a sdo:ReadAction; sdo:position 1; sdo:description "Is the security key you typed the right one?"@en;
+  sdo:target [ a sdo:EntryPoint; sdo:httpMethod "GET"; sdo:urlTemplate "{pod}billipod/encryption/enc-keys.ttl" ];
+  dcterms:conformsTo <#EncryptionKeysShape>.
+<#account-backup-2> a sdo:ReadAction; sdo:position 2; sdo:description "Which files there are, here and in the folders below."@en;
+  sdo:target [ a sdo:EntryPoint; sdo:httpMethod "GET"; sdo:urlTemplate "{pod}billipod/data/" ].
+<#account-backup-3> a sdo:ReadAction; sdo:position 3; sdo:description "“Export Backup”: the bills, opened and packed into one encrypted file on this device."@en;
+  sdo:target [ a sdo:EntryPoint; sdo:httpMethod "GET"; sdo:urlTemplate "{pod}billipod/data/bills.ttl" ];
+  dcterms:conformsTo <#BillsFileShape>.
+<#account-backup-4> a sdo:DeleteAction; sdo:position 4; sdo:description "“Import Backup”: files that aren’t in the backup are deleted."@en;
+  sdo:target [ a sdo:EntryPoint; sdo:httpMethod "DELETE"; sdo:urlTemplate "{pod}billipod/data/bills.ttl" ];
+  dcterms:conformsTo <#BillsFileShape>.
+<#account-backup-5> a sdo:UpdateAction; sdo:position 5; sdo:description "“Import Backup”: files from the backup replace those in the pod."@en;
+  sdo:target [ a sdo:EntryPoint; sdo:httpMethod "PUT"; sdo:urlTemplate "{pod}billipod/data/bills.ttl" ];
+  dcterms:conformsTo <#BillsFileShape>.
+
+<#EncryptionKeysShape> a sh:NodeShape; sh:name "EncryptionKeys";
+  sh:property [ sh:path dcterms:title; sh:order 0; sh:datatype xsd:string; sh:minCount 1; sh:maxCount 1 ];
+  sh:property [ sh:path terms:encKey; sh:order 1; sh:datatype xsd:string; sh:minCount 1; sh:maxCount 1; sh:description "A check value: tells whether a typed security key is right. The key itself is never stored in the pod."@en ];
+  sh:property [ sh:path terms:prvKey; sh:order 2; sh:datatype xsd:string; sh:minCount 1; sh:maxCount 1; sh:description "The private key, encrypted with the security key."@en ];
+  sh:property [ sh:path terms:iv; sh:order 3; sh:datatype xsd:string; sh:minCount 1; sh:maxCount 1 ];
+  sh:property [ sh:path terms:salt; sh:order 4; sh:datatype xsd:string; sh:maxCount 1 ];
+  sh:property [ sh:path terms:keyVersion; sh:order 5; sh:datatype xsd:string; sh:maxCount 1 ].
+
+<#FileKeysShape> a sh:NodeShape; sh:name "FileKeys";
+  sh:property [ sh:path dcterms:title; sh:order 0; sh:datatype xsd:string; sh:maxCount 1 ];
+  sh:property [ sh:path terms:path; sh:order 1; sh:datatype xsd:string; sh:maxCount 1; sh:description "The file this key belongs to. One entry per encrypted file."@en ];
+  sh:property [ sh:path terms:sessionKey; sh:order 2; sh:datatype xsd:string; sh:maxCount 1; sh:description "The key of that file, encrypted with the security key."@en ];
+  sh:property [ sh:path terms:iv; sh:order 3; sh:datatype xsd:string; sh:maxCount 1 ].
+
+<#PublicKeyShape> a sh:NodeShape; sh:name "PublicKey";
+  sh:property [ sh:path dcterms:title; sh:order 0; sh:datatype xsd:string; sh:minCount 1; sh:maxCount 1 ];
+  sh:property [ sh:path terms:pubKey; sh:order 1; sh:datatype xsd:string; sh:minCount 1; sh:maxCount 1 ].
+
+<#PermissionsLogShape> a sh:NodeShape; sh:name "PermissionsLog";
+  sh:targetClass foaf:PersonalProfileDocument;
+  sh:property [ sh:path dcterms:title; sh:order 0; sh:datatype xsd:string; sh:minCount 1; sh:maxCount 1 ].
+
+<#DisplayNameShape> a sh:NodeShape; sh:name "DisplayName";
+  sh:property [ sh:path foaf:name; sh:order 0; sh:datatype xsd:string; sh:minCount 1; sh:maxCount 1 ];
+  sh:property [ sh:path vcard:fn; sh:order 1; sh:datatype xsd:string; sh:minCount 1; sh:maxCount 1 ].
+
+<#ProfilePictureShape> a sh:NodeShape; sh:name "ProfilePicture";
+  sh:property [ sh:path vcard:hasPhoto; sh:order 0; sh:nodeKind sh:IRI; sh:minCount 1; sh:maxCount 1; sh:description "The whole picture, as a data: address."@en ].
+
+<#AuthorizationShape> a sh:NodeShape; sh:name "Authorization";
+  sh:targetClass acl:Authorization;
+  sh:property [ sh:path acl:accessTo; sh:order 0; sh:nodeKind sh:IRI ];
+  sh:property [ sh:path acl:default; sh:order 1; sh:nodeKind sh:IRI ];
+  sh:property [ sh:path acl:agent; sh:order 2; sh:nodeKind sh:IRI ];
+  sh:property [ sh:path acl:agentClass; sh:order 3; sh:nodeKind sh:IRI ];
+  sh:property [ sh:path acl:agentGroup; sh:order 4; sh:nodeKind sh:IRI ];
+  sh:property [ sh:path acl:mode; sh:order 5; sh:nodeKind sh:IRI; sh:minCount 1 ].
+
+<#BillsFileShape> a sh:NodeShape; sh:name "BillsFile";
+  sh:property [ sh:path terms:path; sh:order 0; sh:datatype xsd:string; sh:minCount 1; sh:maxCount 1 ];
+  sh:property [ sh:path terms:iv; sh:order 1; sh:datatype xsd:string; sh:minCount 1; sh:maxCount 1 ];
+  sh:property [ sh:path terms:encVersion; sh:order 2; sh:datatype xsd:string; sh:minCount 1; sh:maxCount 1 ];
+  sh:property [ sh:path terms:encData; sh:order 3; sh:node <#BillListShape>; sh:minCount 1; sh:maxCount 1; sh:description "One encrypted text. Opened with your key it is Turtle again, with this list. While the list is shared with everybody, the file holds the list itself."@en ].
+
+<#BillListShape> a sh:NodeShape; sh:name "BillList";
+  sh:targetClass billipod:BillList;
+  sh:property [ sh:path billipod:bills; sh:order 0; sh:datatype xsd:string; sh:minCount 1; sh:maxCount 1; sh:description "All bills as one JSON text: title, amount, dates, status, way of payment, note and so on. The parts of a bill have no terms of their own."@en ].
+
+<#PermissionLineShape> a sh:NodeShape; sh:name "PermissionLine";
+  sh:property [ sh:path data:log; sh:order 0; sh:datatype xsd:string; sh:description "One line of text per change: time, file, owner, grant or revoke, who did it, for whom, and the rights."@en ].
+
+<#SharedKeysShape> a sh:NodeShape; sh:name "SharedKeys";
+  sh:property [ sh:path data:path; sh:order 0; sh:datatype xsd:string; sh:description "The shared file. This and the next two are encrypted for the recipient."@en ];
+  sh:property [ sh:path data:accessList; sh:order 1; sh:datatype xsd:string; sh:description "The rights."@en ];
+  sh:property [ sh:path data:sharedKey; sh:order 2; sh:datatype xsd:string; sh:description "The key that opens the file."@en ].
+
+<#GroupShape> a sh:NodeShape; sh:name "Group";
+  sh:targetClass vcard:Group;
+  sh:property [ sh:path vcard:hasMember; sh:order 0; sh:nodeKind sh:IRI; sh:description "WebIDs of the people in the group."@en ].

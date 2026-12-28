@@ -1,0 +1,12 @@
+{
+ "urn:ujg:tired-bike:app-home-surface": "screenshots/tired-bike/app-home.webp",
+ "urn:ujg:tired-bike:app-bare-surface": "screenshots/tired-bike/app-nocommunity.webp",
+ "urn:ujg:tired-bike:signin-dialog-surface": "screenshots/tired-bike/signin-dialog.webp",
+ "urn:ujg:tired-bike:signin-more-surface": "screenshots/tired-bike/signin-more.webp",
+ "urn:ujg:tired-bike:signin-typed-surface": "screenshots/tired-bike/signin-typed.webp",
+ "urn:ujg:tired-bike:signin-join-surface": "screenshots/tired-bike/signin-join.webp",
+ "urn:ujg:tired-bike:info-terms-surface": "screenshots/tired-bike/info-terms.webp",
+ "urn:ujg:tired-bike:info-privacy-surface": "screenshots/tired-bike/info-privacy.webp",
+ "urn:ujg:tired-bike:info-about-surface": "screenshots/tired-bike/info-about.webp",
+ "urn:ujg:tired-bike:info-notfound-surface": "screenshots/tired-bike/info-notfound.webp"
+}

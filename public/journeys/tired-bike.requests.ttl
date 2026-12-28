@@ -1,0 +1,698 @@
+@prefix acl: <http://www.w3.org/ns/auth/acl#>.
+@prefix as: <https://www.w3.org/ns/activitystreams#>.
+@prefix cal: <http://www.w3.org/2002/12/cal/ical#>.
+@prefix dc: <http://purl.org/dc/elements/1.1/>.
+@prefix dcterms: <http://purl.org/dc/terms/>.
+@prefix flow: <http://www.w3.org/2005/01/wf/flow#>.
+@prefix foaf: <http://xmlns.com/foaf/0.1/>.
+@prefix geo: <http://www.w3.org/2003/01/geo/wgs84_pos#>.
+@prefix hospex: <http://w3id.org/hospex/ns#>.
+@prefix ldp: <http://www.w3.org/ns/ldp#>.
+@prefix meeting: <http://www.w3.org/ns/pim/meeting#>.
+@prefix oa: <http://www.w3.org/ns/oa#>.
+@prefix pim: <http://www.w3.org/ns/pim/space#>.
+@prefix rdf: <http://www.w3.org/1999/02/22-rdf-syntax-ns#>.
+@prefix schema: <https://schema.org/>.
+@prefix sdo: <http://schema.org/>.
+@prefix sh: <http://www.w3.org/ns/shacl#>.
+@prefix sioc: <http://rdfs.org/sioc/ns#>.
+@prefix solid: <http://www.w3.org/ns/solid/terms#>.
+@prefix vcard: <http://www.w3.org/2006/vcard/ns#>.
+@prefix xsd: <http://www.w3.org/2001/XMLSchema#>.
+
+# What Tired Bike asks the pod for at each step of its journey. A step or transition has actions
+# (sdo:potentialAction); each names method, address and the shape of the data. Web annotations on a step
+# (oa:Annotation) say which terms its screen shows or lets you change.
+<> dcterms:title "Tired Bike: requests to the pod"@en;
+  dcterms:source <https://github.com/solidcouch/tiredbike/tree/0844da28a65d51a19c4f6609932229da5290d688>;
+  dcterms:requires <tired-bike.ujg.jsonld>.
+
+<#app-home-shown> a oa:Annotation; oa:motivatedBy oa:describing; oa:hasTarget <urn:ujg:tired-bike:app-home>;
+  oa:hasBody sioc:name, sioc:about, sioc:note, foaf:logo.
+<#info-terms-shown> a oa:Annotation; oa:motivatedBy oa:describing; oa:hasTarget <urn:ujg:tired-bike:info-terms>;
+  oa:hasBody schema:termsOfService.
+<#app-main-shown> a oa:Annotation; oa:motivatedBy oa:describing; oa:hasTarget <urn:ujg:tired-bike:app-main>;
+  oa:hasBody foaf:name, vcard:hasPhoto.
+<#setup-pod-edited> a oa:Annotation; oa:motivatedBy oa:editing; oa:hasTarget <urn:ujg:tired-bike:setup-pod>;
+  oa:hasBody pim:preferencesFile, solid:publicTypeIndex, solid:privateTypeIndex, ldp:inbox.
+<#setup-community-shown> a oa:Annotation; oa:motivatedBy oa:describing; oa:hasTarget <urn:ujg:tired-bike:setup-community>;
+  oa:hasBody sioc:name.
+<#setup-community-edited> a oa:Annotation; oa:motivatedBy oa:editing; oa:hasTarget <urn:ujg:tired-bike:setup-community>;
+  oa:hasBody hospex:storage.
+<#setup-email-edited> a oa:Annotation; oa:motivatedBy oa:editing; oa:hasTarget <urn:ujg:tired-bike:setup-email>;
+  oa:hasBody foaf:mbox.
+<#travel-map-shown> a oa:Annotation; oa:motivatedBy oa:describing; oa:hasTarget <urn:ujg:tired-bike:travel-map>;
+  oa:hasBody geo:location.
+<#travel-slow-shown> a oa:Annotation; oa:motivatedBy oa:describing; oa:hasTarget <urn:ujg:tired-bike:travel-slow>;
+  oa:hasBody geo:location.
+<#travel-offer-shown> a oa:Annotation; oa:motivatedBy oa:describing; oa:hasTarget <urn:ujg:tired-bike:travel-offer>;
+  oa:hasBody foaf:name, vcard:hasPhoto, dcterms:description.
+<#host-offers-shown> a oa:Annotation; oa:motivatedBy oa:describing; oa:hasTarget <urn:ujg:tired-bike:host-offers>;
+  oa:hasBody dcterms:description, geo:location.
+<#host-form-edited> a oa:Annotation; oa:motivatedBy oa:editing; oa:hasTarget <urn:ujg:tired-bike:host-form>;
+  oa:hasBody dcterms:description, geo:location.
+<#messages-list-shown> a oa:Annotation; oa:motivatedBy oa:describing; oa:hasTarget <urn:ujg:tired-bike:messages-list>;
+  oa:hasBody foaf:name, vcard:hasPhoto, sioc:content, flow:participant.
+<#messages-new-shown> a oa:Annotation; oa:motivatedBy oa:describing; oa:hasTarget <urn:ujg:tired-bike:messages-new>;
+  oa:hasBody foaf:name, vcard:hasPhoto.
+<#messages-new-edited> a oa:Annotation; oa:motivatedBy oa:editing; oa:hasTarget <urn:ujg:tired-bike:messages-new>;
+  oa:hasBody dc:title, sioc:content.
+<#messages-chat-shown> a oa:Annotation; oa:motivatedBy oa:describing; oa:hasTarget <urn:ujg:tired-bike:messages-chat>;
+  oa:hasBody dc:title, flow:participant, dcterms:created, foaf:name, vcard:hasPhoto.
+<#messages-chat-edited> a oa:Annotation; oa:motivatedBy oa:editing; oa:hasTarget <urn:ujg:tired-bike:messages-chat>;
+  oa:hasBody sioc:content.
+<#messages-invite-shown> a oa:Annotation; oa:motivatedBy oa:describing; oa:hasTarget <urn:ujg:tired-bike:messages-invite>;
+  oa:hasBody dc:title, sioc:content, dcterms:created, flow:participant, foaf:name, vcard:hasPhoto.
+<#messages-old-shown> a oa:Annotation; oa:motivatedBy oa:describing; oa:hasTarget <urn:ujg:tired-bike:messages-old>;
+  oa:hasBody sioc:content, dcterms:created, flow:participant, foaf:name, vcard:hasPhoto.
+<#profile-own-shown> a oa:Annotation; oa:motivatedBy oa:describing; oa:hasTarget <urn:ujg:tired-bike:profile-own>;
+  oa:hasBody foaf:name, vcard:hasPhoto, vcard:note, foaf:topic_interest.
+<#profile-person-shown> a oa:Annotation; oa:motivatedBy oa:describing; oa:hasTarget <urn:ujg:tired-bike:profile-person>;
+  oa:hasBody foaf:name, vcard:hasPhoto, vcard:note, foaf:topic_interest, foaf:knows.
+<#profile-form-edited> a oa:Annotation; oa:motivatedBy oa:editing; oa:hasTarget <urn:ujg:tired-bike:profile-form>;
+  oa:hasBody foaf:name, vcard:hasPhoto, vcard:note, foaf:topic_interest.
+<#contacts-list-shown> a oa:Annotation; oa:motivatedBy oa:describing; oa:hasTarget <urn:ujg:tired-bike:contacts-list>;
+  oa:hasBody foaf:name, vcard:hasPhoto, foaf:knows.
+<#contacts-form-edited> a oa:Annotation; oa:motivatedBy oa:editing; oa:hasTarget <urn:ujg:tired-bike:contacts-form>;
+  oa:hasBody as:content.
+<#contacts-request-shown> a oa:Annotation; oa:motivatedBy oa:describing; oa:hasTarget <urn:ujg:tired-bike:contacts-request>;
+  oa:hasBody foaf:name, vcard:hasPhoto, as:content.
+
+<urn:ujg:tired-bike:app-home> sdo:potentialAction <#app-home-1>, <#app-home-2>.
+<#app-home-1> a sdo:ReadAction; sdo:position 1; sdo:description "Name, texts and logo come from the community’s own pod, not from the app."@en;
+  sdo:target [ a sdo:EntryPoint; sdo:httpMethod "GET"; sdo:urlTemplate "{ownerPod}community" ];
+  dcterms:conformsTo <#CommunityShape>;
+  dcterms:source <https://github.com/solidcouch/tiredbike/blob/0844da28a65d51a19c4f6609932229da5290d688/src/hooks/data/queries/community.ts#L4>.
+<#app-home-2> a sdo:ReadAction; sdo:position 2; sdo:description "The community’s logos."@en;
+  sdo:target [ a sdo:EntryPoint; sdo:httpMethod "GET"; sdo:urlTemplate "{ownerPod}{logo}" ].
+
+<urn:ujg:tired-bike:app-bare> sdo:potentialAction <#app-bare-1>.
+<#app-bare-1> a sdo:ReadAction; sdo:position 1; sdo:description "No answer: the page stays without name, logo and texts."@en;
+  sdo:target [ a sdo:EntryPoint; sdo:httpMethod "GET"; sdo:urlTemplate "{ownerPod}community" ];
+  dcterms:conformsTo <#CommunityShape>;
+  dcterms:source <https://github.com/solidcouch/tiredbike/blob/0844da28a65d51a19c4f6609932229da5290d688/src/hooks/data/queries/community.ts#L4>.
+
+<urn:ujg:tired-bike:info-terms> sdo:potentialAction <#info-terms-1>.
+<#info-terms-1> a sdo:ReadAction; sdo:position 1; sdo:description "The terms are a text in the community’s pod."@en;
+  sdo:target [ a sdo:EntryPoint; sdo:httpMethod "GET"; sdo:urlTemplate "{ownerPod}community" ];
+  dcterms:conformsTo <#CommunityShape>;
+  dcterms:source <https://github.com/solidcouch/tiredbike/blob/0844da28a65d51a19c4f6609932229da5290d688/src/hooks/data/queries/community.ts#L4>.
+
+<urn:ujg:tired-bike:signin-resolving> sdo:potentialAction <#signin-resolving-1>.
+<#signin-resolving-1> a sdo:ReadAction; sdo:position 1; sdo:description "Finds the provider. If this isn’t a WebID, the input itself is taken as the provider."@en;
+  sdo:target [ a sdo:EntryPoint; sdo:httpMethod "GET"; sdo:urlTemplate "{webid}" ];
+  dcterms:conformsTo <#WebIDShape>;
+  dcterms:source <https://github.com/solidcouch/tiredbike/blob/0844da28a65d51a19c4f6609932229da5290d688/src/components/SignIn/oidcIssuer.ts#L11>.
+
+<urn:ujg:tired-bike:setup-checking> sdo:potentialAction <#setup-checking-1>, <#setup-checking-2>, <#setup-checking-3>, <#setup-checking-4>, <#setup-checking-5>, <#setup-checking-6>.
+<#setup-checking-1> a sdo:ReadAction; sdo:position 1; sdo:description "Where are inbox, preferences and lists of saved data?"@en;
+  sdo:target [ a sdo:EntryPoint; sdo:httpMethod "GET"; sdo:urlTemplate "{webid}" ];
+  dcterms:conformsTo <#WebIDShape>;
+  dcterms:source <https://github.com/solidcouch/tiredbike/blob/0844da28a65d51a19c4f6609932229da5290d688/src/hooks/data/queries/profile.ts#L23>.
+<#setup-checking-2> a sdo:ReadAction; sdo:position 2; sdo:description "The address comes from the profile, as for the next ones."@en;
+  sdo:target [ a sdo:EntryPoint; sdo:httpMethod "GET"; sdo:urlTemplate "{pod}settings/preferences.ttl" ];
+  dcterms:conformsTo <#PreferencesShape>;
+  dcterms:source <https://github.com/solidcouch/tiredbike/blob/0844da28a65d51a19c4f6609932229da5290d688/src/hooks/data/queries/profile.ts#L23>.
+<#setup-checking-3> a sdo:ReadAction; sdo:position 3; sdo:description "Looks for the profile of this or another community."@en;
+  sdo:target [ a sdo:EntryPoint; sdo:httpMethod "GET"; sdo:urlTemplate "{pod}settings/publicTypeIndex.ttl" ];
+  dcterms:conformsTo <#TypeIndexShape>;
+  dcterms:source <https://github.com/solidcouch/tiredbike/blob/0844da28a65d51a19c4f6609932229da5290d688/src/hooks/data/queries/hospex.ts#L22>.
+<#setup-checking-4> a sdo:ReadAction; sdo:position 4; sdo:description "The list of conversations."@en;
+  sdo:target [ a sdo:EntryPoint; sdo:httpMethod "GET"; sdo:urlTemplate "{pod}settings/privateTypeIndex.ttl" ];
+  dcterms:conformsTo <#TypeIndexShape>;
+  dcterms:source <https://github.com/solidcouch/tiredbike/blob/0844da28a65d51a19c4f6609932229da5290d688/src/hooks/data/queries/profile.ts#L23>.
+<#setup-checking-5> a sdo:ReadAction; sdo:position 5; sdo:description "The community profile, if there is one."@en;
+  sdo:target [ a sdo:EntryPoint; sdo:httpMethod "GET"; sdo:urlTemplate "{pod}hospex/tiredbike/card" ];
+  dcterms:conformsTo <#CommunityProfileShape>;
+  dcterms:source <https://github.com/solidcouch/tiredbike/blob/0844da28a65d51a19c4f6609932229da5290d688/src/hooks/data/queries/hospex.ts#L22>.
+<#setup-checking-6> a sdo:ReadAction; sdo:position 6; sdo:description "Is this person already on the member list?"@en;
+  sdo:target [ a sdo:EntryPoint; sdo:httpMethod "GET"; sdo:urlTemplate "{ownerPod}community" ];
+  dcterms:conformsTo <#CommunityShape>;
+  dcterms:source <https://github.com/solidcouch/tiredbike/blob/0844da28a65d51a19c4f6609932229da5290d688/src/hooks/data/queries/community.ts#L10>.
+
+<urn:ujg:tired-bike:setup-pod> sdo:potentialAction <#setup-pod-1>.
+<#setup-pod-1> a sdo:ReadAction; sdo:position 1; sdo:description "Looks for the storage, folder by folder, upwards from the WebID."@en;
+  sdo:target [ a sdo:EntryPoint; sdo:httpMethod "GET"; sdo:urlTemplate "{pod}" ];
+  dcterms:source <https://github.com/solidcouch/tiredbike/blob/0844da28a65d51a19c4f6609932229da5290d688/src/hooks/data/useStorage.ts#L16>.
+
+<urn:ujg:tired-bike:setup-t7> sdo:potentialAction <#setup-t7-1>, <#setup-t7-2>, <#setup-t7-3>, <#setup-t7-4>, <#setup-t7-5>, <#setup-t7-6>, <#setup-t7-7>, <#setup-t7-8>, <#setup-t7-9>, <#setup-t7-10>, <#setup-t7-11>.
+<#setup-t7-1> a sdo:UpdateAction; sdo:position 1; sdo:description "Only what is missing is created. A PATCH to an address that doesn’t exist yet makes the file."@en;
+  sdo:target [ a sdo:EntryPoint; sdo:httpMethod "PATCH"; sdo:urlTemplate "{pod}settings/preferences.ttl" ];
+  dcterms:conformsTo <#PreferencesShape>;
+  dcterms:source <https://github.com/solidcouch/tiredbike/blob/0844da28a65d51a19c4f6609932229da5290d688/src/hooks/data/useSetupHospex.ts#L115>.
+<#setup-t7-2> a sdo:ReadAction; sdo:position 2; sdo:description "Only to learn where its access rules are."@en;
+  sdo:target [ a sdo:EntryPoint; sdo:httpMethod "HEAD"; sdo:urlTemplate "{pod}settings/" ];
+  dcterms:source <https://github.com/solidcouch/tiredbike/blob/0844da28a65d51a19c4f6609932229da5290d688/src/utils/helpers.ts#L120>.
+<#setup-t7-3> a sdo:ReadAction; sdo:position 3; sdo:description "Are there rules already?"@en;
+  sdo:target [ a sdo:EntryPoint; sdo:httpMethod "GET"; sdo:urlTemplate "{pod}settings/.acl" ];
+  dcterms:conformsTo <#AuthorizationShape>;
+  dcterms:source <https://github.com/solidcouch/tiredbike/blob/0844da28a65d51a19c4f6609932229da5290d688/src/hooks/data/access.ts#L158>.
+<#setup-t7-4> a sdo:UpdateAction; sdo:position 4; sdo:description "Only the owner may use the settings folder."@en;
+  sdo:target [ a sdo:EntryPoint; sdo:httpMethod "PATCH"; sdo:urlTemplate "{pod}settings/.acl" ];
+  dcterms:conformsTo <#AuthorizationShape>;
+  dcterms:source <https://github.com/solidcouch/tiredbike/blob/0844da28a65d51a19c4f6609932229da5290d688/src/hooks/data/useSetupHospex.ts#L128>.
+<#setup-t7-5> a sdo:UpdateAction; sdo:position 5; sdo:description "An empty list of public data."@en;
+  sdo:target [ a sdo:EntryPoint; sdo:httpMethod "PATCH"; sdo:urlTemplate "{pod}settings/publicTypeIndex.ttl" ];
+  dcterms:conformsTo <#TypeIndexShape>;
+  dcterms:source <https://github.com/solidcouch/tiredbike/blob/0844da28a65d51a19c4f6609932229da5290d688/src/hooks/data/useSetupHospex.ts#L304>.
+<#setup-t7-6> a sdo:UpdateAction; sdo:position 6; sdo:description "Everybody may read this list."@en;
+  sdo:target [ a sdo:EntryPoint; sdo:httpMethod "PUT"; sdo:urlTemplate "{pod}settings/publicTypeIndex.ttl.acl" ];
+  dcterms:conformsTo <#AuthorizationShape>;
+  dcterms:source <https://github.com/solidcouch/tiredbike/blob/0844da28a65d51a19c4f6609932229da5290d688/src/hooks/data/useSetupHospex.ts#L311>.
+<#setup-t7-7> a sdo:UpdateAction; sdo:position 7; sdo:description "An empty list of private data."@en;
+  sdo:target [ a sdo:EntryPoint; sdo:httpMethod "PATCH"; sdo:urlTemplate "{pod}settings/privateTypeIndex.ttl" ];
+  dcterms:conformsTo <#TypeIndexShape>;
+  dcterms:source <https://github.com/solidcouch/tiredbike/blob/0844da28a65d51a19c4f6609932229da5290d688/src/hooks/data/useSetupHospex.ts#L163>.
+<#setup-t7-8> a sdo:UpdateAction; sdo:position 8; sdo:description "Links the private list. The link is in this file, not in the public profile."@en;
+  sdo:target [ a sdo:EntryPoint; sdo:httpMethod "PATCH"; sdo:urlTemplate "{pod}settings/preferences.ttl" ];
+  dcterms:conformsTo <#PreferencesShape>;
+  dcterms:source <https://github.com/solidcouch/tiredbike/blob/0844da28a65d51a19c4f6609932229da5290d688/src/hooks/data/useSetupHospex.ts#L171>.
+<#setup-t7-9> a sdo:UpdateAction; sdo:position 9; sdo:description "Creates the inbox folder."@en;
+  sdo:target [ a sdo:EntryPoint; sdo:httpMethod "PUT"; sdo:urlTemplate "{pod}inbox/" ];
+  dcterms:source <https://github.com/solidcouch/tiredbike/blob/0844da28a65d51a19c4f6609932229da5290d688/src/hooks/data/useSetupHospex.ts#L352>.
+<#setup-t7-10> a sdo:UpdateAction; sdo:position 10; sdo:description "Everybody who is signed in may put something in, only the owner may read."@en;
+  sdo:target [ a sdo:EntryPoint; sdo:httpMethod "PUT"; sdo:urlTemplate "{pod}inbox/.acl" ];
+  dcterms:conformsTo <#AuthorizationShape>;
+  dcterms:source <https://github.com/solidcouch/tiredbike/blob/0844da28a65d51a19c4f6609932229da5290d688/src/hooks/data/useSetupHospex.ts#L356>.
+<#setup-t7-11> a sdo:UpdateAction; sdo:position 11; sdo:description "One request each for preferences, public list and inbox: links them in the public profile."@en;
+  sdo:target [ a sdo:EntryPoint; sdo:httpMethod "PATCH"; sdo:urlTemplate "{webid}" ];
+  dcterms:conformsTo <#WebIDShape>;
+  dcterms:source <https://github.com/solidcouch/tiredbike/blob/0844da28a65d51a19c4f6609932229da5290d688/src/hooks/data/useSetupHospex.ts#L138>.
+
+<urn:ujg:tired-bike:setup-t9> sdo:potentialAction <#setup-t9-1>, <#setup-t9-2>, <#setup-t9-3>, <#setup-t9-4>, <#setup-t9-5>.
+<#setup-t9-1> a sdo:UpdateAction; sdo:position 1; sdo:description "A new community profile, still without name and photo. If one from another community is chosen, this one is added there instead (PATCH)."@en;
+  sdo:target [ a sdo:EntryPoint; sdo:httpMethod "PUT"; sdo:urlTemplate "{pod}hospex/tiredbike/card" ];
+  dcterms:conformsTo <#CommunityProfileShape>;
+  dcterms:source <https://github.com/solidcouch/tiredbike/blob/0844da28a65d51a19c4f6609932229da5290d688/src/hooks/data/useSetupHospex.ts#L277>.
+<#setup-t9-2> a sdo:ReadAction; sdo:position 2; sdo:description "Only to learn where its access rules are."@en;
+  sdo:target [ a sdo:EntryPoint; sdo:httpMethod "HEAD"; sdo:urlTemplate "{pod}hospex/tiredbike/" ];
+  dcterms:source <https://github.com/solidcouch/tiredbike/blob/0844da28a65d51a19c4f6609932229da5290d688/src/utils/helpers.ts#L120>.
+<#setup-t9-3> a sdo:UpdateAction; sdo:position 3; sdo:description "All members of the community may read the folder, now and for files added later."@en;
+  sdo:target [ a sdo:EntryPoint; sdo:httpMethod "PUT"; sdo:urlTemplate "{pod}hospex/tiredbike/.acl" ];
+  dcterms:conformsTo <#AuthorizationShape>;
+  dcterms:source <https://github.com/solidcouch/tiredbike/blob/0844da28a65d51a19c4f6609932229da5290d688/src/hooks/data/useSetupHospex.ts#L285>.
+<#setup-t9-4> a sdo:UpdateAction; sdo:position 4; sdo:description "So the profile can be found. It first tries to extend an entry of the same kind; if there is none, a second PATCH adds one."@en;
+  sdo:target [ a sdo:EntryPoint; sdo:httpMethod "PATCH"; sdo:urlTemplate "{pod}settings/publicTypeIndex.ttl" ];
+  dcterms:conformsTo <#TypeIndexShape>;
+  dcterms:source <https://github.com/solidcouch/tiredbike/blob/0844da28a65d51a19c4f6609932229da5290d688/src/pages/HospexSetup/CommunitySetup.tsx#L89>.
+<#setup-t9-5> a sdo:CreateAction; sdo:position 5; sdo:description "“Join” to the community’s inbox. Sent as JSON-LD."@en;
+  sdo:target [ a sdo:EntryPoint; sdo:httpMethod "POST"; sdo:urlTemplate "{ownerPod}{inbox}" ];
+  dcterms:conformsTo <#JoinShape>;
+  dcterms:source <https://github.com/solidcouch/tiredbike/blob/0844da28a65d51a19c4f6609932229da5290d688/src/hooks/data/useJoinGroup.ts#L47>.
+
+<urn:ujg:tired-bike:setup-t14> sdo:potentialAction <#setup-t14-1>, <#setup-t14-2>, <#setup-t14-3>, <#setup-t14-4>, <#setup-t14-5>, <#setup-t14-6>.
+<#setup-t14-1> a sdo:ReadAction; sdo:position 1; sdo:description "Only to learn where its access rules are."@en;
+  sdo:target [ a sdo:EntryPoint; sdo:httpMethod "HEAD"; sdo:urlTemplate "{pod}hospex/tiredbike/" ];
+  dcterms:source <https://github.com/solidcouch/tiredbike/blob/0844da28a65d51a19c4f6609932229da5290d688/src/utils/helpers.ts#L120>.
+<#setup-t14-2> a sdo:ReadAction; sdo:position 2; sdo:description "The rules so far."@en;
+  sdo:target [ a sdo:EntryPoint; sdo:httpMethod "GET"; sdo:urlTemplate "{pod}hospex/tiredbike/.acl" ];
+  dcterms:conformsTo <#AuthorizationShape>;
+  dcterms:source <https://github.com/solidcouch/tiredbike/blob/0844da28a65d51a19c4f6609932229da5290d688/src/hooks/data/access.ts#L158>.
+<#setup-t14-3> a sdo:UpdateAction; sdo:position 3; sdo:description "The email service may read the whole community folder."@en;
+  sdo:target [ a sdo:EntryPoint; sdo:httpMethod "PATCH"; sdo:urlTemplate "{pod}hospex/tiredbike/.acl" ];
+  dcterms:conformsTo <#AuthorizationShape>;
+  dcterms:source <https://github.com/solidcouch/tiredbike/blob/0844da28a65d51a19c4f6609932229da5290d688/src/hooks/data/useSetupHospex.ts#L523>.
+<#setup-t14-4> a sdo:UpdateAction; sdo:position 4; sdo:description "The email address, in a new file of its own."@en;
+  sdo:target [ a sdo:EntryPoint; sdo:httpMethod "PATCH"; sdo:urlTemplate "{pod}hospex/tiredbike/emailSettings-{id}" ];
+  dcterms:conformsTo <#EmailSettingsShape>;
+  dcterms:source <https://github.com/solidcouch/tiredbike/blob/0844da28a65d51a19c4f6609932229da5290d688/src/hooks/data/useSetupHospex.ts#L537>.
+<#setup-t14-5> a sdo:UpdateAction; sdo:position 5; sdo:description "Only the owner and the email service may read and change this file. Sent as two requests, each after a GET."@en;
+  sdo:target [ a sdo:EntryPoint; sdo:httpMethod "PATCH"; sdo:urlTemplate "{pod}hospex/tiredbike/emailSettings-{id}.acl" ];
+  dcterms:conformsTo <#AuthorizationShape>;
+  dcterms:source <https://github.com/solidcouch/tiredbike/blob/0844da28a65d51a19c4f6609932229da5290d688/src/hooks/data/useSetupHospex.ts#L543>.
+<#setup-t14-6> a sdo:UpdateAction; sdo:position 6; sdo:description "Links the email file from the community profile."@en;
+  sdo:target [ a sdo:EntryPoint; sdo:httpMethod "PATCH"; sdo:urlTemplate "{pod}hospex/tiredbike/card" ];
+  dcterms:conformsTo <#CommunityProfileShape>;
+  dcterms:source <https://github.com/solidcouch/tiredbike/blob/0844da28a65d51a19c4f6609932229da5290d688/src/hooks/data/useSetupHospex.ts#L577>.
+
+<urn:ujg:tired-bike:app-main> sdo:potentialAction <#app-main-1>, <#app-main-2>, <#app-main-3>.
+<#app-main-1> a sdo:ReadAction; sdo:position 1; sdo:description "For the number of new messages."@en;
+  sdo:target [ a sdo:EntryPoint; sdo:httpMethod "GET"; sdo:urlTemplate "{pod}inbox/" ];
+  dcterms:conformsTo <#InboxShape>;
+  dcterms:source <https://github.com/solidcouch/tiredbike/blob/0844da28a65d51a19c4f6609932229da5290d688/src/hooks/data/queries/messages.ts#L18>.
+<#app-main-2> a sdo:ReadAction; sdo:position 2; sdo:description "Every item in the inbox is read, also those of other apps."@en;
+  sdo:target [ a sdo:EntryPoint; sdo:httpMethod "GET"; sdo:urlTemplate "{pod}inbox/{notification}" ];
+  dcterms:conformsTo <#MessageNoticeShape>;
+  dcterms:source <https://github.com/solidcouch/tiredbike/blob/0844da28a65d51a19c4f6609932229da5290d688/src/hooks/data/queries/messages.ts#L18>.
+<#app-main-3> a sdo:ReadAction; sdo:position 3; sdo:description "The own picture for the menu."@en;
+  sdo:target [ a sdo:EntryPoint; sdo:httpMethod "GET"; sdo:urlTemplate "{pod}hospex/tiredbike/{photo}" ];
+  dcterms:source <https://github.com/solidcouch/tiredbike/blob/0844da28a65d51a19c4f6609932229da5290d688/src/hooks/data/useFile.ts#L51>.
+
+<urn:ujg:tired-bike:travel-offer> sdo:potentialAction <#travel-offer-1>, <#travel-offer-2>, <#travel-offer-3>, <#travel-offer-4>, <#travel-offer-5>.
+<#travel-offer-1> a sdo:ReadAction; sdo:position 1; sdo:description "The offer is read from the host’s pod. The map knew only its address and rough place."@en;
+  sdo:target [ a sdo:EntryPoint; sdo:httpMethod "GET"; sdo:urlTemplate "{ownerPod}hospex/tiredbike/{offer}" ];
+  dcterms:conformsTo <#OfferShape>;
+  dcterms:source <https://github.com/solidcouch/tiredbike/blob/0844da28a65d51a19c4f6609932229da5290d688/src/hooks/data/queries/accommodations.ts#L20>.
+<#travel-offer-2> a sdo:ReadAction; sdo:position 2; sdo:description "Who is the host?"@en;
+  sdo:target [ a sdo:EntryPoint; sdo:httpMethod "GET"; sdo:urlTemplate "{theirWebid}" ];
+  dcterms:conformsTo <#WebIDShape>;
+  dcterms:source <https://github.com/solidcouch/tiredbike/blob/0844da28a65d51a19c4f6609932229da5290d688/src/hooks/data/queries/profile.ts#L23>.
+<#travel-offer-3> a sdo:ReadAction; sdo:position 3; sdo:description "Leads to the community profile."@en;
+  sdo:target [ a sdo:EntryPoint; sdo:httpMethod "GET"; sdo:urlTemplate "{ownerPod}settings/publicTypeIndex.ttl" ];
+  dcterms:conformsTo <#TypeIndexShape>;
+  dcterms:source <https://github.com/solidcouch/tiredbike/blob/0844da28a65d51a19c4f6609932229da5290d688/src/hooks/data/queries/hospex.ts#L22>.
+<#travel-offer-4> a sdo:ReadAction; sdo:position 4; sdo:description "Name, photo and text. Only members and contacts may read it."@en;
+  sdo:target [ a sdo:EntryPoint; sdo:httpMethod "GET"; sdo:urlTemplate "{ownerPod}hospex/tiredbike/card" ];
+  dcterms:conformsTo <#CommunityProfileShape>;
+  dcterms:source <https://github.com/solidcouch/tiredbike/blob/0844da28a65d51a19c4f6609932229da5290d688/src/hooks/data/queries/hospex.ts#L22>.
+<#travel-offer-5> a sdo:ReadAction; sdo:position 5; sdo:description "The host’s photo."@en;
+  sdo:target [ a sdo:EntryPoint; sdo:httpMethod "GET"; sdo:urlTemplate "{ownerPod}hospex/tiredbike/{photo}" ];
+  dcterms:source <https://github.com/solidcouch/tiredbike/blob/0844da28a65d51a19c4f6609932229da5290d688/src/hooks/data/useFile.ts#L51>.
+
+<urn:ujg:tired-bike:travel-gone> sdo:potentialAction <#travel-gone-1>.
+<#travel-gone-1> a sdo:ReadAction; sdo:position 1; sdo:description "No answer, or refused. The page doesn’t say so."@en;
+  sdo:target [ a sdo:EntryPoint; sdo:httpMethod "GET"; sdo:urlTemplate "{ownerPod}hospex/tiredbike/{offer}" ];
+  dcterms:conformsTo <#OfferShape>;
+  dcterms:source <https://github.com/solidcouch/tiredbike/blob/0844da28a65d51a19c4f6609932229da5290d688/src/hooks/data/queries/accommodations.ts#L20>.
+
+<urn:ujg:tired-bike:travel-slow> sdo:potentialAction <#travel-slow-1>, <#travel-slow-2>, <#travel-slow-3>, <#travel-slow-4>, <#travel-slow-5>.
+<#travel-slow-1> a sdo:ReadAction; sdo:position 1; sdo:description "The member list, because the index doesn’t answer."@en;
+  sdo:target [ a sdo:EntryPoint; sdo:httpMethod "GET"; sdo:urlTemplate "{ownerPod}community" ];
+  dcterms:conformsTo <#CommunityShape>;
+  dcterms:source <https://github.com/solidcouch/tiredbike/blob/0844da28a65d51a19c4f6609932229da5290d688/src/hooks/data/useSearchAccommodations.ts#L166>.
+<#travel-slow-2> a sdo:ReadAction; sdo:position 2; sdo:description "Each member’s profile, one after the other."@en;
+  sdo:target [ a sdo:EntryPoint; sdo:httpMethod "GET"; sdo:urlTemplate "{theirWebid}" ];
+  dcterms:conformsTo <#WebIDShape>;
+  dcterms:source <https://github.com/solidcouch/tiredbike/blob/0844da28a65d51a19c4f6609932229da5290d688/src/hooks/data/useSearchAccommodations.ts#L166>.
+<#travel-slow-3> a sdo:ReadAction; sdo:position 3; sdo:description "Each member’s public list."@en;
+  sdo:target [ a sdo:EntryPoint; sdo:httpMethod "GET"; sdo:urlTemplate "{ownerPod}settings/publicTypeIndex.ttl" ];
+  dcterms:conformsTo <#TypeIndexShape>;
+  dcterms:source <https://github.com/solidcouch/tiredbike/blob/0844da28a65d51a19c4f6609932229da5290d688/src/hooks/data/useSearchAccommodations.ts#L166>.
+<#travel-slow-4> a sdo:ReadAction; sdo:position 4; sdo:description "Each member’s community profile, for the offers."@en;
+  sdo:target [ a sdo:EntryPoint; sdo:httpMethod "GET"; sdo:urlTemplate "{ownerPod}hospex/tiredbike/card" ];
+  dcterms:conformsTo <#CommunityProfileShape>;
+  dcterms:source <https://github.com/solidcouch/tiredbike/blob/0844da28a65d51a19c4f6609932229da5290d688/src/hooks/data/useSearchAccommodations.ts#L166>.
+<#travel-slow-5> a sdo:ReadAction; sdo:position 5; sdo:description "Each offer, for its place on the map."@en;
+  sdo:target [ a sdo:EntryPoint; sdo:httpMethod "GET"; sdo:urlTemplate "{ownerPod}hospex/tiredbike/{offer}" ];
+  dcterms:conformsTo <#OfferShape>;
+  dcterms:source <https://github.com/solidcouch/tiredbike/blob/0844da28a65d51a19c4f6609932229da5290d688/src/hooks/data/useSearchAccommodations.ts#L166>.
+
+<urn:ujg:tired-bike:host-offers> sdo:potentialAction <#host-offers-1>, <#host-offers-2>.
+<#host-offers-1> a sdo:ReadAction; sdo:position 1; sdo:description "Which offers are there?"@en;
+  sdo:target [ a sdo:EntryPoint; sdo:httpMethod "GET"; sdo:urlTemplate "{pod}hospex/tiredbike/card" ];
+  dcterms:conformsTo <#CommunityProfileShape>;
+  dcterms:source <https://github.com/solidcouch/tiredbike/blob/0844da28a65d51a19c4f6609932229da5290d688/src/hooks/data/queries/accommodations.ts#L6>.
+<#host-offers-2> a sdo:ReadAction; sdo:position 2; sdo:description "One file per offer."@en;
+  sdo:target [ a sdo:EntryPoint; sdo:httpMethod "GET"; sdo:urlTemplate "{pod}hospex/tiredbike/{offer}" ];
+  dcterms:conformsTo <#OfferShape>;
+  dcterms:source <https://github.com/solidcouch/tiredbike/blob/0844da28a65d51a19c4f6609932229da5290d688/src/hooks/data/queries/accommodations.ts#L6>.
+
+<urn:ujg:tired-bike:host-t5> sdo:potentialAction <#host-t5-1>, <#host-t5-2>, <#host-t5-3>.
+<#host-t5-1> a sdo:UpdateAction; sdo:position 1; sdo:description "A new offer. All members may read it, as everything in this folder."@en;
+  sdo:target [ a sdo:EntryPoint; sdo:httpMethod "PUT"; sdo:urlTemplate "{pod}hospex/tiredbike/{offer}" ];
+  dcterms:conformsTo <#OfferShape>;
+  dcterms:source <https://github.com/solidcouch/tiredbike/blob/0844da28a65d51a19c4f6609932229da5290d688/src/hooks/data/useCreateAccommodation.ts#L33>.
+<#host-t5-2> a sdo:UpdateAction; sdo:position 2; sdo:description "Links the new offer from the community profile."@en;
+  sdo:target [ a sdo:EntryPoint; sdo:httpMethod "PATCH"; sdo:urlTemplate "{pod}hospex/tiredbike/card" ];
+  dcterms:conformsTo <#CommunityProfileShape>;
+  dcterms:source <https://github.com/solidcouch/tiredbike/blob/0844da28a65d51a19c4f6609932229da5290d688/src/hooks/data/useCreateAccommodation.ts#L51>.
+<#host-t5-3> a sdo:UpdateAction; sdo:position 3; sdo:description "When editing, only this: the file is read again and just the difference is sent."@en;
+  sdo:target [ a sdo:EntryPoint; sdo:httpMethod "PATCH"; sdo:urlTemplate "{pod}hospex/tiredbike/{offer}" ];
+  dcterms:conformsTo <#OfferShape>;
+  dcterms:source <https://github.com/solidcouch/tiredbike/blob/0844da28a65d51a19c4f6609932229da5290d688/src/hooks/data/useUpdateAccommodation.ts#L18>.
+
+<urn:ujg:tired-bike:host-t6> sdo:potentialAction <#host-t6-1>, <#host-t6-2>, <#host-t6-3>.
+<#host-t6-1> a sdo:UpdateAction; sdo:position 1; sdo:description "A new offer. All members may read it, as everything in this folder."@en;
+  sdo:target [ a sdo:EntryPoint; sdo:httpMethod "PUT"; sdo:urlTemplate "{pod}hospex/tiredbike/{offer}" ];
+  dcterms:conformsTo <#OfferShape>;
+  dcterms:source <https://github.com/solidcouch/tiredbike/blob/0844da28a65d51a19c4f6609932229da5290d688/src/hooks/data/useCreateAccommodation.ts#L33>.
+<#host-t6-2> a sdo:UpdateAction; sdo:position 2; sdo:description "Links the new offer from the community profile."@en;
+  sdo:target [ a sdo:EntryPoint; sdo:httpMethod "PATCH"; sdo:urlTemplate "{pod}hospex/tiredbike/card" ];
+  dcterms:conformsTo <#CommunityProfileShape>;
+  dcterms:source <https://github.com/solidcouch/tiredbike/blob/0844da28a65d51a19c4f6609932229da5290d688/src/hooks/data/useCreateAccommodation.ts#L51>.
+<#host-t6-3> a sdo:UpdateAction; sdo:position 3; sdo:description "When editing, only this: the file is read again and just the difference is sent."@en;
+  sdo:target [ a sdo:EntryPoint; sdo:httpMethod "PATCH"; sdo:urlTemplate "{pod}hospex/tiredbike/{offer}" ];
+  dcterms:conformsTo <#OfferShape>;
+  dcterms:source <https://github.com/solidcouch/tiredbike/blob/0844da28a65d51a19c4f6609932229da5290d688/src/hooks/data/useUpdateAccommodation.ts#L18>.
+
+<urn:ujg:tired-bike:host-t11> sdo:potentialAction <#host-t11-1>, <#host-t11-2>.
+<#host-t11-1> a sdo:DeleteAction; sdo:position 1; sdo:description "The file goes first, then the link."@en;
+  sdo:target [ a sdo:EntryPoint; sdo:httpMethod "DELETE"; sdo:urlTemplate "{pod}hospex/tiredbike/{offer}" ];
+  dcterms:conformsTo <#OfferShape>;
+  dcterms:source <https://github.com/solidcouch/tiredbike/blob/0844da28a65d51a19c4f6609932229da5290d688/src/hooks/data/useDeleteAccommodation.ts#L27>.
+<#host-t11-2> a sdo:UpdateAction; sdo:position 2; sdo:description "Removes the link from every community profile of this person. If it isn’t there, that is fine."@en;
+  sdo:target [ a sdo:EntryPoint; sdo:httpMethod "PATCH"; sdo:urlTemplate "{pod}hospex/tiredbike/card" ];
+  dcterms:conformsTo <#CommunityProfileShape>;
+  dcterms:source <https://github.com/solidcouch/tiredbike/blob/0844da28a65d51a19c4f6609932229da5290d688/src/hooks/data/useDeleteAccommodation.ts#L32>.
+
+<urn:ujg:tired-bike:messages-list> sdo:potentialAction <#messages-list-1>, <#messages-list-2>, <#messages-list-3>, <#messages-list-4>, <#messages-list-5>, <#messages-list-6>.
+<#messages-list-1> a sdo:ReadAction; sdo:position 1; sdo:description "Which conversations were joined?"@en;
+  sdo:target [ a sdo:EntryPoint; sdo:httpMethod "GET"; sdo:urlTemplate "{pod}settings/privateTypeIndex.ttl" ];
+  dcterms:conformsTo <#TypeIndexShape>;
+  dcterms:source <https://github.com/solidcouch/tiredbike/blob/0844da28a65d51a19c4f6609932229da5290d688/src/data/queries/chat.ts#L73>.
+<#messages-list-2> a sdo:ReadAction; sdo:position 2; sdo:description "New messages and invitations."@en;
+  sdo:target [ a sdo:EntryPoint; sdo:httpMethod "GET"; sdo:urlTemplate "{pod}inbox/" ];
+  dcterms:conformsTo <#InboxShape>;
+  dcterms:source <https://github.com/solidcouch/tiredbike/blob/0844da28a65d51a19c4f6609932229da5290d688/src/data/queries/chat.ts#L73>.
+<#messages-list-3> a sdo:ReadAction; sdo:position 3; sdo:description "Every item in the inbox."@en;
+  sdo:target [ a sdo:EntryPoint; sdo:httpMethod "GET"; sdo:urlTemplate "{pod}inbox/{notification}" ];
+  dcterms:conformsTo <#MessageNoticeShape>;
+  dcterms:source <https://github.com/solidcouch/tiredbike/blob/0844da28a65d51a19c4f6609932229da5290d688/src/data/queries/chat.ts#L73>.
+<#messages-list-4> a sdo:ReadAction; sdo:position 4; sdo:description "Title and people. Conversations somebody else started are in that person’s pod."@en;
+  sdo:target [ a sdo:EntryPoint; sdo:httpMethod "GET"; sdo:urlTemplate "{pod}hospex/messages/{chat}/index.ttl" ];
+  dcterms:conformsTo <#ChatShape>;
+  dcterms:source <https://github.com/solidcouch/tiredbike/blob/0844da28a65d51a19c4f6609932229da5290d688/src/data/queries/chat.ts#L73>.
+<#messages-list-5> a sdo:ReadAction; sdo:position 5; sdo:description "One file per day. All days are read, through the folders for year, month and day, although only the last message is shown."@en;
+  sdo:target [ a sdo:EntryPoint; sdo:httpMethod "GET"; sdo:urlTemplate "{pod}hospex/messages/{chat}/{year}/{month}/{day}/chat.ttl" ];
+  dcterms:conformsTo <#ChatDayShape>;
+  dcterms:source <https://github.com/solidcouch/tiredbike/blob/0844da28a65d51a19c4f6609932229da5290d688/src/data/queries/chat.ts#L20>.
+<#messages-list-6> a sdo:ReadAction; sdo:position 6; sdo:description "Only for one’s own conversations: who may write counts as taking part, even before joining."@en;
+  sdo:target [ a sdo:EntryPoint; sdo:httpMethod "GET"; sdo:urlTemplate "{pod}hospex/messages/{chat}/.acl" ];
+  dcterms:conformsTo <#AuthorizationShape>;
+  dcterms:source <https://github.com/solidcouch/tiredbike/blob/0844da28a65d51a19c4f6609932229da5290d688/src/pages/messages/ChatList.tsx#L65>.
+
+<urn:ujg:tired-bike:messages-chat> sdo:potentialAction <#messages-chat-1>, <#messages-chat-2>, <#messages-chat-3>, <#messages-chat-4>.
+<#messages-chat-1> a sdo:ReadAction; sdo:position 1; sdo:description "Title and people; from the pod of whoever started the conversation."@en;
+  sdo:target [ a sdo:EntryPoint; sdo:httpMethod "GET"; sdo:urlTemplate "{pod}hospex/messages/{chat}/index.ttl" ];
+  dcterms:conformsTo <#ChatShape>;
+  dcterms:source <https://github.com/solidcouch/tiredbike/blob/0844da28a65d51a19c4f6609932229da5290d688/src/data/queries/chat.ts#L20>.
+<#messages-chat-2> a sdo:ReadAction; sdo:position 2; sdo:description "All messages, one file per day."@en;
+  sdo:target [ a sdo:EntryPoint; sdo:httpMethod "GET"; sdo:urlTemplate "{pod}hospex/messages/{chat}/{year}/{month}/{day}/chat.ttl" ];
+  dcterms:conformsTo <#ChatDayShape>;
+  dcterms:source <https://github.com/solidcouch/tiredbike/blob/0844da28a65d51a19c4f6609932229da5290d688/src/data/queries/chat.ts#L20>.
+<#messages-chat-3> a sdo:ReadAction; sdo:position 3; sdo:description "Name and photo of everybody in it."@en;
+  sdo:target [ a sdo:EntryPoint; sdo:httpMethod "GET"; sdo:urlTemplate "{ownerPod}hospex/tiredbike/card" ];
+  dcterms:conformsTo <#CommunityProfileShape>;
+  dcterms:source <https://github.com/solidcouch/tiredbike/blob/0844da28a65d51a19c4f6609932229da5290d688/src/hooks/data/queries/hospex.ts#L22>.
+<#messages-chat-4> a sdo:DeleteAction; sdo:position 4; sdo:description "Opening a conversation removes its notices from the inbox: that is how messages become read."@en;
+  sdo:target [ a sdo:EntryPoint; sdo:httpMethod "DELETE"; sdo:urlTemplate "{pod}inbox/{notification}" ];
+  dcterms:conformsTo <#MessageNoticeShape>;
+  dcterms:source <https://github.com/solidcouch/tiredbike/blob/0844da28a65d51a19c4f6609932229da5290d688/src/pages/messages/Messages.tsx#L217>.
+
+<urn:ujg:tired-bike:messages-invite> sdo:potentialAction <#messages-invite-1>, <#messages-invite-2>.
+<#messages-invite-1> a sdo:ReadAction; sdo:position 1; sdo:description "Read from the other person’s pod."@en;
+  sdo:target [ a sdo:EntryPoint; sdo:httpMethod "GET"; sdo:urlTemplate "{ownerPod}hospex/messages/{chat}/index.ttl" ];
+  dcterms:conformsTo <#ChatShape>;
+  dcterms:source <https://github.com/solidcouch/tiredbike/blob/0844da28a65d51a19c4f6609932229da5290d688/src/data/queries/chat.ts#L20>.
+<#messages-invite-2> a sdo:ReadAction; sdo:position 2; sdo:description "The messages can be read before joining."@en;
+  sdo:target [ a sdo:EntryPoint; sdo:httpMethod "GET"; sdo:urlTemplate "{ownerPod}hospex/messages/{chat}/{year}/{month}/{day}/chat.ttl" ];
+  dcterms:conformsTo <#ChatDayShape>;
+  dcterms:source <https://github.com/solidcouch/tiredbike/blob/0844da28a65d51a19c4f6609932229da5290d688/src/data/queries/chat.ts#L20>.
+
+<urn:ujg:tired-bike:messages-nochat> sdo:potentialAction <#messages-nochat-1>.
+<#messages-nochat-1> a sdo:ReadAction; sdo:position 1; sdo:description "No conversation there, or refused. The page doesn’t tell which."@en;
+  sdo:target [ a sdo:EntryPoint; sdo:httpMethod "GET"; sdo:urlTemplate "{ownerPod}hospex/messages/{chat}/index.ttl" ];
+  dcterms:conformsTo <#ChatShape>;
+  dcterms:source <https://github.com/solidcouch/tiredbike/blob/0844da28a65d51a19c4f6609932229da5290d688/src/data/queries/chat.ts#L20>.
+
+<urn:ujg:tired-bike:messages-old> sdo:potentialAction <#messages-old-1>.
+<#messages-old-1> a sdo:ReadAction; sdo:position 1; sdo:description "In the old format each person kept their own half. The other half is read from the other pod."@en;
+  sdo:target [ a sdo:EntryPoint; sdo:httpMethod "GET"; sdo:urlTemplate "{ownerPod}hospex/messages/{chat}/index.ttl" ];
+  dcterms:conformsTo <#ChatShape>;
+  dcterms:source <https://github.com/solidcouch/tiredbike/blob/0844da28a65d51a19c4f6609932229da5290d688/src/data/queries/chat.ts#L60>.
+
+<urn:ujg:tired-bike:messages-t9> sdo:potentialAction <#messages-t9-1>, <#messages-t9-2>, <#messages-t9-3>, <#messages-t9-4>, <#messages-t9-5>, <#messages-t9-6>.
+<#messages-t9-1> a sdo:UpdateAction; sdo:position 1; sdo:description "The new conversation. Only the sender is noted as taking part so far."@en;
+  sdo:target [ a sdo:EntryPoint; sdo:httpMethod "PUT"; sdo:urlTemplate "{pod}hospex/messages/{chat}/index.ttl" ];
+  dcterms:conformsTo <#ChatShape>;
+  dcterms:source <https://github.com/solidcouch/tiredbike/blob/0844da28a65d51a19c4f6609932229da5290d688/src/hooks/data/mutations/chat.ts#L53>.
+<#messages-t9-2> a sdo:ReadAction; sdo:position 2; sdo:description "Only to learn where its access rules are."@en;
+  sdo:target [ a sdo:EntryPoint; sdo:httpMethod "HEAD"; sdo:urlTemplate "{pod}hospex/messages/{chat}/" ];
+  dcterms:source <https://github.com/solidcouch/tiredbike/blob/0844da28a65d51a19c4f6609932229da5290d688/src/utils/helpers.ts#L120>.
+<#messages-t9-3> a sdo:UpdateAction; sdo:position 3; sdo:description "The other person may read and add, but not change or delete."@en;
+  sdo:target [ a sdo:EntryPoint; sdo:httpMethod "PUT"; sdo:urlTemplate "{pod}hospex/messages/{chat}/.acl" ];
+  dcterms:conformsTo <#AuthorizationShape>;
+  dcterms:source <https://github.com/solidcouch/tiredbike/blob/0844da28a65d51a19c4f6609932229da5290d688/src/hooks/data/mutations/chat.ts#L82>.
+<#messages-t9-4> a sdo:UpdateAction; sdo:position 4; sdo:description "Remembers the conversation. Tries to extend an existing entry; if there is none, a second PATCH adds one."@en;
+  sdo:target [ a sdo:EntryPoint; sdo:httpMethod "PATCH"; sdo:urlTemplate "{pod}settings/privateTypeIndex.ttl" ];
+  dcterms:conformsTo <#TypeIndexShape>;
+  dcterms:source <https://github.com/solidcouch/tiredbike/blob/0844da28a65d51a19c4f6609932229da5290d688/src/pages/messages/NewChat.tsx#L86>.
+<#messages-t9-5> a sdo:UpdateAction; sdo:position 5; sdo:description "Adds the message to the file of the day (UTC), which is made if needed."@en;
+  sdo:target [ a sdo:EntryPoint; sdo:httpMethod "PATCH"; sdo:urlTemplate "{pod}hospex/messages/{chat}/{year}/{month}/{day}/chat.ttl" ];
+  dcterms:conformsTo <#ChatDayShape>;
+  dcterms:source <https://github.com/solidcouch/tiredbike/blob/0844da28a65d51a19c4f6609932229da5290d688/src/hooks/data/mutations/chat.ts#L122>.
+<#messages-t9-6> a sdo:CreateAction; sdo:position 6; sdo:description "A notice with the full text, to the inbox of each other person."@en;
+  sdo:target [ a sdo:EntryPoint; sdo:httpMethod "POST"; sdo:urlTemplate "{ownerPod}inbox/" ];
+  dcterms:conformsTo <#MessageNoticeShape>;
+  dcterms:source <https://github.com/solidcouch/tiredbike/blob/0844da28a65d51a19c4f6609932229da5290d688/src/hooks/data/mutations/chat.ts#L167>.
+
+<urn:ujg:tired-bike:messages-t11> sdo:potentialAction <#messages-t11-1>, <#messages-t11-2>.
+<#messages-t11-1> a sdo:UpdateAction; sdo:position 1; sdo:description "Adds the message to the file of the day (UTC), which is made if needed. It is in the pod of whoever started the conversation, not always in the writer’s."@en;
+  sdo:target [ a sdo:EntryPoint; sdo:httpMethod "PATCH"; sdo:urlTemplate "{ownerPod}hospex/messages/{chat}/{year}/{month}/{day}/chat.ttl" ];
+  dcterms:conformsTo <#ChatDayShape>;
+  dcterms:source <https://github.com/solidcouch/tiredbike/blob/0844da28a65d51a19c4f6609932229da5290d688/src/hooks/data/mutations/chat.ts#L122>.
+<#messages-t11-2> a sdo:CreateAction; sdo:position 2; sdo:description "A notice with the full text, to the inbox of each other person."@en;
+  sdo:target [ a sdo:EntryPoint; sdo:httpMethod "POST"; sdo:urlTemplate "{ownerPod}inbox/" ];
+  dcterms:conformsTo <#MessageNoticeShape>;
+  dcterms:source <https://github.com/solidcouch/tiredbike/blob/0844da28a65d51a19c4f6609932229da5290d688/src/hooks/data/mutations/chat.ts#L167>.
+
+<urn:ujg:tired-bike:messages-t14> sdo:potentialAction <#messages-t14-1>, <#messages-t14-2>, <#messages-t14-3>.
+<#messages-t14-1> a sdo:ReadAction; sdo:position 1; sdo:description "Is this person already noted?"@en;
+  sdo:target [ a sdo:EntryPoint; sdo:httpMethod "GET"; sdo:urlTemplate "{ownerPod}hospex/messages/{chat}/index.ttl" ];
+  dcterms:conformsTo <#ChatShape>;
+  dcterms:source <https://github.com/solidcouch/tiredbike/blob/0844da28a65d51a19c4f6609932229da5290d688/src/hooks/data/mutations/chat.ts#L178>.
+<#messages-t14-2> a sdo:UpdateAction; sdo:position 2; sdo:description "Adds oneself to the conversation, in the other person’s pod."@en;
+  sdo:target [ a sdo:EntryPoint; sdo:httpMethod "PATCH"; sdo:urlTemplate "{ownerPod}hospex/messages/{chat}/index.ttl" ];
+  dcterms:conformsTo <#ChatShape>;
+  dcterms:source <https://github.com/solidcouch/tiredbike/blob/0844da28a65d51a19c4f6609932229da5290d688/src/pages/messages/Messages.tsx#L444>.
+<#messages-t14-3> a sdo:UpdateAction; sdo:position 3; sdo:description "Remembers the conversation in the own pod."@en;
+  sdo:target [ a sdo:EntryPoint; sdo:httpMethod "PATCH"; sdo:urlTemplate "{pod}settings/privateTypeIndex.ttl" ];
+  dcterms:conformsTo <#TypeIndexShape>;
+  dcterms:source <https://github.com/solidcouch/tiredbike/blob/0844da28a65d51a19c4f6609932229da5290d688/src/pages/messages/Messages.tsx#L450>.
+
+<urn:ujg:tired-bike:messages-t15> sdo:potentialAction <#messages-t15-1>.
+<#messages-t15-1> a sdo:DeleteAction; sdo:position 1; sdo:description "Every notice about this conversation. The other person isn’t told."@en;
+  sdo:target [ a sdo:EntryPoint; sdo:httpMethod "DELETE"; sdo:urlTemplate "{pod}inbox/{notification}" ];
+  dcterms:conformsTo <#MessageNoticeShape>;
+  dcterms:source <https://github.com/solidcouch/tiredbike/blob/0844da28a65d51a19c4f6609932229da5290d688/src/pages/messages/Messages.tsx#L463>.
+
+<urn:ujg:tired-bike:profile-own> sdo:potentialAction <#profile-own-1>, <#profile-own-2>, <#profile-own-3>.
+<#profile-own-1> a sdo:ReadAction; sdo:position 1; sdo:description "Interests come from the WebID document."@en;
+  sdo:target [ a sdo:EntryPoint; sdo:httpMethod "GET"; sdo:urlTemplate "{webid}" ];
+  dcterms:conformsTo <#WebIDShape>;
+  dcterms:source <https://github.com/solidcouch/tiredbike/blob/0844da28a65d51a19c4f6609932229da5290d688/src/hooks/data/queries/profile.ts#L23>.
+<#profile-own-2> a sdo:ReadAction; sdo:position 2; sdo:description "Name, photo and text for this community."@en;
+  sdo:target [ a sdo:EntryPoint; sdo:httpMethod "GET"; sdo:urlTemplate "{pod}hospex/tiredbike/card" ];
+  dcterms:conformsTo <#CommunityProfileShape>;
+  dcterms:source <https://github.com/solidcouch/tiredbike/blob/0844da28a65d51a19c4f6609932229da5290d688/src/hooks/data/queries/hospex.ts#L22>.
+<#profile-own-3> a sdo:ReadAction; sdo:position 3; sdo:description "The photo."@en;
+  sdo:target [ a sdo:EntryPoint; sdo:httpMethod "GET"; sdo:urlTemplate "{pod}hospex/tiredbike/{photo}" ];
+  dcterms:source <https://github.com/solidcouch/tiredbike/blob/0844da28a65d51a19c4f6609932229da5290d688/src/hooks/data/useFile.ts#L51>.
+
+<urn:ujg:tired-bike:profile-person> sdo:potentialAction <#profile-person-1>, <#profile-person-2>, <#profile-person-3>, <#profile-person-4>.
+<#profile-person-1> a sdo:ReadAction; sdo:position 1; sdo:description "Interests, and whether they know this person."@en;
+  sdo:target [ a sdo:EntryPoint; sdo:httpMethod "GET"; sdo:urlTemplate "{theirWebid}" ];
+  dcterms:conformsTo <#WebIDShape>;
+  dcterms:source <https://github.com/solidcouch/tiredbike/blob/0844da28a65d51a19c4f6609932229da5290d688/src/hooks/data/queries/profile.ts#L23>.
+<#profile-person-2> a sdo:ReadAction; sdo:position 2; sdo:description "Leads to the community profile."@en;
+  sdo:target [ a sdo:EntryPoint; sdo:httpMethod "GET"; sdo:urlTemplate "{ownerPod}settings/publicTypeIndex.ttl" ];
+  dcterms:conformsTo <#TypeIndexShape>;
+  dcterms:source <https://github.com/solidcouch/tiredbike/blob/0844da28a65d51a19c4f6609932229da5290d688/src/hooks/data/queries/hospex.ts#L22>.
+<#profile-person-3> a sdo:ReadAction; sdo:position 3; sdo:description "Name, photo and text. Only members and contacts may read it."@en;
+  sdo:target [ a sdo:EntryPoint; sdo:httpMethod "GET"; sdo:urlTemplate "{ownerPod}hospex/tiredbike/card" ];
+  dcterms:conformsTo <#CommunityProfileShape>;
+  dcterms:source <https://github.com/solidcouch/tiredbike/blob/0844da28a65d51a19c4f6609932229da5290d688/src/hooks/data/queries/hospex.ts#L22>.
+<#profile-person-4> a sdo:ReadAction; sdo:position 4; sdo:description "The photo."@en;
+  sdo:target [ a sdo:EntryPoint; sdo:httpMethod "GET"; sdo:urlTemplate "{ownerPod}hospex/tiredbike/{photo}" ];
+  dcterms:source <https://github.com/solidcouch/tiredbike/blob/0844da28a65d51a19c4f6609932229da5290d688/src/hooks/data/useFile.ts#L51>.
+
+<urn:ujg:tired-bike:profile-t2> sdo:potentialAction <#profile-t2-1>, <#profile-t2-2>, <#profile-t2-3>, <#profile-t2-4>.
+<#profile-t2-1> a sdo:CreateAction; sdo:position 1; sdo:description "Only with a new photo: the picture goes into the community folder under a name the pod chooses."@en;
+  sdo:target [ a sdo:EntryPoint; sdo:httpMethod "POST"; sdo:urlTemplate "{pod}hospex/tiredbike/" ];
+  dcterms:source <https://github.com/solidcouch/tiredbike/blob/0844da28a65d51a19c4f6609932229da5290d688/src/hooks/data/useFile.ts#L67>.
+<#profile-t2-2> a sdo:ReadAction; sdo:position 2; sdo:description "Read again, to send only the difference."@en;
+  sdo:target [ a sdo:EntryPoint; sdo:httpMethod "GET"; sdo:urlTemplate "{pod}hospex/tiredbike/card" ];
+  dcterms:conformsTo <#CommunityProfileShape>;
+  dcterms:source <https://github.com/solidcouch/tiredbike/blob/0844da28a65d51a19c4f6609932229da5290d688/src/hooks/data/useRdfDocument.ts#L218>.
+<#profile-t2-3> a sdo:UpdateAction; sdo:position 3; sdo:description "Name, text in all languages, and photo. The WebID document keeps its own name and photo."@en;
+  sdo:target [ a sdo:EntryPoint; sdo:httpMethod "PATCH"; sdo:urlTemplate "{pod}hospex/tiredbike/card" ];
+  dcterms:conformsTo <#CommunityProfileShape>;
+  dcterms:source <https://github.com/solidcouch/tiredbike/blob/0844da28a65d51a19c4f6609932229da5290d688/src/hooks/data/useProfile.ts#L210>.
+<#profile-t2-4> a sdo:DeleteAction; sdo:position 4; sdo:description "The old photo, once the new one is saved."@en;
+  sdo:target [ a sdo:EntryPoint; sdo:httpMethod "DELETE"; sdo:urlTemplate "{pod}hospex/tiredbike/{photo}" ];
+  dcterms:source <https://github.com/solidcouch/tiredbike/blob/0844da28a65d51a19c4f6609932229da5290d688/src/hooks/data/useFile.ts#L94>.
+
+<urn:ujg:tired-bike:profile-t6> sdo:potentialAction <#profile-t6-1>.
+<#profile-t6-1> a sdo:UpdateAction; sdo:position 1; sdo:description "Saved at once, without “Save changes”, in the public WebID document."@en;
+  sdo:target [ a sdo:EntryPoint; sdo:httpMethod "PATCH"; sdo:urlTemplate "{webid}" ];
+  dcterms:conformsTo <#WebIDShape>;
+  dcterms:source <https://github.com/solidcouch/tiredbike/blob/0844da28a65d51a19c4f6609932229da5290d688/src/hooks/data/useProfile.ts#L240>.
+
+<urn:ujg:tired-bike:profile-t7> sdo:potentialAction <#profile-t7-1>.
+<#profile-t7-1> a sdo:UpdateAction; sdo:position 1; sdo:description "Removed at once, from the document it was found in."@en;
+  sdo:target [ a sdo:EntryPoint; sdo:httpMethod "PATCH"; sdo:urlTemplate "{webid}" ];
+  dcterms:conformsTo <#WebIDShape>;
+  dcterms:source <https://github.com/solidcouch/tiredbike/blob/0844da28a65d51a19c4f6609932229da5290d688/src/hooks/data/useProfile.ts#L240>.
+
+<urn:ujg:tired-bike:contacts-list> sdo:potentialAction <#contacts-list-1>, <#contacts-list-2>, <#contacts-list-3>, <#contacts-list-4>.
+<#contacts-list-1> a sdo:ReadAction; sdo:position 1; sdo:description "Whom does this person know?"@en;
+  sdo:target [ a sdo:EntryPoint; sdo:httpMethod "GET"; sdo:urlTemplate "{webid}" ];
+  dcterms:conformsTo <#WebIDShape>;
+  dcterms:source <https://github.com/solidcouch/tiredbike/blob/0844da28a65d51a19c4f6609932229da5290d688/src/hooks/data/queries/contacts.ts#L5>.
+<#contacts-list-2> a sdo:ReadAction; sdo:position 2; sdo:description "Each contact’s profile: a contact counts only if both name each other."@en;
+  sdo:target [ a sdo:EntryPoint; sdo:httpMethod "GET"; sdo:urlTemplate "{theirWebid}" ];
+  dcterms:conformsTo <#WebIDShape>;
+  dcterms:source <https://github.com/solidcouch/tiredbike/blob/0844da28a65d51a19c4f6609932229da5290d688/src/hooks/data/queries/contacts.ts#L5>.
+<#contacts-list-3> a sdo:ReadAction; sdo:position 3; sdo:description "Open requests."@en;
+  sdo:target [ a sdo:EntryPoint; sdo:httpMethod "GET"; sdo:urlTemplate "{pod}inbox/" ];
+  dcterms:conformsTo <#InboxShape>;
+  dcterms:source <https://github.com/solidcouch/tiredbike/blob/0844da28a65d51a19c4f6609932229da5290d688/src/hooks/data/queries/contacts.ts#L14>.
+<#contacts-list-4> a sdo:ReadAction; sdo:position 4; sdo:description "Every item in the inbox, to find the requests."@en;
+  sdo:target [ a sdo:EntryPoint; sdo:httpMethod "GET"; sdo:urlTemplate "{pod}inbox/{notification}" ];
+  dcterms:conformsTo <#ContactRequestShape>;
+  dcterms:source <https://github.com/solidcouch/tiredbike/blob/0844da28a65d51a19c4f6609932229da5290d688/src/hooks/data/queries/contacts.ts#L14>.
+
+<urn:ujg:tired-bike:contacts-t1> sdo:potentialAction <#contacts-t1-1>, <#contacts-t1-2>, <#contacts-t1-3>, <#contacts-t1-4>, <#contacts-t1-5>.
+<#contacts-t1-1> a sdo:UpdateAction; sdo:position 1; sdo:description "Written into the public WebID document before the other person has agreed."@en;
+  sdo:target [ a sdo:EntryPoint; sdo:httpMethod "PATCH"; sdo:urlTemplate "{webid}" ];
+  dcterms:conformsTo <#WebIDShape>;
+  dcterms:source <https://github.com/solidcouch/tiredbike/blob/0844da28a65d51a19c4f6609932229da5290d688/src/hooks/data/useContacts.ts#L240>.
+<#contacts-t1-2> a sdo:CreateAction; sdo:position 2; sdo:description "The request, with the text."@en;
+  sdo:target [ a sdo:EntryPoint; sdo:httpMethod "POST"; sdo:urlTemplate "{ownerPod}inbox/" ];
+  dcterms:conformsTo <#ContactRequestShape>;
+  dcterms:source <https://github.com/solidcouch/tiredbike/blob/0844da28a65d51a19c4f6609932229da5290d688/src/hooks/data/useContacts.ts#L168>.
+<#contacts-t1-3> a sdo:ReadAction; sdo:position 3; sdo:description "Only to learn where its access rules are."@en;
+  sdo:target [ a sdo:EntryPoint; sdo:httpMethod "HEAD"; sdo:urlTemplate "{pod}hospex/tiredbike/" ];
+  dcterms:source <https://github.com/solidcouch/tiredbike/blob/0844da28a65d51a19c4f6609932229da5290d688/src/utils/helpers.ts#L120>.
+<#contacts-t1-4> a sdo:ReadAction; sdo:position 4; sdo:description "The rules so far."@en;
+  sdo:target [ a sdo:EntryPoint; sdo:httpMethod "GET"; sdo:urlTemplate "{pod}hospex/tiredbike/.acl" ];
+  dcterms:conformsTo <#AuthorizationShape>;
+  dcterms:source <https://github.com/solidcouch/tiredbike/blob/0844da28a65d51a19c4f6609932229da5290d688/src/hooks/data/access.ts#L158>.
+<#contacts-t1-5> a sdo:UpdateAction; sdo:position 5; sdo:description "The contact may read the whole community folder, also if they aren’t a member."@en;
+  sdo:target [ a sdo:EntryPoint; sdo:httpMethod "PATCH"; sdo:urlTemplate "{pod}hospex/tiredbike/.acl" ];
+  dcterms:conformsTo <#AuthorizationShape>;
+  dcterms:source <https://github.com/solidcouch/tiredbike/blob/0844da28a65d51a19c4f6609932229da5290d688/src/hooks/data/useContacts.ts#L266>.
+
+<urn:ujg:tired-bike:contacts-t7> sdo:potentialAction <#contacts-t7-1>, <#contacts-t7-2>, <#contacts-t7-3>, <#contacts-t7-4>, <#contacts-t7-5>.
+<#contacts-t7-1> a sdo:UpdateAction; sdo:position 1; sdo:description "Now both WebID documents name each other."@en;
+  sdo:target [ a sdo:EntryPoint; sdo:httpMethod "PATCH"; sdo:urlTemplate "{webid}" ];
+  dcterms:conformsTo <#WebIDShape>;
+  dcterms:source <https://github.com/solidcouch/tiredbike/blob/0844da28a65d51a19c4f6609932229da5290d688/src/hooks/data/useContacts.ts#L240>.
+<#contacts-t7-2> a sdo:DeleteAction; sdo:position 2; sdo:description "The request is done."@en;
+  sdo:target [ a sdo:EntryPoint; sdo:httpMethod "DELETE"; sdo:urlTemplate "{pod}inbox/{notification}" ];
+  dcterms:conformsTo <#ContactRequestShape>;
+  dcterms:source <https://github.com/solidcouch/tiredbike/blob/0844da28a65d51a19c4f6609932229da5290d688/src/hooks/data/useContacts.ts#L225>.
+<#contacts-t7-3> a sdo:ReadAction; sdo:position 3; sdo:description "Only to learn where its access rules are."@en;
+  sdo:target [ a sdo:EntryPoint; sdo:httpMethod "HEAD"; sdo:urlTemplate "{pod}hospex/tiredbike/" ];
+  dcterms:source <https://github.com/solidcouch/tiredbike/blob/0844da28a65d51a19c4f6609932229da5290d688/src/utils/helpers.ts#L120>.
+<#contacts-t7-4> a sdo:ReadAction; sdo:position 4; sdo:description "The rules so far."@en;
+  sdo:target [ a sdo:EntryPoint; sdo:httpMethod "GET"; sdo:urlTemplate "{pod}hospex/tiredbike/.acl" ];
+  dcterms:conformsTo <#AuthorizationShape>;
+  dcterms:source <https://github.com/solidcouch/tiredbike/blob/0844da28a65d51a19c4f6609932229da5290d688/src/hooks/data/access.ts#L158>.
+<#contacts-t7-5> a sdo:UpdateAction; sdo:position 5; sdo:description "The contact may read the whole community folder, also if they aren’t a member."@en;
+  sdo:target [ a sdo:EntryPoint; sdo:httpMethod "PATCH"; sdo:urlTemplate "{pod}hospex/tiredbike/.acl" ];
+  dcterms:conformsTo <#AuthorizationShape>;
+  dcterms:source <https://github.com/solidcouch/tiredbike/blob/0844da28a65d51a19c4f6609932229da5290d688/src/hooks/data/useContacts.ts#L266>.
+
+<urn:ujg:tired-bike:contacts-t8> sdo:potentialAction <#contacts-t8-1>.
+<#contacts-t8-1> a sdo:DeleteAction; sdo:position 1; sdo:description "The request is gone without an answer."@en;
+  sdo:target [ a sdo:EntryPoint; sdo:httpMethod "DELETE"; sdo:urlTemplate "{pod}inbox/{notification}" ];
+  dcterms:conformsTo <#ContactRequestShape>;
+  dcterms:source <https://github.com/solidcouch/tiredbike/blob/0844da28a65d51a19c4f6609932229da5290d688/src/hooks/data/useContacts.ts#L197>.
+
+<#CommunityShape> a sh:NodeShape; sh:name "Community";
+  sh:targetClass hospex:Community;
+  sh:property [ sh:path sioc:name; sh:order 0; sh:datatype xsd:string; sh:minCount 1; sh:description "With its language. Can be given in several."@en ];
+  sh:property [ sh:path sioc:about; sh:order 1; sh:datatype xsd:string; sh:minCount 1; sh:description "With its language. Can be given in several."@en ];
+  sh:property [ sh:path sioc:note; sh:order 2; sh:datatype xsd:string; sh:description "A short saying. With its language. Can be given in several."@en ];
+  sh:property [ sh:path foaf:logo; sh:order 3; sh:nodeKind sh:IRI ];
+  sh:property [ sh:path ldp:inbox; sh:order 4; sh:nodeKind sh:IRI; sh:maxCount 1 ];
+  sh:property [ sh:path sioc:has_usergroup; sh:order 5; sh:node <#MemberListShape>; sh:minCount 1 ];
+  sh:property [ sh:path schema:termsOfService; sh:order 6; sh:datatype xsd:string; sh:description "Markdown. With its language. Can be given in several."@en ].
+
+<#MemberListShape> a sh:NodeShape; sh:name "MemberList";
+  sh:targetClass vcard:Group;
+  sh:property [ sh:path sioc:usergroup_of; sh:order 0; sh:nodeKind sh:IRI; sh:minCount 1; sh:maxCount 1 ];
+  sh:property [ sh:path vcard:hasMember; sh:order 1; sh:nodeKind sh:IRI ].
+
+<#WebIDShape> a sh:NodeShape; sh:name "WebID";
+  sh:property [ sh:path solid:oidcIssuer; sh:order 0; sh:nodeKind sh:IRI; sh:minCount 1 ];
+  sh:property [ sh:path pim:storage; sh:order 1; sh:nodeKind sh:IRI ];
+  sh:property [ sh:path ldp:inbox; sh:order 2; sh:nodeKind sh:IRI; sh:maxCount 1 ];
+  sh:property [ sh:path pim:preferencesFile; sh:order 3; sh:nodeKind sh:IRI; sh:maxCount 1 ];
+  sh:property [ sh:path solid:publicTypeIndex; sh:order 4; sh:nodeKind sh:IRI ];
+  sh:property [ sh:path foaf:knows; sh:order 5; sh:nodeKind sh:IRI ];
+  sh:property [ sh:path foaf:topic_interest; sh:order 6; sh:nodeKind sh:IRI; sh:description "An entry in Wikidata."@en ].
+
+<#PreferencesShape> a sh:NodeShape; sh:name "Preferences";
+  sh:targetClass pim:ConfigurationFile;
+  sh:property [ sh:path solid:privateTypeIndex; sh:order 0; sh:nodeKind sh:IRI; sh:description "Stated about the WebID."@en ].
+
+<#TypeIndexShape> a sh:NodeShape; sh:name "TypeIndex";
+  sh:targetClass solid:TypeRegistration;
+  sh:property [ sh:path solid:forClass; sh:order 0; sh:nodeKind sh:IRI; sh:minCount 1; sh:description "hospex:PersonalHospexDocument or meeting:LongChat"@en ];
+  sh:property [ sh:path solid:instance; sh:order 1; sh:nodeKind sh:IRI ].
+
+<#CommunityProfileShape> a sh:NodeShape; sh:name "CommunityProfile";
+  sh:property [ sh:path sioc:member_of; sh:order 0; sh:nodeKind sh:IRI; sh:minCount 1 ];
+  sh:property [ sh:path hospex:storage; sh:order 1; sh:nodeKind sh:IRI; sh:minCount 1; sh:maxCount 1 ];
+  sh:property [ sh:path foaf:name; sh:order 2; sh:datatype xsd:string; sh:maxCount 1 ];
+  sh:property [ sh:path vcard:note; sh:order 3; sh:datatype xsd:string; sh:description "The “About me” text. With its language. Can be given in several."@en ];
+  sh:property [ sh:path vcard:hasPhoto; sh:order 4; sh:nodeKind sh:IRI; sh:maxCount 1 ];
+  sh:property [ sh:path hospex:offers; sh:order 5; sh:nodeKind sh:IRI ];
+  sh:property [ sh:path pim:preferencesFile; sh:order 6; sh:nodeKind sh:IRI; sh:description "The file with the email address."@en ].
+
+<#EmailSettingsShape> a sh:NodeShape; sh:name "EmailSettings";
+  sh:property [ sh:path foaf:mbox; sh:order 0; sh:datatype xsd:string; sh:minCount 1; sh:maxCount 1; sh:description "As plain text, not as a mailto: link."@en ].
+
+<#OfferShape> a sh:NodeShape; sh:name "Offer";
+  sh:targetClass hospex:Accommodation;
+  sh:property [ sh:path dcterms:description; sh:order 0; sh:datatype xsd:string; sh:description "With its language. Can be given in several."@en ];
+  sh:property [ sh:path geo:location; sh:order 1; sh:node <#PlaceShape>; sh:minCount 1; sh:maxCount 1 ];
+  sh:property [ sh:path hospex:offeredBy; sh:order 2; sh:nodeKind sh:IRI; sh:minCount 1; sh:maxCount 1 ].
+
+<#PlaceShape> a sh:NodeShape; sh:name "Place";
+  sh:targetClass geo:Point;
+  sh:property [ sh:path geo:lat; sh:order 0; sh:datatype xsd:decimal; sh:minCount 1; sh:maxCount 1 ];
+  sh:property [ sh:path geo:long; sh:order 1; sh:datatype xsd:decimal; sh:minCount 1; sh:maxCount 1 ].
+
+<#ChatShape> a sh:NodeShape; sh:name "Chat";
+  sh:targetClass meeting:LongChat;
+  sh:property [ sh:path dc:title; sh:order 0; sh:datatype xsd:string; sh:minCount 1; sh:maxCount 1 ];
+  sh:property [ sh:path flow:participation; sh:order 1; sh:node <#ParticipationShape>; sh:minCount 1 ].
+
+<#ParticipationShape> a sh:NodeShape; sh:name "Participation";
+  sh:property [ sh:path flow:participant; sh:order 0; sh:nodeKind sh:IRI; sh:minCount 1; sh:maxCount 1 ];
+  sh:property [ sh:path cal:dtstart; sh:order 1; sh:datatype xsd:dateTime; sh:minCount 1; sh:maxCount 1 ];
+  sh:property [ sh:path dcterms:references; sh:order 2; sh:nodeKind sh:IRI; sh:description "Only in the old format: the other half of the conversation."@en ].
+
+<#ChatDayShape> a sh:NodeShape; sh:name "ChatDay";
+  sh:property [ sh:path flow:message; sh:order 0; sh:node <#MessageShape>; sh:minCount 1 ].
+
+<#MessageShape> a sh:NodeShape; sh:name "Message";
+  sh:property [ sh:path sioc:content; sh:order 0; sh:datatype xsd:string; sh:minCount 1; sh:maxCount 1 ];
+  sh:property [ sh:path dcterms:created; sh:order 1; sh:datatype xsd:dateTime; sh:minCount 1; sh:maxCount 1 ];
+  sh:property [ sh:path foaf:maker; sh:order 2; sh:nodeKind sh:IRI; sh:minCount 1; sh:maxCount 1 ].
+
+<#InboxShape> a sh:NodeShape; sh:name "Inbox";
+  sh:targetClass ldp:Container;
+  sh:property [ sh:path ldp:contains; sh:order 0; sh:nodeKind sh:IRI ].
+
+<#MessageNoticeShape> a sh:NodeShape; sh:name "MessageNotice";
+  sh:targetClass as:Create;
+  sh:property [ sh:path as:actor; sh:order 0; sh:nodeKind sh:IRI; sh:minCount 1; sh:maxCount 1 ];
+  sh:property [ sh:path as:object; sh:order 1; sh:node <#NoticeMessageShape>; sh:minCount 1; sh:maxCount 1 ];
+  sh:property [ sh:path as:target; sh:order 2; sh:nodeKind sh:IRI; sh:minCount 1; sh:maxCount 1; sh:description "The conversation."@en ].
+
+<#NoticeMessageShape> a sh:NodeShape; sh:name "NoticeMessage";
+  sh:targetClass sdo:Message;
+  sh:property [ sh:path sioc:content; sh:order 0; sh:datatype xsd:string; sh:minCount 1; sh:maxCount 1 ];
+  sh:property [ sh:path dcterms:created; sh:order 1; sh:datatype xsd:dateTime; sh:minCount 1; sh:maxCount 1 ].
+
+<#ContactRequestShape> a sh:NodeShape; sh:name "ContactRequest";
+  sh:targetClass as:Invite;
+  sh:property [ sh:path as:actor; sh:order 0; sh:nodeKind sh:IRI; sh:minCount 1; sh:maxCount 1 ];
+  sh:property [ sh:path as:content; sh:order 1; sh:datatype xsd:string; sh:minCount 1; sh:maxCount 1 ];
+  sh:property [ sh:path as:object; sh:order 2; sh:node <#RelationshipShape>; sh:minCount 1; sh:maxCount 1 ];
+  sh:property [ sh:path as:target; sh:order 3; sh:nodeKind sh:IRI; sh:minCount 1; sh:maxCount 1 ];
+  sh:property [ sh:path as:updated; sh:order 4; sh:datatype xsd:dateTime; sh:minCount 1; sh:maxCount 1 ].
+
+<#RelationshipShape> a sh:NodeShape; sh:name "Relationship";
+  sh:targetClass as:Relationship;
+  sh:property [ sh:path as:subject; sh:order 0; sh:nodeKind sh:IRI; sh:minCount 1; sh:maxCount 1 ];
+  sh:property [ sh:path as:relationship; sh:order 1; sh:nodeKind sh:IRI; sh:minCount 1; sh:maxCount 1; sh:description "Always foaf:knows."@en ];
+  sh:property [ sh:path as:object; sh:order 2; sh:nodeKind sh:IRI; sh:minCount 1; sh:maxCount 1 ].
+
+<#JoinShape> a sh:NodeShape; sh:name "Join";
+  sh:targetClass as:Join;
+  sh:property [ sh:path as:actor; sh:order 0; sh:nodeKind sh:IRI; sh:minCount 1; sh:maxCount 1 ];
+  sh:property [ sh:path as:object; sh:order 1; sh:nodeKind sh:IRI; sh:minCount 1; sh:maxCount 1; sh:description "The community."@en ].
+
+<#AuthorizationShape> a sh:NodeShape; sh:name "Authorization";
+  sh:targetClass acl:Authorization;
+  sh:property [ sh:path acl:accessTo; sh:order 0; sh:nodeKind sh:IRI; sh:minCount 1; sh:maxCount 1 ];
+  sh:property [ sh:path acl:default; sh:order 1; sh:nodeKind sh:IRI; sh:maxCount 1 ];
+  sh:property [ sh:path acl:agent; sh:order 2; sh:nodeKind sh:IRI ];
+  sh:property [ sh:path acl:agentGroup; sh:order 3; sh:nodeKind sh:IRI ];
+  sh:property [ sh:path acl:agentClass; sh:order 4; sh:nodeKind sh:IRI ];
+  sh:property [ sh:path acl:mode; sh:order 5; sh:nodeKind sh:IRI; sh:minCount 1 ].

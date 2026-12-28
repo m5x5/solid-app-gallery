@@ -1,0 +1,4519 @@
+{
+ "@context": [
+  "https://ujg.specs.openuji.org/ed/ns/core.context.jsonld",
+  "https://ujg.specs.openuji.org/ed/ns/graph.context.jsonld",
+  "https://ujg.specs.openuji.org/ed/ns/surface.context.jsonld",
+  "https://solid-app-gallery.mpeters.dev/journeys/ujg-ref-keys.context.jsonld"
+ ],
+ "@id": "urn:ujg:notepod",
+ "@type": "UJGDocument",
+ "nodes": [
+  {
+   "@id": "urn:ujg:notepod:web",
+   "@type": "Touchpoint",
+   "label": "NotePod (web, notepod.solidcommunity.au; also Android, iOS, Linux, macOS, Windows)",
+   "journeyRefs": [
+    "urn:ujg:notepod:app-journey",
+    "urn:ujg:notepod:list-journey",
+    "urn:ujg:notepod:edit-journey",
+    "urn:ujg:notepod:view-journey",
+    "urn:ujg:notepod:delete-journey",
+    "urn:ujg:notepod:share-journey",
+    "urn:ujg:notepod:access-journey",
+    "urn:ujg:notepod:received-journey",
+    "urn:ujg:notepod:notifications-journey",
+    "urn:ujg:notepod:transfer-journey",
+    "urn:ujg:notepod:signin-journey",
+    "urn:ujg:notepod:register-journey",
+    "urn:ujg:notepod:setup-journey",
+    "urn:ujg:notepod:keyprompt-journey",
+    "urn:ujg:notepod:key-journey",
+    "urn:ujg:notepod:profile-journey",
+    "urn:ujg:notepod:password-journey",
+    "urn:ujg:notepod:backup-journey",
+    "urn:ujg:notepod:about-journey",
+    "urn:ujg:notepod:logout-journey"
+   ]
+  },
+  {
+   "@id": "urn:ujg:notepod:provider-site",
+   "@type": "Touchpoint",
+   "label": "Website of the pod provider",
+   "journeyRefs": [
+    "urn:ujg:notepod:provider-journey"
+   ]
+  },
+  {
+   "@id": "urn:ujg:notepod:app-open-entry",
+   "@type": "JourneyEntry",
+   "label": "Open NotePod (web, Android, iOS, Linux, macOS, Windows)",
+   "stateRef": "urn:ujg:notepod:app-starting"
+  },
+  {
+   "@id": "urn:ujg:notepod:app-starting",
+   "@type": "State",
+   "label": "Spinner: a saved login is restored and the pod's NotePod folders are checked"
+  },
+  {
+   "@id": "urn:ujg:notepod:app-list-flow",
+   "@type": "CompositeState",
+   "label": "Notes: list, search, open",
+   "subjourneyRefs": [
+    "urn:ujg:notepod:list-journey"
+   ]
+  },
+  {
+   "@id": "urn:ujg:notepod:app-signin-flow",
+   "@type": "CompositeState",
+   "label": "Log in to a pod",
+   "subjourneyRefs": [
+    "urn:ujg:notepod:signin-journey"
+   ]
+  },
+  {
+   "@id": "urn:ujg:notepod:app-notifications-flow",
+   "@type": "CompositeState",
+   "label": "Notification Centre",
+   "subjourneyRefs": [
+    "urn:ujg:notepod:notifications-journey"
+   ]
+  },
+  {
+   "@id": "urn:ujg:notepod:app-transfer-flow",
+   "@type": "CompositeState",
+   "label": "Export and import notes",
+   "subjourneyRefs": [
+    "urn:ujg:notepod:transfer-journey"
+   ]
+  },
+  {
+   "@id": "urn:ujg:notepod:app-key-flow",
+   "@type": "CompositeState",
+   "label": "Security Key Management",
+   "subjourneyRefs": [
+    "urn:ujg:notepod:key-journey"
+   ]
+  },
+  {
+   "@id": "urn:ujg:notepod:app-profile-flow",
+   "@type": "CompositeState",
+   "label": "Profile and settings",
+   "subjourneyRefs": [
+    "urn:ujg:notepod:profile-journey"
+   ]
+  },
+  {
+   "@id": "urn:ujg:notepod:app-password-flow",
+   "@type": "CompositeState",
+   "label": "Change Pod Password",
+   "subjourneyRefs": [
+    "urn:ujg:notepod:password-journey"
+   ]
+  },
+  {
+   "@id": "urn:ujg:notepod:app-backup-flow",
+   "@type": "CompositeState",
+   "label": "Backup Pod",
+   "subjourneyRefs": [
+    "urn:ujg:notepod:backup-journey"
+   ]
+  },
+  {
+   "@id": "urn:ujg:notepod:app-about-flow",
+   "@type": "CompositeState",
+   "label": "About and Invite",
+   "subjourneyRefs": [
+    "urn:ujg:notepod:about-journey"
+   ]
+  },
+  {
+   "@id": "urn:ujg:notepod:app-logout-flow",
+   "@type": "CompositeState",
+   "label": "Logout",
+   "subjourneyRefs": [
+    "urn:ujg:notepod:logout-journey"
+   ]
+  },
+  {
+   "@id": "urn:ujg:notepod:app-t1",
+   "@type": "Transition",
+   "label": "Never logged in here: straight to the notes on this device; or saved login still valid: notes from the pod",
+   "from": "urn:ujg:notepod:app-starting",
+   "to": "urn:ujg:notepod:app-list-flow",
+   "tags": [
+    "primary"
+   ]
+  },
+  {
+   "@id": "urn:ujg:notepod:app-t2",
+   "@type": "Transition",
+   "label": "A pod was used here before, but the login can't be restored or folders are missing",
+   "from": "urn:ujg:notepod:app-starting",
+   "to": "urn:ujg:notepod:app-signin-flow",
+   "tags": [
+    "error"
+   ]
+  },
+  {
+   "@id": "urn:ujg:notepod:app-t3",
+   "@type": "Transition",
+   "label": "Profile picture → “Login”, or tap “Not Logged In”",
+   "from": "urn:ujg:notepod:app-list-flow",
+   "to": "urn:ujg:notepod:app-signin-flow"
+  },
+  {
+   "@id": "urn:ujg:notepod:app-t4",
+   "@type": "Transition",
+   "label": "Logged in: notes kept on this device are moved to the pod; or closed with ×: stay without a pod",
+   "from": "urn:ujg:notepod:app-signin-flow",
+   "to": "urn:ujg:notepod:app-list-flow",
+   "tags": [
+    "outcome",
+    "pod-write"
+   ]
+  },
+  {
+   "@id": "urn:ujg:notepod:app-t5",
+   "@type": "Transition",
+   "label": "Tap the bell in the app bar",
+   "from": "urn:ujg:notepod:app-list-flow",
+   "to": "urn:ujg:notepod:app-notifications-flow"
+  },
+  {
+   "@id": "urn:ujg:notepod:app-t6",
+   "@type": "Transition",
+   "label": "Back to the notes",
+   "from": "urn:ujg:notepod:app-notifications-flow",
+   "to": "urn:ujg:notepod:app-list-flow",
+   "tags": [
+    "back"
+   ]
+  },
+  {
+   "@id": "urn:ujg:notepod:app-t7",
+   "@type": "Transition",
+   "label": "“Export/Import” in the menu",
+   "from": "urn:ujg:notepod:app-list-flow",
+   "to": "urn:ujg:notepod:app-transfer-flow"
+  },
+  {
+   "@id": "urn:ujg:notepod:app-t8",
+   "@type": "Transition",
+   "label": "“Notes” or “My Notes” in the menu",
+   "from": "urn:ujg:notepod:app-transfer-flow",
+   "to": "urn:ujg:notepod:app-list-flow",
+   "tags": [
+    "back"
+   ]
+  },
+  {
+   "@id": "urn:ujg:notepod:app-t9",
+   "@type": "Transition",
+   "label": "Tap “Security Key Cached for Session” or “Security Key Not Cached” in the status bar",
+   "from": "urn:ujg:notepod:app-list-flow",
+   "to": "urn:ujg:notepod:app-key-flow"
+  },
+  {
+   "@id": "urn:ujg:notepod:app-t10",
+   "@type": "Transition",
+   "label": "Dialog closed",
+   "from": "urn:ujg:notepod:app-key-flow",
+   "to": "urn:ujg:notepod:app-list-flow",
+   "tags": [
+    "back"
+   ]
+  },
+  {
+   "@id": "urn:ujg:notepod:app-t11",
+   "@type": "Transition",
+   "label": "“Log In” in “Login Required”",
+   "from": "urn:ujg:notepod:app-key-flow",
+   "to": "urn:ujg:notepod:app-signin-flow"
+  },
+  {
+   "@id": "urn:ujg:notepod:app-t12",
+   "@type": "Transition",
+   "label": "Profile picture → “Profile”",
+   "from": "urn:ujg:notepod:app-list-flow",
+   "to": "urn:ujg:notepod:app-profile-flow"
+  },
+  {
+   "@id": "urn:ujg:notepod:app-t13",
+   "@type": "Transition",
+   "label": "Dialog closed",
+   "from": "urn:ujg:notepod:app-profile-flow",
+   "to": "urn:ujg:notepod:app-list-flow",
+   "tags": [
+    "back"
+   ]
+  },
+  {
+   "@id": "urn:ujg:notepod:app-t14",
+   "@type": "Transition",
+   "label": "Profile picture → “Change Pod Password”",
+   "from": "urn:ujg:notepod:app-list-flow",
+   "to": "urn:ujg:notepod:app-password-flow"
+  },
+  {
+   "@id": "urn:ujg:notepod:app-t15",
+   "@type": "Transition",
+   "label": "Dialog closed",
+   "from": "urn:ujg:notepod:app-password-flow",
+   "to": "urn:ujg:notepod:app-list-flow",
+   "tags": [
+    "back"
+   ]
+  },
+  {
+   "@id": "urn:ujg:notepod:app-t16",
+   "@type": "Transition",
+   "label": "Profile picture → “Backup Pod”",
+   "from": "urn:ujg:notepod:app-list-flow",
+   "to": "urn:ujg:notepod:app-backup-flow"
+  },
+  {
+   "@id": "urn:ujg:notepod:app-t17",
+   "@type": "Transition",
+   "label": "Dialog closed",
+   "from": "urn:ujg:notepod:app-backup-flow",
+   "to": "urn:ujg:notepod:app-list-flow",
+   "tags": [
+    "back"
+   ]
+  },
+  {
+   "@id": "urn:ujg:notepod:app-t18",
+   "@type": "Transition",
+   "label": "Tap ⓘ in the app bar",
+   "from": "urn:ujg:notepod:app-list-flow",
+   "to": "urn:ujg:notepod:app-about-flow"
+  },
+  {
+   "@id": "urn:ujg:notepod:app-t19",
+   "@type": "Transition",
+   "label": "Closed",
+   "from": "urn:ujg:notepod:app-about-flow",
+   "to": "urn:ujg:notepod:app-list-flow",
+   "tags": [
+    "back"
+   ]
+  },
+  {
+   "@id": "urn:ujg:notepod:app-t20",
+   "@type": "Transition",
+   "label": "Profile picture → “Logout”, or tap “Logged In”",
+   "from": "urn:ujg:notepod:app-list-flow",
+   "to": "urn:ujg:notepod:app-logout-flow"
+  },
+  {
+   "@id": "urn:ujg:notepod:app-t21",
+   "@type": "Transition",
+   "label": "Logged out: login page",
+   "from": "urn:ujg:notepod:app-logout-flow",
+   "to": "urn:ujg:notepod:app-signin-flow"
+  },
+  {
+   "@id": "urn:ujg:notepod:app-t22",
+   "@type": "Transition",
+   "label": "Still logged in",
+   "from": "urn:ujg:notepod:app-logout-flow",
+   "to": "urn:ujg:notepod:app-list-flow",
+   "tags": [
+    "cancel"
+   ]
+  },
+  {
+   "@id": "urn:ujg:notepod:app-journey",
+   "@type": "Journey",
+   "label": "NotePod (start and main screen)",
+   "defaultEntryRef": "urn:ujg:notepod:app-open-entry",
+   "entryRefs": [
+    "urn:ujg:notepod:app-open-entry"
+   ],
+   "stateRefs": [
+    "urn:ujg:notepod:app-starting",
+    "urn:ujg:notepod:app-list-flow",
+    "urn:ujg:notepod:app-signin-flow",
+    "urn:ujg:notepod:app-notifications-flow",
+    "urn:ujg:notepod:app-transfer-flow",
+    "urn:ujg:notepod:app-key-flow",
+    "urn:ujg:notepod:app-profile-flow",
+    "urn:ujg:notepod:app-password-flow",
+    "urn:ujg:notepod:app-backup-flow",
+    "urn:ujg:notepod:app-about-flow",
+    "urn:ujg:notepod:app-logout-flow"
+   ],
+   "transitionRefs": [
+    "urn:ujg:notepod:app-t1",
+    "urn:ujg:notepod:app-t2",
+    "urn:ujg:notepod:app-t3",
+    "urn:ujg:notepod:app-t4",
+    "urn:ujg:notepod:app-t5",
+    "urn:ujg:notepod:app-t6",
+    "urn:ujg:notepod:app-t7",
+    "urn:ujg:notepod:app-t8",
+    "urn:ujg:notepod:app-t9",
+    "urn:ujg:notepod:app-t10",
+    "urn:ujg:notepod:app-t11",
+    "urn:ujg:notepod:app-t12",
+    "urn:ujg:notepod:app-t13",
+    "urn:ujg:notepod:app-t14",
+    "urn:ujg:notepod:app-t15",
+    "urn:ujg:notepod:app-t16",
+    "urn:ujg:notepod:app-t17",
+    "urn:ujg:notepod:app-t18",
+    "urn:ujg:notepod:app-t19",
+    "urn:ujg:notepod:app-t20",
+    "urn:ujg:notepod:app-t21",
+    "urn:ujg:notepod:app-t22"
+   ]
+  },
+  {
+   "@id": "urn:ujg:notepod:list-all-entry",
+   "@type": "JourneyEntry",
+   "label": "“Notes”: every note accessible to me",
+   "stateRef": "urn:ujg:notepod:list-loading"
+  },
+  {
+   "@id": "urn:ujg:notepod:list-mine-entry",
+   "@type": "JourneyEntry",
+   "label": "“My Notes”: only my own",
+   "stateRef": "urn:ujg:notepod:list-loading"
+  },
+  {
+   "@id": "urn:ujg:notepod:list-loading",
+   "@type": "State",
+   "label": "Loading the notes; every note file is fetched and decrypted to get its title"
+  },
+  {
+   "@id": "urn:ujg:notepod:list-none",
+   "@type": "State",
+   "label": "“No notes yet! Write your first note”, with the form for a new note below. Works without a pod"
+  },
+  {
+   "@id": "urn:ujg:notepod:list-device",
+   "@type": "State",
+   "label": "Not logged in: “My Notes (on this device, log in to use your Pod)”"
+  },
+  {
+   "@id": "urn:ujg:notepod:list-list",
+   "@type": "State",
+   "label": "“Notes (accessible to me)”: “Search notes”, “Found … notes”, sort by “Title”, “Modified” or “Filename”; each note with owner initials, date, ⓘ and share icon"
+  },
+  {
+   "@id": "urn:ujg:notepod:list-found",
+   "@type": "State",
+   "label": "Search: only notes whose title matches"
+  },
+  {
+   "@id": "urn:ujg:notepod:list-details",
+   "@type": "State",
+   "label": "ⓘ: “File”, “Created”, “Modified”, “Owner”, “Shared with”, “Permissions”"
+  },
+  {
+   "@id": "urn:ujg:notepod:list-selected",
+   "@type": "State",
+   "label": "Notes ticked by tapping the owner's initials: “Delete” appears"
+  },
+  {
+   "@id": "urn:ujg:notepod:list-error",
+   "@type": "State",
+   "label": "“Error: data loading failed” instead of the list"
+  },
+  {
+   "@id": "urn:ujg:notepod:list-edit-flow",
+   "@type": "CompositeState",
+   "label": "Write a note",
+   "subjourneyRefs": [
+    "urn:ujg:notepod:edit-journey"
+   ]
+  },
+  {
+   "@id": "urn:ujg:notepod:list-view-flow",
+   "@type": "CompositeState",
+   "label": "Read a note",
+   "subjourneyRefs": [
+    "urn:ujg:notepod:view-journey"
+   ]
+  },
+  {
+   "@id": "urn:ujg:notepod:list-delete-flow",
+   "@type": "CompositeState",
+   "label": "Delete notes",
+   "subjourneyRefs": [
+    "urn:ujg:notepod:delete-journey"
+   ]
+  },
+  {
+   "@id": "urn:ujg:notepod:list-share-flow",
+   "@type": "CompositeState",
+   "label": "Share a note",
+   "subjourneyRefs": [
+    "urn:ujg:notepod:share-journey"
+   ]
+  },
+  {
+   "@id": "urn:ujg:notepod:list-prompt",
+   "@type": "CompositeState",
+   "label": "Enter the security key",
+   "subjourneyRefs": [
+    "urn:ujg:notepod:keyprompt-journey"
+   ]
+  },
+  {
+   "@id": "urn:ujg:notepod:list-received-flow",
+   "@type": "CompositeState",
+   "label": "Notes others shared with me",
+   "subjourneyRefs": [
+    "urn:ujg:notepod:received-journey"
+   ]
+  },
+  {
+   "@id": "urn:ujg:notepod:list-left-exit",
+   "@type": "JourneyExit",
+   "label": "Another page or dialog of the app"
+  },
+  {
+   "@id": "urn:ujg:notepod:list-t1",
+   "@type": "Transition",
+   "label": "No notes at all",
+   "from": "urn:ujg:notepod:list-loading",
+   "to": "urn:ujg:notepod:list-none"
+  },
+  {
+   "@id": "urn:ujg:notepod:list-t2",
+   "@type": "Transition",
+   "label": "Not logged in, notes on this device",
+   "from": "urn:ujg:notepod:list-loading",
+   "to": "urn:ujg:notepod:list-device"
+  },
+  {
+   "@id": "urn:ujg:notepod:list-t3",
+   "@type": "Transition",
+   "label": "Logged in, notes found",
+   "from": "urn:ujg:notepod:list-loading",
+   "to": "urn:ujg:notepod:list-list",
+   "tags": [
+    "primary"
+   ]
+  },
+  {
+   "@id": "urn:ujg:notepod:list-t4",
+   "@type": "Transition",
+   "label": "Security key not cached",
+   "from": "urn:ujg:notepod:list-loading",
+   "to": "urn:ujg:notepod:list-prompt"
+  },
+  {
+   "@id": "urn:ujg:notepod:list-t5",
+   "@type": "Transition",
+   "label": "Key entered or cancelled",
+   "from": "urn:ujg:notepod:list-prompt",
+   "to": "urn:ujg:notepod:list-loading"
+  },
+  {
+   "@id": "urn:ujg:notepod:list-t6",
+   "@type": "Transition",
+   "label": "Pod doesn't answer as expected",
+   "from": "urn:ujg:notepod:list-loading",
+   "to": "urn:ujg:notepod:list-error",
+   "tags": [
+    "error"
+   ]
+  },
+  {
+   "@id": "urn:ujg:notepod:list-t7",
+   "@type": "Transition",
+   "label": "Open “Notes” again",
+   "from": "urn:ujg:notepod:list-error",
+   "to": "urn:ujg:notepod:list-loading",
+   "tags": [
+    "back"
+   ]
+  },
+  {
+   "@id": "urn:ujg:notepod:list-t8",
+   "@type": "Transition",
+   "label": "Write into the form",
+   "from": "urn:ujg:notepod:list-none",
+   "to": "urn:ujg:notepod:list-edit-flow",
+   "tags": [
+    "primary"
+   ]
+  },
+  {
+   "@id": "urn:ujg:notepod:list-t9",
+   "@type": "Transition",
+   "label": "“New Note”",
+   "from": "urn:ujg:notepod:list-device",
+   "to": "urn:ujg:notepod:list-edit-flow"
+  },
+  {
+   "@id": "urn:ujg:notepod:list-t10",
+   "@type": "Transition",
+   "label": "Tap a note",
+   "from": "urn:ujg:notepod:list-device",
+   "to": "urn:ujg:notepod:list-view-flow"
+  },
+  {
+   "@id": "urn:ujg:notepod:list-t11",
+   "@type": "Transition",
+   "label": "“New Note” or + in the app bar",
+   "from": "urn:ujg:notepod:list-list",
+   "to": "urn:ujg:notepod:list-edit-flow"
+  },
+  {
+   "@id": "urn:ujg:notepod:list-t12",
+   "@type": "Transition",
+   "label": "Type a title in “Search notes” and press Enter: new note with that title",
+   "from": "urn:ujg:notepod:list-list",
+   "to": "urn:ujg:notepod:list-edit-flow"
+  },
+  {
+   "@id": "urn:ujg:notepod:list-t13",
+   "@type": "Transition",
+   "label": "Saved, discarded or left",
+   "from": "urn:ujg:notepod:list-edit-flow",
+   "to": "urn:ujg:notepod:list-loading",
+   "tags": [
+    "back"
+   ]
+  },
+  {
+   "@id": "urn:ujg:notepod:list-t14",
+   "@type": "Transition",
+   "label": "Type in “Search notes”",
+   "from": "urn:ujg:notepod:list-list",
+   "to": "urn:ujg:notepod:list-found"
+  },
+  {
+   "@id": "urn:ujg:notepod:list-t15",
+   "@type": "Transition",
+   "label": "Empty the field",
+   "from": "urn:ujg:notepod:list-found",
+   "to": "urn:ujg:notepod:list-list",
+   "tags": [
+    "back"
+   ]
+  },
+  {
+   "@id": "urn:ujg:notepod:list-t16",
+   "@type": "Transition",
+   "label": "Tap a note",
+   "from": "urn:ujg:notepod:list-found",
+   "to": "urn:ujg:notepod:list-view-flow"
+  },
+  {
+   "@id": "urn:ujg:notepod:list-t17",
+   "@type": "Transition",
+   "label": "Tap one of my notes",
+   "from": "urn:ujg:notepod:list-list",
+   "to": "urn:ujg:notepod:list-view-flow",
+   "tags": [
+    "primary"
+   ]
+  },
+  {
+   "@id": "urn:ujg:notepod:list-t18",
+   "@type": "Transition",
+   "label": "“BACK”, or note deleted",
+   "from": "urn:ujg:notepod:list-view-flow",
+   "to": "urn:ujg:notepod:list-loading",
+   "tags": [
+    "back"
+   ]
+  },
+  {
+   "@id": "urn:ujg:notepod:list-t19",
+   "@type": "Transition",
+   "label": "Tap a note of somebody else, or open the list while a shared note can't be read",
+   "from": "urn:ujg:notepod:list-list",
+   "to": "urn:ujg:notepod:list-received-flow"
+  },
+  {
+   "@id": "urn:ujg:notepod:list-t20",
+   "@type": "Transition",
+   "label": "Back to the list",
+   "from": "urn:ujg:notepod:list-received-flow",
+   "to": "urn:ujg:notepod:list-loading",
+   "tags": [
+    "back"
+   ]
+  },
+  {
+   "@id": "urn:ujg:notepod:list-t21",
+   "@type": "Transition",
+   "label": "Tap ⓘ",
+   "from": "urn:ujg:notepod:list-list",
+   "to": "urn:ujg:notepod:list-details"
+  },
+  {
+   "@id": "urn:ujg:notepod:list-t22",
+   "@type": "Transition",
+   "label": "“Close”",
+   "from": "urn:ujg:notepod:list-details",
+   "to": "urn:ujg:notepod:list-list",
+   "tags": [
+    "back"
+   ]
+  },
+  {
+   "@id": "urn:ujg:notepod:list-t23",
+   "@type": "Transition",
+   "label": "Tap the owner's initials of a note",
+   "from": "urn:ujg:notepod:list-list",
+   "to": "urn:ujg:notepod:list-selected"
+  },
+  {
+   "@id": "urn:ujg:notepod:list-t24",
+   "@type": "Transition",
+   "label": "Untick",
+   "from": "urn:ujg:notepod:list-selected",
+   "to": "urn:ujg:notepod:list-list",
+   "tags": [
+    "cancel"
+   ]
+  },
+  {
+   "@id": "urn:ujg:notepod:list-t25",
+   "@type": "Transition",
+   "label": "“Delete”",
+   "from": "urn:ujg:notepod:list-selected",
+   "to": "urn:ujg:notepod:list-delete-flow",
+   "tags": [
+    "delete"
+   ]
+  },
+  {
+   "@id": "urn:ujg:notepod:list-t26",
+   "@type": "Transition",
+   "label": "Deleted or cancelled",
+   "from": "urn:ujg:notepod:list-delete-flow",
+   "to": "urn:ujg:notepod:list-loading"
+  },
+  {
+   "@id": "urn:ujg:notepod:list-t27",
+   "@type": "Transition",
+   "label": "Tap the share icon of a note",
+   "from": "urn:ujg:notepod:list-list",
+   "to": "urn:ujg:notepod:list-share-flow"
+  },
+  {
+   "@id": "urn:ujg:notepod:list-t28",
+   "@type": "Transition",
+   "label": "Back arrow",
+   "from": "urn:ujg:notepod:list-share-flow",
+   "to": "urn:ujg:notepod:list-loading",
+   "tags": [
+    "back"
+   ]
+  },
+  {
+   "@id": "urn:ujg:notepod:list-t29",
+   "@type": "Transition",
+   "label": "App bar, menu or status bar",
+   "from": "urn:ujg:notepod:list-list",
+   "to": "urn:ujg:notepod:list-left-exit",
+   "tags": [
+    "outcome"
+   ]
+  },
+  {
+   "@id": "urn:ujg:notepod:list-t30",
+   "@type": "Transition",
+   "label": "App bar, menu or status bar",
+   "from": "urn:ujg:notepod:list-device",
+   "to": "urn:ujg:notepod:list-left-exit"
+  },
+  {
+   "@id": "urn:ujg:notepod:list-t31",
+   "@type": "Transition",
+   "label": "App bar, menu or status bar",
+   "from": "urn:ujg:notepod:list-none",
+   "to": "urn:ujg:notepod:list-left-exit"
+  },
+  {
+   "@id": "urn:ujg:notepod:list-journey",
+   "@type": "Journey",
+   "label": "Notes: list, search, open",
+   "defaultEntryRef": "urn:ujg:notepod:list-all-entry",
+   "entryRefs": [
+    "urn:ujg:notepod:list-all-entry",
+    "urn:ujg:notepod:list-mine-entry"
+   ],
+   "stateRefs": [
+    "urn:ujg:notepod:list-loading",
+    "urn:ujg:notepod:list-none",
+    "urn:ujg:notepod:list-device",
+    "urn:ujg:notepod:list-list",
+    "urn:ujg:notepod:list-found",
+    "urn:ujg:notepod:list-details",
+    "urn:ujg:notepod:list-selected",
+    "urn:ujg:notepod:list-error",
+    "urn:ujg:notepod:list-edit-flow",
+    "urn:ujg:notepod:list-view-flow",
+    "urn:ujg:notepod:list-delete-flow",
+    "urn:ujg:notepod:list-share-flow",
+    "urn:ujg:notepod:list-prompt",
+    "urn:ujg:notepod:list-received-flow"
+   ],
+   "transitionRefs": [
+    "urn:ujg:notepod:list-t1",
+    "urn:ujg:notepod:list-t2",
+    "urn:ujg:notepod:list-t3",
+    "urn:ujg:notepod:list-t4",
+    "urn:ujg:notepod:list-t5",
+    "urn:ujg:notepod:list-t6",
+    "urn:ujg:notepod:list-t7",
+    "urn:ujg:notepod:list-t8",
+    "urn:ujg:notepod:list-t9",
+    "urn:ujg:notepod:list-t10",
+    "urn:ujg:notepod:list-t11",
+    "urn:ujg:notepod:list-t12",
+    "urn:ujg:notepod:list-t13",
+    "urn:ujg:notepod:list-t14",
+    "urn:ujg:notepod:list-t15",
+    "urn:ujg:notepod:list-t16",
+    "urn:ujg:notepod:list-t17",
+    "urn:ujg:notepod:list-t18",
+    "urn:ujg:notepod:list-t19",
+    "urn:ujg:notepod:list-t20",
+    "urn:ujg:notepod:list-t21",
+    "urn:ujg:notepod:list-t22",
+    "urn:ujg:notepod:list-t23",
+    "urn:ujg:notepod:list-t24",
+    "urn:ujg:notepod:list-t25",
+    "urn:ujg:notepod:list-t26",
+    "urn:ujg:notepod:list-t27",
+    "urn:ujg:notepod:list-t28",
+    "urn:ujg:notepod:list-t29",
+    "urn:ujg:notepod:list-t30",
+    "urn:ujg:notepod:list-t31"
+   ],
+   "exitRefs": [
+    "urn:ujg:notepod:list-left-exit"
+   ]
+  },
+  {
+   "@id": "urn:ujg:notepod:edit-new-entry",
+   "@type": "JourneyEntry",
+   "label": "“New Note”",
+   "stateRef": "urn:ujg:notepod:edit-form"
+  },
+  {
+   "@id": "urn:ujg:notepod:edit-change-entry",
+   "@type": "JourneyEntry",
+   "label": "“EDIT” in a note",
+   "stateRef": "urn:ujg:notepod:edit-form"
+  },
+  {
+   "@id": "urn:ujg:notepod:edit-form",
+   "@type": "State",
+   "label": "“Note Title”, text in Markdown, toolbar (heading, bold, italic, link, image, code, lists, checkbox, quote, line), “Preview”, “SAVE”"
+  },
+  {
+   "@id": "urn:ujg:notepod:edit-preview",
+   "@type": "State",
+   "label": "“Preview”: the text as it will look, with “Edit” to go back"
+  },
+  {
+   "@id": "urn:ujg:notepod:edit-saving",
+   "@type": "State",
+   "label": "“Saving the note!”"
+  },
+  {
+   "@id": "urn:ujg:notepod:edit-empty",
+   "@type": "State",
+   "label": "“Please enter some note content.”"
+  },
+  {
+   "@id": "urn:ujg:notepod:edit-invalid",
+   "@type": "State",
+   "label": "“You have no new changes!” or “Note name validation failed! …”"
+  },
+  {
+   "@id": "urn:ujg:notepod:edit-unsaved",
+   "@type": "State",
+   "label": "“Unsaved changes”: “You have unsaved changes. Would you like to save them?” “Keep editing”, “Discard”, “Save”"
+  },
+  {
+   "@id": "urn:ujg:notepod:edit-failed",
+   "@type": "State",
+   "label": "The pod refuses the save: “Saving the note!” stays on screen, without a message or a way back"
+  },
+  {
+   "@id": "urn:ujg:notepod:edit-saved-exit",
+   "@type": "JourneyExit",
+   "label": "Note saved"
+  },
+  {
+   "@id": "urn:ujg:notepod:edit-dropped-exit",
+   "@type": "JourneyExit",
+   "label": "Not saved"
+  },
+  {
+   "@id": "urn:ujg:notepod:edit-t1",
+   "@type": "Transition",
+   "label": "“Preview”",
+   "from": "urn:ujg:notepod:edit-form",
+   "to": "urn:ujg:notepod:edit-preview"
+  },
+  {
+   "@id": "urn:ujg:notepod:edit-t2",
+   "@type": "Transition",
+   "label": "“Edit”",
+   "from": "urn:ujg:notepod:edit-preview",
+   "to": "urn:ujg:notepod:edit-form",
+   "tags": [
+    "back"
+   ]
+  },
+  {
+   "@id": "urn:ujg:notepod:edit-t3",
+   "@type": "Transition",
+   "label": "“SAVE”",
+   "from": "urn:ujg:notepod:edit-form",
+   "to": "urn:ujg:notepod:edit-saving",
+   "tags": [
+    "primary"
+   ]
+  },
+  {
+   "@id": "urn:ujg:notepod:edit-t4",
+   "@type": "Transition",
+   "label": "Logged in: title and text go encrypted into one new file in notepod/data/",
+   "from": "urn:ujg:notepod:edit-saving",
+   "to": "urn:ujg:notepod:edit-saved-exit",
+   "tags": [
+    "primary",
+    "outcome",
+    "pod-write"
+   ]
+  },
+  {
+   "@id": "urn:ujg:notepod:edit-t5",
+   "@type": "Transition",
+   "label": "Not logged in: note is kept in this browser or on this device, not encrypted",
+   "from": "urn:ujg:notepod:edit-saving",
+   "to": "urn:ujg:notepod:edit-saved-exit",
+   "tags": [
+    "outcome"
+   ]
+  },
+  {
+   "@id": "urn:ujg:notepod:edit-t6",
+   "@type": "Transition",
+   "label": "“SAVE” without text",
+   "from": "urn:ujg:notepod:edit-form",
+   "to": "urn:ujg:notepod:edit-empty",
+   "tags": [
+    "error"
+   ]
+  },
+  {
+   "@id": "urn:ujg:notepod:edit-t7",
+   "@type": "Transition",
+   "label": "“OK”",
+   "from": "urn:ujg:notepod:edit-empty",
+   "to": "urn:ujg:notepod:edit-form",
+   "tags": [
+    "back"
+   ]
+  },
+  {
+   "@id": "urn:ujg:notepod:edit-t8",
+   "@type": "Transition",
+   "label": "“SAVE” without a change, or with a title that isn't allowed",
+   "from": "urn:ujg:notepod:edit-form",
+   "to": "urn:ujg:notepod:edit-invalid",
+   "tags": [
+    "error"
+   ]
+  },
+  {
+   "@id": "urn:ujg:notepod:edit-t9",
+   "@type": "Transition",
+   "label": "“OK”",
+   "from": "urn:ujg:notepod:edit-invalid",
+   "to": "urn:ujg:notepod:edit-form",
+   "tags": [
+    "back"
+   ]
+  },
+  {
+   "@id": "urn:ujg:notepod:edit-t10",
+   "@type": "Transition",
+   "label": "“BACK” with changes",
+   "from": "urn:ujg:notepod:edit-form",
+   "to": "urn:ujg:notepod:edit-unsaved"
+  },
+  {
+   "@id": "urn:ujg:notepod:edit-t11",
+   "@type": "Transition",
+   "label": "“Keep editing”",
+   "from": "urn:ujg:notepod:edit-unsaved",
+   "to": "urn:ujg:notepod:edit-form",
+   "tags": [
+    "back"
+   ]
+  },
+  {
+   "@id": "urn:ujg:notepod:edit-t12",
+   "@type": "Transition",
+   "label": "“Save”",
+   "from": "urn:ujg:notepod:edit-unsaved",
+   "to": "urn:ujg:notepod:edit-saving"
+  },
+  {
+   "@id": "urn:ujg:notepod:edit-t13",
+   "@type": "Transition",
+   "label": "“Discard”",
+   "from": "urn:ujg:notepod:edit-unsaved",
+   "to": "urn:ujg:notepod:edit-dropped-exit",
+   "tags": [
+    "cancel"
+   ]
+  },
+  {
+   "@id": "urn:ujg:notepod:edit-t14",
+   "@type": "Transition",
+   "label": "“BACK” without changes",
+   "from": "urn:ujg:notepod:edit-form",
+   "to": "urn:ujg:notepod:edit-dropped-exit",
+   "tags": [
+    "cancel"
+   ]
+  },
+  {
+   "@id": "urn:ujg:notepod:edit-t15",
+   "@type": "Transition",
+   "label": "New note left through the menu: the text is gone, without a question",
+   "from": "urn:ujg:notepod:edit-form",
+   "to": "urn:ujg:notepod:edit-dropped-exit",
+   "tags": [
+    "error"
+   ]
+  },
+  {
+   "@id": "urn:ujg:notepod:edit-t16",
+   "@type": "Transition",
+   "label": "Pod answers “forbidden”",
+   "from": "urn:ujg:notepod:edit-saving",
+   "to": "urn:ujg:notepod:edit-failed",
+   "tags": [
+    "error"
+   ]
+  },
+  {
+   "@id": "urn:ujg:notepod:edit-t17",
+   "@type": "Transition",
+   "label": "Only reloading the app helps; the changes are lost",
+   "from": "urn:ujg:notepod:edit-failed",
+   "to": "urn:ujg:notepod:edit-dropped-exit",
+   "tags": [
+    "error"
+   ]
+  },
+  {
+   "@id": "urn:ujg:notepod:edit-journey",
+   "@type": "Journey",
+   "label": "Write a note",
+   "defaultEntryRef": "urn:ujg:notepod:edit-new-entry",
+   "entryRefs": [
+    "urn:ujg:notepod:edit-new-entry",
+    "urn:ujg:notepod:edit-change-entry"
+   ],
+   "stateRefs": [
+    "urn:ujg:notepod:edit-form",
+    "urn:ujg:notepod:edit-preview",
+    "urn:ujg:notepod:edit-saving",
+    "urn:ujg:notepod:edit-empty",
+    "urn:ujg:notepod:edit-invalid",
+    "urn:ujg:notepod:edit-unsaved",
+    "urn:ujg:notepod:edit-failed"
+   ],
+   "transitionRefs": [
+    "urn:ujg:notepod:edit-t1",
+    "urn:ujg:notepod:edit-t2",
+    "urn:ujg:notepod:edit-t3",
+    "urn:ujg:notepod:edit-t4",
+    "urn:ujg:notepod:edit-t5",
+    "urn:ujg:notepod:edit-t6",
+    "urn:ujg:notepod:edit-t7",
+    "urn:ujg:notepod:edit-t8",
+    "urn:ujg:notepod:edit-t9",
+    "urn:ujg:notepod:edit-t10",
+    "urn:ujg:notepod:edit-t11",
+    "urn:ujg:notepod:edit-t12",
+    "urn:ujg:notepod:edit-t13",
+    "urn:ujg:notepod:edit-t14",
+    "urn:ujg:notepod:edit-t15",
+    "urn:ujg:notepod:edit-t16",
+    "urn:ujg:notepod:edit-t17"
+   ],
+   "exitRefs": [
+    "urn:ujg:notepod:edit-saved-exit",
+    "urn:ujg:notepod:edit-dropped-exit"
+   ]
+  },
+  {
+   "@id": "urn:ujg:notepod:view-tap-entry",
+   "@type": "JourneyEntry",
+   "label": "Tap a note",
+   "stateRef": "urn:ujg:notepod:view-note"
+  },
+  {
+   "@id": "urn:ujg:notepod:view-note",
+   "@type": "State",
+   "label": "Title and formatted text; “SHARE”, “EDIT”, “DELETE”, “BACK”"
+  },
+  {
+   "@id": "urn:ujg:notepod:view-details",
+   "@type": "State",
+   "label": "“Note details”: file name, dates, owner, “Shared by”, permissions, address of the file in the pod"
+  },
+  {
+   "@id": "urn:ujg:notepod:view-edit-flow",
+   "@type": "CompositeState",
+   "label": "Change the note",
+   "subjourneyRefs": [
+    "urn:ujg:notepod:edit-journey"
+   ]
+  },
+  {
+   "@id": "urn:ujg:notepod:view-share-flow",
+   "@type": "CompositeState",
+   "label": "Share the note",
+   "subjourneyRefs": [
+    "urn:ujg:notepod:share-journey"
+   ]
+  },
+  {
+   "@id": "urn:ujg:notepod:view-delete-flow",
+   "@type": "CompositeState",
+   "label": "Delete the note",
+   "subjourneyRefs": [
+    "urn:ujg:notepod:delete-journey"
+   ]
+  },
+  {
+   "@id": "urn:ujg:notepod:view-back-exit",
+   "@type": "JourneyExit",
+   "label": "Back to the list"
+  },
+  {
+   "@id": "urn:ujg:notepod:view-t1",
+   "@type": "Transition",
+   "label": "Tap “Note details”",
+   "from": "urn:ujg:notepod:view-note",
+   "to": "urn:ujg:notepod:view-details"
+  },
+  {
+   "@id": "urn:ujg:notepod:view-t2",
+   "@type": "Transition",
+   "label": "Tap it again",
+   "from": "urn:ujg:notepod:view-details",
+   "to": "urn:ujg:notepod:view-note",
+   "tags": [
+    "back"
+   ]
+  },
+  {
+   "@id": "urn:ujg:notepod:view-t3",
+   "@type": "Transition",
+   "label": "“EDIT”",
+   "from": "urn:ujg:notepod:view-note",
+   "to": "urn:ujg:notepod:view-edit-flow",
+   "tags": [
+    "primary"
+   ]
+  },
+  {
+   "@id": "urn:ujg:notepod:view-t4",
+   "@type": "Transition",
+   "label": "Saved or left",
+   "from": "urn:ujg:notepod:view-edit-flow",
+   "to": "urn:ujg:notepod:view-note"
+  },
+  {
+   "@id": "urn:ujg:notepod:view-t5",
+   "@type": "Transition",
+   "label": "“SHARE”",
+   "from": "urn:ujg:notepod:view-note",
+   "to": "urn:ujg:notepod:view-share-flow"
+  },
+  {
+   "@id": "urn:ujg:notepod:view-t6",
+   "@type": "Transition",
+   "label": "Back arrow",
+   "from": "urn:ujg:notepod:view-share-flow",
+   "to": "urn:ujg:notepod:view-note",
+   "tags": [
+    "back"
+   ]
+  },
+  {
+   "@id": "urn:ujg:notepod:view-t7",
+   "@type": "Transition",
+   "label": "“DELETE”",
+   "from": "urn:ujg:notepod:view-note",
+   "to": "urn:ujg:notepod:view-delete-flow",
+   "tags": [
+    "delete"
+   ]
+  },
+  {
+   "@id": "urn:ujg:notepod:view-t8",
+   "@type": "Transition",
+   "label": "“No”",
+   "from": "urn:ujg:notepod:view-delete-flow",
+   "to": "urn:ujg:notepod:view-note",
+   "tags": [
+    "cancel"
+   ]
+  },
+  {
+   "@id": "urn:ujg:notepod:view-t9",
+   "@type": "Transition",
+   "label": "Deleted",
+   "from": "urn:ujg:notepod:view-delete-flow",
+   "to": "urn:ujg:notepod:view-back-exit",
+   "tags": [
+    "outcome"
+   ]
+  },
+  {
+   "@id": "urn:ujg:notepod:view-t10",
+   "@type": "Transition",
+   "label": "“BACK”",
+   "from": "urn:ujg:notepod:view-note",
+   "to": "urn:ujg:notepod:view-back-exit",
+   "tags": [
+    "back"
+   ]
+  },
+  {
+   "@id": "urn:ujg:notepod:view-journey",
+   "@type": "Journey",
+   "label": "Read a note",
+   "defaultEntryRef": "urn:ujg:notepod:view-tap-entry",
+   "entryRefs": [
+    "urn:ujg:notepod:view-tap-entry"
+   ],
+   "stateRefs": [
+    "urn:ujg:notepod:view-note",
+    "urn:ujg:notepod:view-details",
+    "urn:ujg:notepod:view-edit-flow",
+    "urn:ujg:notepod:view-share-flow",
+    "urn:ujg:notepod:view-delete-flow"
+   ],
+   "transitionRefs": [
+    "urn:ujg:notepod:view-t1",
+    "urn:ujg:notepod:view-t2",
+    "urn:ujg:notepod:view-t3",
+    "urn:ujg:notepod:view-t4",
+    "urn:ujg:notepod:view-t5",
+    "urn:ujg:notepod:view-t6",
+    "urn:ujg:notepod:view-t7",
+    "urn:ujg:notepod:view-t8",
+    "urn:ujg:notepod:view-t9",
+    "urn:ujg:notepod:view-t10"
+   ],
+   "exitRefs": [
+    "urn:ujg:notepod:view-back-exit"
+   ]
+  },
+  {
+   "@id": "urn:ujg:notepod:delete-ask-entry",
+   "@type": "JourneyEntry",
+   "label": "“DELETE” in a note or “Delete” for ticked notes",
+   "stateRef": "urn:ujg:notepod:delete-confirm"
+  },
+  {
+   "@id": "urn:ujg:notepod:delete-confirm",
+   "@type": "State",
+   "label": "“Please Confirm”: “Are you sure you want to delete this note?” “Yes”, “No”"
+  },
+  {
+   "@id": "urn:ujg:notepod:delete-deleting",
+   "@type": "State",
+   "label": "“Deleting the note!”"
+  },
+  {
+   "@id": "urn:ujg:notepod:delete-gone-exit",
+   "@type": "JourneyExit",
+   "label": "Note deleted"
+  },
+  {
+   "@id": "urn:ujg:notepod:delete-kept-exit",
+   "@type": "JourneyExit",
+   "label": "Note kept"
+  },
+  {
+   "@id": "urn:ujg:notepod:delete-t1",
+   "@type": "Transition",
+   "label": "“Yes”",
+   "from": "urn:ujg:notepod:delete-confirm",
+   "to": "urn:ujg:notepod:delete-deleting",
+   "tags": [
+    "primary",
+    "delete",
+    "pod-write"
+   ]
+  },
+  {
+   "@id": "urn:ujg:notepod:delete-t2",
+   "@type": "Transition",
+   "label": "Note file, its access file and its key are removed from the pod",
+   "from": "urn:ujg:notepod:delete-deleting",
+   "to": "urn:ujg:notepod:delete-gone-exit",
+   "tags": [
+    "primary",
+    "outcome"
+   ]
+  },
+  {
+   "@id": "urn:ujg:notepod:delete-t3",
+   "@type": "Transition",
+   "label": "“No”",
+   "from": "urn:ujg:notepod:delete-confirm",
+   "to": "urn:ujg:notepod:delete-kept-exit",
+   "tags": [
+    "cancel"
+   ]
+  },
+  {
+   "@id": "urn:ujg:notepod:delete-journey",
+   "@type": "Journey",
+   "label": "Delete notes",
+   "defaultEntryRef": "urn:ujg:notepod:delete-ask-entry",
+   "entryRefs": [
+    "urn:ujg:notepod:delete-ask-entry"
+   ],
+   "stateRefs": [
+    "urn:ujg:notepod:delete-confirm",
+    "urn:ujg:notepod:delete-deleting"
+   ],
+   "transitionRefs": [
+    "urn:ujg:notepod:delete-t1",
+    "urn:ujg:notepod:delete-t2",
+    "urn:ujg:notepod:delete-t3"
+   ],
+   "exitRefs": [
+    "urn:ujg:notepod:delete-gone-exit",
+    "urn:ujg:notepod:delete-kept-exit"
+   ]
+  },
+  {
+   "@id": "urn:ujg:notepod:share-open-entry",
+   "@type": "JourneyEntry",
+   "label": "“SHARE” in a note or share icon in the list",
+   "stateRef": "urn:ujg:notepod:share-page"
+  },
+  {
+   "@id": "urn:ujg:notepod:share-page",
+   "@type": "State",
+   "label": "“Sharing file”: “Show Full Path”, “View Permissions”, “Share Resource”"
+  },
+  {
+   "@id": "urn:ujg:notepod:share-dialog",
+   "@type": "State",
+   "label": "“Sharing file”: recipient “Public”, “Authenticated Users”, “Individual” or “Group”; access “Read”, “Write”, “Control”, “Append”; “Grant Permission”"
+  },
+  {
+   "@id": "urn:ujg:notepod:share-refused",
+   "@type": "State",
+   "label": "“Please select a type of recipient” or “Please select one or more file access permissions”"
+  },
+  {
+   "@id": "urn:ujg:notepod:share-person",
+   "@type": "State",
+   "label": "“Individual”: the person's WebID"
+  },
+  {
+   "@id": "urn:ujg:notepod:share-badid",
+   "@type": "State",
+   "label": "WebID refused: it must start with https:// and contain /profile/card and #me"
+  },
+  {
+   "@id": "urn:ujg:notepod:share-notready",
+   "@type": "State",
+   "label": "“Recipient has not set up a Pod”: “Invite” or “Not now”"
+  },
+  {
+   "@id": "urn:ujg:notepod:share-group",
+   "@type": "State",
+   "label": "“Group”: a name and a list of WebIDs"
+  },
+  {
+   "@id": "urn:ujg:notepod:share-public",
+   "@type": "State",
+   "label": "“Make this file publicly readable?” “Share Publicly” or cancel"
+  },
+  {
+   "@id": "urn:ujg:notepod:share-granted",
+   "@type": "State",
+   "label": "“File access permissions granted successfully!”"
+  },
+  {
+   "@id": "urn:ujg:notepod:share-access-flow",
+   "@type": "CompositeState",
+   "label": "See and take back access",
+   "subjourneyRefs": [
+    "urn:ujg:notepod:access-journey"
+   ]
+  },
+  {
+   "@id": "urn:ujg:notepod:share-back-exit",
+   "@type": "JourneyExit",
+   "label": "Back to the note or the list"
+  },
+  {
+   "@id": "urn:ujg:notepod:share-t1",
+   "@type": "Transition",
+   "label": "“Share Resource”",
+   "from": "urn:ujg:notepod:share-page",
+   "to": "urn:ujg:notepod:share-dialog",
+   "tags": [
+    "primary"
+   ]
+  },
+  {
+   "@id": "urn:ujg:notepod:share-t2",
+   "@type": "Transition",
+   "label": "“Grant Permission” without a recipient type or access",
+   "from": "urn:ujg:notepod:share-dialog",
+   "to": "urn:ujg:notepod:share-refused",
+   "tags": [
+    "error"
+   ]
+  },
+  {
+   "@id": "urn:ujg:notepod:share-t3",
+   "@type": "Transition",
+   "label": "“OK”",
+   "from": "urn:ujg:notepod:share-refused",
+   "to": "urn:ujg:notepod:share-dialog",
+   "tags": [
+    "back"
+   ]
+  },
+  {
+   "@id": "urn:ujg:notepod:share-t4",
+   "@type": "Transition",
+   "label": "“Individual”",
+   "from": "urn:ujg:notepod:share-dialog",
+   "to": "urn:ujg:notepod:share-person",
+   "tags": [
+    "primary"
+   ]
+  },
+  {
+   "@id": "urn:ujg:notepod:share-t5",
+   "@type": "Transition",
+   "label": "“Grant Permission” with a WebID of another shape",
+   "from": "urn:ujg:notepod:share-person",
+   "to": "urn:ujg:notepod:share-badid",
+   "tags": [
+    "error"
+   ]
+  },
+  {
+   "@id": "urn:ujg:notepod:share-t6",
+   "@type": "Transition",
+   "label": "“OK”",
+   "from": "urn:ujg:notepod:share-badid",
+   "to": "urn:ujg:notepod:share-person",
+   "tags": [
+    "back"
+   ]
+  },
+  {
+   "@id": "urn:ujg:notepod:share-t7",
+   "@type": "Transition",
+   "label": "“Grant Permission”: recipient has no NotePod folder",
+   "from": "urn:ujg:notepod:share-person",
+   "to": "urn:ujg:notepod:share-notready",
+   "tags": [
+    "error"
+   ]
+  },
+  {
+   "@id": "urn:ujg:notepod:share-t8",
+   "@type": "Transition",
+   "label": "“Not now”, or “Invite” and send the text",
+   "from": "urn:ujg:notepod:share-notready",
+   "to": "urn:ujg:notepod:share-person",
+   "tags": [
+    "back"
+   ]
+  },
+  {
+   "@id": "urn:ujg:notepod:share-t9",
+   "@type": "Transition",
+   "label": "“Grant Permission”: access is set for the person; the note's key goes, encrypted for them, into notepod/shared/ of their pod, and they get a notification",
+   "from": "urn:ujg:notepod:share-person",
+   "to": "urn:ujg:notepod:share-granted",
+   "tags": [
+    "primary",
+    "outcome",
+    "pod-write"
+   ]
+  },
+  {
+   "@id": "urn:ujg:notepod:share-t10",
+   "@type": "Transition",
+   "label": "“Group”",
+   "from": "urn:ujg:notepod:share-dialog",
+   "to": "urn:ujg:notepod:share-group"
+  },
+  {
+   "@id": "urn:ujg:notepod:share-t11",
+   "@type": "Transition",
+   "label": "“Grant Permission”: group file, access, keys and notifications are written, but the members can't open the note",
+   "from": "urn:ujg:notepod:share-group",
+   "to": "urn:ujg:notepod:share-granted",
+   "tags": [
+    "error",
+    "pod-write"
+   ]
+  },
+  {
+   "@id": "urn:ujg:notepod:share-t12",
+   "@type": "Transition",
+   "label": "“Public”, then “Grant Permission”",
+   "from": "urn:ujg:notepod:share-dialog",
+   "to": "urn:ujg:notepod:share-public"
+  },
+  {
+   "@id": "urn:ujg:notepod:share-t13",
+   "@type": "Transition",
+   "label": "“Share Publicly”: the note is stored decrypted; everyone with the address can read it. The next edit encrypts it again",
+   "from": "urn:ujg:notepod:share-public",
+   "to": "urn:ujg:notepod:share-granted",
+   "tags": [
+    "outcome",
+    "pod-write"
+   ]
+  },
+  {
+   "@id": "urn:ujg:notepod:share-t14",
+   "@type": "Transition",
+   "label": "Cancel",
+   "from": "urn:ujg:notepod:share-public",
+   "to": "urn:ujg:notepod:share-dialog",
+   "tags": [
+    "cancel"
+   ]
+  },
+  {
+   "@id": "urn:ujg:notepod:share-t15",
+   "@type": "Transition",
+   "label": "“Authenticated Users”: every logged-in person",
+   "from": "urn:ujg:notepod:share-dialog",
+   "to": "urn:ujg:notepod:share-granted",
+   "tags": [
+    "outcome",
+    "pod-write"
+   ]
+  },
+  {
+   "@id": "urn:ujg:notepod:share-t16",
+   "@type": "Transition",
+   "label": "Close the dialog",
+   "from": "urn:ujg:notepod:share-dialog",
+   "to": "urn:ujg:notepod:share-page",
+   "tags": [
+    "cancel"
+   ]
+  },
+  {
+   "@id": "urn:ujg:notepod:share-t17",
+   "@type": "Transition",
+   "label": "The page shows who has access",
+   "from": "urn:ujg:notepod:share-granted",
+   "to": "urn:ujg:notepod:share-access-flow"
+  },
+  {
+   "@id": "urn:ujg:notepod:share-t18",
+   "@type": "Transition",
+   "label": "“View Permissions”",
+   "from": "urn:ujg:notepod:share-page",
+   "to": "urn:ujg:notepod:share-access-flow"
+  },
+  {
+   "@id": "urn:ujg:notepod:share-t19",
+   "@type": "Transition",
+   "label": "Done",
+   "from": "urn:ujg:notepod:share-access-flow",
+   "to": "urn:ujg:notepod:share-page",
+   "tags": [
+    "back"
+   ]
+  },
+  {
+   "@id": "urn:ujg:notepod:share-t20",
+   "@type": "Transition",
+   "label": "Back arrow",
+   "from": "urn:ujg:notepod:share-page",
+   "to": "urn:ujg:notepod:share-back-exit",
+   "tags": [
+    "back"
+   ]
+  },
+  {
+   "@id": "urn:ujg:notepod:share-journey",
+   "@type": "Journey",
+   "label": "Share a note",
+   "defaultEntryRef": "urn:ujg:notepod:share-open-entry",
+   "entryRefs": [
+    "urn:ujg:notepod:share-open-entry"
+   ],
+   "stateRefs": [
+    "urn:ujg:notepod:share-page",
+    "urn:ujg:notepod:share-dialog",
+    "urn:ujg:notepod:share-refused",
+    "urn:ujg:notepod:share-person",
+    "urn:ujg:notepod:share-badid",
+    "urn:ujg:notepod:share-notready",
+    "urn:ujg:notepod:share-group",
+    "urn:ujg:notepod:share-public",
+    "urn:ujg:notepod:share-granted",
+    "urn:ujg:notepod:share-access-flow"
+   ],
+   "transitionRefs": [
+    "urn:ujg:notepod:share-t1",
+    "urn:ujg:notepod:share-t2",
+    "urn:ujg:notepod:share-t3",
+    "urn:ujg:notepod:share-t4",
+    "urn:ujg:notepod:share-t5",
+    "urn:ujg:notepod:share-t6",
+    "urn:ujg:notepod:share-t7",
+    "urn:ujg:notepod:share-t8",
+    "urn:ujg:notepod:share-t9",
+    "urn:ujg:notepod:share-t10",
+    "urn:ujg:notepod:share-t11",
+    "urn:ujg:notepod:share-t12",
+    "urn:ujg:notepod:share-t13",
+    "urn:ujg:notepod:share-t14",
+    "urn:ujg:notepod:share-t15",
+    "urn:ujg:notepod:share-t16",
+    "urn:ujg:notepod:share-t17",
+    "urn:ujg:notepod:share-t18",
+    "urn:ujg:notepod:share-t19",
+    "urn:ujg:notepod:share-t20"
+   ],
+   "exitRefs": [
+    "urn:ujg:notepod:share-back-exit"
+   ]
+  },
+  {
+   "@id": "urn:ujg:notepod:access-view-entry",
+   "@type": "JourneyEntry",
+   "label": "“View Permissions”",
+   "stateRef": "urn:ujg:notepod:access-list"
+  },
+  {
+   "@id": "urn:ujg:notepod:access-list",
+   "@type": "State",
+   "label": "“People with current access”: who may do what, with a bin to take each access back"
+  },
+  {
+   "@id": "urn:ujg:notepod:access-public",
+   "@type": "State",
+   "label": "“Anyone” with “Read”: the note is public"
+  },
+  {
+   "@id": "urn:ujg:notepod:access-confirm",
+   "@type": "State",
+   "label": "“Please Confirm”: “Are you sure you want to remove the … permission/s from …?”"
+  },
+  {
+   "@id": "urn:ujg:notepod:access-revoked",
+   "@type": "State",
+   "label": "“Permission revoked successfully!”"
+  },
+  {
+   "@id": "urn:ujg:notepod:access-history",
+   "@type": "State",
+   "label": "“Access permission history”: who gave or took what and when"
+  },
+  {
+   "@id": "urn:ujg:notepod:access-back-exit",
+   "@type": "JourneyExit",
+   "label": "Back to sharing"
+  },
+  {
+   "@id": "urn:ujg:notepod:access-t1",
+   "@type": "Transition",
+   "label": "Note was shared with “Public”",
+   "from": "urn:ujg:notepod:access-list",
+   "to": "urn:ujg:notepod:access-public"
+  },
+  {
+   "@id": "urn:ujg:notepod:access-t2",
+   "@type": "Transition",
+   "label": "Tap the revoke button",
+   "from": "urn:ujg:notepod:access-list",
+   "to": "urn:ujg:notepod:access-confirm",
+   "tags": [
+    "primary"
+   ]
+  },
+  {
+   "@id": "urn:ujg:notepod:access-t3",
+   "@type": "Transition",
+   "label": "Tap the revoke button",
+   "from": "urn:ujg:notepod:access-public",
+   "to": "urn:ujg:notepod:access-confirm"
+  },
+  {
+   "@id": "urn:ujg:notepod:access-t4",
+   "@type": "Transition",
+   "label": "“Yes”: access file rewritten, the recipient's copy of the key removed; a public note is encrypted again",
+   "from": "urn:ujg:notepod:access-confirm",
+   "to": "urn:ujg:notepod:access-revoked",
+   "tags": [
+    "primary",
+    "outcome",
+    "pod-write",
+    "delete"
+   ]
+  },
+  {
+   "@id": "urn:ujg:notepod:access-t5",
+   "@type": "Transition",
+   "label": "“No”",
+   "from": "urn:ujg:notepod:access-confirm",
+   "to": "urn:ujg:notepod:access-list",
+   "tags": [
+    "cancel"
+   ]
+  },
+  {
+   "@id": "urn:ujg:notepod:access-t6",
+   "@type": "Transition",
+   "label": "Message disappears",
+   "from": "urn:ujg:notepod:access-revoked",
+   "to": "urn:ujg:notepod:access-list",
+   "tags": [
+    "back"
+   ]
+  },
+  {
+   "@id": "urn:ujg:notepod:access-t7",
+   "@type": "Transition",
+   "label": "Switch “Current Permissions” off",
+   "from": "urn:ujg:notepod:access-list",
+   "to": "urn:ujg:notepod:access-history"
+  },
+  {
+   "@id": "urn:ujg:notepod:access-t8",
+   "@type": "Transition",
+   "label": "Switch it on again",
+   "from": "urn:ujg:notepod:access-history",
+   "to": "urn:ujg:notepod:access-list",
+   "tags": [
+    "back"
+   ]
+  },
+  {
+   "@id": "urn:ujg:notepod:access-t9",
+   "@type": "Transition",
+   "label": "Back arrow",
+   "from": "urn:ujg:notepod:access-list",
+   "to": "urn:ujg:notepod:access-back-exit",
+   "tags": [
+    "back"
+   ]
+  },
+  {
+   "@id": "urn:ujg:notepod:access-journey",
+   "@type": "Journey",
+   "label": "See and take back access",
+   "defaultEntryRef": "urn:ujg:notepod:access-view-entry",
+   "entryRefs": [
+    "urn:ujg:notepod:access-view-entry"
+   ],
+   "stateRefs": [
+    "urn:ujg:notepod:access-list",
+    "urn:ujg:notepod:access-public",
+    "urn:ujg:notepod:access-confirm",
+    "urn:ujg:notepod:access-revoked",
+    "urn:ujg:notepod:access-history"
+   ],
+   "transitionRefs": [
+    "urn:ujg:notepod:access-t1",
+    "urn:ujg:notepod:access-t2",
+    "urn:ujg:notepod:access-t3",
+    "urn:ujg:notepod:access-t4",
+    "urn:ujg:notepod:access-t5",
+    "urn:ujg:notepod:access-t6",
+    "urn:ujg:notepod:access-t7",
+    "urn:ujg:notepod:access-t8",
+    "urn:ujg:notepod:access-t9"
+   ],
+   "exitRefs": [
+    "urn:ujg:notepod:access-back-exit"
+   ]
+  },
+  {
+   "@id": "urn:ujg:notepod:received-open-entry",
+   "@type": "JourneyEntry",
+   "label": "Open “Notes”",
+   "stateRef": "urn:ujg:notepod:received-list"
+  },
+  {
+   "@id": "urn:ujg:notepod:received-unreadable-entry",
+   "@type": "JourneyEntry",
+   "label": "A shared note can't be read",
+   "stateRef": "urn:ujg:notepod:received-corrupt"
+  },
+  {
+   "@id": "urn:ujg:notepod:received-list",
+   "@type": "State",
+   "label": "Shared notes stand in the same list, with the owner's initials"
+  },
+  {
+   "@id": "urn:ujg:notepod:received-note",
+   "@type": "State",
+   "label": "The note, with “EDIT” if writing is allowed"
+  },
+  {
+   "@id": "urn:ujg:notepod:received-saved",
+   "@type": "State",
+   "label": "Saved into the owner's pod; “DELETE” appears now too"
+  },
+  {
+   "@id": "urn:ujg:notepod:received-copy",
+   "@type": "State",
+   "label": "A second edit without going back to the list is saved as a copy in one's own pod: the list shows the note twice"
+  },
+  {
+   "@id": "urn:ujg:notepod:received-noread",
+   "@type": "State",
+   "label": "“You do not have read access to this note …”"
+  },
+  {
+   "@id": "urn:ujg:notepod:received-corrupt",
+   "@type": "State",
+   "label": "“Corrupt note files present”: “Found … unparseable note(s)”, although the access is what is missing. Stands in place of the whole list"
+  },
+  {
+   "@id": "urn:ujg:notepod:received-inaccessible",
+   "@type": "State",
+   "label": "“Inaccessible notes present without 'revoke' entry in log”: “REVOKE” or “BACK”"
+  },
+  {
+   "@id": "urn:ujg:notepod:received-stuck",
+   "@type": "State",
+   "label": "“Deleting the note!” doesn't end: NotePod looks for the file in the wrong pod"
+  },
+  {
+   "@id": "urn:ujg:notepod:received-back-exit",
+   "@type": "JourneyExit",
+   "label": "Back to the list"
+  },
+  {
+   "@id": "urn:ujg:notepod:received-t1",
+   "@type": "Transition",
+   "label": "Tap the note",
+   "from": "urn:ujg:notepod:received-list",
+   "to": "urn:ujg:notepod:received-note",
+   "tags": [
+    "primary"
+   ]
+  },
+  {
+   "@id": "urn:ujg:notepod:received-t2",
+   "@type": "Transition",
+   "label": "Tap a note with other access than read",
+   "from": "urn:ujg:notepod:received-list",
+   "to": "urn:ujg:notepod:received-noread",
+   "tags": [
+    "error"
+   ]
+  },
+  {
+   "@id": "urn:ujg:notepod:received-t3",
+   "@type": "Transition",
+   "label": "Back",
+   "from": "urn:ujg:notepod:received-noread",
+   "to": "urn:ujg:notepod:received-list",
+   "tags": [
+    "back"
+   ]
+  },
+  {
+   "@id": "urn:ujg:notepod:received-t4",
+   "@type": "Transition",
+   "label": "“EDIT”, change, “SAVE”",
+   "from": "urn:ujg:notepod:received-note",
+   "to": "urn:ujg:notepod:received-saved",
+   "tags": [
+    "primary",
+    "outcome",
+    "pod-write"
+   ]
+  },
+  {
+   "@id": "urn:ujg:notepod:received-t5",
+   "@type": "Transition",
+   "label": "“EDIT” and “SAVE” once more: the owner doesn't get the change",
+   "from": "urn:ujg:notepod:received-saved",
+   "to": "urn:ujg:notepod:received-copy",
+   "tags": [
+    "error",
+    "pod-write"
+   ]
+  },
+  {
+   "@id": "urn:ujg:notepod:received-t6",
+   "@type": "Transition",
+   "label": "Go on in the list",
+   "from": "urn:ujg:notepod:received-copy",
+   "to": "urn:ujg:notepod:received-back-exit"
+  },
+  {
+   "@id": "urn:ujg:notepod:received-t7",
+   "@type": "Transition",
+   "label": "“BACK”",
+   "from": "urn:ujg:notepod:received-saved",
+   "to": "urn:ujg:notepod:received-list",
+   "tags": [
+    "back"
+   ]
+  },
+  {
+   "@id": "urn:ujg:notepod:received-t8",
+   "@type": "Transition",
+   "label": "“BACK”",
+   "from": "urn:ujg:notepod:received-note",
+   "to": "urn:ujg:notepod:received-list",
+   "tags": [
+    "back"
+   ]
+  },
+  {
+   "@id": "urn:ujg:notepod:received-t9",
+   "@type": "Transition",
+   "label": "Go on in the list",
+   "from": "urn:ujg:notepod:received-list",
+   "to": "urn:ujg:notepod:received-back-exit",
+   "tags": [
+    "back"
+   ]
+  },
+  {
+   "@id": "urn:ujg:notepod:received-t10",
+   "@type": "Transition",
+   "label": "“DELETE” and “Yes”",
+   "from": "urn:ujg:notepod:received-corrupt",
+   "to": "urn:ujg:notepod:received-stuck",
+   "tags": [
+    "error"
+   ]
+  },
+  {
+   "@id": "urn:ujg:notepod:received-t11",
+   "@type": "Transition",
+   "label": "Reload the app",
+   "from": "urn:ujg:notepod:received-stuck",
+   "to": "urn:ujg:notepod:received-back-exit"
+  },
+  {
+   "@id": "urn:ujg:notepod:received-t12",
+   "@type": "Transition",
+   "label": "“BACK”",
+   "from": "urn:ujg:notepod:received-corrupt",
+   "to": "urn:ujg:notepod:received-back-exit",
+   "tags": [
+    "back"
+   ]
+  },
+  {
+   "@id": "urn:ujg:notepod:received-t13",
+   "@type": "Transition",
+   "label": "Shared note no longer reachable",
+   "from": "urn:ujg:notepod:received-list",
+   "to": "urn:ujg:notepod:received-inaccessible",
+   "tags": [
+    "error"
+   ]
+  },
+  {
+   "@id": "urn:ujg:notepod:received-t14",
+   "@type": "Transition",
+   "label": "“REVOKE”: the entry is marked as taken back in one's own log",
+   "from": "urn:ujg:notepod:received-inaccessible",
+   "to": "urn:ujg:notepod:received-back-exit",
+   "tags": [
+    "pod-write"
+   ]
+  },
+  {
+   "@id": "urn:ujg:notepod:received-t15",
+   "@type": "Transition",
+   "label": "“BACK”",
+   "from": "urn:ujg:notepod:received-inaccessible",
+   "to": "urn:ujg:notepod:received-back-exit",
+   "tags": [
+    "back"
+   ]
+  },
+  {
+   "@id": "urn:ujg:notepod:received-journey",
+   "@type": "Journey",
+   "label": "Notes others shared with me",
+   "defaultEntryRef": "urn:ujg:notepod:received-open-entry",
+   "entryRefs": [
+    "urn:ujg:notepod:received-open-entry",
+    "urn:ujg:notepod:received-unreadable-entry"
+   ],
+   "stateRefs": [
+    "urn:ujg:notepod:received-list",
+    "urn:ujg:notepod:received-note",
+    "urn:ujg:notepod:received-saved",
+    "urn:ujg:notepod:received-copy",
+    "urn:ujg:notepod:received-noread",
+    "urn:ujg:notepod:received-corrupt",
+    "urn:ujg:notepod:received-inaccessible",
+    "urn:ujg:notepod:received-stuck"
+   ],
+   "transitionRefs": [
+    "urn:ujg:notepod:received-t1",
+    "urn:ujg:notepod:received-t2",
+    "urn:ujg:notepod:received-t3",
+    "urn:ujg:notepod:received-t4",
+    "urn:ujg:notepod:received-t5",
+    "urn:ujg:notepod:received-t6",
+    "urn:ujg:notepod:received-t7",
+    "urn:ujg:notepod:received-t8",
+    "urn:ujg:notepod:received-t9",
+    "urn:ujg:notepod:received-t10",
+    "urn:ujg:notepod:received-t11",
+    "urn:ujg:notepod:received-t12",
+    "urn:ujg:notepod:received-t13",
+    "urn:ujg:notepod:received-t14",
+    "urn:ujg:notepod:received-t15"
+   ],
+   "exitRefs": [
+    "urn:ujg:notepod:received-back-exit"
+   ]
+  },
+  {
+   "@id": "urn:ujg:notepod:notifications-bell-entry",
+   "@type": "JourneyEntry",
+   "label": "Tap the bell",
+   "stateRef": "urn:ujg:notepod:notifications-list"
+  },
+  {
+   "@id": "urn:ujg:notepod:notifications-list",
+   "@type": "State",
+   "label": "Messages from others' NotePod, newest first; sorting and number per page"
+  },
+  {
+   "@id": "urn:ujg:notepod:notifications-open",
+   "@type": "State",
+   "label": "Message: “You have been granted … access to …”. It has no link to the note"
+  },
+  {
+   "@id": "urn:ujg:notepod:notifications-login",
+   "@type": "State",
+   "label": "Not logged in: login needed"
+  },
+  {
+   "@id": "urn:ujg:notepod:notifications-back-exit",
+   "@type": "JourneyExit",
+   "label": "Back to the notes"
+  },
+  {
+   "@id": "urn:ujg:notepod:notifications-t1",
+   "@type": "Transition",
+   "label": "Tap a message",
+   "from": "urn:ujg:notepod:notifications-list",
+   "to": "urn:ujg:notepod:notifications-open",
+   "tags": [
+    "primary"
+   ]
+  },
+  {
+   "@id": "urn:ujg:notepod:notifications-t2",
+   "@type": "Transition",
+   "label": "Close the message",
+   "from": "urn:ujg:notepod:notifications-open",
+   "to": "urn:ujg:notepod:notifications-list",
+   "tags": [
+    "back"
+   ]
+  },
+  {
+   "@id": "urn:ujg:notepod:notifications-t3",
+   "@type": "Transition",
+   "label": "“Delete”",
+   "from": "urn:ujg:notepod:notifications-open",
+   "to": "urn:ujg:notepod:notifications-list",
+   "tags": [
+    "delete",
+    "pod-write"
+   ]
+  },
+  {
+   "@id": "urn:ujg:notepod:notifications-t4",
+   "@type": "Transition",
+   "label": "Not logged in",
+   "from": "urn:ujg:notepod:notifications-list",
+   "to": "urn:ujg:notepod:notifications-login",
+   "tags": [
+    "error"
+   ]
+  },
+  {
+   "@id": "urn:ujg:notepod:notifications-t5",
+   "@type": "Transition",
+   "label": "Back",
+   "from": "urn:ujg:notepod:notifications-login",
+   "to": "urn:ujg:notepod:notifications-back-exit",
+   "tags": [
+    "back"
+   ]
+  },
+  {
+   "@id": "urn:ujg:notepod:notifications-t6",
+   "@type": "Transition",
+   "label": "Back arrow",
+   "from": "urn:ujg:notepod:notifications-list",
+   "to": "urn:ujg:notepod:notifications-back-exit",
+   "tags": [
+    "back"
+   ]
+  },
+  {
+   "@id": "urn:ujg:notepod:notifications-journey",
+   "@type": "Journey",
+   "label": "Notification Centre",
+   "defaultEntryRef": "urn:ujg:notepod:notifications-bell-entry",
+   "entryRefs": [
+    "urn:ujg:notepod:notifications-bell-entry"
+   ],
+   "stateRefs": [
+    "urn:ujg:notepod:notifications-list",
+    "urn:ujg:notepod:notifications-open",
+    "urn:ujg:notepod:notifications-login"
+   ],
+   "transitionRefs": [
+    "urn:ujg:notepod:notifications-t1",
+    "urn:ujg:notepod:notifications-t2",
+    "urn:ujg:notepod:notifications-t3",
+    "urn:ujg:notepod:notifications-t4",
+    "urn:ujg:notepod:notifications-t5",
+    "urn:ujg:notepod:notifications-t6"
+   ],
+   "exitRefs": [
+    "urn:ujg:notepod:notifications-back-exit"
+   ]
+  },
+  {
+   "@id": "urn:ujg:notepod:transfer-menu-entry",
+   "@type": "JourneyEntry",
+   "label": "“Export/Import”",
+   "stateRef": "urn:ujg:notepod:transfer-page"
+  },
+  {
+   "@id": "urn:ujg:notepod:transfer-page",
+   "@type": "State",
+   "label": "“Export JSON”, “Import JSON”, “Export to Markdown”, “View as PDF”"
+  },
+  {
+   "@id": "urn:ujg:notepod:transfer-noweb",
+   "@type": "State",
+   "label": "Web: “File export is not supported on web.”"
+  },
+  {
+   "@id": "urn:ujg:notepod:transfer-restored",
+   "@type": "State",
+   "label": "“Restored … notes to your Pod (… skipped — already exist).”"
+  },
+  {
+   "@id": "urn:ujg:notepod:transfer-pdf",
+   "@type": "State",
+   "label": "All notes as one PDF, with print and download; on the web the viewer loads its code from unpkg.com"
+  },
+  {
+   "@id": "urn:ujg:notepod:transfer-back-exit",
+   "@type": "JourneyExit",
+   "label": "Another page"
+  },
+  {
+   "@id": "urn:ujg:notepod:transfer-t1",
+   "@type": "Transition",
+   "label": "“Export JSON” or “Export to Markdown” in the browser",
+   "from": "urn:ujg:notepod:transfer-page",
+   "to": "urn:ujg:notepod:transfer-noweb",
+   "tags": [
+    "error"
+   ]
+  },
+  {
+   "@id": "urn:ujg:notepod:transfer-t2",
+   "@type": "Transition",
+   "label": "Message disappears",
+   "from": "urn:ujg:notepod:transfer-noweb",
+   "to": "urn:ujg:notepod:transfer-page",
+   "tags": [
+    "back"
+   ]
+  },
+  {
+   "@id": "urn:ujg:notepod:transfer-t3",
+   "@type": "Transition",
+   "label": "Installed app: choose where to save the file with all notes, not encrypted",
+   "from": "urn:ujg:notepod:transfer-page",
+   "to": "urn:ujg:notepod:transfer-page",
+   "tags": [
+    "outcome"
+   ]
+  },
+  {
+   "@id": "urn:ujg:notepod:transfer-t4",
+   "@type": "Transition",
+   "label": "“Import JSON” and choose the file",
+   "from": "urn:ujg:notepod:transfer-page",
+   "to": "urn:ujg:notepod:transfer-restored",
+   "tags": [
+    "primary",
+    "outcome",
+    "pod-write"
+   ]
+  },
+  {
+   "@id": "urn:ujg:notepod:transfer-t5",
+   "@type": "Transition",
+   "label": "Message disappears",
+   "from": "urn:ujg:notepod:transfer-restored",
+   "to": "urn:ujg:notepod:transfer-page",
+   "tags": [
+    "back"
+   ]
+  },
+  {
+   "@id": "urn:ujg:notepod:transfer-t6",
+   "@type": "Transition",
+   "label": "“View as PDF”",
+   "from": "urn:ujg:notepod:transfer-page",
+   "to": "urn:ujg:notepod:transfer-pdf"
+  },
+  {
+   "@id": "urn:ujg:notepod:transfer-t7",
+   "@type": "Transition",
+   "label": "Back arrow",
+   "from": "urn:ujg:notepod:transfer-pdf",
+   "to": "urn:ujg:notepod:transfer-page",
+   "tags": [
+    "back"
+   ]
+  },
+  {
+   "@id": "urn:ujg:notepod:transfer-t8",
+   "@type": "Transition",
+   "label": "Choose another page in the menu",
+   "from": "urn:ujg:notepod:transfer-page",
+   "to": "urn:ujg:notepod:transfer-back-exit",
+   "tags": [
+    "back"
+   ]
+  },
+  {
+   "@id": "urn:ujg:notepod:transfer-journey",
+   "@type": "Journey",
+   "label": "Export and import notes",
+   "defaultEntryRef": "urn:ujg:notepod:transfer-menu-entry",
+   "entryRefs": [
+    "urn:ujg:notepod:transfer-menu-entry"
+   ],
+   "stateRefs": [
+    "urn:ujg:notepod:transfer-page",
+    "urn:ujg:notepod:transfer-noweb",
+    "urn:ujg:notepod:transfer-restored",
+    "urn:ujg:notepod:transfer-pdf"
+   ],
+   "transitionRefs": [
+    "urn:ujg:notepod:transfer-t1",
+    "urn:ujg:notepod:transfer-t2",
+    "urn:ujg:notepod:transfer-t3",
+    "urn:ujg:notepod:transfer-t4",
+    "urn:ujg:notepod:transfer-t5",
+    "urn:ujg:notepod:transfer-t6",
+    "urn:ujg:notepod:transfer-t7",
+    "urn:ujg:notepod:transfer-t8"
+   ],
+   "exitRefs": [
+    "urn:ujg:notepod:transfer-back-exit"
+   ]
+  },
+  {
+   "@id": "urn:ujg:notepod:signin-page-entry",
+   "@type": "JourneyEntry",
+   "label": "Login page",
+   "stateRef": "urn:ujg:notepod:signin-page"
+  },
+  {
+   "@id": "urn:ujg:notepod:signin-page",
+   "@type": "State",
+   "label": "Login page: “Solid Server” field (address or WebID; at first https://pods.solidcommunity.au, later the last one used), “Login”, “Register”, “Stay signed in” (ticked), “Try another WebID”"
+  },
+  {
+   "@id": "urn:ujg:notepod:signin-servers",
+   "@type": "State",
+   "label": "List of 12 known servers under the field"
+  },
+  {
+   "@id": "urn:ujg:notepod:signin-register-flow",
+   "@type": "CompositeState",
+   "label": "Register: create account and pod",
+   "subjourneyRefs": [
+    "urn:ujg:notepod:register-journey"
+   ]
+  },
+  {
+   "@id": "urn:ujg:notepod:signin-waiting",
+   "@type": "State",
+   "label": "“Logging in...” with “Cancel”; “Please complete the login process in your browser...”"
+  },
+  {
+   "@id": "urn:ujg:notepod:signin-provider",
+   "@type": "CompositeState",
+   "label": "Login and consent at the pod provider",
+   "subjourneyRefs": [
+    "urn:ujg:notepod:provider-journey"
+   ]
+  },
+  {
+   "@id": "urn:ujg:notepod:signin-checking",
+   "@type": "State",
+   "label": "NotePod checks whether all its folders and key files exist in the pod; the login page stays on screen without any sign of progress"
+  },
+  {
+   "@id": "urn:ujg:notepod:signin-setup-flow",
+   "@type": "CompositeState",
+   "label": "Set up the pod for NotePod",
+   "subjourneyRefs": [
+    "urn:ujg:notepod:setup-journey"
+   ]
+  },
+  {
+   "@id": "urn:ujg:notepod:signin-prompt",
+   "@type": "CompositeState",
+   "label": "Enter the security key",
+   "subjourneyRefs": [
+    "urn:ujg:notepod:keyprompt-journey"
+   ]
+  },
+  {
+   "@id": "urn:ujg:notepod:signin-failed",
+   "@type": "State",
+   "label": "Login page with a message: “Unable to authenticate with …” or “Unable to check your Pod.” plus the likely cause (no internet, server name not found, server not responding, login window closed)"
+  },
+  {
+   "@id": "urn:ujg:notepod:signin-storage",
+   "@type": "State",
+   "label": "Dialog “Cannot access secure storage”: system keyring locked or blocked, with instructions for Linux and snap"
+  },
+  {
+   "@id": "urn:ujg:notepod:signin-done-exit",
+   "@type": "JourneyExit",
+   "label": "Logged in, in the app"
+  },
+  {
+   "@id": "urn:ujg:notepod:signin-closed-exit",
+   "@type": "JourneyExit",
+   "label": "In the app without a login"
+  },
+  {
+   "@id": "urn:ujg:notepod:signin-t1",
+   "@type": "Transition",
+   "label": "Tap the arrow in “Solid Server”",
+   "from": "urn:ujg:notepod:signin-page",
+   "to": "urn:ujg:notepod:signin-servers"
+  },
+  {
+   "@id": "urn:ujg:notepod:signin-t2",
+   "@type": "Transition",
+   "label": "Pick a server",
+   "from": "urn:ujg:notepod:signin-servers",
+   "to": "urn:ujg:notepod:signin-page"
+  },
+  {
+   "@id": "urn:ujg:notepod:signin-t3",
+   "@type": "Transition",
+   "label": "Untick “Stay signed in”: the login is cleared at the next start",
+   "from": "urn:ujg:notepod:signin-page",
+   "to": "urn:ujg:notepod:signin-page"
+  },
+  {
+   "@id": "urn:ujg:notepod:signin-t4",
+   "@type": "Transition",
+   "label": "“Register”",
+   "from": "urn:ujg:notepod:signin-page",
+   "to": "urn:ujg:notepod:signin-register-flow"
+  },
+  {
+   "@id": "urn:ujg:notepod:signin-t5",
+   "@type": "Transition",
+   "label": "Account created or dialog closed",
+   "from": "urn:ujg:notepod:signin-register-flow",
+   "to": "urn:ujg:notepod:signin-page"
+  },
+  {
+   "@id": "urn:ujg:notepod:signin-t6",
+   "@type": "Transition",
+   "label": "“Login” or Enter",
+   "from": "urn:ujg:notepod:signin-page",
+   "to": "urn:ujg:notepod:signin-waiting",
+   "tags": [
+    "primary"
+   ]
+  },
+  {
+   "@id": "urn:ujg:notepod:signin-t7",
+   "@type": "Transition",
+   "label": "“Try another WebID”: drops the saved login first",
+   "from": "urn:ujg:notepod:signin-page",
+   "to": "urn:ujg:notepod:signin-waiting"
+  },
+  {
+   "@id": "urn:ujg:notepod:signin-t8",
+   "@type": "Transition",
+   "label": "“Login” with a login still valid for this server: “Logged in with your previously saved session.”",
+   "from": "urn:ujg:notepod:signin-page",
+   "to": "urn:ujg:notepod:signin-checking"
+  },
+  {
+   "@id": "urn:ujg:notepod:signin-t9",
+   "@type": "Transition",
+   "label": "“Login” while the system's secure storage can't be read",
+   "from": "urn:ujg:notepod:signin-page",
+   "to": "urn:ujg:notepod:signin-storage",
+   "tags": [
+    "error"
+   ]
+  },
+  {
+   "@id": "urn:ujg:notepod:signin-t10",
+   "@type": "Transition",
+   "label": "“OK”",
+   "from": "urn:ujg:notepod:signin-storage",
+   "to": "urn:ujg:notepod:signin-page",
+   "tags": [
+    "back"
+   ]
+  },
+  {
+   "@id": "urn:ujg:notepod:signin-t11",
+   "@type": "Transition",
+   "label": "Browser opens the provider",
+   "from": "urn:ujg:notepod:signin-waiting",
+   "to": "urn:ujg:notepod:signin-provider",
+   "tags": [
+    "primary"
+   ]
+  },
+  {
+   "@id": "urn:ujg:notepod:signin-t12",
+   "@type": "Transition",
+   "label": "“Cancel”",
+   "from": "urn:ujg:notepod:signin-waiting",
+   "to": "urn:ujg:notepod:signin-page",
+   "tags": [
+    "cancel"
+   ]
+  },
+  {
+   "@id": "urn:ujg:notepod:signin-t13",
+   "@type": "Transition",
+   "label": "Provider sends the user back to NotePod",
+   "from": "urn:ujg:notepod:signin-provider",
+   "to": "urn:ujg:notepod:signin-checking",
+   "tags": [
+    "primary"
+   ]
+  },
+  {
+   "@id": "urn:ujg:notepod:signin-t14",
+   "@type": "Transition",
+   "label": "Login window closed or login refused",
+   "from": "urn:ujg:notepod:signin-provider",
+   "to": "urn:ujg:notepod:signin-failed",
+   "tags": [
+    "error"
+   ]
+  },
+  {
+   "@id": "urn:ujg:notepod:signin-t15",
+   "@type": "Transition",
+   "label": "Pod can't be checked",
+   "from": "urn:ujg:notepod:signin-checking",
+   "to": "urn:ujg:notepod:signin-failed",
+   "tags": [
+    "error"
+   ]
+  },
+  {
+   "@id": "urn:ujg:notepod:signin-t16",
+   "@type": "Transition",
+   "label": "“Login” again",
+   "from": "urn:ujg:notepod:signin-failed",
+   "to": "urn:ujg:notepod:signin-waiting"
+  },
+  {
+   "@id": "urn:ujg:notepod:signin-t17",
+   "@type": "Transition",
+   "label": "Tap ×",
+   "from": "urn:ujg:notepod:signin-failed",
+   "to": "urn:ujg:notepod:signin-closed-exit",
+   "tags": [
+    "cancel"
+   ]
+  },
+  {
+   "@id": "urn:ujg:notepod:signin-t18",
+   "@type": "Transition",
+   "label": "First time, or folders missing: setup or update page opens",
+   "from": "urn:ujg:notepod:signin-checking",
+   "to": "urn:ujg:notepod:signin-setup-flow"
+  },
+  {
+   "@id": "urn:ujg:notepod:signin-t19",
+   "@type": "Transition",
+   "label": "Pod is set up; the new security key is cached",
+   "from": "urn:ujg:notepod:signin-setup-flow",
+   "to": "urn:ujg:notepod:signin-done-exit",
+   "tags": [
+    "outcome"
+   ]
+  },
+  {
+   "@id": "urn:ujg:notepod:signin-t20",
+   "@type": "Transition",
+   "label": "Back arrow",
+   "from": "urn:ujg:notepod:signin-setup-flow",
+   "to": "urn:ujg:notepod:signin-page",
+   "tags": [
+    "back"
+   ]
+  },
+  {
+   "@id": "urn:ujg:notepod:signin-t21",
+   "@type": "Transition",
+   "label": "“LOGOUT” confirmed on the setup page",
+   "from": "urn:ujg:notepod:signin-setup-flow",
+   "to": "urn:ujg:notepod:signin-closed-exit",
+   "tags": [
+    "cancel"
+   ]
+  },
+  {
+   "@id": "urn:ujg:notepod:signin-t22",
+   "@type": "Transition",
+   "label": "Everything there, but the security key isn't cached on this device",
+   "from": "urn:ujg:notepod:signin-checking",
+   "to": "urn:ujg:notepod:signin-prompt"
+  },
+  {
+   "@id": "urn:ujg:notepod:signin-t23",
+   "@type": "Transition",
+   "label": "Everything there and the security key is cached",
+   "from": "urn:ujg:notepod:signin-checking",
+   "to": "urn:ujg:notepod:signin-done-exit",
+   "tags": [
+    "primary",
+    "outcome"
+   ]
+  },
+  {
+   "@id": "urn:ujg:notepod:signin-t24",
+   "@type": "Transition",
+   "label": "Key accepted, or “Cancel”: the app opens either way, then without the key",
+   "from": "urn:ujg:notepod:signin-prompt",
+   "to": "urn:ujg:notepod:signin-done-exit",
+   "tags": [
+    "outcome"
+   ]
+  },
+  {
+   "@id": "urn:ujg:notepod:signin-t25",
+   "@type": "Transition",
+   "label": "Tap ×: “Close the login page and use the app without logging in.”",
+   "from": "urn:ujg:notepod:signin-page",
+   "to": "urn:ujg:notepod:signin-closed-exit",
+   "tags": [
+    "cancel"
+   ]
+  },
+  {
+   "@id": "urn:ujg:notepod:signin-journey",
+   "@type": "Journey",
+   "label": "Log in to a pod",
+   "defaultEntryRef": "urn:ujg:notepod:signin-page-entry",
+   "entryRefs": [
+    "urn:ujg:notepod:signin-page-entry"
+   ],
+   "stateRefs": [
+    "urn:ujg:notepod:signin-page",
+    "urn:ujg:notepod:signin-servers",
+    "urn:ujg:notepod:signin-register-flow",
+    "urn:ujg:notepod:signin-waiting",
+    "urn:ujg:notepod:signin-provider",
+    "urn:ujg:notepod:signin-checking",
+    "urn:ujg:notepod:signin-setup-flow",
+    "urn:ujg:notepod:signin-prompt",
+    "urn:ujg:notepod:signin-failed",
+    "urn:ujg:notepod:signin-storage"
+   ],
+   "transitionRefs": [
+    "urn:ujg:notepod:signin-t1",
+    "urn:ujg:notepod:signin-t2",
+    "urn:ujg:notepod:signin-t3",
+    "urn:ujg:notepod:signin-t4",
+    "urn:ujg:notepod:signin-t5",
+    "urn:ujg:notepod:signin-t6",
+    "urn:ujg:notepod:signin-t7",
+    "urn:ujg:notepod:signin-t8",
+    "urn:ujg:notepod:signin-t9",
+    "urn:ujg:notepod:signin-t10",
+    "urn:ujg:notepod:signin-t11",
+    "urn:ujg:notepod:signin-t12",
+    "urn:ujg:notepod:signin-t13",
+    "urn:ujg:notepod:signin-t14",
+    "urn:ujg:notepod:signin-t15",
+    "urn:ujg:notepod:signin-t16",
+    "urn:ujg:notepod:signin-t17",
+    "urn:ujg:notepod:signin-t18",
+    "urn:ujg:notepod:signin-t19",
+    "urn:ujg:notepod:signin-t20",
+    "urn:ujg:notepod:signin-t21",
+    "urn:ujg:notepod:signin-t22",
+    "urn:ujg:notepod:signin-t23",
+    "urn:ujg:notepod:signin-t24",
+    "urn:ujg:notepod:signin-t25"
+   ],
+   "exitRefs": [
+    "urn:ujg:notepod:signin-done-exit",
+    "urn:ujg:notepod:signin-closed-exit"
+   ]
+  },
+  {
+   "@id": "urn:ujg:notepod:provider-arrive-entry",
+   "@type": "JourneyEntry",
+   "label": "Arrive from NotePod",
+   "stateRef": "urn:ujg:notepod:provider-login"
+  },
+  {
+   "@id": "urn:ujg:notepod:provider-login",
+   "@type": "State",
+   "label": "The provider's own login and consent page; NotePod asks for openid, profile, offline_access and webid"
+  },
+  {
+   "@id": "urn:ujg:notepod:provider-ok-exit",
+   "@type": "JourneyExit",
+   "label": "Allowed: back to NotePod"
+  },
+  {
+   "@id": "urn:ujg:notepod:provider-no-exit",
+   "@type": "JourneyExit",
+   "label": "Not allowed or window closed"
+  },
+  {
+   "@id": "urn:ujg:notepod:provider-t1",
+   "@type": "Transition",
+   "label": "Log in and allow NotePod",
+   "from": "urn:ujg:notepod:provider-login",
+   "to": "urn:ujg:notepod:provider-ok-exit",
+   "tags": [
+    "primary"
+   ]
+  },
+  {
+   "@id": "urn:ujg:notepod:provider-t2",
+   "@type": "Transition",
+   "label": "Refuse or close the window",
+   "from": "urn:ujg:notepod:provider-login",
+   "to": "urn:ujg:notepod:provider-no-exit",
+   "tags": [
+    "cancel"
+   ]
+  },
+  {
+   "@id": "urn:ujg:notepod:provider-journey",
+   "@type": "Journey",
+   "label": "Login at the pod provider (browser)",
+   "defaultEntryRef": "urn:ujg:notepod:provider-arrive-entry",
+   "entryRefs": [
+    "urn:ujg:notepod:provider-arrive-entry"
+   ],
+   "stateRefs": [
+    "urn:ujg:notepod:provider-login"
+   ],
+   "transitionRefs": [
+    "urn:ujg:notepod:provider-t1",
+    "urn:ujg:notepod:provider-t2"
+   ],
+   "exitRefs": [
+    "urn:ujg:notepod:provider-ok-exit",
+    "urn:ujg:notepod:provider-no-exit"
+   ]
+  },
+  {
+   "@id": "urn:ujg:notepod:register-open-entry",
+   "@type": "JourneyEntry",
+   "label": "“Register” on the login page",
+   "stateRef": "urn:ujg:notepod:register-form"
+  },
+  {
+   "@id": "urn:ujg:notepod:register-form",
+   "@type": "State",
+   "label": "Dialog “Create Account” for the chosen server: “Email Address”, “Password”, “Repeat Password”, “Pod Name”, and a warning that free servers are “experimental and at your own risk”"
+  },
+  {
+   "@id": "urn:ujg:notepod:register-exists",
+   "@type": "State",
+   "label": "“An account with that email already exists on this server.”; the dialog stays open"
+  },
+  {
+   "@id": "urn:ujg:notepod:register-closed-exit",
+   "@type": "JourneyExit",
+   "label": "Back on the login page"
+  },
+  {
+   "@id": "urn:ujg:notepod:register-t1",
+   "@type": "Transition",
+   "label": "“Submit” stays off until all fields are valid (password at least 8 characters)",
+   "from": "urn:ujg:notepod:register-form",
+   "to": "urn:ujg:notepod:register-form"
+  },
+  {
+   "@id": "urn:ujg:notepod:register-t2",
+   "@type": "Transition",
+   "label": "“Submit”: “Account and Pod created successfully!” with the pod's address, or “Account created successfully! You can now log in.”",
+   "from": "urn:ujg:notepod:register-form",
+   "to": "urn:ujg:notepod:register-closed-exit",
+   "tags": [
+    "primary",
+    "outcome"
+   ]
+  },
+  {
+   "@id": "urn:ujg:notepod:register-t3",
+   "@type": "Transition",
+   "label": "“Submit” with an email already registered",
+   "from": "urn:ujg:notepod:register-form",
+   "to": "urn:ujg:notepod:register-exists",
+   "tags": [
+    "error"
+   ]
+  },
+  {
+   "@id": "urn:ujg:notepod:register-t4",
+   "@type": "Transition",
+   "label": "Change the email",
+   "from": "urn:ujg:notepod:register-exists",
+   "to": "urn:ujg:notepod:register-form"
+  },
+  {
+   "@id": "urn:ujg:notepod:register-t5",
+   "@type": "Transition",
+   "label": "“This Solid server does not support account creation from within an app.” (only works with Community Solid Server accounts; the same message appears when the server can't be reached)",
+   "from": "urn:ujg:notepod:register-form",
+   "to": "urn:ujg:notepod:register-closed-exit",
+   "tags": [
+    "error"
+   ]
+  },
+  {
+   "@id": "urn:ujg:notepod:register-t6",
+   "@type": "Transition",
+   "label": "“Cancel”",
+   "from": "urn:ujg:notepod:register-form",
+   "to": "urn:ujg:notepod:register-closed-exit",
+   "tags": [
+    "cancel"
+   ]
+  },
+  {
+   "@id": "urn:ujg:notepod:register-journey",
+   "@type": "Journey",
+   "label": "Register: create an account and pod",
+   "defaultEntryRef": "urn:ujg:notepod:register-open-entry",
+   "entryRefs": [
+    "urn:ujg:notepod:register-open-entry"
+   ],
+   "stateRefs": [
+    "urn:ujg:notepod:register-form",
+    "urn:ujg:notepod:register-exists"
+   ],
+   "transitionRefs": [
+    "urn:ujg:notepod:register-t1",
+    "urn:ujg:notepod:register-t2",
+    "urn:ujg:notepod:register-t3",
+    "urn:ujg:notepod:register-t4",
+    "urn:ujg:notepod:register-t5",
+    "urn:ujg:notepod:register-t6"
+   ],
+   "exitRefs": [
+    "urn:ujg:notepod:register-closed-exit"
+   ]
+  },
+  {
+   "@id": "urn:ujg:notepod:setup-wizard-entry",
+   "@type": "JourneyEntry",
+   "label": "First login, or NotePod folders missing",
+   "stateRef": "urn:ujg:notepod:setup-new"
+  },
+  {
+   "@id": "urn:ujg:notepod:setup-update-entry",
+   "@type": "JourneyEntry",
+   "label": "NotePod key already in the pod, other folders missing",
+   "stateRef": "urn:ujg:notepod:setup-update"
+  },
+  {
+   "@id": "urn:ujg:notepod:setup-new",
+   "@type": "State",
+   "label": "“Welcome to the Solid Personal Online Datastore Setup Wizard”: choose a “SECURITY KEY” and “RETYPE SECURITY KEY”. It encrypts the files; “Please remember this security key as it is required to access the data from your Pod.”"
+  },
+  {
+   "@id": "urn:ujg:notepod:setup-update",
+   "@type": "State",
+   "label": "“… Update Wizard”: enter the existing security key once; no files are lost"
+  },
+  {
+   "@id": "urn:ujg:notepod:setup-resources",
+   "@type": "State",
+   "label": "“RESOURCES”: list of the folders and files to be created"
+  },
+  {
+   "@id": "urn:ujg:notepod:setup-creating",
+   "@type": "State",
+   "label": "“Creating resources...”: folder notepod/ with data, encryption, sharing, shared, logs, notifications, profile. Access is set with WAC (.acl files): each folder gets its own rules"
+  },
+  {
+   "@id": "urn:ujg:notepod:setup-logout",
+   "@type": "State",
+   "label": "“Confirm”: log out of the server?"
+  },
+  {
+   "@id": "urn:ujg:notepod:setup-done-exit",
+   "@type": "JourneyExit",
+   "label": "Pod ready, security key cached"
+  },
+  {
+   "@id": "urn:ujg:notepod:setup-back-exit",
+   "@type": "JourneyExit",
+   "label": "Back to the login page"
+  },
+  {
+   "@id": "urn:ujg:notepod:setup-loggedout-exit",
+   "@type": "JourneyExit",
+   "label": "Logged out, in the app"
+  },
+  {
+   "@id": "urn:ujg:notepod:setup-t1",
+   "@type": "Transition",
+   "label": "“SUBMIT”",
+   "from": "urn:ujg:notepod:setup-new",
+   "to": "urn:ujg:notepod:setup-creating",
+   "tags": [
+    "primary",
+    "pod-write"
+   ]
+  },
+  {
+   "@id": "urn:ujg:notepod:setup-t2",
+   "@type": "Transition",
+   "label": "Keys differ: “Security keys do not match”",
+   "from": "urn:ujg:notepod:setup-new",
+   "to": "urn:ujg:notepod:setup-new",
+   "tags": [
+    "error"
+   ]
+  },
+  {
+   "@id": "urn:ujg:notepod:setup-t3",
+   "@type": "Transition",
+   "label": "“SUBMIT”",
+   "from": "urn:ujg:notepod:setup-update",
+   "to": "urn:ujg:notepod:setup-creating",
+   "tags": [
+    "pod-write"
+   ]
+  },
+  {
+   "@id": "urn:ujg:notepod:setup-t4",
+   "@type": "Transition",
+   "label": "“RESOURCES”",
+   "from": "urn:ujg:notepod:setup-new",
+   "to": "urn:ujg:notepod:setup-resources"
+  },
+  {
+   "@id": "urn:ujg:notepod:setup-t5",
+   "@type": "Transition",
+   "label": "Close the list",
+   "from": "urn:ujg:notepod:setup-resources",
+   "to": "urn:ujg:notepod:setup-new",
+   "tags": [
+    "back"
+   ]
+  },
+  {
+   "@id": "urn:ujg:notepod:setup-t6",
+   "@type": "Transition",
+   "label": "Created",
+   "from": "urn:ujg:notepod:setup-creating",
+   "to": "urn:ujg:notepod:setup-done-exit",
+   "tags": [
+    "primary",
+    "outcome"
+   ]
+  },
+  {
+   "@id": "urn:ujg:notepod:setup-t7",
+   "@type": "Transition",
+   "label": "“Setup failed: …” (first setup). Without WAC, writing the .acl files may fail here: the code knows no ACP",
+   "from": "urn:ujg:notepod:setup-creating",
+   "to": "urn:ujg:notepod:setup-new",
+   "tags": [
+    "error"
+   ]
+  },
+  {
+   "@id": "urn:ujg:notepod:setup-t8",
+   "@type": "Transition",
+   "label": "“Setup failed: …”, for example because the existing key is wrong",
+   "from": "urn:ujg:notepod:setup-creating",
+   "to": "urn:ujg:notepod:setup-update",
+   "tags": [
+    "error"
+   ]
+  },
+  {
+   "@id": "urn:ujg:notepod:setup-t9",
+   "@type": "Transition",
+   "label": "Back arrow",
+   "from": "urn:ujg:notepod:setup-new",
+   "to": "urn:ujg:notepod:setup-back-exit",
+   "tags": [
+    "back"
+   ]
+  },
+  {
+   "@id": "urn:ujg:notepod:setup-t10",
+   "@type": "Transition",
+   "label": "Back arrow",
+   "from": "urn:ujg:notepod:setup-update",
+   "to": "urn:ujg:notepod:setup-back-exit",
+   "tags": [
+    "back"
+   ]
+  },
+  {
+   "@id": "urn:ujg:notepod:setup-t11",
+   "@type": "Transition",
+   "label": "“LOGOUT”",
+   "from": "urn:ujg:notepod:setup-new",
+   "to": "urn:ujg:notepod:setup-logout"
+  },
+  {
+   "@id": "urn:ujg:notepod:setup-t12",
+   "@type": "Transition",
+   "label": "“LOGOUT”",
+   "from": "urn:ujg:notepod:setup-update",
+   "to": "urn:ujg:notepod:setup-logout"
+  },
+  {
+   "@id": "urn:ujg:notepod:setup-t13",
+   "@type": "Transition",
+   "label": "“OK”",
+   "from": "urn:ujg:notepod:setup-logout",
+   "to": "urn:ujg:notepod:setup-loggedout-exit"
+  },
+  {
+   "@id": "urn:ujg:notepod:setup-t14",
+   "@type": "Transition",
+   "label": "“Cancel” (back to the page the user was on)",
+   "from": "urn:ujg:notepod:setup-logout",
+   "to": "urn:ujg:notepod:setup-new",
+   "tags": [
+    "cancel"
+   ]
+  },
+  {
+   "@id": "urn:ujg:notepod:setup-journey",
+   "@type": "Journey",
+   "label": "Set up the pod for NotePod",
+   "defaultEntryRef": "urn:ujg:notepod:setup-wizard-entry",
+   "entryRefs": [
+    "urn:ujg:notepod:setup-wizard-entry",
+    "urn:ujg:notepod:setup-update-entry"
+   ],
+   "stateRefs": [
+    "urn:ujg:notepod:setup-new",
+    "urn:ujg:notepod:setup-update",
+    "urn:ujg:notepod:setup-resources",
+    "urn:ujg:notepod:setup-creating",
+    "urn:ujg:notepod:setup-logout"
+   ],
+   "transitionRefs": [
+    "urn:ujg:notepod:setup-t1",
+    "urn:ujg:notepod:setup-t2",
+    "urn:ujg:notepod:setup-t3",
+    "urn:ujg:notepod:setup-t4",
+    "urn:ujg:notepod:setup-t5",
+    "urn:ujg:notepod:setup-t6",
+    "urn:ujg:notepod:setup-t7",
+    "urn:ujg:notepod:setup-t8",
+    "urn:ujg:notepod:setup-t9",
+    "urn:ujg:notepod:setup-t10",
+    "urn:ujg:notepod:setup-t11",
+    "urn:ujg:notepod:setup-t12",
+    "urn:ujg:notepod:setup-t13",
+    "urn:ujg:notepod:setup-t14"
+   ],
+   "exitRefs": [
+    "urn:ujg:notepod:setup-done-exit",
+    "urn:ujg:notepod:setup-back-exit",
+    "urn:ujg:notepod:setup-loggedout-exit"
+   ]
+  },
+  {
+   "@id": "urn:ujg:notepod:keyprompt-ask-entry",
+   "@type": "JourneyEntry",
+   "label": "A step needs the security key and it isn't cached",
+   "stateRef": "urn:ujg:notepod:keyprompt-page"
+  },
+  {
+   "@id": "urn:ujg:notepod:keyprompt-page",
+   "@type": "State",
+   "label": "Page “Security Key”: “Currently logged in as:” WebID; “Each app has its own security key …”; one field, “Submit”, “Cancel”"
+  },
+  {
+   "@id": "urn:ujg:notepod:keyprompt-wrong",
+   "@type": "State",
+   "label": "“Incorrect Security Key” at the field"
+  },
+  {
+   "@id": "urn:ujg:notepod:keyprompt-missing",
+   "@type": "State",
+   "label": "Dialog “Pod Not Initialised”: no NotePod keys on the server; “Please log out and log in again to run the setup …”"
+  },
+  {
+   "@id": "urn:ujg:notepod:keyprompt-ok-exit",
+   "@type": "JourneyExit",
+   "label": "Key cached on this device"
+  },
+  {
+   "@id": "urn:ujg:notepod:keyprompt-none-exit",
+   "@type": "JourneyExit",
+   "label": "Continue without the key"
+  },
+  {
+   "@id": "urn:ujg:notepod:keyprompt-t1",
+   "@type": "Transition",
+   "label": "“Submit” with the right key",
+   "from": "urn:ujg:notepod:keyprompt-page",
+   "to": "urn:ujg:notepod:keyprompt-ok-exit",
+   "tags": [
+    "primary",
+    "outcome"
+   ]
+  },
+  {
+   "@id": "urn:ujg:notepod:keyprompt-t2",
+   "@type": "Transition",
+   "label": "“Submit” with a wrong key",
+   "from": "urn:ujg:notepod:keyprompt-page",
+   "to": "urn:ujg:notepod:keyprompt-wrong",
+   "tags": [
+    "error"
+   ]
+  },
+  {
+   "@id": "urn:ujg:notepod:keyprompt-t3",
+   "@type": "Transition",
+   "label": "Type it again",
+   "from": "urn:ujg:notepod:keyprompt-wrong",
+   "to": "urn:ujg:notepod:keyprompt-page"
+  },
+  {
+   "@id": "urn:ujg:notepod:keyprompt-t4",
+   "@type": "Transition",
+   "label": "Key file not found in the pod: shown instead of the page",
+   "from": "urn:ujg:notepod:keyprompt-page",
+   "to": "urn:ujg:notepod:keyprompt-missing",
+   "tags": [
+    "error"
+   ]
+  },
+  {
+   "@id": "urn:ujg:notepod:keyprompt-t5",
+   "@type": "Transition",
+   "label": "“OK”",
+   "from": "urn:ujg:notepod:keyprompt-missing",
+   "to": "urn:ujg:notepod:keyprompt-none-exit"
+  },
+  {
+   "@id": "urn:ujg:notepod:keyprompt-t6",
+   "@type": "Transition",
+   "label": "“Cancel”. There is no way to reset a forgotten key",
+   "from": "urn:ujg:notepod:keyprompt-page",
+   "to": "urn:ujg:notepod:keyprompt-none-exit",
+   "tags": [
+    "cancel"
+   ]
+  },
+  {
+   "@id": "urn:ujg:notepod:keyprompt-journey",
+   "@type": "Journey",
+   "label": "Enter the security key",
+   "defaultEntryRef": "urn:ujg:notepod:keyprompt-ask-entry",
+   "entryRefs": [
+    "urn:ujg:notepod:keyprompt-ask-entry"
+   ],
+   "stateRefs": [
+    "urn:ujg:notepod:keyprompt-page",
+    "urn:ujg:notepod:keyprompt-wrong",
+    "urn:ujg:notepod:keyprompt-missing"
+   ],
+   "transitionRefs": [
+    "urn:ujg:notepod:keyprompt-t1",
+    "urn:ujg:notepod:keyprompt-t2",
+    "urn:ujg:notepod:keyprompt-t3",
+    "urn:ujg:notepod:keyprompt-t4",
+    "urn:ujg:notepod:keyprompt-t5",
+    "urn:ujg:notepod:keyprompt-t6"
+   ],
+   "exitRefs": [
+    "urn:ujg:notepod:keyprompt-ok-exit",
+    "urn:ujg:notepod:keyprompt-none-exit"
+   ]
+  },
+  {
+   "@id": "urn:ujg:notepod:key-tap-entry",
+   "@type": "JourneyEntry",
+   "label": "Tap the security key status",
+   "stateRef": "urn:ujg:notepod:key-checking"
+  },
+  {
+   "@id": "urn:ujg:notepod:key-checking",
+   "@type": "State",
+   "label": "Is the user logged in?"
+  },
+  {
+   "@id": "urn:ujg:notepod:key-login",
+   "@type": "State",
+   "label": "“Login Required”: “Please log in to your Pod first before caching the security key.”"
+  },
+  {
+   "@id": "urn:ujg:notepod:key-cached",
+   "@type": "State",
+   "label": "Dialog with “Show Security Key”, “Change Security Key”, “Clear Cached Security Key”, “Close”"
+  },
+  {
+   "@id": "urn:ujg:notepod:key-uncached",
+   "@type": "State",
+   "label": "Dialog with “Cache Security Key” and “Close”"
+  },
+  {
+   "@id": "urn:ujg:notepod:key-show",
+   "@type": "State",
+   "label": "Table from the key file in the pod; the key itself can't be shown, only what is stored to check it"
+  },
+  {
+   "@id": "urn:ujg:notepod:key-change",
+   "@type": "State",
+   "label": "“Change Security Key”: current key, new key, new key again"
+  },
+  {
+   "@id": "urn:ujg:notepod:key-clear",
+   "@type": "State",
+   "label": "“Are you sure you want to clear the locally cached security key?”"
+  },
+  {
+   "@id": "urn:ujg:notepod:key-enter",
+   "@type": "State",
+   "label": "“Cache Security Key”: enter the key, “Cancel”, “Cache”"
+  },
+  {
+   "@id": "urn:ujg:notepod:key-invalid",
+   "@type": "State",
+   "label": "“Invalid Security Key”"
+  },
+  {
+   "@id": "urn:ujg:notepod:key-closed-exit",
+   "@type": "JourneyExit",
+   "label": "Dialog closed"
+  },
+  {
+   "@id": "urn:ujg:notepod:key-cancelled-exit",
+   "@type": "JourneyExit",
+   "label": "Still not logged in"
+  },
+  {
+   "@id": "urn:ujg:notepod:key-login-exit",
+   "@type": "JourneyExit",
+   "label": "To the login page"
+  },
+  {
+   "@id": "urn:ujg:notepod:key-t1",
+   "@type": "Transition",
+   "label": "Not logged in",
+   "from": "urn:ujg:notepod:key-checking",
+   "to": "urn:ujg:notepod:key-login",
+   "tags": [
+    "error"
+   ]
+  },
+  {
+   "@id": "urn:ujg:notepod:key-t2",
+   "@type": "Transition",
+   "label": "“Log In”",
+   "from": "urn:ujg:notepod:key-login",
+   "to": "urn:ujg:notepod:key-login-exit"
+  },
+  {
+   "@id": "urn:ujg:notepod:key-t3",
+   "@type": "Transition",
+   "label": "“Cancel”",
+   "from": "urn:ujg:notepod:key-login",
+   "to": "urn:ujg:notepod:key-cancelled-exit",
+   "tags": [
+    "cancel"
+   ]
+  },
+  {
+   "@id": "urn:ujg:notepod:key-t4",
+   "@type": "Transition",
+   "label": "Logged in, key cached",
+   "from": "urn:ujg:notepod:key-checking",
+   "to": "urn:ujg:notepod:key-cached",
+   "tags": [
+    "primary"
+   ]
+  },
+  {
+   "@id": "urn:ujg:notepod:key-t5",
+   "@type": "Transition",
+   "label": "Logged in, no key cached",
+   "from": "urn:ujg:notepod:key-checking",
+   "to": "urn:ujg:notepod:key-uncached"
+  },
+  {
+   "@id": "urn:ujg:notepod:key-t6",
+   "@type": "Transition",
+   "label": "“Show Security Key”",
+   "from": "urn:ujg:notepod:key-cached",
+   "to": "urn:ujg:notepod:key-show"
+  },
+  {
+   "@id": "urn:ujg:notepod:key-t7",
+   "@type": "Transition",
+   "label": "“Close”",
+   "from": "urn:ujg:notepod:key-show",
+   "to": "urn:ujg:notepod:key-cached",
+   "tags": [
+    "back"
+   ]
+  },
+  {
+   "@id": "urn:ujg:notepod:key-t8",
+   "@type": "Transition",
+   "label": "“Change Security Key”",
+   "from": "urn:ujg:notepod:key-cached",
+   "to": "urn:ujg:notepod:key-change"
+  },
+  {
+   "@id": "urn:ujg:notepod:key-t9",
+   "@type": "Transition",
+   "label": "“Submit”: “Successfully changed the security key!”",
+   "from": "urn:ujg:notepod:key-change",
+   "to": "urn:ujg:notepod:key-closed-exit",
+   "tags": [
+    "outcome",
+    "pod-write"
+   ]
+  },
+  {
+   "@id": "urn:ujg:notepod:key-t10",
+   "@type": "Transition",
+   "label": "“Incorrect current security key!” or “Failed to change security key! …”",
+   "from": "urn:ujg:notepod:key-change",
+   "to": "urn:ujg:notepod:key-cached",
+   "tags": [
+    "error"
+   ]
+  },
+  {
+   "@id": "urn:ujg:notepod:key-t11",
+   "@type": "Transition",
+   "label": "“Cancel”",
+   "from": "urn:ujg:notepod:key-change",
+   "to": "urn:ujg:notepod:key-cached",
+   "tags": [
+    "cancel"
+   ]
+  },
+  {
+   "@id": "urn:ujg:notepod:key-t12",
+   "@type": "Transition",
+   "label": "“Clear Cached Security Key”",
+   "from": "urn:ujg:notepod:key-cached",
+   "to": "urn:ujg:notepod:key-clear"
+  },
+  {
+   "@id": "urn:ujg:notepod:key-t13",
+   "@type": "Transition",
+   "label": "“Clear”: removed from this device, not from the pod",
+   "from": "urn:ujg:notepod:key-clear",
+   "to": "urn:ujg:notepod:key-closed-exit",
+   "tags": [
+    "delete"
+   ]
+  },
+  {
+   "@id": "urn:ujg:notepod:key-t14",
+   "@type": "Transition",
+   "label": "“Cancel”",
+   "from": "urn:ujg:notepod:key-clear",
+   "to": "urn:ujg:notepod:key-cached",
+   "tags": [
+    "cancel"
+   ]
+  },
+  {
+   "@id": "urn:ujg:notepod:key-t15",
+   "@type": "Transition",
+   "label": "“Cache Security Key”",
+   "from": "urn:ujg:notepod:key-uncached",
+   "to": "urn:ujg:notepod:key-enter"
+  },
+  {
+   "@id": "urn:ujg:notepod:key-t16",
+   "@type": "Transition",
+   "label": "“Cache” with the right key",
+   "from": "urn:ujg:notepod:key-enter",
+   "to": "urn:ujg:notepod:key-closed-exit",
+   "tags": [
+    "outcome"
+   ]
+  },
+  {
+   "@id": "urn:ujg:notepod:key-t17",
+   "@type": "Transition",
+   "label": "“Cache” with a wrong key",
+   "from": "urn:ujg:notepod:key-enter",
+   "to": "urn:ujg:notepod:key-invalid",
+   "tags": [
+    "error"
+   ]
+  },
+  {
+   "@id": "urn:ujg:notepod:key-t18",
+   "@type": "Transition",
+   "label": "“OK”",
+   "from": "urn:ujg:notepod:key-invalid",
+   "to": "urn:ujg:notepod:key-uncached",
+   "tags": [
+    "back"
+   ]
+  },
+  {
+   "@id": "urn:ujg:notepod:key-t19",
+   "@type": "Transition",
+   "label": "“Cancel”",
+   "from": "urn:ujg:notepod:key-enter",
+   "to": "urn:ujg:notepod:key-uncached",
+   "tags": [
+    "cancel"
+   ]
+  },
+  {
+   "@id": "urn:ujg:notepod:key-t20",
+   "@type": "Transition",
+   "label": "“Close”",
+   "from": "urn:ujg:notepod:key-cached",
+   "to": "urn:ujg:notepod:key-closed-exit",
+   "tags": [
+    "back"
+   ]
+  },
+  {
+   "@id": "urn:ujg:notepod:key-t21",
+   "@type": "Transition",
+   "label": "“Close”",
+   "from": "urn:ujg:notepod:key-uncached",
+   "to": "urn:ujg:notepod:key-closed-exit",
+   "tags": [
+    "back"
+   ]
+  },
+  {
+   "@id": "urn:ujg:notepod:key-journey",
+   "@type": "Journey",
+   "label": "Security Key Management",
+   "defaultEntryRef": "urn:ujg:notepod:key-tap-entry",
+   "entryRefs": [
+    "urn:ujg:notepod:key-tap-entry"
+   ],
+   "stateRefs": [
+    "urn:ujg:notepod:key-checking",
+    "urn:ujg:notepod:key-login",
+    "urn:ujg:notepod:key-cached",
+    "urn:ujg:notepod:key-uncached",
+    "urn:ujg:notepod:key-show",
+    "urn:ujg:notepod:key-change",
+    "urn:ujg:notepod:key-clear",
+    "urn:ujg:notepod:key-enter",
+    "urn:ujg:notepod:key-invalid"
+   ],
+   "transitionRefs": [
+    "urn:ujg:notepod:key-t1",
+    "urn:ujg:notepod:key-t2",
+    "urn:ujg:notepod:key-t3",
+    "urn:ujg:notepod:key-t4",
+    "urn:ujg:notepod:key-t5",
+    "urn:ujg:notepod:key-t6",
+    "urn:ujg:notepod:key-t7",
+    "urn:ujg:notepod:key-t8",
+    "urn:ujg:notepod:key-t9",
+    "urn:ujg:notepod:key-t10",
+    "urn:ujg:notepod:key-t11",
+    "urn:ujg:notepod:key-t12",
+    "urn:ujg:notepod:key-t13",
+    "urn:ujg:notepod:key-t14",
+    "urn:ujg:notepod:key-t15",
+    "urn:ujg:notepod:key-t16",
+    "urn:ujg:notepod:key-t17",
+    "urn:ujg:notepod:key-t18",
+    "urn:ujg:notepod:key-t19",
+    "urn:ujg:notepod:key-t20",
+    "urn:ujg:notepod:key-t21"
+   ],
+   "exitRefs": [
+    "urn:ujg:notepod:key-closed-exit",
+    "urn:ujg:notepod:key-cancelled-exit",
+    "urn:ujg:notepod:key-login-exit"
+   ]
+  },
+  {
+   "@id": "urn:ujg:notepod:profile-open-entry",
+   "@type": "JourneyEntry",
+   "label": "“Profile”",
+   "stateRef": "urn:ujg:notepod:profile-edit"
+  },
+  {
+   "@id": "urn:ujg:notepod:profile-edit",
+   "@type": "State",
+   "label": "“Edit Profile”: photo, “Display Name”, “Profile visibility” (only when logged in), and settings: “Button Order”, “Menu Layout”, “Window Size” (desktop), “Login Page”; “Default” resets the settings"
+  },
+  {
+   "@id": "urn:ujg:notepod:profile-photo",
+   "@type": "State",
+   "label": "Choose a png or jpg under 2 MB and crop it"
+  },
+  {
+   "@id": "urn:ujg:notepod:profile-public",
+   "@type": "State",
+   "label": "“Public”: “Stored as plaintext linked data; readable by anyone with the URL.” (WAC, public read on notepod/profile/)"
+  },
+  {
+   "@id": "urn:ujg:notepod:profile-closed-exit",
+   "@type": "JourneyExit",
+   "label": "Dialog closed"
+  },
+  {
+   "@id": "urn:ujg:notepod:profile-t1",
+   "@type": "Transition",
+   "label": "“Upload Photo” or “Change Photo”",
+   "from": "urn:ujg:notepod:profile-edit",
+   "to": "urn:ujg:notepod:profile-photo"
+  },
+  {
+   "@id": "urn:ujg:notepod:profile-t2",
+   "@type": "Transition",
+   "label": "“Confirm” or “Cancel”",
+   "from": "urn:ujg:notepod:profile-photo",
+   "to": "urn:ujg:notepod:profile-edit"
+  },
+  {
+   "@id": "urn:ujg:notepod:profile-t3",
+   "@type": "Transition",
+   "label": "“Image must be smaller than 2 MB”",
+   "from": "urn:ujg:notepod:profile-photo",
+   "to": "urn:ujg:notepod:profile-edit",
+   "tags": [
+    "error"
+   ]
+  },
+  {
+   "@id": "urn:ujg:notepod:profile-t4",
+   "@type": "Transition",
+   "label": "Switch from “Private” (encrypted, the default) to “Public”",
+   "from": "urn:ujg:notepod:profile-edit",
+   "to": "urn:ujg:notepod:profile-public"
+  },
+  {
+   "@id": "urn:ujg:notepod:profile-t5",
+   "@type": "Transition",
+   "label": "Switch back to “Private”",
+   "from": "urn:ujg:notepod:profile-public",
+   "to": "urn:ujg:notepod:profile-edit",
+   "tags": [
+    "back"
+   ]
+  },
+  {
+   "@id": "urn:ujg:notepod:profile-t6",
+   "@type": "Transition",
+   "label": "“Save”",
+   "from": "urn:ujg:notepod:profile-public",
+   "to": "urn:ujg:notepod:profile-closed-exit",
+   "tags": [
+    "pod-write"
+   ]
+  },
+  {
+   "@id": "urn:ujg:notepod:profile-t7",
+   "@type": "Transition",
+   "label": "“Save”: profile goes to the pod, or stays on the device when signed out; settings always stay on the device",
+   "from": "urn:ujg:notepod:profile-edit",
+   "to": "urn:ujg:notepod:profile-closed-exit",
+   "tags": [
+    "primary",
+    "outcome",
+    "pod-write"
+   ]
+  },
+  {
+   "@id": "urn:ujg:notepod:profile-t8",
+   "@type": "Transition",
+   "label": "“Failed to save profile: …”",
+   "from": "urn:ujg:notepod:profile-edit",
+   "to": "urn:ujg:notepod:profile-edit",
+   "tags": [
+    "error"
+   ]
+  },
+  {
+   "@id": "urn:ujg:notepod:profile-t9",
+   "@type": "Transition",
+   "label": "“Cancel”",
+   "from": "urn:ujg:notepod:profile-edit",
+   "to": "urn:ujg:notepod:profile-closed-exit",
+   "tags": [
+    "cancel"
+   ]
+  },
+  {
+   "@id": "urn:ujg:notepod:profile-journey",
+   "@type": "Journey",
+   "label": "Profile and settings",
+   "defaultEntryRef": "urn:ujg:notepod:profile-open-entry",
+   "entryRefs": [
+    "urn:ujg:notepod:profile-open-entry"
+   ],
+   "stateRefs": [
+    "urn:ujg:notepod:profile-edit",
+    "urn:ujg:notepod:profile-photo",
+    "urn:ujg:notepod:profile-public"
+   ],
+   "transitionRefs": [
+    "urn:ujg:notepod:profile-t1",
+    "urn:ujg:notepod:profile-t2",
+    "urn:ujg:notepod:profile-t3",
+    "urn:ujg:notepod:profile-t4",
+    "urn:ujg:notepod:profile-t5",
+    "urn:ujg:notepod:profile-t6",
+    "urn:ujg:notepod:profile-t7",
+    "urn:ujg:notepod:profile-t8",
+    "urn:ujg:notepod:profile-t9"
+   ],
+   "exitRefs": [
+    "urn:ujg:notepod:profile-closed-exit"
+   ]
+  },
+  {
+   "@id": "urn:ujg:notepod:password-open-entry",
+   "@type": "JourneyEntry",
+   "label": "“Change Pod Password”",
+   "stateRef": "urn:ujg:notepod:password-form"
+  },
+  {
+   "@id": "urn:ujg:notepod:password-form",
+   "@type": "State",
+   "label": "“Account Email Address”, “Current Password”, “New Password”, “Repeat New Password”. It is the pod account's password, not the security key, and applies to all apps"
+  },
+  {
+   "@id": "urn:ujg:notepod:password-closed-exit",
+   "@type": "JourneyExit",
+   "label": "Dialog closed"
+  },
+  {
+   "@id": "urn:ujg:notepod:password-t1",
+   "@type": "Transition",
+   "label": "“Submit”: “Successfully changed the account password!”",
+   "from": "urn:ujg:notepod:password-form",
+   "to": "urn:ujg:notepod:password-closed-exit",
+   "tags": [
+    "primary",
+    "outcome"
+   ]
+  },
+  {
+   "@id": "urn:ujg:notepod:password-t2",
+   "@type": "Transition",
+   "label": "“Incorrect email or current password!”",
+   "from": "urn:ujg:notepod:password-form",
+   "to": "urn:ujg:notepod:password-form",
+   "tags": [
+    "error"
+   ]
+  },
+  {
+   "@id": "urn:ujg:notepod:password-t3",
+   "@type": "Transition",
+   "label": "“This Solid server does not support changing the password from within an app.”",
+   "from": "urn:ujg:notepod:password-form",
+   "to": "urn:ujg:notepod:password-closed-exit",
+   "tags": [
+    "error"
+   ]
+  },
+  {
+   "@id": "urn:ujg:notepod:password-t4",
+   "@type": "Transition",
+   "label": "“Cancel”",
+   "from": "urn:ujg:notepod:password-form",
+   "to": "urn:ujg:notepod:password-closed-exit",
+   "tags": [
+    "cancel"
+   ]
+  },
+  {
+   "@id": "urn:ujg:notepod:password-journey",
+   "@type": "Journey",
+   "label": "Change Pod Password",
+   "defaultEntryRef": "urn:ujg:notepod:password-open-entry",
+   "entryRefs": [
+    "urn:ujg:notepod:password-open-entry"
+   ],
+   "stateRefs": [
+    "urn:ujg:notepod:password-form"
+   ],
+   "transitionRefs": [
+    "urn:ujg:notepod:password-t1",
+    "urn:ujg:notepod:password-t2",
+    "urn:ujg:notepod:password-t3",
+    "urn:ujg:notepod:password-t4"
+   ],
+   "exitRefs": [
+    "urn:ujg:notepod:password-closed-exit"
+   ]
+  },
+  {
+   "@id": "urn:ujg:notepod:backup-open-entry",
+   "@type": "JourneyEntry",
+   "label": "“Backup Pod”",
+   "stateRef": "urn:ujg:notepod:backup-dialog"
+  },
+  {
+   "@id": "urn:ujg:notepod:backup-dialog",
+   "@type": "State",
+   "label": "Dialog “Backup”: “Export Backup”, “Import Backup”, “Close”"
+  },
+  {
+   "@id": "urn:ujg:notepod:backup-export",
+   "@type": "State",
+   "label": "“Export Backup”: enter the security key; the file will be encrypted with it. Files that can't be read as text, such as photos, are left out without a message"
+  },
+  {
+   "@id": "urn:ujg:notepod:backup-warn",
+   "@type": "State",
+   "label": "“Restart Required”: restoring replaces the contents of NotePod's data folder"
+  },
+  {
+   "@id": "urn:ujg:notepod:backup-import",
+   "@type": "State",
+   "label": "Backup file (.solidbak) chosen: enter its “Original Security Key” and the “Current Security Key”"
+  },
+  {
+   "@id": "urn:ujg:notepod:backup-restart",
+   "@type": "State",
+   "label": "“Close and Reopen” (web: “Reload Required”): “Restored … files.”"
+  },
+  {
+   "@id": "urn:ujg:notepod:backup-error",
+   "@type": "State",
+   "label": "Message in the dialog: “Incorrect security key.”, “This backup was created by a different application …”, “Backup failed: …”, “Restore failed: …”"
+  },
+  {
+   "@id": "urn:ujg:notepod:backup-closed-exit",
+   "@type": "JourneyExit",
+   "label": "Dialog closed"
+  },
+  {
+   "@id": "urn:ujg:notepod:backup-quit-exit",
+   "@type": "JourneyExit",
+   "label": "App closed; open it again by hand"
+  },
+  {
+   "@id": "urn:ujg:notepod:backup-t1",
+   "@type": "Transition",
+   "label": "“Export Backup”",
+   "from": "urn:ujg:notepod:backup-dialog",
+   "to": "urn:ujg:notepod:backup-export",
+   "tags": [
+    "primary"
+   ]
+  },
+  {
+   "@id": "urn:ujg:notepod:backup-t2",
+   "@type": "Transition",
+   "label": "“Continue” and save: “Backed up … files to …”",
+   "from": "urn:ujg:notepod:backup-export",
+   "to": "urn:ujg:notepod:backup-dialog",
+   "tags": [
+    "primary",
+    "outcome"
+   ]
+  },
+  {
+   "@id": "urn:ujg:notepod:backup-t3",
+   "@type": "Transition",
+   "label": "Web: the browser saves the file, but NotePod says “Backup cancelled.”",
+   "from": "urn:ujg:notepod:backup-export",
+   "to": "urn:ujg:notepod:backup-dialog",
+   "tags": [
+    "error"
+   ]
+  },
+  {
+   "@id": "urn:ujg:notepod:backup-t4",
+   "@type": "Transition",
+   "label": "“Cancel”, or save dialog closed",
+   "from": "urn:ujg:notepod:backup-export",
+   "to": "urn:ujg:notepod:backup-dialog",
+   "tags": [
+    "cancel"
+   ]
+  },
+  {
+   "@id": "urn:ujg:notepod:backup-t5",
+   "@type": "Transition",
+   "label": "Wrong key or reading fails",
+   "from": "urn:ujg:notepod:backup-export",
+   "to": "urn:ujg:notepod:backup-error",
+   "tags": [
+    "error"
+   ]
+  },
+  {
+   "@id": "urn:ujg:notepod:backup-t6",
+   "@type": "Transition",
+   "label": "“Import Backup”",
+   "from": "urn:ujg:notepod:backup-dialog",
+   "to": "urn:ujg:notepod:backup-warn"
+  },
+  {
+   "@id": "urn:ujg:notepod:backup-t7",
+   "@type": "Transition",
+   "label": "“Continue”, then choose the file",
+   "from": "urn:ujg:notepod:backup-warn",
+   "to": "urn:ujg:notepod:backup-import"
+  },
+  {
+   "@id": "urn:ujg:notepod:backup-t8",
+   "@type": "Transition",
+   "label": "“Cancel”: “Import cancelled.”",
+   "from": "urn:ujg:notepod:backup-warn",
+   "to": "urn:ujg:notepod:backup-dialog",
+   "tags": [
+    "cancel"
+   ]
+  },
+  {
+   "@id": "urn:ujg:notepod:backup-t9",
+   "@type": "Transition",
+   "label": "Not a NotePod backup",
+   "from": "urn:ujg:notepod:backup-warn",
+   "to": "urn:ujg:notepod:backup-error",
+   "tags": [
+    "error"
+   ]
+  },
+  {
+   "@id": "urn:ujg:notepod:backup-t10",
+   "@type": "Transition",
+   "label": "“Continue”: files not in the backup are deleted, also photos the export left out; the others are overwritten",
+   "from": "urn:ujg:notepod:backup-import",
+   "to": "urn:ujg:notepod:backup-restart",
+   "tags": [
+    "outcome",
+    "pod-write",
+    "delete"
+   ]
+  },
+  {
+   "@id": "urn:ujg:notepod:backup-t11",
+   "@type": "Transition",
+   "label": "“Cancel”: “Import cancelled.”",
+   "from": "urn:ujg:notepod:backup-import",
+   "to": "urn:ujg:notepod:backup-dialog",
+   "tags": [
+    "cancel"
+   ]
+  },
+  {
+   "@id": "urn:ujg:notepod:backup-t12",
+   "@type": "Transition",
+   "label": "Wrong key",
+   "from": "urn:ujg:notepod:backup-import",
+   "to": "urn:ujg:notepod:backup-error",
+   "tags": [
+    "error"
+   ]
+  },
+  {
+   "@id": "urn:ujg:notepod:backup-t13",
+   "@type": "Transition",
+   "label": "Try again",
+   "from": "urn:ujg:notepod:backup-error",
+   "to": "urn:ujg:notepod:backup-dialog",
+   "tags": [
+    "back"
+   ]
+  },
+  {
+   "@id": "urn:ujg:notepod:backup-t14",
+   "@type": "Transition",
+   "label": "“Close App”",
+   "from": "urn:ujg:notepod:backup-restart",
+   "to": "urn:ujg:notepod:backup-quit-exit"
+  },
+  {
+   "@id": "urn:ujg:notepod:backup-t15",
+   "@type": "Transition",
+   "label": "Web: “OK”, then reload the page",
+   "from": "urn:ujg:notepod:backup-restart",
+   "to": "urn:ujg:notepod:backup-closed-exit"
+  },
+  {
+   "@id": "urn:ujg:notepod:backup-t16",
+   "@type": "Transition",
+   "label": "“Close”",
+   "from": "urn:ujg:notepod:backup-dialog",
+   "to": "urn:ujg:notepod:backup-closed-exit",
+   "tags": [
+    "back"
+   ]
+  },
+  {
+   "@id": "urn:ujg:notepod:backup-journey",
+   "@type": "Journey",
+   "label": "Backup Pod: export and restore NotePod's data folder",
+   "defaultEntryRef": "urn:ujg:notepod:backup-open-entry",
+   "entryRefs": [
+    "urn:ujg:notepod:backup-open-entry"
+   ],
+   "stateRefs": [
+    "urn:ujg:notepod:backup-dialog",
+    "urn:ujg:notepod:backup-export",
+    "urn:ujg:notepod:backup-warn",
+    "urn:ujg:notepod:backup-import",
+    "urn:ujg:notepod:backup-restart",
+    "urn:ujg:notepod:backup-error"
+   ],
+   "transitionRefs": [
+    "urn:ujg:notepod:backup-t1",
+    "urn:ujg:notepod:backup-t2",
+    "urn:ujg:notepod:backup-t3",
+    "urn:ujg:notepod:backup-t4",
+    "urn:ujg:notepod:backup-t5",
+    "urn:ujg:notepod:backup-t6",
+    "urn:ujg:notepod:backup-t7",
+    "urn:ujg:notepod:backup-t8",
+    "urn:ujg:notepod:backup-t9",
+    "urn:ujg:notepod:backup-t10",
+    "urn:ujg:notepod:backup-t11",
+    "urn:ujg:notepod:backup-t12",
+    "urn:ujg:notepod:backup-t13",
+    "urn:ujg:notepod:backup-t14",
+    "urn:ujg:notepod:backup-t15",
+    "urn:ujg:notepod:backup-t16"
+   ],
+   "exitRefs": [
+    "urn:ujg:notepod:backup-closed-exit",
+    "urn:ujg:notepod:backup-quit-exit"
+   ]
+  },
+  {
+   "@id": "urn:ujg:notepod:about-open-entry",
+   "@type": "JourneyEntry",
+   "label": "Tap ⓘ",
+   "stateRef": "urn:ujg:notepod:about-about"
+  },
+  {
+   "@id": "urn:ujg:notepod:about-about",
+   "@type": "State",
+   "label": "About NotePod: version, authors, links; “Invite”; “Feedback” is switched off"
+  },
+  {
+   "@id": "urn:ujg:notepod:about-closed-exit",
+   "@type": "JourneyExit",
+   "label": "Closed"
+  },
+  {
+   "@id": "urn:ujg:notepod:about-invite",
+   "@type": "State",
+   "label": "“Invite others to NotePod”: sends a text with the app's address. It gives no access to any file"
+  },
+  {
+   "@id": "urn:ujg:notepod:about-noshare",
+   "@type": "State",
+   "label": "“Sharing is not available on this device: …”"
+  },
+  {
+   "@id": "urn:ujg:notepod:about-t1",
+   "@type": "Transition",
+   "label": "“Invite”",
+   "from": "urn:ujg:notepod:about-about",
+   "to": "urn:ujg:notepod:about-invite",
+   "tags": [
+    "primary"
+   ]
+  },
+  {
+   "@id": "urn:ujg:notepod:about-t2",
+   "@type": "Transition",
+   "label": "“Copy”: button changes to “Copied”",
+   "from": "urn:ujg:notepod:about-invite",
+   "to": "urn:ujg:notepod:about-invite",
+   "tags": [
+    "outcome"
+   ]
+  },
+  {
+   "@id": "urn:ujg:notepod:about-t3",
+   "@type": "Transition",
+   "label": "“Share”: share sheet of the device",
+   "from": "urn:ujg:notepod:about-invite",
+   "to": "urn:ujg:notepod:about-invite",
+   "tags": [
+    "outcome"
+   ]
+  },
+  {
+   "@id": "urn:ujg:notepod:about-t4",
+   "@type": "Transition",
+   "label": "“Share” without a share sheet",
+   "from": "urn:ujg:notepod:about-invite",
+   "to": "urn:ujg:notepod:about-noshare",
+   "tags": [
+    "error"
+   ]
+  },
+  {
+   "@id": "urn:ujg:notepod:about-t5",
+   "@type": "Transition",
+   "label": "“Copy” still works",
+   "from": "urn:ujg:notepod:about-noshare",
+   "to": "urn:ujg:notepod:about-invite",
+   "tags": [
+    "back"
+   ]
+  },
+  {
+   "@id": "urn:ujg:notepod:about-t6",
+   "@type": "Transition",
+   "label": "Tap ×",
+   "from": "urn:ujg:notepod:about-invite",
+   "to": "urn:ujg:notepod:about-closed-exit",
+   "tags": [
+    "back"
+   ]
+  },
+  {
+   "@id": "urn:ujg:notepod:about-t7",
+   "@type": "Transition",
+   "label": "Close",
+   "from": "urn:ujg:notepod:about-about",
+   "to": "urn:ujg:notepod:about-closed-exit",
+   "tags": [
+    "back"
+   ]
+  },
+  {
+   "@id": "urn:ujg:notepod:about-journey",
+   "@type": "Journey",
+   "label": "About and Invite",
+   "defaultEntryRef": "urn:ujg:notepod:about-open-entry",
+   "entryRefs": [
+    "urn:ujg:notepod:about-open-entry"
+   ],
+   "stateRefs": [
+    "urn:ujg:notepod:about-about",
+    "urn:ujg:notepod:about-invite",
+    "urn:ujg:notepod:about-noshare"
+   ],
+   "transitionRefs": [
+    "urn:ujg:notepod:about-t1",
+    "urn:ujg:notepod:about-t2",
+    "urn:ujg:notepod:about-t3",
+    "urn:ujg:notepod:about-t4",
+    "urn:ujg:notepod:about-t5",
+    "urn:ujg:notepod:about-t6",
+    "urn:ujg:notepod:about-t7"
+   ],
+   "exitRefs": [
+    "urn:ujg:notepod:about-closed-exit"
+   ]
+  },
+  {
+   "@id": "urn:ujg:notepod:logout-open-entry",
+   "@type": "JourneyEntry",
+   "label": "“Logout”",
+   "stateRef": "urn:ujg:notepod:logout-confirm"
+  },
+  {
+   "@id": "urn:ujg:notepod:logout-confirm",
+   "@type": "State",
+   "label": "“Confirm”: “Logout … from …?”"
+  },
+  {
+   "@id": "urn:ujg:notepod:logout-failed",
+   "@type": "State",
+   "label": "“Logging out failed”"
+  },
+  {
+   "@id": "urn:ujg:notepod:logout-out-exit",
+   "@type": "JourneyExit",
+   "label": "Logged out; the cached security key is removed too"
+  },
+  {
+   "@id": "urn:ujg:notepod:logout-stay-exit",
+   "@type": "JourneyExit",
+   "label": "Still in the app"
+  },
+  {
+   "@id": "urn:ujg:notepod:logout-t1",
+   "@type": "Transition",
+   "label": "“OK”",
+   "from": "urn:ujg:notepod:logout-confirm",
+   "to": "urn:ujg:notepod:logout-out-exit",
+   "tags": [
+    "primary",
+    "outcome"
+   ]
+  },
+  {
+   "@id": "urn:ujg:notepod:logout-t2",
+   "@type": "Transition",
+   "label": "“Cancel”",
+   "from": "urn:ujg:notepod:logout-confirm",
+   "to": "urn:ujg:notepod:logout-stay-exit",
+   "tags": [
+    "cancel"
+   ]
+  },
+  {
+   "@id": "urn:ujg:notepod:logout-t3",
+   "@type": "Transition",
+   "label": "“OK”, but the login data can't be removed",
+   "from": "urn:ujg:notepod:logout-confirm",
+   "to": "urn:ujg:notepod:logout-failed",
+   "tags": [
+    "error"
+   ]
+  },
+  {
+   "@id": "urn:ujg:notepod:logout-t4",
+   "@type": "Transition",
+   "label": "“Dismiss”",
+   "from": "urn:ujg:notepod:logout-failed",
+   "to": "urn:ujg:notepod:logout-stay-exit",
+   "tags": [
+    "back"
+   ]
+  },
+  {
+   "@id": "urn:ujg:notepod:logout-journey",
+   "@type": "Journey",
+   "label": "Logout",
+   "defaultEntryRef": "urn:ujg:notepod:logout-open-entry",
+   "entryRefs": [
+    "urn:ujg:notepod:logout-open-entry"
+   ],
+   "stateRefs": [
+    "urn:ujg:notepod:logout-confirm",
+    "urn:ujg:notepod:logout-failed"
+   ],
+   "transitionRefs": [
+    "urn:ujg:notepod:logout-t1",
+    "urn:ujg:notepod:logout-t2",
+    "urn:ujg:notepod:logout-t3",
+    "urn:ujg:notepod:logout-t4"
+   ],
+   "exitRefs": [
+    "urn:ujg:notepod:logout-out-exit",
+    "urn:ujg:notepod:logout-stay-exit"
+   ]
+  },
+  {
+   "@id": "urn:ujg:notepod:app-starting-surface",
+   "@type": "Surface",
+   "graphNodeRef": "urn:ujg:notepod:app-starting"
+  },
+  {
+   "@id": "urn:ujg:notepod:list-loading-surface",
+   "@type": "Surface",
+   "graphNodeRef": "urn:ujg:notepod:list-loading"
+  },
+  {
+   "@id": "urn:ujg:notepod:list-none-surface",
+   "@type": "Surface",
+   "graphNodeRef": "urn:ujg:notepod:list-none"
+  },
+  {
+   "@id": "urn:ujg:notepod:list-device-surface",
+   "@type": "Surface",
+   "graphNodeRef": "urn:ujg:notepod:list-device"
+  },
+  {
+   "@id": "urn:ujg:notepod:list-list-surface",
+   "@type": "Surface",
+   "graphNodeRef": "urn:ujg:notepod:list-list"
+  },
+  {
+   "@id": "urn:ujg:notepod:list-found-surface",
+   "@type": "Surface",
+   "graphNodeRef": "urn:ujg:notepod:list-found"
+  },
+  {
+   "@id": "urn:ujg:notepod:list-details-surface",
+   "@type": "Surface",
+   "graphNodeRef": "urn:ujg:notepod:list-details"
+  },
+  {
+   "@id": "urn:ujg:notepod:list-selected-surface",
+   "@type": "Surface",
+   "graphNodeRef": "urn:ujg:notepod:list-selected"
+  },
+  {
+   "@id": "urn:ujg:notepod:list-error-surface",
+   "@type": "Surface",
+   "graphNodeRef": "urn:ujg:notepod:list-error"
+  },
+  {
+   "@id": "urn:ujg:notepod:edit-form-surface",
+   "@type": "Surface",
+   "graphNodeRef": "urn:ujg:notepod:edit-form"
+  },
+  {
+   "@id": "urn:ujg:notepod:edit-preview-surface",
+   "@type": "Surface",
+   "graphNodeRef": "urn:ujg:notepod:edit-preview"
+  },
+  {
+   "@id": "urn:ujg:notepod:edit-saving-surface",
+   "@type": "Surface",
+   "graphNodeRef": "urn:ujg:notepod:edit-saving"
+  },
+  {
+   "@id": "urn:ujg:notepod:edit-empty-surface",
+   "@type": "Surface",
+   "graphNodeRef": "urn:ujg:notepod:edit-empty"
+  },
+  {
+   "@id": "urn:ujg:notepod:edit-invalid-surface",
+   "@type": "Surface",
+   "graphNodeRef": "urn:ujg:notepod:edit-invalid"
+  },
+  {
+   "@id": "urn:ujg:notepod:edit-unsaved-surface",
+   "@type": "Surface",
+   "graphNodeRef": "urn:ujg:notepod:edit-unsaved"
+  },
+  {
+   "@id": "urn:ujg:notepod:edit-failed-surface",
+   "@type": "Surface",
+   "graphNodeRef": "urn:ujg:notepod:edit-failed"
+  },
+  {
+   "@id": "urn:ujg:notepod:view-note-surface",
+   "@type": "Surface",
+   "graphNodeRef": "urn:ujg:notepod:view-note"
+  },
+  {
+   "@id": "urn:ujg:notepod:view-details-surface",
+   "@type": "Surface",
+   "graphNodeRef": "urn:ujg:notepod:view-details"
+  },
+  {
+   "@id": "urn:ujg:notepod:delete-confirm-surface",
+   "@type": "Surface",
+   "graphNodeRef": "urn:ujg:notepod:delete-confirm"
+  },
+  {
+   "@id": "urn:ujg:notepod:delete-deleting-surface",
+   "@type": "Surface",
+   "graphNodeRef": "urn:ujg:notepod:delete-deleting"
+  },
+  {
+   "@id": "urn:ujg:notepod:share-page-surface",
+   "@type": "Surface",
+   "graphNodeRef": "urn:ujg:notepod:share-page"
+  },
+  {
+   "@id": "urn:ujg:notepod:share-dialog-surface",
+   "@type": "Surface",
+   "graphNodeRef": "urn:ujg:notepod:share-dialog"
+  },
+  {
+   "@id": "urn:ujg:notepod:share-refused-surface",
+   "@type": "Surface",
+   "graphNodeRef": "urn:ujg:notepod:share-refused"
+  },
+  {
+   "@id": "urn:ujg:notepod:share-person-surface",
+   "@type": "Surface",
+   "graphNodeRef": "urn:ujg:notepod:share-person"
+  },
+  {
+   "@id": "urn:ujg:notepod:share-badid-surface",
+   "@type": "Surface",
+   "graphNodeRef": "urn:ujg:notepod:share-badid"
+  },
+  {
+   "@id": "urn:ujg:notepod:share-notready-surface",
+   "@type": "Surface",
+   "graphNodeRef": "urn:ujg:notepod:share-notready"
+  },
+  {
+   "@id": "urn:ujg:notepod:share-group-surface",
+   "@type": "Surface",
+   "graphNodeRef": "urn:ujg:notepod:share-group"
+  },
+  {
+   "@id": "urn:ujg:notepod:share-public-surface",
+   "@type": "Surface",
+   "graphNodeRef": "urn:ujg:notepod:share-public"
+  },
+  {
+   "@id": "urn:ujg:notepod:share-granted-surface",
+   "@type": "Surface",
+   "graphNodeRef": "urn:ujg:notepod:share-granted"
+  },
+  {
+   "@id": "urn:ujg:notepod:access-list-surface",
+   "@type": "Surface",
+   "graphNodeRef": "urn:ujg:notepod:access-list"
+  },
+  {
+   "@id": "urn:ujg:notepod:access-public-surface",
+   "@type": "Surface",
+   "graphNodeRef": "urn:ujg:notepod:access-public"
+  },
+  {
+   "@id": "urn:ujg:notepod:access-confirm-surface",
+   "@type": "Surface",
+   "graphNodeRef": "urn:ujg:notepod:access-confirm"
+  },
+  {
+   "@id": "urn:ujg:notepod:access-revoked-surface",
+   "@type": "Surface",
+   "graphNodeRef": "urn:ujg:notepod:access-revoked"
+  },
+  {
+   "@id": "urn:ujg:notepod:access-history-surface",
+   "@type": "Surface",
+   "graphNodeRef": "urn:ujg:notepod:access-history"
+  },
+  {
+   "@id": "urn:ujg:notepod:received-list-surface",
+   "@type": "Surface",
+   "graphNodeRef": "urn:ujg:notepod:received-list"
+  },
+  {
+   "@id": "urn:ujg:notepod:received-note-surface",
+   "@type": "Surface",
+   "graphNodeRef": "urn:ujg:notepod:received-note"
+  },
+  {
+   "@id": "urn:ujg:notepod:received-saved-surface",
+   "@type": "Surface",
+   "graphNodeRef": "urn:ujg:notepod:received-saved"
+  },
+  {
+   "@id": "urn:ujg:notepod:received-copy-surface",
+   "@type": "Surface",
+   "graphNodeRef": "urn:ujg:notepod:received-copy"
+  },
+  {
+   "@id": "urn:ujg:notepod:received-noread-surface",
+   "@type": "Surface",
+   "graphNodeRef": "urn:ujg:notepod:received-noread"
+  },
+  {
+   "@id": "urn:ujg:notepod:received-corrupt-surface",
+   "@type": "Surface",
+   "graphNodeRef": "urn:ujg:notepod:received-corrupt"
+  },
+  {
+   "@id": "urn:ujg:notepod:received-inaccessible-surface",
+   "@type": "Surface",
+   "graphNodeRef": "urn:ujg:notepod:received-inaccessible"
+  },
+  {
+   "@id": "urn:ujg:notepod:received-stuck-surface",
+   "@type": "Surface",
+   "graphNodeRef": "urn:ujg:notepod:received-stuck"
+  },
+  {
+   "@id": "urn:ujg:notepod:notifications-list-surface",
+   "@type": "Surface",
+   "graphNodeRef": "urn:ujg:notepod:notifications-list"
+  },
+  {
+   "@id": "urn:ujg:notepod:notifications-open-surface",
+   "@type": "Surface",
+   "graphNodeRef": "urn:ujg:notepod:notifications-open"
+  },
+  {
+   "@id": "urn:ujg:notepod:notifications-login-surface",
+   "@type": "Surface",
+   "graphNodeRef": "urn:ujg:notepod:notifications-login"
+  },
+  {
+   "@id": "urn:ujg:notepod:transfer-page-surface",
+   "@type": "Surface",
+   "graphNodeRef": "urn:ujg:notepod:transfer-page"
+  },
+  {
+   "@id": "urn:ujg:notepod:transfer-noweb-surface",
+   "@type": "Surface",
+   "graphNodeRef": "urn:ujg:notepod:transfer-noweb"
+  },
+  {
+   "@id": "urn:ujg:notepod:transfer-restored-surface",
+   "@type": "Surface",
+   "graphNodeRef": "urn:ujg:notepod:transfer-restored"
+  },
+  {
+   "@id": "urn:ujg:notepod:transfer-pdf-surface",
+   "@type": "Surface",
+   "graphNodeRef": "urn:ujg:notepod:transfer-pdf"
+  },
+  {
+   "@id": "urn:ujg:notepod:signin-page-surface",
+   "@type": "Surface",
+   "graphNodeRef": "urn:ujg:notepod:signin-page"
+  },
+  {
+   "@id": "urn:ujg:notepod:signin-servers-surface",
+   "@type": "Surface",
+   "graphNodeRef": "urn:ujg:notepod:signin-servers"
+  },
+  {
+   "@id": "urn:ujg:notepod:signin-waiting-surface",
+   "@type": "Surface",
+   "graphNodeRef": "urn:ujg:notepod:signin-waiting"
+  },
+  {
+   "@id": "urn:ujg:notepod:signin-checking-surface",
+   "@type": "Surface",
+   "graphNodeRef": "urn:ujg:notepod:signin-checking"
+  },
+  {
+   "@id": "urn:ujg:notepod:signin-failed-surface",
+   "@type": "Surface",
+   "graphNodeRef": "urn:ujg:notepod:signin-failed"
+  },
+  {
+   "@id": "urn:ujg:notepod:signin-storage-surface",
+   "@type": "Surface",
+   "graphNodeRef": "urn:ujg:notepod:signin-storage"
+  },
+  {
+   "@id": "urn:ujg:notepod:provider-login-surface",
+   "@type": "Surface",
+   "graphNodeRef": "urn:ujg:notepod:provider-login"
+  },
+  {
+   "@id": "urn:ujg:notepod:register-form-surface",
+   "@type": "Surface",
+   "graphNodeRef": "urn:ujg:notepod:register-form"
+  },
+  {
+   "@id": "urn:ujg:notepod:register-exists-surface",
+   "@type": "Surface",
+   "graphNodeRef": "urn:ujg:notepod:register-exists"
+  },
+  {
+   "@id": "urn:ujg:notepod:setup-new-surface",
+   "@type": "Surface",
+   "graphNodeRef": "urn:ujg:notepod:setup-new"
+  },
+  {
+   "@id": "urn:ujg:notepod:setup-update-surface",
+   "@type": "Surface",
+   "graphNodeRef": "urn:ujg:notepod:setup-update"
+  },
+  {
+   "@id": "urn:ujg:notepod:setup-resources-surface",
+   "@type": "Surface",
+   "graphNodeRef": "urn:ujg:notepod:setup-resources"
+  },
+  {
+   "@id": "urn:ujg:notepod:setup-creating-surface",
+   "@type": "Surface",
+   "graphNodeRef": "urn:ujg:notepod:setup-creating"
+  },
+  {
+   "@id": "urn:ujg:notepod:setup-logout-surface",
+   "@type": "Surface",
+   "graphNodeRef": "urn:ujg:notepod:setup-logout"
+  },
+  {
+   "@id": "urn:ujg:notepod:keyprompt-page-surface",
+   "@type": "Surface",
+   "graphNodeRef": "urn:ujg:notepod:keyprompt-page"
+  },
+  {
+   "@id": "urn:ujg:notepod:keyprompt-wrong-surface",
+   "@type": "Surface",
+   "graphNodeRef": "urn:ujg:notepod:keyprompt-wrong"
+  },
+  {
+   "@id": "urn:ujg:notepod:keyprompt-missing-surface",
+   "@type": "Surface",
+   "graphNodeRef": "urn:ujg:notepod:keyprompt-missing"
+  },
+  {
+   "@id": "urn:ujg:notepod:key-checking-surface",
+   "@type": "Surface",
+   "graphNodeRef": "urn:ujg:notepod:key-checking"
+  },
+  {
+   "@id": "urn:ujg:notepod:key-login-surface",
+   "@type": "Surface",
+   "graphNodeRef": "urn:ujg:notepod:key-login"
+  },
+  {
+   "@id": "urn:ujg:notepod:key-cached-surface",
+   "@type": "Surface",
+   "graphNodeRef": "urn:ujg:notepod:key-cached"
+  },
+  {
+   "@id": "urn:ujg:notepod:key-uncached-surface",
+   "@type": "Surface",
+   "graphNodeRef": "urn:ujg:notepod:key-uncached"
+  },
+  {
+   "@id": "urn:ujg:notepod:key-show-surface",
+   "@type": "Surface",
+   "graphNodeRef": "urn:ujg:notepod:key-show"
+  },
+  {
+   "@id": "urn:ujg:notepod:key-change-surface",
+   "@type": "Surface",
+   "graphNodeRef": "urn:ujg:notepod:key-change"
+  },
+  {
+   "@id": "urn:ujg:notepod:key-clear-surface",
+   "@type": "Surface",
+   "graphNodeRef": "urn:ujg:notepod:key-clear"
+  },
+  {
+   "@id": "urn:ujg:notepod:key-enter-surface",
+   "@type": "Surface",
+   "graphNodeRef": "urn:ujg:notepod:key-enter"
+  },
+  {
+   "@id": "urn:ujg:notepod:key-invalid-surface",
+   "@type": "Surface",
+   "graphNodeRef": "urn:ujg:notepod:key-invalid"
+  },
+  {
+   "@id": "urn:ujg:notepod:profile-edit-surface",
+   "@type": "Surface",
+   "graphNodeRef": "urn:ujg:notepod:profile-edit"
+  },
+  {
+   "@id": "urn:ujg:notepod:profile-photo-surface",
+   "@type": "Surface",
+   "graphNodeRef": "urn:ujg:notepod:profile-photo"
+  },
+  {
+   "@id": "urn:ujg:notepod:profile-public-surface",
+   "@type": "Surface",
+   "graphNodeRef": "urn:ujg:notepod:profile-public"
+  },
+  {
+   "@id": "urn:ujg:notepod:password-form-surface",
+   "@type": "Surface",
+   "graphNodeRef": "urn:ujg:notepod:password-form"
+  },
+  {
+   "@id": "urn:ujg:notepod:backup-dialog-surface",
+   "@type": "Surface",
+   "graphNodeRef": "urn:ujg:notepod:backup-dialog"
+  },
+  {
+   "@id": "urn:ujg:notepod:backup-export-surface",
+   "@type": "Surface",
+   "graphNodeRef": "urn:ujg:notepod:backup-export"
+  },
+  {
+   "@id": "urn:ujg:notepod:backup-warn-surface",
+   "@type": "Surface",
+   "graphNodeRef": "urn:ujg:notepod:backup-warn"
+  },
+  {
+   "@id": "urn:ujg:notepod:backup-import-surface",
+   "@type": "Surface",
+   "graphNodeRef": "urn:ujg:notepod:backup-import"
+  },
+  {
+   "@id": "urn:ujg:notepod:backup-restart-surface",
+   "@type": "Surface",
+   "graphNodeRef": "urn:ujg:notepod:backup-restart"
+  },
+  {
+   "@id": "urn:ujg:notepod:backup-error-surface",
+   "@type": "Surface",
+   "graphNodeRef": "urn:ujg:notepod:backup-error"
+  },
+  {
+   "@id": "urn:ujg:notepod:about-about-surface",
+   "@type": "Surface",
+   "graphNodeRef": "urn:ujg:notepod:about-about"
+  },
+  {
+   "@id": "urn:ujg:notepod:about-invite-surface",
+   "@type": "Surface",
+   "graphNodeRef": "urn:ujg:notepod:about-invite"
+  },
+  {
+   "@id": "urn:ujg:notepod:about-noshare-surface",
+   "@type": "Surface",
+   "graphNodeRef": "urn:ujg:notepod:about-noshare"
+  },
+  {
+   "@id": "urn:ujg:notepod:logout-confirm-surface",
+   "@type": "Surface",
+   "graphNodeRef": "urn:ujg:notepod:logout-confirm"
+  },
+  {
+   "@id": "urn:ujg:notepod:logout-failed-surface",
+   "@type": "Surface",
+   "graphNodeRef": "urn:ujg:notepod:logout-failed"
+  }
+ ]
+}

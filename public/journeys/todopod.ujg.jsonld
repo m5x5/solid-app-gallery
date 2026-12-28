@@ -1,0 +1,3071 @@
+{
+ "@context": [
+  "https://ujg.specs.openuji.org/ed/ns/core.context.jsonld",
+  "https://ujg.specs.openuji.org/ed/ns/graph.context.jsonld",
+  "https://ujg.specs.openuji.org/ed/ns/surface.context.jsonld",
+  "https://solid-app-gallery.mpeters.dev/journeys/ujg-ref-keys.context.jsonld"
+ ],
+ "@id": "urn:ujg:todopod",
+ "@type": "UJGDocument",
+ "nodes": [
+  {
+   "@id": "urn:ujg:todopod:web",
+   "@type": "Touchpoint",
+   "label": "TodoPod (web)",
+   "journeyRefs": [
+    "urn:ujg:todopod:app-journey",
+    "urn:ujg:todopod:signin-journey",
+    "urn:ujg:todopod:setup-journey",
+    "urn:ujg:todopod:keyprompt-journey",
+    "urn:ujg:todopod:tasks-journey",
+    "urn:ujg:todopod:edit-journey",
+    "urn:ujg:todopod:kanban-journey",
+    "urn:ujg:todopod:planner-journey",
+    "urn:ujg:todopod:done-journey",
+    "urn:ujg:todopod:files-journey",
+    "urn:ujg:todopod:settings-journey",
+    "urn:ujg:todopod:share-journey",
+    "urn:ujg:todopod:account-journey"
+   ]
+  },
+  {
+   "@id": "urn:ujg:todopod:browser",
+   "@type": "Touchpoint",
+   "label": "Browser window of the pod provider",
+   "journeyRefs": [
+    "urn:ujg:todopod:provider-journey"
+   ]
+  },
+  {
+   "@id": "urn:ujg:todopod:app-open-entry",
+   "@type": "JourneyEntry",
+   "label": "Open TodoPod (web, Android, iOS, Linux, macOS, Windows)",
+   "stateRef": "urn:ujg:todopod:app-starting"
+  },
+  {
+   "@id": "urn:ujg:todopod:app-starting",
+   "@type": "State",
+   "label": "Start: a saved login is restored and the tasks are read"
+  },
+  {
+   "@id": "urn:ujg:todopod:app-signin-flow",
+   "@type": "CompositeState",
+   "label": "Log in to a pod",
+   "subjourneyRefs": [
+    "urn:ujg:todopod:signin-journey"
+   ]
+  },
+  {
+   "@id": "urn:ujg:todopod:app-tasks-flow",
+   "@type": "CompositeState",
+   "label": "“Tasks”: the list",
+   "subjourneyRefs": [
+    "urn:ujg:todopod:tasks-journey"
+   ]
+  },
+  {
+   "@id": "urn:ujg:todopod:app-kanban-flow",
+   "@type": "CompositeState",
+   "label": "“Kanban”: board",
+   "subjourneyRefs": [
+    "urn:ujg:todopod:kanban-journey"
+   ]
+  },
+  {
+   "@id": "urn:ujg:todopod:app-planner-flow",
+   "@type": "CompositeState",
+   "label": "“Planner” and “Overdue”: tasks by date",
+   "subjourneyRefs": [
+    "urn:ujg:todopod:planner-journey"
+   ]
+  },
+  {
+   "@id": "urn:ujg:todopod:app-done-flow",
+   "@type": "CompositeState",
+   "label": "“Done”: completed tasks",
+   "subjourneyRefs": [
+    "urn:ujg:todopod:done-journey"
+   ]
+  },
+  {
+   "@id": "urn:ujg:todopod:app-files-flow",
+   "@type": "CompositeState",
+   "label": "“Export/Import”",
+   "subjourneyRefs": [
+    "urn:ujg:todopod:files-journey"
+   ]
+  },
+  {
+   "@id": "urn:ujg:todopod:app-settings-flow",
+   "@type": "CompositeState",
+   "label": "“Settings” and sharing",
+   "subjourneyRefs": [
+    "urn:ujg:todopod:settings-journey"
+   ]
+  },
+  {
+   "@id": "urn:ujg:todopod:app-account-flow",
+   "@type": "CompositeState",
+   "label": "Security key, profile, backup, logout",
+   "subjourneyRefs": [
+    "urn:ujg:todopod:account-journey"
+   ]
+  },
+  {
+   "@id": "urn:ujg:todopod:app-uptodate",
+   "@type": "State",
+   "label": "“Already up to date”: nothing was changed in the pod"
+  },
+  {
+   "@id": "urn:ujg:todopod:app-updated",
+   "@type": "State",
+   "label": "“Data updated”: “Your data has been updated from changes made in your Pod outside this app.”"
+  },
+  {
+   "@id": "urn:ujg:todopod:app-norefresh",
+   "@type": "State",
+   "label": "“Refresh failed”: the pod can't be read"
+  },
+  {
+   "@id": "urn:ujg:todopod:app-t1",
+   "@type": "Transition",
+   "label": "No login needed: tasks can be written at once, they stay in this browser",
+   "from": "urn:ujg:todopod:app-starting",
+   "to": "urn:ujg:todopod:app-tasks-flow",
+   "tags": [
+    "primary"
+   ]
+  },
+  {
+   "@id": "urn:ujg:todopod:app-t2",
+   "@type": "Transition",
+   "label": "A pod was used here before, but the login can't be restored",
+   "from": "urn:ujg:todopod:app-starting",
+   "to": "urn:ujg:todopod:app-signin-flow"
+  },
+  {
+   "@id": "urn:ujg:todopod:app-t3",
+   "@type": "Transition",
+   "label": "Tap “Not Logged In” or profile picture → “Login”",
+   "from": "urn:ujg:todopod:app-tasks-flow",
+   "to": "urn:ujg:todopod:app-signin-flow",
+   "tags": [
+    "primary"
+   ]
+  },
+  {
+   "@id": "urn:ujg:todopod:app-t4",
+   "@type": "Transition",
+   "label": "Logged in: tasks of this browser are added to those in the pod and removed from the browser",
+   "from": "urn:ujg:todopod:app-signin-flow",
+   "to": "urn:ujg:todopod:app-tasks-flow",
+   "tags": [
+    "outcome",
+    "pod-write"
+   ]
+  },
+  {
+   "@id": "urn:ujg:todopod:app-t5",
+   "@type": "Transition",
+   "label": "“Kanban”",
+   "from": "urn:ujg:todopod:app-tasks-flow",
+   "to": "urn:ujg:todopod:app-kanban-flow"
+  },
+  {
+   "@id": "urn:ujg:todopod:app-t6",
+   "@type": "Transition",
+   "label": "“Tasks”",
+   "from": "urn:ujg:todopod:app-kanban-flow",
+   "to": "urn:ujg:todopod:app-tasks-flow",
+   "tags": [
+    "back"
+   ]
+  },
+  {
+   "@id": "urn:ujg:todopod:app-t7",
+   "@type": "Transition",
+   "label": "“Planner” or “Overdue”",
+   "from": "urn:ujg:todopod:app-tasks-flow",
+   "to": "urn:ujg:todopod:app-planner-flow"
+  },
+  {
+   "@id": "urn:ujg:todopod:app-t8",
+   "@type": "Transition",
+   "label": "“Tasks”",
+   "from": "urn:ujg:todopod:app-planner-flow",
+   "to": "urn:ujg:todopod:app-tasks-flow",
+   "tags": [
+    "back"
+   ]
+  },
+  {
+   "@id": "urn:ujg:todopod:app-t9",
+   "@type": "Transition",
+   "label": "“Done”",
+   "from": "urn:ujg:todopod:app-tasks-flow",
+   "to": "urn:ujg:todopod:app-done-flow"
+  },
+  {
+   "@id": "urn:ujg:todopod:app-t10",
+   "@type": "Transition",
+   "label": "“Tasks”",
+   "from": "urn:ujg:todopod:app-done-flow",
+   "to": "urn:ujg:todopod:app-tasks-flow",
+   "tags": [
+    "back"
+   ]
+  },
+  {
+   "@id": "urn:ujg:todopod:app-t11",
+   "@type": "Transition",
+   "label": "“Export/Import”",
+   "from": "urn:ujg:todopod:app-tasks-flow",
+   "to": "urn:ujg:todopod:app-files-flow"
+  },
+  {
+   "@id": "urn:ujg:todopod:app-t12",
+   "@type": "Transition",
+   "label": "“Tasks”",
+   "from": "urn:ujg:todopod:app-files-flow",
+   "to": "urn:ujg:todopod:app-tasks-flow",
+   "tags": [
+    "back"
+   ]
+  },
+  {
+   "@id": "urn:ujg:todopod:app-t13",
+   "@type": "Transition",
+   "label": "“Settings”",
+   "from": "urn:ujg:todopod:app-tasks-flow",
+   "to": "urn:ujg:todopod:app-settings-flow"
+  },
+  {
+   "@id": "urn:ujg:todopod:app-t14",
+   "@type": "Transition",
+   "label": "“Tasks”",
+   "from": "urn:ujg:todopod:app-settings-flow",
+   "to": "urn:ujg:todopod:app-tasks-flow",
+   "tags": [
+    "back"
+   ]
+  },
+  {
+   "@id": "urn:ujg:todopod:app-t15",
+   "@type": "Transition",
+   "label": "Profile picture or security key status",
+   "from": "urn:ujg:todopod:app-tasks-flow",
+   "to": "urn:ujg:todopod:app-account-flow"
+  },
+  {
+   "@id": "urn:ujg:todopod:app-t16",
+   "@type": "Transition",
+   "label": "Closed",
+   "from": "urn:ujg:todopod:app-account-flow",
+   "to": "urn:ujg:todopod:app-tasks-flow",
+   "tags": [
+    "back"
+   ]
+  },
+  {
+   "@id": "urn:ujg:todopod:app-t17",
+   "@type": "Transition",
+   "label": "Logged out",
+   "from": "urn:ujg:todopod:app-account-flow",
+   "to": "urn:ujg:todopod:app-signin-flow"
+  },
+  {
+   "@id": "urn:ujg:todopod:app-t18",
+   "@type": "Transition",
+   "label": "Refresh button in the app bar",
+   "from": "urn:ujg:todopod:app-tasks-flow",
+   "to": "urn:ujg:todopod:app-uptodate"
+  },
+  {
+   "@id": "urn:ujg:todopod:app-t19",
+   "@type": "Transition",
+   "label": "Refresh button: another device or window has saved",
+   "from": "urn:ujg:todopod:app-tasks-flow",
+   "to": "urn:ujg:todopod:app-updated"
+  },
+  {
+   "@id": "urn:ujg:todopod:app-t20",
+   "@type": "Transition",
+   "label": "Refresh button: the pod doesn't answer",
+   "from": "urn:ujg:todopod:app-tasks-flow",
+   "to": "urn:ujg:todopod:app-norefresh",
+   "tags": [
+    "error"
+   ]
+  },
+  {
+   "@id": "urn:ujg:todopod:app-t21",
+   "@type": "Transition",
+   "label": "“OK”",
+   "from": "urn:ujg:todopod:app-uptodate",
+   "to": "urn:ujg:todopod:app-tasks-flow",
+   "tags": [
+    "back"
+   ]
+  },
+  {
+   "@id": "urn:ujg:todopod:app-t22",
+   "@type": "Transition",
+   "label": "“OK”",
+   "from": "urn:ujg:todopod:app-updated",
+   "to": "urn:ujg:todopod:app-tasks-flow",
+   "tags": [
+    "back"
+   ]
+  },
+  {
+   "@id": "urn:ujg:todopod:app-t23",
+   "@type": "Transition",
+   "label": "“OK”",
+   "from": "urn:ujg:todopod:app-norefresh",
+   "to": "urn:ujg:todopod:app-tasks-flow",
+   "tags": [
+    "back"
+   ]
+  },
+  {
+   "@id": "urn:ujg:todopod:app-journey",
+   "@type": "Journey",
+   "label": "TodoPod (start and main menu)",
+   "defaultEntryRef": "urn:ujg:todopod:app-open-entry",
+   "entryRefs": [
+    "urn:ujg:todopod:app-open-entry"
+   ],
+   "stateRefs": [
+    "urn:ujg:todopod:app-starting",
+    "urn:ujg:todopod:app-signin-flow",
+    "urn:ujg:todopod:app-tasks-flow",
+    "urn:ujg:todopod:app-kanban-flow",
+    "urn:ujg:todopod:app-planner-flow",
+    "urn:ujg:todopod:app-done-flow",
+    "urn:ujg:todopod:app-files-flow",
+    "urn:ujg:todopod:app-settings-flow",
+    "urn:ujg:todopod:app-account-flow",
+    "urn:ujg:todopod:app-uptodate",
+    "urn:ujg:todopod:app-updated",
+    "urn:ujg:todopod:app-norefresh"
+   ],
+   "transitionRefs": [
+    "urn:ujg:todopod:app-t1",
+    "urn:ujg:todopod:app-t2",
+    "urn:ujg:todopod:app-t3",
+    "urn:ujg:todopod:app-t4",
+    "urn:ujg:todopod:app-t5",
+    "urn:ujg:todopod:app-t6",
+    "urn:ujg:todopod:app-t7",
+    "urn:ujg:todopod:app-t8",
+    "urn:ujg:todopod:app-t9",
+    "urn:ujg:todopod:app-t10",
+    "urn:ujg:todopod:app-t11",
+    "urn:ujg:todopod:app-t12",
+    "urn:ujg:todopod:app-t13",
+    "urn:ujg:todopod:app-t14",
+    "urn:ujg:todopod:app-t15",
+    "urn:ujg:todopod:app-t16",
+    "urn:ujg:todopod:app-t17",
+    "urn:ujg:todopod:app-t18",
+    "urn:ujg:todopod:app-t19",
+    "urn:ujg:todopod:app-t20",
+    "urn:ujg:todopod:app-t21",
+    "urn:ujg:todopod:app-t22",
+    "urn:ujg:todopod:app-t23"
+   ]
+  },
+  {
+   "@id": "urn:ujg:todopod:signin-page-entry",
+   "@type": "JourneyEntry",
+   "label": "Login page",
+   "stateRef": "urn:ujg:todopod:signin-page"
+  },
+  {
+   "@id": "urn:ujg:todopod:signin-page",
+   "@type": "State",
+   "label": "Login page: “Solid Server” field for any address or WebID (at first https://pods.solidcommunity.au, later the last one used) with a list of known servers, “Login”, “Register”, “Stay signed in”, “Try another WebID”"
+  },
+  {
+   "@id": "urn:ujg:todopod:signin-provider",
+   "@type": "CompositeState",
+   "label": "Login and consent at the pod provider",
+   "subjourneyRefs": [
+    "urn:ujg:todopod:provider-journey"
+   ]
+  },
+  {
+   "@id": "urn:ujg:todopod:signin-checking",
+   "@type": "State",
+   "label": "TodoPod checks whether its folders and key files exist in the pod"
+  },
+  {
+   "@id": "urn:ujg:todopod:signin-setup-flow",
+   "@type": "CompositeState",
+   "label": "Set up the pod for TodoPod",
+   "subjourneyRefs": [
+    "urn:ujg:todopod:setup-journey"
+   ]
+  },
+  {
+   "@id": "urn:ujg:todopod:signin-prompt",
+   "@type": "CompositeState",
+   "label": "Enter the security key",
+   "subjourneyRefs": [
+    "urn:ujg:todopod:keyprompt-journey"
+   ]
+  },
+  {
+   "@id": "urn:ujg:todopod:signin-failed",
+   "@type": "State",
+   "label": "Login page with a message: “Unable to authenticate with …” plus the likely cause"
+  },
+  {
+   "@id": "urn:ujg:todopod:signin-done-exit",
+   "@type": "JourneyExit",
+   "label": "Logged in, in the app"
+  },
+  {
+   "@id": "urn:ujg:todopod:signin-closed-exit",
+   "@type": "JourneyExit",
+   "label": "In the app without a login"
+  },
+  {
+   "@id": "urn:ujg:todopod:signin-t1",
+   "@type": "Transition",
+   "label": "“Login”: the provider opens in a window of its own",
+   "from": "urn:ujg:todopod:signin-page",
+   "to": "urn:ujg:todopod:signin-provider",
+   "tags": [
+    "primary"
+   ]
+  },
+  {
+   "@id": "urn:ujg:todopod:signin-t2",
+   "@type": "Transition",
+   "label": "“Register”: create an account and pod on a Community Solid Server from within the app",
+   "from": "urn:ujg:todopod:signin-page",
+   "to": "urn:ujg:todopod:signin-page"
+  },
+  {
+   "@id": "urn:ujg:todopod:signin-t3",
+   "@type": "Transition",
+   "label": "Tap ×: use the app without a pod",
+   "from": "urn:ujg:todopod:signin-page",
+   "to": "urn:ujg:todopod:signin-closed-exit",
+   "tags": [
+    "cancel"
+   ]
+  },
+  {
+   "@id": "urn:ujg:todopod:signin-t4",
+   "@type": "Transition",
+   "label": "Provider sends the user back",
+   "from": "urn:ujg:todopod:signin-provider",
+   "to": "urn:ujg:todopod:signin-checking",
+   "tags": [
+    "primary"
+   ]
+  },
+  {
+   "@id": "urn:ujg:todopod:signin-t5",
+   "@type": "Transition",
+   "label": "Login refused, window closed or server not found",
+   "from": "urn:ujg:todopod:signin-provider",
+   "to": "urn:ujg:todopod:signin-failed",
+   "tags": [
+    "error"
+   ]
+  },
+  {
+   "@id": "urn:ujg:todopod:signin-t6",
+   "@type": "Transition",
+   "label": "“Login” again",
+   "from": "urn:ujg:todopod:signin-failed",
+   "to": "urn:ujg:todopod:signin-provider"
+  },
+  {
+   "@id": "urn:ujg:todopod:signin-t7",
+   "@type": "Transition",
+   "label": "Tap ×",
+   "from": "urn:ujg:todopod:signin-failed",
+   "to": "urn:ujg:todopod:signin-closed-exit",
+   "tags": [
+    "cancel"
+   ]
+  },
+  {
+   "@id": "urn:ujg:todopod:signin-t8",
+   "@type": "Transition",
+   "label": "Pod can't be checked",
+   "from": "urn:ujg:todopod:signin-checking",
+   "to": "urn:ujg:todopod:signin-failed",
+   "tags": [
+    "error"
+   ]
+  },
+  {
+   "@id": "urn:ujg:todopod:signin-t9",
+   "@type": "Transition",
+   "label": "First time, or folders missing",
+   "from": "urn:ujg:todopod:signin-checking",
+   "to": "urn:ujg:todopod:signin-setup-flow"
+  },
+  {
+   "@id": "urn:ujg:todopod:signin-t10",
+   "@type": "Transition",
+   "label": "Pod is set up",
+   "from": "urn:ujg:todopod:signin-setup-flow",
+   "to": "urn:ujg:todopod:signin-done-exit",
+   "tags": [
+    "outcome"
+   ]
+  },
+  {
+   "@id": "urn:ujg:todopod:signin-t11",
+   "@type": "Transition",
+   "label": "Back arrow or “LOGOUT”",
+   "from": "urn:ujg:todopod:signin-setup-flow",
+   "to": "urn:ujg:todopod:signin-page",
+   "tags": [
+    "cancel"
+   ]
+  },
+  {
+   "@id": "urn:ujg:todopod:signin-t12",
+   "@type": "Transition",
+   "label": "Set up already, but the key isn't cached here",
+   "from": "urn:ujg:todopod:signin-checking",
+   "to": "urn:ujg:todopod:signin-prompt"
+  },
+  {
+   "@id": "urn:ujg:todopod:signin-t13",
+   "@type": "Transition",
+   "label": "Set up already and the key is cached",
+   "from": "urn:ujg:todopod:signin-checking",
+   "to": "urn:ujg:todopod:signin-done-exit",
+   "tags": [
+    "outcome"
+   ]
+  },
+  {
+   "@id": "urn:ujg:todopod:signin-t14",
+   "@type": "Transition",
+   "label": "Key accepted, or “Cancel”: the app opens either way",
+   "from": "urn:ujg:todopod:signin-prompt",
+   "to": "urn:ujg:todopod:signin-done-exit",
+   "tags": [
+    "outcome"
+   ]
+  },
+  {
+   "@id": "urn:ujg:todopod:signin-journey",
+   "@type": "Journey",
+   "label": "Log in to a pod",
+   "defaultEntryRef": "urn:ujg:todopod:signin-page-entry",
+   "entryRefs": [
+    "urn:ujg:todopod:signin-page-entry"
+   ],
+   "stateRefs": [
+    "urn:ujg:todopod:signin-page",
+    "urn:ujg:todopod:signin-provider",
+    "urn:ujg:todopod:signin-checking",
+    "urn:ujg:todopod:signin-setup-flow",
+    "urn:ujg:todopod:signin-prompt",
+    "urn:ujg:todopod:signin-failed"
+   ],
+   "transitionRefs": [
+    "urn:ujg:todopod:signin-t1",
+    "urn:ujg:todopod:signin-t2",
+    "urn:ujg:todopod:signin-t3",
+    "urn:ujg:todopod:signin-t4",
+    "urn:ujg:todopod:signin-t5",
+    "urn:ujg:todopod:signin-t6",
+    "urn:ujg:todopod:signin-t7",
+    "urn:ujg:todopod:signin-t8",
+    "urn:ujg:todopod:signin-t9",
+    "urn:ujg:todopod:signin-t10",
+    "urn:ujg:todopod:signin-t11",
+    "urn:ujg:todopod:signin-t12",
+    "urn:ujg:todopod:signin-t13",
+    "urn:ujg:todopod:signin-t14"
+   ],
+   "exitRefs": [
+    "urn:ujg:todopod:signin-done-exit",
+    "urn:ujg:todopod:signin-closed-exit"
+   ]
+  },
+  {
+   "@id": "urn:ujg:todopod:provider-arrive-entry",
+   "@type": "JourneyEntry",
+   "label": "Arrive from TodoPod",
+   "stateRef": "urn:ujg:todopod:provider-login"
+  },
+  {
+   "@id": "urn:ujg:todopod:provider-login",
+   "@type": "State",
+   "label": "The provider's own login page"
+  },
+  {
+   "@id": "urn:ujg:todopod:provider-consent",
+   "@type": "State",
+   "label": "The provider asks whether TodoPod may use the WebID (openid, profile, offline_access, webid)"
+  },
+  {
+   "@id": "urn:ujg:todopod:provider-ok-exit",
+   "@type": "JourneyExit",
+   "label": "Allowed: back to TodoPod"
+  },
+  {
+   "@id": "urn:ujg:todopod:provider-no-exit",
+   "@type": "JourneyExit",
+   "label": "Not allowed or window closed"
+  },
+  {
+   "@id": "urn:ujg:todopod:provider-t1",
+   "@type": "Transition",
+   "label": "Log in",
+   "from": "urn:ujg:todopod:provider-login",
+   "to": "urn:ujg:todopod:provider-consent",
+   "tags": [
+    "primary"
+   ]
+  },
+  {
+   "@id": "urn:ujg:todopod:provider-t2",
+   "@type": "Transition",
+   "label": "Allow",
+   "from": "urn:ujg:todopod:provider-consent",
+   "to": "urn:ujg:todopod:provider-ok-exit",
+   "tags": [
+    "primary",
+    "outcome"
+   ]
+  },
+  {
+   "@id": "urn:ujg:todopod:provider-t3",
+   "@type": "Transition",
+   "label": "Close the window",
+   "from": "urn:ujg:todopod:provider-login",
+   "to": "urn:ujg:todopod:provider-no-exit",
+   "tags": [
+    "cancel"
+   ]
+  },
+  {
+   "@id": "urn:ujg:todopod:provider-t4",
+   "@type": "Transition",
+   "label": "Refuse",
+   "from": "urn:ujg:todopod:provider-consent",
+   "to": "urn:ujg:todopod:provider-no-exit",
+   "tags": [
+    "cancel"
+   ]
+  },
+  {
+   "@id": "urn:ujg:todopod:provider-journey",
+   "@type": "Journey",
+   "label": "Login at the pod provider (browser)",
+   "defaultEntryRef": "urn:ujg:todopod:provider-arrive-entry",
+   "entryRefs": [
+    "urn:ujg:todopod:provider-arrive-entry"
+   ],
+   "stateRefs": [
+    "urn:ujg:todopod:provider-login",
+    "urn:ujg:todopod:provider-consent"
+   ],
+   "transitionRefs": [
+    "urn:ujg:todopod:provider-t1",
+    "urn:ujg:todopod:provider-t2",
+    "urn:ujg:todopod:provider-t3",
+    "urn:ujg:todopod:provider-t4"
+   ],
+   "exitRefs": [
+    "urn:ujg:todopod:provider-ok-exit",
+    "urn:ujg:todopod:provider-no-exit"
+   ]
+  },
+  {
+   "@id": "urn:ujg:todopod:setup-wizard-entry",
+   "@type": "JourneyEntry",
+   "label": "First login",
+   "stateRef": "urn:ujg:todopod:setup-new"
+  },
+  {
+   "@id": "urn:ujg:todopod:setup-new",
+   "@type": "State",
+   "label": "“Welcome to the Solid Personal Online Datastore Setup Wizard”: choose a “SECURITY KEY” and type it again. Without it the data can't be read; there is no way to reset it"
+  },
+  {
+   "@id": "urn:ujg:todopod:setup-resources",
+   "@type": "State",
+   "label": "“RESOURCES”: list of the folders and files to be created"
+  },
+  {
+   "@id": "urn:ujg:todopod:setup-creating",
+   "@type": "State",
+   "label": "Creating todopod/ with data, encryption, sharing, shared, logs, notifications and profile. Permissions are written with WAC (.acl files) only: each folder gets its own rules"
+  },
+  {
+   "@id": "urn:ujg:todopod:setup-done-exit",
+   "@type": "JourneyExit",
+   "label": "Pod ready, security key cached"
+  },
+  {
+   "@id": "urn:ujg:todopod:setup-back-exit",
+   "@type": "JourneyExit",
+   "label": "Back to the login page"
+  },
+  {
+   "@id": "urn:ujg:todopod:setup-t1",
+   "@type": "Transition",
+   "label": "“RESOURCES”",
+   "from": "urn:ujg:todopod:setup-new",
+   "to": "urn:ujg:todopod:setup-resources"
+  },
+  {
+   "@id": "urn:ujg:todopod:setup-t2",
+   "@type": "Transition",
+   "label": "Close the list",
+   "from": "urn:ujg:todopod:setup-resources",
+   "to": "urn:ujg:todopod:setup-new",
+   "tags": [
+    "back"
+   ]
+  },
+  {
+   "@id": "urn:ujg:todopod:setup-t3",
+   "@type": "Transition",
+   "label": "“SUBMIT”",
+   "from": "urn:ujg:todopod:setup-new",
+   "to": "urn:ujg:todopod:setup-creating",
+   "tags": [
+    "primary",
+    "pod-write"
+   ]
+  },
+  {
+   "@id": "urn:ujg:todopod:setup-t4",
+   "@type": "Transition",
+   "label": "Keys differ: “Security keys do not match”",
+   "from": "urn:ujg:todopod:setup-new",
+   "to": "urn:ujg:todopod:setup-new",
+   "tags": [
+    "error"
+   ]
+  },
+  {
+   "@id": "urn:ujg:todopod:setup-t5",
+   "@type": "Transition",
+   "label": "Created",
+   "from": "urn:ujg:todopod:setup-creating",
+   "to": "urn:ujg:todopod:setup-done-exit",
+   "tags": [
+    "primary",
+    "outcome"
+   ]
+  },
+  {
+   "@id": "urn:ujg:todopod:setup-t6",
+   "@type": "Transition",
+   "label": "“Setup failed: …”, as on a server without WAC (not tested there)",
+   "from": "urn:ujg:todopod:setup-creating",
+   "to": "urn:ujg:todopod:setup-new",
+   "tags": [
+    "error"
+   ]
+  },
+  {
+   "@id": "urn:ujg:todopod:setup-t7",
+   "@type": "Transition",
+   "label": "Back arrow or “LOGOUT”",
+   "from": "urn:ujg:todopod:setup-new",
+   "to": "urn:ujg:todopod:setup-back-exit",
+   "tags": [
+    "cancel"
+   ]
+  },
+  {
+   "@id": "urn:ujg:todopod:setup-journey",
+   "@type": "Journey",
+   "label": "Set up the pod for TodoPod",
+   "defaultEntryRef": "urn:ujg:todopod:setup-wizard-entry",
+   "entryRefs": [
+    "urn:ujg:todopod:setup-wizard-entry"
+   ],
+   "stateRefs": [
+    "urn:ujg:todopod:setup-new",
+    "urn:ujg:todopod:setup-resources",
+    "urn:ujg:todopod:setup-creating"
+   ],
+   "transitionRefs": [
+    "urn:ujg:todopod:setup-t1",
+    "urn:ujg:todopod:setup-t2",
+    "urn:ujg:todopod:setup-t3",
+    "urn:ujg:todopod:setup-t4",
+    "urn:ujg:todopod:setup-t5",
+    "urn:ujg:todopod:setup-t6",
+    "urn:ujg:todopod:setup-t7"
+   ],
+   "exitRefs": [
+    "urn:ujg:todopod:setup-done-exit",
+    "urn:ujg:todopod:setup-back-exit"
+   ]
+  },
+  {
+   "@id": "urn:ujg:todopod:keyprompt-ask-entry",
+   "@type": "JourneyEntry",
+   "label": "Logged in, but the key isn't cached",
+   "stateRef": "urn:ujg:todopod:keyprompt-page"
+  },
+  {
+   "@id": "urn:ujg:todopod:keyprompt-page",
+   "@type": "State",
+   "label": "Page “Security Key”: WebID, one field, “Submit”, “Cancel”"
+  },
+  {
+   "@id": "urn:ujg:todopod:keyprompt-wrong",
+   "@type": "State",
+   "label": "“Incorrect Security Key” at the field"
+  },
+  {
+   "@id": "urn:ujg:todopod:keyprompt-ok-exit",
+   "@type": "JourneyExit",
+   "label": "Key cached"
+  },
+  {
+   "@id": "urn:ujg:todopod:keyprompt-none-exit",
+   "@type": "JourneyExit",
+   "label": "Continue without the key"
+  },
+  {
+   "@id": "urn:ujg:todopod:keyprompt-t1",
+   "@type": "Transition",
+   "label": "“Submit” with the right key",
+   "from": "urn:ujg:todopod:keyprompt-page",
+   "to": "urn:ujg:todopod:keyprompt-ok-exit",
+   "tags": [
+    "primary",
+    "outcome"
+   ]
+  },
+  {
+   "@id": "urn:ujg:todopod:keyprompt-t2",
+   "@type": "Transition",
+   "label": "“Submit” with a wrong key",
+   "from": "urn:ujg:todopod:keyprompt-page",
+   "to": "urn:ujg:todopod:keyprompt-wrong",
+   "tags": [
+    "error"
+   ]
+  },
+  {
+   "@id": "urn:ujg:todopod:keyprompt-t3",
+   "@type": "Transition",
+   "label": "Type it again",
+   "from": "urn:ujg:todopod:keyprompt-wrong",
+   "to": "urn:ujg:todopod:keyprompt-page"
+  },
+  {
+   "@id": "urn:ujg:todopod:keyprompt-t4",
+   "@type": "Transition",
+   "label": "“Cancel”",
+   "from": "urn:ujg:todopod:keyprompt-page",
+   "to": "urn:ujg:todopod:keyprompt-none-exit",
+   "tags": [
+    "cancel"
+   ]
+  },
+  {
+   "@id": "urn:ujg:todopod:keyprompt-journey",
+   "@type": "Journey",
+   "label": "Enter the security key",
+   "defaultEntryRef": "urn:ujg:todopod:keyprompt-ask-entry",
+   "entryRefs": [
+    "urn:ujg:todopod:keyprompt-ask-entry"
+   ],
+   "stateRefs": [
+    "urn:ujg:todopod:keyprompt-page",
+    "urn:ujg:todopod:keyprompt-wrong"
+   ],
+   "transitionRefs": [
+    "urn:ujg:todopod:keyprompt-t1",
+    "urn:ujg:todopod:keyprompt-t2",
+    "urn:ujg:todopod:keyprompt-t3",
+    "urn:ujg:todopod:keyprompt-t4"
+   ],
+   "exitRefs": [
+    "urn:ujg:todopod:keyprompt-ok-exit",
+    "urn:ujg:todopod:keyprompt-none-exit"
+   ]
+  },
+  {
+   "@id": "urn:ujg:todopod:tasks-open-entry",
+   "@type": "JourneyEntry",
+   "label": "“Tasks”",
+   "stateRef": "urn:ujg:todopod:tasks-list"
+  },
+  {
+   "@id": "urn:ujg:todopod:tasks-start-entry",
+   "@type": "JourneyEntry",
+   "label": "Start without any tasks",
+   "stateRef": "urn:ujg:todopod:tasks-empty"
+  },
+  {
+   "@id": "urn:ujg:todopod:tasks-empty",
+   "@type": "State",
+   "label": "“No tasks yet”, “Add your first task”"
+  },
+  {
+   "@id": "urn:ujg:todopod:tasks-local",
+   "@type": "State",
+   "label": "Tasks without a login: kept unencrypted in this browser; message “Task added”"
+  },
+  {
+   "@id": "urn:ujg:todopod:tasks-merged",
+   "@type": "State",
+   "label": "After the first login: the tasks of this browser are in the pod"
+  },
+  {
+   "@id": "urn:ujg:todopod:tasks-list",
+   "@type": "State",
+   "label": "Tasks in groups “A — Now” to “F — Parked”, with projects (+), contexts (@) and due date; arrows, bin and circle on each"
+  },
+  {
+   "@id": "urn:ujg:todopod:tasks-search",
+   "@type": "State",
+   "label": "List while typing in “Search or add task...”: title, +project or @context"
+  },
+  {
+   "@id": "urn:ujg:todopod:tasks-sort",
+   "@type": "State",
+   "label": "Order: “Priority”, “Due Date”, “Duration”, “Project”, “Context”, “Creation Date” or “Date Added”; a second button orders within the groups"
+  },
+  {
+   "@id": "urn:ujg:todopod:tasks-filter",
+   "@type": "State",
+   "label": "“Filter Tasks”: priority, project, context, “Clear all”"
+  },
+  {
+   "@id": "urn:ujg:todopod:tasks-filtered",
+   "@type": "State",
+   "label": "Filtered list with the active filter as a chip"
+  },
+  {
+   "@id": "urn:ujg:todopod:tasks-edit-flow",
+   "@type": "CompositeState",
+   "label": "Write or edit a task",
+   "subjourneyRefs": [
+    "urn:ujg:todopod:edit-journey"
+   ]
+  },
+  {
+   "@id": "urn:ujg:todopod:tasks-defer",
+   "@type": "State",
+   "label": "“Due Date” calendar: “Set”, “No Due Date”, “Cancel”"
+  },
+  {
+   "@id": "urn:ujg:todopod:tasks-moved",
+   "@type": "State",
+   "label": "“\"…\" moved to B.” with “Undo”"
+  },
+  {
+   "@id": "urn:ujg:todopod:tasks-completed",
+   "@type": "State",
+   "label": "“\"…\" marked done.” with “Restore”"
+  },
+  {
+   "@id": "urn:ujg:todopod:tasks-delete",
+   "@type": "State",
+   "label": "“Delete permanently?”: remove the task without recording it in Done"
+  },
+  {
+   "@id": "urn:ujg:todopod:tasks-unread",
+   "@type": "State",
+   "label": "The pod's tasks could not be read, but the page says “No tasks yet” without a message"
+  },
+  {
+   "@id": "urn:ujg:todopod:tasks-away-exit",
+   "@type": "JourneyExit",
+   "label": "Another page of the app"
+  },
+  {
+   "@id": "urn:ujg:todopod:tasks-t1",
+   "@type": "Transition",
+   "label": "“Add your first task” or type a title and press Enter",
+   "from": "urn:ujg:todopod:tasks-empty",
+   "to": "urn:ujg:todopod:tasks-edit-flow",
+   "tags": [
+    "primary"
+   ]
+  },
+  {
+   "@id": "urn:ujg:todopod:tasks-t2",
+   "@type": "Transition",
+   "label": "Added without a login",
+   "from": "urn:ujg:todopod:tasks-edit-flow",
+   "to": "urn:ujg:todopod:tasks-local"
+  },
+  {
+   "@id": "urn:ujg:todopod:tasks-t3",
+   "@type": "Transition",
+   "label": "Log in",
+   "from": "urn:ujg:todopod:tasks-local",
+   "to": "urn:ujg:todopod:tasks-merged",
+   "tags": [
+    "primary",
+    "outcome",
+    "pod-write"
+   ]
+  },
+  {
+   "@id": "urn:ujg:todopod:tasks-t4",
+   "@type": "Transition",
+   "label": "Another menu item",
+   "from": "urn:ujg:todopod:tasks-local",
+   "to": "urn:ujg:todopod:tasks-away-exit"
+  },
+  {
+   "@id": "urn:ujg:todopod:tasks-t5",
+   "@type": "Transition",
+   "label": "Go on",
+   "from": "urn:ujg:todopod:tasks-merged",
+   "to": "urn:ujg:todopod:tasks-list"
+  },
+  {
+   "@id": "urn:ujg:todopod:tasks-t6",
+   "@type": "Transition",
+   "label": "Another menu item",
+   "from": "urn:ujg:todopod:tasks-empty",
+   "to": "urn:ujg:todopod:tasks-away-exit"
+  },
+  {
+   "@id": "urn:ujg:todopod:tasks-t7",
+   "@type": "Transition",
+   "label": "Type in the field",
+   "from": "urn:ujg:todopod:tasks-list",
+   "to": "urn:ujg:todopod:tasks-search"
+  },
+  {
+   "@id": "urn:ujg:todopod:tasks-t8",
+   "@type": "Transition",
+   "label": "× in the field",
+   "from": "urn:ujg:todopod:tasks-search",
+   "to": "urn:ujg:todopod:tasks-list",
+   "tags": [
+    "back"
+   ]
+  },
+  {
+   "@id": "urn:ujg:todopod:tasks-t9",
+   "@type": "Transition",
+   "label": "Enter or +: new task with this text as its title",
+   "from": "urn:ujg:todopod:tasks-search",
+   "to": "urn:ujg:todopod:tasks-edit-flow",
+   "tags": [
+    "primary"
+   ]
+  },
+  {
+   "@id": "urn:ujg:todopod:tasks-t10",
+   "@type": "Transition",
+   "label": "Tap a task, or + for a new one",
+   "from": "urn:ujg:todopod:tasks-list",
+   "to": "urn:ujg:todopod:tasks-edit-flow",
+   "tags": [
+    "primary"
+   ]
+  },
+  {
+   "@id": "urn:ujg:todopod:tasks-t11",
+   "@type": "Transition",
+   "label": "Saved or closed",
+   "from": "urn:ujg:todopod:tasks-edit-flow",
+   "to": "urn:ujg:todopod:tasks-list",
+   "tags": [
+    "outcome"
+   ]
+  },
+  {
+   "@id": "urn:ujg:todopod:tasks-t12",
+   "@type": "Transition",
+   "label": "Sort button",
+   "from": "urn:ujg:todopod:tasks-list",
+   "to": "urn:ujg:todopod:tasks-sort"
+  },
+  {
+   "@id": "urn:ujg:todopod:tasks-t13",
+   "@type": "Transition",
+   "label": "Pick an order",
+   "from": "urn:ujg:todopod:tasks-sort",
+   "to": "urn:ujg:todopod:tasks-list"
+  },
+  {
+   "@id": "urn:ujg:todopod:tasks-t14",
+   "@type": "Transition",
+   "label": "Filter button",
+   "from": "urn:ujg:todopod:tasks-list",
+   "to": "urn:ujg:todopod:tasks-filter"
+  },
+  {
+   "@id": "urn:ujg:todopod:tasks-t15",
+   "@type": "Transition",
+   "label": "Pick a value and tap outside",
+   "from": "urn:ujg:todopod:tasks-filter",
+   "to": "urn:ujg:todopod:tasks-filtered"
+  },
+  {
+   "@id": "urn:ujg:todopod:tasks-t16",
+   "@type": "Transition",
+   "label": "“Clear all” or tap outside",
+   "from": "urn:ujg:todopod:tasks-filter",
+   "to": "urn:ujg:todopod:tasks-list",
+   "tags": [
+    "back"
+   ]
+  },
+  {
+   "@id": "urn:ujg:todopod:tasks-t17",
+   "@type": "Transition",
+   "label": "× on the chip",
+   "from": "urn:ujg:todopod:tasks-filtered",
+   "to": "urn:ujg:todopod:tasks-list",
+   "tags": [
+    "back"
+   ]
+  },
+  {
+   "@id": "urn:ujg:todopod:tasks-t18",
+   "@type": "Transition",
+   "label": "Arrow to or from “Today”: moved at once, due today",
+   "from": "urn:ujg:todopod:tasks-list",
+   "to": "urn:ujg:todopod:tasks-moved",
+   "tags": [
+    "pod-write"
+   ]
+  },
+  {
+   "@id": "urn:ujg:todopod:tasks-t19",
+   "@type": "Transition",
+   "label": "Arrow to a later group: asks for a new due date",
+   "from": "urn:ujg:todopod:tasks-list",
+   "to": "urn:ujg:todopod:tasks-defer"
+  },
+  {
+   "@id": "urn:ujg:todopod:tasks-t20",
+   "@type": "Transition",
+   "label": "“Set” or “No Due Date”",
+   "from": "urn:ujg:todopod:tasks-defer",
+   "to": "urn:ujg:todopod:tasks-moved",
+   "tags": [
+    "pod-write"
+   ]
+  },
+  {
+   "@id": "urn:ujg:todopod:tasks-t21",
+   "@type": "Transition",
+   "label": "“Cancel”",
+   "from": "urn:ujg:todopod:tasks-defer",
+   "to": "urn:ujg:todopod:tasks-list",
+   "tags": [
+    "cancel"
+   ]
+  },
+  {
+   "@id": "urn:ujg:todopod:tasks-t22",
+   "@type": "Transition",
+   "label": "“Undo”, or the message disappears",
+   "from": "urn:ujg:todopod:tasks-moved",
+   "to": "urn:ujg:todopod:tasks-list",
+   "tags": [
+    "back"
+   ]
+  },
+  {
+   "@id": "urn:ujg:todopod:tasks-t23",
+   "@type": "Transition",
+   "label": "Drag a task to another place or group",
+   "from": "urn:ujg:todopod:tasks-list",
+   "to": "urn:ujg:todopod:tasks-list",
+   "tags": [
+    "pod-write"
+   ]
+  },
+  {
+   "@id": "urn:ujg:todopod:tasks-t24",
+   "@type": "Transition",
+   "label": "Tap the circle",
+   "from": "urn:ujg:todopod:tasks-list",
+   "to": "urn:ujg:todopod:tasks-completed",
+   "tags": [
+    "outcome",
+    "pod-write"
+   ]
+  },
+  {
+   "@id": "urn:ujg:todopod:tasks-t25",
+   "@type": "Transition",
+   "label": "“Restore”, or the message disappears",
+   "from": "urn:ujg:todopod:tasks-completed",
+   "to": "urn:ujg:todopod:tasks-list",
+   "tags": [
+    "back"
+   ]
+  },
+  {
+   "@id": "urn:ujg:todopod:tasks-t26",
+   "@type": "Transition",
+   "label": "Bin, or swipe the task away",
+   "from": "urn:ujg:todopod:tasks-list",
+   "to": "urn:ujg:todopod:tasks-delete",
+   "tags": [
+    "delete"
+   ]
+  },
+  {
+   "@id": "urn:ujg:todopod:tasks-t27",
+   "@type": "Transition",
+   "label": "“Delete”",
+   "from": "urn:ujg:todopod:tasks-delete",
+   "to": "urn:ujg:todopod:tasks-list",
+   "tags": [
+    "delete",
+    "pod-write"
+   ]
+  },
+  {
+   "@id": "urn:ujg:todopod:tasks-t28",
+   "@type": "Transition",
+   "label": "“Cancel”",
+   "from": "urn:ujg:todopod:tasks-delete",
+   "to": "urn:ujg:todopod:tasks-list",
+   "tags": [
+    "cancel"
+   ]
+  },
+  {
+   "@id": "urn:ujg:todopod:tasks-t29",
+   "@type": "Transition",
+   "label": "Reading fails after the login",
+   "from": "urn:ujg:todopod:tasks-list",
+   "to": "urn:ujg:todopod:tasks-unread",
+   "tags": [
+    "error"
+   ]
+  },
+  {
+   "@id": "urn:ujg:todopod:tasks-t30",
+   "@type": "Transition",
+   "label": "Add a task: saving is refused, so nothing in the pod is overwritten",
+   "from": "urn:ujg:todopod:tasks-unread",
+   "to": "urn:ujg:todopod:tasks-edit-flow"
+  },
+  {
+   "@id": "urn:ujg:todopod:tasks-t31",
+   "@type": "Transition",
+   "label": "Refresh works again",
+   "from": "urn:ujg:todopod:tasks-unread",
+   "to": "urn:ujg:todopod:tasks-list"
+  },
+  {
+   "@id": "urn:ujg:todopod:tasks-t32",
+   "@type": "Transition",
+   "label": "Another menu item",
+   "from": "urn:ujg:todopod:tasks-list",
+   "to": "urn:ujg:todopod:tasks-away-exit"
+  },
+  {
+   "@id": "urn:ujg:todopod:tasks-journey",
+   "@type": "Journey",
+   "label": "Task list",
+   "defaultEntryRef": "urn:ujg:todopod:tasks-open-entry",
+   "entryRefs": [
+    "urn:ujg:todopod:tasks-open-entry",
+    "urn:ujg:todopod:tasks-start-entry"
+   ],
+   "stateRefs": [
+    "urn:ujg:todopod:tasks-empty",
+    "urn:ujg:todopod:tasks-local",
+    "urn:ujg:todopod:tasks-merged",
+    "urn:ujg:todopod:tasks-list",
+    "urn:ujg:todopod:tasks-search",
+    "urn:ujg:todopod:tasks-sort",
+    "urn:ujg:todopod:tasks-filter",
+    "urn:ujg:todopod:tasks-filtered",
+    "urn:ujg:todopod:tasks-edit-flow",
+    "urn:ujg:todopod:tasks-defer",
+    "urn:ujg:todopod:tasks-moved",
+    "urn:ujg:todopod:tasks-completed",
+    "urn:ujg:todopod:tasks-delete",
+    "urn:ujg:todopod:tasks-unread"
+   ],
+   "transitionRefs": [
+    "urn:ujg:todopod:tasks-t1",
+    "urn:ujg:todopod:tasks-t2",
+    "urn:ujg:todopod:tasks-t3",
+    "urn:ujg:todopod:tasks-t4",
+    "urn:ujg:todopod:tasks-t5",
+    "urn:ujg:todopod:tasks-t6",
+    "urn:ujg:todopod:tasks-t7",
+    "urn:ujg:todopod:tasks-t8",
+    "urn:ujg:todopod:tasks-t9",
+    "urn:ujg:todopod:tasks-t10",
+    "urn:ujg:todopod:tasks-t11",
+    "urn:ujg:todopod:tasks-t12",
+    "urn:ujg:todopod:tasks-t13",
+    "urn:ujg:todopod:tasks-t14",
+    "urn:ujg:todopod:tasks-t15",
+    "urn:ujg:todopod:tasks-t16",
+    "urn:ujg:todopod:tasks-t17",
+    "urn:ujg:todopod:tasks-t18",
+    "urn:ujg:todopod:tasks-t19",
+    "urn:ujg:todopod:tasks-t20",
+    "urn:ujg:todopod:tasks-t21",
+    "urn:ujg:todopod:tasks-t22",
+    "urn:ujg:todopod:tasks-t23",
+    "urn:ujg:todopod:tasks-t24",
+    "urn:ujg:todopod:tasks-t25",
+    "urn:ujg:todopod:tasks-t26",
+    "urn:ujg:todopod:tasks-t27",
+    "urn:ujg:todopod:tasks-t28",
+    "urn:ujg:todopod:tasks-t29",
+    "urn:ujg:todopod:tasks-t30",
+    "urn:ujg:todopod:tasks-t31",
+    "urn:ujg:todopod:tasks-t32"
+   ],
+   "exitRefs": [
+    "urn:ujg:todopod:tasks-away-exit"
+   ]
+  },
+  {
+   "@id": "urn:ujg:todopod:edit-add-entry",
+   "@type": "JourneyEntry",
+   "label": "New task",
+   "stateRef": "urn:ujg:todopod:edit-new"
+  },
+  {
+   "@id": "urn:ujg:todopod:edit-tap-entry",
+   "@type": "JourneyEntry",
+   "label": "Tap a task",
+   "stateRef": "urn:ujg:todopod:edit-task"
+  },
+  {
+   "@id": "urn:ujg:todopod:edit-new",
+   "@type": "State",
+   "label": "“New Task”: title, notes (Markdown with preview and checklists), priority, due date, duration, projects, contexts, “Mark as done”"
+  },
+  {
+   "@id": "urn:ujg:todopod:edit-task",
+   "@type": "State",
+   "label": "“Edit Task” with the same fields, date of creation and a print button"
+  },
+  {
+   "@id": "urn:ujg:todopod:edit-unsaved",
+   "@type": "State",
+   "label": "“Unsaved changes”: “Keep editing”, “Discard”, “Save”"
+  },
+  {
+   "@id": "urn:ujg:todopod:edit-notsaved",
+   "@type": "State",
+   "label": "“Save failed”: “Failed saving the task. …”"
+  },
+  {
+   "@id": "urn:ujg:todopod:edit-refused",
+   "@type": "State",
+   "label": "“Save failed”: “The tasks have not been read from your Pod yet. Refresh from the Pod, then try again.”"
+  },
+  {
+   "@id": "urn:ujg:todopod:edit-saved-exit",
+   "@type": "JourneyExit",
+   "label": "Saved"
+  },
+  {
+   "@id": "urn:ujg:todopod:edit-closed-exit",
+   "@type": "JourneyExit",
+   "label": "Closed without saving"
+  },
+  {
+   "@id": "urn:ujg:todopod:edit-t1",
+   "@type": "Transition",
+   "label": "“Add Task”: the whole list is encrypted and written to todopod/data/todo.ttl. A task saved from another window since the last refresh is lost (tested)",
+   "from": "urn:ujg:todopod:edit-new",
+   "to": "urn:ujg:todopod:edit-saved-exit",
+   "tags": [
+    "primary",
+    "outcome",
+    "pod-write"
+   ]
+  },
+  {
+   "@id": "urn:ujg:todopod:edit-t2",
+   "@type": "Transition",
+   "label": "“Cancel” with nothing typed",
+   "from": "urn:ujg:todopod:edit-new",
+   "to": "urn:ujg:todopod:edit-closed-exit",
+   "tags": [
+    "cancel"
+   ]
+  },
+  {
+   "@id": "urn:ujg:todopod:edit-t3",
+   "@type": "Transition",
+   "label": "“Cancel” or × with something typed",
+   "from": "urn:ujg:todopod:edit-new",
+   "to": "urn:ujg:todopod:edit-unsaved"
+  },
+  {
+   "@id": "urn:ujg:todopod:edit-t4",
+   "@type": "Transition",
+   "label": "“Save”",
+   "from": "urn:ujg:todopod:edit-task",
+   "to": "urn:ujg:todopod:edit-saved-exit",
+   "tags": [
+    "primary",
+    "outcome",
+    "pod-write"
+   ]
+  },
+  {
+   "@id": "urn:ujg:todopod:edit-t5",
+   "@type": "Transition",
+   "label": "Print button: the task as PDF",
+   "from": "urn:ujg:todopod:edit-task",
+   "to": "urn:ujg:todopod:edit-task"
+  },
+  {
+   "@id": "urn:ujg:todopod:edit-t6",
+   "@type": "Transition",
+   "label": "“Cancel” or × after a change",
+   "from": "urn:ujg:todopod:edit-task",
+   "to": "urn:ujg:todopod:edit-unsaved"
+  },
+  {
+   "@id": "urn:ujg:todopod:edit-t7",
+   "@type": "Transition",
+   "label": "“Cancel” without a change",
+   "from": "urn:ujg:todopod:edit-task",
+   "to": "urn:ujg:todopod:edit-closed-exit",
+   "tags": [
+    "cancel"
+   ]
+  },
+  {
+   "@id": "urn:ujg:todopod:edit-t8",
+   "@type": "Transition",
+   "label": "“Keep editing”",
+   "from": "urn:ujg:todopod:edit-unsaved",
+   "to": "urn:ujg:todopod:edit-task",
+   "tags": [
+    "back"
+   ]
+  },
+  {
+   "@id": "urn:ujg:todopod:edit-t9",
+   "@type": "Transition",
+   "label": "“Discard”",
+   "from": "urn:ujg:todopod:edit-unsaved",
+   "to": "urn:ujg:todopod:edit-closed-exit",
+   "tags": [
+    "cancel"
+   ]
+  },
+  {
+   "@id": "urn:ujg:todopod:edit-t10",
+   "@type": "Transition",
+   "label": "“Save”",
+   "from": "urn:ujg:todopod:edit-unsaved",
+   "to": "urn:ujg:todopod:edit-saved-exit",
+   "tags": [
+    "pod-write"
+   ]
+  },
+  {
+   "@id": "urn:ujg:todopod:edit-t11",
+   "@type": "Transition",
+   "label": "Pod refuses the file",
+   "from": "urn:ujg:todopod:edit-new",
+   "to": "urn:ujg:todopod:edit-notsaved",
+   "tags": [
+    "error"
+   ]
+  },
+  {
+   "@id": "urn:ujg:todopod:edit-t12",
+   "@type": "Transition",
+   "label": "Pod refuses the file",
+   "from": "urn:ujg:todopod:edit-task",
+   "to": "urn:ujg:todopod:edit-notsaved",
+   "tags": [
+    "error"
+   ]
+  },
+  {
+   "@id": "urn:ujg:todopod:edit-t13",
+   "@type": "Transition",
+   "label": "The list was never read",
+   "from": "urn:ujg:todopod:edit-new",
+   "to": "urn:ujg:todopod:edit-refused",
+   "tags": [
+    "error"
+   ]
+  },
+  {
+   "@id": "urn:ujg:todopod:edit-t14",
+   "@type": "Transition",
+   "label": "“OK”: the form is still there",
+   "from": "urn:ujg:todopod:edit-notsaved",
+   "to": "urn:ujg:todopod:edit-new",
+   "tags": [
+    "back"
+   ]
+  },
+  {
+   "@id": "urn:ujg:todopod:edit-t15",
+   "@type": "Transition",
+   "label": "“OK”: the form is still there",
+   "from": "urn:ujg:todopod:edit-refused",
+   "to": "urn:ujg:todopod:edit-new",
+   "tags": [
+    "back"
+   ]
+  },
+  {
+   "@id": "urn:ujg:todopod:edit-journey",
+   "@type": "Journey",
+   "label": "Write or edit a task",
+   "defaultEntryRef": "urn:ujg:todopod:edit-add-entry",
+   "entryRefs": [
+    "urn:ujg:todopod:edit-add-entry",
+    "urn:ujg:todopod:edit-tap-entry"
+   ],
+   "stateRefs": [
+    "urn:ujg:todopod:edit-new",
+    "urn:ujg:todopod:edit-task",
+    "urn:ujg:todopod:edit-unsaved",
+    "urn:ujg:todopod:edit-notsaved",
+    "urn:ujg:todopod:edit-refused"
+   ],
+   "transitionRefs": [
+    "urn:ujg:todopod:edit-t1",
+    "urn:ujg:todopod:edit-t2",
+    "urn:ujg:todopod:edit-t3",
+    "urn:ujg:todopod:edit-t4",
+    "urn:ujg:todopod:edit-t5",
+    "urn:ujg:todopod:edit-t6",
+    "urn:ujg:todopod:edit-t7",
+    "urn:ujg:todopod:edit-t8",
+    "urn:ujg:todopod:edit-t9",
+    "urn:ujg:todopod:edit-t10",
+    "urn:ujg:todopod:edit-t11",
+    "urn:ujg:todopod:edit-t12",
+    "urn:ujg:todopod:edit-t13",
+    "urn:ujg:todopod:edit-t14",
+    "urn:ujg:todopod:edit-t15"
+   ],
+   "exitRefs": [
+    "urn:ujg:todopod:edit-saved-exit",
+    "urn:ujg:todopod:edit-closed-exit"
+   ]
+  },
+  {
+   "@id": "urn:ujg:todopod:kanban-open-entry",
+   "@type": "JourneyEntry",
+   "label": "“Kanban”",
+   "stateRef": "urn:ujg:todopod:kanban-priority"
+  },
+  {
+   "@id": "urn:ujg:todopod:kanban-priority",
+   "@type": "State",
+   "label": "Columns by priority, “Group by” and “Sort by” “Oldest first” or “Oldest last”"
+  },
+  {
+   "@id": "urn:ujg:todopod:kanban-context",
+   "@type": "State",
+   "label": "Columns by context"
+  },
+  {
+   "@id": "urn:ujg:todopod:kanban-delete",
+   "@type": "State",
+   "label": "“Delete task?”"
+  },
+  {
+   "@id": "urn:ujg:todopod:kanban-edit-flow",
+   "@type": "CompositeState",
+   "label": "Write or edit a task",
+   "subjourneyRefs": [
+    "urn:ujg:todopod:edit-journey"
+   ]
+  },
+  {
+   "@id": "urn:ujg:todopod:kanban-away-exit",
+   "@type": "JourneyExit",
+   "label": "Another page of the app"
+  },
+  {
+   "@id": "urn:ujg:todopod:kanban-t1",
+   "@type": "Transition",
+   "label": "“Context”",
+   "from": "urn:ujg:todopod:kanban-priority",
+   "to": "urn:ujg:todopod:kanban-context"
+  },
+  {
+   "@id": "urn:ujg:todopod:kanban-t2",
+   "@type": "Transition",
+   "label": "“Priority”",
+   "from": "urn:ujg:todopod:kanban-context",
+   "to": "urn:ujg:todopod:kanban-priority",
+   "tags": [
+    "back"
+   ]
+  },
+  {
+   "@id": "urn:ujg:todopod:kanban-t3",
+   "@type": "Transition",
+   "label": "Drag a card to another column",
+   "from": "urn:ujg:todopod:kanban-priority",
+   "to": "urn:ujg:todopod:kanban-priority",
+   "tags": [
+    "primary",
+    "pod-write"
+   ]
+  },
+  {
+   "@id": "urn:ujg:todopod:kanban-t4",
+   "@type": "Transition",
+   "label": "Tick on a card: done",
+   "from": "urn:ujg:todopod:kanban-priority",
+   "to": "urn:ujg:todopod:kanban-priority",
+   "tags": [
+    "outcome",
+    "pod-write"
+   ]
+  },
+  {
+   "@id": "urn:ujg:todopod:kanban-t5",
+   "@type": "Transition",
+   "label": "Tap a card, or “Add Task”",
+   "from": "urn:ujg:todopod:kanban-priority",
+   "to": "urn:ujg:todopod:kanban-edit-flow"
+  },
+  {
+   "@id": "urn:ujg:todopod:kanban-t6",
+   "@type": "Transition",
+   "label": "Saved or closed",
+   "from": "urn:ujg:todopod:kanban-edit-flow",
+   "to": "urn:ujg:todopod:kanban-priority",
+   "tags": [
+    "back"
+   ]
+  },
+  {
+   "@id": "urn:ujg:todopod:kanban-t7",
+   "@type": "Transition",
+   "label": "Bin on a card",
+   "from": "urn:ujg:todopod:kanban-priority",
+   "to": "urn:ujg:todopod:kanban-delete",
+   "tags": [
+    "delete"
+   ]
+  },
+  {
+   "@id": "urn:ujg:todopod:kanban-t8",
+   "@type": "Transition",
+   "label": "“Delete”",
+   "from": "urn:ujg:todopod:kanban-delete",
+   "to": "urn:ujg:todopod:kanban-priority",
+   "tags": [
+    "delete",
+    "pod-write"
+   ]
+  },
+  {
+   "@id": "urn:ujg:todopod:kanban-t9",
+   "@type": "Transition",
+   "label": "“Cancel”",
+   "from": "urn:ujg:todopod:kanban-delete",
+   "to": "urn:ujg:todopod:kanban-priority",
+   "tags": [
+    "cancel"
+   ]
+  },
+  {
+   "@id": "urn:ujg:todopod:kanban-t10",
+   "@type": "Transition",
+   "label": "Another menu item",
+   "from": "urn:ujg:todopod:kanban-priority",
+   "to": "urn:ujg:todopod:kanban-away-exit"
+  },
+  {
+   "@id": "urn:ujg:todopod:kanban-journey",
+   "@type": "Journey",
+   "label": "Kanban board",
+   "defaultEntryRef": "urn:ujg:todopod:kanban-open-entry",
+   "entryRefs": [
+    "urn:ujg:todopod:kanban-open-entry"
+   ],
+   "stateRefs": [
+    "urn:ujg:todopod:kanban-priority",
+    "urn:ujg:todopod:kanban-context",
+    "urn:ujg:todopod:kanban-delete",
+    "urn:ujg:todopod:kanban-edit-flow"
+   ],
+   "transitionRefs": [
+    "urn:ujg:todopod:kanban-t1",
+    "urn:ujg:todopod:kanban-t2",
+    "urn:ujg:todopod:kanban-t3",
+    "urn:ujg:todopod:kanban-t4",
+    "urn:ujg:todopod:kanban-t5",
+    "urn:ujg:todopod:kanban-t6",
+    "urn:ujg:todopod:kanban-t7",
+    "urn:ujg:todopod:kanban-t8",
+    "urn:ujg:todopod:kanban-t9",
+    "urn:ujg:todopod:kanban-t10"
+   ],
+   "exitRefs": [
+    "urn:ujg:todopod:kanban-away-exit"
+   ]
+  },
+  {
+   "@id": "urn:ujg:todopod:planner-planner-entry",
+   "@type": "JourneyEntry",
+   "label": "“Planner”",
+   "stateRef": "urn:ujg:todopod:planner-month"
+  },
+  {
+   "@id": "urn:ujg:todopod:planner-overdue-entry",
+   "@type": "JourneyEntry",
+   "label": "“Overdue”",
+   "stateRef": "urn:ujg:todopod:planner-list"
+  },
+  {
+   "@id": "urn:ujg:todopod:planner-month",
+   "@type": "State",
+   "label": "Month with a mark on days that have tasks; below it the tasks of the chosen day and “Unscheduled”"
+  },
+  {
+   "@id": "urn:ujg:todopod:planner-list",
+   "@type": "State",
+   "label": "“Overdue”: tasks past their due date, or “Nothing overdue — you are up to date”"
+  },
+  {
+   "@id": "urn:ujg:todopod:planner-edit-flow",
+   "@type": "CompositeState",
+   "label": "Edit a task",
+   "subjourneyRefs": [
+    "urn:ujg:todopod:edit-journey"
+   ]
+  },
+  {
+   "@id": "urn:ujg:todopod:planner-away-exit",
+   "@type": "JourneyExit",
+   "label": "Another page of the app"
+  },
+  {
+   "@id": "urn:ujg:todopod:planner-t1",
+   "@type": "Transition",
+   "label": "Tap a day, change the month or “Today”; an empty day says “No tasks due on this day.”",
+   "from": "urn:ujg:todopod:planner-month",
+   "to": "urn:ujg:todopod:planner-month"
+  },
+  {
+   "@id": "urn:ujg:todopod:planner-t2",
+   "@type": "Transition",
+   "label": "Tap a task",
+   "from": "urn:ujg:todopod:planner-month",
+   "to": "urn:ujg:todopod:planner-edit-flow",
+   "tags": [
+    "primary"
+   ]
+  },
+  {
+   "@id": "urn:ujg:todopod:planner-t3",
+   "@type": "Transition",
+   "label": "Tick: done",
+   "from": "urn:ujg:todopod:planner-month",
+   "to": "urn:ujg:todopod:planner-month",
+   "tags": [
+    "outcome",
+    "pod-write"
+   ]
+  },
+  {
+   "@id": "urn:ujg:todopod:planner-t4",
+   "@type": "Transition",
+   "label": "Saved or closed",
+   "from": "urn:ujg:todopod:planner-edit-flow",
+   "to": "urn:ujg:todopod:planner-month",
+   "tags": [
+    "back"
+   ]
+  },
+  {
+   "@id": "urn:ujg:todopod:planner-t5",
+   "@type": "Transition",
+   "label": "“Overdue”",
+   "from": "urn:ujg:todopod:planner-month",
+   "to": "urn:ujg:todopod:planner-list"
+  },
+  {
+   "@id": "urn:ujg:todopod:planner-t6",
+   "@type": "Transition",
+   "label": "“Planner”",
+   "from": "urn:ujg:todopod:planner-list",
+   "to": "urn:ujg:todopod:planner-month"
+  },
+  {
+   "@id": "urn:ujg:todopod:planner-t7",
+   "@type": "Transition",
+   "label": "Tap a task to give it a new date",
+   "from": "urn:ujg:todopod:planner-list",
+   "to": "urn:ujg:todopod:planner-edit-flow"
+  },
+  {
+   "@id": "urn:ujg:todopod:planner-t8",
+   "@type": "Transition",
+   "label": "Turn the order round",
+   "from": "urn:ujg:todopod:planner-list",
+   "to": "urn:ujg:todopod:planner-list"
+  },
+  {
+   "@id": "urn:ujg:todopod:planner-t9",
+   "@type": "Transition",
+   "label": "Another menu item",
+   "from": "urn:ujg:todopod:planner-list",
+   "to": "urn:ujg:todopod:planner-away-exit"
+  },
+  {
+   "@id": "urn:ujg:todopod:planner-t10",
+   "@type": "Transition",
+   "label": "Another menu item",
+   "from": "urn:ujg:todopod:planner-month",
+   "to": "urn:ujg:todopod:planner-away-exit"
+  },
+  {
+   "@id": "urn:ujg:todopod:planner-journey",
+   "@type": "Journey",
+   "label": "Tasks by date",
+   "defaultEntryRef": "urn:ujg:todopod:planner-planner-entry",
+   "entryRefs": [
+    "urn:ujg:todopod:planner-planner-entry",
+    "urn:ujg:todopod:planner-overdue-entry"
+   ],
+   "stateRefs": [
+    "urn:ujg:todopod:planner-month",
+    "urn:ujg:todopod:planner-list",
+    "urn:ujg:todopod:planner-edit-flow"
+   ],
+   "transitionRefs": [
+    "urn:ujg:todopod:planner-t1",
+    "urn:ujg:todopod:planner-t2",
+    "urn:ujg:todopod:planner-t3",
+    "urn:ujg:todopod:planner-t4",
+    "urn:ujg:todopod:planner-t5",
+    "urn:ujg:todopod:planner-t6",
+    "urn:ujg:todopod:planner-t7",
+    "urn:ujg:todopod:planner-t8",
+    "urn:ujg:todopod:planner-t9",
+    "urn:ujg:todopod:planner-t10"
+   ],
+   "exitRefs": [
+    "urn:ujg:todopod:planner-away-exit"
+   ]
+  },
+  {
+   "@id": "urn:ujg:todopod:done-open-entry",
+   "@type": "JourneyEntry",
+   "label": "“Done”",
+   "stateRef": "urn:ujg:todopod:done-list"
+  },
+  {
+   "@id": "urn:ujg:todopod:done-list",
+   "@type": "State",
+   "label": "Completed tasks with date, search field and “Clear all completed tasks”; empty: “No completed tasks yet”"
+  },
+  {
+   "@id": "urn:ujg:todopod:done-detail",
+   "@type": "State",
+   "label": "Details: done, created, due, priority, projects, contexts"
+  },
+  {
+   "@id": "urn:ujg:todopod:done-delete",
+   "@type": "State",
+   "label": "“Delete task?”: “This cannot be undone.”"
+  },
+  {
+   "@id": "urn:ujg:todopod:done-clear",
+   "@type": "State",
+   "label": "“Clear all completed tasks?”"
+  },
+  {
+   "@id": "urn:ujg:todopod:done-away-exit",
+   "@type": "JourneyExit",
+   "label": "Another page of the app"
+  },
+  {
+   "@id": "urn:ujg:todopod:done-t1",
+   "@type": "Transition",
+   "label": "Tap a task",
+   "from": "urn:ujg:todopod:done-list",
+   "to": "urn:ujg:todopod:done-detail"
+  },
+  {
+   "@id": "urn:ujg:todopod:done-t2",
+   "@type": "Transition",
+   "label": "×",
+   "from": "urn:ujg:todopod:done-detail",
+   "to": "urn:ujg:todopod:done-list",
+   "tags": [
+    "back"
+   ]
+  },
+  {
+   "@id": "urn:ujg:todopod:done-t3",
+   "@type": "Transition",
+   "label": "Search; no match: “No completed tasks match your search”",
+   "from": "urn:ujg:todopod:done-list",
+   "to": "urn:ujg:todopod:done-list"
+  },
+  {
+   "@id": "urn:ujg:todopod:done-t4",
+   "@type": "Transition",
+   "label": "Tap the tick: “\"…\" moved back to active.”",
+   "from": "urn:ujg:todopod:done-list",
+   "to": "urn:ujg:todopod:done-list",
+   "tags": [
+    "outcome",
+    "pod-write"
+   ]
+  },
+  {
+   "@id": "urn:ujg:todopod:done-t5",
+   "@type": "Transition",
+   "label": "Bin",
+   "from": "urn:ujg:todopod:done-list",
+   "to": "urn:ujg:todopod:done-delete",
+   "tags": [
+    "delete"
+   ]
+  },
+  {
+   "@id": "urn:ujg:todopod:done-t6",
+   "@type": "Transition",
+   "label": "“Delete”",
+   "from": "urn:ujg:todopod:done-delete",
+   "to": "urn:ujg:todopod:done-list",
+   "tags": [
+    "delete",
+    "pod-write"
+   ]
+  },
+  {
+   "@id": "urn:ujg:todopod:done-t7",
+   "@type": "Transition",
+   "label": "“Cancel”",
+   "from": "urn:ujg:todopod:done-delete",
+   "to": "urn:ujg:todopod:done-list",
+   "tags": [
+    "cancel"
+   ]
+  },
+  {
+   "@id": "urn:ujg:todopod:done-t8",
+   "@type": "Transition",
+   "label": "“Clear all completed tasks”",
+   "from": "urn:ujg:todopod:done-list",
+   "to": "urn:ujg:todopod:done-clear",
+   "tags": [
+    "delete"
+   ]
+  },
+  {
+   "@id": "urn:ujg:todopod:done-t9",
+   "@type": "Transition",
+   "label": "“Clear All”",
+   "from": "urn:ujg:todopod:done-clear",
+   "to": "urn:ujg:todopod:done-list",
+   "tags": [
+    "delete",
+    "pod-write"
+   ]
+  },
+  {
+   "@id": "urn:ujg:todopod:done-t10",
+   "@type": "Transition",
+   "label": "“Cancel”",
+   "from": "urn:ujg:todopod:done-clear",
+   "to": "urn:ujg:todopod:done-list",
+   "tags": [
+    "cancel"
+   ]
+  },
+  {
+   "@id": "urn:ujg:todopod:done-t11",
+   "@type": "Transition",
+   "label": "Another menu item",
+   "from": "urn:ujg:todopod:done-list",
+   "to": "urn:ujg:todopod:done-away-exit",
+   "tags": [
+    "primary"
+   ]
+  },
+  {
+   "@id": "urn:ujg:todopod:done-journey",
+   "@type": "Journey",
+   "label": "Completed tasks",
+   "defaultEntryRef": "urn:ujg:todopod:done-open-entry",
+   "entryRefs": [
+    "urn:ujg:todopod:done-open-entry"
+   ],
+   "stateRefs": [
+    "urn:ujg:todopod:done-list",
+    "urn:ujg:todopod:done-detail",
+    "urn:ujg:todopod:done-delete",
+    "urn:ujg:todopod:done-clear"
+   ],
+   "transitionRefs": [
+    "urn:ujg:todopod:done-t1",
+    "urn:ujg:todopod:done-t2",
+    "urn:ujg:todopod:done-t3",
+    "urn:ujg:todopod:done-t4",
+    "urn:ujg:todopod:done-t5",
+    "urn:ujg:todopod:done-t6",
+    "urn:ujg:todopod:done-t7",
+    "urn:ujg:todopod:done-t8",
+    "urn:ujg:todopod:done-t9",
+    "urn:ujg:todopod:done-t10",
+    "urn:ujg:todopod:done-t11"
+   ],
+   "exitRefs": [
+    "urn:ujg:todopod:done-away-exit"
+   ]
+  },
+  {
+   "@id": "urn:ujg:todopod:files-open-entry",
+   "@type": "JourneyEntry",
+   "label": "“Export/Import”",
+   "stateRef": "urn:ujg:todopod:files-page"
+  },
+  {
+   "@id": "urn:ujg:todopod:files-page",
+   "@type": "State",
+   "label": "Page with JSON backup, PDF view, export and import of todo.txt and done.txt"
+  },
+  {
+   "@id": "urn:ujg:todopod:files-noexport",
+   "@type": "State",
+   "label": "“Export to JSON file is not supported on web.”"
+  },
+  {
+   "@id": "urn:ujg:todopod:files-imported",
+   "@type": "State",
+   "label": "“Imported 6 tasks from \"todo.txt\".”"
+  },
+  {
+   "@id": "urn:ujg:todopod:files-importfailed",
+   "@type": "State",
+   "label": "“No tasks found in \"empty.txt\".”"
+  },
+  {
+   "@id": "urn:ujg:todopod:files-pdf",
+   "@type": "State",
+   "label": "“Filter — Active Tasks”: priority, due, project, context, “View 6 tasks as PDF”"
+  },
+  {
+   "@id": "urn:ujg:todopod:files-preview",
+   "@type": "State",
+   "label": "PDF preview with save and print; on the web it loads a program from unpkg.com, which was blocked in the test"
+  },
+  {
+   "@id": "urn:ujg:todopod:files-away-exit",
+   "@type": "JourneyExit",
+   "label": "Another page of the app"
+  },
+  {
+   "@id": "urn:ujg:todopod:files-t1",
+   "@type": "Transition",
+   "label": "“Export JSON” or “Export todo.txt” in the browser",
+   "from": "urn:ujg:todopod:files-page",
+   "to": "urn:ujg:todopod:files-noexport",
+   "tags": [
+    "error"
+   ]
+  },
+  {
+   "@id": "urn:ujg:todopod:files-t2",
+   "@type": "Transition",
+   "label": "Go on; the encrypted “Backup Pod” in the profile menu is offered instead",
+   "from": "urn:ujg:todopod:files-noexport",
+   "to": "urn:ujg:todopod:files-page",
+   "tags": [
+    "back"
+   ]
+  },
+  {
+   "@id": "urn:ujg:todopod:files-t3",
+   "@type": "Transition",
+   "label": "“Export …” in the desktop or phone app: file saved",
+   "from": "urn:ujg:todopod:files-page",
+   "to": "urn:ujg:todopod:files-away-exit",
+   "tags": [
+    "outcome"
+   ]
+  },
+  {
+   "@id": "urn:ujg:todopod:files-t4",
+   "@type": "Transition",
+   "label": "“Import JSON”, “Import todo.txt” or “Import done.txt”: tasks are added to the list",
+   "from": "urn:ujg:todopod:files-page",
+   "to": "urn:ujg:todopod:files-imported",
+   "tags": [
+    "primary",
+    "pod-write"
+   ]
+  },
+  {
+   "@id": "urn:ujg:todopod:files-t5",
+   "@type": "Transition",
+   "label": "File without tasks",
+   "from": "urn:ujg:todopod:files-page",
+   "to": "urn:ujg:todopod:files-importfailed",
+   "tags": [
+    "error"
+   ]
+  },
+  {
+   "@id": "urn:ujg:todopod:files-t6",
+   "@type": "Transition",
+   "label": "Choose another file",
+   "from": "urn:ujg:todopod:files-importfailed",
+   "to": "urn:ujg:todopod:files-imported"
+  },
+  {
+   "@id": "urn:ujg:todopod:files-t7",
+   "@type": "Transition",
+   "label": "Go to “Tasks”",
+   "from": "urn:ujg:todopod:files-imported",
+   "to": "urn:ujg:todopod:files-away-exit",
+   "tags": [
+    "outcome"
+   ]
+  },
+  {
+   "@id": "urn:ujg:todopod:files-t8",
+   "@type": "Transition",
+   "label": "“View Todo as PDF” or “View Done as PDF”",
+   "from": "urn:ujg:todopod:files-page",
+   "to": "urn:ujg:todopod:files-pdf"
+  },
+  {
+   "@id": "urn:ujg:todopod:files-t9",
+   "@type": "Transition",
+   "label": "“View … tasks as PDF”",
+   "from": "urn:ujg:todopod:files-pdf",
+   "to": "urn:ujg:todopod:files-preview",
+   "tags": [
+    "primary"
+   ]
+  },
+  {
+   "@id": "urn:ujg:todopod:files-t10",
+   "@type": "Transition",
+   "label": "Tap outside",
+   "from": "urn:ujg:todopod:files-pdf",
+   "to": "urn:ujg:todopod:files-page",
+   "tags": [
+    "cancel"
+   ]
+  },
+  {
+   "@id": "urn:ujg:todopod:files-t11",
+   "@type": "Transition",
+   "label": "Back arrow",
+   "from": "urn:ujg:todopod:files-preview",
+   "to": "urn:ujg:todopod:files-page",
+   "tags": [
+    "back"
+   ]
+  },
+  {
+   "@id": "urn:ujg:todopod:files-t12",
+   "@type": "Transition",
+   "label": "Another menu item",
+   "from": "urn:ujg:todopod:files-page",
+   "to": "urn:ujg:todopod:files-away-exit"
+  },
+  {
+   "@id": "urn:ujg:todopod:files-journey",
+   "@type": "Journey",
+   "label": "Export, import and PDF",
+   "defaultEntryRef": "urn:ujg:todopod:files-open-entry",
+   "entryRefs": [
+    "urn:ujg:todopod:files-open-entry"
+   ],
+   "stateRefs": [
+    "urn:ujg:todopod:files-page",
+    "urn:ujg:todopod:files-noexport",
+    "urn:ujg:todopod:files-imported",
+    "urn:ujg:todopod:files-importfailed",
+    "urn:ujg:todopod:files-pdf",
+    "urn:ujg:todopod:files-preview"
+   ],
+   "transitionRefs": [
+    "urn:ujg:todopod:files-t1",
+    "urn:ujg:todopod:files-t2",
+    "urn:ujg:todopod:files-t3",
+    "urn:ujg:todopod:files-t4",
+    "urn:ujg:todopod:files-t5",
+    "urn:ujg:todopod:files-t6",
+    "urn:ujg:todopod:files-t7",
+    "urn:ujg:todopod:files-t8",
+    "urn:ujg:todopod:files-t9",
+    "urn:ujg:todopod:files-t10",
+    "urn:ujg:todopod:files-t11",
+    "urn:ujg:todopod:files-t12"
+   ],
+   "exitRefs": [
+    "urn:ujg:todopod:files-away-exit"
+   ]
+  },
+  {
+   "@id": "urn:ujg:todopod:settings-open-entry",
+   "@type": "JourneyEntry",
+   "label": "“Settings”",
+   "stateRef": "urn:ujg:todopod:settings-page"
+  },
+  {
+   "@id": "urn:ujg:todopod:settings-page",
+   "@type": "State",
+   "label": "“Priority Guide” and “Sharing”: “Manage Todo.txt permissions”, “Manage Done.txt permissions”, “View shared resources”"
+  },
+  {
+   "@id": "urn:ujg:todopod:settings-share-flow",
+   "@type": "CompositeState",
+   "label": "Share the task list",
+   "subjourneyRefs": [
+    "urn:ujg:todopod:share-journey"
+   ]
+  },
+  {
+   "@id": "urn:ujg:todopod:settings-received",
+   "@type": "State",
+   "label": "“Shared With Me”: table with address, date, owner, rights and “View/Open”; “Return to Settings”"
+  },
+  {
+   "@id": "urn:ujg:todopod:settings-away-exit",
+   "@type": "JourneyExit",
+   "label": "Another page of the app"
+  },
+  {
+   "@id": "urn:ujg:todopod:settings-t1",
+   "@type": "Transition",
+   "label": "“Manage Todo.txt permissions” or “Manage Done.txt permissions”: a whole list, never a single task",
+   "from": "urn:ujg:todopod:settings-page",
+   "to": "urn:ujg:todopod:settings-share-flow",
+   "tags": [
+    "primary"
+   ]
+  },
+  {
+   "@id": "urn:ujg:todopod:settings-t2",
+   "@type": "Transition",
+   "label": "Back",
+   "from": "urn:ujg:todopod:settings-share-flow",
+   "to": "urn:ujg:todopod:settings-page",
+   "tags": [
+    "back"
+   ]
+  },
+  {
+   "@id": "urn:ujg:todopod:settings-t3",
+   "@type": "Transition",
+   "label": "“View shared resources”",
+   "from": "urn:ujg:todopod:settings-page",
+   "to": "urn:ujg:todopod:settings-received"
+  },
+  {
+   "@id": "urn:ujg:todopod:settings-t4",
+   "@type": "Transition",
+   "label": "“View/Open”: raw text of the file; a shared list can't be opened as tasks",
+   "from": "urn:ujg:todopod:settings-received",
+   "to": "urn:ujg:todopod:settings-received"
+  },
+  {
+   "@id": "urn:ujg:todopod:settings-t5",
+   "@type": "Transition",
+   "label": "Back arrow",
+   "from": "urn:ujg:todopod:settings-received",
+   "to": "urn:ujg:todopod:settings-page",
+   "tags": [
+    "back"
+   ]
+  },
+  {
+   "@id": "urn:ujg:todopod:settings-t6",
+   "@type": "Transition",
+   "label": "Another menu item",
+   "from": "urn:ujg:todopod:settings-page",
+   "to": "urn:ujg:todopod:settings-away-exit"
+  },
+  {
+   "@id": "urn:ujg:todopod:settings-journey",
+   "@type": "Journey",
+   "label": "Settings and sharing",
+   "defaultEntryRef": "urn:ujg:todopod:settings-open-entry",
+   "entryRefs": [
+    "urn:ujg:todopod:settings-open-entry"
+   ],
+   "stateRefs": [
+    "urn:ujg:todopod:settings-page",
+    "urn:ujg:todopod:settings-share-flow",
+    "urn:ujg:todopod:settings-received"
+   ],
+   "transitionRefs": [
+    "urn:ujg:todopod:settings-t1",
+    "urn:ujg:todopod:settings-t2",
+    "urn:ujg:todopod:settings-t3",
+    "urn:ujg:todopod:settings-t4",
+    "urn:ujg:todopod:settings-t5",
+    "urn:ujg:todopod:settings-t6"
+   ],
+   "exitRefs": [
+    "urn:ujg:todopod:settings-away-exit"
+   ]
+  },
+  {
+   "@id": "urn:ujg:todopod:share-open-entry",
+   "@type": "JourneyEntry",
+   "label": "Open the share page",
+   "stateRef": "urn:ujg:todopod:share-page"
+  },
+  {
+   "@id": "urn:ujg:todopod:share-page",
+   "@type": "State",
+   "label": "Page “Share”: “Sharing file” todo.ttl or done.ttl, “View Permissions”, “Share Resource”"
+  },
+  {
+   "@id": "urn:ujg:todopod:share-dialog",
+   "@type": "State",
+   "label": "Dialog “Sharing file”: “Public”, “Authenticated Users”, “Individual” (WebID) or “Group” (name and WebIDs), and the rights “Read”, “Write”, “Control”, “Append”"
+  },
+  {
+   "@id": "urn:ujg:todopod:share-refused",
+   "@type": "State",
+   "label": "“Alert”: “Must start with https://” or “Must end with '/[their username]/profile/card#me'”. WebIDs of any other form can't be given access"
+  },
+  {
+   "@id": "urn:ujg:todopod:share-public",
+   "@type": "State",
+   "label": "“Make this file publicly readable?”: the file will be decrypted in the pod, and encrypted again when the access is revoked"
+  },
+  {
+   "@id": "urn:ujg:todopod:share-noset",
+   "@type": "State",
+   "label": "“Recipient has not set up a Pod”: the other person must have logged in to this app once"
+  },
+  {
+   "@id": "urn:ujg:todopod:share-granted",
+   "@type": "State",
+   "label": "“File access permissions granted successfully!”"
+  },
+  {
+   "@id": "urn:ujg:todopod:share-access",
+   "@type": "State",
+   "label": "Page “Permissions”: people with current access and, with a switch, the history"
+  },
+  {
+   "@id": "urn:ujg:todopod:share-revoke",
+   "@type": "State",
+   "label": "“Please Confirm”: remove these rights?"
+  },
+  {
+   "@id": "urn:ujg:todopod:share-back-exit",
+   "@type": "JourneyExit",
+   "label": "Back in the app"
+  },
+  {
+   "@id": "urn:ujg:todopod:share-t1",
+   "@type": "Transition",
+   "label": "“Share Resource”",
+   "from": "urn:ujg:todopod:share-page",
+   "to": "urn:ujg:todopod:share-dialog",
+   "tags": [
+    "primary"
+   ]
+  },
+  {
+   "@id": "urn:ujg:todopod:share-t2",
+   "@type": "Transition",
+   "label": "“Cancel”",
+   "from": "urn:ujg:todopod:share-dialog",
+   "to": "urn:ujg:todopod:share-page",
+   "tags": [
+    "cancel"
+   ]
+  },
+  {
+   "@id": "urn:ujg:todopod:share-t3",
+   "@type": "Transition",
+   "label": "“Grant Permission” with a WebID of another form, such as http:// (tested)",
+   "from": "urn:ujg:todopod:share-dialog",
+   "to": "urn:ujg:todopod:share-refused",
+   "tags": [
+    "error"
+   ]
+  },
+  {
+   "@id": "urn:ujg:todopod:share-t4",
+   "@type": "Transition",
+   "label": "“OK”",
+   "from": "urn:ujg:todopod:share-refused",
+   "to": "urn:ujg:todopod:share-dialog",
+   "tags": [
+    "back"
+   ]
+  },
+  {
+   "@id": "urn:ujg:todopod:share-t5",
+   "@type": "Transition",
+   "label": "“Grant Permission” to somebody whose pod lacks this app's folders (not tested)",
+   "from": "urn:ujg:todopod:share-dialog",
+   "to": "urn:ujg:todopod:share-noset",
+   "tags": [
+    "error"
+   ]
+  },
+  {
+   "@id": "urn:ujg:todopod:share-t6",
+   "@type": "Transition",
+   "label": "“Not now” or “Invite”",
+   "from": "urn:ujg:todopod:share-noset",
+   "to": "urn:ujg:todopod:share-dialog",
+   "tags": [
+    "back"
+   ]
+  },
+  {
+   "@id": "urn:ujg:todopod:share-t7",
+   "@type": "Transition",
+   "label": "“Grant Permission” to a person or group: right set in the .acl, key passed on encrypted for the recipient, notification sent (not tested: test WebIDs are http://)",
+   "from": "urn:ujg:todopod:share-dialog",
+   "to": "urn:ujg:todopod:share-granted",
+   "tags": [
+    "primary",
+    "outcome",
+    "pod-write"
+   ]
+  },
+  {
+   "@id": "urn:ujg:todopod:share-t8",
+   "@type": "Transition",
+   "label": "“Grant Permission” for the public or all signed-in users",
+   "from": "urn:ujg:todopod:share-dialog",
+   "to": "urn:ujg:todopod:share-public"
+  },
+  {
+   "@id": "urn:ujg:todopod:share-t9",
+   "@type": "Transition",
+   "label": "“Share Publicly”: right set and the file stored unencrypted",
+   "from": "urn:ujg:todopod:share-public",
+   "to": "urn:ujg:todopod:share-granted",
+   "tags": [
+    "outcome",
+    "pod-write"
+   ]
+  },
+  {
+   "@id": "urn:ujg:todopod:share-t10",
+   "@type": "Transition",
+   "label": "“Cancel”",
+   "from": "urn:ujg:todopod:share-public",
+   "to": "urn:ujg:todopod:share-dialog",
+   "tags": [
+    "cancel"
+   ]
+  },
+  {
+   "@id": "urn:ujg:todopod:share-t11",
+   "@type": "Transition",
+   "label": "Message disappears",
+   "from": "urn:ujg:todopod:share-granted",
+   "to": "urn:ujg:todopod:share-page"
+  },
+  {
+   "@id": "urn:ujg:todopod:share-t12",
+   "@type": "Transition",
+   "label": "Next change to the tasks: the file is encrypted again although everyone may still read it, so readers get unreadable text (tested)",
+   "from": "urn:ujg:todopod:share-granted",
+   "to": "urn:ujg:todopod:share-back-exit",
+   "tags": [
+    "error"
+   ]
+  },
+  {
+   "@id": "urn:ujg:todopod:share-t13",
+   "@type": "Transition",
+   "label": "“View Permissions”",
+   "from": "urn:ujg:todopod:share-page",
+   "to": "urn:ujg:todopod:share-access"
+  },
+  {
+   "@id": "urn:ujg:todopod:share-t14",
+   "@type": "Transition",
+   "label": "Bin at a recipient",
+   "from": "urn:ujg:todopod:share-access",
+   "to": "urn:ujg:todopod:share-revoke"
+  },
+  {
+   "@id": "urn:ujg:todopod:share-t15",
+   "@type": "Transition",
+   "label": "“Yes”: “Permission revoked successfully!”; a public file is encrypted again",
+   "from": "urn:ujg:todopod:share-revoke",
+   "to": "urn:ujg:todopod:share-access",
+   "tags": [
+    "outcome",
+    "pod-write",
+    "delete"
+   ]
+  },
+  {
+   "@id": "urn:ujg:todopod:share-t16",
+   "@type": "Transition",
+   "label": "“No”",
+   "from": "urn:ujg:todopod:share-revoke",
+   "to": "urn:ujg:todopod:share-access",
+   "tags": [
+    "cancel"
+   ]
+  },
+  {
+   "@id": "urn:ujg:todopod:share-t17",
+   "@type": "Transition",
+   "label": "Back arrow",
+   "from": "urn:ujg:todopod:share-access",
+   "to": "urn:ujg:todopod:share-page",
+   "tags": [
+    "back"
+   ]
+  },
+  {
+   "@id": "urn:ujg:todopod:share-t18",
+   "@type": "Transition",
+   "label": "Back arrow",
+   "from": "urn:ujg:todopod:share-page",
+   "to": "urn:ujg:todopod:share-back-exit",
+   "tags": [
+    "back"
+   ]
+  },
+  {
+   "@id": "urn:ujg:todopod:share-journey",
+   "@type": "Journey",
+   "label": "Share the task list",
+   "defaultEntryRef": "urn:ujg:todopod:share-open-entry",
+   "entryRefs": [
+    "urn:ujg:todopod:share-open-entry"
+   ],
+   "stateRefs": [
+    "urn:ujg:todopod:share-page",
+    "urn:ujg:todopod:share-dialog",
+    "urn:ujg:todopod:share-refused",
+    "urn:ujg:todopod:share-public",
+    "urn:ujg:todopod:share-noset",
+    "urn:ujg:todopod:share-granted",
+    "urn:ujg:todopod:share-access",
+    "urn:ujg:todopod:share-revoke"
+   ],
+   "transitionRefs": [
+    "urn:ujg:todopod:share-t1",
+    "urn:ujg:todopod:share-t2",
+    "urn:ujg:todopod:share-t3",
+    "urn:ujg:todopod:share-t4",
+    "urn:ujg:todopod:share-t5",
+    "urn:ujg:todopod:share-t6",
+    "urn:ujg:todopod:share-t7",
+    "urn:ujg:todopod:share-t8",
+    "urn:ujg:todopod:share-t9",
+    "urn:ujg:todopod:share-t10",
+    "urn:ujg:todopod:share-t11",
+    "urn:ujg:todopod:share-t12",
+    "urn:ujg:todopod:share-t13",
+    "urn:ujg:todopod:share-t14",
+    "urn:ujg:todopod:share-t15",
+    "urn:ujg:todopod:share-t16",
+    "urn:ujg:todopod:share-t17",
+    "urn:ujg:todopod:share-t18"
+   ],
+   "exitRefs": [
+    "urn:ujg:todopod:share-back-exit"
+   ]
+  },
+  {
+   "@id": "urn:ujg:todopod:account-menu-entry",
+   "@type": "JourneyEntry",
+   "label": "Tap the profile picture",
+   "stateRef": "urn:ujg:todopod:account-menu"
+  },
+  {
+   "@id": "urn:ujg:todopod:account-key-entry",
+   "@type": "JourneyEntry",
+   "label": "Tap the security key status",
+   "stateRef": "urn:ujg:todopod:account-key"
+  },
+  {
+   "@id": "urn:ujg:todopod:account-menu",
+   "@type": "State",
+   "label": "Profile menu: “Profile”, “Change Pod Password”, “Backup Pod”, “Logout” and other entries"
+  },
+  {
+   "@id": "urn:ujg:todopod:account-key",
+   "@type": "State",
+   "label": "Security key dialog: “Show Security Key”, “Change Security Key”, “Clear Cached Security Key”, or “Cache Security Key” if none is cached"
+  },
+  {
+   "@id": "urn:ujg:todopod:account-profile",
+   "@type": "State",
+   "label": "“Edit Profile”: photo, name, private (encrypted) or public; app settings"
+  },
+  {
+   "@id": "urn:ujg:todopod:account-backup",
+   "@type": "State",
+   "label": "“Backup”: “Export Backup” saves all TodoPod data in one encrypted file, “Import Backup” replaces them with such a file"
+  },
+  {
+   "@id": "urn:ujg:todopod:account-logout",
+   "@type": "State",
+   "label": "“Confirm”: log out?"
+  },
+  {
+   "@id": "urn:ujg:todopod:account-back-exit",
+   "@type": "JourneyExit",
+   "label": "Back in the app"
+  },
+  {
+   "@id": "urn:ujg:todopod:account-out-exit",
+   "@type": "JourneyExit",
+   "label": "Logged out: login page"
+  },
+  {
+   "@id": "urn:ujg:todopod:account-t1",
+   "@type": "Transition",
+   "label": "“Profile”",
+   "from": "urn:ujg:todopod:account-menu",
+   "to": "urn:ujg:todopod:account-profile"
+  },
+  {
+   "@id": "urn:ujg:todopod:account-t2",
+   "@type": "Transition",
+   "label": "“Save” or “Cancel”",
+   "from": "urn:ujg:todopod:account-profile",
+   "to": "urn:ujg:todopod:account-back-exit",
+   "tags": [
+    "pod-write"
+   ]
+  },
+  {
+   "@id": "urn:ujg:todopod:account-t3",
+   "@type": "Transition",
+   "label": "“Backup Pod”",
+   "from": "urn:ujg:todopod:account-menu",
+   "to": "urn:ujg:todopod:account-backup"
+  },
+  {
+   "@id": "urn:ujg:todopod:account-t4",
+   "@type": "Transition",
+   "label": "“Close”",
+   "from": "urn:ujg:todopod:account-backup",
+   "to": "urn:ujg:todopod:account-back-exit",
+   "tags": [
+    "back"
+   ]
+  },
+  {
+   "@id": "urn:ujg:todopod:account-t5",
+   "@type": "Transition",
+   "label": "Close the menu",
+   "from": "urn:ujg:todopod:account-menu",
+   "to": "urn:ujg:todopod:account-back-exit",
+   "tags": [
+    "back"
+   ]
+  },
+  {
+   "@id": "urn:ujg:todopod:account-t6",
+   "@type": "Transition",
+   "label": "“Close”, or key changed, cached or cleared",
+   "from": "urn:ujg:todopod:account-key",
+   "to": "urn:ujg:todopod:account-back-exit",
+   "tags": [
+    "back"
+   ]
+  },
+  {
+   "@id": "urn:ujg:todopod:account-t7",
+   "@type": "Transition",
+   "label": "“Logout”",
+   "from": "urn:ujg:todopod:account-menu",
+   "to": "urn:ujg:todopod:account-logout"
+  },
+  {
+   "@id": "urn:ujg:todopod:account-t8",
+   "@type": "Transition",
+   "label": "“OK”: login and cached key are removed",
+   "from": "urn:ujg:todopod:account-logout",
+   "to": "urn:ujg:todopod:account-out-exit",
+   "tags": [
+    "outcome"
+   ]
+  },
+  {
+   "@id": "urn:ujg:todopod:account-t9",
+   "@type": "Transition",
+   "label": "“Cancel”",
+   "from": "urn:ujg:todopod:account-logout",
+   "to": "urn:ujg:todopod:account-back-exit",
+   "tags": [
+    "cancel"
+   ]
+  },
+  {
+   "@id": "urn:ujg:todopod:account-journey",
+   "@type": "Journey",
+   "label": "Security key, profile, backup and logout",
+   "defaultEntryRef": "urn:ujg:todopod:account-menu-entry",
+   "entryRefs": [
+    "urn:ujg:todopod:account-menu-entry",
+    "urn:ujg:todopod:account-key-entry"
+   ],
+   "stateRefs": [
+    "urn:ujg:todopod:account-menu",
+    "urn:ujg:todopod:account-key",
+    "urn:ujg:todopod:account-profile",
+    "urn:ujg:todopod:account-backup",
+    "urn:ujg:todopod:account-logout"
+   ],
+   "transitionRefs": [
+    "urn:ujg:todopod:account-t1",
+    "urn:ujg:todopod:account-t2",
+    "urn:ujg:todopod:account-t3",
+    "urn:ujg:todopod:account-t4",
+    "urn:ujg:todopod:account-t5",
+    "urn:ujg:todopod:account-t6",
+    "urn:ujg:todopod:account-t7",
+    "urn:ujg:todopod:account-t8",
+    "urn:ujg:todopod:account-t9"
+   ],
+   "exitRefs": [
+    "urn:ujg:todopod:account-back-exit",
+    "urn:ujg:todopod:account-out-exit"
+   ]
+  },
+  {
+   "@id": "urn:ujg:todopod:app-starting-surface",
+   "@type": "Surface",
+   "graphNodeRef": "urn:ujg:todopod:app-starting"
+  },
+  {
+   "@id": "urn:ujg:todopod:app-uptodate-surface",
+   "@type": "Surface",
+   "graphNodeRef": "urn:ujg:todopod:app-uptodate"
+  },
+  {
+   "@id": "urn:ujg:todopod:app-updated-surface",
+   "@type": "Surface",
+   "graphNodeRef": "urn:ujg:todopod:app-updated"
+  },
+  {
+   "@id": "urn:ujg:todopod:app-norefresh-surface",
+   "@type": "Surface",
+   "graphNodeRef": "urn:ujg:todopod:app-norefresh"
+  },
+  {
+   "@id": "urn:ujg:todopod:signin-page-surface",
+   "@type": "Surface",
+   "graphNodeRef": "urn:ujg:todopod:signin-page"
+  },
+  {
+   "@id": "urn:ujg:todopod:signin-checking-surface",
+   "@type": "Surface",
+   "graphNodeRef": "urn:ujg:todopod:signin-checking"
+  },
+  {
+   "@id": "urn:ujg:todopod:signin-failed-surface",
+   "@type": "Surface",
+   "graphNodeRef": "urn:ujg:todopod:signin-failed"
+  },
+  {
+   "@id": "urn:ujg:todopod:provider-login-surface",
+   "@type": "Surface",
+   "graphNodeRef": "urn:ujg:todopod:provider-login"
+  },
+  {
+   "@id": "urn:ujg:todopod:provider-consent-surface",
+   "@type": "Surface",
+   "graphNodeRef": "urn:ujg:todopod:provider-consent"
+  },
+  {
+   "@id": "urn:ujg:todopod:setup-new-surface",
+   "@type": "Surface",
+   "graphNodeRef": "urn:ujg:todopod:setup-new"
+  },
+  {
+   "@id": "urn:ujg:todopod:setup-resources-surface",
+   "@type": "Surface",
+   "graphNodeRef": "urn:ujg:todopod:setup-resources"
+  },
+  {
+   "@id": "urn:ujg:todopod:setup-creating-surface",
+   "@type": "Surface",
+   "graphNodeRef": "urn:ujg:todopod:setup-creating"
+  },
+  {
+   "@id": "urn:ujg:todopod:keyprompt-page-surface",
+   "@type": "Surface",
+   "graphNodeRef": "urn:ujg:todopod:keyprompt-page"
+  },
+  {
+   "@id": "urn:ujg:todopod:keyprompt-wrong-surface",
+   "@type": "Surface",
+   "graphNodeRef": "urn:ujg:todopod:keyprompt-wrong"
+  },
+  {
+   "@id": "urn:ujg:todopod:tasks-empty-surface",
+   "@type": "Surface",
+   "graphNodeRef": "urn:ujg:todopod:tasks-empty"
+  },
+  {
+   "@id": "urn:ujg:todopod:tasks-local-surface",
+   "@type": "Surface",
+   "graphNodeRef": "urn:ujg:todopod:tasks-local"
+  },
+  {
+   "@id": "urn:ujg:todopod:tasks-merged-surface",
+   "@type": "Surface",
+   "graphNodeRef": "urn:ujg:todopod:tasks-merged"
+  },
+  {
+   "@id": "urn:ujg:todopod:tasks-list-surface",
+   "@type": "Surface",
+   "graphNodeRef": "urn:ujg:todopod:tasks-list"
+  },
+  {
+   "@id": "urn:ujg:todopod:tasks-search-surface",
+   "@type": "Surface",
+   "graphNodeRef": "urn:ujg:todopod:tasks-search"
+  },
+  {
+   "@id": "urn:ujg:todopod:tasks-sort-surface",
+   "@type": "Surface",
+   "graphNodeRef": "urn:ujg:todopod:tasks-sort"
+  },
+  {
+   "@id": "urn:ujg:todopod:tasks-filter-surface",
+   "@type": "Surface",
+   "graphNodeRef": "urn:ujg:todopod:tasks-filter"
+  },
+  {
+   "@id": "urn:ujg:todopod:tasks-filtered-surface",
+   "@type": "Surface",
+   "graphNodeRef": "urn:ujg:todopod:tasks-filtered"
+  },
+  {
+   "@id": "urn:ujg:todopod:tasks-defer-surface",
+   "@type": "Surface",
+   "graphNodeRef": "urn:ujg:todopod:tasks-defer"
+  },
+  {
+   "@id": "urn:ujg:todopod:tasks-moved-surface",
+   "@type": "Surface",
+   "graphNodeRef": "urn:ujg:todopod:tasks-moved"
+  },
+  {
+   "@id": "urn:ujg:todopod:tasks-completed-surface",
+   "@type": "Surface",
+   "graphNodeRef": "urn:ujg:todopod:tasks-completed"
+  },
+  {
+   "@id": "urn:ujg:todopod:tasks-delete-surface",
+   "@type": "Surface",
+   "graphNodeRef": "urn:ujg:todopod:tasks-delete"
+  },
+  {
+   "@id": "urn:ujg:todopod:tasks-unread-surface",
+   "@type": "Surface",
+   "graphNodeRef": "urn:ujg:todopod:tasks-unread"
+  },
+  {
+   "@id": "urn:ujg:todopod:edit-new-surface",
+   "@type": "Surface",
+   "graphNodeRef": "urn:ujg:todopod:edit-new"
+  },
+  {
+   "@id": "urn:ujg:todopod:edit-task-surface",
+   "@type": "Surface",
+   "graphNodeRef": "urn:ujg:todopod:edit-task"
+  },
+  {
+   "@id": "urn:ujg:todopod:edit-unsaved-surface",
+   "@type": "Surface",
+   "graphNodeRef": "urn:ujg:todopod:edit-unsaved"
+  },
+  {
+   "@id": "urn:ujg:todopod:edit-notsaved-surface",
+   "@type": "Surface",
+   "graphNodeRef": "urn:ujg:todopod:edit-notsaved"
+  },
+  {
+   "@id": "urn:ujg:todopod:edit-refused-surface",
+   "@type": "Surface",
+   "graphNodeRef": "urn:ujg:todopod:edit-refused"
+  },
+  {
+   "@id": "urn:ujg:todopod:kanban-priority-surface",
+   "@type": "Surface",
+   "graphNodeRef": "urn:ujg:todopod:kanban-priority"
+  },
+  {
+   "@id": "urn:ujg:todopod:kanban-context-surface",
+   "@type": "Surface",
+   "graphNodeRef": "urn:ujg:todopod:kanban-context"
+  },
+  {
+   "@id": "urn:ujg:todopod:kanban-delete-surface",
+   "@type": "Surface",
+   "graphNodeRef": "urn:ujg:todopod:kanban-delete"
+  },
+  {
+   "@id": "urn:ujg:todopod:planner-month-surface",
+   "@type": "Surface",
+   "graphNodeRef": "urn:ujg:todopod:planner-month"
+  },
+  {
+   "@id": "urn:ujg:todopod:planner-list-surface",
+   "@type": "Surface",
+   "graphNodeRef": "urn:ujg:todopod:planner-list"
+  },
+  {
+   "@id": "urn:ujg:todopod:done-list-surface",
+   "@type": "Surface",
+   "graphNodeRef": "urn:ujg:todopod:done-list"
+  },
+  {
+   "@id": "urn:ujg:todopod:done-detail-surface",
+   "@type": "Surface",
+   "graphNodeRef": "urn:ujg:todopod:done-detail"
+  },
+  {
+   "@id": "urn:ujg:todopod:done-delete-surface",
+   "@type": "Surface",
+   "graphNodeRef": "urn:ujg:todopod:done-delete"
+  },
+  {
+   "@id": "urn:ujg:todopod:done-clear-surface",
+   "@type": "Surface",
+   "graphNodeRef": "urn:ujg:todopod:done-clear"
+  },
+  {
+   "@id": "urn:ujg:todopod:files-page-surface",
+   "@type": "Surface",
+   "graphNodeRef": "urn:ujg:todopod:files-page"
+  },
+  {
+   "@id": "urn:ujg:todopod:files-noexport-surface",
+   "@type": "Surface",
+   "graphNodeRef": "urn:ujg:todopod:files-noexport"
+  },
+  {
+   "@id": "urn:ujg:todopod:files-imported-surface",
+   "@type": "Surface",
+   "graphNodeRef": "urn:ujg:todopod:files-imported"
+  },
+  {
+   "@id": "urn:ujg:todopod:files-importfailed-surface",
+   "@type": "Surface",
+   "graphNodeRef": "urn:ujg:todopod:files-importfailed"
+  },
+  {
+   "@id": "urn:ujg:todopod:files-pdf-surface",
+   "@type": "Surface",
+   "graphNodeRef": "urn:ujg:todopod:files-pdf"
+  },
+  {
+   "@id": "urn:ujg:todopod:files-preview-surface",
+   "@type": "Surface",
+   "graphNodeRef": "urn:ujg:todopod:files-preview"
+  },
+  {
+   "@id": "urn:ujg:todopod:settings-page-surface",
+   "@type": "Surface",
+   "graphNodeRef": "urn:ujg:todopod:settings-page"
+  },
+  {
+   "@id": "urn:ujg:todopod:settings-received-surface",
+   "@type": "Surface",
+   "graphNodeRef": "urn:ujg:todopod:settings-received"
+  },
+  {
+   "@id": "urn:ujg:todopod:share-page-surface",
+   "@type": "Surface",
+   "graphNodeRef": "urn:ujg:todopod:share-page"
+  },
+  {
+   "@id": "urn:ujg:todopod:share-dialog-surface",
+   "@type": "Surface",
+   "graphNodeRef": "urn:ujg:todopod:share-dialog"
+  },
+  {
+   "@id": "urn:ujg:todopod:share-refused-surface",
+   "@type": "Surface",
+   "graphNodeRef": "urn:ujg:todopod:share-refused"
+  },
+  {
+   "@id": "urn:ujg:todopod:share-public-surface",
+   "@type": "Surface",
+   "graphNodeRef": "urn:ujg:todopod:share-public"
+  },
+  {
+   "@id": "urn:ujg:todopod:share-noset-surface",
+   "@type": "Surface",
+   "graphNodeRef": "urn:ujg:todopod:share-noset"
+  },
+  {
+   "@id": "urn:ujg:todopod:share-granted-surface",
+   "@type": "Surface",
+   "graphNodeRef": "urn:ujg:todopod:share-granted"
+  },
+  {
+   "@id": "urn:ujg:todopod:share-access-surface",
+   "@type": "Surface",
+   "graphNodeRef": "urn:ujg:todopod:share-access"
+  },
+  {
+   "@id": "urn:ujg:todopod:share-revoke-surface",
+   "@type": "Surface",
+   "graphNodeRef": "urn:ujg:todopod:share-revoke"
+  },
+  {
+   "@id": "urn:ujg:todopod:account-menu-surface",
+   "@type": "Surface",
+   "graphNodeRef": "urn:ujg:todopod:account-menu"
+  },
+  {
+   "@id": "urn:ujg:todopod:account-key-surface",
+   "@type": "Surface",
+   "graphNodeRef": "urn:ujg:todopod:account-key"
+  },
+  {
+   "@id": "urn:ujg:todopod:account-profile-surface",
+   "@type": "Surface",
+   "graphNodeRef": "urn:ujg:todopod:account-profile"
+  },
+  {
+   "@id": "urn:ujg:todopod:account-backup-surface",
+   "@type": "Surface",
+   "graphNodeRef": "urn:ujg:todopod:account-backup"
+  },
+  {
+   "@id": "urn:ujg:todopod:account-logout-surface",
+   "@type": "Surface",
+   "graphNodeRef": "urn:ujg:todopod:account-logout"
+  }
+ ]
+}

@@ -1,0 +1,4206 @@
+{
+ "@context": [
+  "https://ujg.specs.openuji.org/ed/ns/core.context.jsonld",
+  "https://ujg.specs.openuji.org/ed/ns/graph.context.jsonld",
+  "https://ujg.specs.openuji.org/ed/ns/surface.context.jsonld",
+  "https://solid-app-gallery.mpeters.dev/journeys/ujg-ref-keys.context.jsonld"
+ ],
+ "@id": "urn:ujg:podbay-airlock",
+ "@type": "UJGDocument",
+ "nodes": [
+  {
+   "@id": "urn:ujg:podbay-airlock:web",
+   "@type": "Touchpoint",
+   "label": "Airlock (web app)",
+   "journeyRefs": [
+    "urn:ujg:podbay-airlock:app-journey",
+    "urn:ujg:podbay-airlock:signin-journey",
+    "urn:ujg:podbay-airlock:browse-journey",
+    "urn:ujg:podbay-airlock:view-journey",
+    "urn:ujg:podbay-airlock:edit-journey",
+    "urn:ujg:podbay-airlock:upload-journey",
+    "urn:ujg:podbay-airlock:create-journey",
+    "urn:ujg:podbay-airlock:menu-journey",
+    "urn:ujg:podbay-airlock:move-journey",
+    "urn:ujg:podbay-airlock:delete-journey",
+    "urn:ujg:podbay-airlock:sharing-journey",
+    "urn:ujg:podbay-airlock:person-journey",
+    "urn:ujg:podbay-airlock:public-journey",
+    "urn:ujg:podbay-airlock:signed-in-journey",
+    "urn:ujg:podbay-airlock:revoke-journey",
+    "urn:ujg:podbay-airlock:recipient-journey"
+   ]
+  },
+  {
+   "@id": "urn:ujg:podbay-airlock:provider",
+   "@type": "Touchpoint",
+   "label": "Solid provider (sign-in and consent)",
+   "journeyRefs": [
+    "urn:ujg:podbay-airlock:signin-journey"
+   ]
+  },
+  {
+   "@id": "urn:ujg:podbay-airlock:pod",
+   "@type": "Touchpoint",
+   "label": "Solid pod with WAC or ACP",
+   "journeyRefs": [
+    "urn:ujg:podbay-airlock:browse-journey",
+    "urn:ujg:podbay-airlock:upload-journey",
+    "urn:ujg:podbay-airlock:edit-journey",
+    "urn:ujg:podbay-airlock:move-journey",
+    "urn:ujg:podbay-airlock:delete-journey",
+    "urn:ujg:podbay-airlock:sharing-journey",
+    "urn:ujg:podbay-airlock:person-journey",
+    "urn:ujg:podbay-airlock:public-journey",
+    "urn:ujg:podbay-airlock:signed-in-journey",
+    "urn:ujg:podbay-airlock:revoke-journey",
+    "urn:ujg:podbay-airlock:recipient-journey"
+   ]
+  },
+  {
+   "@id": "urn:ujg:podbay-airlock:outside",
+   "@type": "Touchpoint",
+   "label": "Mail, chat or browser tab outside Airlock",
+   "journeyRefs": [
+    "urn:ujg:podbay-airlock:pass-on-journey",
+    "urn:ujg:podbay-airlock:recipient-journey"
+   ]
+  },
+  {
+   "@id": "urn:ujg:podbay-airlock:app-open-entry",
+   "@type": "JourneyEntry",
+   "label": "Open Airlock",
+   "stateRef": "urn:ujg:podbay-airlock:app-connecting"
+  },
+  {
+   "@id": "urn:ujg:podbay-airlock:app-reset-entry",
+   "@type": "JourneyEntry",
+   "label": "Open Airlock with ?reset in the address: the stored session is thrown away first",
+   "stateRef": "urn:ujg:podbay-airlock:app-connecting"
+  },
+  {
+   "@id": "urn:ujg:podbay-airlock:app-connecting",
+   "@type": "State",
+   "label": "“Connecting…”: a stored session is restored by sending the whole page to the provider and back"
+  },
+  {
+   "@id": "urn:ujg:podbay-airlock:app-provider-error",
+   "@type": "State",
+   "label": "The provider answers the silent restore with its own error page (e.g. client registration expired); every normal reload runs into it again"
+  },
+  {
+   "@id": "urn:ujg:podbay-airlock:app-signin",
+   "@type": "CompositeState",
+   "label": "Sign in with a Solid provider",
+   "subjourneyRefs": [
+    "urn:ujg:podbay-airlock:signin-journey"
+   ]
+  },
+  {
+   "@id": "urn:ujg:podbay-airlock:app-loading-pod",
+   "@type": "State",
+   "label": "Main screen, signed in: the profile is read for the storage address; without one, the WebID’s own domain is used"
+  },
+  {
+   "@id": "urn:ujg:podbay-airlock:app-no-pod",
+   "@type": "State",
+   "label": "“Session error: …” in the banner: the profile couldn’t be read, so no container opens, though it says “This container is empty.”; the address bar still works"
+  },
+  {
+   "@id": "urn:ujg:podbay-airlock:app-home",
+   "@type": "State",
+   "label": "Main screen: breadcrumbs, address bar, ⓘ, ⟳, WebID and “Sign out” on top; below them the listing of the first storage in the profile"
+  },
+  {
+   "@id": "urn:ujg:podbay-airlock:app-browse",
+   "@type": "CompositeState",
+   "label": "Browse containers",
+   "subjourneyRefs": [
+    "urn:ujg:podbay-airlock:browse-journey"
+   ]
+  },
+  {
+   "@id": "urn:ujg:podbay-airlock:app-view",
+   "@type": "CompositeState",
+   "label": "Open a file: preview, details, download",
+   "subjourneyRefs": [
+    "urn:ujg:podbay-airlock:view-journey"
+   ]
+  },
+  {
+   "@id": "urn:ujg:podbay-airlock:app-menu",
+   "@type": "CompositeState",
+   "label": "Right-click menu of a file or container",
+   "subjourneyRefs": [
+    "urn:ujg:podbay-airlock:menu-journey"
+   ]
+  },
+  {
+   "@id": "urn:ujg:podbay-airlock:app-upload",
+   "@type": "CompositeState",
+   "label": "Upload files",
+   "subjourneyRefs": [
+    "urn:ujg:podbay-airlock:upload-journey"
+   ]
+  },
+  {
+   "@id": "urn:ujg:podbay-airlock:app-create",
+   "@type": "CompositeState",
+   "label": "New file or container",
+   "subjourneyRefs": [
+    "urn:ujg:podbay-airlock:create-journey"
+   ]
+  },
+  {
+   "@id": "urn:ujg:podbay-airlock:app-sharing",
+   "@type": "CompositeState",
+   "label": "See and change sharing",
+   "subjourneyRefs": [
+    "urn:ujg:podbay-airlock:sharing-journey"
+   ]
+  },
+  {
+   "@id": "urn:ujg:podbay-airlock:app-recipient",
+   "@type": "CompositeState",
+   "label": "Open something another person shared",
+   "subjourneyRefs": [
+    "urn:ujg:podbay-airlock:recipient-journey"
+   ]
+  },
+  {
+   "@id": "urn:ujg:podbay-airlock:app-left-exit",
+   "@type": "JourneyExit",
+   "label": "Airlock closed; the session is restored next time"
+  },
+  {
+   "@id": "urn:ujg:podbay-airlock:app-t1",
+   "@type": "Transition",
+   "label": "Session restored, or back from the provider’s sign-in",
+   "from": "urn:ujg:podbay-airlock:app-connecting",
+   "to": "urn:ujg:podbay-airlock:app-loading-pod",
+   "tags": [
+    "primary"
+   ]
+  },
+  {
+   "@id": "urn:ujg:podbay-airlock:app-t2",
+   "@type": "Transition",
+   "label": "No session to restore",
+   "from": "urn:ujg:podbay-airlock:app-connecting",
+   "to": "urn:ujg:podbay-airlock:app-signin"
+  },
+  {
+   "@id": "urn:ujg:podbay-airlock:app-t3",
+   "@type": "Transition",
+   "label": "The provider refuses the restore without sending the browser back",
+   "from": "urn:ujg:podbay-airlock:app-connecting",
+   "to": "urn:ujg:podbay-airlock:app-provider-error",
+   "tags": [
+    "error"
+   ]
+  },
+  {
+   "@id": "urn:ujg:podbay-airlock:app-t4",
+   "@type": "Transition",
+   "label": "Open Airlock with ?reset in the address",
+   "from": "urn:ujg:podbay-airlock:app-provider-error",
+   "to": "urn:ujg:podbay-airlock:app-connecting"
+  },
+  {
+   "@id": "urn:ujg:podbay-airlock:app-t5",
+   "@type": "Transition",
+   "label": "Back from the provider",
+   "from": "urn:ujg:podbay-airlock:app-signin",
+   "to": "urn:ujg:podbay-airlock:app-connecting",
+   "tags": [
+    "primary"
+   ]
+  },
+  {
+   "@id": "urn:ujg:podbay-airlock:app-t6",
+   "@type": "Transition",
+   "label": "Storage found and listed",
+   "from": "urn:ujg:podbay-airlock:app-loading-pod",
+   "to": "urn:ujg:podbay-airlock:app-home",
+   "tags": [
+    "primary"
+   ]
+  },
+  {
+   "@id": "urn:ujg:podbay-airlock:app-t7",
+   "@type": "Transition",
+   "label": "Profile can’t be read",
+   "from": "urn:ujg:podbay-airlock:app-loading-pod",
+   "to": "urn:ujg:podbay-airlock:app-no-pod",
+   "tags": [
+    "error"
+   ]
+  },
+  {
+   "@id": "urn:ujg:podbay-airlock:app-t8",
+   "@type": "Transition",
+   "label": "Reload the page",
+   "from": "urn:ujg:podbay-airlock:app-no-pod",
+   "to": "urn:ujg:podbay-airlock:app-connecting"
+  },
+  {
+   "@id": "urn:ujg:podbay-airlock:app-t9",
+   "@type": "Transition",
+   "label": "Type a container’s URL in the address bar",
+   "from": "urn:ujg:podbay-airlock:app-no-pod",
+   "to": "urn:ujg:podbay-airlock:app-browse"
+  },
+  {
+   "@id": "urn:ujg:podbay-airlock:app-t10",
+   "@type": "Transition",
+   "label": "Click a container, a breadcrumb or type a URL",
+   "from": "urn:ujg:podbay-airlock:app-home",
+   "to": "urn:ujg:podbay-airlock:app-browse",
+   "tags": [
+    "primary"
+   ]
+  },
+  {
+   "@id": "urn:ujg:podbay-airlock:app-t11",
+   "@type": "Transition",
+   "label": "Stay in the container now shown",
+   "from": "urn:ujg:podbay-airlock:app-browse",
+   "to": "urn:ujg:podbay-airlock:app-home",
+   "tags": [
+    "back"
+   ]
+  },
+  {
+   "@id": "urn:ujg:podbay-airlock:app-t12",
+   "@type": "Transition",
+   "label": "Click a file",
+   "from": "urn:ujg:podbay-airlock:app-home",
+   "to": "urn:ujg:podbay-airlock:app-view",
+   "tags": [
+    "primary"
+   ]
+  },
+  {
+   "@id": "urn:ujg:podbay-airlock:app-t13",
+   "@type": "Transition",
+   "label": "Close the file",
+   "from": "urn:ujg:podbay-airlock:app-view",
+   "to": "urn:ujg:podbay-airlock:app-home",
+   "tags": [
+    "back"
+   ]
+  },
+  {
+   "@id": "urn:ujg:podbay-airlock:app-t14",
+   "@type": "Transition",
+   "label": "Right-click a row",
+   "from": "urn:ujg:podbay-airlock:app-home",
+   "to": "urn:ujg:podbay-airlock:app-menu"
+  },
+  {
+   "@id": "urn:ujg:podbay-airlock:app-t15",
+   "@type": "Transition",
+   "label": "Menu or its dialog done",
+   "from": "urn:ujg:podbay-airlock:app-menu",
+   "to": "urn:ujg:podbay-airlock:app-home",
+   "tags": [
+    "back"
+   ]
+  },
+  {
+   "@id": "urn:ujg:podbay-airlock:app-t16",
+   "@type": "Transition",
+   "label": "Click “↑ Upload”",
+   "from": "urn:ujg:podbay-airlock:app-home",
+   "to": "urn:ujg:podbay-airlock:app-upload",
+   "tags": [
+    "primary"
+   ]
+  },
+  {
+   "@id": "urn:ujg:podbay-airlock:app-t17",
+   "@type": "Transition",
+   "label": "Upload finished",
+   "from": "urn:ujg:podbay-airlock:app-upload",
+   "to": "urn:ujg:podbay-airlock:app-home",
+   "tags": [
+    "outcome"
+   ]
+  },
+  {
+   "@id": "urn:ujg:podbay-airlock:app-t18",
+   "@type": "Transition",
+   "label": "Click “+ File” or “+ Container”",
+   "from": "urn:ujg:podbay-airlock:app-home",
+   "to": "urn:ujg:podbay-airlock:app-create"
+  },
+  {
+   "@id": "urn:ujg:podbay-airlock:app-t19",
+   "@type": "Transition",
+   "label": "Created or cancelled",
+   "from": "urn:ujg:podbay-airlock:app-create",
+   "to": "urn:ujg:podbay-airlock:app-home",
+   "tags": [
+    "back"
+   ]
+  },
+  {
+   "@id": "urn:ujg:podbay-airlock:app-t20",
+   "@type": "Transition",
+   "label": "Click ⓘ “Details and sharing for this container”",
+   "from": "urn:ujg:podbay-airlock:app-home",
+   "to": "urn:ujg:podbay-airlock:app-sharing",
+   "tags": [
+    "primary"
+   ]
+  },
+  {
+   "@id": "urn:ujg:podbay-airlock:app-t21",
+   "@type": "Transition",
+   "label": "Close the details",
+   "from": "urn:ujg:podbay-airlock:app-sharing",
+   "to": "urn:ujg:podbay-airlock:app-home",
+   "tags": [
+    "back"
+   ]
+  },
+  {
+   "@id": "urn:ujg:podbay-airlock:app-t22",
+   "@type": "Transition",
+   "label": "Paste a URL someone sent into the address bar",
+   "from": "urn:ujg:podbay-airlock:app-home",
+   "to": "urn:ujg:podbay-airlock:app-recipient"
+  },
+  {
+   "@id": "urn:ujg:podbay-airlock:app-t23",
+   "@type": "Transition",
+   "label": "Go back to the own pod (reload, or a URL in the address bar)",
+   "from": "urn:ujg:podbay-airlock:app-recipient",
+   "to": "urn:ujg:podbay-airlock:app-home",
+   "tags": [
+    "back"
+   ]
+  },
+  {
+   "@id": "urn:ujg:podbay-airlock:app-t24",
+   "@type": "Transition",
+   "label": "Click “Sign out”: back to the sign-in page",
+   "from": "urn:ujg:podbay-airlock:app-home",
+   "to": "urn:ujg:podbay-airlock:app-signin"
+  },
+  {
+   "@id": "urn:ujg:podbay-airlock:app-t25",
+   "@type": "Transition",
+   "label": "Close the tab",
+   "from": "urn:ujg:podbay-airlock:app-home",
+   "to": "urn:ujg:podbay-airlock:app-left-exit"
+  },
+  {
+   "@id": "urn:ujg:podbay-airlock:app-journey",
+   "@type": "Journey",
+   "label": "Airlock (start and main screen)",
+   "defaultEntryRef": "urn:ujg:podbay-airlock:app-open-entry",
+   "entryRefs": [
+    "urn:ujg:podbay-airlock:app-open-entry",
+    "urn:ujg:podbay-airlock:app-reset-entry"
+   ],
+   "stateRefs": [
+    "urn:ujg:podbay-airlock:app-connecting",
+    "urn:ujg:podbay-airlock:app-provider-error",
+    "urn:ujg:podbay-airlock:app-signin",
+    "urn:ujg:podbay-airlock:app-loading-pod",
+    "urn:ujg:podbay-airlock:app-no-pod",
+    "urn:ujg:podbay-airlock:app-home",
+    "urn:ujg:podbay-airlock:app-browse",
+    "urn:ujg:podbay-airlock:app-view",
+    "urn:ujg:podbay-airlock:app-menu",
+    "urn:ujg:podbay-airlock:app-upload",
+    "urn:ujg:podbay-airlock:app-create",
+    "urn:ujg:podbay-airlock:app-sharing",
+    "urn:ujg:podbay-airlock:app-recipient"
+   ],
+   "transitionRefs": [
+    "urn:ujg:podbay-airlock:app-t1",
+    "urn:ujg:podbay-airlock:app-t2",
+    "urn:ujg:podbay-airlock:app-t3",
+    "urn:ujg:podbay-airlock:app-t4",
+    "urn:ujg:podbay-airlock:app-t5",
+    "urn:ujg:podbay-airlock:app-t6",
+    "urn:ujg:podbay-airlock:app-t7",
+    "urn:ujg:podbay-airlock:app-t8",
+    "urn:ujg:podbay-airlock:app-t9",
+    "urn:ujg:podbay-airlock:app-t10",
+    "urn:ujg:podbay-airlock:app-t11",
+    "urn:ujg:podbay-airlock:app-t12",
+    "urn:ujg:podbay-airlock:app-t13",
+    "urn:ujg:podbay-airlock:app-t14",
+    "urn:ujg:podbay-airlock:app-t15",
+    "urn:ujg:podbay-airlock:app-t16",
+    "urn:ujg:podbay-airlock:app-t17",
+    "urn:ujg:podbay-airlock:app-t18",
+    "urn:ujg:podbay-airlock:app-t19",
+    "urn:ujg:podbay-airlock:app-t20",
+    "urn:ujg:podbay-airlock:app-t21",
+    "urn:ujg:podbay-airlock:app-t22",
+    "urn:ujg:podbay-airlock:app-t23",
+    "urn:ujg:podbay-airlock:app-t24",
+    "urn:ujg:podbay-airlock:app-t25"
+   ],
+   "exitRefs": [
+    "urn:ujg:podbay-airlock:app-left-exit"
+   ]
+  },
+  {
+   "@id": "urn:ujg:podbay-airlock:signin-start-entry",
+   "@type": "JourneyEntry",
+   "label": "Not signed in",
+   "stateRef": "urn:ujg:podbay-airlock:signin-form"
+  },
+  {
+   "@id": "urn:ujg:podbay-airlock:signin-form",
+   "@type": "State",
+   "label": "Sign-in page: “Your Solid identity provider”, prefilled with https://solidcommunity.net; buttons “solidcommunity.net”, “Inrupt PodSpaces”, “solidweb.org”, “Community Solid Server (local)”"
+  },
+  {
+   "@id": "urn:ujg:podbay-airlock:signin-starting",
+   "@type": "State",
+   "label": "Airlock contacts the provider (there is no progress display)"
+  },
+  {
+   "@id": "urn:ujg:podbay-airlock:signin-silent-fail",
+   "@type": "State",
+   "label": "Nothing visible happens: “Login failed: …” is stored, but the sign-in page never shows errors"
+  },
+  {
+   "@id": "urn:ujg:podbay-airlock:signin-provider",
+   "@type": "State",
+   "label": "The provider’s own sign-in and consent pages; the published app identifies itself as “Podbay Airlock”"
+  },
+  {
+   "@id": "urn:ujg:podbay-airlock:signin-done-exit",
+   "@type": "JourneyExit",
+   "label": "Signed in: back at Airlock’s address"
+  },
+  {
+   "@id": "urn:ujg:podbay-airlock:signin-quit-exit",
+   "@type": "JourneyExit",
+   "label": "Not signed in"
+  },
+  {
+   "@id": "urn:ujg:podbay-airlock:signin-t1",
+   "@type": "Transition",
+   "label": "Click a provider button (fills in the address) or type one",
+   "from": "urn:ujg:podbay-airlock:signin-form",
+   "to": "urn:ujg:podbay-airlock:signin-form"
+  },
+  {
+   "@id": "urn:ujg:podbay-airlock:signin-t2",
+   "@type": "Transition",
+   "label": "Click “Connect” or press Enter",
+   "from": "urn:ujg:podbay-airlock:signin-form",
+   "to": "urn:ujg:podbay-airlock:signin-starting",
+   "tags": [
+    "primary"
+   ]
+  },
+  {
+   "@id": "urn:ujg:podbay-airlock:signin-t3",
+   "@type": "Transition",
+   "label": "Leave the page",
+   "from": "urn:ujg:podbay-airlock:signin-form",
+   "to": "urn:ujg:podbay-airlock:signin-quit-exit",
+   "tags": [
+    "cancel"
+   ]
+  },
+  {
+   "@id": "urn:ujg:podbay-airlock:signin-t4",
+   "@type": "Transition",
+   "label": "Provider found: the browser goes there",
+   "from": "urn:ujg:podbay-airlock:signin-starting",
+   "to": "urn:ujg:podbay-airlock:signin-provider",
+   "tags": [
+    "primary"
+   ]
+  },
+  {
+   "@id": "urn:ujg:podbay-airlock:signin-t5",
+   "@type": "Transition",
+   "label": "Wrong address or provider unreachable",
+   "from": "urn:ujg:podbay-airlock:signin-starting",
+   "to": "urn:ujg:podbay-airlock:signin-silent-fail",
+   "tags": [
+    "error"
+   ]
+  },
+  {
+   "@id": "urn:ujg:podbay-airlock:signin-t6",
+   "@type": "Transition",
+   "label": "Correct the address and try again",
+   "from": "urn:ujg:podbay-airlock:signin-silent-fail",
+   "to": "urn:ujg:podbay-airlock:signin-form"
+  },
+  {
+   "@id": "urn:ujg:podbay-airlock:signin-t7",
+   "@type": "Transition",
+   "label": "Sign in and allow access",
+   "from": "urn:ujg:podbay-airlock:signin-provider",
+   "to": "urn:ujg:podbay-airlock:signin-done-exit",
+   "tags": [
+    "primary",
+    "outcome"
+   ]
+  },
+  {
+   "@id": "urn:ujg:podbay-airlock:signin-t8",
+   "@type": "Transition",
+   "label": "Don’t complete the sign-in there",
+   "from": "urn:ujg:podbay-airlock:signin-provider",
+   "to": "urn:ujg:podbay-airlock:signin-quit-exit",
+   "tags": [
+    "cancel"
+   ]
+  },
+  {
+   "@id": "urn:ujg:podbay-airlock:signin-journey",
+   "@type": "Journey",
+   "label": "Sign in with a Solid provider",
+   "defaultEntryRef": "urn:ujg:podbay-airlock:signin-start-entry",
+   "entryRefs": [
+    "urn:ujg:podbay-airlock:signin-start-entry"
+   ],
+   "stateRefs": [
+    "urn:ujg:podbay-airlock:signin-form",
+    "urn:ujg:podbay-airlock:signin-starting",
+    "urn:ujg:podbay-airlock:signin-silent-fail",
+    "urn:ujg:podbay-airlock:signin-provider"
+   ],
+   "transitionRefs": [
+    "urn:ujg:podbay-airlock:signin-t1",
+    "urn:ujg:podbay-airlock:signin-t2",
+    "urn:ujg:podbay-airlock:signin-t3",
+    "urn:ujg:podbay-airlock:signin-t4",
+    "urn:ujg:podbay-airlock:signin-t5",
+    "urn:ujg:podbay-airlock:signin-t6",
+    "urn:ujg:podbay-airlock:signin-t7",
+    "urn:ujg:podbay-airlock:signin-t8"
+   ],
+   "exitRefs": [
+    "urn:ujg:podbay-airlock:signin-done-exit",
+    "urn:ujg:podbay-airlock:signin-quit-exit"
+   ]
+  },
+  {
+   "@id": "urn:ujg:podbay-airlock:browse-container-entry",
+   "@type": "JourneyEntry",
+   "label": "Open a container",
+   "stateRef": "urn:ujg:podbay-airlock:browse-loading"
+  },
+  {
+   "@id": "urn:ujg:podbay-airlock:browse-address-entry",
+   "@type": "JourneyEntry",
+   "label": "Use the address bar",
+   "stateRef": "urn:ujg:podbay-airlock:browse-address"
+  },
+  {
+   "@id": "urn:ujg:podbay-airlock:browse-loading",
+   "@type": "State",
+   "label": "“Loading…”; the file that was open is closed"
+  },
+  {
+   "@id": "urn:ujg:podbay-airlock:browse-listing",
+   "@type": "State",
+   "label": "Table with “Name”, “Type”, “Size”, “Modified”: containers first, then files, each alphabetical; columns stay blank if the server doesn’t say"
+  },
+  {
+   "@id": "urn:ujg:podbay-airlock:browse-empty",
+   "@type": "State",
+   "label": "“This container is empty.”"
+  },
+  {
+   "@id": "urn:ujg:podbay-airlock:browse-attached",
+   "@type": "State",
+   "label": "“Show attached resources” ticked: below each row its “access control” and “description” resource, one extra request per item"
+  },
+  {
+   "@id": "urn:ujg:podbay-airlock:browse-address",
+   "@type": "State",
+   "label": "Address bar “Go to any pod URL — https://…/ for a container”: with a slash at the end it browses, otherwise it opens a file; other people’s pods work too"
+  },
+  {
+   "@id": "urn:ujg:podbay-airlock:browse-list-error",
+   "@type": "State",
+   "label": "“Couldn’t list …” in the banner, with “This container is empty.” misleadingly below it; for 401/403 it adds that a container shared with you “opens directly by its URL even when the container above it doesn’t”; without any readable answer it suggests opening the URL in a new tab (CORS or connection)"
+  },
+  {
+   "@id": "urn:ujg:podbay-airlock:browse-view",
+   "@type": "CompositeState",
+   "label": "Open a file or an attached resource",
+   "subjourneyRefs": [
+    "urn:ujg:podbay-airlock:view-journey"
+   ]
+  },
+  {
+   "@id": "urn:ujg:podbay-airlock:browse-done-exit",
+   "@type": "JourneyExit",
+   "label": "The container is open in the listing"
+  },
+  {
+   "@id": "urn:ujg:podbay-airlock:browse-t1",
+   "@type": "Transition",
+   "label": "Listing arrives (server and network errors are tried up to four times)",
+   "from": "urn:ujg:podbay-airlock:browse-loading",
+   "to": "urn:ujg:podbay-airlock:browse-listing",
+   "tags": [
+    "primary"
+   ]
+  },
+  {
+   "@id": "urn:ujg:podbay-airlock:browse-t2",
+   "@type": "Transition",
+   "label": "Nothing in it",
+   "from": "urn:ujg:podbay-airlock:browse-loading",
+   "to": "urn:ujg:podbay-airlock:browse-empty"
+  },
+  {
+   "@id": "urn:ujg:podbay-airlock:browse-t3",
+   "@type": "Transition",
+   "label": "Refused, missing, server error or no readable answer",
+   "from": "urn:ujg:podbay-airlock:browse-loading",
+   "to": "urn:ujg:podbay-airlock:browse-list-error",
+   "tags": [
+    "error"
+   ]
+  },
+  {
+   "@id": "urn:ujg:podbay-airlock:browse-t4",
+   "@type": "Transition",
+   "label": "Click a container, a breadcrumb or ⟳",
+   "from": "urn:ujg:podbay-airlock:browse-listing",
+   "to": "urn:ujg:podbay-airlock:browse-loading",
+   "tags": [
+    "primary"
+   ]
+  },
+  {
+   "@id": "urn:ujg:podbay-airlock:browse-t5",
+   "@type": "Transition",
+   "label": "Type a URL",
+   "from": "urn:ujg:podbay-airlock:browse-listing",
+   "to": "urn:ujg:podbay-airlock:browse-address"
+  },
+  {
+   "@id": "urn:ujg:podbay-airlock:browse-t6",
+   "@type": "Transition",
+   "label": "Tick “Show attached resources”",
+   "from": "urn:ujg:podbay-airlock:browse-listing",
+   "to": "urn:ujg:podbay-airlock:browse-attached"
+  },
+  {
+   "@id": "urn:ujg:podbay-airlock:browse-t7",
+   "@type": "Transition",
+   "label": "Untick it",
+   "from": "urn:ujg:podbay-airlock:browse-attached",
+   "to": "urn:ujg:podbay-airlock:browse-listing",
+   "tags": [
+    "back"
+   ]
+  },
+  {
+   "@id": "urn:ujg:podbay-airlock:browse-t8",
+   "@type": "Transition",
+   "label": "Click “access control” or “description” row",
+   "from": "urn:ujg:podbay-airlock:browse-attached",
+   "to": "urn:ujg:podbay-airlock:browse-view"
+  },
+  {
+   "@id": "urn:ujg:podbay-airlock:browse-t9",
+   "@type": "Transition",
+   "label": "Click a file",
+   "from": "urn:ujg:podbay-airlock:browse-listing",
+   "to": "urn:ujg:podbay-airlock:browse-view"
+  },
+  {
+   "@id": "urn:ujg:podbay-airlock:browse-t10",
+   "@type": "Transition",
+   "label": "Close it with ✕",
+   "from": "urn:ujg:podbay-airlock:browse-view",
+   "to": "urn:ujg:podbay-airlock:browse-listing",
+   "tags": [
+    "back"
+   ]
+  },
+  {
+   "@id": "urn:ujg:podbay-airlock:browse-t11",
+   "@type": "Transition",
+   "label": "Work in this container",
+   "from": "urn:ujg:podbay-airlock:browse-listing",
+   "to": "urn:ujg:podbay-airlock:browse-done-exit",
+   "tags": [
+    "outcome"
+   ]
+  },
+  {
+   "@id": "urn:ujg:podbay-airlock:browse-t12",
+   "@type": "Transition",
+   "label": "Upload or create something here",
+   "from": "urn:ujg:podbay-airlock:browse-empty",
+   "to": "urn:ujg:podbay-airlock:browse-done-exit",
+   "tags": [
+    "outcome"
+   ]
+  },
+  {
+   "@id": "urn:ujg:podbay-airlock:browse-t13",
+   "@type": "Transition",
+   "label": "Enter or →, URL ends with a slash",
+   "from": "urn:ujg:podbay-airlock:browse-address",
+   "to": "urn:ujg:podbay-airlock:browse-loading",
+   "tags": [
+    "primary"
+   ]
+  },
+  {
+   "@id": "urn:ujg:podbay-airlock:browse-t14",
+   "@type": "Transition",
+   "label": "Enter or →, any other URL",
+   "from": "urn:ujg:podbay-airlock:browse-address",
+   "to": "urn:ujg:podbay-airlock:browse-view"
+  },
+  {
+   "@id": "urn:ujg:podbay-airlock:browse-t15",
+   "@type": "Transition",
+   "label": "Try another URL",
+   "from": "urn:ujg:podbay-airlock:browse-list-error",
+   "to": "urn:ujg:podbay-airlock:browse-address"
+  },
+  {
+   "@id": "urn:ujg:podbay-airlock:browse-t16",
+   "@type": "Transition",
+   "label": "Click ⟳ or a breadcrumb",
+   "from": "urn:ujg:podbay-airlock:browse-list-error",
+   "to": "urn:ujg:podbay-airlock:browse-loading",
+   "tags": [
+    "back"
+   ]
+  },
+  {
+   "@id": "urn:ujg:podbay-airlock:browse-journey",
+   "@type": "Journey",
+   "label": "Browse containers",
+   "defaultEntryRef": "urn:ujg:podbay-airlock:browse-container-entry",
+   "entryRefs": [
+    "urn:ujg:podbay-airlock:browse-container-entry",
+    "urn:ujg:podbay-airlock:browse-address-entry"
+   ],
+   "stateRefs": [
+    "urn:ujg:podbay-airlock:browse-loading",
+    "urn:ujg:podbay-airlock:browse-listing",
+    "urn:ujg:podbay-airlock:browse-empty",
+    "urn:ujg:podbay-airlock:browse-attached",
+    "urn:ujg:podbay-airlock:browse-address",
+    "urn:ujg:podbay-airlock:browse-list-error",
+    "urn:ujg:podbay-airlock:browse-view"
+   ],
+   "transitionRefs": [
+    "urn:ujg:podbay-airlock:browse-t1",
+    "urn:ujg:podbay-airlock:browse-t2",
+    "urn:ujg:podbay-airlock:browse-t3",
+    "urn:ujg:podbay-airlock:browse-t4",
+    "urn:ujg:podbay-airlock:browse-t5",
+    "urn:ujg:podbay-airlock:browse-t6",
+    "urn:ujg:podbay-airlock:browse-t7",
+    "urn:ujg:podbay-airlock:browse-t8",
+    "urn:ujg:podbay-airlock:browse-t9",
+    "urn:ujg:podbay-airlock:browse-t10",
+    "urn:ujg:podbay-airlock:browse-t11",
+    "urn:ujg:podbay-airlock:browse-t12",
+    "urn:ujg:podbay-airlock:browse-t13",
+    "urn:ujg:podbay-airlock:browse-t14",
+    "urn:ujg:podbay-airlock:browse-t15",
+    "urn:ujg:podbay-airlock:browse-t16"
+   ],
+   "exitRefs": [
+    "urn:ujg:podbay-airlock:browse-done-exit"
+   ]
+  },
+  {
+   "@id": "urn:ujg:podbay-airlock:view-file-entry",
+   "@type": "JourneyEntry",
+   "label": "Click a file",
+   "stateRef": "urn:ujg:podbay-airlock:view-opening"
+  },
+  {
+   "@id": "urn:ujg:podbay-airlock:view-opening",
+   "@type": "State",
+   "label": "“Opening…”"
+  },
+  {
+   "@id": "urn:ujg:podbay-airlock:view-text",
+   "@type": "State",
+   "label": "Text, code and RDF shown as source text (HTML and SVG too), with “✎ Edit” even if you may not write"
+  },
+  {
+   "@id": "urn:ujg:podbay-airlock:view-image",
+   "@type": "State",
+   "label": "Picture shown in the page; it has no download button"
+  },
+  {
+   "@id": "urn:ujg:podbay-airlock:view-no-preview",
+   "@type": "State",
+   "label": "“No preview for application/pdf.” (or video, audio, …) with a “Download” button"
+  },
+  {
+   "@id": "urn:ujg:podbay-airlock:view-refused",
+   "@type": "State",
+   "label": "The server’s refusal is shown like a file: its message as text, status such as 403 in the details, no “✎ Edit”"
+  },
+  {
+   "@id": "urn:ujg:podbay-airlock:view-failed",
+   "@type": "State",
+   "label": "“Couldn’t read …” in the banner, nothing opens"
+  },
+  {
+   "@id": "urn:ujg:podbay-airlock:view-details",
+   "@type": "State",
+   "label": "“Details” next to the content: URL, status, type, size, date, “Your access” (WAC-Allow, if sent), all response headers, and “Sharing”"
+  },
+  {
+   "@id": "urn:ujg:podbay-airlock:view-aux",
+   "@type": "State",
+   "label": "“Attached”: “Access control resource” and “Description (.meta)”, opened like any other file"
+  },
+  {
+   "@id": "urn:ujg:podbay-airlock:view-edit",
+   "@type": "CompositeState",
+   "label": "Edit the text",
+   "subjourneyRefs": [
+    "urn:ujg:podbay-airlock:edit-journey"
+   ]
+  },
+  {
+   "@id": "urn:ujg:podbay-airlock:view-sharing",
+   "@type": "CompositeState",
+   "label": "Sharing of this file",
+   "subjourneyRefs": [
+    "urn:ujg:podbay-airlock:sharing-journey"
+   ]
+  },
+  {
+   "@id": "urn:ujg:podbay-airlock:view-closed-exit",
+   "@type": "JourneyExit",
+   "label": "File closed, listing in full view"
+  },
+  {
+   "@id": "urn:ujg:podbay-airlock:view-downloaded-exit",
+   "@type": "JourneyExit",
+   "label": "File saved on the device"
+  },
+  {
+   "@id": "urn:ujg:podbay-airlock:view-t1",
+   "@type": "Transition",
+   "label": "It is text",
+   "from": "urn:ujg:podbay-airlock:view-opening",
+   "to": "urn:ujg:podbay-airlock:view-text",
+   "tags": [
+    "primary"
+   ]
+  },
+  {
+   "@id": "urn:ujg:podbay-airlock:view-t2",
+   "@type": "Transition",
+   "label": "It is an image",
+   "from": "urn:ujg:podbay-airlock:view-opening",
+   "to": "urn:ujg:podbay-airlock:view-image"
+  },
+  {
+   "@id": "urn:ujg:podbay-airlock:view-t3",
+   "@type": "Transition",
+   "label": "Anything else",
+   "from": "urn:ujg:podbay-airlock:view-opening",
+   "to": "urn:ujg:podbay-airlock:view-no-preview"
+  },
+  {
+   "@id": "urn:ujg:podbay-airlock:view-t4",
+   "@type": "Transition",
+   "label": "The server says no (401, 403, 404, …)",
+   "from": "urn:ujg:podbay-airlock:view-opening",
+   "to": "urn:ujg:podbay-airlock:view-refused",
+   "tags": [
+    "error"
+   ]
+  },
+  {
+   "@id": "urn:ujg:podbay-airlock:view-t5",
+   "@type": "Transition",
+   "label": "No readable answer",
+   "from": "urn:ujg:podbay-airlock:view-opening",
+   "to": "urn:ujg:podbay-airlock:view-failed",
+   "tags": [
+    "error"
+   ]
+  },
+  {
+   "@id": "urn:ujg:podbay-airlock:view-t6",
+   "@type": "Transition",
+   "label": "Click “✎ Edit”",
+   "from": "urn:ujg:podbay-airlock:view-text",
+   "to": "urn:ujg:podbay-airlock:view-edit"
+  },
+  {
+   "@id": "urn:ujg:podbay-airlock:view-t7",
+   "@type": "Transition",
+   "label": "Saved or cancelled",
+   "from": "urn:ujg:podbay-airlock:view-edit",
+   "to": "urn:ujg:podbay-airlock:view-text",
+   "tags": [
+    "back"
+   ]
+  },
+  {
+   "@id": "urn:ujg:podbay-airlock:view-t8",
+   "@type": "Transition",
+   "label": "Look at the details",
+   "from": "urn:ujg:podbay-airlock:view-text",
+   "to": "urn:ujg:podbay-airlock:view-details"
+  },
+  {
+   "@id": "urn:ujg:podbay-airlock:view-t9",
+   "@type": "Transition",
+   "label": "Look at the details",
+   "from": "urn:ujg:podbay-airlock:view-image",
+   "to": "urn:ujg:podbay-airlock:view-details"
+  },
+  {
+   "@id": "urn:ujg:podbay-airlock:view-t10",
+   "@type": "Transition",
+   "label": "Look at the details",
+   "from": "urn:ujg:podbay-airlock:view-no-preview",
+   "to": "urn:ujg:podbay-airlock:view-details"
+  },
+  {
+   "@id": "urn:ujg:podbay-airlock:view-t11",
+   "@type": "Transition",
+   "label": "Click “Download”",
+   "from": "urn:ujg:podbay-airlock:view-no-preview",
+   "to": "urn:ujg:podbay-airlock:view-downloaded-exit",
+   "tags": [
+    "primary",
+    "outcome"
+   ]
+  },
+  {
+   "@id": "urn:ujg:podbay-airlock:view-t12",
+   "@type": "Transition",
+   "label": "Go to “Sharing” below the details",
+   "from": "urn:ujg:podbay-airlock:view-details",
+   "to": "urn:ujg:podbay-airlock:view-sharing",
+   "tags": [
+    "primary"
+   ]
+  },
+  {
+   "@id": "urn:ujg:podbay-airlock:view-t13",
+   "@type": "Transition",
+   "label": "Back to the details",
+   "from": "urn:ujg:podbay-airlock:view-sharing",
+   "to": "urn:ujg:podbay-airlock:view-details",
+   "tags": [
+    "back"
+   ]
+  },
+  {
+   "@id": "urn:ujg:podbay-airlock:view-t14",
+   "@type": "Transition",
+   "label": "The server names attached resources",
+   "from": "urn:ujg:podbay-airlock:view-details",
+   "to": "urn:ujg:podbay-airlock:view-aux"
+  },
+  {
+   "@id": "urn:ujg:podbay-airlock:view-t15",
+   "@type": "Transition",
+   "label": "Click one",
+   "from": "urn:ujg:podbay-airlock:view-aux",
+   "to": "urn:ujg:podbay-airlock:view-opening"
+  },
+  {
+   "@id": "urn:ujg:podbay-airlock:view-t16",
+   "@type": "Transition",
+   "label": "Click ✕",
+   "from": "urn:ujg:podbay-airlock:view-details",
+   "to": "urn:ujg:podbay-airlock:view-closed-exit",
+   "tags": [
+    "back"
+   ]
+  },
+  {
+   "@id": "urn:ujg:podbay-airlock:view-t17",
+   "@type": "Transition",
+   "label": "Click ✕",
+   "from": "urn:ujg:podbay-airlock:view-refused",
+   "to": "urn:ujg:podbay-airlock:view-closed-exit",
+   "tags": [
+    "back"
+   ]
+  },
+  {
+   "@id": "urn:ujg:podbay-airlock:view-t18",
+   "@type": "Transition",
+   "label": "Dismiss the banner with ✕",
+   "from": "urn:ujg:podbay-airlock:view-failed",
+   "to": "urn:ujg:podbay-airlock:view-closed-exit",
+   "tags": [
+    "back"
+   ]
+  },
+  {
+   "@id": "urn:ujg:podbay-airlock:view-journey",
+   "@type": "Journey",
+   "label": "Open a file: preview, details, download",
+   "defaultEntryRef": "urn:ujg:podbay-airlock:view-file-entry",
+   "entryRefs": [
+    "urn:ujg:podbay-airlock:view-file-entry"
+   ],
+   "stateRefs": [
+    "urn:ujg:podbay-airlock:view-opening",
+    "urn:ujg:podbay-airlock:view-text",
+    "urn:ujg:podbay-airlock:view-image",
+    "urn:ujg:podbay-airlock:view-no-preview",
+    "urn:ujg:podbay-airlock:view-refused",
+    "urn:ujg:podbay-airlock:view-failed",
+    "urn:ujg:podbay-airlock:view-details",
+    "urn:ujg:podbay-airlock:view-aux",
+    "urn:ujg:podbay-airlock:view-edit",
+    "urn:ujg:podbay-airlock:view-sharing"
+   ],
+   "transitionRefs": [
+    "urn:ujg:podbay-airlock:view-t1",
+    "urn:ujg:podbay-airlock:view-t2",
+    "urn:ujg:podbay-airlock:view-t3",
+    "urn:ujg:podbay-airlock:view-t4",
+    "urn:ujg:podbay-airlock:view-t5",
+    "urn:ujg:podbay-airlock:view-t6",
+    "urn:ujg:podbay-airlock:view-t7",
+    "urn:ujg:podbay-airlock:view-t8",
+    "urn:ujg:podbay-airlock:view-t9",
+    "urn:ujg:podbay-airlock:view-t10",
+    "urn:ujg:podbay-airlock:view-t11",
+    "urn:ujg:podbay-airlock:view-t12",
+    "urn:ujg:podbay-airlock:view-t13",
+    "urn:ujg:podbay-airlock:view-t14",
+    "urn:ujg:podbay-airlock:view-t15",
+    "urn:ujg:podbay-airlock:view-t16",
+    "urn:ujg:podbay-airlock:view-t17",
+    "urn:ujg:podbay-airlock:view-t18"
+   ],
+   "exitRefs": [
+    "urn:ujg:podbay-airlock:view-closed-exit",
+    "urn:ujg:podbay-airlock:view-downloaded-exit"
+   ]
+  },
+  {
+   "@id": "urn:ujg:podbay-airlock:edit-edit-entry",
+   "@type": "JourneyEntry",
+   "label": "Click “✎ Edit”, or a new file was just created",
+   "stateRef": "urn:ujg:podbay-airlock:edit-editor"
+  },
+  {
+   "@id": "urn:ujg:podbay-airlock:edit-editor",
+   "@type": "State",
+   "label": "Text field with “Saved as-is — your comments and formatting are kept.”, “Cancel” and “Save”"
+  },
+  {
+   "@id": "urn:ujg:podbay-airlock:edit-saving",
+   "@type": "State",
+   "label": "“Saving…”: the file is replaced only if it hasn’t changed since it was opened (If-Match)"
+  },
+  {
+   "@id": "urn:ujg:podbay-airlock:edit-conflict",
+   "@type": "State",
+   "label": "Banner: “Someone else changed this since you opened it — reopen it and reapply your edit.”; the draft stays in the editor"
+  },
+  {
+   "@id": "urn:ujg:podbay-airlock:edit-save-error",
+   "@type": "State",
+   "label": "Banner: “Couldn’t save …”, e.g. without write access; the draft stays in the editor"
+  },
+  {
+   "@id": "urn:ujg:podbay-airlock:edit-saved-exit",
+   "@type": "JourneyExit",
+   "label": "Saved; the new text is shown"
+  },
+  {
+   "@id": "urn:ujg:podbay-airlock:edit-dropped-exit",
+   "@type": "JourneyExit",
+   "label": "Editor closed without saving"
+  },
+  {
+   "@id": "urn:ujg:podbay-airlock:edit-t1",
+   "@type": "Transition",
+   "label": "Click “Save” or press Cmd/Ctrl+Enter",
+   "from": "urn:ujg:podbay-airlock:edit-editor",
+   "to": "urn:ujg:podbay-airlock:edit-saving",
+   "tags": [
+    "primary",
+    "pod-write"
+   ]
+  },
+  {
+   "@id": "urn:ujg:podbay-airlock:edit-t2",
+   "@type": "Transition",
+   "label": "Click “Cancel”, press Escape or open something else: the draft is gone without a question",
+   "from": "urn:ujg:podbay-airlock:edit-editor",
+   "to": "urn:ujg:podbay-airlock:edit-dropped-exit",
+   "tags": [
+    "cancel"
+   ]
+  },
+  {
+   "@id": "urn:ujg:podbay-airlock:edit-t3",
+   "@type": "Transition",
+   "label": "Server accepts",
+   "from": "urn:ujg:podbay-airlock:edit-saving",
+   "to": "urn:ujg:podbay-airlock:edit-saved-exit",
+   "tags": [
+    "primary",
+    "outcome"
+   ]
+  },
+  {
+   "@id": "urn:ujg:podbay-airlock:edit-t4",
+   "@type": "Transition",
+   "label": "Changed by someone else meanwhile",
+   "from": "urn:ujg:podbay-airlock:edit-saving",
+   "to": "urn:ujg:podbay-airlock:edit-conflict",
+   "tags": [
+    "error"
+   ]
+  },
+  {
+   "@id": "urn:ujg:podbay-airlock:edit-t5",
+   "@type": "Transition",
+   "label": "Server refuses or doesn’t answer",
+   "from": "urn:ujg:podbay-airlock:edit-saving",
+   "to": "urn:ujg:podbay-airlock:edit-save-error",
+   "tags": [
+    "error"
+   ]
+  },
+  {
+   "@id": "urn:ujg:podbay-airlock:edit-t6",
+   "@type": "Transition",
+   "label": "Copy the draft by hand, close and reopen the file",
+   "from": "urn:ujg:podbay-airlock:edit-conflict",
+   "to": "urn:ujg:podbay-airlock:edit-dropped-exit"
+  },
+  {
+   "@id": "urn:ujg:podbay-airlock:edit-t7",
+   "@type": "Transition",
+   "label": "Click “Save” again",
+   "from": "urn:ujg:podbay-airlock:edit-save-error",
+   "to": "urn:ujg:podbay-airlock:edit-saving",
+   "tags": [
+    "pod-write"
+   ]
+  },
+  {
+   "@id": "urn:ujg:podbay-airlock:edit-journey",
+   "@type": "Journey",
+   "label": "Edit a text file",
+   "defaultEntryRef": "urn:ujg:podbay-airlock:edit-edit-entry",
+   "entryRefs": [
+    "urn:ujg:podbay-airlock:edit-edit-entry"
+   ],
+   "stateRefs": [
+    "urn:ujg:podbay-airlock:edit-editor",
+    "urn:ujg:podbay-airlock:edit-saving",
+    "urn:ujg:podbay-airlock:edit-conflict",
+    "urn:ujg:podbay-airlock:edit-save-error"
+   ],
+   "transitionRefs": [
+    "urn:ujg:podbay-airlock:edit-t1",
+    "urn:ujg:podbay-airlock:edit-t2",
+    "urn:ujg:podbay-airlock:edit-t3",
+    "urn:ujg:podbay-airlock:edit-t4",
+    "urn:ujg:podbay-airlock:edit-t5",
+    "urn:ujg:podbay-airlock:edit-t6",
+    "urn:ujg:podbay-airlock:edit-t7"
+   ],
+   "exitRefs": [
+    "urn:ujg:podbay-airlock:edit-saved-exit",
+    "urn:ujg:podbay-airlock:edit-dropped-exit"
+   ]
+  },
+  {
+   "@id": "urn:ujg:podbay-airlock:upload-upload-entry",
+   "@type": "JourneyEntry",
+   "label": "Click “↑ Upload”",
+   "stateRef": "urn:ujg:podbay-airlock:upload-picker"
+  },
+  {
+   "@id": "urn:ujg:podbay-airlock:upload-picker",
+   "@type": "State",
+   "label": "The system’s file picker: several files at once, no folders; there is no drag and drop"
+  },
+  {
+   "@id": "urn:ujg:podbay-airlock:upload-check",
+   "@type": "State",
+   "label": "Names are compared with the listing on screen"
+  },
+  {
+   "@id": "urn:ujg:podbay-airlock:upload-skipped",
+   "@type": "State",
+   "label": "Banner: “Skipped … — already here. Uploading would have replaced them silently; rename or delete first.”"
+  },
+  {
+   "@id": "urn:ujg:podbay-airlock:upload-uploading",
+   "@type": "State",
+   "label": "“Uploading 3…”: the number of files, not progress; the button is locked meanwhile"
+  },
+  {
+   "@id": "urn:ujg:podbay-airlock:upload-failed",
+   "@type": "State",
+   "label": "Banner: “Couldn’t upload: …”; files that made it stay in the pod, and the listing is read again"
+  },
+  {
+   "@id": "urn:ujg:podbay-airlock:upload-done-exit",
+   "@type": "JourneyExit",
+   "label": "Files are in the container; they get whatever access the container hands down"
+  },
+  {
+   "@id": "urn:ujg:podbay-airlock:upload-none-exit",
+   "@type": "JourneyExit",
+   "label": "Nothing uploaded"
+  },
+  {
+   "@id": "urn:ujg:podbay-airlock:upload-t1",
+   "@type": "Transition",
+   "label": "Choose files",
+   "from": "urn:ujg:podbay-airlock:upload-picker",
+   "to": "urn:ujg:podbay-airlock:upload-check",
+   "tags": [
+    "primary"
+   ]
+  },
+  {
+   "@id": "urn:ujg:podbay-airlock:upload-t2",
+   "@type": "Transition",
+   "label": "Cancel the picker",
+   "from": "urn:ujg:podbay-airlock:upload-picker",
+   "to": "urn:ujg:podbay-airlock:upload-none-exit",
+   "tags": [
+    "cancel"
+   ]
+  },
+  {
+   "@id": "urn:ujg:podbay-airlock:upload-t3",
+   "@type": "Transition",
+   "label": "New names",
+   "from": "urn:ujg:podbay-airlock:upload-check",
+   "to": "urn:ujg:podbay-airlock:upload-uploading",
+   "tags": [
+    "primary",
+    "pod-write"
+   ]
+  },
+  {
+   "@id": "urn:ujg:podbay-airlock:upload-t4",
+   "@type": "Transition",
+   "label": "Some names already exist here",
+   "from": "urn:ujg:podbay-airlock:upload-check",
+   "to": "urn:ujg:podbay-airlock:upload-skipped",
+   "tags": [
+    "error"
+   ]
+  },
+  {
+   "@id": "urn:ujg:podbay-airlock:upload-t5",
+   "@type": "Transition",
+   "label": "The other files are uploaded anyway",
+   "from": "urn:ujg:podbay-airlock:upload-skipped",
+   "to": "urn:ujg:podbay-airlock:upload-uploading",
+   "tags": [
+    "pod-write"
+   ]
+  },
+  {
+   "@id": "urn:ujg:podbay-airlock:upload-t6",
+   "@type": "Transition",
+   "label": "All names existed",
+   "from": "urn:ujg:podbay-airlock:upload-skipped",
+   "to": "urn:ujg:podbay-airlock:upload-none-exit"
+  },
+  {
+   "@id": "urn:ujg:podbay-airlock:upload-t7",
+   "@type": "Transition",
+   "label": "All files stored",
+   "from": "urn:ujg:podbay-airlock:upload-uploading",
+   "to": "urn:ujg:podbay-airlock:upload-done-exit",
+   "tags": [
+    "primary",
+    "outcome"
+   ]
+  },
+  {
+   "@id": "urn:ujg:podbay-airlock:upload-t8",
+   "@type": "Transition",
+   "label": "One file fails (server and network errors only after up to four tries)",
+   "from": "urn:ujg:podbay-airlock:upload-uploading",
+   "to": "urn:ujg:podbay-airlock:upload-failed",
+   "tags": [
+    "error"
+   ]
+  },
+  {
+   "@id": "urn:ujg:podbay-airlock:upload-t9",
+   "@type": "Transition",
+   "label": "Choose the missing files again",
+   "from": "urn:ujg:podbay-airlock:upload-failed",
+   "to": "urn:ujg:podbay-airlock:upload-picker"
+  },
+  {
+   "@id": "urn:ujg:podbay-airlock:upload-t10",
+   "@type": "Transition",
+   "label": "Dismiss the banner",
+   "from": "urn:ujg:podbay-airlock:upload-failed",
+   "to": "urn:ujg:podbay-airlock:upload-none-exit",
+   "tags": [
+    "cancel"
+   ]
+  },
+  {
+   "@id": "urn:ujg:podbay-airlock:upload-journey",
+   "@type": "Journey",
+   "label": "Upload files",
+   "defaultEntryRef": "urn:ujg:podbay-airlock:upload-upload-entry",
+   "entryRefs": [
+    "urn:ujg:podbay-airlock:upload-upload-entry"
+   ],
+   "stateRefs": [
+    "urn:ujg:podbay-airlock:upload-picker",
+    "urn:ujg:podbay-airlock:upload-check",
+    "urn:ujg:podbay-airlock:upload-skipped",
+    "urn:ujg:podbay-airlock:upload-uploading",
+    "urn:ujg:podbay-airlock:upload-failed"
+   ],
+   "transitionRefs": [
+    "urn:ujg:podbay-airlock:upload-t1",
+    "urn:ujg:podbay-airlock:upload-t2",
+    "urn:ujg:podbay-airlock:upload-t3",
+    "urn:ujg:podbay-airlock:upload-t4",
+    "urn:ujg:podbay-airlock:upload-t5",
+    "urn:ujg:podbay-airlock:upload-t6",
+    "urn:ujg:podbay-airlock:upload-t7",
+    "urn:ujg:podbay-airlock:upload-t8",
+    "urn:ujg:podbay-airlock:upload-t9",
+    "urn:ujg:podbay-airlock:upload-t10"
+   ],
+   "exitRefs": [
+    "urn:ujg:podbay-airlock:upload-done-exit",
+    "urn:ujg:podbay-airlock:upload-none-exit"
+   ]
+  },
+  {
+   "@id": "urn:ujg:podbay-airlock:create-file-entry",
+   "@type": "JourneyEntry",
+   "label": "Click “+ File”",
+   "stateRef": "urn:ujg:podbay-airlock:create-file-dialog"
+  },
+  {
+   "@id": "urn:ujg:podbay-airlock:create-container-entry",
+   "@type": "JourneyEntry",
+   "label": "Click “+ Container”",
+   "stateRef": "urn:ujg:podbay-airlock:create-container-dialog"
+  },
+  {
+   "@id": "urn:ujg:podbay-airlock:create-file-dialog",
+   "@type": "State",
+   "label": "“New file”: name field; the content type is guessed from the extension and shown"
+  },
+  {
+   "@id": "urn:ujg:podbay-airlock:create-container-dialog",
+   "@type": "State",
+   "label": "“New container”: name field, “Created in the container you’re viewing.”"
+  },
+  {
+   "@id": "urn:ujg:podbay-airlock:create-creating",
+   "@type": "State",
+   "label": "The empty file or container is created"
+  },
+  {
+   "@id": "urn:ujg:podbay-airlock:create-exists",
+   "@type": "State",
+   "label": "Banner: “… already exists here.”; the dialog is closed"
+  },
+  {
+   "@id": "urn:ujg:podbay-airlock:create-failed",
+   "@type": "State",
+   "label": "Banner: “Couldn’t create …”"
+  },
+  {
+   "@id": "urn:ujg:podbay-airlock:create-edit",
+   "@type": "CompositeState",
+   "label": "Write the new file’s text",
+   "subjourneyRefs": [
+    "urn:ujg:podbay-airlock:edit-journey"
+   ]
+  },
+  {
+   "@id": "urn:ujg:podbay-airlock:create-done-exit",
+   "@type": "JourneyExit",
+   "label": "It is in the listing"
+  },
+  {
+   "@id": "urn:ujg:podbay-airlock:create-none-exit",
+   "@type": "JourneyExit",
+   "label": "Nothing created"
+  },
+  {
+   "@id": "urn:ujg:podbay-airlock:create-t1",
+   "@type": "Transition",
+   "label": "Click “Create” or press Enter",
+   "from": "urn:ujg:podbay-airlock:create-file-dialog",
+   "to": "urn:ujg:podbay-airlock:create-creating",
+   "tags": [
+    "primary",
+    "pod-write"
+   ]
+  },
+  {
+   "@id": "urn:ujg:podbay-airlock:create-t2",
+   "@type": "Transition",
+   "label": "Click “Create” or press Enter",
+   "from": "urn:ujg:podbay-airlock:create-container-dialog",
+   "to": "urn:ujg:podbay-airlock:create-creating",
+   "tags": [
+    "primary",
+    "pod-write"
+   ]
+  },
+  {
+   "@id": "urn:ujg:podbay-airlock:create-t3",
+   "@type": "Transition",
+   "label": "“Cancel”, click outside, or “Create” with an empty name",
+   "from": "urn:ujg:podbay-airlock:create-file-dialog",
+   "to": "urn:ujg:podbay-airlock:create-none-exit",
+   "tags": [
+    "cancel"
+   ]
+  },
+  {
+   "@id": "urn:ujg:podbay-airlock:create-t4",
+   "@type": "Transition",
+   "label": "“Cancel”, click outside, or “Create” with an empty name",
+   "from": "urn:ujg:podbay-airlock:create-container-dialog",
+   "to": "urn:ujg:podbay-airlock:create-none-exit",
+   "tags": [
+    "cancel"
+   ]
+  },
+  {
+   "@id": "urn:ujg:podbay-airlock:create-t5",
+   "@type": "Transition",
+   "label": "Name is taken",
+   "from": "urn:ujg:podbay-airlock:create-file-dialog",
+   "to": "urn:ujg:podbay-airlock:create-exists",
+   "tags": [
+    "error"
+   ]
+  },
+  {
+   "@id": "urn:ujg:podbay-airlock:create-t6",
+   "@type": "Transition",
+   "label": "Name is taken",
+   "from": "urn:ujg:podbay-airlock:create-container-dialog",
+   "to": "urn:ujg:podbay-airlock:create-exists",
+   "tags": [
+    "error"
+   ]
+  },
+  {
+   "@id": "urn:ujg:podbay-airlock:create-t7",
+   "@type": "Transition",
+   "label": "File created: it opens in the editor",
+   "from": "urn:ujg:podbay-airlock:create-creating",
+   "to": "urn:ujg:podbay-airlock:create-edit",
+   "tags": [
+    "primary"
+   ]
+  },
+  {
+   "@id": "urn:ujg:podbay-airlock:create-t8",
+   "@type": "Transition",
+   "label": "Container created",
+   "from": "urn:ujg:podbay-airlock:create-creating",
+   "to": "urn:ujg:podbay-airlock:create-done-exit",
+   "tags": [
+    "outcome"
+   ]
+  },
+  {
+   "@id": "urn:ujg:podbay-airlock:create-t9",
+   "@type": "Transition",
+   "label": "Server refuses",
+   "from": "urn:ujg:podbay-airlock:create-creating",
+   "to": "urn:ujg:podbay-airlock:create-failed",
+   "tags": [
+    "error"
+   ]
+  },
+  {
+   "@id": "urn:ujg:podbay-airlock:create-t10",
+   "@type": "Transition",
+   "label": "Saved, or left empty",
+   "from": "urn:ujg:podbay-airlock:create-edit",
+   "to": "urn:ujg:podbay-airlock:create-done-exit",
+   "tags": [
+    "outcome"
+   ]
+  },
+  {
+   "@id": "urn:ujg:podbay-airlock:create-t11",
+   "@type": "Transition",
+   "label": "Dismiss the banner and start again",
+   "from": "urn:ujg:podbay-airlock:create-exists",
+   "to": "urn:ujg:podbay-airlock:create-none-exit",
+   "tags": [
+    "back"
+   ]
+  },
+  {
+   "@id": "urn:ujg:podbay-airlock:create-t12",
+   "@type": "Transition",
+   "label": "Dismiss the banner",
+   "from": "urn:ujg:podbay-airlock:create-failed",
+   "to": "urn:ujg:podbay-airlock:create-none-exit",
+   "tags": [
+    "back"
+   ]
+  },
+  {
+   "@id": "urn:ujg:podbay-airlock:create-journey",
+   "@type": "Journey",
+   "label": "New file or container",
+   "defaultEntryRef": "urn:ujg:podbay-airlock:create-file-entry",
+   "entryRefs": [
+    "urn:ujg:podbay-airlock:create-file-entry",
+    "urn:ujg:podbay-airlock:create-container-entry"
+   ],
+   "stateRefs": [
+    "urn:ujg:podbay-airlock:create-file-dialog",
+    "urn:ujg:podbay-airlock:create-container-dialog",
+    "urn:ujg:podbay-airlock:create-creating",
+    "urn:ujg:podbay-airlock:create-exists",
+    "urn:ujg:podbay-airlock:create-failed",
+    "urn:ujg:podbay-airlock:create-edit"
+   ],
+   "transitionRefs": [
+    "urn:ujg:podbay-airlock:create-t1",
+    "urn:ujg:podbay-airlock:create-t2",
+    "urn:ujg:podbay-airlock:create-t3",
+    "urn:ujg:podbay-airlock:create-t4",
+    "urn:ujg:podbay-airlock:create-t5",
+    "urn:ujg:podbay-airlock:create-t6",
+    "urn:ujg:podbay-airlock:create-t7",
+    "urn:ujg:podbay-airlock:create-t8",
+    "urn:ujg:podbay-airlock:create-t9",
+    "urn:ujg:podbay-airlock:create-t10",
+    "urn:ujg:podbay-airlock:create-t11",
+    "urn:ujg:podbay-airlock:create-t12"
+   ],
+   "exitRefs": [
+    "urn:ujg:podbay-airlock:create-done-exit",
+    "urn:ujg:podbay-airlock:create-none-exit"
+   ]
+  },
+  {
+   "@id": "urn:ujg:podbay-airlock:menu-menu-entry",
+   "@type": "JourneyEntry",
+   "label": "Right-click a row",
+   "stateRef": "urn:ujg:podbay-airlock:menu-open"
+  },
+  {
+   "@id": "urn:ujg:podbay-airlock:menu-open",
+   "@type": "State",
+   "label": "Menu: “Open” or “Open container”, “Details and sharing” (containers only), “Copy URL”, “Open raw in new tab”, “Rename or move…”, “Delete…”"
+  },
+  {
+   "@id": "urn:ujg:podbay-airlock:menu-raw",
+   "@type": "State",
+   "label": "New browser tab with the bare URL, without Airlock’s sign-in: private files may be refused there"
+  },
+  {
+   "@id": "urn:ujg:podbay-airlock:menu-view",
+   "@type": "CompositeState",
+   "label": "Open a file",
+   "subjourneyRefs": [
+    "urn:ujg:podbay-airlock:view-journey"
+   ]
+  },
+  {
+   "@id": "urn:ujg:podbay-airlock:menu-browse",
+   "@type": "CompositeState",
+   "label": "Open a container",
+   "subjourneyRefs": [
+    "urn:ujg:podbay-airlock:browse-journey"
+   ]
+  },
+  {
+   "@id": "urn:ujg:podbay-airlock:menu-sharing",
+   "@type": "CompositeState",
+   "label": "Details and sharing of a container",
+   "subjourneyRefs": [
+    "urn:ujg:podbay-airlock:sharing-journey"
+   ]
+  },
+  {
+   "@id": "urn:ujg:podbay-airlock:menu-pass-on",
+   "@type": "CompositeState",
+   "label": "Send the URL to someone",
+   "subjourneyRefs": [
+    "urn:ujg:podbay-airlock:pass-on-journey"
+   ]
+  },
+  {
+   "@id": "urn:ujg:podbay-airlock:menu-move",
+   "@type": "CompositeState",
+   "label": "Rename or move",
+   "subjourneyRefs": [
+    "urn:ujg:podbay-airlock:move-journey"
+   ]
+  },
+  {
+   "@id": "urn:ujg:podbay-airlock:menu-delete",
+   "@type": "CompositeState",
+   "label": "Delete",
+   "subjourneyRefs": [
+    "urn:ujg:podbay-airlock:delete-journey"
+   ]
+  },
+  {
+   "@id": "urn:ujg:podbay-airlock:menu-done-exit",
+   "@type": "JourneyExit",
+   "label": "Back in the listing"
+  },
+  {
+   "@id": "urn:ujg:podbay-airlock:menu-t1",
+   "@type": "Transition",
+   "label": "“Open”",
+   "from": "urn:ujg:podbay-airlock:menu-open",
+   "to": "urn:ujg:podbay-airlock:menu-view"
+  },
+  {
+   "@id": "urn:ujg:podbay-airlock:menu-t2",
+   "@type": "Transition",
+   "label": "“Open container”",
+   "from": "urn:ujg:podbay-airlock:menu-open",
+   "to": "urn:ujg:podbay-airlock:menu-browse"
+  },
+  {
+   "@id": "urn:ujg:podbay-airlock:menu-t3",
+   "@type": "Transition",
+   "label": "“Details and sharing”",
+   "from": "urn:ujg:podbay-airlock:menu-open",
+   "to": "urn:ujg:podbay-airlock:menu-sharing",
+   "tags": [
+    "primary"
+   ]
+  },
+  {
+   "@id": "urn:ujg:podbay-airlock:menu-t4",
+   "@type": "Transition",
+   "label": "“Copy URL”",
+   "from": "urn:ujg:podbay-airlock:menu-open",
+   "to": "urn:ujg:podbay-airlock:menu-pass-on"
+  },
+  {
+   "@id": "urn:ujg:podbay-airlock:menu-t5",
+   "@type": "Transition",
+   "label": "“Open raw in new tab”",
+   "from": "urn:ujg:podbay-airlock:menu-open",
+   "to": "urn:ujg:podbay-airlock:menu-raw"
+  },
+  {
+   "@id": "urn:ujg:podbay-airlock:menu-t6",
+   "@type": "Transition",
+   "label": "“Rename or move…”",
+   "from": "urn:ujg:podbay-airlock:menu-open",
+   "to": "urn:ujg:podbay-airlock:menu-move"
+  },
+  {
+   "@id": "urn:ujg:podbay-airlock:menu-t7",
+   "@type": "Transition",
+   "label": "“Delete…”",
+   "from": "urn:ujg:podbay-airlock:menu-open",
+   "to": "urn:ujg:podbay-airlock:menu-delete",
+   "tags": [
+    "delete"
+   ]
+  },
+  {
+   "@id": "urn:ujg:podbay-airlock:menu-t8",
+   "@type": "Transition",
+   "label": "Click elsewhere",
+   "from": "urn:ujg:podbay-airlock:menu-open",
+   "to": "urn:ujg:podbay-airlock:menu-done-exit",
+   "tags": [
+    "cancel"
+   ]
+  },
+  {
+   "@id": "urn:ujg:podbay-airlock:menu-t9",
+   "@type": "Transition",
+   "label": "File closed",
+   "from": "urn:ujg:podbay-airlock:menu-view",
+   "to": "urn:ujg:podbay-airlock:menu-done-exit",
+   "tags": [
+    "back"
+   ]
+  },
+  {
+   "@id": "urn:ujg:podbay-airlock:menu-t10",
+   "@type": "Transition",
+   "label": "Container open",
+   "from": "urn:ujg:podbay-airlock:menu-browse",
+   "to": "urn:ujg:podbay-airlock:menu-done-exit",
+   "tags": [
+    "back"
+   ]
+  },
+  {
+   "@id": "urn:ujg:podbay-airlock:menu-t11",
+   "@type": "Transition",
+   "label": "Details closed",
+   "from": "urn:ujg:podbay-airlock:menu-sharing",
+   "to": "urn:ujg:podbay-airlock:menu-done-exit",
+   "tags": [
+    "back"
+   ]
+  },
+  {
+   "@id": "urn:ujg:podbay-airlock:menu-t12",
+   "@type": "Transition",
+   "label": "URL sent",
+   "from": "urn:ujg:podbay-airlock:menu-pass-on",
+   "to": "urn:ujg:podbay-airlock:menu-done-exit",
+   "tags": [
+    "back"
+   ]
+  },
+  {
+   "@id": "urn:ujg:podbay-airlock:menu-t13",
+   "@type": "Transition",
+   "label": "Moved or cancelled",
+   "from": "urn:ujg:podbay-airlock:menu-move",
+   "to": "urn:ujg:podbay-airlock:menu-done-exit",
+   "tags": [
+    "back"
+   ]
+  },
+  {
+   "@id": "urn:ujg:podbay-airlock:menu-t14",
+   "@type": "Transition",
+   "label": "Deleted or cancelled",
+   "from": "urn:ujg:podbay-airlock:menu-delete",
+   "to": "urn:ujg:podbay-airlock:menu-done-exit",
+   "tags": [
+    "back"
+   ]
+  },
+  {
+   "@id": "urn:ujg:podbay-airlock:menu-t15",
+   "@type": "Transition",
+   "label": "Back to the Airlock tab",
+   "from": "urn:ujg:podbay-airlock:menu-raw",
+   "to": "urn:ujg:podbay-airlock:menu-done-exit",
+   "tags": [
+    "back"
+   ]
+  },
+  {
+   "@id": "urn:ujg:podbay-airlock:menu-journey",
+   "@type": "Journey",
+   "label": "Right-click menu of a file or container",
+   "defaultEntryRef": "urn:ujg:podbay-airlock:menu-menu-entry",
+   "entryRefs": [
+    "urn:ujg:podbay-airlock:menu-menu-entry"
+   ],
+   "stateRefs": [
+    "urn:ujg:podbay-airlock:menu-open",
+    "urn:ujg:podbay-airlock:menu-raw",
+    "urn:ujg:podbay-airlock:menu-view",
+    "urn:ujg:podbay-airlock:menu-browse",
+    "urn:ujg:podbay-airlock:menu-sharing",
+    "urn:ujg:podbay-airlock:menu-pass-on",
+    "urn:ujg:podbay-airlock:menu-move",
+    "urn:ujg:podbay-airlock:menu-delete"
+   ],
+   "transitionRefs": [
+    "urn:ujg:podbay-airlock:menu-t1",
+    "urn:ujg:podbay-airlock:menu-t2",
+    "urn:ujg:podbay-airlock:menu-t3",
+    "urn:ujg:podbay-airlock:menu-t4",
+    "urn:ujg:podbay-airlock:menu-t5",
+    "urn:ujg:podbay-airlock:menu-t6",
+    "urn:ujg:podbay-airlock:menu-t7",
+    "urn:ujg:podbay-airlock:menu-t8",
+    "urn:ujg:podbay-airlock:menu-t9",
+    "urn:ujg:podbay-airlock:menu-t10",
+    "urn:ujg:podbay-airlock:menu-t11",
+    "urn:ujg:podbay-airlock:menu-t12",
+    "urn:ujg:podbay-airlock:menu-t13",
+    "urn:ujg:podbay-airlock:menu-t14",
+    "urn:ujg:podbay-airlock:menu-t15"
+   ],
+   "exitRefs": [
+    "urn:ujg:podbay-airlock:menu-done-exit"
+   ]
+  },
+  {
+   "@id": "urn:ujg:podbay-airlock:move-move-entry",
+   "@type": "JourneyEntry",
+   "label": "“Rename or move…”",
+   "stateRef": "urn:ujg:podbay-airlock:move-dialog"
+  },
+  {
+   "@id": "urn:ujg:podbay-airlock:move-dialog",
+   "@type": "State",
+   "label": "“Rename or move file/container”: the “New URL” is edited by hand (last part = name, path = place); warns “Sharing does not follow.” and “Nothing pointing at the old URL is updated.”"
+  },
+  {
+   "@id": "urn:ujg:podbay-airlock:move-moving",
+   "@type": "State",
+   "label": "“Moving…”: each file is copied, then its original deleted; for a container everything inside it too"
+  },
+  {
+   "@id": "urn:ujg:podbay-airlock:move-overwritten",
+   "@type": "State",
+   "label": "A file already at the new URL is replaced without any warning; an existing container is merged into"
+  },
+  {
+   "@id": "urn:ujg:podbay-airlock:move-inside",
+   "@type": "State",
+   "label": "Banner: “Can’t move … inside itself — that would nest it endlessly.”"
+  },
+  {
+   "@id": "urn:ujg:podbay-airlock:move-failed",
+   "@type": "State",
+   "label": "Banner: “Couldn’t move …”, saying that what was moved “now exists in both places”; in a container, files already moved are in fact only in the new place"
+  },
+  {
+   "@id": "urn:ujg:podbay-airlock:move-done-exit",
+   "@type": "JourneyExit",
+   "label": "It is at the new URL with the access of the new place; earlier grants on it are gone"
+  },
+  {
+   "@id": "urn:ujg:podbay-airlock:move-none-exit",
+   "@type": "JourneyExit",
+   "label": "Not moved"
+  },
+  {
+   "@id": "urn:ujg:podbay-airlock:move-t1",
+   "@type": "Transition",
+   "label": "Change the URL, click “Move” or press Enter",
+   "from": "urn:ujg:podbay-airlock:move-dialog",
+   "to": "urn:ujg:podbay-airlock:move-moving",
+   "tags": [
+    "primary",
+    "pod-write"
+   ]
+  },
+  {
+   "@id": "urn:ujg:podbay-airlock:move-t2",
+   "@type": "Transition",
+   "label": "“Cancel”, click outside or leave the URL as it is",
+   "from": "urn:ujg:podbay-airlock:move-dialog",
+   "to": "urn:ujg:podbay-airlock:move-none-exit",
+   "tags": [
+    "cancel"
+   ]
+  },
+  {
+   "@id": "urn:ujg:podbay-airlock:move-t3",
+   "@type": "Transition",
+   "label": "New URL lies inside the container itself",
+   "from": "urn:ujg:podbay-airlock:move-dialog",
+   "to": "urn:ujg:podbay-airlock:move-inside",
+   "tags": [
+    "error"
+   ]
+  },
+  {
+   "@id": "urn:ujg:podbay-airlock:move-t4",
+   "@type": "Transition",
+   "label": "Dismiss the banner",
+   "from": "urn:ujg:podbay-airlock:move-inside",
+   "to": "urn:ujg:podbay-airlock:move-none-exit",
+   "tags": [
+    "back"
+   ]
+  },
+  {
+   "@id": "urn:ujg:podbay-airlock:move-t5",
+   "@type": "Transition",
+   "label": "Everything copied and the originals deleted",
+   "from": "urn:ujg:podbay-airlock:move-moving",
+   "to": "urn:ujg:podbay-airlock:move-done-exit",
+   "tags": [
+    "primary",
+    "outcome"
+   ]
+  },
+  {
+   "@id": "urn:ujg:podbay-airlock:move-t6",
+   "@type": "Transition",
+   "label": "Something is already at the new URL",
+   "from": "urn:ujg:podbay-airlock:move-moving",
+   "to": "urn:ujg:podbay-airlock:move-overwritten",
+   "tags": [
+    "error"
+   ]
+  },
+  {
+   "@id": "urn:ujg:podbay-airlock:move-t7",
+   "@type": "Transition",
+   "label": "Move ends as usual",
+   "from": "urn:ujg:podbay-airlock:move-overwritten",
+   "to": "urn:ujg:podbay-airlock:move-done-exit"
+  },
+  {
+   "@id": "urn:ujg:podbay-airlock:move-t8",
+   "@type": "Transition",
+   "label": "A copy or delete fails",
+   "from": "urn:ujg:podbay-airlock:move-moving",
+   "to": "urn:ujg:podbay-airlock:move-failed",
+   "tags": [
+    "error"
+   ]
+  },
+  {
+   "@id": "urn:ujg:podbay-airlock:move-t9",
+   "@type": "Transition",
+   "label": "Check both places in the listing",
+   "from": "urn:ujg:podbay-airlock:move-failed",
+   "to": "urn:ujg:podbay-airlock:move-none-exit"
+  },
+  {
+   "@id": "urn:ujg:podbay-airlock:move-journey",
+   "@type": "Journey",
+   "label": "Rename or move",
+   "defaultEntryRef": "urn:ujg:podbay-airlock:move-move-entry",
+   "entryRefs": [
+    "urn:ujg:podbay-airlock:move-move-entry"
+   ],
+   "stateRefs": [
+    "urn:ujg:podbay-airlock:move-dialog",
+    "urn:ujg:podbay-airlock:move-moving",
+    "urn:ujg:podbay-airlock:move-overwritten",
+    "urn:ujg:podbay-airlock:move-inside",
+    "urn:ujg:podbay-airlock:move-failed"
+   ],
+   "transitionRefs": [
+    "urn:ujg:podbay-airlock:move-t1",
+    "urn:ujg:podbay-airlock:move-t2",
+    "urn:ujg:podbay-airlock:move-t3",
+    "urn:ujg:podbay-airlock:move-t4",
+    "urn:ujg:podbay-airlock:move-t5",
+    "urn:ujg:podbay-airlock:move-t6",
+    "urn:ujg:podbay-airlock:move-t7",
+    "urn:ujg:podbay-airlock:move-t8",
+    "urn:ujg:podbay-airlock:move-t9"
+   ],
+   "exitRefs": [
+    "urn:ujg:podbay-airlock:move-done-exit",
+    "urn:ujg:podbay-airlock:move-none-exit"
+   ]
+  },
+  {
+   "@id": "urn:ujg:podbay-airlock:delete-delete-entry",
+   "@type": "JourneyEntry",
+   "label": "“Delete…”",
+   "stateRef": "urn:ujg:podbay-airlock:delete-dialog"
+  },
+  {
+   "@id": "urn:ujg:podbay-airlock:delete-dialog",
+   "@type": "State",
+   "label": "“Delete file?” or “Delete container?”: “This permanently removes it from your pod and cannot be undone.”"
+  },
+  {
+   "@id": "urn:ujg:podbay-airlock:delete-recursive",
+   "@type": "State",
+   "label": "“Delete everything inside it too” ticked: one request per resource, deepest first, no undo; off again each time the dialog opens"
+  },
+  {
+   "@id": "urn:ujg:podbay-airlock:delete-deleting",
+   "@type": "State",
+   "label": "Being deleted"
+  },
+  {
+   "@id": "urn:ujg:podbay-airlock:delete-failed",
+   "@type": "State",
+   "label": "Banner: “Couldn’t delete …”; what was already deleted stays deleted, and the listing is read again"
+  },
+  {
+   "@id": "urn:ujg:podbay-airlock:delete-done-exit",
+   "@type": "JourneyExit",
+   "label": "Gone from the pod and the listing"
+  },
+  {
+   "@id": "urn:ujg:podbay-airlock:delete-none-exit",
+   "@type": "JourneyExit",
+   "label": "Not (completely) deleted"
+  },
+  {
+   "@id": "urn:ujg:podbay-airlock:delete-t1",
+   "@type": "Transition",
+   "label": "Click “Delete”",
+   "from": "urn:ujg:podbay-airlock:delete-dialog",
+   "to": "urn:ujg:podbay-airlock:delete-deleting",
+   "tags": [
+    "primary",
+    "delete",
+    "pod-write"
+   ]
+  },
+  {
+   "@id": "urn:ujg:podbay-airlock:delete-t2",
+   "@type": "Transition",
+   "label": "Container: tick “Delete everything inside it too”",
+   "from": "urn:ujg:podbay-airlock:delete-dialog",
+   "to": "urn:ujg:podbay-airlock:delete-recursive"
+  },
+  {
+   "@id": "urn:ujg:podbay-airlock:delete-t3",
+   "@type": "Transition",
+   "label": "Click “Delete”",
+   "from": "urn:ujg:podbay-airlock:delete-recursive",
+   "to": "urn:ujg:podbay-airlock:delete-deleting",
+   "tags": [
+    "delete",
+    "pod-write"
+   ]
+  },
+  {
+   "@id": "urn:ujg:podbay-airlock:delete-t4",
+   "@type": "Transition",
+   "label": "“Cancel” or click outside",
+   "from": "urn:ujg:podbay-airlock:delete-dialog",
+   "to": "urn:ujg:podbay-airlock:delete-none-exit",
+   "tags": [
+    "cancel"
+   ]
+  },
+  {
+   "@id": "urn:ujg:podbay-airlock:delete-t5",
+   "@type": "Transition",
+   "label": "Server confirms",
+   "from": "urn:ujg:podbay-airlock:delete-deleting",
+   "to": "urn:ujg:podbay-airlock:delete-done-exit",
+   "tags": [
+    "primary",
+    "outcome"
+   ]
+  },
+  {
+   "@id": "urn:ujg:podbay-airlock:delete-t6",
+   "@type": "Transition",
+   "label": "Refused, or the container isn’t empty and the box wasn’t ticked",
+   "from": "urn:ujg:podbay-airlock:delete-deleting",
+   "to": "urn:ujg:podbay-airlock:delete-failed",
+   "tags": [
+    "error"
+   ]
+  },
+  {
+   "@id": "urn:ujg:podbay-airlock:delete-t7",
+   "@type": "Transition",
+   "label": "Dismiss the banner",
+   "from": "urn:ujg:podbay-airlock:delete-failed",
+   "to": "urn:ujg:podbay-airlock:delete-none-exit",
+   "tags": [
+    "back"
+   ]
+  },
+  {
+   "@id": "urn:ujg:podbay-airlock:delete-journey",
+   "@type": "Journey",
+   "label": "Delete a file or container",
+   "defaultEntryRef": "urn:ujg:podbay-airlock:delete-delete-entry",
+   "entryRefs": [
+    "urn:ujg:podbay-airlock:delete-delete-entry"
+   ],
+   "stateRefs": [
+    "urn:ujg:podbay-airlock:delete-dialog",
+    "urn:ujg:podbay-airlock:delete-recursive",
+    "urn:ujg:podbay-airlock:delete-deleting",
+    "urn:ujg:podbay-airlock:delete-failed"
+   ],
+   "transitionRefs": [
+    "urn:ujg:podbay-airlock:delete-t1",
+    "urn:ujg:podbay-airlock:delete-t2",
+    "urn:ujg:podbay-airlock:delete-t3",
+    "urn:ujg:podbay-airlock:delete-t4",
+    "urn:ujg:podbay-airlock:delete-t5",
+    "urn:ujg:podbay-airlock:delete-t6",
+    "urn:ujg:podbay-airlock:delete-t7"
+   ],
+   "exitRefs": [
+    "urn:ujg:podbay-airlock:delete-done-exit",
+    "urn:ujg:podbay-airlock:delete-none-exit"
+   ]
+  },
+  {
+   "@id": "urn:ujg:podbay-airlock:sharing-details-entry",
+   "@type": "JourneyEntry",
+   "label": "Details of a file or container are open",
+   "stateRef": "urn:ujg:podbay-airlock:sharing-checking"
+  },
+  {
+   "@id": "urn:ujg:podbay-airlock:sharing-checking",
+   "@type": "State",
+   "label": "“Sharing”: “Checking…”; Airlock asks the pod whether it uses WAC or ACP (Solid’s two permission systems) and supports both"
+  },
+  {
+   "@id": "urn:ujg:podbay-airlock:sharing-pane",
+   "@type": "State",
+   "label": "“Set on this file/container”: “Everyone”, “Anyone signed in”, then each person with their rights and “Revoke”, or “Nobody has been given access here.”; below it the form for a person"
+  },
+  {
+   "@id": "urn:ujg:podbay-airlock:sharing-inherited",
+   "@type": "State",
+   "label": "“Inherited from” a container above, and “Everything inside this container”: shown for reading only, without “Revoke”; an “Also wrote …” note from a container changed earlier can still stand below, although it has nothing to do with this file"
+  },
+  {
+   "@id": "urn:ujg:podbay-airlock:sharing-denied",
+   "@type": "State",
+   "label": "“Only someone with control access can see how this resource is shared — so this is someone else’s to change, not yours.”, with the reason under “Why”"
+  },
+  {
+   "@id": "urn:ujg:podbay-airlock:sharing-wac-nonrdf",
+   "@type": "State",
+   "label": "WAC pods only: the same “someone else’s” message on your own pictures, PDFs and plain text files, because Airlock asks for the content as RDF to read the rules; they can only be shared through their container"
+  },
+  {
+   "@id": "urn:ujg:podbay-airlock:sharing-looks-unshared",
+   "@type": "State",
+   "label": "Someone else’s RDF file that you may read, in containers you may read: the pane wrongly says “Nobody has been given access here.” and offers all controls"
+  },
+  {
+   "@id": "urn:ujg:podbay-airlock:sharing-acl-text",
+   "@type": "State",
+   "label": "“Access control resource” under “Attached”: the raw rules as text, editable by hand if you have control access (a 404 if the resource has no rules of its own)"
+  },
+  {
+   "@id": "urn:ujg:podbay-airlock:sharing-person",
+   "@type": "CompositeState",
+   "label": "Share with one person",
+   "subjourneyRefs": [
+    "urn:ujg:podbay-airlock:person-journey"
+   ]
+  },
+  {
+   "@id": "urn:ujg:podbay-airlock:sharing-public",
+   "@type": "CompositeState",
+   "label": "Make it readable by anyone",
+   "subjourneyRefs": [
+    "urn:ujg:podbay-airlock:public-journey"
+   ]
+  },
+  {
+   "@id": "urn:ujg:podbay-airlock:sharing-signed-in",
+   "@type": "CompositeState",
+   "label": "Let anyone signed in add to it",
+   "subjourneyRefs": [
+    "urn:ujg:podbay-airlock:signed-in-journey"
+   ]
+  },
+  {
+   "@id": "urn:ujg:podbay-airlock:sharing-revoke",
+   "@type": "CompositeState",
+   "label": "Take access away from a person",
+   "subjourneyRefs": [
+    "urn:ujg:podbay-airlock:revoke-journey"
+   ]
+  },
+  {
+   "@id": "urn:ujg:podbay-airlock:sharing-closed-exit",
+   "@type": "JourneyExit",
+   "label": "Details closed"
+  },
+  {
+   "@id": "urn:ujg:podbay-airlock:sharing-t1",
+   "@type": "Transition",
+   "label": "Rules read",
+   "from": "urn:ujg:podbay-airlock:sharing-checking",
+   "to": "urn:ujg:podbay-airlock:sharing-pane",
+   "tags": [
+    "primary"
+   ]
+  },
+  {
+   "@id": "urn:ujg:podbay-airlock:sharing-t2",
+   "@type": "Transition",
+   "label": "Rules can’t be read",
+   "from": "urn:ujg:podbay-airlock:sharing-checking",
+   "to": "urn:ujg:podbay-airlock:sharing-denied",
+   "tags": [
+    "error"
+   ]
+  },
+  {
+   "@id": "urn:ujg:podbay-airlock:sharing-t3",
+   "@type": "Transition",
+   "label": "Own picture, PDF or plain text file on a WAC pod",
+   "from": "urn:ujg:podbay-airlock:sharing-checking",
+   "to": "urn:ujg:podbay-airlock:sharing-wac-nonrdf",
+   "tags": [
+    "error"
+   ]
+  },
+  {
+   "@id": "urn:ujg:podbay-airlock:sharing-t4",
+   "@type": "Transition",
+   "label": "Someone else’s resource, refusal not recognised",
+   "from": "urn:ujg:podbay-airlock:sharing-checking",
+   "to": "urn:ujg:podbay-airlock:sharing-looks-unshared",
+   "tags": [
+    "error"
+   ]
+  },
+  {
+   "@id": "urn:ujg:podbay-airlock:sharing-t5",
+   "@type": "Transition",
+   "label": "Fill in “Give access to a WebID”",
+   "from": "urn:ujg:podbay-airlock:sharing-pane",
+   "to": "urn:ujg:podbay-airlock:sharing-person",
+   "tags": [
+    "primary"
+   ]
+  },
+  {
+   "@id": "urn:ujg:podbay-airlock:sharing-t6",
+   "@type": "Transition",
+   "label": "Click “Readable by anyone”",
+   "from": "urn:ujg:podbay-airlock:sharing-pane",
+   "to": "urn:ujg:podbay-airlock:sharing-public",
+   "tags": [
+    "primary"
+   ]
+  },
+  {
+   "@id": "urn:ujg:podbay-airlock:sharing-t7",
+   "@type": "Transition",
+   "label": "Click “Anyone signed in may add to this”",
+   "from": "urn:ujg:podbay-airlock:sharing-pane",
+   "to": "urn:ujg:podbay-airlock:sharing-signed-in"
+  },
+  {
+   "@id": "urn:ujg:podbay-airlock:sharing-t8",
+   "@type": "Transition",
+   "label": "Click “Revoke” next to a person",
+   "from": "urn:ujg:podbay-airlock:sharing-pane",
+   "to": "urn:ujg:podbay-airlock:sharing-revoke"
+  },
+  {
+   "@id": "urn:ujg:podbay-airlock:sharing-t9",
+   "@type": "Transition",
+   "label": "Done or cancelled: after a change the rules are read again",
+   "from": "urn:ujg:podbay-airlock:sharing-person",
+   "to": "urn:ujg:podbay-airlock:sharing-checking",
+   "tags": [
+    "back"
+   ]
+  },
+  {
+   "@id": "urn:ujg:podbay-airlock:sharing-t10",
+   "@type": "Transition",
+   "label": "Done or cancelled: after a change the rules are read again",
+   "from": "urn:ujg:podbay-airlock:sharing-public",
+   "to": "urn:ujg:podbay-airlock:sharing-checking",
+   "tags": [
+    "back"
+   ]
+  },
+  {
+   "@id": "urn:ujg:podbay-airlock:sharing-t11",
+   "@type": "Transition",
+   "label": "Done or cancelled: after a change the rules are read again",
+   "from": "urn:ujg:podbay-airlock:sharing-signed-in",
+   "to": "urn:ujg:podbay-airlock:sharing-checking",
+   "tags": [
+    "back"
+   ]
+  },
+  {
+   "@id": "urn:ujg:podbay-airlock:sharing-t12",
+   "@type": "Transition",
+   "label": "Done or cancelled: after a change the rules are read again",
+   "from": "urn:ujg:podbay-airlock:sharing-revoke",
+   "to": "urn:ujg:podbay-airlock:sharing-checking",
+   "tags": [
+    "back"
+   ]
+  },
+  {
+   "@id": "urn:ujg:podbay-airlock:sharing-t13",
+   "@type": "Transition",
+   "label": "Access comes from a container",
+   "from": "urn:ujg:podbay-airlock:sharing-pane",
+   "to": "urn:ujg:podbay-airlock:sharing-inherited"
+  },
+  {
+   "@id": "urn:ujg:podbay-airlock:sharing-t14",
+   "@type": "Transition",
+   "label": "Open that container’s “Details and sharing” to change it there",
+   "from": "urn:ujg:podbay-airlock:sharing-inherited",
+   "to": "urn:ujg:podbay-airlock:sharing-checking"
+  },
+  {
+   "@id": "urn:ujg:podbay-airlock:sharing-t15",
+   "@type": "Transition",
+   "label": "Back to the resource’s own rules",
+   "from": "urn:ujg:podbay-airlock:sharing-inherited",
+   "to": "urn:ujg:podbay-airlock:sharing-pane",
+   "tags": [
+    "back"
+   ]
+  },
+  {
+   "@id": "urn:ujg:podbay-airlock:sharing-t16",
+   "@type": "Transition",
+   "label": "Click “Access control resource”",
+   "from": "urn:ujg:podbay-airlock:sharing-pane",
+   "to": "urn:ujg:podbay-airlock:sharing-acl-text"
+  },
+  {
+   "@id": "urn:ujg:podbay-airlock:sharing-t17",
+   "@type": "Transition",
+   "label": "Close it",
+   "from": "urn:ujg:podbay-airlock:sharing-acl-text",
+   "to": "urn:ujg:podbay-airlock:sharing-closed-exit",
+   "tags": [
+    "back"
+   ]
+  },
+  {
+   "@id": "urn:ujg:podbay-airlock:sharing-t18",
+   "@type": "Transition",
+   "label": "Open the container’s “Details and sharing” instead",
+   "from": "urn:ujg:podbay-airlock:sharing-wac-nonrdf",
+   "to": "urn:ujg:podbay-airlock:sharing-checking"
+  },
+  {
+   "@id": "urn:ujg:podbay-airlock:sharing-t19",
+   "@type": "Transition",
+   "label": "Click ✕",
+   "from": "urn:ujg:podbay-airlock:sharing-wac-nonrdf",
+   "to": "urn:ujg:podbay-airlock:sharing-closed-exit",
+   "tags": [
+    "back"
+   ]
+  },
+  {
+   "@id": "urn:ujg:podbay-airlock:sharing-t20",
+   "@type": "Transition",
+   "label": "Click ✕",
+   "from": "urn:ujg:podbay-airlock:sharing-looks-unshared",
+   "to": "urn:ujg:podbay-airlock:sharing-closed-exit",
+   "tags": [
+    "back"
+   ]
+  },
+  {
+   "@id": "urn:ujg:podbay-airlock:sharing-t21",
+   "@type": "Transition",
+   "label": "Click ✕",
+   "from": "urn:ujg:podbay-airlock:sharing-denied",
+   "to": "urn:ujg:podbay-airlock:sharing-closed-exit",
+   "tags": [
+    "back"
+   ]
+  },
+  {
+   "@id": "urn:ujg:podbay-airlock:sharing-t22",
+   "@type": "Transition",
+   "label": "Click ✕",
+   "from": "urn:ujg:podbay-airlock:sharing-pane",
+   "to": "urn:ujg:podbay-airlock:sharing-closed-exit",
+   "tags": [
+    "back"
+   ]
+  },
+  {
+   "@id": "urn:ujg:podbay-airlock:sharing-journey",
+   "@type": "Journey",
+   "label": "See and change sharing",
+   "defaultEntryRef": "urn:ujg:podbay-airlock:sharing-details-entry",
+   "entryRefs": [
+    "urn:ujg:podbay-airlock:sharing-details-entry"
+   ],
+   "stateRefs": [
+    "urn:ujg:podbay-airlock:sharing-checking",
+    "urn:ujg:podbay-airlock:sharing-pane",
+    "urn:ujg:podbay-airlock:sharing-inherited",
+    "urn:ujg:podbay-airlock:sharing-denied",
+    "urn:ujg:podbay-airlock:sharing-wac-nonrdf",
+    "urn:ujg:podbay-airlock:sharing-looks-unshared",
+    "urn:ujg:podbay-airlock:sharing-acl-text",
+    "urn:ujg:podbay-airlock:sharing-person",
+    "urn:ujg:podbay-airlock:sharing-public",
+    "urn:ujg:podbay-airlock:sharing-signed-in",
+    "urn:ujg:podbay-airlock:sharing-revoke"
+   ],
+   "transitionRefs": [
+    "urn:ujg:podbay-airlock:sharing-t1",
+    "urn:ujg:podbay-airlock:sharing-t2",
+    "urn:ujg:podbay-airlock:sharing-t3",
+    "urn:ujg:podbay-airlock:sharing-t4",
+    "urn:ujg:podbay-airlock:sharing-t5",
+    "urn:ujg:podbay-airlock:sharing-t6",
+    "urn:ujg:podbay-airlock:sharing-t7",
+    "urn:ujg:podbay-airlock:sharing-t8",
+    "urn:ujg:podbay-airlock:sharing-t9",
+    "urn:ujg:podbay-airlock:sharing-t10",
+    "urn:ujg:podbay-airlock:sharing-t11",
+    "urn:ujg:podbay-airlock:sharing-t12",
+    "urn:ujg:podbay-airlock:sharing-t13",
+    "urn:ujg:podbay-airlock:sharing-t14",
+    "urn:ujg:podbay-airlock:sharing-t15",
+    "urn:ujg:podbay-airlock:sharing-t16",
+    "urn:ujg:podbay-airlock:sharing-t17",
+    "urn:ujg:podbay-airlock:sharing-t18",
+    "urn:ujg:podbay-airlock:sharing-t19",
+    "urn:ujg:podbay-airlock:sharing-t20",
+    "urn:ujg:podbay-airlock:sharing-t21",
+    "urn:ujg:podbay-airlock:sharing-t22"
+   ],
+   "exitRefs": [
+    "urn:ujg:podbay-airlock:sharing-closed-exit"
+   ]
+  },
+  {
+   "@id": "urn:ujg:podbay-airlock:person-person-entry",
+   "@type": "JourneyEntry",
+   "label": "“Give access to a WebID”",
+   "stateRef": "urn:ujg:podbay-airlock:person-form"
+  },
+  {
+   "@id": "urn:ujg:podbay-airlock:person-form",
+   "@type": "State",
+   "label": "WebID field; “Read” (ticked), “Append”, “Write”; for containers “and everything inside it” (ticked). No contact list and no search; only a start with “http” is checked"
+  },
+  {
+   "@id": "urn:ujg:podbay-airlock:person-only-container",
+   "@type": "State",
+   "label": "“and everything inside it” unticked: only the container itself is shared; rights given on the contents earlier stay"
+  },
+  {
+   "@id": "urn:ujg:podbay-airlock:person-applying",
+   "@type": "State",
+   "label": "“Applying…”: exactly the ticked rights are set, so granting again also changes a person’s rights; on WAC a file without rules of its own gets its own copy and no longer follows its container"
+  },
+  {
+   "@id": "urn:ujg:podbay-airlock:person-container-acp",
+   "@type": "State",
+   "label": "ACP container: “Also wrote an ACP member policy, so the rule applies to everything in this container.”; whether it arrives isn’t checked"
+  },
+  {
+   "@id": "urn:ujg:podbay-airlock:person-container-wac",
+   "@type": "State",
+   "label": "WAC container: “Also wrote an acl:default authorisation, so the rule applies to everything in this container.”; one file inside is tested if there is one and this container is the one listed"
+  },
+  {
+   "@id": "urn:ujg:podbay-airlock:person-reached",
+   "@type": "State",
+   "label": "“Checked “…” inside this container: the grant reached it.”"
+  },
+  {
+   "@id": "urn:ujg:podbay-airlock:person-not-reached",
+   "@type": "State",
+   "label": "“… the grant did NOT reach it. A file with its own access rules doesn’t inherit the container’s — grant on that file directly.”; also shown wrongly when only “Append” was given, since just reading is tested"
+  },
+  {
+   "@id": "urn:ujg:podbay-airlock:person-half",
+   "@type": "State",
+   "label": "“Couldn’t write the rule that makes this container’s contents inherit the grant …. The container itself was still changed.”"
+  },
+  {
+   "@id": "urn:ujg:podbay-airlock:person-error",
+   "@type": "State",
+   "label": "Banner: “Couldn’t change access for …” at the top of the page, out of sight while you are scrolled down at the form; the WebID field is already empty again"
+  },
+  {
+   "@id": "urn:ujg:podbay-airlock:person-silent",
+   "@type": "State",
+   "label": "The pod refused to save the rule, but no message appears: the person is just missing from the list"
+  },
+  {
+   "@id": "urn:ujg:podbay-airlock:person-pass-on",
+   "@type": "CompositeState",
+   "label": "Send the URL to that person",
+   "subjourneyRefs": [
+    "urn:ujg:podbay-airlock:pass-on-journey"
+   ]
+  },
+  {
+   "@id": "urn:ujg:podbay-airlock:person-shared-exit",
+   "@type": "JourneyExit",
+   "label": "The person is listed with their rights"
+  },
+  {
+   "@id": "urn:ujg:podbay-airlock:person-none-exit",
+   "@type": "JourneyExit",
+   "label": "Not shared"
+  },
+  {
+   "@id": "urn:ujg:podbay-airlock:person-t1",
+   "@type": "Transition",
+   "label": "Click “Grant”",
+   "from": "urn:ujg:podbay-airlock:person-form",
+   "to": "urn:ujg:podbay-airlock:person-applying",
+   "tags": [
+    "primary",
+    "pod-write"
+   ]
+  },
+  {
+   "@id": "urn:ujg:podbay-airlock:person-t2",
+   "@type": "Transition",
+   "label": "Container: untick “and everything inside it”",
+   "from": "urn:ujg:podbay-airlock:person-form",
+   "to": "urn:ujg:podbay-airlock:person-only-container"
+  },
+  {
+   "@id": "urn:ujg:podbay-airlock:person-t3",
+   "@type": "Transition",
+   "label": "Click “Grant”",
+   "from": "urn:ujg:podbay-airlock:person-only-container",
+   "to": "urn:ujg:podbay-airlock:person-applying",
+   "tags": [
+    "pod-write"
+   ]
+  },
+  {
+   "@id": "urn:ujg:podbay-airlock:person-t4",
+   "@type": "Transition",
+   "label": "Leave the form (“Grant” stays grey without a WebID and at least one right)",
+   "from": "urn:ujg:podbay-airlock:person-form",
+   "to": "urn:ujg:podbay-airlock:person-none-exit",
+   "tags": [
+    "cancel"
+   ]
+  },
+  {
+   "@id": "urn:ujg:podbay-airlock:person-t5",
+   "@type": "Transition",
+   "label": "File, or only the container: person listed, no further note",
+   "from": "urn:ujg:podbay-airlock:person-applying",
+   "to": "urn:ujg:podbay-airlock:person-pass-on",
+   "tags": [
+    "primary"
+   ]
+  },
+  {
+   "@id": "urn:ujg:podbay-airlock:person-t6",
+   "@type": "Transition",
+   "label": "Container with its contents, ACP pod",
+   "from": "urn:ujg:podbay-airlock:person-applying",
+   "to": "urn:ujg:podbay-airlock:person-container-acp"
+  },
+  {
+   "@id": "urn:ujg:podbay-airlock:person-t7",
+   "@type": "Transition",
+   "label": "Container with its contents, WAC pod",
+   "from": "urn:ujg:podbay-airlock:person-applying",
+   "to": "urn:ujg:podbay-airlock:person-container-wac"
+  },
+  {
+   "@id": "urn:ujg:podbay-airlock:person-t8",
+   "@type": "Transition",
+   "label": "Container shared, contents not",
+   "from": "urn:ujg:podbay-airlock:person-applying",
+   "to": "urn:ujg:podbay-airlock:person-half",
+   "tags": [
+    "error"
+   ]
+  },
+  {
+   "@id": "urn:ujg:podbay-airlock:person-t9",
+   "@type": "Transition",
+   "label": "Request fails",
+   "from": "urn:ujg:podbay-airlock:person-applying",
+   "to": "urn:ujg:podbay-airlock:person-error",
+   "tags": [
+    "error"
+   ]
+  },
+  {
+   "@id": "urn:ujg:podbay-airlock:person-t10",
+   "@type": "Transition",
+   "label": "Saving refused inside the library",
+   "from": "urn:ujg:podbay-airlock:person-applying",
+   "to": "urn:ujg:podbay-airlock:person-silent",
+   "tags": [
+    "error"
+   ]
+  },
+  {
+   "@id": "urn:ujg:podbay-airlock:person-t11",
+   "@type": "Transition",
+   "label": "Tell the person",
+   "from": "urn:ujg:podbay-airlock:person-container-acp",
+   "to": "urn:ujg:podbay-airlock:person-pass-on"
+  },
+  {
+   "@id": "urn:ujg:podbay-airlock:person-t12",
+   "@type": "Transition",
+   "label": "Test file is readable for the person",
+   "from": "urn:ujg:podbay-airlock:person-container-wac",
+   "to": "urn:ujg:podbay-airlock:person-reached"
+  },
+  {
+   "@id": "urn:ujg:podbay-airlock:person-t13",
+   "@type": "Transition",
+   "label": "Nothing to test",
+   "from": "urn:ujg:podbay-airlock:person-container-wac",
+   "to": "urn:ujg:podbay-airlock:person-shared-exit"
+  },
+  {
+   "@id": "urn:ujg:podbay-airlock:person-t14",
+   "@type": "Transition",
+   "label": "Test file isn’t readable for the person",
+   "from": "urn:ujg:podbay-airlock:person-container-wac",
+   "to": "urn:ujg:podbay-airlock:person-not-reached",
+   "tags": [
+    "error"
+   ]
+  },
+  {
+   "@id": "urn:ujg:podbay-airlock:person-t15",
+   "@type": "Transition",
+   "label": "Tell the person",
+   "from": "urn:ujg:podbay-airlock:person-reached",
+   "to": "urn:ujg:podbay-airlock:person-pass-on"
+  },
+  {
+   "@id": "urn:ujg:podbay-airlock:person-t16",
+   "@type": "Transition",
+   "label": "Share that file separately",
+   "from": "urn:ujg:podbay-airlock:person-not-reached",
+   "to": "urn:ujg:podbay-airlock:person-shared-exit"
+  },
+  {
+   "@id": "urn:ujg:podbay-airlock:person-t17",
+   "@type": "Transition",
+   "label": "Try again",
+   "from": "urn:ujg:podbay-airlock:person-half",
+   "to": "urn:ujg:podbay-airlock:person-form"
+  },
+  {
+   "@id": "urn:ujg:podbay-airlock:person-t18",
+   "@type": "Transition",
+   "label": "Enter the WebID again",
+   "from": "urn:ujg:podbay-airlock:person-error",
+   "to": "urn:ujg:podbay-airlock:person-form"
+  },
+  {
+   "@id": "urn:ujg:podbay-airlock:person-t19",
+   "@type": "Transition",
+   "label": "Notice it in the list",
+   "from": "urn:ujg:podbay-airlock:person-silent",
+   "to": "urn:ujg:podbay-airlock:person-none-exit"
+  },
+  {
+   "@id": "urn:ujg:podbay-airlock:person-t20",
+   "@type": "Transition",
+   "label": "Person knows the URL",
+   "from": "urn:ujg:podbay-airlock:person-pass-on",
+   "to": "urn:ujg:podbay-airlock:person-shared-exit",
+   "tags": [
+    "outcome"
+   ]
+  },
+  {
+   "@id": "urn:ujg:podbay-airlock:person-journey",
+   "@type": "Journey",
+   "label": "Share with one person",
+   "defaultEntryRef": "urn:ujg:podbay-airlock:person-person-entry",
+   "entryRefs": [
+    "urn:ujg:podbay-airlock:person-person-entry"
+   ],
+   "stateRefs": [
+    "urn:ujg:podbay-airlock:person-form",
+    "urn:ujg:podbay-airlock:person-only-container",
+    "urn:ujg:podbay-airlock:person-applying",
+    "urn:ujg:podbay-airlock:person-container-acp",
+    "urn:ujg:podbay-airlock:person-container-wac",
+    "urn:ujg:podbay-airlock:person-reached",
+    "urn:ujg:podbay-airlock:person-not-reached",
+    "urn:ujg:podbay-airlock:person-half",
+    "urn:ujg:podbay-airlock:person-error",
+    "urn:ujg:podbay-airlock:person-silent",
+    "urn:ujg:podbay-airlock:person-pass-on"
+   ],
+   "transitionRefs": [
+    "urn:ujg:podbay-airlock:person-t1",
+    "urn:ujg:podbay-airlock:person-t2",
+    "urn:ujg:podbay-airlock:person-t3",
+    "urn:ujg:podbay-airlock:person-t4",
+    "urn:ujg:podbay-airlock:person-t5",
+    "urn:ujg:podbay-airlock:person-t6",
+    "urn:ujg:podbay-airlock:person-t7",
+    "urn:ujg:podbay-airlock:person-t8",
+    "urn:ujg:podbay-airlock:person-t9",
+    "urn:ujg:podbay-airlock:person-t10",
+    "urn:ujg:podbay-airlock:person-t11",
+    "urn:ujg:podbay-airlock:person-t12",
+    "urn:ujg:podbay-airlock:person-t13",
+    "urn:ujg:podbay-airlock:person-t14",
+    "urn:ujg:podbay-airlock:person-t15",
+    "urn:ujg:podbay-airlock:person-t16",
+    "urn:ujg:podbay-airlock:person-t17",
+    "urn:ujg:podbay-airlock:person-t18",
+    "urn:ujg:podbay-airlock:person-t19",
+    "urn:ujg:podbay-airlock:person-t20"
+   ],
+   "exitRefs": [
+    "urn:ujg:podbay-airlock:person-shared-exit",
+    "urn:ujg:podbay-airlock:person-none-exit"
+   ]
+  },
+  {
+   "@id": "urn:ujg:podbay-airlock:public-on-entry",
+   "@type": "JourneyEntry",
+   "label": "Tick “Readable by anyone”",
+   "stateRef": "urn:ujg:podbay-airlock:public-confirm"
+  },
+  {
+   "@id": "urn:ujg:podbay-airlock:public-off-entry",
+   "@type": "JourneyEntry",
+   "label": "Untick “Readable by anyone”",
+   "stateRef": "urn:ujg:podbay-airlock:public-removing"
+  },
+  {
+   "@id": "urn:ujg:podbay-airlock:public-confirm",
+   "@type": "State",
+   "label": "“Make this readable by anyone?”: “Anyone on the web will be able to read this without signing in … Revoking later doesn’t undo a copy someone has taken.”"
+  },
+  {
+   "@id": "urn:ujg:podbay-airlock:public-applying",
+   "@type": "State",
+   "label": "Being saved; for a container always with its contents, there is no box to leave them out"
+  },
+  {
+   "@id": "urn:ujg:podbay-airlock:public-is-public",
+   "@type": "State",
+   "label": "“Everyone”: “Read”. The link is simply the resource’s own URL; Airlock makes no share link, password or expiry date"
+  },
+  {
+   "@id": "urn:ujg:podbay-airlock:public-removing",
+   "@type": "State",
+   "label": "Public reading is removed at once, without a question; for a container also from the contents"
+  },
+  {
+   "@id": "urn:ujg:podbay-airlock:public-error",
+   "@type": "State",
+   "label": "Banner: “Couldn’t change public access: …”; if the pod only refuses to save the rule, no message appears and the box stays as it was"
+  },
+  {
+   "@id": "urn:ujg:podbay-airlock:public-half",
+   "@type": "State",
+   "label": "“Couldn’t write the rule that makes this container’s contents inherit the grant …”: the container changed, its contents didn’t"
+  },
+  {
+   "@id": "urn:ujg:podbay-airlock:public-pass-on",
+   "@type": "CompositeState",
+   "label": "Send the URL",
+   "subjourneyRefs": [
+    "urn:ujg:podbay-airlock:pass-on-journey"
+   ]
+  },
+  {
+   "@id": "urn:ujg:podbay-airlock:public-public-exit",
+   "@type": "JourneyExit",
+   "label": "Readable by anyone who has the URL"
+  },
+  {
+   "@id": "urn:ujg:podbay-airlock:public-private-exit",
+   "@type": "JourneyExit",
+   "label": "No longer public here; files inside with rules of their own, and on ACP pods the rules of containers above, still count"
+  },
+  {
+   "@id": "urn:ujg:podbay-airlock:public-same-exit",
+   "@type": "JourneyExit",
+   "label": "Unchanged"
+  },
+  {
+   "@id": "urn:ujg:podbay-airlock:public-t1",
+   "@type": "Transition",
+   "label": "Click “Make public”",
+   "from": "urn:ujg:podbay-airlock:public-confirm",
+   "to": "urn:ujg:podbay-airlock:public-applying",
+   "tags": [
+    "primary",
+    "pod-write"
+   ]
+  },
+  {
+   "@id": "urn:ujg:podbay-airlock:public-t2",
+   "@type": "Transition",
+   "label": "“Cancel” or click outside",
+   "from": "urn:ujg:podbay-airlock:public-confirm",
+   "to": "urn:ujg:podbay-airlock:public-same-exit",
+   "tags": [
+    "cancel"
+   ]
+  },
+  {
+   "@id": "urn:ujg:podbay-airlock:public-t3",
+   "@type": "Transition",
+   "label": "Saved",
+   "from": "urn:ujg:podbay-airlock:public-applying",
+   "to": "urn:ujg:podbay-airlock:public-is-public",
+   "tags": [
+    "primary"
+   ]
+  },
+  {
+   "@id": "urn:ujg:podbay-airlock:public-t4",
+   "@type": "Transition",
+   "label": "Request fails or saving is refused",
+   "from": "urn:ujg:podbay-airlock:public-applying",
+   "to": "urn:ujg:podbay-airlock:public-error",
+   "tags": [
+    "error"
+   ]
+  },
+  {
+   "@id": "urn:ujg:podbay-airlock:public-t5",
+   "@type": "Transition",
+   "label": "Only the container could be changed",
+   "from": "urn:ujg:podbay-airlock:public-applying",
+   "to": "urn:ujg:podbay-airlock:public-half",
+   "tags": [
+    "error"
+   ]
+  },
+  {
+   "@id": "urn:ujg:podbay-airlock:public-t6",
+   "@type": "Transition",
+   "label": "Pass the URL on",
+   "from": "urn:ujg:podbay-airlock:public-is-public",
+   "to": "urn:ujg:podbay-airlock:public-pass-on",
+   "tags": [
+    "primary"
+   ]
+  },
+  {
+   "@id": "urn:ujg:podbay-airlock:public-t7",
+   "@type": "Transition",
+   "label": "URL sent",
+   "from": "urn:ujg:podbay-airlock:public-pass-on",
+   "to": "urn:ujg:podbay-airlock:public-public-exit",
+   "tags": [
+    "outcome"
+   ]
+  },
+  {
+   "@id": "urn:ujg:podbay-airlock:public-t8",
+   "@type": "Transition",
+   "label": "Saved",
+   "from": "urn:ujg:podbay-airlock:public-removing",
+   "to": "urn:ujg:podbay-airlock:public-private-exit",
+   "tags": [
+    "outcome",
+    "pod-write"
+   ]
+  },
+  {
+   "@id": "urn:ujg:podbay-airlock:public-t9",
+   "@type": "Transition",
+   "label": "Request fails or saving is refused",
+   "from": "urn:ujg:podbay-airlock:public-removing",
+   "to": "urn:ujg:podbay-airlock:public-error",
+   "tags": [
+    "error"
+   ]
+  },
+  {
+   "@id": "urn:ujg:podbay-airlock:public-t10",
+   "@type": "Transition",
+   "label": "Only the container could be changed",
+   "from": "urn:ujg:podbay-airlock:public-removing",
+   "to": "urn:ujg:podbay-airlock:public-half",
+   "tags": [
+    "error"
+   ]
+  },
+  {
+   "@id": "urn:ujg:podbay-airlock:public-t11",
+   "@type": "Transition",
+   "label": "Dismiss the banner",
+   "from": "urn:ujg:podbay-airlock:public-error",
+   "to": "urn:ujg:podbay-airlock:public-same-exit",
+   "tags": [
+    "back"
+   ]
+  },
+  {
+   "@id": "urn:ujg:podbay-airlock:public-t12",
+   "@type": "Transition",
+   "label": "Contents keep their old access",
+   "from": "urn:ujg:podbay-airlock:public-half",
+   "to": "urn:ujg:podbay-airlock:public-same-exit"
+  },
+  {
+   "@id": "urn:ujg:podbay-airlock:public-journey",
+   "@type": "Journey",
+   "label": "Make it readable by anyone, and private again",
+   "defaultEntryRef": "urn:ujg:podbay-airlock:public-on-entry",
+   "entryRefs": [
+    "urn:ujg:podbay-airlock:public-on-entry",
+    "urn:ujg:podbay-airlock:public-off-entry"
+   ],
+   "stateRefs": [
+    "urn:ujg:podbay-airlock:public-confirm",
+    "urn:ujg:podbay-airlock:public-applying",
+    "urn:ujg:podbay-airlock:public-is-public",
+    "urn:ujg:podbay-airlock:public-removing",
+    "urn:ujg:podbay-airlock:public-error",
+    "urn:ujg:podbay-airlock:public-half",
+    "urn:ujg:podbay-airlock:public-pass-on"
+   ],
+   "transitionRefs": [
+    "urn:ujg:podbay-airlock:public-t1",
+    "urn:ujg:podbay-airlock:public-t2",
+    "urn:ujg:podbay-airlock:public-t3",
+    "urn:ujg:podbay-airlock:public-t4",
+    "urn:ujg:podbay-airlock:public-t5",
+    "urn:ujg:podbay-airlock:public-t6",
+    "urn:ujg:podbay-airlock:public-t7",
+    "urn:ujg:podbay-airlock:public-t8",
+    "urn:ujg:podbay-airlock:public-t9",
+    "urn:ujg:podbay-airlock:public-t10",
+    "urn:ujg:podbay-airlock:public-t11",
+    "urn:ujg:podbay-airlock:public-t12"
+   ],
+   "exitRefs": [
+    "urn:ujg:podbay-airlock:public-public-exit",
+    "urn:ujg:podbay-airlock:public-private-exit",
+    "urn:ujg:podbay-airlock:public-same-exit"
+   ]
+  },
+  {
+   "@id": "urn:ujg:podbay-airlock:signed-in-toggle-entry",
+   "@type": "JourneyEntry",
+   "label": "Tick or untick “Anyone signed in may add to this”",
+   "stateRef": "urn:ujg:podbay-airlock:signed-in-applying"
+  },
+  {
+   "@id": "urn:ujg:podbay-airlock:signed-in-applying",
+   "@type": "State",
+   "label": "Saved at once without a question: “Append” for everyone with a WebID; reading can’t be given to this group. For a container meant for itself only, not its contents"
+  },
+  {
+   "@id": "urn:ujg:podbay-airlock:signed-in-wac-undone",
+   "@type": "State",
+   "label": "WAC container: the next step, clearing the rule for the contents, deletes the rule just written; the box is empty again and no message appears"
+  },
+  {
+   "@id": "urn:ujg:podbay-airlock:signed-in-acp-late",
+   "@type": "State",
+   "label": "ACP pod: the saving isn’t waited for, so the pane may still show the old state, and a refusal goes unreported"
+  },
+  {
+   "@id": "urn:ujg:podbay-airlock:signed-in-error",
+   "@type": "State",
+   "label": "Banner: “Couldn’t change access for signed-in people: …”, e.g. for non-RDF files on ACP pods"
+  },
+  {
+   "@id": "urn:ujg:podbay-airlock:signed-in-set-exit",
+   "@type": "JourneyExit",
+   "label": "“Anyone signed in”: “Append” added or removed"
+  },
+  {
+   "@id": "urn:ujg:podbay-airlock:signed-in-same-exit",
+   "@type": "JourneyExit",
+   "label": "Unchanged"
+  },
+  {
+   "@id": "urn:ujg:podbay-airlock:signed-in-t1",
+   "@type": "Transition",
+   "label": "Saved (RDF file on a WAC pod)",
+   "from": "urn:ujg:podbay-airlock:signed-in-applying",
+   "to": "urn:ujg:podbay-airlock:signed-in-set-exit",
+   "tags": [
+    "primary",
+    "outcome",
+    "pod-write"
+   ]
+  },
+  {
+   "@id": "urn:ujg:podbay-airlock:signed-in-t2",
+   "@type": "Transition",
+   "label": "ACP pod",
+   "from": "urn:ujg:podbay-airlock:signed-in-applying",
+   "to": "urn:ujg:podbay-airlock:signed-in-acp-late",
+   "tags": [
+    "pod-write"
+   ]
+  },
+  {
+   "@id": "urn:ujg:podbay-airlock:signed-in-t3",
+   "@type": "Transition",
+   "label": "Ticked for a container on a WAC pod",
+   "from": "urn:ujg:podbay-airlock:signed-in-applying",
+   "to": "urn:ujg:podbay-airlock:signed-in-wac-undone",
+   "tags": [
+    "error"
+   ]
+  },
+  {
+   "@id": "urn:ujg:podbay-airlock:signed-in-t4",
+   "@type": "Transition",
+   "label": "Request fails",
+   "from": "urn:ujg:podbay-airlock:signed-in-applying",
+   "to": "urn:ujg:podbay-airlock:signed-in-error",
+   "tags": [
+    "error"
+   ]
+  },
+  {
+   "@id": "urn:ujg:podbay-airlock:signed-in-t5",
+   "@type": "Transition",
+   "label": "Reopen the details to see the real state",
+   "from": "urn:ujg:podbay-airlock:signed-in-acp-late",
+   "to": "urn:ujg:podbay-airlock:signed-in-set-exit",
+   "tags": [
+    "outcome"
+   ]
+  },
+  {
+   "@id": "urn:ujg:podbay-airlock:signed-in-t6",
+   "@type": "Transition",
+   "label": "Nothing has changed in the end",
+   "from": "urn:ujg:podbay-airlock:signed-in-wac-undone",
+   "to": "urn:ujg:podbay-airlock:signed-in-same-exit"
+  },
+  {
+   "@id": "urn:ujg:podbay-airlock:signed-in-t7",
+   "@type": "Transition",
+   "label": "Dismiss the banner",
+   "from": "urn:ujg:podbay-airlock:signed-in-error",
+   "to": "urn:ujg:podbay-airlock:signed-in-same-exit",
+   "tags": [
+    "back"
+   ]
+  },
+  {
+   "@id": "urn:ujg:podbay-airlock:signed-in-journey",
+   "@type": "Journey",
+   "label": "Let anyone signed in add to it (for an inbox)",
+   "defaultEntryRef": "urn:ujg:podbay-airlock:signed-in-toggle-entry",
+   "entryRefs": [
+    "urn:ujg:podbay-airlock:signed-in-toggle-entry"
+   ],
+   "stateRefs": [
+    "urn:ujg:podbay-airlock:signed-in-applying",
+    "urn:ujg:podbay-airlock:signed-in-wac-undone",
+    "urn:ujg:podbay-airlock:signed-in-acp-late",
+    "urn:ujg:podbay-airlock:signed-in-error"
+   ],
+   "transitionRefs": [
+    "urn:ujg:podbay-airlock:signed-in-t1",
+    "urn:ujg:podbay-airlock:signed-in-t2",
+    "urn:ujg:podbay-airlock:signed-in-t3",
+    "urn:ujg:podbay-airlock:signed-in-t4",
+    "urn:ujg:podbay-airlock:signed-in-t5",
+    "urn:ujg:podbay-airlock:signed-in-t6",
+    "urn:ujg:podbay-airlock:signed-in-t7"
+   ],
+   "exitRefs": [
+    "urn:ujg:podbay-airlock:signed-in-set-exit",
+    "urn:ujg:podbay-airlock:signed-in-same-exit"
+   ]
+  },
+  {
+   "@id": "urn:ujg:podbay-airlock:revoke-revoke-entry",
+   "@type": "JourneyEntry",
+   "label": "Click “Revoke”",
+   "stateRef": "urn:ujg:podbay-airlock:revoke-which"
+  },
+  {
+   "@id": "urn:ujg:podbay-airlock:revoke-which",
+   "@type": "State",
+   "label": "Confirmation opens: is it somebody else or your own WebID?"
+  },
+  {
+   "@id": "urn:ujg:podbay-airlock:revoke-other",
+   "@type": "State",
+   "label": "“Remove access?”: “This removes read, write and control for this person. They keep nothing but whatever public access the resource has.”"
+  },
+  {
+   "@id": "urn:ujg:podbay-airlock:revoke-self",
+   "@type": "State",
+   "label": "“Remove your own access?”: you can no longer read or change it, but keep control over its sharing and can grant yourself access again"
+  },
+  {
+   "@id": "urn:ujg:podbay-airlock:revoke-applying",
+   "@type": "State",
+   "label": "Being removed; for a container always from its contents too"
+  },
+  {
+   "@id": "urn:ujg:podbay-airlock:revoke-leftover",
+   "@type": "State",
+   "label": "Files inside with rules of their own, and on ACP pods the rules of containers above, aren’t touched, so the person may still get in"
+  },
+  {
+   "@id": "urn:ujg:podbay-airlock:revoke-wrong-warning",
+   "@type": "State",
+   "label": "WAC container: the check after it still says “the grant did NOT reach it” although the access is gone; “the grant reached it” means the person can still read that file"
+  },
+  {
+   "@id": "urn:ujg:podbay-airlock:revoke-half",
+   "@type": "State",
+   "label": "“Couldn’t write the rule that makes this container’s contents inherit the grant …”: the contents stay accessible to the person"
+  },
+  {
+   "@id": "urn:ujg:podbay-airlock:revoke-error",
+   "@type": "State",
+   "label": "Banner: “Couldn’t change access for …”; if the pod only refuses to save the rule, no message appears and the person stays listed"
+  },
+  {
+   "@id": "urn:ujg:podbay-airlock:revoke-done-exit",
+   "@type": "JourneyExit",
+   "label": "The person is gone from the list"
+  },
+  {
+   "@id": "urn:ujg:podbay-airlock:revoke-kept-exit",
+   "@type": "JourneyExit",
+   "label": "Access as before"
+  },
+  {
+   "@id": "urn:ujg:podbay-airlock:revoke-t1",
+   "@type": "Transition",
+   "label": "Someone else",
+   "from": "urn:ujg:podbay-airlock:revoke-which",
+   "to": "urn:ujg:podbay-airlock:revoke-other",
+   "tags": [
+    "primary"
+   ]
+  },
+  {
+   "@id": "urn:ujg:podbay-airlock:revoke-t2",
+   "@type": "Transition",
+   "label": "Your own WebID",
+   "from": "urn:ujg:podbay-airlock:revoke-which",
+   "to": "urn:ujg:podbay-airlock:revoke-self"
+  },
+  {
+   "@id": "urn:ujg:podbay-airlock:revoke-t3",
+   "@type": "Transition",
+   "label": "Click “Remove access”",
+   "from": "urn:ujg:podbay-airlock:revoke-other",
+   "to": "urn:ujg:podbay-airlock:revoke-applying",
+   "tags": [
+    "primary",
+    "delete",
+    "pod-write"
+   ]
+  },
+  {
+   "@id": "urn:ujg:podbay-airlock:revoke-t4",
+   "@type": "Transition",
+   "label": "Click “Remove access”",
+   "from": "urn:ujg:podbay-airlock:revoke-self",
+   "to": "urn:ujg:podbay-airlock:revoke-applying",
+   "tags": [
+    "delete",
+    "pod-write"
+   ]
+  },
+  {
+   "@id": "urn:ujg:podbay-airlock:revoke-t5",
+   "@type": "Transition",
+   "label": "“Cancel” or click outside",
+   "from": "urn:ujg:podbay-airlock:revoke-other",
+   "to": "urn:ujg:podbay-airlock:revoke-kept-exit",
+   "tags": [
+    "cancel"
+   ]
+  },
+  {
+   "@id": "urn:ujg:podbay-airlock:revoke-t6",
+   "@type": "Transition",
+   "label": "“Cancel” or click outside",
+   "from": "urn:ujg:podbay-airlock:revoke-self",
+   "to": "urn:ujg:podbay-airlock:revoke-kept-exit",
+   "tags": [
+    "cancel"
+   ]
+  },
+  {
+   "@id": "urn:ujg:podbay-airlock:revoke-t7",
+   "@type": "Transition",
+   "label": "Saved",
+   "from": "urn:ujg:podbay-airlock:revoke-applying",
+   "to": "urn:ujg:podbay-airlock:revoke-done-exit",
+   "tags": [
+    "primary",
+    "outcome"
+   ]
+  },
+  {
+   "@id": "urn:ujg:podbay-airlock:revoke-t8",
+   "@type": "Transition",
+   "label": "Other rules still name the person",
+   "from": "urn:ujg:podbay-airlock:revoke-applying",
+   "to": "urn:ujg:podbay-airlock:revoke-leftover"
+  },
+  {
+   "@id": "urn:ujg:podbay-airlock:revoke-t9",
+   "@type": "Transition",
+   "label": "Container on a WAC pod with a file to test",
+   "from": "urn:ujg:podbay-airlock:revoke-applying",
+   "to": "urn:ujg:podbay-airlock:revoke-wrong-warning",
+   "tags": [
+    "error"
+   ]
+  },
+  {
+   "@id": "urn:ujg:podbay-airlock:revoke-t10",
+   "@type": "Transition",
+   "label": "Only the container could be changed",
+   "from": "urn:ujg:podbay-airlock:revoke-applying",
+   "to": "urn:ujg:podbay-airlock:revoke-half",
+   "tags": [
+    "error"
+   ]
+  },
+  {
+   "@id": "urn:ujg:podbay-airlock:revoke-t11",
+   "@type": "Transition",
+   "label": "Request fails or saving is refused",
+   "from": "urn:ujg:podbay-airlock:revoke-applying",
+   "to": "urn:ujg:podbay-airlock:revoke-error",
+   "tags": [
+    "error"
+   ]
+  },
+  {
+   "@id": "urn:ujg:podbay-airlock:revoke-t12",
+   "@type": "Transition",
+   "label": "Revoke it in those places as well",
+   "from": "urn:ujg:podbay-airlock:revoke-leftover",
+   "to": "urn:ujg:podbay-airlock:revoke-done-exit"
+  },
+  {
+   "@id": "urn:ujg:podbay-airlock:revoke-t13",
+   "@type": "Transition",
+   "label": "Read it the other way round",
+   "from": "urn:ujg:podbay-airlock:revoke-wrong-warning",
+   "to": "urn:ujg:podbay-airlock:revoke-done-exit"
+  },
+  {
+   "@id": "urn:ujg:podbay-airlock:revoke-t14",
+   "@type": "Transition",
+   "label": "Contents still shared",
+   "from": "urn:ujg:podbay-airlock:revoke-half",
+   "to": "urn:ujg:podbay-airlock:revoke-kept-exit"
+  },
+  {
+   "@id": "urn:ujg:podbay-airlock:revoke-t15",
+   "@type": "Transition",
+   "label": "Dismiss the banner",
+   "from": "urn:ujg:podbay-airlock:revoke-error",
+   "to": "urn:ujg:podbay-airlock:revoke-kept-exit",
+   "tags": [
+    "back"
+   ]
+  },
+  {
+   "@id": "urn:ujg:podbay-airlock:revoke-journey",
+   "@type": "Journey",
+   "label": "Take access away from a person",
+   "defaultEntryRef": "urn:ujg:podbay-airlock:revoke-revoke-entry",
+   "entryRefs": [
+    "urn:ujg:podbay-airlock:revoke-revoke-entry"
+   ],
+   "stateRefs": [
+    "urn:ujg:podbay-airlock:revoke-which",
+    "urn:ujg:podbay-airlock:revoke-other",
+    "urn:ujg:podbay-airlock:revoke-self",
+    "urn:ujg:podbay-airlock:revoke-applying",
+    "urn:ujg:podbay-airlock:revoke-leftover",
+    "urn:ujg:podbay-airlock:revoke-wrong-warning",
+    "urn:ujg:podbay-airlock:revoke-half",
+    "urn:ujg:podbay-airlock:revoke-error"
+   ],
+   "transitionRefs": [
+    "urn:ujg:podbay-airlock:revoke-t1",
+    "urn:ujg:podbay-airlock:revoke-t2",
+    "urn:ujg:podbay-airlock:revoke-t3",
+    "urn:ujg:podbay-airlock:revoke-t4",
+    "urn:ujg:podbay-airlock:revoke-t5",
+    "urn:ujg:podbay-airlock:revoke-t6",
+    "urn:ujg:podbay-airlock:revoke-t7",
+    "urn:ujg:podbay-airlock:revoke-t8",
+    "urn:ujg:podbay-airlock:revoke-t9",
+    "urn:ujg:podbay-airlock:revoke-t10",
+    "urn:ujg:podbay-airlock:revoke-t11",
+    "urn:ujg:podbay-airlock:revoke-t12",
+    "urn:ujg:podbay-airlock:revoke-t13",
+    "urn:ujg:podbay-airlock:revoke-t14",
+    "urn:ujg:podbay-airlock:revoke-t15"
+   ],
+   "exitRefs": [
+    "urn:ujg:podbay-airlock:revoke-done-exit",
+    "urn:ujg:podbay-airlock:revoke-kept-exit"
+   ]
+  },
+  {
+   "@id": "urn:ujg:podbay-airlock:pass-on-url-entry",
+   "@type": "JourneyEntry",
+   "label": "Something is shared, or “Copy URL” was clicked",
+   "stateRef": "urn:ujg:podbay-airlock:pass-on-copy"
+  },
+  {
+   "@id": "urn:ujg:podbay-airlock:pass-on-copy",
+   "@type": "State",
+   "label": "The URL comes from “Copy URL” in the right-click menu (no confirmation) or from “URL” in the details; Airlock notifies nobody"
+  },
+  {
+   "@id": "urn:ujg:podbay-airlock:pass-on-send",
+   "@type": "State",
+   "label": "The URL is sent outside Airlock, e.g. by mail or chat"
+  },
+  {
+   "@id": "urn:ujg:podbay-airlock:pass-on-recipient",
+   "@type": "CompositeState",
+   "label": "The other person opens it",
+   "subjourneyRefs": [
+    "urn:ujg:podbay-airlock:recipient-journey"
+   ]
+  },
+  {
+   "@id": "urn:ujg:podbay-airlock:pass-on-done-exit",
+   "@type": "JourneyExit",
+   "label": "URL passed on"
+  },
+  {
+   "@id": "urn:ujg:podbay-airlock:pass-on-t1",
+   "@type": "Transition",
+   "label": "Paste it into a message",
+   "from": "urn:ujg:podbay-airlock:pass-on-copy",
+   "to": "urn:ujg:podbay-airlock:pass-on-send",
+   "tags": [
+    "primary"
+   ]
+  },
+  {
+   "@id": "urn:ujg:podbay-airlock:pass-on-t2",
+   "@type": "Transition",
+   "label": "Keep it for later",
+   "from": "urn:ujg:podbay-airlock:pass-on-copy",
+   "to": "urn:ujg:podbay-airlock:pass-on-done-exit",
+   "tags": [
+    "cancel"
+   ]
+  },
+  {
+   "@id": "urn:ujg:podbay-airlock:pass-on-t3",
+   "@type": "Transition",
+   "label": "The other person gets it",
+   "from": "urn:ujg:podbay-airlock:pass-on-send",
+   "to": "urn:ujg:podbay-airlock:pass-on-recipient",
+   "tags": [
+    "primary"
+   ]
+  },
+  {
+   "@id": "urn:ujg:podbay-airlock:pass-on-t4",
+   "@type": "Transition",
+   "label": "Opened or refused",
+   "from": "urn:ujg:podbay-airlock:pass-on-recipient",
+   "to": "urn:ujg:podbay-airlock:pass-on-done-exit",
+   "tags": [
+    "outcome"
+   ]
+  },
+  {
+   "@id": "urn:ujg:podbay-airlock:pass-on-journey",
+   "@type": "Journey",
+   "label": "Send the URL to someone",
+   "defaultEntryRef": "urn:ujg:podbay-airlock:pass-on-url-entry",
+   "entryRefs": [
+    "urn:ujg:podbay-airlock:pass-on-url-entry"
+   ],
+   "stateRefs": [
+    "urn:ujg:podbay-airlock:pass-on-copy",
+    "urn:ujg:podbay-airlock:pass-on-send",
+    "urn:ujg:podbay-airlock:pass-on-recipient"
+   ],
+   "transitionRefs": [
+    "urn:ujg:podbay-airlock:pass-on-t1",
+    "urn:ujg:podbay-airlock:pass-on-t2",
+    "urn:ujg:podbay-airlock:pass-on-t3",
+    "urn:ujg:podbay-airlock:pass-on-t4"
+   ],
+   "exitRefs": [
+    "urn:ujg:podbay-airlock:pass-on-done-exit"
+   ]
+  },
+  {
+   "@id": "urn:ujg:podbay-airlock:recipient-airlock-entry",
+   "@type": "JourneyEntry",
+   "label": "Has the URL and uses Airlock",
+   "stateRef": "urn:ujg:podbay-airlock:recipient-airlock"
+  },
+  {
+   "@id": "urn:ujg:podbay-airlock:recipient-browser-entry",
+   "@type": "JourneyEntry",
+   "label": "Has the URL, without Airlock",
+   "stateRef": "urn:ujg:podbay-airlock:recipient-raw"
+  },
+  {
+   "@id": "urn:ujg:podbay-airlock:recipient-airlock",
+   "@type": "State",
+   "label": "Signed in to Airlock with their own WebID (required even for public things); no “shared with me” list and no link that opens Airlock at the right place"
+  },
+  {
+   "@id": "urn:ujg:podbay-airlock:recipient-signin",
+   "@type": "CompositeState",
+   "label": "Sign in with their own provider",
+   "subjourneyRefs": [
+    "urn:ujg:podbay-airlock:signin-journey"
+   ]
+  },
+  {
+   "@id": "urn:ujg:podbay-airlock:recipient-address",
+   "@type": "State",
+   "label": "Paste the URL into “Go to any pod URL — https://…/ for a container”"
+  },
+  {
+   "@id": "urn:ujg:podbay-airlock:recipient-folder",
+   "@type": "State",
+   "label": "The shared container’s listing; the breadcrumbs are built from the person’s own pod and don’t fit a foreign one"
+  },
+  {
+   "@id": "urn:ujg:podbay-airlock:recipient-file",
+   "@type": "State",
+   "label": "The shared file with preview or “Download”; if the server refuses the sign-in (401), Airlock asks once more without it, so public files of other providers open"
+  },
+  {
+   "@id": "urn:ujg:podbay-airlock:recipient-write",
+   "@type": "State",
+   "label": "With “Write”: edit, upload, rename and delete as in the own pod"
+  },
+  {
+   "@id": "urn:ujg:podbay-airlock:recipient-folder-refused",
+   "@type": "State",
+   "label": "“Couldn’t list … — access is granted per resource, so a container shared with you opens directly by its URL even when the container above it doesn’t.”"
+  },
+  {
+   "@id": "urn:ujg:podbay-airlock:recipient-file-refused",
+   "@type": "State",
+   "label": "The refusal is shown instead of the content, e.g. status 403 with the server’s message"
+  },
+  {
+   "@id": "urn:ujg:podbay-airlock:recipient-raw",
+   "@type": "State",
+   "label": "The URL opened directly in the browser: works for public things; how it looks is up to the pod server"
+  },
+  {
+   "@id": "urn:ujg:podbay-airlock:recipient-seen-exit",
+   "@type": "JourneyExit",
+   "label": "Shared content opened"
+  },
+  {
+   "@id": "urn:ujg:podbay-airlock:recipient-no-access-exit",
+   "@type": "JourneyExit",
+   "label": "No access: the owner has to be asked outside Airlock"
+  },
+  {
+   "@id": "urn:ujg:podbay-airlock:recipient-t1",
+   "@type": "Transition",
+   "label": "Not signed in yet",
+   "from": "urn:ujg:podbay-airlock:recipient-airlock",
+   "to": "urn:ujg:podbay-airlock:recipient-signin"
+  },
+  {
+   "@id": "urn:ujg:podbay-airlock:recipient-t2",
+   "@type": "Transition",
+   "label": "Signed in: own pod is shown",
+   "from": "urn:ujg:podbay-airlock:recipient-signin",
+   "to": "urn:ujg:podbay-airlock:recipient-address"
+  },
+  {
+   "@id": "urn:ujg:podbay-airlock:recipient-t3",
+   "@type": "Transition",
+   "label": "Already signed in",
+   "from": "urn:ujg:podbay-airlock:recipient-airlock",
+   "to": "urn:ujg:podbay-airlock:recipient-address",
+   "tags": [
+    "primary"
+   ]
+  },
+  {
+   "@id": "urn:ujg:podbay-airlock:recipient-t4",
+   "@type": "Transition",
+   "label": "URL of a file",
+   "from": "urn:ujg:podbay-airlock:recipient-address",
+   "to": "urn:ujg:podbay-airlock:recipient-file",
+   "tags": [
+    "primary"
+   ]
+  },
+  {
+   "@id": "urn:ujg:podbay-airlock:recipient-t5",
+   "@type": "Transition",
+   "label": "URL of a container, with a slash at the end",
+   "from": "urn:ujg:podbay-airlock:recipient-address",
+   "to": "urn:ujg:podbay-airlock:recipient-folder",
+   "tags": [
+    "primary"
+   ]
+  },
+  {
+   "@id": "urn:ujg:podbay-airlock:recipient-t6",
+   "@type": "Transition",
+   "label": "Container not shared, or access revoked",
+   "from": "urn:ujg:podbay-airlock:recipient-address",
+   "to": "urn:ujg:podbay-airlock:recipient-folder-refused",
+   "tags": [
+    "error"
+   ]
+  },
+  {
+   "@id": "urn:ujg:podbay-airlock:recipient-t7",
+   "@type": "Transition",
+   "label": "File not shared, or access revoked",
+   "from": "urn:ujg:podbay-airlock:recipient-address",
+   "to": "urn:ujg:podbay-airlock:recipient-file-refused",
+   "tags": [
+    "error"
+   ]
+  },
+  {
+   "@id": "urn:ujg:podbay-airlock:recipient-t8",
+   "@type": "Transition",
+   "label": "Click a file inside",
+   "from": "urn:ujg:podbay-airlock:recipient-folder",
+   "to": "urn:ujg:podbay-airlock:recipient-file",
+   "tags": [
+    "primary"
+   ]
+  },
+  {
+   "@id": "urn:ujg:podbay-airlock:recipient-t9",
+   "@type": "Transition",
+   "label": "Only the container was shared, not its contents",
+   "from": "urn:ujg:podbay-airlock:recipient-folder",
+   "to": "urn:ujg:podbay-airlock:recipient-file-refused",
+   "tags": [
+    "error"
+   ]
+  },
+  {
+   "@id": "urn:ujg:podbay-airlock:recipient-t10",
+   "@type": "Transition",
+   "label": "Has “Write” there",
+   "from": "urn:ujg:podbay-airlock:recipient-folder",
+   "to": "urn:ujg:podbay-airlock:recipient-write"
+  },
+  {
+   "@id": "urn:ujg:podbay-airlock:recipient-t11",
+   "@type": "Transition",
+   "label": "Has “Write” there",
+   "from": "urn:ujg:podbay-airlock:recipient-file",
+   "to": "urn:ujg:podbay-airlock:recipient-write"
+  },
+  {
+   "@id": "urn:ujg:podbay-airlock:recipient-t12",
+   "@type": "Transition",
+   "label": "Change something in the shared place",
+   "from": "urn:ujg:podbay-airlock:recipient-write",
+   "to": "urn:ujg:podbay-airlock:recipient-seen-exit",
+   "tags": [
+    "outcome",
+    "pod-write"
+   ]
+  },
+  {
+   "@id": "urn:ujg:podbay-airlock:recipient-t13",
+   "@type": "Transition",
+   "label": "Read or downloaded",
+   "from": "urn:ujg:podbay-airlock:recipient-file",
+   "to": "urn:ujg:podbay-airlock:recipient-seen-exit",
+   "tags": [
+    "primary",
+    "outcome"
+   ]
+  },
+  {
+   "@id": "urn:ujg:podbay-airlock:recipient-t14",
+   "@type": "Transition",
+   "label": "Looked through it",
+   "from": "urn:ujg:podbay-airlock:recipient-folder",
+   "to": "urn:ujg:podbay-airlock:recipient-seen-exit",
+   "tags": [
+    "outcome"
+   ]
+  },
+  {
+   "@id": "urn:ujg:podbay-airlock:recipient-t15",
+   "@type": "Transition",
+   "label": "Paste the exact shared URL",
+   "from": "urn:ujg:podbay-airlock:recipient-folder-refused",
+   "to": "urn:ujg:podbay-airlock:recipient-address"
+  },
+  {
+   "@id": "urn:ujg:podbay-airlock:recipient-t16",
+   "@type": "Transition",
+   "label": "Give up",
+   "from": "urn:ujg:podbay-airlock:recipient-folder-refused",
+   "to": "urn:ujg:podbay-airlock:recipient-no-access-exit"
+  },
+  {
+   "@id": "urn:ujg:podbay-airlock:recipient-t17",
+   "@type": "Transition",
+   "label": "Give up",
+   "from": "urn:ujg:podbay-airlock:recipient-file-refused",
+   "to": "urn:ujg:podbay-airlock:recipient-no-access-exit"
+  },
+  {
+   "@id": "urn:ujg:podbay-airlock:recipient-t18",
+   "@type": "Transition",
+   "label": "It is public",
+   "from": "urn:ujg:podbay-airlock:recipient-raw",
+   "to": "urn:ujg:podbay-airlock:recipient-seen-exit",
+   "tags": [
+    "outcome"
+   ]
+  },
+  {
+   "@id": "urn:ujg:podbay-airlock:recipient-t19",
+   "@type": "Transition",
+   "label": "It isn’t public: this tab has no Airlock sign-in",
+   "from": "urn:ujg:podbay-airlock:recipient-raw",
+   "to": "urn:ujg:podbay-airlock:recipient-no-access-exit",
+   "tags": [
+    "error"
+   ]
+  },
+  {
+   "@id": "urn:ujg:podbay-airlock:recipient-journey",
+   "@type": "Journey",
+   "label": "The other person opens what was shared",
+   "defaultEntryRef": "urn:ujg:podbay-airlock:recipient-airlock-entry",
+   "entryRefs": [
+    "urn:ujg:podbay-airlock:recipient-airlock-entry",
+    "urn:ujg:podbay-airlock:recipient-browser-entry"
+   ],
+   "stateRefs": [
+    "urn:ujg:podbay-airlock:recipient-airlock",
+    "urn:ujg:podbay-airlock:recipient-signin",
+    "urn:ujg:podbay-airlock:recipient-address",
+    "urn:ujg:podbay-airlock:recipient-folder",
+    "urn:ujg:podbay-airlock:recipient-file",
+    "urn:ujg:podbay-airlock:recipient-write",
+    "urn:ujg:podbay-airlock:recipient-folder-refused",
+    "urn:ujg:podbay-airlock:recipient-file-refused",
+    "urn:ujg:podbay-airlock:recipient-raw"
+   ],
+   "transitionRefs": [
+    "urn:ujg:podbay-airlock:recipient-t1",
+    "urn:ujg:podbay-airlock:recipient-t2",
+    "urn:ujg:podbay-airlock:recipient-t3",
+    "urn:ujg:podbay-airlock:recipient-t4",
+    "urn:ujg:podbay-airlock:recipient-t5",
+    "urn:ujg:podbay-airlock:recipient-t6",
+    "urn:ujg:podbay-airlock:recipient-t7",
+    "urn:ujg:podbay-airlock:recipient-t8",
+    "urn:ujg:podbay-airlock:recipient-t9",
+    "urn:ujg:podbay-airlock:recipient-t10",
+    "urn:ujg:podbay-airlock:recipient-t11",
+    "urn:ujg:podbay-airlock:recipient-t12",
+    "urn:ujg:podbay-airlock:recipient-t13",
+    "urn:ujg:podbay-airlock:recipient-t14",
+    "urn:ujg:podbay-airlock:recipient-t15",
+    "urn:ujg:podbay-airlock:recipient-t16",
+    "urn:ujg:podbay-airlock:recipient-t17",
+    "urn:ujg:podbay-airlock:recipient-t18",
+    "urn:ujg:podbay-airlock:recipient-t19"
+   ],
+   "exitRefs": [
+    "urn:ujg:podbay-airlock:recipient-seen-exit",
+    "urn:ujg:podbay-airlock:recipient-no-access-exit"
+   ]
+  },
+  {
+   "@id": "urn:ujg:podbay-airlock:app-connecting-surface",
+   "@type": "Surface",
+   "graphNodeRef": "urn:ujg:podbay-airlock:app-connecting"
+  },
+  {
+   "@id": "urn:ujg:podbay-airlock:app-provider-error-surface",
+   "@type": "Surface",
+   "graphNodeRef": "urn:ujg:podbay-airlock:app-provider-error"
+  },
+  {
+   "@id": "urn:ujg:podbay-airlock:app-loading-pod-surface",
+   "@type": "Surface",
+   "graphNodeRef": "urn:ujg:podbay-airlock:app-loading-pod"
+  },
+  {
+   "@id": "urn:ujg:podbay-airlock:app-no-pod-surface",
+   "@type": "Surface",
+   "graphNodeRef": "urn:ujg:podbay-airlock:app-no-pod"
+  },
+  {
+   "@id": "urn:ujg:podbay-airlock:app-home-surface",
+   "@type": "Surface",
+   "graphNodeRef": "urn:ujg:podbay-airlock:app-home"
+  },
+  {
+   "@id": "urn:ujg:podbay-airlock:signin-form-surface",
+   "@type": "Surface",
+   "graphNodeRef": "urn:ujg:podbay-airlock:signin-form"
+  },
+  {
+   "@id": "urn:ujg:podbay-airlock:signin-starting-surface",
+   "@type": "Surface",
+   "graphNodeRef": "urn:ujg:podbay-airlock:signin-starting"
+  },
+  {
+   "@id": "urn:ujg:podbay-airlock:signin-silent-fail-surface",
+   "@type": "Surface",
+   "graphNodeRef": "urn:ujg:podbay-airlock:signin-silent-fail"
+  },
+  {
+   "@id": "urn:ujg:podbay-airlock:signin-provider-surface",
+   "@type": "Surface",
+   "graphNodeRef": "urn:ujg:podbay-airlock:signin-provider"
+  },
+  {
+   "@id": "urn:ujg:podbay-airlock:browse-loading-surface",
+   "@type": "Surface",
+   "graphNodeRef": "urn:ujg:podbay-airlock:browse-loading"
+  },
+  {
+   "@id": "urn:ujg:podbay-airlock:browse-listing-surface",
+   "@type": "Surface",
+   "graphNodeRef": "urn:ujg:podbay-airlock:browse-listing"
+  },
+  {
+   "@id": "urn:ujg:podbay-airlock:browse-empty-surface",
+   "@type": "Surface",
+   "graphNodeRef": "urn:ujg:podbay-airlock:browse-empty"
+  },
+  {
+   "@id": "urn:ujg:podbay-airlock:browse-attached-surface",
+   "@type": "Surface",
+   "graphNodeRef": "urn:ujg:podbay-airlock:browse-attached"
+  },
+  {
+   "@id": "urn:ujg:podbay-airlock:browse-address-surface",
+   "@type": "Surface",
+   "graphNodeRef": "urn:ujg:podbay-airlock:browse-address"
+  },
+  {
+   "@id": "urn:ujg:podbay-airlock:browse-list-error-surface",
+   "@type": "Surface",
+   "graphNodeRef": "urn:ujg:podbay-airlock:browse-list-error"
+  },
+  {
+   "@id": "urn:ujg:podbay-airlock:view-opening-surface",
+   "@type": "Surface",
+   "graphNodeRef": "urn:ujg:podbay-airlock:view-opening"
+  },
+  {
+   "@id": "urn:ujg:podbay-airlock:view-text-surface",
+   "@type": "Surface",
+   "graphNodeRef": "urn:ujg:podbay-airlock:view-text"
+  },
+  {
+   "@id": "urn:ujg:podbay-airlock:view-image-surface",
+   "@type": "Surface",
+   "graphNodeRef": "urn:ujg:podbay-airlock:view-image"
+  },
+  {
+   "@id": "urn:ujg:podbay-airlock:view-no-preview-surface",
+   "@type": "Surface",
+   "graphNodeRef": "urn:ujg:podbay-airlock:view-no-preview"
+  },
+  {
+   "@id": "urn:ujg:podbay-airlock:view-refused-surface",
+   "@type": "Surface",
+   "graphNodeRef": "urn:ujg:podbay-airlock:view-refused"
+  },
+  {
+   "@id": "urn:ujg:podbay-airlock:view-failed-surface",
+   "@type": "Surface",
+   "graphNodeRef": "urn:ujg:podbay-airlock:view-failed"
+  },
+  {
+   "@id": "urn:ujg:podbay-airlock:view-details-surface",
+   "@type": "Surface",
+   "graphNodeRef": "urn:ujg:podbay-airlock:view-details"
+  },
+  {
+   "@id": "urn:ujg:podbay-airlock:view-aux-surface",
+   "@type": "Surface",
+   "graphNodeRef": "urn:ujg:podbay-airlock:view-aux"
+  },
+  {
+   "@id": "urn:ujg:podbay-airlock:edit-editor-surface",
+   "@type": "Surface",
+   "graphNodeRef": "urn:ujg:podbay-airlock:edit-editor"
+  },
+  {
+   "@id": "urn:ujg:podbay-airlock:edit-saving-surface",
+   "@type": "Surface",
+   "graphNodeRef": "urn:ujg:podbay-airlock:edit-saving"
+  },
+  {
+   "@id": "urn:ujg:podbay-airlock:edit-conflict-surface",
+   "@type": "Surface",
+   "graphNodeRef": "urn:ujg:podbay-airlock:edit-conflict"
+  },
+  {
+   "@id": "urn:ujg:podbay-airlock:edit-save-error-surface",
+   "@type": "Surface",
+   "graphNodeRef": "urn:ujg:podbay-airlock:edit-save-error"
+  },
+  {
+   "@id": "urn:ujg:podbay-airlock:upload-picker-surface",
+   "@type": "Surface",
+   "graphNodeRef": "urn:ujg:podbay-airlock:upload-picker"
+  },
+  {
+   "@id": "urn:ujg:podbay-airlock:upload-check-surface",
+   "@type": "Surface",
+   "graphNodeRef": "urn:ujg:podbay-airlock:upload-check"
+  },
+  {
+   "@id": "urn:ujg:podbay-airlock:upload-skipped-surface",
+   "@type": "Surface",
+   "graphNodeRef": "urn:ujg:podbay-airlock:upload-skipped"
+  },
+  {
+   "@id": "urn:ujg:podbay-airlock:upload-uploading-surface",
+   "@type": "Surface",
+   "graphNodeRef": "urn:ujg:podbay-airlock:upload-uploading"
+  },
+  {
+   "@id": "urn:ujg:podbay-airlock:upload-failed-surface",
+   "@type": "Surface",
+   "graphNodeRef": "urn:ujg:podbay-airlock:upload-failed"
+  },
+  {
+   "@id": "urn:ujg:podbay-airlock:create-file-dialog-surface",
+   "@type": "Surface",
+   "graphNodeRef": "urn:ujg:podbay-airlock:create-file-dialog"
+  },
+  {
+   "@id": "urn:ujg:podbay-airlock:create-container-dialog-surface",
+   "@type": "Surface",
+   "graphNodeRef": "urn:ujg:podbay-airlock:create-container-dialog"
+  },
+  {
+   "@id": "urn:ujg:podbay-airlock:create-creating-surface",
+   "@type": "Surface",
+   "graphNodeRef": "urn:ujg:podbay-airlock:create-creating"
+  },
+  {
+   "@id": "urn:ujg:podbay-airlock:create-exists-surface",
+   "@type": "Surface",
+   "graphNodeRef": "urn:ujg:podbay-airlock:create-exists"
+  },
+  {
+   "@id": "urn:ujg:podbay-airlock:create-failed-surface",
+   "@type": "Surface",
+   "graphNodeRef": "urn:ujg:podbay-airlock:create-failed"
+  },
+  {
+   "@id": "urn:ujg:podbay-airlock:menu-open-surface",
+   "@type": "Surface",
+   "graphNodeRef": "urn:ujg:podbay-airlock:menu-open"
+  },
+  {
+   "@id": "urn:ujg:podbay-airlock:menu-raw-surface",
+   "@type": "Surface",
+   "graphNodeRef": "urn:ujg:podbay-airlock:menu-raw"
+  },
+  {
+   "@id": "urn:ujg:podbay-airlock:move-dialog-surface",
+   "@type": "Surface",
+   "graphNodeRef": "urn:ujg:podbay-airlock:move-dialog"
+  },
+  {
+   "@id": "urn:ujg:podbay-airlock:move-moving-surface",
+   "@type": "Surface",
+   "graphNodeRef": "urn:ujg:podbay-airlock:move-moving"
+  },
+  {
+   "@id": "urn:ujg:podbay-airlock:move-overwritten-surface",
+   "@type": "Surface",
+   "graphNodeRef": "urn:ujg:podbay-airlock:move-overwritten"
+  },
+  {
+   "@id": "urn:ujg:podbay-airlock:move-inside-surface",
+   "@type": "Surface",
+   "graphNodeRef": "urn:ujg:podbay-airlock:move-inside"
+  },
+  {
+   "@id": "urn:ujg:podbay-airlock:move-failed-surface",
+   "@type": "Surface",
+   "graphNodeRef": "urn:ujg:podbay-airlock:move-failed"
+  },
+  {
+   "@id": "urn:ujg:podbay-airlock:delete-dialog-surface",
+   "@type": "Surface",
+   "graphNodeRef": "urn:ujg:podbay-airlock:delete-dialog"
+  },
+  {
+   "@id": "urn:ujg:podbay-airlock:delete-recursive-surface",
+   "@type": "Surface",
+   "graphNodeRef": "urn:ujg:podbay-airlock:delete-recursive"
+  },
+  {
+   "@id": "urn:ujg:podbay-airlock:delete-deleting-surface",
+   "@type": "Surface",
+   "graphNodeRef": "urn:ujg:podbay-airlock:delete-deleting"
+  },
+  {
+   "@id": "urn:ujg:podbay-airlock:delete-failed-surface",
+   "@type": "Surface",
+   "graphNodeRef": "urn:ujg:podbay-airlock:delete-failed"
+  },
+  {
+   "@id": "urn:ujg:podbay-airlock:sharing-checking-surface",
+   "@type": "Surface",
+   "graphNodeRef": "urn:ujg:podbay-airlock:sharing-checking"
+  },
+  {
+   "@id": "urn:ujg:podbay-airlock:sharing-pane-surface",
+   "@type": "Surface",
+   "graphNodeRef": "urn:ujg:podbay-airlock:sharing-pane"
+  },
+  {
+   "@id": "urn:ujg:podbay-airlock:sharing-inherited-surface",
+   "@type": "Surface",
+   "graphNodeRef": "urn:ujg:podbay-airlock:sharing-inherited"
+  },
+  {
+   "@id": "urn:ujg:podbay-airlock:sharing-denied-surface",
+   "@type": "Surface",
+   "graphNodeRef": "urn:ujg:podbay-airlock:sharing-denied"
+  },
+  {
+   "@id": "urn:ujg:podbay-airlock:sharing-wac-nonrdf-surface",
+   "@type": "Surface",
+   "graphNodeRef": "urn:ujg:podbay-airlock:sharing-wac-nonrdf"
+  },
+  {
+   "@id": "urn:ujg:podbay-airlock:sharing-looks-unshared-surface",
+   "@type": "Surface",
+   "graphNodeRef": "urn:ujg:podbay-airlock:sharing-looks-unshared"
+  },
+  {
+   "@id": "urn:ujg:podbay-airlock:sharing-acl-text-surface",
+   "@type": "Surface",
+   "graphNodeRef": "urn:ujg:podbay-airlock:sharing-acl-text"
+  },
+  {
+   "@id": "urn:ujg:podbay-airlock:person-form-surface",
+   "@type": "Surface",
+   "graphNodeRef": "urn:ujg:podbay-airlock:person-form"
+  },
+  {
+   "@id": "urn:ujg:podbay-airlock:person-only-container-surface",
+   "@type": "Surface",
+   "graphNodeRef": "urn:ujg:podbay-airlock:person-only-container"
+  },
+  {
+   "@id": "urn:ujg:podbay-airlock:person-applying-surface",
+   "@type": "Surface",
+   "graphNodeRef": "urn:ujg:podbay-airlock:person-applying"
+  },
+  {
+   "@id": "urn:ujg:podbay-airlock:person-container-acp-surface",
+   "@type": "Surface",
+   "graphNodeRef": "urn:ujg:podbay-airlock:person-container-acp"
+  },
+  {
+   "@id": "urn:ujg:podbay-airlock:person-container-wac-surface",
+   "@type": "Surface",
+   "graphNodeRef": "urn:ujg:podbay-airlock:person-container-wac"
+  },
+  {
+   "@id": "urn:ujg:podbay-airlock:person-reached-surface",
+   "@type": "Surface",
+   "graphNodeRef": "urn:ujg:podbay-airlock:person-reached"
+  },
+  {
+   "@id": "urn:ujg:podbay-airlock:person-not-reached-surface",
+   "@type": "Surface",
+   "graphNodeRef": "urn:ujg:podbay-airlock:person-not-reached"
+  },
+  {
+   "@id": "urn:ujg:podbay-airlock:person-half-surface",
+   "@type": "Surface",
+   "graphNodeRef": "urn:ujg:podbay-airlock:person-half"
+  },
+  {
+   "@id": "urn:ujg:podbay-airlock:person-error-surface",
+   "@type": "Surface",
+   "graphNodeRef": "urn:ujg:podbay-airlock:person-error"
+  },
+  {
+   "@id": "urn:ujg:podbay-airlock:person-silent-surface",
+   "@type": "Surface",
+   "graphNodeRef": "urn:ujg:podbay-airlock:person-silent"
+  },
+  {
+   "@id": "urn:ujg:podbay-airlock:public-confirm-surface",
+   "@type": "Surface",
+   "graphNodeRef": "urn:ujg:podbay-airlock:public-confirm"
+  },
+  {
+   "@id": "urn:ujg:podbay-airlock:public-applying-surface",
+   "@type": "Surface",
+   "graphNodeRef": "urn:ujg:podbay-airlock:public-applying"
+  },
+  {
+   "@id": "urn:ujg:podbay-airlock:public-is-public-surface",
+   "@type": "Surface",
+   "graphNodeRef": "urn:ujg:podbay-airlock:public-is-public"
+  },
+  {
+   "@id": "urn:ujg:podbay-airlock:public-removing-surface",
+   "@type": "Surface",
+   "graphNodeRef": "urn:ujg:podbay-airlock:public-removing"
+  },
+  {
+   "@id": "urn:ujg:podbay-airlock:public-error-surface",
+   "@type": "Surface",
+   "graphNodeRef": "urn:ujg:podbay-airlock:public-error"
+  },
+  {
+   "@id": "urn:ujg:podbay-airlock:public-half-surface",
+   "@type": "Surface",
+   "graphNodeRef": "urn:ujg:podbay-airlock:public-half"
+  },
+  {
+   "@id": "urn:ujg:podbay-airlock:signed-in-applying-surface",
+   "@type": "Surface",
+   "graphNodeRef": "urn:ujg:podbay-airlock:signed-in-applying"
+  },
+  {
+   "@id": "urn:ujg:podbay-airlock:signed-in-wac-undone-surface",
+   "@type": "Surface",
+   "graphNodeRef": "urn:ujg:podbay-airlock:signed-in-wac-undone"
+  },
+  {
+   "@id": "urn:ujg:podbay-airlock:signed-in-acp-late-surface",
+   "@type": "Surface",
+   "graphNodeRef": "urn:ujg:podbay-airlock:signed-in-acp-late"
+  },
+  {
+   "@id": "urn:ujg:podbay-airlock:signed-in-error-surface",
+   "@type": "Surface",
+   "graphNodeRef": "urn:ujg:podbay-airlock:signed-in-error"
+  },
+  {
+   "@id": "urn:ujg:podbay-airlock:revoke-which-surface",
+   "@type": "Surface",
+   "graphNodeRef": "urn:ujg:podbay-airlock:revoke-which"
+  },
+  {
+   "@id": "urn:ujg:podbay-airlock:revoke-other-surface",
+   "@type": "Surface",
+   "graphNodeRef": "urn:ujg:podbay-airlock:revoke-other"
+  },
+  {
+   "@id": "urn:ujg:podbay-airlock:revoke-self-surface",
+   "@type": "Surface",
+   "graphNodeRef": "urn:ujg:podbay-airlock:revoke-self"
+  },
+  {
+   "@id": "urn:ujg:podbay-airlock:revoke-applying-surface",
+   "@type": "Surface",
+   "graphNodeRef": "urn:ujg:podbay-airlock:revoke-applying"
+  },
+  {
+   "@id": "urn:ujg:podbay-airlock:revoke-leftover-surface",
+   "@type": "Surface",
+   "graphNodeRef": "urn:ujg:podbay-airlock:revoke-leftover"
+  },
+  {
+   "@id": "urn:ujg:podbay-airlock:revoke-wrong-warning-surface",
+   "@type": "Surface",
+   "graphNodeRef": "urn:ujg:podbay-airlock:revoke-wrong-warning"
+  },
+  {
+   "@id": "urn:ujg:podbay-airlock:revoke-half-surface",
+   "@type": "Surface",
+   "graphNodeRef": "urn:ujg:podbay-airlock:revoke-half"
+  },
+  {
+   "@id": "urn:ujg:podbay-airlock:revoke-error-surface",
+   "@type": "Surface",
+   "graphNodeRef": "urn:ujg:podbay-airlock:revoke-error"
+  },
+  {
+   "@id": "urn:ujg:podbay-airlock:pass-on-copy-surface",
+   "@type": "Surface",
+   "graphNodeRef": "urn:ujg:podbay-airlock:pass-on-copy"
+  },
+  {
+   "@id": "urn:ujg:podbay-airlock:pass-on-send-surface",
+   "@type": "Surface",
+   "graphNodeRef": "urn:ujg:podbay-airlock:pass-on-send"
+  },
+  {
+   "@id": "urn:ujg:podbay-airlock:recipient-airlock-surface",
+   "@type": "Surface",
+   "graphNodeRef": "urn:ujg:podbay-airlock:recipient-airlock"
+  },
+  {
+   "@id": "urn:ujg:podbay-airlock:recipient-address-surface",
+   "@type": "Surface",
+   "graphNodeRef": "urn:ujg:podbay-airlock:recipient-address"
+  },
+  {
+   "@id": "urn:ujg:podbay-airlock:recipient-folder-surface",
+   "@type": "Surface",
+   "graphNodeRef": "urn:ujg:podbay-airlock:recipient-folder"
+  },
+  {
+   "@id": "urn:ujg:podbay-airlock:recipient-file-surface",
+   "@type": "Surface",
+   "graphNodeRef": "urn:ujg:podbay-airlock:recipient-file"
+  },
+  {
+   "@id": "urn:ujg:podbay-airlock:recipient-write-surface",
+   "@type": "Surface",
+   "graphNodeRef": "urn:ujg:podbay-airlock:recipient-write"
+  },
+  {
+   "@id": "urn:ujg:podbay-airlock:recipient-folder-refused-surface",
+   "@type": "Surface",
+   "graphNodeRef": "urn:ujg:podbay-airlock:recipient-folder-refused"
+  },
+  {
+   "@id": "urn:ujg:podbay-airlock:recipient-file-refused-surface",
+   "@type": "Surface",
+   "graphNodeRef": "urn:ujg:podbay-airlock:recipient-file-refused"
+  },
+  {
+   "@id": "urn:ujg:podbay-airlock:recipient-raw-surface",
+   "@type": "Surface",
+   "graphNodeRef": "urn:ujg:podbay-airlock:recipient-raw"
+  }
+ ]
+}

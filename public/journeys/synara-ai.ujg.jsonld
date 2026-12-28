@@ -1,0 +1,1905 @@
+{
+ "@context": [
+  "https://ujg.specs.openuji.org/ed/ns/core.context.jsonld",
+  "https://ujg.specs.openuji.org/ed/ns/graph.context.jsonld",
+  "https://ujg.specs.openuji.org/ed/ns/surface.context.jsonld",
+  "https://solid-app-gallery.mpeters.dev/journeys/ujg-ref-keys.context.jsonld"
+ ],
+ "@id": "urn:ujg:synara-ai",
+ "@type": "UJGDocument",
+ "nodes": [
+  {
+   "@id": "urn:ujg:synara-ai:web",
+   "@type": "Touchpoint",
+   "label": "Synara AI (web app)",
+   "journeyRefs": [
+    "urn:ujg:synara-ai:app-journey",
+    "urn:ujg:synara-ai:signin-journey",
+    "urn:ujg:synara-ai:load-journey",
+    "urn:ujg:synara-ai:ask-journey",
+    "urn:ujg:synara-ai:memories-journey",
+    "urn:ujg:synara-ai:detail-journey",
+    "urn:ujg:synara-ai:upload-journey",
+    "urn:ujg:synara-ai:remember-journey",
+    "urn:ujg:synara-ai:settings-journey"
+   ]
+  },
+  {
+   "@id": "urn:ujg:synara-ai:app-open-entry",
+   "@type": "JourneyEntry",
+   "label": "Open Synara AI",
+   "stateRef": "urn:ujg:synara-ai:app-restoring"
+  },
+  {
+   "@id": "urn:ujg:synara-ai:app-shared-entry",
+   "@type": "JourneyEntry",
+   "label": "Open it with a page to remember: share menu on Android, iOS shortcut or bookmarklet (/remember?url=…&title=…)",
+   "stateRef": "urn:ujg:synara-ai:app-restoring"
+  },
+  {
+   "@id": "urn:ujg:synara-ai:app-restoring",
+   "@type": "State",
+   "label": "Spinner while an earlier session is restored or the return from the provider is handled"
+  },
+  {
+   "@id": "urn:ujg:synara-ai:app-signin-flow",
+   "@type": "CompositeState",
+   "label": "Sign in",
+   "subjourneyRefs": [
+    "urn:ujg:synara-ai:signin-journey"
+   ]
+  },
+  {
+   "@id": "urn:ujg:synara-ai:app-load-flow",
+   "@type": "CompositeState",
+   "label": "Load the memories from the pod",
+   "subjourneyRefs": [
+    "urn:ujg:synara-ai:load-journey"
+   ]
+  },
+  {
+   "@id": "urn:ujg:synara-ai:app-home",
+   "@type": "State",
+   "label": "“Ask Synara” with the menu “Ask Synara”, “Memories”, “Upload History”, “Remember This”, “Settings”; “n memories loaded”"
+  },
+  {
+   "@id": "urn:ujg:synara-ai:app-on-this-day",
+   "@type": "State",
+   "label": "Banner “On This Day”: up to three memories per earlier year from today’s date"
+  },
+  {
+   "@id": "urn:ujg:synara-ai:app-ask-flow",
+   "@type": "CompositeState",
+   "label": "Ask a question about the memories",
+   "subjourneyRefs": [
+    "urn:ujg:synara-ai:ask-journey"
+   ]
+  },
+  {
+   "@id": "urn:ujg:synara-ai:app-memories-flow",
+   "@type": "CompositeState",
+   "label": "Look through the memories",
+   "subjourneyRefs": [
+    "urn:ujg:synara-ai:memories-journey"
+   ]
+  },
+  {
+   "@id": "urn:ujg:synara-ai:app-detail-flow",
+   "@type": "CompositeState",
+   "label": "Look at one memory",
+   "subjourneyRefs": [
+    "urn:ujg:synara-ai:detail-journey"
+   ]
+  },
+  {
+   "@id": "urn:ujg:synara-ai:app-upload-flow",
+   "@type": "CompositeState",
+   "label": "Upload chat history from ChatGPT or Claude",
+   "subjourneyRefs": [
+    "urn:ujg:synara-ai:upload-journey"
+   ]
+  },
+  {
+   "@id": "urn:ujg:synara-ai:app-remember-flow",
+   "@type": "CompositeState",
+   "label": "Remember a page or note",
+   "subjourneyRefs": [
+    "urn:ujg:synara-ai:remember-journey"
+   ]
+  },
+  {
+   "@id": "urn:ujg:synara-ai:app-settings-flow",
+   "@type": "CompositeState",
+   "label": "Settings",
+   "subjourneyRefs": [
+    "urn:ujg:synara-ai:settings-journey"
+   ]
+  },
+  {
+   "@id": "urn:ujg:synara-ai:app-closed-exit",
+   "@type": "JourneyExit",
+   "label": "Synara AI closed"
+  },
+  {
+   "@id": "urn:ujg:synara-ai:app-t1",
+   "@type": "Transition",
+   "label": "No session",
+   "from": "urn:ujg:synara-ai:app-restoring",
+   "to": "urn:ujg:synara-ai:app-signin-flow"
+  },
+  {
+   "@id": "urn:ujg:synara-ai:app-t2",
+   "@type": "Transition",
+   "label": "Session restored",
+   "from": "urn:ujg:synara-ai:app-restoring",
+   "to": "urn:ujg:synara-ai:app-load-flow",
+   "tags": [
+    "primary"
+   ]
+  },
+  {
+   "@id": "urn:ujg:synara-ai:app-t3",
+   "@type": "Transition",
+   "label": "Signed in and opened with a page to remember",
+   "from": "urn:ujg:synara-ai:app-restoring",
+   "to": "urn:ujg:synara-ai:app-remember-flow"
+  },
+  {
+   "@id": "urn:ujg:synara-ai:app-t4",
+   "@type": "Transition",
+   "label": "Back from the provider, signed in",
+   "from": "urn:ujg:synara-ai:app-signin-flow",
+   "to": "urn:ujg:synara-ai:app-load-flow",
+   "tags": [
+    "primary"
+   ]
+  },
+  {
+   "@id": "urn:ujg:synara-ai:app-t5",
+   "@type": "Transition",
+   "label": "Signed in; the page to remember was kept in this tab",
+   "from": "urn:ujg:synara-ai:app-signin-flow",
+   "to": "urn:ujg:synara-ai:app-remember-flow"
+  },
+  {
+   "@id": "urn:ujg:synara-ai:app-t6",
+   "@type": "Transition",
+   "label": "Leave without signing in",
+   "from": "urn:ujg:synara-ai:app-signin-flow",
+   "to": "urn:ujg:synara-ai:app-closed-exit",
+   "tags": [
+    "cancel"
+   ]
+  },
+  {
+   "@id": "urn:ujg:synara-ai:app-t7",
+   "@type": "Transition",
+   "label": "Memories loaded, or nothing found",
+   "from": "urn:ujg:synara-ai:app-load-flow",
+   "to": "urn:ujg:synara-ai:app-home",
+   "tags": [
+    "primary"
+   ]
+  },
+  {
+   "@id": "urn:ujg:synara-ai:app-t8",
+   "@type": "Transition",
+   "label": "There are memories from this day in earlier years",
+   "from": "urn:ujg:synara-ai:app-home",
+   "to": "urn:ujg:synara-ai:app-on-this-day"
+  },
+  {
+   "@id": "urn:ujg:synara-ai:app-t9",
+   "@type": "Transition",
+   "label": "Click a memory",
+   "from": "urn:ujg:synara-ai:app-on-this-day",
+   "to": "urn:ujg:synara-ai:app-detail-flow"
+  },
+  {
+   "@id": "urn:ujg:synara-ai:app-t10",
+   "@type": "Transition",
+   "label": "Close the memory",
+   "from": "urn:ujg:synara-ai:app-detail-flow",
+   "to": "urn:ujg:synara-ai:app-home",
+   "tags": [
+    "back"
+   ]
+  },
+  {
+   "@id": "urn:ujg:synara-ai:app-t11",
+   "@type": "Transition",
+   "label": "“Dismiss” (until tomorrow, remembered in this browser)",
+   "from": "urn:ujg:synara-ai:app-on-this-day",
+   "to": "urn:ujg:synara-ai:app-home"
+  },
+  {
+   "@id": "urn:ujg:synara-ai:app-t12",
+   "@type": "Transition",
+   "label": "Type a question or pick a suggestion, for example “What did I visit yesterday?”",
+   "from": "urn:ujg:synara-ai:app-home",
+   "to": "urn:ujg:synara-ai:app-ask-flow",
+   "tags": [
+    "primary"
+   ]
+  },
+  {
+   "@id": "urn:ujg:synara-ai:app-t13",
+   "@type": "Transition",
+   "label": "“Clear”",
+   "from": "urn:ujg:synara-ai:app-ask-flow",
+   "to": "urn:ujg:synara-ai:app-home"
+  },
+  {
+   "@id": "urn:ujg:synara-ai:app-t14",
+   "@type": "Transition",
+   "label": "“Memories”",
+   "from": "urn:ujg:synara-ai:app-home",
+   "to": "urn:ujg:synara-ai:app-memories-flow",
+   "tags": [
+    "primary"
+   ]
+  },
+  {
+   "@id": "urn:ujg:synara-ai:app-t15",
+   "@type": "Transition",
+   "label": "“Ask Synara”",
+   "from": "urn:ujg:synara-ai:app-memories-flow",
+   "to": "urn:ujg:synara-ai:app-home",
+   "tags": [
+    "back"
+   ]
+  },
+  {
+   "@id": "urn:ujg:synara-ai:app-t16",
+   "@type": "Transition",
+   "label": "“Upload History”",
+   "from": "urn:ujg:synara-ai:app-home",
+   "to": "urn:ujg:synara-ai:app-upload-flow"
+  },
+  {
+   "@id": "urn:ujg:synara-ai:app-t17",
+   "@type": "Transition",
+   "label": "“Ask Synara”",
+   "from": "urn:ujg:synara-ai:app-upload-flow",
+   "to": "urn:ujg:synara-ai:app-home",
+   "tags": [
+    "back"
+   ]
+  },
+  {
+   "@id": "urn:ujg:synara-ai:app-t18",
+   "@type": "Transition",
+   "label": "“View in Memories”",
+   "from": "urn:ujg:synara-ai:app-upload-flow",
+   "to": "urn:ujg:synara-ai:app-memories-flow"
+  },
+  {
+   "@id": "urn:ujg:synara-ai:app-t19",
+   "@type": "Transition",
+   "label": "“Remember This”",
+   "from": "urn:ujg:synara-ai:app-home",
+   "to": "urn:ujg:synara-ai:app-remember-flow"
+  },
+  {
+   "@id": "urn:ujg:synara-ai:app-t20",
+   "@type": "Transition",
+   "label": "“Ask Synara”",
+   "from": "urn:ujg:synara-ai:app-remember-flow",
+   "to": "urn:ujg:synara-ai:app-home",
+   "tags": [
+    "back"
+   ]
+  },
+  {
+   "@id": "urn:ujg:synara-ai:app-t21",
+   "@type": "Transition",
+   "label": "Saved by hand: “Memories” opens",
+   "from": "urn:ujg:synara-ai:app-remember-flow",
+   "to": "urn:ujg:synara-ai:app-memories-flow"
+  },
+  {
+   "@id": "urn:ujg:synara-ai:app-t22",
+   "@type": "Transition",
+   "label": "Came with a page to remember: after saving, the browser goes back to that page",
+   "from": "urn:ujg:synara-ai:app-remember-flow",
+   "to": "urn:ujg:synara-ai:app-closed-exit"
+  },
+  {
+   "@id": "urn:ujg:synara-ai:app-t23",
+   "@type": "Transition",
+   "label": "“Settings”",
+   "from": "urn:ujg:synara-ai:app-home",
+   "to": "urn:ujg:synara-ai:app-settings-flow"
+  },
+  {
+   "@id": "urn:ujg:synara-ai:app-t24",
+   "@type": "Transition",
+   "label": "“Ask Synara”",
+   "from": "urn:ujg:synara-ai:app-settings-flow",
+   "to": "urn:ujg:synara-ai:app-home",
+   "tags": [
+    "back"
+   ]
+  },
+  {
+   "@id": "urn:ujg:synara-ai:app-t25",
+   "@type": "Transition",
+   "label": "“Sign out” (of Synara, not of the provider); the copy of the memories in this browser is deleted",
+   "from": "urn:ujg:synara-ai:app-home",
+   "to": "urn:ujg:synara-ai:app-signin-flow"
+  },
+  {
+   "@id": "urn:ujg:synara-ai:app-t26",
+   "@type": "Transition",
+   "label": "Close the tab; the session and the copy of the memories stay in this browser",
+   "from": "urn:ujg:synara-ai:app-home",
+   "to": "urn:ujg:synara-ai:app-closed-exit"
+  },
+  {
+   "@id": "urn:ujg:synara-ai:app-journey",
+   "@type": "Journey",
+   "label": "Synara AI (start and main screen)",
+   "defaultEntryRef": "urn:ujg:synara-ai:app-open-entry",
+   "entryRefs": [
+    "urn:ujg:synara-ai:app-open-entry",
+    "urn:ujg:synara-ai:app-shared-entry"
+   ],
+   "stateRefs": [
+    "urn:ujg:synara-ai:app-restoring",
+    "urn:ujg:synara-ai:app-signin-flow",
+    "urn:ujg:synara-ai:app-load-flow",
+    "urn:ujg:synara-ai:app-home",
+    "urn:ujg:synara-ai:app-on-this-day",
+    "urn:ujg:synara-ai:app-ask-flow",
+    "urn:ujg:synara-ai:app-memories-flow",
+    "urn:ujg:synara-ai:app-detail-flow",
+    "urn:ujg:synara-ai:app-upload-flow",
+    "urn:ujg:synara-ai:app-remember-flow",
+    "urn:ujg:synara-ai:app-settings-flow"
+   ],
+   "transitionRefs": [
+    "urn:ujg:synara-ai:app-t1",
+    "urn:ujg:synara-ai:app-t2",
+    "urn:ujg:synara-ai:app-t3",
+    "urn:ujg:synara-ai:app-t4",
+    "urn:ujg:synara-ai:app-t5",
+    "urn:ujg:synara-ai:app-t6",
+    "urn:ujg:synara-ai:app-t7",
+    "urn:ujg:synara-ai:app-t8",
+    "urn:ujg:synara-ai:app-t9",
+    "urn:ujg:synara-ai:app-t10",
+    "urn:ujg:synara-ai:app-t11",
+    "urn:ujg:synara-ai:app-t12",
+    "urn:ujg:synara-ai:app-t13",
+    "urn:ujg:synara-ai:app-t14",
+    "urn:ujg:synara-ai:app-t15",
+    "urn:ujg:synara-ai:app-t16",
+    "urn:ujg:synara-ai:app-t17",
+    "urn:ujg:synara-ai:app-t18",
+    "urn:ujg:synara-ai:app-t19",
+    "urn:ujg:synara-ai:app-t20",
+    "urn:ujg:synara-ai:app-t21",
+    "urn:ujg:synara-ai:app-t22",
+    "urn:ujg:synara-ai:app-t23",
+    "urn:ujg:synara-ai:app-t24",
+    "urn:ujg:synara-ai:app-t25",
+    "urn:ujg:synara-ai:app-t26"
+   ],
+   "exitRefs": [
+    "urn:ujg:synara-ai:app-closed-exit"
+   ]
+  },
+  {
+   "@id": "urn:ujg:synara-ai:signin-start-entry",
+   "@type": "JourneyEntry",
+   "label": "Not signed in",
+   "stateRef": "urn:ujg:synara-ai:signin-form"
+  },
+  {
+   "@id": "urn:ujg:synara-ai:signin-form",
+   "@type": "State",
+   "label": "“Sign in with your Pod”: privatedatapod.com (“FEATURED”, preselected), solidcommunity.net, inrupt.net, solidweb.org, “or enter custom URL”; beside it the offer of the Chrome extension and “Everything stays in your private Solid Pod”"
+  },
+  {
+   "@id": "urn:ujg:synara-ai:signin-redirecting",
+   "@type": "State",
+   "label": "“Redirecting…” while the provider’s configuration is read"
+  },
+  {
+   "@id": "urn:ujg:synara-ai:signin-error",
+   "@type": "State",
+   "label": "“Could not reach the identity provider. Check the URL or try a different provider.” or the error’s own text",
+   "tags": [
+    "error"
+   ]
+  },
+  {
+   "@id": "urn:ujg:synara-ai:signin-provider",
+   "@type": "State",
+   "label": "The provider’s own sign-in and consent pages"
+  },
+  {
+   "@id": "urn:ujg:synara-ai:signin-failed",
+   "@type": "State",
+   "label": "“Sign in failed. Please try again.” on the sign-in page (in the code; didn’t appear in the test, not even when the provider refused the token)",
+   "tags": [
+    "error"
+   ]
+  },
+  {
+   "@id": "urn:ujg:synara-ai:signin-success-exit",
+   "@type": "JourneyExit",
+   "label": "Signed in"
+  },
+  {
+   "@id": "urn:ujg:synara-ai:signin-cancel-exit",
+   "@type": "JourneyExit",
+   "label": "Not signed in"
+  },
+  {
+   "@id": "urn:ujg:synara-ai:signin-t1",
+   "@type": "Transition",
+   "label": "Pick a provider, or type any address (a WebID isn’t looked up)",
+   "from": "urn:ujg:synara-ai:signin-form",
+   "to": "urn:ujg:synara-ai:signin-form"
+  },
+  {
+   "@id": "urn:ujg:synara-ai:signin-t2",
+   "@type": "Transition",
+   "label": "“Sign in”",
+   "from": "urn:ujg:synara-ai:signin-form",
+   "to": "urn:ujg:synara-ai:signin-redirecting",
+   "tags": [
+    "primary"
+   ]
+  },
+  {
+   "@id": "urn:ujg:synara-ai:signin-t3",
+   "@type": "Transition",
+   "label": "“Add to Chrome — it's free” (Chrome Web Store) or leave",
+   "from": "urn:ujg:synara-ai:signin-form",
+   "to": "urn:ujg:synara-ai:signin-cancel-exit",
+   "tags": [
+    "cancel"
+   ]
+  },
+  {
+   "@id": "urn:ujg:synara-ai:signin-t4",
+   "@type": "Transition",
+   "label": "Provider found: the browser goes there",
+   "from": "urn:ujg:synara-ai:signin-redirecting",
+   "to": "urn:ujg:synara-ai:signin-provider",
+   "tags": [
+    "primary"
+   ]
+  },
+  {
+   "@id": "urn:ujg:synara-ai:signin-t5",
+   "@type": "Transition",
+   "label": "Provider can’t be reached",
+   "from": "urn:ujg:synara-ai:signin-redirecting",
+   "to": "urn:ujg:synara-ai:signin-error",
+   "tags": [
+    "error"
+   ]
+  },
+  {
+   "@id": "urn:ujg:synara-ai:signin-t6",
+   "@type": "Transition",
+   "label": "Correct the address, “Sign in”",
+   "from": "urn:ujg:synara-ai:signin-error",
+   "to": "urn:ujg:synara-ai:signin-redirecting"
+  },
+  {
+   "@id": "urn:ujg:synara-ai:signin-t7",
+   "@type": "Transition",
+   "label": "Signed in and access allowed",
+   "from": "urn:ujg:synara-ai:signin-provider",
+   "to": "urn:ujg:synara-ai:signin-success-exit",
+   "tags": [
+    "primary",
+    "outcome"
+   ]
+  },
+  {
+   "@id": "urn:ujg:synara-ai:signin-t8",
+   "@type": "Transition",
+   "label": "Refused at the provider, or it gives no token: the sign-in page again, without a message",
+   "from": "urn:ujg:synara-ai:signin-provider",
+   "to": "urn:ujg:synara-ai:signin-form",
+   "tags": [
+    "error"
+   ]
+  },
+  {
+   "@id": "urn:ujg:synara-ai:signin-t9",
+   "@type": "Transition",
+   "label": "The return from the provider fails",
+   "from": "urn:ujg:synara-ai:signin-provider",
+   "to": "urn:ujg:synara-ai:signin-failed",
+   "tags": [
+    "error"
+   ]
+  },
+  {
+   "@id": "urn:ujg:synara-ai:signin-t10",
+   "@type": "Transition",
+   "label": "“Sign in” again",
+   "from": "urn:ujg:synara-ai:signin-failed",
+   "to": "urn:ujg:synara-ai:signin-redirecting"
+  },
+  {
+   "@id": "urn:ujg:synara-ai:signin-journey",
+   "@type": "Journey",
+   "label": "Sign in with a Solid provider",
+   "defaultEntryRef": "urn:ujg:synara-ai:signin-start-entry",
+   "entryRefs": [
+    "urn:ujg:synara-ai:signin-start-entry"
+   ],
+   "stateRefs": [
+    "urn:ujg:synara-ai:signin-form",
+    "urn:ujg:synara-ai:signin-redirecting",
+    "urn:ujg:synara-ai:signin-error",
+    "urn:ujg:synara-ai:signin-provider",
+    "urn:ujg:synara-ai:signin-failed"
+   ],
+   "transitionRefs": [
+    "urn:ujg:synara-ai:signin-t1",
+    "urn:ujg:synara-ai:signin-t2",
+    "urn:ujg:synara-ai:signin-t3",
+    "urn:ujg:synara-ai:signin-t4",
+    "urn:ujg:synara-ai:signin-t5",
+    "urn:ujg:synara-ai:signin-t6",
+    "urn:ujg:synara-ai:signin-t7",
+    "urn:ujg:synara-ai:signin-t8",
+    "urn:ujg:synara-ai:signin-t9",
+    "urn:ujg:synara-ai:signin-t10"
+   ],
+   "exitRefs": [
+    "urn:ujg:synara-ai:signin-success-exit",
+    "urn:ujg:synara-ai:signin-cancel-exit"
+   ]
+  },
+  {
+   "@id": "urn:ujg:synara-ai:load-start-entry",
+   "@type": "JourneyEntry",
+   "label": "Signed in",
+   "stateRef": "urn:ujg:synara-ai:load-profile"
+  },
+  {
+   "@id": "urn:ujg:synara-ai:load-profile",
+   "@type": "State",
+   "label": "WebID profile is read (name, storage); without a storage address the first path segment of the WebID is taken"
+  },
+  {
+   "@id": "urn:ujg:synara-ai:load-profile-error",
+   "@type": "State",
+   "label": "Toast “Could not load your profile from the pod.”; nothing can be loaded or saved",
+   "tags": [
+    "error"
+   ]
+  },
+  {
+   "@id": "urn:ujg:synara-ai:load-loading",
+   "@type": "State",
+   "label": "“Loading memories from pod…”: goes through <storage>/apps/synara/events/ by type, year, month and day; a copy kept in this browser is shown first"
+  },
+  {
+   "@id": "urn:ujg:synara-ai:load-partial",
+   "@type": "State",
+   "label": "A folder or file couldn’t be read: it is left out without a message",
+   "tags": [
+    "error"
+   ]
+  },
+  {
+   "@id": "urn:ujg:synara-ai:load-done-exit",
+   "@type": "JourneyExit",
+   "label": "Memories loaded"
+  },
+  {
+   "@id": "urn:ujg:synara-ai:load-t1",
+   "@type": "Transition",
+   "label": "Storage known",
+   "from": "urn:ujg:synara-ai:load-profile",
+   "to": "urn:ujg:synara-ai:load-loading",
+   "tags": [
+    "primary"
+   ]
+  },
+  {
+   "@id": "urn:ujg:synara-ai:load-t2",
+   "@type": "Transition",
+   "label": "Profile can’t be read",
+   "from": "urn:ujg:synara-ai:load-profile",
+   "to": "urn:ujg:synara-ai:load-profile-error",
+   "tags": [
+    "error"
+   ]
+  },
+  {
+   "@id": "urn:ujg:synara-ai:load-t3",
+   "@type": "Transition",
+   "label": "Go on without memories",
+   "from": "urn:ujg:synara-ai:load-profile-error",
+   "to": "urn:ujg:synara-ai:load-done-exit"
+  },
+  {
+   "@id": "urn:ujg:synara-ai:load-t4",
+   "@type": "Transition",
+   "label": "New files are read, 25 at a time, and copied to this browser’s database",
+   "from": "urn:ujg:synara-ai:load-loading",
+   "to": "urn:ujg:synara-ai:load-done-exit",
+   "tags": [
+    "primary",
+    "outcome"
+   ]
+  },
+  {
+   "@id": "urn:ujg:synara-ai:load-t5",
+   "@type": "Transition",
+   "label": "No Synara folder in the pod: “0 memories loaded”",
+   "from": "urn:ujg:synara-ai:load-loading",
+   "to": "urn:ujg:synara-ai:load-done-exit"
+  },
+  {
+   "@id": "urn:ujg:synara-ai:load-t6",
+   "@type": "Transition",
+   "label": "Server refuses or fails",
+   "from": "urn:ujg:synara-ai:load-loading",
+   "to": "urn:ujg:synara-ai:load-partial",
+   "tags": [
+    "error"
+   ]
+  },
+  {
+   "@id": "urn:ujg:synara-ai:load-t7",
+   "@type": "Transition",
+   "label": "The file counts as known all the same: if it is older than two days, “Refresh” doesn’t fetch it again in this browser until you sign out",
+   "from": "urn:ujg:synara-ai:load-partial",
+   "to": "urn:ujg:synara-ai:load-done-exit"
+  },
+  {
+   "@id": "urn:ujg:synara-ai:load-journey",
+   "@type": "Journey",
+   "label": "Load the memories",
+   "defaultEntryRef": "urn:ujg:synara-ai:load-start-entry",
+   "entryRefs": [
+    "urn:ujg:synara-ai:load-start-entry"
+   ],
+   "stateRefs": [
+    "urn:ujg:synara-ai:load-profile",
+    "urn:ujg:synara-ai:load-profile-error",
+    "urn:ujg:synara-ai:load-loading",
+    "urn:ujg:synara-ai:load-partial"
+   ],
+   "transitionRefs": [
+    "urn:ujg:synara-ai:load-t1",
+    "urn:ujg:synara-ai:load-t2",
+    "urn:ujg:synara-ai:load-t3",
+    "urn:ujg:synara-ai:load-t4",
+    "urn:ujg:synara-ai:load-t5",
+    "urn:ujg:synara-ai:load-t6",
+    "urn:ujg:synara-ai:load-t7"
+   ],
+   "exitRefs": [
+    "urn:ujg:synara-ai:load-done-exit"
+   ]
+  },
+  {
+   "@id": "urn:ujg:synara-ai:ask-start-entry",
+   "@type": "JourneyEntry",
+   "label": "A question is typed",
+   "stateRef": "urn:ujg:synara-ai:ask-searching"
+  },
+  {
+   "@id": "urn:ujg:synara-ai:ask-searching",
+   "@type": "State",
+   "label": "“Searching memories…”: words of the question are matched in this browser, newer memories count more"
+  },
+  {
+   "@id": "urn:ujg:synara-ai:ask-none",
+   "@type": "State",
+   "label": "“No memories match that query. Try loading memories first or broaden your search.”"
+  },
+  {
+   "@id": "urn:ujg:synara-ai:ask-review",
+   "@type": "State",
+   "label": "“Context Review”: “Review the memories below that will be sent to the AI. Remove any you don't want included.”, with their number, size and the model gpt-4o-mini. Neither OpenAI nor the relay server is named here"
+  },
+  {
+   "@id": "urn:ujg:synara-ai:ask-prompt",
+   "@type": "State",
+   "label": "“Show full prompt”: the exact text that will be sent, with excerpts of chats, pages and notes"
+  },
+  {
+   "@id": "urn:ujg:synara-ai:ask-asking",
+   "@type": "State",
+   "label": "“Asking AI…”: question and excerpts go to a relay server of the makers (Amazon Web Services, USA), which asks OpenAI"
+  },
+  {
+   "@id": "urn:ujg:synara-ai:ask-answer",
+   "@type": "State",
+   "label": "Answer with numbered sources; each source opens the memory"
+  },
+  {
+   "@id": "urn:ujg:synara-ai:ask-error",
+   "@type": "State",
+   "label": "Error text and toast, for example “OpenAI API error (500)”",
+   "tags": [
+    "error"
+   ]
+  },
+  {
+   "@id": "urn:ujg:synara-ai:ask-detail-flow",
+   "@type": "CompositeState",
+   "label": "Look at one memory",
+   "subjourneyRefs": [
+    "urn:ujg:synara-ai:detail-journey"
+   ]
+  },
+  {
+   "@id": "urn:ujg:synara-ai:ask-done-exit",
+   "@type": "JourneyExit",
+   "label": "Question answered"
+  },
+  {
+   "@id": "urn:ujg:synara-ai:ask-cancel-exit",
+   "@type": "JourneyExit",
+   "label": "Nothing sent"
+  },
+  {
+   "@id": "urn:ujg:synara-ai:ask-t1",
+   "@type": "Transition",
+   "label": "Matches found, at most the number set in “Settings”",
+   "from": "urn:ujg:synara-ai:ask-searching",
+   "to": "urn:ujg:synara-ai:ask-review",
+   "tags": [
+    "primary"
+   ]
+  },
+  {
+   "@id": "urn:ujg:synara-ai:ask-t2",
+   "@type": "Transition",
+   "label": "No match",
+   "from": "urn:ujg:synara-ai:ask-searching",
+   "to": "urn:ujg:synara-ai:ask-none"
+  },
+  {
+   "@id": "urn:ujg:synara-ai:ask-t3",
+   "@type": "Transition",
+   "label": "Question with a question mark: the last word is searched with the “?” and isn’t found, so “What did I read about tomatoes?” fails where “… tomatoes” works",
+   "from": "urn:ujg:synara-ai:ask-searching",
+   "to": "urn:ujg:synara-ai:ask-none",
+   "tags": [
+    "error"
+   ]
+  },
+  {
+   "@id": "urn:ujg:synara-ai:ask-t4",
+   "@type": "Transition",
+   "label": "“Clear”",
+   "from": "urn:ujg:synara-ai:ask-none",
+   "to": "urn:ujg:synara-ai:ask-cancel-exit",
+   "tags": [
+    "back"
+   ]
+  },
+  {
+   "@id": "urn:ujg:synara-ai:ask-t5",
+   "@type": "Transition",
+   "label": "Remove a memory with ×, or put it back",
+   "from": "urn:ujg:synara-ai:ask-review",
+   "to": "urn:ujg:synara-ai:ask-review"
+  },
+  {
+   "@id": "urn:ujg:synara-ai:ask-t6",
+   "@type": "Transition",
+   "label": "“Show full prompt”",
+   "from": "urn:ujg:synara-ai:ask-review",
+   "to": "urn:ujg:synara-ai:ask-prompt"
+  },
+  {
+   "@id": "urn:ujg:synara-ai:ask-t7",
+   "@type": "Transition",
+   "label": "“Hide full prompt”",
+   "from": "urn:ujg:synara-ai:ask-prompt",
+   "to": "urn:ujg:synara-ai:ask-review",
+   "tags": [
+    "back"
+   ]
+  },
+  {
+   "@id": "urn:ujg:synara-ai:ask-t8",
+   "@type": "Transition",
+   "label": "“Send n memories to AI →”",
+   "from": "urn:ujg:synara-ai:ask-review",
+   "to": "urn:ujg:synara-ai:ask-asking",
+   "tags": [
+    "primary"
+   ]
+  },
+  {
+   "@id": "urn:ujg:synara-ai:ask-t9",
+   "@type": "Transition",
+   "label": "“Send n memories to AI →”",
+   "from": "urn:ujg:synara-ai:ask-prompt",
+   "to": "urn:ujg:synara-ai:ask-asking"
+  },
+  {
+   "@id": "urn:ujg:synara-ai:ask-t10",
+   "@type": "Transition",
+   "label": "“Cancel”, ✕ or Esc: nothing leaves the browser",
+   "from": "urn:ujg:synara-ai:ask-review",
+   "to": "urn:ujg:synara-ai:ask-cancel-exit",
+   "tags": [
+    "cancel"
+   ]
+  },
+  {
+   "@id": "urn:ujg:synara-ai:ask-t11",
+   "@type": "Transition",
+   "label": "Answer arrives",
+   "from": "urn:ujg:synara-ai:ask-asking",
+   "to": "urn:ujg:synara-ai:ask-answer",
+   "tags": [
+    "primary",
+    "outcome"
+   ]
+  },
+  {
+   "@id": "urn:ujg:synara-ai:ask-t12",
+   "@type": "Transition",
+   "label": "Relay or OpenAI fails, or the answer is empty",
+   "from": "urn:ujg:synara-ai:ask-asking",
+   "to": "urn:ujg:synara-ai:ask-error",
+   "tags": [
+    "error"
+   ]
+  },
+  {
+   "@id": "urn:ujg:synara-ai:ask-t13",
+   "@type": "Transition",
+   "label": "“Clear”",
+   "from": "urn:ujg:synara-ai:ask-error",
+   "to": "urn:ujg:synara-ai:ask-cancel-exit"
+  },
+  {
+   "@id": "urn:ujg:synara-ai:ask-t14",
+   "@type": "Transition",
+   "label": "Click a source",
+   "from": "urn:ujg:synara-ai:ask-answer",
+   "to": "urn:ujg:synara-ai:ask-detail-flow"
+  },
+  {
+   "@id": "urn:ujg:synara-ai:ask-t15",
+   "@type": "Transition",
+   "label": "Close it",
+   "from": "urn:ujg:synara-ai:ask-detail-flow",
+   "to": "urn:ujg:synara-ai:ask-answer",
+   "tags": [
+    "back"
+   ]
+  },
+  {
+   "@id": "urn:ujg:synara-ai:ask-t16",
+   "@type": "Transition",
+   "label": "“Clear”; question and answer aren’t kept",
+   "from": "urn:ujg:synara-ai:ask-answer",
+   "to": "urn:ujg:synara-ai:ask-done-exit",
+   "tags": [
+    "primary"
+   ]
+  },
+  {
+   "@id": "urn:ujg:synara-ai:ask-journey",
+   "@type": "Journey",
+   "label": "Ask a question",
+   "defaultEntryRef": "urn:ujg:synara-ai:ask-start-entry",
+   "entryRefs": [
+    "urn:ujg:synara-ai:ask-start-entry"
+   ],
+   "stateRefs": [
+    "urn:ujg:synara-ai:ask-searching",
+    "urn:ujg:synara-ai:ask-none",
+    "urn:ujg:synara-ai:ask-review",
+    "urn:ujg:synara-ai:ask-prompt",
+    "urn:ujg:synara-ai:ask-asking",
+    "urn:ujg:synara-ai:ask-answer",
+    "urn:ujg:synara-ai:ask-error",
+    "urn:ujg:synara-ai:ask-detail-flow"
+   ],
+   "transitionRefs": [
+    "urn:ujg:synara-ai:ask-t1",
+    "urn:ujg:synara-ai:ask-t2",
+    "urn:ujg:synara-ai:ask-t3",
+    "urn:ujg:synara-ai:ask-t4",
+    "urn:ujg:synara-ai:ask-t5",
+    "urn:ujg:synara-ai:ask-t6",
+    "urn:ujg:synara-ai:ask-t7",
+    "urn:ujg:synara-ai:ask-t8",
+    "urn:ujg:synara-ai:ask-t9",
+    "urn:ujg:synara-ai:ask-t10",
+    "urn:ujg:synara-ai:ask-t11",
+    "urn:ujg:synara-ai:ask-t12",
+    "urn:ujg:synara-ai:ask-t13",
+    "urn:ujg:synara-ai:ask-t14",
+    "urn:ujg:synara-ai:ask-t15",
+    "urn:ujg:synara-ai:ask-t16"
+   ],
+   "exitRefs": [
+    "urn:ujg:synara-ai:ask-done-exit",
+    "urn:ujg:synara-ai:ask-cancel-exit"
+   ]
+  },
+  {
+   "@id": "urn:ujg:synara-ai:memories-open-entry",
+   "@type": "JourneyEntry",
+   "label": "“Memories”",
+   "stateRef": "urn:ujg:synara-ai:memories-calendar"
+  },
+  {
+   "@id": "urn:ujg:synara-ai:memories-calendar",
+   "@type": "State",
+   "label": "Calendar of the month with the newest memory; each day shows its number of memories"
+  },
+  {
+   "@id": "urn:ujg:synara-ai:memories-day",
+   "@type": "State",
+   "label": "Memories of one day"
+  },
+  {
+   "@id": "urn:ujg:synara-ai:memories-list",
+   "@type": "State",
+   "label": "List of all memories by day"
+  },
+  {
+   "@id": "urn:ujg:synara-ai:memories-empty",
+   "@type": "State",
+   "label": "“No memories yet” – “Install the Synara browser extension and browse the web to start building your memory timeline.”"
+  },
+  {
+   "@id": "urn:ujg:synara-ai:memories-no-match",
+   "@type": "State",
+   "label": "“No matches” – “Try a different keyword or enable more memory types above.”"
+  },
+  {
+   "@id": "urn:ujg:synara-ai:memories-detail-flow",
+   "@type": "CompositeState",
+   "label": "Look at one memory",
+   "subjourneyRefs": [
+    "urn:ujg:synara-ai:detail-journey"
+   ]
+  },
+  {
+   "@id": "urn:ujg:synara-ai:memories-back-exit",
+   "@type": "JourneyExit",
+   "label": "Another page of the app"
+  },
+  {
+   "@id": "urn:ujg:synara-ai:memories-t1",
+   "@type": "Transition",
+   "label": "The pod has no memories",
+   "from": "urn:ujg:synara-ai:memories-calendar",
+   "to": "urn:ujg:synara-ai:memories-empty"
+  },
+  {
+   "@id": "urn:ujg:synara-ai:memories-t2",
+   "@type": "Transition",
+   "label": "Go to “Upload History” or “Remember This”",
+   "from": "urn:ujg:synara-ai:memories-empty",
+   "to": "urn:ujg:synara-ai:memories-back-exit"
+  },
+  {
+   "@id": "urn:ujg:synara-ai:memories-t3",
+   "@type": "Transition",
+   "label": "Previous or next month; “Refresh” reads the pod again",
+   "from": "urn:ujg:synara-ai:memories-calendar",
+   "to": "urn:ujg:synara-ai:memories-calendar"
+  },
+  {
+   "@id": "urn:ujg:synara-ai:memories-t4",
+   "@type": "Transition",
+   "label": "Click a day with memories",
+   "from": "urn:ujg:synara-ai:memories-calendar",
+   "to": "urn:ujg:synara-ai:memories-day",
+   "tags": [
+    "primary"
+   ]
+  },
+  {
+   "@id": "urn:ujg:synara-ai:memories-t5",
+   "@type": "Transition",
+   "label": "“Back to calendar”",
+   "from": "urn:ujg:synara-ai:memories-day",
+   "to": "urn:ujg:synara-ai:memories-calendar",
+   "tags": [
+    "back"
+   ]
+  },
+  {
+   "@id": "urn:ujg:synara-ai:memories-t6",
+   "@type": "Transition",
+   "label": "“List”",
+   "from": "urn:ujg:synara-ai:memories-calendar",
+   "to": "urn:ujg:synara-ai:memories-list"
+  },
+  {
+   "@id": "urn:ujg:synara-ai:memories-t7",
+   "@type": "Transition",
+   "label": "“Calendar”",
+   "from": "urn:ujg:synara-ai:memories-list",
+   "to": "urn:ujg:synara-ai:memories-calendar"
+  },
+  {
+   "@id": "urn:ujg:synara-ai:memories-t8",
+   "@type": "Transition",
+   "label": "Switch types on or off, “Filter by keyword…”, “Filter by site…”",
+   "from": "urn:ujg:synara-ai:memories-list",
+   "to": "urn:ujg:synara-ai:memories-list"
+  },
+  {
+   "@id": "urn:ujg:synara-ai:memories-t9",
+   "@type": "Transition",
+   "label": "Nothing fits the filters",
+   "from": "urn:ujg:synara-ai:memories-list",
+   "to": "urn:ujg:synara-ai:memories-no-match"
+  },
+  {
+   "@id": "urn:ujg:synara-ai:memories-t10",
+   "@type": "Transition",
+   "label": "Clear the filter",
+   "from": "urn:ujg:synara-ai:memories-no-match",
+   "to": "urn:ujg:synara-ai:memories-list",
+   "tags": [
+    "back"
+   ]
+  },
+  {
+   "@id": "urn:ujg:synara-ai:memories-t11",
+   "@type": "Transition",
+   "label": "Click a memory",
+   "from": "urn:ujg:synara-ai:memories-day",
+   "to": "urn:ujg:synara-ai:memories-detail-flow",
+   "tags": [
+    "primary"
+   ]
+  },
+  {
+   "@id": "urn:ujg:synara-ai:memories-t12",
+   "@type": "Transition",
+   "label": "Click a memory",
+   "from": "urn:ujg:synara-ai:memories-list",
+   "to": "urn:ujg:synara-ai:memories-detail-flow"
+  },
+  {
+   "@id": "urn:ujg:synara-ai:memories-t13",
+   "@type": "Transition",
+   "label": "Close it",
+   "from": "urn:ujg:synara-ai:memories-detail-flow",
+   "to": "urn:ujg:synara-ai:memories-day",
+   "tags": [
+    "back"
+   ]
+  },
+  {
+   "@id": "urn:ujg:synara-ai:memories-t14",
+   "@type": "Transition",
+   "label": "Close it (opened from the list)",
+   "from": "urn:ujg:synara-ai:memories-detail-flow",
+   "to": "urn:ujg:synara-ai:memories-list",
+   "tags": [
+    "back"
+   ]
+  },
+  {
+   "@id": "urn:ujg:synara-ai:memories-t15",
+   "@type": "Transition",
+   "label": "Choose another page in the menu",
+   "from": "urn:ujg:synara-ai:memories-list",
+   "to": "urn:ujg:synara-ai:memories-back-exit"
+  },
+  {
+   "@id": "urn:ujg:synara-ai:memories-t16",
+   "@type": "Transition",
+   "label": "Choose another page in the menu",
+   "from": "urn:ujg:synara-ai:memories-calendar",
+   "to": "urn:ujg:synara-ai:memories-back-exit"
+  },
+  {
+   "@id": "urn:ujg:synara-ai:memories-journey",
+   "@type": "Journey",
+   "label": "Look through the memories",
+   "defaultEntryRef": "urn:ujg:synara-ai:memories-open-entry",
+   "entryRefs": [
+    "urn:ujg:synara-ai:memories-open-entry"
+   ],
+   "stateRefs": [
+    "urn:ujg:synara-ai:memories-calendar",
+    "urn:ujg:synara-ai:memories-day",
+    "urn:ujg:synara-ai:memories-list",
+    "urn:ujg:synara-ai:memories-empty",
+    "urn:ujg:synara-ai:memories-no-match",
+    "urn:ujg:synara-ai:memories-detail-flow"
+   ],
+   "transitionRefs": [
+    "urn:ujg:synara-ai:memories-t1",
+    "urn:ujg:synara-ai:memories-t2",
+    "urn:ujg:synara-ai:memories-t3",
+    "urn:ujg:synara-ai:memories-t4",
+    "urn:ujg:synara-ai:memories-t5",
+    "urn:ujg:synara-ai:memories-t6",
+    "urn:ujg:synara-ai:memories-t7",
+    "urn:ujg:synara-ai:memories-t8",
+    "urn:ujg:synara-ai:memories-t9",
+    "urn:ujg:synara-ai:memories-t10",
+    "urn:ujg:synara-ai:memories-t11",
+    "urn:ujg:synara-ai:memories-t12",
+    "urn:ujg:synara-ai:memories-t13",
+    "urn:ujg:synara-ai:memories-t14",
+    "urn:ujg:synara-ai:memories-t15",
+    "urn:ujg:synara-ai:memories-t16"
+   ],
+   "exitRefs": [
+    "urn:ujg:synara-ai:memories-back-exit"
+   ]
+  },
+  {
+   "@id": "urn:ujg:synara-ai:detail-open-entry",
+   "@type": "JourneyEntry",
+   "label": "Click a memory",
+   "stateRef": "urn:ujg:synara-ai:detail-shown"
+  },
+  {
+   "@id": "urn:ujg:synara-ai:detail-shown",
+   "@type": "State",
+   "label": "Chat, page visit, highlight or note with date, site, “Capture mode”, address and “Related Memories”; it can’t be edited or deleted here"
+  },
+  {
+   "@id": "urn:ujg:synara-ai:detail-raw",
+   "@type": "State",
+   "label": "“Show raw JSON”: the stored event"
+  },
+  {
+   "@id": "urn:ujg:synara-ai:detail-closed-exit",
+   "@type": "JourneyExit",
+   "label": "Memory closed"
+  },
+  {
+   "@id": "urn:ujg:synara-ai:detail-t1",
+   "@type": "Transition",
+   "label": "“Show raw JSON”",
+   "from": "urn:ujg:synara-ai:detail-shown",
+   "to": "urn:ujg:synara-ai:detail-raw"
+  },
+  {
+   "@id": "urn:ujg:synara-ai:detail-t2",
+   "@type": "Transition",
+   "label": "“Hide raw JSON”",
+   "from": "urn:ujg:synara-ai:detail-raw",
+   "to": "urn:ujg:synara-ai:detail-shown",
+   "tags": [
+    "back"
+   ]
+  },
+  {
+   "@id": "urn:ujg:synara-ai:detail-t3",
+   "@type": "Transition",
+   "label": "Click a related memory; the arrow goes back",
+   "from": "urn:ujg:synara-ai:detail-shown",
+   "to": "urn:ujg:synara-ai:detail-shown"
+  },
+  {
+   "@id": "urn:ujg:synara-ai:detail-t4",
+   "@type": "Transition",
+   "label": "✕ or click outside",
+   "from": "urn:ujg:synara-ai:detail-shown",
+   "to": "urn:ujg:synara-ai:detail-closed-exit",
+   "tags": [
+    "primary",
+    "outcome"
+   ]
+  },
+  {
+   "@id": "urn:ujg:synara-ai:detail-journey",
+   "@type": "Journey",
+   "label": "One memory",
+   "defaultEntryRef": "urn:ujg:synara-ai:detail-open-entry",
+   "entryRefs": [
+    "urn:ujg:synara-ai:detail-open-entry"
+   ],
+   "stateRefs": [
+    "urn:ujg:synara-ai:detail-shown",
+    "urn:ujg:synara-ai:detail-raw"
+   ],
+   "transitionRefs": [
+    "urn:ujg:synara-ai:detail-t1",
+    "urn:ujg:synara-ai:detail-t2",
+    "urn:ujg:synara-ai:detail-t3",
+    "urn:ujg:synara-ai:detail-t4"
+   ],
+   "exitRefs": [
+    "urn:ujg:synara-ai:detail-closed-exit"
+   ]
+  },
+  {
+   "@id": "urn:ujg:synara-ai:upload-open-entry",
+   "@type": "JourneyEntry",
+   "label": "“Upload History”",
+   "stateRef": "urn:ujg:synara-ai:upload-drop"
+  },
+  {
+   "@id": "urn:ujg:synara-ai:upload-drop",
+   "@type": "State",
+   "label": "“Drop your export here”: ChatGPT .zip or Claude conversations.json, with instructions for getting the export"
+  },
+  {
+   "@id": "urn:ujg:synara-ai:upload-error",
+   "@type": "State",
+   "label": "Error box, for example “… is not a recognised export format (expected a JSON array).” or “No conversations found in the file. Double-check the export format.”",
+   "tags": [
+    "error"
+   ]
+  },
+  {
+   "@id": "urn:ujg:synara-ai:upload-preview",
+   "@type": "State",
+   "label": "Conversations in the file, all ticked, with title, date and beginning; read in the browser only"
+  },
+  {
+   "@id": "urn:ujg:synara-ai:upload-uploading",
+   "@type": "State",
+   "label": "“Uploading to your pod…” with a bar; five at a time, one JSON file per conversation; no cancel"
+  },
+  {
+   "@id": "urn:ujg:synara-ai:upload-done",
+   "@type": "State",
+   "label": "“All done!” – “n conversations saved to your pod.”"
+  },
+  {
+   "@id": "urn:ujg:synara-ai:upload-partial",
+   "@type": "State",
+   "label": "“Partially complete” – “n saved · n failed”, “Show errors”",
+   "tags": [
+    "error"
+   ]
+  },
+  {
+   "@id": "urn:ujg:synara-ai:upload-done-exit",
+   "@type": "JourneyExit",
+   "label": "Conversations in the pod"
+  },
+  {
+   "@id": "urn:ujg:synara-ai:upload-cancel-exit",
+   "@type": "JourneyExit",
+   "label": "Nothing uploaded"
+  },
+  {
+   "@id": "urn:ujg:synara-ai:upload-t1",
+   "@type": "Transition",
+   "label": "Choose or drop a file",
+   "from": "urn:ujg:synara-ai:upload-drop",
+   "to": "urn:ujg:synara-ai:upload-preview",
+   "tags": [
+    "primary"
+   ]
+  },
+  {
+   "@id": "urn:ujg:synara-ai:upload-t2",
+   "@type": "Transition",
+   "label": "Wrong kind of file, broken ZIP or no conversations",
+   "from": "urn:ujg:synara-ai:upload-drop",
+   "to": "urn:ujg:synara-ai:upload-error",
+   "tags": [
+    "error"
+   ]
+  },
+  {
+   "@id": "urn:ujg:synara-ai:upload-t3",
+   "@type": "Transition",
+   "label": "Choose another file",
+   "from": "urn:ujg:synara-ai:upload-error",
+   "to": "urn:ujg:synara-ai:upload-preview"
+  },
+  {
+   "@id": "urn:ujg:synara-ai:upload-t4",
+   "@type": "Transition",
+   "label": "Choose another page in the menu",
+   "from": "urn:ujg:synara-ai:upload-drop",
+   "to": "urn:ujg:synara-ai:upload-cancel-exit",
+   "tags": [
+    "cancel"
+   ]
+  },
+  {
+   "@id": "urn:ujg:synara-ai:upload-t5",
+   "@type": "Transition",
+   "label": "Tick conversations, “Select all”, “Deselect all”",
+   "from": "urn:ujg:synara-ai:upload-preview",
+   "to": "urn:ujg:synara-ai:upload-preview"
+  },
+  {
+   "@id": "urn:ujg:synara-ai:upload-t6",
+   "@type": "Transition",
+   "label": "“Start over”",
+   "from": "urn:ujg:synara-ai:upload-preview",
+   "to": "urn:ujg:synara-ai:upload-drop",
+   "tags": [
+    "cancel"
+   ]
+  },
+  {
+   "@id": "urn:ujg:synara-ai:upload-t7",
+   "@type": "Transition",
+   "label": "“Upload n to Pod”; a conversation uploaded before is replaced",
+   "from": "urn:ujg:synara-ai:upload-preview",
+   "to": "urn:ujg:synara-ai:upload-uploading",
+   "tags": [
+    "primary",
+    "pod-write"
+   ]
+  },
+  {
+   "@id": "urn:ujg:synara-ai:upload-t8",
+   "@type": "Transition",
+   "label": "All saved",
+   "from": "urn:ujg:synara-ai:upload-uploading",
+   "to": "urn:ujg:synara-ai:upload-done",
+   "tags": [
+    "primary"
+   ]
+  },
+  {
+   "@id": "urn:ujg:synara-ai:upload-t9",
+   "@type": "Transition",
+   "label": "Server refuses some",
+   "from": "urn:ujg:synara-ai:upload-uploading",
+   "to": "urn:ujg:synara-ai:upload-partial",
+   "tags": [
+    "error"
+   ]
+  },
+  {
+   "@id": "urn:ujg:synara-ai:upload-t10",
+   "@type": "Transition",
+   "label": "“Upload more”",
+   "from": "urn:ujg:synara-ai:upload-partial",
+   "to": "urn:ujg:synara-ai:upload-drop"
+  },
+  {
+   "@id": "urn:ujg:synara-ai:upload-t11",
+   "@type": "Transition",
+   "label": "“Upload more”",
+   "from": "urn:ujg:synara-ai:upload-done",
+   "to": "urn:ujg:synara-ai:upload-drop"
+  },
+  {
+   "@id": "urn:ujg:synara-ai:upload-t12",
+   "@type": "Transition",
+   "label": "“View in Memories”; the new chats appear only after “Refresh”",
+   "from": "urn:ujg:synara-ai:upload-done",
+   "to": "urn:ujg:synara-ai:upload-done-exit",
+   "tags": [
+    "primary",
+    "outcome"
+   ]
+  },
+  {
+   "@id": "urn:ujg:synara-ai:upload-t13",
+   "@type": "Transition",
+   "label": "“View in Memories”",
+   "from": "urn:ujg:synara-ai:upload-partial",
+   "to": "urn:ujg:synara-ai:upload-done-exit"
+  },
+  {
+   "@id": "urn:ujg:synara-ai:upload-journey",
+   "@type": "Journey",
+   "label": "Upload chat history",
+   "defaultEntryRef": "urn:ujg:synara-ai:upload-open-entry",
+   "entryRefs": [
+    "urn:ujg:synara-ai:upload-open-entry"
+   ],
+   "stateRefs": [
+    "urn:ujg:synara-ai:upload-drop",
+    "urn:ujg:synara-ai:upload-error",
+    "urn:ujg:synara-ai:upload-preview",
+    "urn:ujg:synara-ai:upload-uploading",
+    "urn:ujg:synara-ai:upload-done",
+    "urn:ujg:synara-ai:upload-partial"
+   ],
+   "transitionRefs": [
+    "urn:ujg:synara-ai:upload-t1",
+    "urn:ujg:synara-ai:upload-t2",
+    "urn:ujg:synara-ai:upload-t3",
+    "urn:ujg:synara-ai:upload-t4",
+    "urn:ujg:synara-ai:upload-t5",
+    "urn:ujg:synara-ai:upload-t6",
+    "urn:ujg:synara-ai:upload-t7",
+    "urn:ujg:synara-ai:upload-t8",
+    "urn:ujg:synara-ai:upload-t9",
+    "urn:ujg:synara-ai:upload-t10",
+    "urn:ujg:synara-ai:upload-t11",
+    "urn:ujg:synara-ai:upload-t12",
+    "urn:ujg:synara-ai:upload-t13"
+   ],
+   "exitRefs": [
+    "urn:ujg:synara-ai:upload-done-exit",
+    "urn:ujg:synara-ai:upload-cancel-exit"
+   ]
+  },
+  {
+   "@id": "urn:ujg:synara-ai:remember-open-entry",
+   "@type": "JourneyEntry",
+   "label": "“Remember This”",
+   "stateRef": "urn:ujg:synara-ai:remember-form"
+  },
+  {
+   "@id": "urn:ujg:synara-ai:remember-shared-entry",
+   "@type": "JourneyEntry",
+   "label": "Opened with a page to remember",
+   "stateRef": "urn:ujg:synara-ai:remember-saving"
+  },
+  {
+   "@id": "urn:ujg:synara-ai:remember-form",
+   "@type": "State",
+   "label": "“Remember This”: URL, title and an optional note"
+  },
+  {
+   "@id": "urn:ujg:synara-ai:remember-saving",
+   "@type": "State",
+   "label": "Note is added to today’s file in the pod; if the file changed in the meantime, it is read again (three tries)"
+  },
+  {
+   "@id": "urn:ujg:synara-ai:remember-error",
+   "@type": "State",
+   "label": "Toast “Failed to write event (…)”; the text stays in the form",
+   "tags": [
+    "error"
+   ]
+  },
+  {
+   "@id": "urn:ujg:synara-ai:remember-saved-exit",
+   "@type": "JourneyExit",
+   "label": "Saved"
+  },
+  {
+   "@id": "urn:ujg:synara-ai:remember-returned-exit",
+   "@type": "JourneyExit",
+   "label": "Saved, back on the page"
+  },
+  {
+   "@id": "urn:ujg:synara-ai:remember-cancel-exit",
+   "@type": "JourneyExit",
+   "label": "Nothing saved"
+  },
+  {
+   "@id": "urn:ujg:synara-ai:remember-t1",
+   "@type": "Transition",
+   "label": "“Remember This”",
+   "from": "urn:ujg:synara-ai:remember-form",
+   "to": "urn:ujg:synara-ai:remember-saving",
+   "tags": [
+    "primary",
+    "pod-write"
+   ]
+  },
+  {
+   "@id": "urn:ujg:synara-ai:remember-t2",
+   "@type": "Transition",
+   "label": "Choose another page in the menu",
+   "from": "urn:ujg:synara-ai:remember-form",
+   "to": "urn:ujg:synara-ai:remember-cancel-exit",
+   "tags": [
+    "cancel"
+   ]
+  },
+  {
+   "@id": "urn:ujg:synara-ai:remember-t3",
+   "@type": "Transition",
+   "label": "Toast “Saved to your pod!”; “Memories” opens, the note shows after “Refresh”",
+   "from": "urn:ujg:synara-ai:remember-saving",
+   "to": "urn:ujg:synara-ai:remember-saved-exit",
+   "tags": [
+    "primary",
+    "outcome"
+   ]
+  },
+  {
+   "@id": "urn:ujg:synara-ai:remember-t4",
+   "@type": "Transition",
+   "label": "Came with an address: saved, then the browser goes back to that page",
+   "from": "urn:ujg:synara-ai:remember-saving",
+   "to": "urn:ujg:synara-ai:remember-returned-exit",
+   "tags": [
+    "outcome",
+    "pod-write"
+   ]
+  },
+  {
+   "@id": "urn:ujg:synara-ai:remember-t5",
+   "@type": "Transition",
+   "label": "Server refuses, or the day’s file isn’t valid",
+   "from": "urn:ujg:synara-ai:remember-saving",
+   "to": "urn:ujg:synara-ai:remember-error",
+   "tags": [
+    "error"
+   ]
+  },
+  {
+   "@id": "urn:ujg:synara-ai:remember-t6",
+   "@type": "Transition",
+   "label": "“Remember This” again",
+   "from": "urn:ujg:synara-ai:remember-error",
+   "to": "urn:ujg:synara-ai:remember-saving",
+   "tags": [
+    "pod-write"
+   ]
+  },
+  {
+   "@id": "urn:ujg:synara-ai:remember-t7",
+   "@type": "Transition",
+   "label": "Give up",
+   "from": "urn:ujg:synara-ai:remember-error",
+   "to": "urn:ujg:synara-ai:remember-cancel-exit"
+  },
+  {
+   "@id": "urn:ujg:synara-ai:remember-journey",
+   "@type": "Journey",
+   "label": "Remember a page or note",
+   "defaultEntryRef": "urn:ujg:synara-ai:remember-open-entry",
+   "entryRefs": [
+    "urn:ujg:synara-ai:remember-open-entry",
+    "urn:ujg:synara-ai:remember-shared-entry"
+   ],
+   "stateRefs": [
+    "urn:ujg:synara-ai:remember-form",
+    "urn:ujg:synara-ai:remember-saving",
+    "urn:ujg:synara-ai:remember-error"
+   ],
+   "transitionRefs": [
+    "urn:ujg:synara-ai:remember-t1",
+    "urn:ujg:synara-ai:remember-t2",
+    "urn:ujg:synara-ai:remember-t3",
+    "urn:ujg:synara-ai:remember-t4",
+    "urn:ujg:synara-ai:remember-t5",
+    "urn:ujg:synara-ai:remember-t6",
+    "urn:ujg:synara-ai:remember-t7"
+   ],
+   "exitRefs": [
+    "urn:ujg:synara-ai:remember-saved-exit",
+    "urn:ujg:synara-ai:remember-returned-exit",
+    "urn:ujg:synara-ai:remember-cancel-exit"
+   ]
+  },
+  {
+   "@id": "urn:ujg:synara-ai:settings-open-entry",
+   "@type": "JourneyEntry",
+   "label": "“Settings”",
+   "stateRef": "urn:ujg:synara-ai:settings-page"
+  },
+  {
+   "@id": "urn:ujg:synara-ai:settings-page",
+   "@type": "State",
+   "label": "Connected account, AI preferences, memory types, bookmarklet, privacy; kept in this browser only"
+  },
+  {
+   "@id": "urn:ujg:synara-ai:settings-types",
+   "@type": "State",
+   "label": "Switches for AI conversations, page visits, highlights and saved memories: which are used for questions"
+  },
+  {
+   "@id": "urn:ujg:synara-ai:settings-bookmarklet",
+   "@type": "State",
+   "label": "“Save to Synara” bookmarklet to drag or copy; on iPhone a guide for the Shortcuts app"
+  },
+  {
+   "@id": "urn:ujg:synara-ai:settings-privacy",
+   "@type": "State",
+   "label": "“Privacy”: the only place that says “relevant memory snippets are sent to OpenAI”; the relay server isn’t mentioned"
+  },
+  {
+   "@id": "urn:ujg:synara-ai:settings-back-exit",
+   "@type": "JourneyExit",
+   "label": "Another page of the app"
+  },
+  {
+   "@id": "urn:ujg:synara-ai:settings-t1",
+   "@type": "Transition",
+   "label": "“Max context memories” (5–50), “Save preferences”: toast “Preferences saved.” More than 25 are never sent",
+   "from": "urn:ujg:synara-ai:settings-page",
+   "to": "urn:ujg:synara-ai:settings-page",
+   "tags": [
+    "primary"
+   ]
+  },
+  {
+   "@id": "urn:ujg:synara-ai:settings-t2",
+   "@type": "Transition",
+   "label": "Switch a type off or on (saved at once)",
+   "from": "urn:ujg:synara-ai:settings-page",
+   "to": "urn:ujg:synara-ai:settings-types"
+  },
+  {
+   "@id": "urn:ujg:synara-ai:settings-t3",
+   "@type": "Transition",
+   "label": "Go on",
+   "from": "urn:ujg:synara-ai:settings-types",
+   "to": "urn:ujg:synara-ai:settings-page"
+  },
+  {
+   "@id": "urn:ujg:synara-ai:settings-t4",
+   "@type": "Transition",
+   "label": "All four off: questions use all types again",
+   "from": "urn:ujg:synara-ai:settings-types",
+   "to": "urn:ujg:synara-ai:settings-types",
+   "tags": [
+    "error"
+   ]
+  },
+  {
+   "@id": "urn:ujg:synara-ai:settings-t5",
+   "@type": "Transition",
+   "label": "Scroll to “Bookmarklet”",
+   "from": "urn:ujg:synara-ai:settings-page",
+   "to": "urn:ujg:synara-ai:settings-bookmarklet"
+  },
+  {
+   "@id": "urn:ujg:synara-ai:settings-t6",
+   "@type": "Transition",
+   "label": "“Copy”: “Copied!”, or drag it to the bookmarks bar",
+   "from": "urn:ujg:synara-ai:settings-bookmarklet",
+   "to": "urn:ujg:synara-ai:settings-page"
+  },
+  {
+   "@id": "urn:ujg:synara-ai:settings-t7",
+   "@type": "Transition",
+   "label": "Scroll to “Privacy”",
+   "from": "urn:ujg:synara-ai:settings-page",
+   "to": "urn:ujg:synara-ai:settings-privacy"
+  },
+  {
+   "@id": "urn:ujg:synara-ai:settings-t8",
+   "@type": "Transition",
+   "label": "Read it",
+   "from": "urn:ujg:synara-ai:settings-privacy",
+   "to": "urn:ujg:synara-ai:settings-page",
+   "tags": [
+    "back"
+   ]
+  },
+  {
+   "@id": "urn:ujg:synara-ai:settings-t9",
+   "@type": "Transition",
+   "label": "Choose another page in the menu",
+   "from": "urn:ujg:synara-ai:settings-page",
+   "to": "urn:ujg:synara-ai:settings-back-exit",
+   "tags": [
+    "outcome"
+   ]
+  },
+  {
+   "@id": "urn:ujg:synara-ai:settings-journey",
+   "@type": "Journey",
+   "label": "Settings",
+   "defaultEntryRef": "urn:ujg:synara-ai:settings-open-entry",
+   "entryRefs": [
+    "urn:ujg:synara-ai:settings-open-entry"
+   ],
+   "stateRefs": [
+    "urn:ujg:synara-ai:settings-page",
+    "urn:ujg:synara-ai:settings-types",
+    "urn:ujg:synara-ai:settings-bookmarklet",
+    "urn:ujg:synara-ai:settings-privacy"
+   ],
+   "transitionRefs": [
+    "urn:ujg:synara-ai:settings-t1",
+    "urn:ujg:synara-ai:settings-t2",
+    "urn:ujg:synara-ai:settings-t3",
+    "urn:ujg:synara-ai:settings-t4",
+    "urn:ujg:synara-ai:settings-t5",
+    "urn:ujg:synara-ai:settings-t6",
+    "urn:ujg:synara-ai:settings-t7",
+    "urn:ujg:synara-ai:settings-t8",
+    "urn:ujg:synara-ai:settings-t9"
+   ],
+   "exitRefs": [
+    "urn:ujg:synara-ai:settings-back-exit"
+   ]
+  },
+  {
+   "@id": "urn:ujg:synara-ai:app-restoring-surface",
+   "@type": "Surface",
+   "graphNodeRef": "urn:ujg:synara-ai:app-restoring"
+  },
+  {
+   "@id": "urn:ujg:synara-ai:app-home-surface",
+   "@type": "Surface",
+   "graphNodeRef": "urn:ujg:synara-ai:app-home"
+  },
+  {
+   "@id": "urn:ujg:synara-ai:app-on-this-day-surface",
+   "@type": "Surface",
+   "graphNodeRef": "urn:ujg:synara-ai:app-on-this-day"
+  },
+  {
+   "@id": "urn:ujg:synara-ai:signin-form-surface",
+   "@type": "Surface",
+   "graphNodeRef": "urn:ujg:synara-ai:signin-form"
+  },
+  {
+   "@id": "urn:ujg:synara-ai:signin-redirecting-surface",
+   "@type": "Surface",
+   "graphNodeRef": "urn:ujg:synara-ai:signin-redirecting"
+  },
+  {
+   "@id": "urn:ujg:synara-ai:signin-error-surface",
+   "@type": "Surface",
+   "graphNodeRef": "urn:ujg:synara-ai:signin-error"
+  },
+  {
+   "@id": "urn:ujg:synara-ai:signin-provider-surface",
+   "@type": "Surface",
+   "graphNodeRef": "urn:ujg:synara-ai:signin-provider"
+  },
+  {
+   "@id": "urn:ujg:synara-ai:signin-failed-surface",
+   "@type": "Surface",
+   "graphNodeRef": "urn:ujg:synara-ai:signin-failed"
+  },
+  {
+   "@id": "urn:ujg:synara-ai:load-profile-surface",
+   "@type": "Surface",
+   "graphNodeRef": "urn:ujg:synara-ai:load-profile"
+  },
+  {
+   "@id": "urn:ujg:synara-ai:load-profile-error-surface",
+   "@type": "Surface",
+   "graphNodeRef": "urn:ujg:synara-ai:load-profile-error"
+  },
+  {
+   "@id": "urn:ujg:synara-ai:load-loading-surface",
+   "@type": "Surface",
+   "graphNodeRef": "urn:ujg:synara-ai:load-loading"
+  },
+  {
+   "@id": "urn:ujg:synara-ai:load-partial-surface",
+   "@type": "Surface",
+   "graphNodeRef": "urn:ujg:synara-ai:load-partial"
+  },
+  {
+   "@id": "urn:ujg:synara-ai:ask-searching-surface",
+   "@type": "Surface",
+   "graphNodeRef": "urn:ujg:synara-ai:ask-searching"
+  },
+  {
+   "@id": "urn:ujg:synara-ai:ask-none-surface",
+   "@type": "Surface",
+   "graphNodeRef": "urn:ujg:synara-ai:ask-none"
+  },
+  {
+   "@id": "urn:ujg:synara-ai:ask-review-surface",
+   "@type": "Surface",
+   "graphNodeRef": "urn:ujg:synara-ai:ask-review"
+  },
+  {
+   "@id": "urn:ujg:synara-ai:ask-prompt-surface",
+   "@type": "Surface",
+   "graphNodeRef": "urn:ujg:synara-ai:ask-prompt"
+  },
+  {
+   "@id": "urn:ujg:synara-ai:ask-asking-surface",
+   "@type": "Surface",
+   "graphNodeRef": "urn:ujg:synara-ai:ask-asking"
+  },
+  {
+   "@id": "urn:ujg:synara-ai:ask-answer-surface",
+   "@type": "Surface",
+   "graphNodeRef": "urn:ujg:synara-ai:ask-answer"
+  },
+  {
+   "@id": "urn:ujg:synara-ai:ask-error-surface",
+   "@type": "Surface",
+   "graphNodeRef": "urn:ujg:synara-ai:ask-error"
+  },
+  {
+   "@id": "urn:ujg:synara-ai:memories-calendar-surface",
+   "@type": "Surface",
+   "graphNodeRef": "urn:ujg:synara-ai:memories-calendar"
+  },
+  {
+   "@id": "urn:ujg:synara-ai:memories-day-surface",
+   "@type": "Surface",
+   "graphNodeRef": "urn:ujg:synara-ai:memories-day"
+  },
+  {
+   "@id": "urn:ujg:synara-ai:memories-list-surface",
+   "@type": "Surface",
+   "graphNodeRef": "urn:ujg:synara-ai:memories-list"
+  },
+  {
+   "@id": "urn:ujg:synara-ai:memories-empty-surface",
+   "@type": "Surface",
+   "graphNodeRef": "urn:ujg:synara-ai:memories-empty"
+  },
+  {
+   "@id": "urn:ujg:synara-ai:memories-no-match-surface",
+   "@type": "Surface",
+   "graphNodeRef": "urn:ujg:synara-ai:memories-no-match"
+  },
+  {
+   "@id": "urn:ujg:synara-ai:detail-shown-surface",
+   "@type": "Surface",
+   "graphNodeRef": "urn:ujg:synara-ai:detail-shown"
+  },
+  {
+   "@id": "urn:ujg:synara-ai:detail-raw-surface",
+   "@type": "Surface",
+   "graphNodeRef": "urn:ujg:synara-ai:detail-raw"
+  },
+  {
+   "@id": "urn:ujg:synara-ai:upload-drop-surface",
+   "@type": "Surface",
+   "graphNodeRef": "urn:ujg:synara-ai:upload-drop"
+  },
+  {
+   "@id": "urn:ujg:synara-ai:upload-error-surface",
+   "@type": "Surface",
+   "graphNodeRef": "urn:ujg:synara-ai:upload-error"
+  },
+  {
+   "@id": "urn:ujg:synara-ai:upload-preview-surface",
+   "@type": "Surface",
+   "graphNodeRef": "urn:ujg:synara-ai:upload-preview"
+  },
+  {
+   "@id": "urn:ujg:synara-ai:upload-uploading-surface",
+   "@type": "Surface",
+   "graphNodeRef": "urn:ujg:synara-ai:upload-uploading"
+  },
+  {
+   "@id": "urn:ujg:synara-ai:upload-done-surface",
+   "@type": "Surface",
+   "graphNodeRef": "urn:ujg:synara-ai:upload-done"
+  },
+  {
+   "@id": "urn:ujg:synara-ai:upload-partial-surface",
+   "@type": "Surface",
+   "graphNodeRef": "urn:ujg:synara-ai:upload-partial"
+  },
+  {
+   "@id": "urn:ujg:synara-ai:remember-form-surface",
+   "@type": "Surface",
+   "graphNodeRef": "urn:ujg:synara-ai:remember-form"
+  },
+  {
+   "@id": "urn:ujg:synara-ai:remember-saving-surface",
+   "@type": "Surface",
+   "graphNodeRef": "urn:ujg:synara-ai:remember-saving"
+  },
+  {
+   "@id": "urn:ujg:synara-ai:remember-error-surface",
+   "@type": "Surface",
+   "graphNodeRef": "urn:ujg:synara-ai:remember-error"
+  },
+  {
+   "@id": "urn:ujg:synara-ai:settings-page-surface",
+   "@type": "Surface",
+   "graphNodeRef": "urn:ujg:synara-ai:settings-page"
+  },
+  {
+   "@id": "urn:ujg:synara-ai:settings-types-surface",
+   "@type": "Surface",
+   "graphNodeRef": "urn:ujg:synara-ai:settings-types"
+  },
+  {
+   "@id": "urn:ujg:synara-ai:settings-bookmarklet-surface",
+   "@type": "Surface",
+   "graphNodeRef": "urn:ujg:synara-ai:settings-bookmarklet"
+  },
+  {
+   "@id": "urn:ujg:synara-ai:settings-privacy-surface",
+   "@type": "Surface",
+   "graphNodeRef": "urn:ujg:synara-ai:settings-privacy"
+  }
+ ]
+}

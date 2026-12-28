@@ -1,0 +1,4233 @@
+{
+ "@context": [
+  "https://ujg.specs.openuji.org/ed/ns/core.context.jsonld",
+  "https://ujg.specs.openuji.org/ed/ns/graph.context.jsonld",
+  "https://ujg.specs.openuji.org/ed/ns/surface.context.jsonld",
+  "https://solid-app-gallery.mpeters.dev/journeys/ujg-ref-keys.context.jsonld"
+ ],
+ "@id": "urn:ujg:filepod",
+ "@type": "UJGDocument",
+ "nodes": [
+  {
+   "@id": "urn:ujg:filepod:app",
+   "@type": "Touchpoint",
+   "label": "FilePod (Flutter app: web, mobile, desktop)",
+   "journeyRefs": [
+    "urn:ujg:filepod:app-journey",
+    "urn:ujg:filepod:signin-journey",
+    "urn:ujg:filepod:register-journey",
+    "urn:ujg:filepod:setup-journey",
+    "urn:ujg:filepod:keyprompt-journey",
+    "urn:ujg:filepod:files-journey",
+    "urn:ujg:filepod:folder-journey",
+    "urn:ujg:filepod:upload-journey",
+    "urn:ujg:filepod:download-journey",
+    "urn:ujg:filepod:print-journey",
+    "urn:ujg:filepod:delete-journey",
+    "urn:ujg:filepod:sharing-journey",
+    "urn:ujg:filepod:key-journey",
+    "urn:ujg:filepod:profile-journey",
+    "urn:ujg:filepod:password-journey",
+    "urn:ujg:filepod:backup-journey",
+    "urn:ujg:filepod:about-journey",
+    "urn:ujg:filepod:logout-journey"
+   ]
+  },
+  {
+   "@id": "urn:ujg:filepod:idp",
+   "@type": "Touchpoint",
+   "label": "Pod provider (login page in the browser)",
+   "journeyRefs": [
+    "urn:ujg:filepod:provider-journey"
+   ]
+  },
+  {
+   "@id": "urn:ujg:filepod:pod",
+   "@type": "Touchpoint",
+   "label": "The user's Solid pod (folder filepod/)",
+   "journeyRefs": [
+    "urn:ujg:filepod:setup-journey",
+    "urn:ujg:filepod:files-journey",
+    "urn:ujg:filepod:folder-journey",
+    "urn:ujg:filepod:upload-journey",
+    "urn:ujg:filepod:delete-journey",
+    "urn:ujg:filepod:profile-journey",
+    "urn:ujg:filepod:backup-journey"
+   ]
+  },
+  {
+   "@id": "urn:ujg:filepod:app-open-entry",
+   "@type": "JourneyEntry",
+   "label": "Open FilePod (web, Android, iOS, Linux, macOS, Windows)",
+   "stateRef": "urn:ujg:filepod:app-starting"
+  },
+  {
+   "@id": "urn:ujg:filepod:app-starting",
+   "@type": "State",
+   "label": "Spinner: a saved login is restored and the pod's FilePod folders are checked"
+  },
+  {
+   "@id": "urn:ujg:filepod:app-home",
+   "@type": "State",
+   "label": "Signed out, page “Home”: “Welcome to FilePod!” and key features. Menu “Home”, “App Files”, “All POD Files” (rail; bottom bar on narrow screens); status “Not Logged In”"
+  },
+  {
+   "@id": "urn:ujg:filepod:app-home-in",
+   "@type": "State",
+   "label": "Signed in, page “Home” or the page last open; status “Logged In” and the state of the security key (status bar from 600 px width, otherwise in the menu drawer)"
+  },
+  {
+   "@id": "urn:ujg:filepod:app-signin-flow",
+   "@type": "CompositeState",
+   "label": "Log in to a pod",
+   "subjourneyRefs": [
+    "urn:ujg:filepod:signin-journey"
+   ]
+  },
+  {
+   "@id": "urn:ujg:filepod:app-files-flow",
+   "@type": "CompositeState",
+   "label": "Files: browse, upload, download, delete",
+   "subjourneyRefs": [
+    "urn:ujg:filepod:files-journey"
+   ]
+  },
+  {
+   "@id": "urn:ujg:filepod:app-sharing-flow",
+   "@type": "CompositeState",
+   "label": "Sharing (not offered by FilePod)",
+   "subjourneyRefs": [
+    "urn:ujg:filepod:sharing-journey"
+   ]
+  },
+  {
+   "@id": "urn:ujg:filepod:app-key-flow",
+   "@type": "CompositeState",
+   "label": "Security Key Management",
+   "subjourneyRefs": [
+    "urn:ujg:filepod:key-journey"
+   ]
+  },
+  {
+   "@id": "urn:ujg:filepod:app-profile-flow",
+   "@type": "CompositeState",
+   "label": "Profile and settings",
+   "subjourneyRefs": [
+    "urn:ujg:filepod:profile-journey"
+   ]
+  },
+  {
+   "@id": "urn:ujg:filepod:app-password-flow",
+   "@type": "CompositeState",
+   "label": "Change Pod Password",
+   "subjourneyRefs": [
+    "urn:ujg:filepod:password-journey"
+   ]
+  },
+  {
+   "@id": "urn:ujg:filepod:app-backup-flow",
+   "@type": "CompositeState",
+   "label": "Backup Pod",
+   "subjourneyRefs": [
+    "urn:ujg:filepod:backup-journey"
+   ]
+  },
+  {
+   "@id": "urn:ujg:filepod:app-about-flow",
+   "@type": "CompositeState",
+   "label": "About and Invite",
+   "subjourneyRefs": [
+    "urn:ujg:filepod:about-journey"
+   ]
+  },
+  {
+   "@id": "urn:ujg:filepod:app-logout-flow",
+   "@type": "CompositeState",
+   "label": "Logout",
+   "subjourneyRefs": [
+    "urn:ujg:filepod:logout-journey"
+   ]
+  },
+  {
+   "@id": "urn:ujg:filepod:app-t1",
+   "@type": "Transition",
+   "label": "Never logged in on this device: straight into the app, no login page",
+   "from": "urn:ujg:filepod:app-starting",
+   "to": "urn:ujg:filepod:app-home",
+   "tags": [
+    "primary"
+   ]
+  },
+  {
+   "@id": "urn:ujg:filepod:app-t2",
+   "@type": "Transition",
+   "label": "Saved login still valid and all FilePod folders found",
+   "from": "urn:ujg:filepod:app-starting",
+   "to": "urn:ujg:filepod:app-home-in"
+  },
+  {
+   "@id": "urn:ujg:filepod:app-t3",
+   "@type": "Transition",
+   "label": "A pod was used here before, but the login can't be restored: login page",
+   "from": "urn:ujg:filepod:app-starting",
+   "to": "urn:ujg:filepod:app-signin-flow"
+  },
+  {
+   "@id": "urn:ujg:filepod:app-t4",
+   "@type": "Transition",
+   "label": "Login restored, but folders are missing: “Your Pod directory structure is not initialised or is incomplete. Please log in to initialise your Pod.”",
+   "from": "urn:ujg:filepod:app-starting",
+   "to": "urn:ujg:filepod:app-signin-flow",
+   "tags": [
+    "error"
+   ]
+  },
+  {
+   "@id": "urn:ujg:filepod:app-t5",
+   "@type": "Transition",
+   "label": "Profile picture → “Login”, or tap “Not Logged In”",
+   "from": "urn:ujg:filepod:app-home",
+   "to": "urn:ujg:filepod:app-signin-flow",
+   "tags": [
+    "primary"
+   ]
+  },
+  {
+   "@id": "urn:ujg:filepod:app-t6",
+   "@type": "Transition",
+   "label": "Logged in",
+   "from": "urn:ujg:filepod:app-signin-flow",
+   "to": "urn:ujg:filepod:app-home-in",
+   "tags": [
+    "outcome"
+   ]
+  },
+  {
+   "@id": "urn:ujg:filepod:app-t7",
+   "@type": "Transition",
+   "label": "Login page closed with × (use the app without a pod)",
+   "from": "urn:ujg:filepod:app-signin-flow",
+   "to": "urn:ujg:filepod:app-home",
+   "tags": [
+    "cancel"
+   ]
+  },
+  {
+   "@id": "urn:ujg:filepod:app-t8",
+   "@type": "Transition",
+   "label": "“App Files”, “All POD Files” or the folder button in the app bar",
+   "from": "urn:ujg:filepod:app-home",
+   "to": "urn:ujg:filepod:app-files-flow"
+  },
+  {
+   "@id": "urn:ujg:filepod:app-t9",
+   "@type": "Transition",
+   "label": "“App Files”, “All POD Files” or the folder button in the app bar",
+   "from": "urn:ujg:filepod:app-home-in",
+   "to": "urn:ujg:filepod:app-files-flow",
+   "tags": [
+    "primary"
+   ]
+  },
+  {
+   "@id": "urn:ujg:filepod:app-t10",
+   "@type": "Transition",
+   "label": "“Home” (signed in)",
+   "from": "urn:ujg:filepod:app-files-flow",
+   "to": "urn:ujg:filepod:app-home-in",
+   "tags": [
+    "back"
+   ]
+  },
+  {
+   "@id": "urn:ujg:filepod:app-t11",
+   "@type": "Transition",
+   "label": "“Home” (signed out)",
+   "from": "urn:ujg:filepod:app-files-flow",
+   "to": "urn:ujg:filepod:app-home",
+   "tags": [
+    "back"
+   ]
+  },
+  {
+   "@id": "urn:ujg:filepod:app-t12",
+   "@type": "Transition",
+   "label": "Profile picture → “Login”, or tap “Not Logged In”",
+   "from": "urn:ujg:filepod:app-files-flow",
+   "to": "urn:ujg:filepod:app-signin-flow"
+  },
+  {
+   "@id": "urn:ujg:filepod:app-t13",
+   "@type": "Transition",
+   "label": "Want to share a file, or to open one that somebody shared",
+   "from": "urn:ujg:filepod:app-home-in",
+   "to": "urn:ujg:filepod:app-sharing-flow"
+  },
+  {
+   "@id": "urn:ujg:filepod:app-t14",
+   "@type": "Transition",
+   "label": "Back in FilePod without having shared or opened anything",
+   "from": "urn:ujg:filepod:app-sharing-flow",
+   "to": "urn:ujg:filepod:app-home-in",
+   "tags": [
+    "back"
+   ]
+  },
+  {
+   "@id": "urn:ujg:filepod:app-t15",
+   "@type": "Transition",
+   "label": "Tap “Security Key Not Cached”",
+   "from": "urn:ujg:filepod:app-home",
+   "to": "urn:ujg:filepod:app-key-flow"
+  },
+  {
+   "@id": "urn:ujg:filepod:app-t16",
+   "@type": "Transition",
+   "label": "Tap “Security Key Cached Locally” (web: “Security Key Cached for Session”) or “Security Key Not Cached”",
+   "from": "urn:ujg:filepod:app-home-in",
+   "to": "urn:ujg:filepod:app-key-flow"
+  },
+  {
+   "@id": "urn:ujg:filepod:app-t17",
+   "@type": "Transition",
+   "label": "Dialog closed",
+   "from": "urn:ujg:filepod:app-key-flow",
+   "to": "urn:ujg:filepod:app-home-in",
+   "tags": [
+    "back"
+   ]
+  },
+  {
+   "@id": "urn:ujg:filepod:app-t18",
+   "@type": "Transition",
+   "label": "“Login Required” cancelled",
+   "from": "urn:ujg:filepod:app-key-flow",
+   "to": "urn:ujg:filepod:app-home",
+   "tags": [
+    "cancel"
+   ]
+  },
+  {
+   "@id": "urn:ujg:filepod:app-t19",
+   "@type": "Transition",
+   "label": "“Log In” in “Login Required”",
+   "from": "urn:ujg:filepod:app-key-flow",
+   "to": "urn:ujg:filepod:app-signin-flow"
+  },
+  {
+   "@id": "urn:ujg:filepod:app-t20",
+   "@type": "Transition",
+   "label": "Profile picture → “Profile”",
+   "from": "urn:ujg:filepod:app-home",
+   "to": "urn:ujg:filepod:app-profile-flow"
+  },
+  {
+   "@id": "urn:ujg:filepod:app-t21",
+   "@type": "Transition",
+   "label": "Profile picture → “Profile”",
+   "from": "urn:ujg:filepod:app-home-in",
+   "to": "urn:ujg:filepod:app-profile-flow"
+  },
+  {
+   "@id": "urn:ujg:filepod:app-t22",
+   "@type": "Transition",
+   "label": "Dialog closed (signed out)",
+   "from": "urn:ujg:filepod:app-profile-flow",
+   "to": "urn:ujg:filepod:app-home",
+   "tags": [
+    "back"
+   ]
+  },
+  {
+   "@id": "urn:ujg:filepod:app-t23",
+   "@type": "Transition",
+   "label": "Dialog closed (signed in)",
+   "from": "urn:ujg:filepod:app-profile-flow",
+   "to": "urn:ujg:filepod:app-home-in",
+   "tags": [
+    "back"
+   ]
+  },
+  {
+   "@id": "urn:ujg:filepod:app-t24",
+   "@type": "Transition",
+   "label": "Profile picture → “Change Pod Password”",
+   "from": "urn:ujg:filepod:app-home-in",
+   "to": "urn:ujg:filepod:app-password-flow"
+  },
+  {
+   "@id": "urn:ujg:filepod:app-t25",
+   "@type": "Transition",
+   "label": "Dialog closed",
+   "from": "urn:ujg:filepod:app-password-flow",
+   "to": "urn:ujg:filepod:app-home-in",
+   "tags": [
+    "back"
+   ]
+  },
+  {
+   "@id": "urn:ujg:filepod:app-t26",
+   "@type": "Transition",
+   "label": "Profile picture → “Backup Pod”",
+   "from": "urn:ujg:filepod:app-home-in",
+   "to": "urn:ujg:filepod:app-backup-flow"
+  },
+  {
+   "@id": "urn:ujg:filepod:app-t27",
+   "@type": "Transition",
+   "label": "Dialog closed",
+   "from": "urn:ujg:filepod:app-backup-flow",
+   "to": "urn:ujg:filepod:app-home-in",
+   "tags": [
+    "back"
+   ]
+  },
+  {
+   "@id": "urn:ujg:filepod:app-t28",
+   "@type": "Transition",
+   "label": "Tap ⓘ in the app bar",
+   "from": "urn:ujg:filepod:app-home",
+   "to": "urn:ujg:filepod:app-about-flow"
+  },
+  {
+   "@id": "urn:ujg:filepod:app-t29",
+   "@type": "Transition",
+   "label": "Tap ⓘ in the app bar",
+   "from": "urn:ujg:filepod:app-home-in",
+   "to": "urn:ujg:filepod:app-about-flow"
+  },
+  {
+   "@id": "urn:ujg:filepod:app-t30",
+   "@type": "Transition",
+   "label": "Closed (signed out)",
+   "from": "urn:ujg:filepod:app-about-flow",
+   "to": "urn:ujg:filepod:app-home",
+   "tags": [
+    "back"
+   ]
+  },
+  {
+   "@id": "urn:ujg:filepod:app-t31",
+   "@type": "Transition",
+   "label": "Closed (signed in)",
+   "from": "urn:ujg:filepod:app-about-flow",
+   "to": "urn:ujg:filepod:app-home-in",
+   "tags": [
+    "back"
+   ]
+  },
+  {
+   "@id": "urn:ujg:filepod:app-t32",
+   "@type": "Transition",
+   "label": "Theme button: from system to the opposite of the current look, then back to system",
+   "from": "urn:ujg:filepod:app-home-in",
+   "to": "urn:ujg:filepod:app-home-in"
+  },
+  {
+   "@id": "urn:ujg:filepod:app-t33",
+   "@type": "Transition",
+   "label": "Profile picture → “Logout”, or tap “Logged In”",
+   "from": "urn:ujg:filepod:app-home-in",
+   "to": "urn:ujg:filepod:app-logout-flow"
+  },
+  {
+   "@id": "urn:ujg:filepod:app-t34",
+   "@type": "Transition",
+   "label": "Logged out: login page",
+   "from": "urn:ujg:filepod:app-logout-flow",
+   "to": "urn:ujg:filepod:app-signin-flow"
+  },
+  {
+   "@id": "urn:ujg:filepod:app-t35",
+   "@type": "Transition",
+   "label": "Still logged in",
+   "from": "urn:ujg:filepod:app-logout-flow",
+   "to": "urn:ujg:filepod:app-home-in",
+   "tags": [
+    "cancel"
+   ]
+  },
+  {
+   "@id": "urn:ujg:filepod:app-journey",
+   "@type": "Journey",
+   "label": "FilePod (start and main screen)",
+   "defaultEntryRef": "urn:ujg:filepod:app-open-entry",
+   "entryRefs": [
+    "urn:ujg:filepod:app-open-entry"
+   ],
+   "stateRefs": [
+    "urn:ujg:filepod:app-starting",
+    "urn:ujg:filepod:app-home",
+    "urn:ujg:filepod:app-home-in",
+    "urn:ujg:filepod:app-signin-flow",
+    "urn:ujg:filepod:app-files-flow",
+    "urn:ujg:filepod:app-sharing-flow",
+    "urn:ujg:filepod:app-key-flow",
+    "urn:ujg:filepod:app-profile-flow",
+    "urn:ujg:filepod:app-password-flow",
+    "urn:ujg:filepod:app-backup-flow",
+    "urn:ujg:filepod:app-about-flow",
+    "urn:ujg:filepod:app-logout-flow"
+   ],
+   "transitionRefs": [
+    "urn:ujg:filepod:app-t1",
+    "urn:ujg:filepod:app-t2",
+    "urn:ujg:filepod:app-t3",
+    "urn:ujg:filepod:app-t4",
+    "urn:ujg:filepod:app-t5",
+    "urn:ujg:filepod:app-t6",
+    "urn:ujg:filepod:app-t7",
+    "urn:ujg:filepod:app-t8",
+    "urn:ujg:filepod:app-t9",
+    "urn:ujg:filepod:app-t10",
+    "urn:ujg:filepod:app-t11",
+    "urn:ujg:filepod:app-t12",
+    "urn:ujg:filepod:app-t13",
+    "urn:ujg:filepod:app-t14",
+    "urn:ujg:filepod:app-t15",
+    "urn:ujg:filepod:app-t16",
+    "urn:ujg:filepod:app-t17",
+    "urn:ujg:filepod:app-t18",
+    "urn:ujg:filepod:app-t19",
+    "urn:ujg:filepod:app-t20",
+    "urn:ujg:filepod:app-t21",
+    "urn:ujg:filepod:app-t22",
+    "urn:ujg:filepod:app-t23",
+    "urn:ujg:filepod:app-t24",
+    "urn:ujg:filepod:app-t25",
+    "urn:ujg:filepod:app-t26",
+    "urn:ujg:filepod:app-t27",
+    "urn:ujg:filepod:app-t28",
+    "urn:ujg:filepod:app-t29",
+    "urn:ujg:filepod:app-t30",
+    "urn:ujg:filepod:app-t31",
+    "urn:ujg:filepod:app-t32",
+    "urn:ujg:filepod:app-t33",
+    "urn:ujg:filepod:app-t34",
+    "urn:ujg:filepod:app-t35"
+   ]
+  },
+  {
+   "@id": "urn:ujg:filepod:signin-page-entry",
+   "@type": "JourneyEntry",
+   "label": "Login page",
+   "stateRef": "urn:ujg:filepod:signin-page"
+  },
+  {
+   "@id": "urn:ujg:filepod:signin-page",
+   "@type": "State",
+   "label": "Login page: “Solid Server” field (address or WebID; at first https://pods.solidcommunity.au, later the last one used), “Login”, “Register”, “Stay signed in” (ticked), “Try another WebID”"
+  },
+  {
+   "@id": "urn:ujg:filepod:signin-servers",
+   "@type": "State",
+   "label": "List of 12 known servers under the field"
+  },
+  {
+   "@id": "urn:ujg:filepod:signin-register-flow",
+   "@type": "CompositeState",
+   "label": "Register: create account and pod",
+   "subjourneyRefs": [
+    "urn:ujg:filepod:register-journey"
+   ]
+  },
+  {
+   "@id": "urn:ujg:filepod:signin-waiting",
+   "@type": "State",
+   "label": "“Logging in...” with “Cancel”; “Please complete the login process in your browser...”"
+  },
+  {
+   "@id": "urn:ujg:filepod:signin-provider",
+   "@type": "CompositeState",
+   "label": "Login and consent at the pod provider",
+   "subjourneyRefs": [
+    "urn:ujg:filepod:provider-journey"
+   ]
+  },
+  {
+   "@id": "urn:ujg:filepod:signin-checking",
+   "@type": "State",
+   "label": "FilePod checks whether all its folders and key files exist in the pod; the login page stays on screen without any sign of progress"
+  },
+  {
+   "@id": "urn:ujg:filepod:signin-setup-flow",
+   "@type": "CompositeState",
+   "label": "Set up the pod for FilePod",
+   "subjourneyRefs": [
+    "urn:ujg:filepod:setup-journey"
+   ]
+  },
+  {
+   "@id": "urn:ujg:filepod:signin-prompt",
+   "@type": "CompositeState",
+   "label": "Enter the security key",
+   "subjourneyRefs": [
+    "urn:ujg:filepod:keyprompt-journey"
+   ]
+  },
+  {
+   "@id": "urn:ujg:filepod:signin-failed",
+   "@type": "State",
+   "label": "Login page with a message: “Unable to authenticate with …” or “Unable to check your Pod.” plus the likely cause (no internet, server name not found, server not responding, login window closed)"
+  },
+  {
+   "@id": "urn:ujg:filepod:signin-storage",
+   "@type": "State",
+   "label": "Dialog “Cannot access secure storage”: system keyring locked or blocked, with instructions for Linux and snap"
+  },
+  {
+   "@id": "urn:ujg:filepod:signin-done-exit",
+   "@type": "JourneyExit",
+   "label": "Logged in, in the app"
+  },
+  {
+   "@id": "urn:ujg:filepod:signin-closed-exit",
+   "@type": "JourneyExit",
+   "label": "In the app without a login"
+  },
+  {
+   "@id": "urn:ujg:filepod:signin-t1",
+   "@type": "Transition",
+   "label": "Tap the arrow in “Solid Server”",
+   "from": "urn:ujg:filepod:signin-page",
+   "to": "urn:ujg:filepod:signin-servers"
+  },
+  {
+   "@id": "urn:ujg:filepod:signin-t2",
+   "@type": "Transition",
+   "label": "Pick a server",
+   "from": "urn:ujg:filepod:signin-servers",
+   "to": "urn:ujg:filepod:signin-page"
+  },
+  {
+   "@id": "urn:ujg:filepod:signin-t3",
+   "@type": "Transition",
+   "label": "Untick “Stay signed in”: the login is cleared at the next start",
+   "from": "urn:ujg:filepod:signin-page",
+   "to": "urn:ujg:filepod:signin-page"
+  },
+  {
+   "@id": "urn:ujg:filepod:signin-t4",
+   "@type": "Transition",
+   "label": "“Register”",
+   "from": "urn:ujg:filepod:signin-page",
+   "to": "urn:ujg:filepod:signin-register-flow"
+  },
+  {
+   "@id": "urn:ujg:filepod:signin-t5",
+   "@type": "Transition",
+   "label": "Account created or dialog closed",
+   "from": "urn:ujg:filepod:signin-register-flow",
+   "to": "urn:ujg:filepod:signin-page"
+  },
+  {
+   "@id": "urn:ujg:filepod:signin-t6",
+   "@type": "Transition",
+   "label": "“Login” or Enter",
+   "from": "urn:ujg:filepod:signin-page",
+   "to": "urn:ujg:filepod:signin-waiting",
+   "tags": [
+    "primary"
+   ]
+  },
+  {
+   "@id": "urn:ujg:filepod:signin-t7",
+   "@type": "Transition",
+   "label": "“Try another WebID”: drops the saved login first",
+   "from": "urn:ujg:filepod:signin-page",
+   "to": "urn:ujg:filepod:signin-waiting"
+  },
+  {
+   "@id": "urn:ujg:filepod:signin-t8",
+   "@type": "Transition",
+   "label": "“Login” with a login still valid for this server: “Logged in with your previously saved session.”",
+   "from": "urn:ujg:filepod:signin-page",
+   "to": "urn:ujg:filepod:signin-checking"
+  },
+  {
+   "@id": "urn:ujg:filepod:signin-t9",
+   "@type": "Transition",
+   "label": "“Login” while the system's secure storage can't be read",
+   "from": "urn:ujg:filepod:signin-page",
+   "to": "urn:ujg:filepod:signin-storage",
+   "tags": [
+    "error"
+   ]
+  },
+  {
+   "@id": "urn:ujg:filepod:signin-t10",
+   "@type": "Transition",
+   "label": "“OK”",
+   "from": "urn:ujg:filepod:signin-storage",
+   "to": "urn:ujg:filepod:signin-page",
+   "tags": [
+    "back"
+   ]
+  },
+  {
+   "@id": "urn:ujg:filepod:signin-t11",
+   "@type": "Transition",
+   "label": "Browser opens the provider",
+   "from": "urn:ujg:filepod:signin-waiting",
+   "to": "urn:ujg:filepod:signin-provider",
+   "tags": [
+    "primary"
+   ]
+  },
+  {
+   "@id": "urn:ujg:filepod:signin-t12",
+   "@type": "Transition",
+   "label": "“Cancel”",
+   "from": "urn:ujg:filepod:signin-waiting",
+   "to": "urn:ujg:filepod:signin-page",
+   "tags": [
+    "cancel"
+   ]
+  },
+  {
+   "@id": "urn:ujg:filepod:signin-t13",
+   "@type": "Transition",
+   "label": "Provider sends the user back to FilePod",
+   "from": "urn:ujg:filepod:signin-provider",
+   "to": "urn:ujg:filepod:signin-checking",
+   "tags": [
+    "primary"
+   ]
+  },
+  {
+   "@id": "urn:ujg:filepod:signin-t14",
+   "@type": "Transition",
+   "label": "Login window closed or login refused",
+   "from": "urn:ujg:filepod:signin-provider",
+   "to": "urn:ujg:filepod:signin-failed",
+   "tags": [
+    "error"
+   ]
+  },
+  {
+   "@id": "urn:ujg:filepod:signin-t15",
+   "@type": "Transition",
+   "label": "Pod can't be checked",
+   "from": "urn:ujg:filepod:signin-checking",
+   "to": "urn:ujg:filepod:signin-failed",
+   "tags": [
+    "error"
+   ]
+  },
+  {
+   "@id": "urn:ujg:filepod:signin-t16",
+   "@type": "Transition",
+   "label": "“Login” again",
+   "from": "urn:ujg:filepod:signin-failed",
+   "to": "urn:ujg:filepod:signin-waiting"
+  },
+  {
+   "@id": "urn:ujg:filepod:signin-t17",
+   "@type": "Transition",
+   "label": "Tap ×",
+   "from": "urn:ujg:filepod:signin-failed",
+   "to": "urn:ujg:filepod:signin-closed-exit",
+   "tags": [
+    "cancel"
+   ]
+  },
+  {
+   "@id": "urn:ujg:filepod:signin-t18",
+   "@type": "Transition",
+   "label": "First time, or folders missing: setup or update page opens",
+   "from": "urn:ujg:filepod:signin-checking",
+   "to": "urn:ujg:filepod:signin-setup-flow"
+  },
+  {
+   "@id": "urn:ujg:filepod:signin-t19",
+   "@type": "Transition",
+   "label": "Pod is set up; the new security key is cached",
+   "from": "urn:ujg:filepod:signin-setup-flow",
+   "to": "urn:ujg:filepod:signin-done-exit",
+   "tags": [
+    "outcome"
+   ]
+  },
+  {
+   "@id": "urn:ujg:filepod:signin-t20",
+   "@type": "Transition",
+   "label": "Back arrow",
+   "from": "urn:ujg:filepod:signin-setup-flow",
+   "to": "urn:ujg:filepod:signin-page",
+   "tags": [
+    "back"
+   ]
+  },
+  {
+   "@id": "urn:ujg:filepod:signin-t21",
+   "@type": "Transition",
+   "label": "“LOGOUT” confirmed on the setup page",
+   "from": "urn:ujg:filepod:signin-setup-flow",
+   "to": "urn:ujg:filepod:signin-closed-exit",
+   "tags": [
+    "cancel"
+   ]
+  },
+  {
+   "@id": "urn:ujg:filepod:signin-t22",
+   "@type": "Transition",
+   "label": "Everything there, but the security key isn't cached on this device",
+   "from": "urn:ujg:filepod:signin-checking",
+   "to": "urn:ujg:filepod:signin-prompt"
+  },
+  {
+   "@id": "urn:ujg:filepod:signin-t23",
+   "@type": "Transition",
+   "label": "Everything there and the security key is cached",
+   "from": "urn:ujg:filepod:signin-checking",
+   "to": "urn:ujg:filepod:signin-done-exit",
+   "tags": [
+    "primary",
+    "outcome"
+   ]
+  },
+  {
+   "@id": "urn:ujg:filepod:signin-t24",
+   "@type": "Transition",
+   "label": "Key accepted, or “Cancel”: the app opens either way, then without the key",
+   "from": "urn:ujg:filepod:signin-prompt",
+   "to": "urn:ujg:filepod:signin-done-exit",
+   "tags": [
+    "outcome"
+   ]
+  },
+  {
+   "@id": "urn:ujg:filepod:signin-t25",
+   "@type": "Transition",
+   "label": "Tap ×: “Close the login page and use the app without logging in.”",
+   "from": "urn:ujg:filepod:signin-page",
+   "to": "urn:ujg:filepod:signin-closed-exit",
+   "tags": [
+    "cancel"
+   ]
+  },
+  {
+   "@id": "urn:ujg:filepod:signin-journey",
+   "@type": "Journey",
+   "label": "Log in to a pod",
+   "defaultEntryRef": "urn:ujg:filepod:signin-page-entry",
+   "entryRefs": [
+    "urn:ujg:filepod:signin-page-entry"
+   ],
+   "stateRefs": [
+    "urn:ujg:filepod:signin-page",
+    "urn:ujg:filepod:signin-servers",
+    "urn:ujg:filepod:signin-register-flow",
+    "urn:ujg:filepod:signin-waiting",
+    "urn:ujg:filepod:signin-provider",
+    "urn:ujg:filepod:signin-checking",
+    "urn:ujg:filepod:signin-setup-flow",
+    "urn:ujg:filepod:signin-prompt",
+    "urn:ujg:filepod:signin-failed",
+    "urn:ujg:filepod:signin-storage"
+   ],
+   "transitionRefs": [
+    "urn:ujg:filepod:signin-t1",
+    "urn:ujg:filepod:signin-t2",
+    "urn:ujg:filepod:signin-t3",
+    "urn:ujg:filepod:signin-t4",
+    "urn:ujg:filepod:signin-t5",
+    "urn:ujg:filepod:signin-t6",
+    "urn:ujg:filepod:signin-t7",
+    "urn:ujg:filepod:signin-t8",
+    "urn:ujg:filepod:signin-t9",
+    "urn:ujg:filepod:signin-t10",
+    "urn:ujg:filepod:signin-t11",
+    "urn:ujg:filepod:signin-t12",
+    "urn:ujg:filepod:signin-t13",
+    "urn:ujg:filepod:signin-t14",
+    "urn:ujg:filepod:signin-t15",
+    "urn:ujg:filepod:signin-t16",
+    "urn:ujg:filepod:signin-t17",
+    "urn:ujg:filepod:signin-t18",
+    "urn:ujg:filepod:signin-t19",
+    "urn:ujg:filepod:signin-t20",
+    "urn:ujg:filepod:signin-t21",
+    "urn:ujg:filepod:signin-t22",
+    "urn:ujg:filepod:signin-t23",
+    "urn:ujg:filepod:signin-t24",
+    "urn:ujg:filepod:signin-t25"
+   ],
+   "exitRefs": [
+    "urn:ujg:filepod:signin-done-exit",
+    "urn:ujg:filepod:signin-closed-exit"
+   ]
+  },
+  {
+   "@id": "urn:ujg:filepod:provider-arrive-entry",
+   "@type": "JourneyEntry",
+   "label": "Arrive from FilePod",
+   "stateRef": "urn:ujg:filepod:provider-login"
+  },
+  {
+   "@id": "urn:ujg:filepod:provider-login",
+   "@type": "State",
+   "label": "The provider's own login and consent page; FilePod asks for openid, profile, offline_access and webid"
+  },
+  {
+   "@id": "urn:ujg:filepod:provider-ok-exit",
+   "@type": "JourneyExit",
+   "label": "Allowed: back to FilePod"
+  },
+  {
+   "@id": "urn:ujg:filepod:provider-no-exit",
+   "@type": "JourneyExit",
+   "label": "Not allowed or window closed"
+  },
+  {
+   "@id": "urn:ujg:filepod:provider-t1",
+   "@type": "Transition",
+   "label": "Log in and allow FilePod",
+   "from": "urn:ujg:filepod:provider-login",
+   "to": "urn:ujg:filepod:provider-ok-exit",
+   "tags": [
+    "primary"
+   ]
+  },
+  {
+   "@id": "urn:ujg:filepod:provider-t2",
+   "@type": "Transition",
+   "label": "Refuse or close the window",
+   "from": "urn:ujg:filepod:provider-login",
+   "to": "urn:ujg:filepod:provider-no-exit",
+   "tags": [
+    "cancel"
+   ]
+  },
+  {
+   "@id": "urn:ujg:filepod:provider-journey",
+   "@type": "Journey",
+   "label": "Login at the pod provider (browser)",
+   "defaultEntryRef": "urn:ujg:filepod:provider-arrive-entry",
+   "entryRefs": [
+    "urn:ujg:filepod:provider-arrive-entry"
+   ],
+   "stateRefs": [
+    "urn:ujg:filepod:provider-login"
+   ],
+   "transitionRefs": [
+    "urn:ujg:filepod:provider-t1",
+    "urn:ujg:filepod:provider-t2"
+   ],
+   "exitRefs": [
+    "urn:ujg:filepod:provider-ok-exit",
+    "urn:ujg:filepod:provider-no-exit"
+   ]
+  },
+  {
+   "@id": "urn:ujg:filepod:register-open-entry",
+   "@type": "JourneyEntry",
+   "label": "“Register” on the login page",
+   "stateRef": "urn:ujg:filepod:register-form"
+  },
+  {
+   "@id": "urn:ujg:filepod:register-form",
+   "@type": "State",
+   "label": "Dialog “Create Account” for the chosen server: “Email Address”, “Password”, “Repeat Password”, “Pod Name”, and a warning that free servers are “experimental and at your own risk”"
+  },
+  {
+   "@id": "urn:ujg:filepod:register-exists",
+   "@type": "State",
+   "label": "“An account with that email already exists on this server.”; the dialog stays open"
+  },
+  {
+   "@id": "urn:ujg:filepod:register-closed-exit",
+   "@type": "JourneyExit",
+   "label": "Back on the login page"
+  },
+  {
+   "@id": "urn:ujg:filepod:register-t1",
+   "@type": "Transition",
+   "label": "“Submit” stays off until all fields are valid (password at least 8 characters)",
+   "from": "urn:ujg:filepod:register-form",
+   "to": "urn:ujg:filepod:register-form"
+  },
+  {
+   "@id": "urn:ujg:filepod:register-t2",
+   "@type": "Transition",
+   "label": "“Submit”: “Account and Pod created successfully!” with the pod's address, or “Account created successfully! You can now log in.”",
+   "from": "urn:ujg:filepod:register-form",
+   "to": "urn:ujg:filepod:register-closed-exit",
+   "tags": [
+    "primary",
+    "outcome"
+   ]
+  },
+  {
+   "@id": "urn:ujg:filepod:register-t3",
+   "@type": "Transition",
+   "label": "“Submit” with an email already registered",
+   "from": "urn:ujg:filepod:register-form",
+   "to": "urn:ujg:filepod:register-exists",
+   "tags": [
+    "error"
+   ]
+  },
+  {
+   "@id": "urn:ujg:filepod:register-t4",
+   "@type": "Transition",
+   "label": "Change the email",
+   "from": "urn:ujg:filepod:register-exists",
+   "to": "urn:ujg:filepod:register-form"
+  },
+  {
+   "@id": "urn:ujg:filepod:register-t5",
+   "@type": "Transition",
+   "label": "“This Solid server does not support account creation from within an app.” (only works with Community Solid Server accounts; the same message appears when the server can't be reached)",
+   "from": "urn:ujg:filepod:register-form",
+   "to": "urn:ujg:filepod:register-closed-exit",
+   "tags": [
+    "error"
+   ]
+  },
+  {
+   "@id": "urn:ujg:filepod:register-t6",
+   "@type": "Transition",
+   "label": "“Cancel”",
+   "from": "urn:ujg:filepod:register-form",
+   "to": "urn:ujg:filepod:register-closed-exit",
+   "tags": [
+    "cancel"
+   ]
+  },
+  {
+   "@id": "urn:ujg:filepod:register-journey",
+   "@type": "Journey",
+   "label": "Register: create an account and pod",
+   "defaultEntryRef": "urn:ujg:filepod:register-open-entry",
+   "entryRefs": [
+    "urn:ujg:filepod:register-open-entry"
+   ],
+   "stateRefs": [
+    "urn:ujg:filepod:register-form",
+    "urn:ujg:filepod:register-exists"
+   ],
+   "transitionRefs": [
+    "urn:ujg:filepod:register-t1",
+    "urn:ujg:filepod:register-t2",
+    "urn:ujg:filepod:register-t3",
+    "urn:ujg:filepod:register-t4",
+    "urn:ujg:filepod:register-t5",
+    "urn:ujg:filepod:register-t6"
+   ],
+   "exitRefs": [
+    "urn:ujg:filepod:register-closed-exit"
+   ]
+  },
+  {
+   "@id": "urn:ujg:filepod:setup-wizard-entry",
+   "@type": "JourneyEntry",
+   "label": "First login, or FilePod folders missing",
+   "stateRef": "urn:ujg:filepod:setup-new"
+  },
+  {
+   "@id": "urn:ujg:filepod:setup-update-entry",
+   "@type": "JourneyEntry",
+   "label": "FilePod key already in the pod, other folders missing",
+   "stateRef": "urn:ujg:filepod:setup-update"
+  },
+  {
+   "@id": "urn:ujg:filepod:setup-new",
+   "@type": "State",
+   "label": "“Welcome to the Solid Personal Online Datastore Setup Wizard”: choose a “SECURITY KEY” and “RETYPE SECURITY KEY”. It encrypts the files; “Please remember this security key as it is required to access the data from your Pod.”"
+  },
+  {
+   "@id": "urn:ujg:filepod:setup-update",
+   "@type": "State",
+   "label": "“… Update Wizard”: enter the existing security key once; no files are lost"
+  },
+  {
+   "@id": "urn:ujg:filepod:setup-resources",
+   "@type": "State",
+   "label": "“RESOURCES”: list of the folders and files to be created"
+  },
+  {
+   "@id": "urn:ujg:filepod:setup-creating",
+   "@type": "State",
+   "label": "“Creating resources...”: folder filepod/ with data, encryption, sharing, shared, logs, notifications, profile. Access is set with WAC (.acl files): each folder gets its own rules"
+  },
+  {
+   "@id": "urn:ujg:filepod:setup-logout",
+   "@type": "State",
+   "label": "“Confirm”: log out of the server?"
+  },
+  {
+   "@id": "urn:ujg:filepod:setup-done-exit",
+   "@type": "JourneyExit",
+   "label": "Pod ready, security key cached"
+  },
+  {
+   "@id": "urn:ujg:filepod:setup-back-exit",
+   "@type": "JourneyExit",
+   "label": "Back to the login page"
+  },
+  {
+   "@id": "urn:ujg:filepod:setup-loggedout-exit",
+   "@type": "JourneyExit",
+   "label": "Logged out, in the app"
+  },
+  {
+   "@id": "urn:ujg:filepod:setup-t1",
+   "@type": "Transition",
+   "label": "“SUBMIT”",
+   "from": "urn:ujg:filepod:setup-new",
+   "to": "urn:ujg:filepod:setup-creating",
+   "tags": [
+    "primary",
+    "pod-write"
+   ]
+  },
+  {
+   "@id": "urn:ujg:filepod:setup-t2",
+   "@type": "Transition",
+   "label": "Keys differ: “Security keys do not match”",
+   "from": "urn:ujg:filepod:setup-new",
+   "to": "urn:ujg:filepod:setup-new",
+   "tags": [
+    "error"
+   ]
+  },
+  {
+   "@id": "urn:ujg:filepod:setup-t3",
+   "@type": "Transition",
+   "label": "“SUBMIT”",
+   "from": "urn:ujg:filepod:setup-update",
+   "to": "urn:ujg:filepod:setup-creating",
+   "tags": [
+    "pod-write"
+   ]
+  },
+  {
+   "@id": "urn:ujg:filepod:setup-t4",
+   "@type": "Transition",
+   "label": "“RESOURCES”",
+   "from": "urn:ujg:filepod:setup-new",
+   "to": "urn:ujg:filepod:setup-resources"
+  },
+  {
+   "@id": "urn:ujg:filepod:setup-t5",
+   "@type": "Transition",
+   "label": "Close the list",
+   "from": "urn:ujg:filepod:setup-resources",
+   "to": "urn:ujg:filepod:setup-new",
+   "tags": [
+    "back"
+   ]
+  },
+  {
+   "@id": "urn:ujg:filepod:setup-t6",
+   "@type": "Transition",
+   "label": "Created",
+   "from": "urn:ujg:filepod:setup-creating",
+   "to": "urn:ujg:filepod:setup-done-exit",
+   "tags": [
+    "primary",
+    "outcome"
+   ]
+  },
+  {
+   "@id": "urn:ujg:filepod:setup-t7",
+   "@type": "Transition",
+   "label": "“Setup failed: …” (first setup). Without WAC, writing the .acl files may fail here: the code knows no ACP",
+   "from": "urn:ujg:filepod:setup-creating",
+   "to": "urn:ujg:filepod:setup-new",
+   "tags": [
+    "error"
+   ]
+  },
+  {
+   "@id": "urn:ujg:filepod:setup-t8",
+   "@type": "Transition",
+   "label": "“Setup failed: …”, for example because the existing key is wrong",
+   "from": "urn:ujg:filepod:setup-creating",
+   "to": "urn:ujg:filepod:setup-update",
+   "tags": [
+    "error"
+   ]
+  },
+  {
+   "@id": "urn:ujg:filepod:setup-t9",
+   "@type": "Transition",
+   "label": "Back arrow",
+   "from": "urn:ujg:filepod:setup-new",
+   "to": "urn:ujg:filepod:setup-back-exit",
+   "tags": [
+    "back"
+   ]
+  },
+  {
+   "@id": "urn:ujg:filepod:setup-t10",
+   "@type": "Transition",
+   "label": "Back arrow",
+   "from": "urn:ujg:filepod:setup-update",
+   "to": "urn:ujg:filepod:setup-back-exit",
+   "tags": [
+    "back"
+   ]
+  },
+  {
+   "@id": "urn:ujg:filepod:setup-t11",
+   "@type": "Transition",
+   "label": "“LOGOUT”",
+   "from": "urn:ujg:filepod:setup-new",
+   "to": "urn:ujg:filepod:setup-logout"
+  },
+  {
+   "@id": "urn:ujg:filepod:setup-t12",
+   "@type": "Transition",
+   "label": "“LOGOUT”",
+   "from": "urn:ujg:filepod:setup-update",
+   "to": "urn:ujg:filepod:setup-logout"
+  },
+  {
+   "@id": "urn:ujg:filepod:setup-t13",
+   "@type": "Transition",
+   "label": "“OK”",
+   "from": "urn:ujg:filepod:setup-logout",
+   "to": "urn:ujg:filepod:setup-loggedout-exit"
+  },
+  {
+   "@id": "urn:ujg:filepod:setup-t14",
+   "@type": "Transition",
+   "label": "“Cancel” (back to the page the user was on)",
+   "from": "urn:ujg:filepod:setup-logout",
+   "to": "urn:ujg:filepod:setup-new",
+   "tags": [
+    "cancel"
+   ]
+  },
+  {
+   "@id": "urn:ujg:filepod:setup-journey",
+   "@type": "Journey",
+   "label": "Set up the pod for FilePod",
+   "defaultEntryRef": "urn:ujg:filepod:setup-wizard-entry",
+   "entryRefs": [
+    "urn:ujg:filepod:setup-wizard-entry",
+    "urn:ujg:filepod:setup-update-entry"
+   ],
+   "stateRefs": [
+    "urn:ujg:filepod:setup-new",
+    "urn:ujg:filepod:setup-update",
+    "urn:ujg:filepod:setup-resources",
+    "urn:ujg:filepod:setup-creating",
+    "urn:ujg:filepod:setup-logout"
+   ],
+   "transitionRefs": [
+    "urn:ujg:filepod:setup-t1",
+    "urn:ujg:filepod:setup-t2",
+    "urn:ujg:filepod:setup-t3",
+    "urn:ujg:filepod:setup-t4",
+    "urn:ujg:filepod:setup-t5",
+    "urn:ujg:filepod:setup-t6",
+    "urn:ujg:filepod:setup-t7",
+    "urn:ujg:filepod:setup-t8",
+    "urn:ujg:filepod:setup-t9",
+    "urn:ujg:filepod:setup-t10",
+    "urn:ujg:filepod:setup-t11",
+    "urn:ujg:filepod:setup-t12",
+    "urn:ujg:filepod:setup-t13",
+    "urn:ujg:filepod:setup-t14"
+   ],
+   "exitRefs": [
+    "urn:ujg:filepod:setup-done-exit",
+    "urn:ujg:filepod:setup-back-exit",
+    "urn:ujg:filepod:setup-loggedout-exit"
+   ]
+  },
+  {
+   "@id": "urn:ujg:filepod:keyprompt-ask-entry",
+   "@type": "JourneyEntry",
+   "label": "A step needs the security key and it isn't cached",
+   "stateRef": "urn:ujg:filepod:keyprompt-page"
+  },
+  {
+   "@id": "urn:ujg:filepod:keyprompt-page",
+   "@type": "State",
+   "label": "Page “Security Key”: “Currently logged in as:” WebID; “Each app has its own security key …”; one field, “Submit”, “Cancel”"
+  },
+  {
+   "@id": "urn:ujg:filepod:keyprompt-wrong",
+   "@type": "State",
+   "label": "“Incorrect Security Key” at the field"
+  },
+  {
+   "@id": "urn:ujg:filepod:keyprompt-missing",
+   "@type": "State",
+   "label": "Dialog “Pod Not Initialised”: no FilePod keys on the server; “Please log out and log in again to run the setup …”"
+  },
+  {
+   "@id": "urn:ujg:filepod:keyprompt-ok-exit",
+   "@type": "JourneyExit",
+   "label": "Key cached on this device"
+  },
+  {
+   "@id": "urn:ujg:filepod:keyprompt-none-exit",
+   "@type": "JourneyExit",
+   "label": "Continue without the key"
+  },
+  {
+   "@id": "urn:ujg:filepod:keyprompt-t1",
+   "@type": "Transition",
+   "label": "“Submit” with the right key",
+   "from": "urn:ujg:filepod:keyprompt-page",
+   "to": "urn:ujg:filepod:keyprompt-ok-exit",
+   "tags": [
+    "primary",
+    "outcome"
+   ]
+  },
+  {
+   "@id": "urn:ujg:filepod:keyprompt-t2",
+   "@type": "Transition",
+   "label": "“Submit” with a wrong key",
+   "from": "urn:ujg:filepod:keyprompt-page",
+   "to": "urn:ujg:filepod:keyprompt-wrong",
+   "tags": [
+    "error"
+   ]
+  },
+  {
+   "@id": "urn:ujg:filepod:keyprompt-t3",
+   "@type": "Transition",
+   "label": "Type it again",
+   "from": "urn:ujg:filepod:keyprompt-wrong",
+   "to": "urn:ujg:filepod:keyprompt-page"
+  },
+  {
+   "@id": "urn:ujg:filepod:keyprompt-t4",
+   "@type": "Transition",
+   "label": "Key file not found in the pod: shown instead of the page",
+   "from": "urn:ujg:filepod:keyprompt-page",
+   "to": "urn:ujg:filepod:keyprompt-missing",
+   "tags": [
+    "error"
+   ]
+  },
+  {
+   "@id": "urn:ujg:filepod:keyprompt-t5",
+   "@type": "Transition",
+   "label": "“OK”",
+   "from": "urn:ujg:filepod:keyprompt-missing",
+   "to": "urn:ujg:filepod:keyprompt-none-exit"
+  },
+  {
+   "@id": "urn:ujg:filepod:keyprompt-t6",
+   "@type": "Transition",
+   "label": "“Cancel”. There is no way to reset a forgotten key",
+   "from": "urn:ujg:filepod:keyprompt-page",
+   "to": "urn:ujg:filepod:keyprompt-none-exit",
+   "tags": [
+    "cancel"
+   ]
+  },
+  {
+   "@id": "urn:ujg:filepod:keyprompt-journey",
+   "@type": "Journey",
+   "label": "Enter the security key",
+   "defaultEntryRef": "urn:ujg:filepod:keyprompt-ask-entry",
+   "entryRefs": [
+    "urn:ujg:filepod:keyprompt-ask-entry"
+   ],
+   "stateRefs": [
+    "urn:ujg:filepod:keyprompt-page",
+    "urn:ujg:filepod:keyprompt-wrong",
+    "urn:ujg:filepod:keyprompt-missing"
+   ],
+   "transitionRefs": [
+    "urn:ujg:filepod:keyprompt-t1",
+    "urn:ujg:filepod:keyprompt-t2",
+    "urn:ujg:filepod:keyprompt-t3",
+    "urn:ujg:filepod:keyprompt-t4",
+    "urn:ujg:filepod:keyprompt-t5",
+    "urn:ujg:filepod:keyprompt-t6"
+   ],
+   "exitRefs": [
+    "urn:ujg:filepod:keyprompt-ok-exit",
+    "urn:ujg:filepod:keyprompt-none-exit"
+   ]
+  },
+  {
+   "@id": "urn:ujg:filepod:files-app-entry",
+   "@type": "JourneyEntry",
+   "label": "“App Files” or the folder button in the app bar",
+   "stateRef": "urn:ujg:filepod:files-loading"
+  },
+  {
+   "@id": "urn:ujg:filepod:files-all-entry",
+   "@type": "JourneyEntry",
+   "label": "“All POD Files”",
+   "stateRef": "urn:ujg:filepod:files-loading-all"
+  },
+  {
+   "@id": "urn:ujg:filepod:files-loading",
+   "@type": "State",
+   "label": "Spinner while filepod/data is read"
+  },
+  {
+   "@id": "urn:ujg:filepod:files-loading-all",
+   "@type": "State",
+   "label": "Spinner while the top of the user's own pod is read"
+  },
+  {
+   "@id": "urn:ujg:filepod:files-offline",
+   "@type": "State",
+   "label": "“Not connected to any Pod”, without a login button of its own; the “Upload Files” panel is still there"
+  },
+  {
+   "@id": "urn:ujg:filepod:files-list",
+   "@type": "State",
+   "label": "“App Files”: starts in filepod/data (“Home Folder”). Folders with item counts, files with date. Only names ending in .ttl are shown and counted, uploads as “name.txt.enc.ttl”"
+  },
+  {
+   "@id": "urn:ujg:filepod:files-list-all",
+   "@type": "State",
+   "label": "“All POD Files”: the same browser with the same functions from the top of the own pod, across all apps. Other file types (PDF, images, …) are not listed"
+  },
+  {
+   "@id": "urn:ujg:filepod:files-empty",
+   "@type": "State",
+   "label": "“This folder is empty”, “0 items”, also when it only holds files that aren't .ttl, such as a PDF. “New Folder” and “Upload File” work here too"
+  },
+  {
+   "@id": "urn:ujg:filepod:files-unread",
+   "@type": "State",
+   "label": "Folder can't be read (no access, no connection): no message. The path changes, the previous folder's entries stay on screen (at the very first read: “This folder is empty”)"
+  },
+  {
+   "@id": "urn:ujg:filepod:files-selected",
+   "@type": "State",
+   "label": "“1 selected” or more (tick boxes, also for all): “Download”, “Print” and “Delete” become active; there is no “Share”"
+  },
+  {
+   "@id": "urn:ujg:filepod:files-sort",
+   "@type": "State",
+   "label": "Sort menu: “Name”, “Date Modified”, “Type”, each in both directions"
+  },
+  {
+   "@id": "urn:ujg:filepod:files-soon",
+   "@type": "State",
+   "label": "Message “Pod JSON preview feature coming soon” or “Local JSON selection feature coming soon”"
+  },
+  {
+   "@id": "urn:ujg:filepod:files-folder-flow",
+   "@type": "CompositeState",
+   "label": "New folder",
+   "subjourneyRefs": [
+    "urn:ujg:filepod:folder-journey"
+   ]
+  },
+  {
+   "@id": "urn:ujg:filepod:files-upload-flow",
+   "@type": "CompositeState",
+   "label": "Upload a file",
+   "subjourneyRefs": [
+    "urn:ujg:filepod:upload-journey"
+   ]
+  },
+  {
+   "@id": "urn:ujg:filepod:files-download-flow",
+   "@type": "CompositeState",
+   "label": "Download",
+   "subjourneyRefs": [
+    "urn:ujg:filepod:download-journey"
+   ]
+  },
+  {
+   "@id": "urn:ujg:filepod:files-print-flow",
+   "@type": "CompositeState",
+   "label": "Print",
+   "subjourneyRefs": [
+    "urn:ujg:filepod:print-journey"
+   ]
+  },
+  {
+   "@id": "urn:ujg:filepod:files-delete-flow",
+   "@type": "CompositeState",
+   "label": "Delete",
+   "subjourneyRefs": [
+    "urn:ujg:filepod:delete-journey"
+   ]
+  },
+  {
+   "@id": "urn:ujg:filepod:files-left-exit",
+   "@type": "JourneyExit",
+   "label": "“Home”"
+  },
+  {
+   "@id": "urn:ujg:filepod:files-login-exit",
+   "@type": "JourneyExit",
+   "label": "To the login page"
+  },
+  {
+   "@id": "urn:ujg:filepod:files-t1",
+   "@type": "Transition",
+   "label": "Folder read",
+   "from": "urn:ujg:filepod:files-loading",
+   "to": "urn:ujg:filepod:files-list",
+   "tags": [
+    "primary"
+   ]
+  },
+  {
+   "@id": "urn:ujg:filepod:files-t2",
+   "@type": "Transition",
+   "label": "Nothing to show",
+   "from": "urn:ujg:filepod:files-loading",
+   "to": "urn:ujg:filepod:files-empty"
+  },
+  {
+   "@id": "urn:ujg:filepod:files-t3",
+   "@type": "Transition",
+   "label": "Not logged in",
+   "from": "urn:ujg:filepod:files-loading",
+   "to": "urn:ujg:filepod:files-offline",
+   "tags": [
+    "error"
+   ]
+  },
+  {
+   "@id": "urn:ujg:filepod:files-t4",
+   "@type": "Transition",
+   "label": "Reading fails",
+   "from": "urn:ujg:filepod:files-loading",
+   "to": "urn:ujg:filepod:files-unread",
+   "tags": [
+    "error"
+   ]
+  },
+  {
+   "@id": "urn:ujg:filepod:files-t5",
+   "@type": "Transition",
+   "label": "Folder read",
+   "from": "urn:ujg:filepod:files-loading-all",
+   "to": "urn:ujg:filepod:files-list-all",
+   "tags": [
+    "primary"
+   ]
+  },
+  {
+   "@id": "urn:ujg:filepod:files-t6",
+   "@type": "Transition",
+   "label": "Reading fails",
+   "from": "urn:ujg:filepod:files-loading-all",
+   "to": "urn:ujg:filepod:files-unread",
+   "tags": [
+    "error"
+   ]
+  },
+  {
+   "@id": "urn:ujg:filepod:files-t7",
+   "@type": "Transition",
+   "label": "Nothing to show",
+   "from": "urn:ujg:filepod:files-loading-all",
+   "to": "urn:ujg:filepod:files-empty"
+  },
+  {
+   "@id": "urn:ujg:filepod:files-t8",
+   "@type": "Transition",
+   "label": "Not logged in",
+   "from": "urn:ujg:filepod:files-loading-all",
+   "to": "urn:ujg:filepod:files-offline",
+   "tags": [
+    "error"
+   ]
+  },
+  {
+   "@id": "urn:ujg:filepod:files-t9",
+   "@type": "Transition",
+   "label": "Profile picture → “Login”, or tap “Not Logged In”",
+   "from": "urn:ujg:filepod:files-offline",
+   "to": "urn:ujg:filepod:files-login-exit",
+   "tags": [
+    "primary"
+   ]
+  },
+  {
+   "@id": "urn:ujg:filepod:files-t10",
+   "@type": "Transition",
+   "label": "Upload button",
+   "from": "urn:ujg:filepod:files-offline",
+   "to": "urn:ujg:filepod:files-upload-flow"
+  },
+  {
+   "@id": "urn:ujg:filepod:files-t11",
+   "@type": "Transition",
+   "label": "“Home”",
+   "from": "urn:ujg:filepod:files-offline",
+   "to": "urn:ujg:filepod:files-left-exit",
+   "tags": [
+    "back"
+   ]
+  },
+  {
+   "@id": "urn:ujg:filepod:files-t12",
+   "@type": "Transition",
+   "label": "Open a folder, “Back”, “Forward”, “Up”, “Home” or “Refresh”",
+   "from": "urn:ujg:filepod:files-list",
+   "to": "urn:ujg:filepod:files-loading"
+  },
+  {
+   "@id": "urn:ujg:filepod:files-t13",
+   "@type": "Transition",
+   "label": "Open a folder, “Back”, “Forward”, “Up”, “Home” or “Refresh”",
+   "from": "urn:ujg:filepod:files-list-all",
+   "to": "urn:ujg:filepod:files-loading-all"
+  },
+  {
+   "@id": "urn:ujg:filepod:files-t14",
+   "@type": "Transition",
+   "label": "“Back”, “Up”, “Home” or “Refresh”",
+   "from": "urn:ujg:filepod:files-empty",
+   "to": "urn:ujg:filepod:files-loading",
+   "tags": [
+    "back"
+   ]
+  },
+  {
+   "@id": "urn:ujg:filepod:files-t15",
+   "@type": "Transition",
+   "label": "“Back”, “Up”, “Home” or “Refresh”",
+   "from": "urn:ujg:filepod:files-unread",
+   "to": "urn:ujg:filepod:files-loading",
+   "tags": [
+    "back"
+   ]
+  },
+  {
+   "@id": "urn:ujg:filepod:files-t16",
+   "@type": "Transition",
+   "label": "Tap a file: nothing visible happens, FilePod has no preview and can't open files",
+   "from": "urn:ujg:filepod:files-list",
+   "to": "urn:ujg:filepod:files-list",
+   "tags": [
+    "error"
+   ]
+  },
+  {
+   "@id": "urn:ujg:filepod:files-t17",
+   "@type": "Transition",
+   "label": "Sort button",
+   "from": "urn:ujg:filepod:files-list",
+   "to": "urn:ujg:filepod:files-sort"
+  },
+  {
+   "@id": "urn:ujg:filepod:files-t18",
+   "@type": "Transition",
+   "label": "Pick an order",
+   "from": "urn:ujg:filepod:files-sort",
+   "to": "urn:ujg:filepod:files-list"
+  },
+  {
+   "@id": "urn:ujg:filepod:files-t19",
+   "@type": "Transition",
+   "label": "Tick files or folders",
+   "from": "urn:ujg:filepod:files-list",
+   "to": "urn:ujg:filepod:files-selected",
+   "tags": [
+    "primary"
+   ]
+  },
+  {
+   "@id": "urn:ujg:filepod:files-t20",
+   "@type": "Transition",
+   "label": "Tick files or folders",
+   "from": "urn:ujg:filepod:files-list-all",
+   "to": "urn:ujg:filepod:files-selected"
+  },
+  {
+   "@id": "urn:ujg:filepod:files-t21",
+   "@type": "Transition",
+   "label": "Untick, or open another folder",
+   "from": "urn:ujg:filepod:files-selected",
+   "to": "urn:ujg:filepod:files-list",
+   "tags": [
+    "back"
+   ]
+  },
+  {
+   "@id": "urn:ujg:filepod:files-t22",
+   "@type": "Transition",
+   "label": "“Move to”, “Copy to” and “Rename” stay off: “Under development”",
+   "from": "urn:ujg:filepod:files-selected",
+   "to": "urn:ujg:filepod:files-selected",
+   "tags": [
+    "error"
+   ]
+  },
+  {
+   "@id": "urn:ujg:filepod:files-t23",
+   "@type": "Transition",
+   "label": "“New Folder”",
+   "from": "urn:ujg:filepod:files-list",
+   "to": "urn:ujg:filepod:files-folder-flow"
+  },
+  {
+   "@id": "urn:ujg:filepod:files-t24",
+   "@type": "Transition",
+   "label": "“New Folder”",
+   "from": "urn:ujg:filepod:files-list-all",
+   "to": "urn:ujg:filepod:files-folder-flow"
+  },
+  {
+   "@id": "urn:ujg:filepod:files-t25",
+   "@type": "Transition",
+   "label": "Folder created: list is read again",
+   "from": "urn:ujg:filepod:files-folder-flow",
+   "to": "urn:ujg:filepod:files-loading"
+  },
+  {
+   "@id": "urn:ujg:filepod:files-t26",
+   "@type": "Transition",
+   "label": "No folder created",
+   "from": "urn:ujg:filepod:files-folder-flow",
+   "to": "urn:ujg:filepod:files-list",
+   "tags": [
+    "cancel"
+   ]
+  },
+  {
+   "@id": "urn:ujg:filepod:files-t27",
+   "@type": "Transition",
+   "label": "“Upload File” in the toolbar, or the upload button in the “Upload Files” panel",
+   "from": "urn:ujg:filepod:files-list",
+   "to": "urn:ujg:filepod:files-upload-flow",
+   "tags": [
+    "primary"
+   ]
+  },
+  {
+   "@id": "urn:ujg:filepod:files-t28",
+   "@type": "Transition",
+   "label": "“Upload File” (into the open folder, anywhere in the pod)",
+   "from": "urn:ujg:filepod:files-list-all",
+   "to": "urn:ujg:filepod:files-upload-flow"
+  },
+  {
+   "@id": "urn:ujg:filepod:files-t29",
+   "@type": "Transition",
+   "label": "Uploaded: list is read again",
+   "from": "urn:ujg:filepod:files-upload-flow",
+   "to": "urn:ujg:filepod:files-loading"
+  },
+  {
+   "@id": "urn:ujg:filepod:files-t30",
+   "@type": "Transition",
+   "label": "Nothing uploaded",
+   "from": "urn:ujg:filepod:files-upload-flow",
+   "to": "urn:ujg:filepod:files-list",
+   "tags": [
+    "cancel"
+   ]
+  },
+  {
+   "@id": "urn:ujg:filepod:files-t31",
+   "@type": "Transition",
+   "label": "Nothing uploaded, not logged in",
+   "from": "urn:ujg:filepod:files-upload-flow",
+   "to": "urn:ujg:filepod:files-offline",
+   "tags": [
+    "cancel"
+   ]
+  },
+  {
+   "@id": "urn:ujg:filepod:files-t32",
+   "@type": "Transition",
+   "label": "“Visualise JSON from Pod” or “Visualise Local JSON” in the “Upload Files” panel",
+   "from": "urn:ujg:filepod:files-list",
+   "to": "urn:ujg:filepod:files-soon",
+   "tags": [
+    "error"
+   ]
+  },
+  {
+   "@id": "urn:ujg:filepod:files-t33",
+   "@type": "Transition",
+   "label": "Message disappears after 2 seconds",
+   "from": "urn:ujg:filepod:files-soon",
+   "to": "urn:ujg:filepod:files-list"
+  },
+  {
+   "@id": "urn:ujg:filepod:files-t34",
+   "@type": "Transition",
+   "label": "“Download”",
+   "from": "urn:ujg:filepod:files-selected",
+   "to": "urn:ujg:filepod:files-download-flow"
+  },
+  {
+   "@id": "urn:ujg:filepod:files-t35",
+   "@type": "Transition",
+   "label": "Saved or stopped",
+   "from": "urn:ujg:filepod:files-download-flow",
+   "to": "urn:ujg:filepod:files-selected",
+   "tags": [
+    "back"
+   ]
+  },
+  {
+   "@id": "urn:ujg:filepod:files-t36",
+   "@type": "Transition",
+   "label": "“Print”",
+   "from": "urn:ujg:filepod:files-selected",
+   "to": "urn:ujg:filepod:files-print-flow"
+  },
+  {
+   "@id": "urn:ujg:filepod:files-t37",
+   "@type": "Transition",
+   "label": "Printed or stopped",
+   "from": "urn:ujg:filepod:files-print-flow",
+   "to": "urn:ujg:filepod:files-selected",
+   "tags": [
+    "back"
+   ]
+  },
+  {
+   "@id": "urn:ujg:filepod:files-t38",
+   "@type": "Transition",
+   "label": "“Delete”",
+   "from": "urn:ujg:filepod:files-selected",
+   "to": "urn:ujg:filepod:files-delete-flow",
+   "tags": [
+    "delete"
+   ]
+  },
+  {
+   "@id": "urn:ujg:filepod:files-t39",
+   "@type": "Transition",
+   "label": "Deleted or failed: list is read again",
+   "from": "urn:ujg:filepod:files-delete-flow",
+   "to": "urn:ujg:filepod:files-loading"
+  },
+  {
+   "@id": "urn:ujg:filepod:files-t40",
+   "@type": "Transition",
+   "label": "Not deleted",
+   "from": "urn:ujg:filepod:files-delete-flow",
+   "to": "urn:ujg:filepod:files-selected",
+   "tags": [
+    "cancel"
+   ]
+  },
+  {
+   "@id": "urn:ujg:filepod:files-t41",
+   "@type": "Transition",
+   "label": "“All POD Files”",
+   "from": "urn:ujg:filepod:files-list",
+   "to": "urn:ujg:filepod:files-loading-all"
+  },
+  {
+   "@id": "urn:ujg:filepod:files-t42",
+   "@type": "Transition",
+   "label": "“App Files”",
+   "from": "urn:ujg:filepod:files-list-all",
+   "to": "urn:ujg:filepod:files-loading"
+  },
+  {
+   "@id": "urn:ujg:filepod:files-t43",
+   "@type": "Transition",
+   "label": "“Home” in the menu",
+   "from": "urn:ujg:filepod:files-list",
+   "to": "urn:ujg:filepod:files-left-exit",
+   "tags": [
+    "back"
+   ]
+  },
+  {
+   "@id": "urn:ujg:filepod:files-journey",
+   "@type": "Journey",
+   "label": "Files: “App Files” and “All POD Files”",
+   "defaultEntryRef": "urn:ujg:filepod:files-app-entry",
+   "entryRefs": [
+    "urn:ujg:filepod:files-app-entry",
+    "urn:ujg:filepod:files-all-entry"
+   ],
+   "stateRefs": [
+    "urn:ujg:filepod:files-loading",
+    "urn:ujg:filepod:files-loading-all",
+    "urn:ujg:filepod:files-offline",
+    "urn:ujg:filepod:files-list",
+    "urn:ujg:filepod:files-list-all",
+    "urn:ujg:filepod:files-empty",
+    "urn:ujg:filepod:files-unread",
+    "urn:ujg:filepod:files-selected",
+    "urn:ujg:filepod:files-sort",
+    "urn:ujg:filepod:files-soon",
+    "urn:ujg:filepod:files-folder-flow",
+    "urn:ujg:filepod:files-upload-flow",
+    "urn:ujg:filepod:files-download-flow",
+    "urn:ujg:filepod:files-print-flow",
+    "urn:ujg:filepod:files-delete-flow"
+   ],
+   "transitionRefs": [
+    "urn:ujg:filepod:files-t1",
+    "urn:ujg:filepod:files-t2",
+    "urn:ujg:filepod:files-t3",
+    "urn:ujg:filepod:files-t4",
+    "urn:ujg:filepod:files-t5",
+    "urn:ujg:filepod:files-t6",
+    "urn:ujg:filepod:files-t7",
+    "urn:ujg:filepod:files-t8",
+    "urn:ujg:filepod:files-t9",
+    "urn:ujg:filepod:files-t10",
+    "urn:ujg:filepod:files-t11",
+    "urn:ujg:filepod:files-t12",
+    "urn:ujg:filepod:files-t13",
+    "urn:ujg:filepod:files-t14",
+    "urn:ujg:filepod:files-t15",
+    "urn:ujg:filepod:files-t16",
+    "urn:ujg:filepod:files-t17",
+    "urn:ujg:filepod:files-t18",
+    "urn:ujg:filepod:files-t19",
+    "urn:ujg:filepod:files-t20",
+    "urn:ujg:filepod:files-t21",
+    "urn:ujg:filepod:files-t22",
+    "urn:ujg:filepod:files-t23",
+    "urn:ujg:filepod:files-t24",
+    "urn:ujg:filepod:files-t25",
+    "urn:ujg:filepod:files-t26",
+    "urn:ujg:filepod:files-t27",
+    "urn:ujg:filepod:files-t28",
+    "urn:ujg:filepod:files-t29",
+    "urn:ujg:filepod:files-t30",
+    "urn:ujg:filepod:files-t31",
+    "urn:ujg:filepod:files-t32",
+    "urn:ujg:filepod:files-t33",
+    "urn:ujg:filepod:files-t34",
+    "urn:ujg:filepod:files-t35",
+    "urn:ujg:filepod:files-t36",
+    "urn:ujg:filepod:files-t37",
+    "urn:ujg:filepod:files-t38",
+    "urn:ujg:filepod:files-t39",
+    "urn:ujg:filepod:files-t40",
+    "urn:ujg:filepod:files-t41",
+    "urn:ujg:filepod:files-t42",
+    "urn:ujg:filepod:files-t43"
+   ],
+   "exitRefs": [
+    "urn:ujg:filepod:files-left-exit",
+    "urn:ujg:filepod:files-login-exit"
+   ]
+  },
+  {
+   "@id": "urn:ujg:filepod:folder-new-entry",
+   "@type": "JourneyEntry",
+   "label": "“New Folder”",
+   "stateRef": "urn:ujg:filepod:folder-dialog"
+  },
+  {
+   "@id": "urn:ujg:filepod:folder-dialog",
+   "@type": "State",
+   "label": "Dialog “New Folder”: “Folder name”, “Cancel”, “Create”"
+  },
+  {
+   "@id": "urn:ujg:filepod:folder-invalid",
+   "@type": "State",
+   "label": "Error at the field: empty, starts with a dot, or contains spaces or special characters"
+  },
+  {
+   "@id": "urn:ujg:filepod:folder-creating",
+   "@type": "State",
+   "label": "Folder is created together with its own .acl (WAC) that lets only the owner in"
+  },
+  {
+   "@id": "urn:ujg:filepod:folder-failed",
+   "@type": "State",
+   "label": "“A folder named \"…\" already exists.” or “Failed to create folder: …”"
+  },
+  {
+   "@id": "urn:ujg:filepod:folder-done-exit",
+   "@type": "JourneyExit",
+   "label": "“Folder \"…\" created successfully.”"
+  },
+  {
+   "@id": "urn:ujg:filepod:folder-none-exit",
+   "@type": "JourneyExit",
+   "label": "No folder created"
+  },
+  {
+   "@id": "urn:ujg:filepod:folder-t1",
+   "@type": "Transition",
+   "label": "“Create”",
+   "from": "urn:ujg:filepod:folder-dialog",
+   "to": "urn:ujg:filepod:folder-creating",
+   "tags": [
+    "primary",
+    "pod-write"
+   ]
+  },
+  {
+   "@id": "urn:ujg:filepod:folder-t2",
+   "@type": "Transition",
+   "label": "“Create” with a name that isn't allowed",
+   "from": "urn:ujg:filepod:folder-dialog",
+   "to": "urn:ujg:filepod:folder-invalid",
+   "tags": [
+    "error"
+   ]
+  },
+  {
+   "@id": "urn:ujg:filepod:folder-t3",
+   "@type": "Transition",
+   "label": "Change the name",
+   "from": "urn:ujg:filepod:folder-invalid",
+   "to": "urn:ujg:filepod:folder-dialog"
+  },
+  {
+   "@id": "urn:ujg:filepod:folder-t4",
+   "@type": "Transition",
+   "label": "“Cancel”",
+   "from": "urn:ujg:filepod:folder-dialog",
+   "to": "urn:ujg:filepod:folder-none-exit",
+   "tags": [
+    "cancel"
+   ]
+  },
+  {
+   "@id": "urn:ujg:filepod:folder-t5",
+   "@type": "Transition",
+   "label": "Name already in this folder",
+   "from": "urn:ujg:filepod:folder-dialog",
+   "to": "urn:ujg:filepod:folder-failed",
+   "tags": [
+    "error"
+   ]
+  },
+  {
+   "@id": "urn:ujg:filepod:folder-t6",
+   "@type": "Transition",
+   "label": "Server refuses the folder or its .acl, or the open folder is outside filepod/data: FilePod looks for it under filepod/data",
+   "from": "urn:ujg:filepod:folder-creating",
+   "to": "urn:ujg:filepod:folder-failed",
+   "tags": [
+    "error"
+   ]
+  },
+  {
+   "@id": "urn:ujg:filepod:folder-t7",
+   "@type": "Transition",
+   "label": "Message disappears",
+   "from": "urn:ujg:filepod:folder-failed",
+   "to": "urn:ujg:filepod:folder-none-exit"
+  },
+  {
+   "@id": "urn:ujg:filepod:folder-t8",
+   "@type": "Transition",
+   "label": "Created in the open folder",
+   "from": "urn:ujg:filepod:folder-creating",
+   "to": "urn:ujg:filepod:folder-done-exit",
+   "tags": [
+    "primary",
+    "outcome"
+   ]
+  },
+  {
+   "@id": "urn:ujg:filepod:folder-t9",
+   "@type": "Transition",
+   "label": "At the top of “All POD Files”: reported as created, but it lands in filepod/data and doesn't show up in the open folder",
+   "from": "urn:ujg:filepod:folder-creating",
+   "to": "urn:ujg:filepod:folder-done-exit",
+   "tags": [
+    "error"
+   ]
+  },
+  {
+   "@id": "urn:ujg:filepod:folder-journey",
+   "@type": "Journey",
+   "label": "New folder",
+   "defaultEntryRef": "urn:ujg:filepod:folder-new-entry",
+   "entryRefs": [
+    "urn:ujg:filepod:folder-new-entry"
+   ],
+   "stateRefs": [
+    "urn:ujg:filepod:folder-dialog",
+    "urn:ujg:filepod:folder-invalid",
+    "urn:ujg:filepod:folder-creating",
+    "urn:ujg:filepod:folder-failed"
+   ],
+   "transitionRefs": [
+    "urn:ujg:filepod:folder-t1",
+    "urn:ujg:filepod:folder-t2",
+    "urn:ujg:filepod:folder-t3",
+    "urn:ujg:filepod:folder-t4",
+    "urn:ujg:filepod:folder-t5",
+    "urn:ujg:filepod:folder-t6",
+    "urn:ujg:filepod:folder-t7",
+    "urn:ujg:filepod:folder-t8",
+    "urn:ujg:filepod:folder-t9"
+   ],
+   "exitRefs": [
+    "urn:ujg:filepod:folder-done-exit",
+    "urn:ujg:filepod:folder-none-exit"
+   ]
+  },
+  {
+   "@id": "urn:ujg:filepod:upload-pick-entry",
+   "@type": "JourneyEntry",
+   "label": "“Upload File”",
+   "stateRef": "urn:ujg:filepod:upload-picker"
+  },
+  {
+   "@id": "urn:ujg:filepod:upload-picker",
+   "@type": "State",
+   "label": "File picker of the device, one file, .md and .txt only. In the web version choosing a file has no effect (tested 1.2.1+8)"
+  },
+  {
+   "@id": "urn:ujg:filepod:upload-uploading",
+   "@type": "State",
+   "label": "Dialog “Uploading”"
+  },
+  {
+   "@id": "urn:ujg:filepod:upload-prompt",
+   "@type": "CompositeState",
+   "label": "Enter the security key",
+   "subjourneyRefs": [
+    "urn:ujg:filepod:keyprompt-journey"
+   ]
+  },
+  {
+   "@id": "urn:ujg:filepod:upload-writing",
+   "@type": "State",
+   "label": "File is encrypted on the device, stored as “name.enc.ttl” (characters outside A–Z a–z 0–9 . _ - become “_”), then gets its own .acl (WAC): only the owner has access"
+  },
+  {
+   "@id": "urn:ujg:filepod:upload-failed",
+   "@type": "State",
+   "label": "“Upload error: …”"
+  },
+  {
+   "@id": "urn:ujg:filepod:upload-done-exit",
+   "@type": "JourneyExit",
+   "label": "“File \"…\" uploaded successfully”"
+  },
+  {
+   "@id": "urn:ujg:filepod:upload-none-exit",
+   "@type": "JourneyExit",
+   "label": "Nothing uploaded"
+  },
+  {
+   "@id": "urn:ujg:filepod:upload-t1",
+   "@type": "Transition",
+   "label": "Choose a file",
+   "from": "urn:ujg:filepod:upload-picker",
+   "to": "urn:ujg:filepod:upload-uploading",
+   "tags": [
+    "primary"
+   ]
+  },
+  {
+   "@id": "urn:ujg:filepod:upload-t2",
+   "@type": "Transition",
+   "label": "Close the picker",
+   "from": "urn:ujg:filepod:upload-picker",
+   "to": "urn:ujg:filepod:upload-none-exit",
+   "tags": [
+    "cancel"
+   ]
+  },
+  {
+   "@id": "urn:ujg:filepod:upload-t3",
+   "@type": "Transition",
+   "label": "Web version: file chosen, but nothing is uploaded and no message appears, because a browser gives no file path",
+   "from": "urn:ujg:filepod:upload-picker",
+   "to": "urn:ujg:filepod:upload-none-exit",
+   "tags": [
+    "error"
+   ]
+  },
+  {
+   "@id": "urn:ujg:filepod:upload-t4",
+   "@type": "Transition",
+   "label": "Other file type chosen: “Unsupported file type. Allowed formats: md, txt”",
+   "from": "urn:ujg:filepod:upload-picker",
+   "to": "urn:ujg:filepod:upload-none-exit",
+   "tags": [
+    "error"
+   ]
+  },
+  {
+   "@id": "urn:ujg:filepod:upload-t5",
+   "@type": "Transition",
+   "label": "Security key is cached",
+   "from": "urn:ujg:filepod:upload-uploading",
+   "to": "urn:ujg:filepod:upload-writing",
+   "tags": [
+    "primary",
+    "pod-write"
+   ]
+  },
+  {
+   "@id": "urn:ujg:filepod:upload-t6",
+   "@type": "Transition",
+   "label": "Security key isn't cached",
+   "from": "urn:ujg:filepod:upload-uploading",
+   "to": "urn:ujg:filepod:upload-prompt"
+  },
+  {
+   "@id": "urn:ujg:filepod:upload-t7",
+   "@type": "Transition",
+   "label": "Key accepted",
+   "from": "urn:ujg:filepod:upload-prompt",
+   "to": "urn:ujg:filepod:upload-writing",
+   "tags": [
+    "pod-write"
+   ]
+  },
+  {
+   "@id": "urn:ujg:filepod:upload-t8",
+   "@type": "Transition",
+   "label": "Cancelled: the upload is tried anyway and fails without the key",
+   "from": "urn:ujg:filepod:upload-prompt",
+   "to": "urn:ujg:filepod:upload-failed",
+   "tags": [
+    "error"
+   ]
+  },
+  {
+   "@id": "urn:ujg:filepod:upload-t9",
+   "@type": "Transition",
+   "label": "Not logged in: the page shows “Not logged in”, “Submit” does nothing visible; after “Cancel” the upload fails",
+   "from": "urn:ujg:filepod:upload-prompt",
+   "to": "urn:ujg:filepod:upload-failed",
+   "tags": [
+    "error"
+   ]
+  },
+  {
+   "@id": "urn:ujg:filepod:upload-t10",
+   "@type": "Transition",
+   "label": "Stored",
+   "from": "urn:ujg:filepod:upload-writing",
+   "to": "urn:ujg:filepod:upload-done-exit",
+   "tags": [
+    "primary",
+    "outcome"
+   ]
+  },
+  {
+   "@id": "urn:ujg:filepod:upload-t11",
+   "@type": "Transition",
+   "label": "A file of this name already exists: it is never overwritten",
+   "from": "urn:ujg:filepod:upload-writing",
+   "to": "urn:ujg:filepod:upload-failed",
+   "tags": [
+    "error"
+   ]
+  },
+  {
+   "@id": "urn:ujg:filepod:upload-t12",
+   "@type": "Transition",
+   "label": "No write access, no connection, or the .acl can't be written (server without WAC); in the last case the file is already stored",
+   "from": "urn:ujg:filepod:upload-writing",
+   "to": "urn:ujg:filepod:upload-failed",
+   "tags": [
+    "error"
+   ]
+  },
+  {
+   "@id": "urn:ujg:filepod:upload-t13",
+   "@type": "Transition",
+   "label": "Message disappears",
+   "from": "urn:ujg:filepod:upload-failed",
+   "to": "urn:ujg:filepod:upload-none-exit"
+  },
+  {
+   "@id": "urn:ujg:filepod:upload-journey",
+   "@type": "Journey",
+   "label": "Upload a file",
+   "defaultEntryRef": "urn:ujg:filepod:upload-pick-entry",
+   "entryRefs": [
+    "urn:ujg:filepod:upload-pick-entry"
+   ],
+   "stateRefs": [
+    "urn:ujg:filepod:upload-picker",
+    "urn:ujg:filepod:upload-uploading",
+    "urn:ujg:filepod:upload-prompt",
+    "urn:ujg:filepod:upload-writing",
+    "urn:ujg:filepod:upload-failed"
+   ],
+   "transitionRefs": [
+    "urn:ujg:filepod:upload-t1",
+    "urn:ujg:filepod:upload-t2",
+    "urn:ujg:filepod:upload-t3",
+    "urn:ujg:filepod:upload-t4",
+    "urn:ujg:filepod:upload-t5",
+    "urn:ujg:filepod:upload-t6",
+    "urn:ujg:filepod:upload-t7",
+    "urn:ujg:filepod:upload-t8",
+    "urn:ujg:filepod:upload-t9",
+    "urn:ujg:filepod:upload-t10",
+    "urn:ujg:filepod:upload-t11",
+    "urn:ujg:filepod:upload-t12",
+    "urn:ujg:filepod:upload-t13"
+   ],
+   "exitRefs": [
+    "urn:ujg:filepod:upload-done-exit",
+    "urn:ujg:filepod:upload-none-exit"
+   ]
+  },
+  {
+   "@id": "urn:ujg:filepod:download-start-entry",
+   "@type": "JourneyEntry",
+   "label": "“Download”",
+   "stateRef": "urn:ujg:filepod:download-checking"
+  },
+  {
+   "@id": "urn:ujg:filepod:download-checking",
+   "@type": "State",
+   "label": "Is everything selected inside FilePod's own folder?"
+  },
+  {
+   "@id": "urn:ujg:filepod:download-foreign",
+   "@type": "State",
+   "label": "“Cross-App Download Warning”: the file belongs to another app, which may have encrypted it with a key FilePod doesn't have"
+  },
+  {
+   "@id": "urn:ujg:filepod:download-prompt",
+   "@type": "CompositeState",
+   "label": "Enter the security key",
+   "subjourneyRefs": [
+    "urn:ujg:filepod:keyprompt-journey"
+   ]
+  },
+  {
+   "@id": "urn:ujg:filepod:download-reading",
+   "@type": "State",
+   "label": "Dialog “Downloading”: files are read and decrypted; several files or a folder are packed into a .zip"
+  },
+  {
+   "@id": "urn:ujg:filepod:download-saving",
+   "@type": "State",
+   "label": "Save dialog “Save file as:” (name without “.enc.ttl”) or “Save zip as:”; on the web the browser saves the file itself"
+  },
+  {
+   "@id": "urn:ujg:filepod:download-failed",
+   "@type": "State",
+   "label": "“Download error: …”, “Download failed: …” or “No downloadable content was found.”"
+  },
+  {
+   "@id": "urn:ujg:filepod:download-done-exit",
+   "@type": "JourneyExit",
+   "label": "Saved on the device"
+  },
+  {
+   "@id": "urn:ujg:filepod:download-none-exit",
+   "@type": "JourneyExit",
+   "label": "Nothing saved"
+  },
+  {
+   "@id": "urn:ujg:filepod:download-t1",
+   "@type": "Transition",
+   "label": "Yes, and the security key is cached",
+   "from": "urn:ujg:filepod:download-checking",
+   "to": "urn:ujg:filepod:download-reading",
+   "tags": [
+    "primary"
+   ]
+  },
+  {
+   "@id": "urn:ujg:filepod:download-t2",
+   "@type": "Transition",
+   "label": "Yes, but the security key isn't cached",
+   "from": "urn:ujg:filepod:download-checking",
+   "to": "urn:ujg:filepod:download-prompt"
+  },
+  {
+   "@id": "urn:ujg:filepod:download-t3",
+   "@type": "Transition",
+   "label": "No, it belongs to another app",
+   "from": "urn:ujg:filepod:download-checking",
+   "to": "urn:ujg:filepod:download-foreign"
+  },
+  {
+   "@id": "urn:ujg:filepod:download-t4",
+   "@type": "Transition",
+   "label": "“Download Anyway” (asks for the security key first if it isn't cached)",
+   "from": "urn:ujg:filepod:download-foreign",
+   "to": "urn:ujg:filepod:download-reading"
+  },
+  {
+   "@id": "urn:ujg:filepod:download-t5",
+   "@type": "Transition",
+   "label": "“Cancel”",
+   "from": "urn:ujg:filepod:download-foreign",
+   "to": "urn:ujg:filepod:download-none-exit",
+   "tags": [
+    "cancel"
+   ]
+  },
+  {
+   "@id": "urn:ujg:filepod:download-t6",
+   "@type": "Transition",
+   "label": "Key accepted, or cancelled: reading is tried either way",
+   "from": "urn:ujg:filepod:download-prompt",
+   "to": "urn:ujg:filepod:download-reading"
+  },
+  {
+   "@id": "urn:ujg:filepod:download-t7",
+   "@type": "Transition",
+   "label": "Read",
+   "from": "urn:ujg:filepod:download-reading",
+   "to": "urn:ujg:filepod:download-saving",
+   "tags": [
+    "primary"
+   ]
+  },
+  {
+   "@id": "urn:ujg:filepod:download-t8",
+   "@type": "Transition",
+   "label": "Not allowed, not found, or no key for an encrypted file",
+   "from": "urn:ujg:filepod:download-reading",
+   "to": "urn:ujg:filepod:download-failed",
+   "tags": [
+    "error"
+   ]
+  },
+  {
+   "@id": "urn:ujg:filepod:download-t9",
+   "@type": "Transition",
+   "label": "Save: “File downloaded successfully to …”, for a zip “Downloaded … file(s) to …”",
+   "from": "urn:ujg:filepod:download-saving",
+   "to": "urn:ujg:filepod:download-done-exit",
+   "tags": [
+    "primary",
+    "outcome"
+   ]
+  },
+  {
+   "@id": "urn:ujg:filepod:download-t10",
+   "@type": "Transition",
+   "label": "Web: saved by the browser, FilePod shows no message",
+   "from": "urn:ujg:filepod:download-saving",
+   "to": "urn:ujg:filepod:download-done-exit",
+   "tags": [
+    "outcome"
+   ]
+  },
+  {
+   "@id": "urn:ujg:filepod:download-t11",
+   "@type": "Transition",
+   "label": "Zip with gaps: “(… could not be read)”",
+   "from": "urn:ujg:filepod:download-saving",
+   "to": "urn:ujg:filepod:download-done-exit",
+   "tags": [
+    "error"
+   ]
+  },
+  {
+   "@id": "urn:ujg:filepod:download-t12",
+   "@type": "Transition",
+   "label": "Zip only: a text that also happens to be valid Base64, such as “test”, is decoded and saved garbled",
+   "from": "urn:ujg:filepod:download-saving",
+   "to": "urn:ujg:filepod:download-done-exit",
+   "tags": [
+    "error"
+   ]
+  },
+  {
+   "@id": "urn:ujg:filepod:download-t13",
+   "@type": "Transition",
+   "label": "Close the save dialog",
+   "from": "urn:ujg:filepod:download-saving",
+   "to": "urn:ujg:filepod:download-none-exit",
+   "tags": [
+    "cancel"
+   ]
+  },
+  {
+   "@id": "urn:ujg:filepod:download-t14",
+   "@type": "Transition",
+   "label": "Message disappears",
+   "from": "urn:ujg:filepod:download-failed",
+   "to": "urn:ujg:filepod:download-none-exit"
+  },
+  {
+   "@id": "urn:ujg:filepod:download-journey",
+   "@type": "Journey",
+   "label": "Download",
+   "defaultEntryRef": "urn:ujg:filepod:download-start-entry",
+   "entryRefs": [
+    "urn:ujg:filepod:download-start-entry"
+   ],
+   "stateRefs": [
+    "urn:ujg:filepod:download-checking",
+    "urn:ujg:filepod:download-foreign",
+    "urn:ujg:filepod:download-prompt",
+    "urn:ujg:filepod:download-reading",
+    "urn:ujg:filepod:download-saving",
+    "urn:ujg:filepod:download-failed"
+   ],
+   "transitionRefs": [
+    "urn:ujg:filepod:download-t1",
+    "urn:ujg:filepod:download-t2",
+    "urn:ujg:filepod:download-t3",
+    "urn:ujg:filepod:download-t4",
+    "urn:ujg:filepod:download-t5",
+    "urn:ujg:filepod:download-t6",
+    "urn:ujg:filepod:download-t7",
+    "urn:ujg:filepod:download-t8",
+    "urn:ujg:filepod:download-t9",
+    "urn:ujg:filepod:download-t10",
+    "urn:ujg:filepod:download-t11",
+    "urn:ujg:filepod:download-t12",
+    "urn:ujg:filepod:download-t13",
+    "urn:ujg:filepod:download-t14"
+   ],
+   "exitRefs": [
+    "urn:ujg:filepod:download-done-exit",
+    "urn:ujg:filepod:download-none-exit"
+   ]
+  },
+  {
+   "@id": "urn:ujg:filepod:print-start-entry",
+   "@type": "JourneyEntry",
+   "label": "“Print”",
+   "stateRef": "urn:ujg:filepod:print-checking"
+  },
+  {
+   "@id": "urn:ujg:filepod:print-checking",
+   "@type": "State",
+   "label": "One file of a printable type (md, txt, json, yaml, yml, log, jpg, png, gif, pdf)?"
+  },
+  {
+   "@id": "urn:ujg:filepod:print-foreign",
+   "@type": "State",
+   "label": "“Cross-App Print Warning”: the file belongs to another app"
+  },
+  {
+   "@id": "urn:ujg:filepod:print-prompt",
+   "@type": "CompositeState",
+   "label": "Enter the security key",
+   "subjourneyRefs": [
+    "urn:ujg:filepod:keyprompt-journey"
+   ]
+  },
+  {
+   "@id": "urn:ujg:filepod:print-preparing",
+   "@type": "State",
+   "label": "“Preparing to Print”: file is read, decrypted and turned into a PDF"
+  },
+  {
+   "@id": "urn:ujg:filepod:print-dialog",
+   "@type": "State",
+   "label": "Print preview of the system, the only place where a file's text can be seen from FilePod"
+  },
+  {
+   "@id": "urn:ujg:filepod:print-closed-exit",
+   "@type": "JourneyExit",
+   "label": "Back to the selection"
+  },
+  {
+   "@id": "urn:ujg:filepod:print-t1",
+   "@type": "Transition",
+   "label": "Yes, and the security key is cached",
+   "from": "urn:ujg:filepod:print-checking",
+   "to": "urn:ujg:filepod:print-preparing",
+   "tags": [
+    "primary"
+   ]
+  },
+  {
+   "@id": "urn:ujg:filepod:print-t2",
+   "@type": "Transition",
+   "label": "Yes, but the security key isn't cached",
+   "from": "urn:ujg:filepod:print-checking",
+   "to": "urn:ujg:filepod:print-prompt"
+  },
+  {
+   "@id": "urn:ujg:filepod:print-t3",
+   "@type": "Transition",
+   "label": "Key accepted, or cancelled: reading is tried either way",
+   "from": "urn:ujg:filepod:print-prompt",
+   "to": "urn:ujg:filepod:print-preparing"
+  },
+  {
+   "@id": "urn:ujg:filepod:print-t4",
+   "@type": "Transition",
+   "label": "File of another app",
+   "from": "urn:ujg:filepod:print-checking",
+   "to": "urn:ujg:filepod:print-foreign"
+  },
+  {
+   "@id": "urn:ujg:filepod:print-t5",
+   "@type": "Transition",
+   "label": "“Print Anyway” (asks for the security key first if it isn't cached)",
+   "from": "urn:ujg:filepod:print-foreign",
+   "to": "urn:ujg:filepod:print-preparing"
+  },
+  {
+   "@id": "urn:ujg:filepod:print-t6",
+   "@type": "Transition",
+   "label": "“Cancel”",
+   "from": "urn:ujg:filepod:print-foreign",
+   "to": "urn:ujg:filepod:print-closed-exit",
+   "tags": [
+    "cancel"
+   ]
+  },
+  {
+   "@id": "urn:ujg:filepod:print-t7",
+   "@type": "Transition",
+   "label": "“Only one file can be printed at a time.”, “Please select a file to print.” or “Cannot print files with … format.”",
+   "from": "urn:ujg:filepod:print-checking",
+   "to": "urn:ujg:filepod:print-closed-exit",
+   "tags": [
+    "error"
+   ]
+  },
+  {
+   "@id": "urn:ujg:filepod:print-t8",
+   "@type": "Transition",
+   "label": "PDF ready",
+   "from": "urn:ujg:filepod:print-preparing",
+   "to": "urn:ujg:filepod:print-dialog",
+   "tags": [
+    "primary"
+   ]
+  },
+  {
+   "@id": "urn:ujg:filepod:print-t9",
+   "@type": "Transition",
+   "label": "“Print error: …”",
+   "from": "urn:ujg:filepod:print-preparing",
+   "to": "urn:ujg:filepod:print-closed-exit",
+   "tags": [
+    "error"
+   ]
+  },
+  {
+   "@id": "urn:ujg:filepod:print-t10",
+   "@type": "Transition",
+   "label": "Print or close",
+   "from": "urn:ujg:filepod:print-dialog",
+   "to": "urn:ujg:filepod:print-closed-exit",
+   "tags": [
+    "outcome"
+   ]
+  },
+  {
+   "@id": "urn:ujg:filepod:print-journey",
+   "@type": "Journey",
+   "label": "Print",
+   "defaultEntryRef": "urn:ujg:filepod:print-start-entry",
+   "entryRefs": [
+    "urn:ujg:filepod:print-start-entry"
+   ],
+   "stateRefs": [
+    "urn:ujg:filepod:print-checking",
+    "urn:ujg:filepod:print-foreign",
+    "urn:ujg:filepod:print-prompt",
+    "urn:ujg:filepod:print-preparing",
+    "urn:ujg:filepod:print-dialog"
+   ],
+   "transitionRefs": [
+    "urn:ujg:filepod:print-t1",
+    "urn:ujg:filepod:print-t2",
+    "urn:ujg:filepod:print-t3",
+    "urn:ujg:filepod:print-t4",
+    "urn:ujg:filepod:print-t5",
+    "urn:ujg:filepod:print-t6",
+    "urn:ujg:filepod:print-t7",
+    "urn:ujg:filepod:print-t8",
+    "urn:ujg:filepod:print-t9",
+    "urn:ujg:filepod:print-t10"
+   ],
+   "exitRefs": [
+    "urn:ujg:filepod:print-closed-exit"
+   ]
+  },
+  {
+   "@id": "urn:ujg:filepod:delete-start-entry",
+   "@type": "JourneyEntry",
+   "label": "“Delete”",
+   "stateRef": "urn:ujg:filepod:delete-confirm"
+  },
+  {
+   "@id": "urn:ujg:filepod:delete-confirm",
+   "@type": "State",
+   "label": "“Confirm Delete”: “Are you sure you want to delete …?”; with folders “Folders and all their contents will be permanently removed.” (files FilePod doesn't list, such as PDFs, go too, without being mentioned)"
+  },
+  {
+   "@id": "urn:ujg:filepod:delete-deleting",
+   "@type": "State",
+   "label": "“Deleting …” with progress. For single files, access that others were given (with another app) is revoked first; files inside a deleted folder skip that step"
+  },
+  {
+   "@id": "urn:ujg:filepod:delete-failed",
+   "@type": "State",
+   "label": "“Failed to delete: …” or “… deleted, … failed: …”"
+  },
+  {
+   "@id": "urn:ujg:filepod:delete-done-exit",
+   "@type": "JourneyExit",
+   "label": "“… deleted successfully.”"
+  },
+  {
+   "@id": "urn:ujg:filepod:delete-failed-exit",
+   "@type": "JourneyExit",
+   "label": "Not everything deleted"
+  },
+  {
+   "@id": "urn:ujg:filepod:delete-none-exit",
+   "@type": "JourneyExit",
+   "label": "Nothing deleted"
+  },
+  {
+   "@id": "urn:ujg:filepod:delete-t1",
+   "@type": "Transition",
+   "label": "“Delete”",
+   "from": "urn:ujg:filepod:delete-confirm",
+   "to": "urn:ujg:filepod:delete-deleting",
+   "tags": [
+    "primary",
+    "delete",
+    "pod-write"
+   ]
+  },
+  {
+   "@id": "urn:ujg:filepod:delete-t2",
+   "@type": "Transition",
+   "label": "“Cancel”",
+   "from": "urn:ujg:filepod:delete-confirm",
+   "to": "urn:ujg:filepod:delete-none-exit",
+   "tags": [
+    "cancel"
+   ]
+  },
+  {
+   "@id": "urn:ujg:filepod:delete-t3",
+   "@type": "Transition",
+   "label": "All deleted, no trash and no undo",
+   "from": "urn:ujg:filepod:delete-deleting",
+   "to": "urn:ujg:filepod:delete-done-exit",
+   "tags": [
+    "primary",
+    "outcome"
+   ]
+  },
+  {
+   "@id": "urn:ujg:filepod:delete-t4",
+   "@type": "Transition",
+   "label": "Server refuses some or all",
+   "from": "urn:ujg:filepod:delete-deleting",
+   "to": "urn:ujg:filepod:delete-failed",
+   "tags": [
+    "error"
+   ]
+  },
+  {
+   "@id": "urn:ujg:filepod:delete-t5",
+   "@type": "Transition",
+   "label": "Folder outside filepod/data: FilePod looks for it under filepod/data instead. “Failed to delete: …”",
+   "from": "urn:ujg:filepod:delete-deleting",
+   "to": "urn:ujg:filepod:delete-failed",
+   "tags": [
+    "error"
+   ]
+  },
+  {
+   "@id": "urn:ujg:filepod:delete-t6",
+   "@type": "Transition",
+   "label": "Folder outside filepod/data with a namesake in it: the wrong folder, the one in filepod/data, is deleted and success is reported; the chosen one stays",
+   "from": "urn:ujg:filepod:delete-deleting",
+   "to": "urn:ujg:filepod:delete-done-exit",
+   "tags": [
+    "error"
+   ]
+  },
+  {
+   "@id": "urn:ujg:filepod:delete-t7",
+   "@type": "Transition",
+   "label": "Message disappears",
+   "from": "urn:ujg:filepod:delete-failed",
+   "to": "urn:ujg:filepod:delete-failed-exit"
+  },
+  {
+   "@id": "urn:ujg:filepod:delete-journey",
+   "@type": "Journey",
+   "label": "Delete files and folders",
+   "defaultEntryRef": "urn:ujg:filepod:delete-start-entry",
+   "entryRefs": [
+    "urn:ujg:filepod:delete-start-entry"
+   ],
+   "stateRefs": [
+    "urn:ujg:filepod:delete-confirm",
+    "urn:ujg:filepod:delete-deleting",
+    "urn:ujg:filepod:delete-failed"
+   ],
+   "transitionRefs": [
+    "urn:ujg:filepod:delete-t1",
+    "urn:ujg:filepod:delete-t2",
+    "urn:ujg:filepod:delete-t3",
+    "urn:ujg:filepod:delete-t4",
+    "urn:ujg:filepod:delete-t5",
+    "urn:ujg:filepod:delete-t6",
+    "urn:ujg:filepod:delete-t7"
+   ],
+   "exitRefs": [
+    "urn:ujg:filepod:delete-done-exit",
+    "urn:ujg:filepod:delete-failed-exit",
+    "urn:ujg:filepod:delete-none-exit"
+   ]
+  },
+  {
+   "@id": "urn:ujg:filepod:sharing-owner-entry",
+   "@type": "JourneyEntry",
+   "label": "Owner: wants to share a file",
+   "stateRef": "urn:ujg:filepod:sharing-look"
+  },
+  {
+   "@id": "urn:ujg:filepod:sharing-recipient-entry",
+   "@type": "JourneyEntry",
+   "label": "Recipient: was given access to a file with another app",
+   "stateRef": "urn:ujg:filepod:sharing-received"
+  },
+  {
+   "@id": "urn:ujg:filepod:sharing-look",
+   "@type": "State",
+   "label": "A file is selected: no “Share” in the toolbar or any menu, not for one person, a group, a link or everyone. The README mentions sharing; the packages have a sharing page (WAC only), but FilePod doesn't open it"
+  },
+  {
+   "@id": "urn:ujg:filepod:sharing-access",
+   "@type": "State",
+   "label": "Who has access can't be seen, changed or revoked. Every upload is for the owner only (WAC .acl); the only thing FilePod can make public is the profile"
+  },
+  {
+   "@id": "urn:ujg:filepod:sharing-received",
+   "@type": "State",
+   "label": "No “Shared With Me” page, no notifications and no field for a file's address"
+  },
+  {
+   "@id": "urn:ujg:filepod:sharing-own",
+   "@type": "State",
+   "label": "“All POD Files” shows the recipient's own pod only, not other people's files"
+  },
+  {
+   "@id": "urn:ujg:filepod:sharing-other-exit",
+   "@type": "JourneyExit",
+   "label": "Not possible in FilePod; another app is needed, for encrypted files one that can pass on or read FilePod's keys"
+  },
+  {
+   "@id": "urn:ujg:filepod:sharing-t1",
+   "@type": "Transition",
+   "label": "Look for the file's permissions",
+   "from": "urn:ujg:filepod:sharing-look",
+   "to": "urn:ujg:filepod:sharing-access",
+   "tags": [
+    "error"
+   ]
+  },
+  {
+   "@id": "urn:ujg:filepod:sharing-t2",
+   "@type": "Transition",
+   "label": "Give up in FilePod",
+   "from": "urn:ujg:filepod:sharing-access",
+   "to": "urn:ujg:filepod:sharing-other-exit"
+  },
+  {
+   "@id": "urn:ujg:filepod:sharing-t3",
+   "@type": "Transition",
+   "label": "Look in “All POD Files”, as the README suggests",
+   "from": "urn:ujg:filepod:sharing-received",
+   "to": "urn:ujg:filepod:sharing-own",
+   "tags": [
+    "error"
+   ]
+  },
+  {
+   "@id": "urn:ujg:filepod:sharing-t4",
+   "@type": "Transition",
+   "label": "Give up in FilePod",
+   "from": "urn:ujg:filepod:sharing-own",
+   "to": "urn:ujg:filepod:sharing-other-exit"
+  },
+  {
+   "@id": "urn:ujg:filepod:sharing-journey",
+   "@type": "Journey",
+   "label": "Sharing: what FilePod offers (nothing yet)",
+   "defaultEntryRef": "urn:ujg:filepod:sharing-owner-entry",
+   "entryRefs": [
+    "urn:ujg:filepod:sharing-owner-entry",
+    "urn:ujg:filepod:sharing-recipient-entry"
+   ],
+   "stateRefs": [
+    "urn:ujg:filepod:sharing-look",
+    "urn:ujg:filepod:sharing-access",
+    "urn:ujg:filepod:sharing-received",
+    "urn:ujg:filepod:sharing-own"
+   ],
+   "transitionRefs": [
+    "urn:ujg:filepod:sharing-t1",
+    "urn:ujg:filepod:sharing-t2",
+    "urn:ujg:filepod:sharing-t3",
+    "urn:ujg:filepod:sharing-t4"
+   ],
+   "exitRefs": [
+    "urn:ujg:filepod:sharing-other-exit"
+   ]
+  },
+  {
+   "@id": "urn:ujg:filepod:key-tap-entry",
+   "@type": "JourneyEntry",
+   "label": "Tap the security key status",
+   "stateRef": "urn:ujg:filepod:key-checking"
+  },
+  {
+   "@id": "urn:ujg:filepod:key-checking",
+   "@type": "State",
+   "label": "Is the user logged in?"
+  },
+  {
+   "@id": "urn:ujg:filepod:key-login",
+   "@type": "State",
+   "label": "“Login Required”: “Please log in to your Pod first before caching the security key.”"
+  },
+  {
+   "@id": "urn:ujg:filepod:key-cached",
+   "@type": "State",
+   "label": "Dialog with “Show Security Key”, “Change Security Key”, “Clear Cached Security Key”, “Close”"
+  },
+  {
+   "@id": "urn:ujg:filepod:key-uncached",
+   "@type": "State",
+   "label": "Dialog with “Cache Security Key” and “Close”"
+  },
+  {
+   "@id": "urn:ujg:filepod:key-show",
+   "@type": "State",
+   "label": "Table from the key file in the pod; the key itself can't be shown, only what is stored to check it"
+  },
+  {
+   "@id": "urn:ujg:filepod:key-change",
+   "@type": "State",
+   "label": "“Change Security Key”: current key, new key, new key again"
+  },
+  {
+   "@id": "urn:ujg:filepod:key-clear",
+   "@type": "State",
+   "label": "“Are you sure you want to clear the locally cached security key?”"
+  },
+  {
+   "@id": "urn:ujg:filepod:key-enter",
+   "@type": "State",
+   "label": "“Cache Security Key”: enter the key, “Cancel”, “Cache”"
+  },
+  {
+   "@id": "urn:ujg:filepod:key-invalid",
+   "@type": "State",
+   "label": "“Invalid Security Key”"
+  },
+  {
+   "@id": "urn:ujg:filepod:key-closed-exit",
+   "@type": "JourneyExit",
+   "label": "Dialog closed"
+  },
+  {
+   "@id": "urn:ujg:filepod:key-cancelled-exit",
+   "@type": "JourneyExit",
+   "label": "Still not logged in"
+  },
+  {
+   "@id": "urn:ujg:filepod:key-login-exit",
+   "@type": "JourneyExit",
+   "label": "To the login page"
+  },
+  {
+   "@id": "urn:ujg:filepod:key-t1",
+   "@type": "Transition",
+   "label": "Not logged in",
+   "from": "urn:ujg:filepod:key-checking",
+   "to": "urn:ujg:filepod:key-login",
+   "tags": [
+    "error"
+   ]
+  },
+  {
+   "@id": "urn:ujg:filepod:key-t2",
+   "@type": "Transition",
+   "label": "“Log In”",
+   "from": "urn:ujg:filepod:key-login",
+   "to": "urn:ujg:filepod:key-login-exit"
+  },
+  {
+   "@id": "urn:ujg:filepod:key-t3",
+   "@type": "Transition",
+   "label": "“Cancel”",
+   "from": "urn:ujg:filepod:key-login",
+   "to": "urn:ujg:filepod:key-cancelled-exit",
+   "tags": [
+    "cancel"
+   ]
+  },
+  {
+   "@id": "urn:ujg:filepod:key-t4",
+   "@type": "Transition",
+   "label": "Logged in, key cached",
+   "from": "urn:ujg:filepod:key-checking",
+   "to": "urn:ujg:filepod:key-cached",
+   "tags": [
+    "primary"
+   ]
+  },
+  {
+   "@id": "urn:ujg:filepod:key-t5",
+   "@type": "Transition",
+   "label": "Logged in, no key cached",
+   "from": "urn:ujg:filepod:key-checking",
+   "to": "urn:ujg:filepod:key-uncached"
+  },
+  {
+   "@id": "urn:ujg:filepod:key-t6",
+   "@type": "Transition",
+   "label": "“Show Security Key”",
+   "from": "urn:ujg:filepod:key-cached",
+   "to": "urn:ujg:filepod:key-show"
+  },
+  {
+   "@id": "urn:ujg:filepod:key-t7",
+   "@type": "Transition",
+   "label": "“Close”",
+   "from": "urn:ujg:filepod:key-show",
+   "to": "urn:ujg:filepod:key-cached",
+   "tags": [
+    "back"
+   ]
+  },
+  {
+   "@id": "urn:ujg:filepod:key-t8",
+   "@type": "Transition",
+   "label": "“Change Security Key”",
+   "from": "urn:ujg:filepod:key-cached",
+   "to": "urn:ujg:filepod:key-change"
+  },
+  {
+   "@id": "urn:ujg:filepod:key-t9",
+   "@type": "Transition",
+   "label": "“Submit”: “Successfully changed the security key!”",
+   "from": "urn:ujg:filepod:key-change",
+   "to": "urn:ujg:filepod:key-closed-exit",
+   "tags": [
+    "outcome",
+    "pod-write"
+   ]
+  },
+  {
+   "@id": "urn:ujg:filepod:key-t10",
+   "@type": "Transition",
+   "label": "“Incorrect current security key!” or “Failed to change security key! …”",
+   "from": "urn:ujg:filepod:key-change",
+   "to": "urn:ujg:filepod:key-cached",
+   "tags": [
+    "error"
+   ]
+  },
+  {
+   "@id": "urn:ujg:filepod:key-t11",
+   "@type": "Transition",
+   "label": "“Cancel”",
+   "from": "urn:ujg:filepod:key-change",
+   "to": "urn:ujg:filepod:key-cached",
+   "tags": [
+    "cancel"
+   ]
+  },
+  {
+   "@id": "urn:ujg:filepod:key-t12",
+   "@type": "Transition",
+   "label": "“Clear Cached Security Key”",
+   "from": "urn:ujg:filepod:key-cached",
+   "to": "urn:ujg:filepod:key-clear"
+  },
+  {
+   "@id": "urn:ujg:filepod:key-t13",
+   "@type": "Transition",
+   "label": "“Clear”: removed from this device, not from the pod",
+   "from": "urn:ujg:filepod:key-clear",
+   "to": "urn:ujg:filepod:key-closed-exit",
+   "tags": [
+    "delete"
+   ]
+  },
+  {
+   "@id": "urn:ujg:filepod:key-t14",
+   "@type": "Transition",
+   "label": "“Cancel”",
+   "from": "urn:ujg:filepod:key-clear",
+   "to": "urn:ujg:filepod:key-cached",
+   "tags": [
+    "cancel"
+   ]
+  },
+  {
+   "@id": "urn:ujg:filepod:key-t15",
+   "@type": "Transition",
+   "label": "“Cache Security Key”",
+   "from": "urn:ujg:filepod:key-uncached",
+   "to": "urn:ujg:filepod:key-enter"
+  },
+  {
+   "@id": "urn:ujg:filepod:key-t16",
+   "@type": "Transition",
+   "label": "“Cache” with the right key",
+   "from": "urn:ujg:filepod:key-enter",
+   "to": "urn:ujg:filepod:key-closed-exit",
+   "tags": [
+    "outcome"
+   ]
+  },
+  {
+   "@id": "urn:ujg:filepod:key-t17",
+   "@type": "Transition",
+   "label": "“Cache” with a wrong key",
+   "from": "urn:ujg:filepod:key-enter",
+   "to": "urn:ujg:filepod:key-invalid",
+   "tags": [
+    "error"
+   ]
+  },
+  {
+   "@id": "urn:ujg:filepod:key-t18",
+   "@type": "Transition",
+   "label": "“OK”",
+   "from": "urn:ujg:filepod:key-invalid",
+   "to": "urn:ujg:filepod:key-uncached",
+   "tags": [
+    "back"
+   ]
+  },
+  {
+   "@id": "urn:ujg:filepod:key-t19",
+   "@type": "Transition",
+   "label": "“Cancel”",
+   "from": "urn:ujg:filepod:key-enter",
+   "to": "urn:ujg:filepod:key-uncached",
+   "tags": [
+    "cancel"
+   ]
+  },
+  {
+   "@id": "urn:ujg:filepod:key-t20",
+   "@type": "Transition",
+   "label": "“Close”",
+   "from": "urn:ujg:filepod:key-cached",
+   "to": "urn:ujg:filepod:key-closed-exit",
+   "tags": [
+    "back"
+   ]
+  },
+  {
+   "@id": "urn:ujg:filepod:key-t21",
+   "@type": "Transition",
+   "label": "“Close”",
+   "from": "urn:ujg:filepod:key-uncached",
+   "to": "urn:ujg:filepod:key-closed-exit",
+   "tags": [
+    "back"
+   ]
+  },
+  {
+   "@id": "urn:ujg:filepod:key-journey",
+   "@type": "Journey",
+   "label": "Security Key Management",
+   "defaultEntryRef": "urn:ujg:filepod:key-tap-entry",
+   "entryRefs": [
+    "urn:ujg:filepod:key-tap-entry"
+   ],
+   "stateRefs": [
+    "urn:ujg:filepod:key-checking",
+    "urn:ujg:filepod:key-login",
+    "urn:ujg:filepod:key-cached",
+    "urn:ujg:filepod:key-uncached",
+    "urn:ujg:filepod:key-show",
+    "urn:ujg:filepod:key-change",
+    "urn:ujg:filepod:key-clear",
+    "urn:ujg:filepod:key-enter",
+    "urn:ujg:filepod:key-invalid"
+   ],
+   "transitionRefs": [
+    "urn:ujg:filepod:key-t1",
+    "urn:ujg:filepod:key-t2",
+    "urn:ujg:filepod:key-t3",
+    "urn:ujg:filepod:key-t4",
+    "urn:ujg:filepod:key-t5",
+    "urn:ujg:filepod:key-t6",
+    "urn:ujg:filepod:key-t7",
+    "urn:ujg:filepod:key-t8",
+    "urn:ujg:filepod:key-t9",
+    "urn:ujg:filepod:key-t10",
+    "urn:ujg:filepod:key-t11",
+    "urn:ujg:filepod:key-t12",
+    "urn:ujg:filepod:key-t13",
+    "urn:ujg:filepod:key-t14",
+    "urn:ujg:filepod:key-t15",
+    "urn:ujg:filepod:key-t16",
+    "urn:ujg:filepod:key-t17",
+    "urn:ujg:filepod:key-t18",
+    "urn:ujg:filepod:key-t19",
+    "urn:ujg:filepod:key-t20",
+    "urn:ujg:filepod:key-t21"
+   ],
+   "exitRefs": [
+    "urn:ujg:filepod:key-closed-exit",
+    "urn:ujg:filepod:key-cancelled-exit",
+    "urn:ujg:filepod:key-login-exit"
+   ]
+  },
+  {
+   "@id": "urn:ujg:filepod:profile-open-entry",
+   "@type": "JourneyEntry",
+   "label": "“Profile”",
+   "stateRef": "urn:ujg:filepod:profile-edit"
+  },
+  {
+   "@id": "urn:ujg:filepod:profile-edit",
+   "@type": "State",
+   "label": "“Edit Profile”: photo, “Display Name”, “Profile visibility” (only when logged in), and settings: “Button Order”, “Menu Layout”, “Window Size” (desktop), “Login Page”; “Default” resets the settings"
+  },
+  {
+   "@id": "urn:ujg:filepod:profile-photo",
+   "@type": "State",
+   "label": "Choose a png or jpg under 2 MB and crop it"
+  },
+  {
+   "@id": "urn:ujg:filepod:profile-public",
+   "@type": "State",
+   "label": "“Public”: “Stored as plaintext linked data; readable by anyone with the URL.” (WAC, public read on filepod/profile/)"
+  },
+  {
+   "@id": "urn:ujg:filepod:profile-closed-exit",
+   "@type": "JourneyExit",
+   "label": "Dialog closed"
+  },
+  {
+   "@id": "urn:ujg:filepod:profile-t1",
+   "@type": "Transition",
+   "label": "“Upload Photo” or “Change Photo”",
+   "from": "urn:ujg:filepod:profile-edit",
+   "to": "urn:ujg:filepod:profile-photo"
+  },
+  {
+   "@id": "urn:ujg:filepod:profile-t2",
+   "@type": "Transition",
+   "label": "“Confirm” or “Cancel”",
+   "from": "urn:ujg:filepod:profile-photo",
+   "to": "urn:ujg:filepod:profile-edit"
+  },
+  {
+   "@id": "urn:ujg:filepod:profile-t3",
+   "@type": "Transition",
+   "label": "“Image must be smaller than 2 MB”",
+   "from": "urn:ujg:filepod:profile-photo",
+   "to": "urn:ujg:filepod:profile-edit",
+   "tags": [
+    "error"
+   ]
+  },
+  {
+   "@id": "urn:ujg:filepod:profile-t4",
+   "@type": "Transition",
+   "label": "Switch from “Private” (encrypted, the default) to “Public”",
+   "from": "urn:ujg:filepod:profile-edit",
+   "to": "urn:ujg:filepod:profile-public"
+  },
+  {
+   "@id": "urn:ujg:filepod:profile-t5",
+   "@type": "Transition",
+   "label": "Switch back to “Private”",
+   "from": "urn:ujg:filepod:profile-public",
+   "to": "urn:ujg:filepod:profile-edit",
+   "tags": [
+    "back"
+   ]
+  },
+  {
+   "@id": "urn:ujg:filepod:profile-t6",
+   "@type": "Transition",
+   "label": "“Save”",
+   "from": "urn:ujg:filepod:profile-public",
+   "to": "urn:ujg:filepod:profile-closed-exit",
+   "tags": [
+    "pod-write"
+   ]
+  },
+  {
+   "@id": "urn:ujg:filepod:profile-t7",
+   "@type": "Transition",
+   "label": "“Save”: profile goes to the pod, or stays on the device when signed out; settings always stay on the device",
+   "from": "urn:ujg:filepod:profile-edit",
+   "to": "urn:ujg:filepod:profile-closed-exit",
+   "tags": [
+    "primary",
+    "outcome",
+    "pod-write"
+   ]
+  },
+  {
+   "@id": "urn:ujg:filepod:profile-t8",
+   "@type": "Transition",
+   "label": "“Failed to save profile: …”",
+   "from": "urn:ujg:filepod:profile-edit",
+   "to": "urn:ujg:filepod:profile-edit",
+   "tags": [
+    "error"
+   ]
+  },
+  {
+   "@id": "urn:ujg:filepod:profile-t9",
+   "@type": "Transition",
+   "label": "“Cancel”",
+   "from": "urn:ujg:filepod:profile-edit",
+   "to": "urn:ujg:filepod:profile-closed-exit",
+   "tags": [
+    "cancel"
+   ]
+  },
+  {
+   "@id": "urn:ujg:filepod:profile-journey",
+   "@type": "Journey",
+   "label": "Profile and settings",
+   "defaultEntryRef": "urn:ujg:filepod:profile-open-entry",
+   "entryRefs": [
+    "urn:ujg:filepod:profile-open-entry"
+   ],
+   "stateRefs": [
+    "urn:ujg:filepod:profile-edit",
+    "urn:ujg:filepod:profile-photo",
+    "urn:ujg:filepod:profile-public"
+   ],
+   "transitionRefs": [
+    "urn:ujg:filepod:profile-t1",
+    "urn:ujg:filepod:profile-t2",
+    "urn:ujg:filepod:profile-t3",
+    "urn:ujg:filepod:profile-t4",
+    "urn:ujg:filepod:profile-t5",
+    "urn:ujg:filepod:profile-t6",
+    "urn:ujg:filepod:profile-t7",
+    "urn:ujg:filepod:profile-t8",
+    "urn:ujg:filepod:profile-t9"
+   ],
+   "exitRefs": [
+    "urn:ujg:filepod:profile-closed-exit"
+   ]
+  },
+  {
+   "@id": "urn:ujg:filepod:password-open-entry",
+   "@type": "JourneyEntry",
+   "label": "“Change Pod Password”",
+   "stateRef": "urn:ujg:filepod:password-form"
+  },
+  {
+   "@id": "urn:ujg:filepod:password-form",
+   "@type": "State",
+   "label": "“Account Email Address”, “Current Password”, “New Password”, “Repeat New Password”. It is the pod account's password, not the security key, and applies to all apps"
+  },
+  {
+   "@id": "urn:ujg:filepod:password-closed-exit",
+   "@type": "JourneyExit",
+   "label": "Dialog closed"
+  },
+  {
+   "@id": "urn:ujg:filepod:password-t1",
+   "@type": "Transition",
+   "label": "“Submit”: “Successfully changed the account password!”",
+   "from": "urn:ujg:filepod:password-form",
+   "to": "urn:ujg:filepod:password-closed-exit",
+   "tags": [
+    "primary",
+    "outcome"
+   ]
+  },
+  {
+   "@id": "urn:ujg:filepod:password-t2",
+   "@type": "Transition",
+   "label": "“Incorrect email or current password!”",
+   "from": "urn:ujg:filepod:password-form",
+   "to": "urn:ujg:filepod:password-form",
+   "tags": [
+    "error"
+   ]
+  },
+  {
+   "@id": "urn:ujg:filepod:password-t3",
+   "@type": "Transition",
+   "label": "“This Solid server does not support changing the password from within an app.”",
+   "from": "urn:ujg:filepod:password-form",
+   "to": "urn:ujg:filepod:password-closed-exit",
+   "tags": [
+    "error"
+   ]
+  },
+  {
+   "@id": "urn:ujg:filepod:password-t4",
+   "@type": "Transition",
+   "label": "“Cancel”",
+   "from": "urn:ujg:filepod:password-form",
+   "to": "urn:ujg:filepod:password-closed-exit",
+   "tags": [
+    "cancel"
+   ]
+  },
+  {
+   "@id": "urn:ujg:filepod:password-journey",
+   "@type": "Journey",
+   "label": "Change Pod Password",
+   "defaultEntryRef": "urn:ujg:filepod:password-open-entry",
+   "entryRefs": [
+    "urn:ujg:filepod:password-open-entry"
+   ],
+   "stateRefs": [
+    "urn:ujg:filepod:password-form"
+   ],
+   "transitionRefs": [
+    "urn:ujg:filepod:password-t1",
+    "urn:ujg:filepod:password-t2",
+    "urn:ujg:filepod:password-t3",
+    "urn:ujg:filepod:password-t4"
+   ],
+   "exitRefs": [
+    "urn:ujg:filepod:password-closed-exit"
+   ]
+  },
+  {
+   "@id": "urn:ujg:filepod:backup-open-entry",
+   "@type": "JourneyEntry",
+   "label": "“Backup Pod”",
+   "stateRef": "urn:ujg:filepod:backup-dialog"
+  },
+  {
+   "@id": "urn:ujg:filepod:backup-dialog",
+   "@type": "State",
+   "label": "Dialog “Backup”: “Export Backup”, “Import Backup”, “Close”"
+  },
+  {
+   "@id": "urn:ujg:filepod:backup-export",
+   "@type": "State",
+   "label": "“Export Backup”: enter the security key; the file will be encrypted with it. Files that can't be read as text, such as photos, are left out without a message"
+  },
+  {
+   "@id": "urn:ujg:filepod:backup-warn",
+   "@type": "State",
+   "label": "“Restart Required”: restoring replaces the contents of FilePod's data folder"
+  },
+  {
+   "@id": "urn:ujg:filepod:backup-import",
+   "@type": "State",
+   "label": "Backup file (.solidbak) chosen: enter its “Original Security Key” and the “Current Security Key”"
+  },
+  {
+   "@id": "urn:ujg:filepod:backup-restart",
+   "@type": "State",
+   "label": "“Close and Reopen” (web: “Reload Required”): “Restored … files.”"
+  },
+  {
+   "@id": "urn:ujg:filepod:backup-error",
+   "@type": "State",
+   "label": "Message in the dialog: “Incorrect security key.”, “This backup was created by a different application …”, “Backup failed: …”, “Restore failed: …”"
+  },
+  {
+   "@id": "urn:ujg:filepod:backup-closed-exit",
+   "@type": "JourneyExit",
+   "label": "Dialog closed"
+  },
+  {
+   "@id": "urn:ujg:filepod:backup-quit-exit",
+   "@type": "JourneyExit",
+   "label": "App closed; open it again by hand"
+  },
+  {
+   "@id": "urn:ujg:filepod:backup-t1",
+   "@type": "Transition",
+   "label": "“Export Backup”",
+   "from": "urn:ujg:filepod:backup-dialog",
+   "to": "urn:ujg:filepod:backup-export",
+   "tags": [
+    "primary"
+   ]
+  },
+  {
+   "@id": "urn:ujg:filepod:backup-t2",
+   "@type": "Transition",
+   "label": "“Continue” and save: “Backed up … files to …”",
+   "from": "urn:ujg:filepod:backup-export",
+   "to": "urn:ujg:filepod:backup-dialog",
+   "tags": [
+    "primary",
+    "outcome"
+   ]
+  },
+  {
+   "@id": "urn:ujg:filepod:backup-t3",
+   "@type": "Transition",
+   "label": "Web: the browser saves the file, but FilePod says “Backup cancelled.”",
+   "from": "urn:ujg:filepod:backup-export",
+   "to": "urn:ujg:filepod:backup-dialog",
+   "tags": [
+    "error"
+   ]
+  },
+  {
+   "@id": "urn:ujg:filepod:backup-t4",
+   "@type": "Transition",
+   "label": "“Cancel”, or save dialog closed",
+   "from": "urn:ujg:filepod:backup-export",
+   "to": "urn:ujg:filepod:backup-dialog",
+   "tags": [
+    "cancel"
+   ]
+  },
+  {
+   "@id": "urn:ujg:filepod:backup-t5",
+   "@type": "Transition",
+   "label": "Wrong key or reading fails",
+   "from": "urn:ujg:filepod:backup-export",
+   "to": "urn:ujg:filepod:backup-error",
+   "tags": [
+    "error"
+   ]
+  },
+  {
+   "@id": "urn:ujg:filepod:backup-t6",
+   "@type": "Transition",
+   "label": "“Import Backup”",
+   "from": "urn:ujg:filepod:backup-dialog",
+   "to": "urn:ujg:filepod:backup-warn"
+  },
+  {
+   "@id": "urn:ujg:filepod:backup-t7",
+   "@type": "Transition",
+   "label": "“Continue”, then choose the file",
+   "from": "urn:ujg:filepod:backup-warn",
+   "to": "urn:ujg:filepod:backup-import"
+  },
+  {
+   "@id": "urn:ujg:filepod:backup-t8",
+   "@type": "Transition",
+   "label": "“Cancel”: “Import cancelled.”",
+   "from": "urn:ujg:filepod:backup-warn",
+   "to": "urn:ujg:filepod:backup-dialog",
+   "tags": [
+    "cancel"
+   ]
+  },
+  {
+   "@id": "urn:ujg:filepod:backup-t9",
+   "@type": "Transition",
+   "label": "Not a FilePod backup",
+   "from": "urn:ujg:filepod:backup-warn",
+   "to": "urn:ujg:filepod:backup-error",
+   "tags": [
+    "error"
+   ]
+  },
+  {
+   "@id": "urn:ujg:filepod:backup-t10",
+   "@type": "Transition",
+   "label": "“Continue”: files not in the backup are deleted, also photos the export left out; the others are overwritten",
+   "from": "urn:ujg:filepod:backup-import",
+   "to": "urn:ujg:filepod:backup-restart",
+   "tags": [
+    "outcome",
+    "pod-write",
+    "delete"
+   ]
+  },
+  {
+   "@id": "urn:ujg:filepod:backup-t11",
+   "@type": "Transition",
+   "label": "“Cancel”: “Import cancelled.”",
+   "from": "urn:ujg:filepod:backup-import",
+   "to": "urn:ujg:filepod:backup-dialog",
+   "tags": [
+    "cancel"
+   ]
+  },
+  {
+   "@id": "urn:ujg:filepod:backup-t12",
+   "@type": "Transition",
+   "label": "Wrong key",
+   "from": "urn:ujg:filepod:backup-import",
+   "to": "urn:ujg:filepod:backup-error",
+   "tags": [
+    "error"
+   ]
+  },
+  {
+   "@id": "urn:ujg:filepod:backup-t13",
+   "@type": "Transition",
+   "label": "Try again",
+   "from": "urn:ujg:filepod:backup-error",
+   "to": "urn:ujg:filepod:backup-dialog",
+   "tags": [
+    "back"
+   ]
+  },
+  {
+   "@id": "urn:ujg:filepod:backup-t14",
+   "@type": "Transition",
+   "label": "“Close App”",
+   "from": "urn:ujg:filepod:backup-restart",
+   "to": "urn:ujg:filepod:backup-quit-exit"
+  },
+  {
+   "@id": "urn:ujg:filepod:backup-t15",
+   "@type": "Transition",
+   "label": "Web: “OK”, then reload the page",
+   "from": "urn:ujg:filepod:backup-restart",
+   "to": "urn:ujg:filepod:backup-closed-exit"
+  },
+  {
+   "@id": "urn:ujg:filepod:backup-t16",
+   "@type": "Transition",
+   "label": "“Close”",
+   "from": "urn:ujg:filepod:backup-dialog",
+   "to": "urn:ujg:filepod:backup-closed-exit",
+   "tags": [
+    "back"
+   ]
+  },
+  {
+   "@id": "urn:ujg:filepod:backup-journey",
+   "@type": "Journey",
+   "label": "Backup Pod: export and restore FilePod's data folder",
+   "defaultEntryRef": "urn:ujg:filepod:backup-open-entry",
+   "entryRefs": [
+    "urn:ujg:filepod:backup-open-entry"
+   ],
+   "stateRefs": [
+    "urn:ujg:filepod:backup-dialog",
+    "urn:ujg:filepod:backup-export",
+    "urn:ujg:filepod:backup-warn",
+    "urn:ujg:filepod:backup-import",
+    "urn:ujg:filepod:backup-restart",
+    "urn:ujg:filepod:backup-error"
+   ],
+   "transitionRefs": [
+    "urn:ujg:filepod:backup-t1",
+    "urn:ujg:filepod:backup-t2",
+    "urn:ujg:filepod:backup-t3",
+    "urn:ujg:filepod:backup-t4",
+    "urn:ujg:filepod:backup-t5",
+    "urn:ujg:filepod:backup-t6",
+    "urn:ujg:filepod:backup-t7",
+    "urn:ujg:filepod:backup-t8",
+    "urn:ujg:filepod:backup-t9",
+    "urn:ujg:filepod:backup-t10",
+    "urn:ujg:filepod:backup-t11",
+    "urn:ujg:filepod:backup-t12",
+    "urn:ujg:filepod:backup-t13",
+    "urn:ujg:filepod:backup-t14",
+    "urn:ujg:filepod:backup-t15",
+    "urn:ujg:filepod:backup-t16"
+   ],
+   "exitRefs": [
+    "urn:ujg:filepod:backup-closed-exit",
+    "urn:ujg:filepod:backup-quit-exit"
+   ]
+  },
+  {
+   "@id": "urn:ujg:filepod:about-open-entry",
+   "@type": "JourneyEntry",
+   "label": "Tap ⓘ",
+   "stateRef": "urn:ujg:filepod:about-about"
+  },
+  {
+   "@id": "urn:ujg:filepod:about-about",
+   "@type": "State",
+   "label": "About FilePod: version, features, links; “Invite”; “Feedback” is switched off"
+  },
+  {
+   "@id": "urn:ujg:filepod:about-invite",
+   "@type": "State",
+   "label": "“Invite others to FilePod”: sends a text with the app's address. It gives no access to any file"
+  },
+  {
+   "@id": "urn:ujg:filepod:about-noshare",
+   "@type": "State",
+   "label": "“Sharing is not available on this device: …”"
+  },
+  {
+   "@id": "urn:ujg:filepod:about-closed-exit",
+   "@type": "JourneyExit",
+   "label": "Closed"
+  },
+  {
+   "@id": "urn:ujg:filepod:about-t1",
+   "@type": "Transition",
+   "label": "“Invite”",
+   "from": "urn:ujg:filepod:about-about",
+   "to": "urn:ujg:filepod:about-invite",
+   "tags": [
+    "primary"
+   ]
+  },
+  {
+   "@id": "urn:ujg:filepod:about-t2",
+   "@type": "Transition",
+   "label": "“Copy”: button changes to “Copied”",
+   "from": "urn:ujg:filepod:about-invite",
+   "to": "urn:ujg:filepod:about-invite",
+   "tags": [
+    "outcome"
+   ]
+  },
+  {
+   "@id": "urn:ujg:filepod:about-t3",
+   "@type": "Transition",
+   "label": "“Share”: share sheet of the device",
+   "from": "urn:ujg:filepod:about-invite",
+   "to": "urn:ujg:filepod:about-invite",
+   "tags": [
+    "outcome"
+   ]
+  },
+  {
+   "@id": "urn:ujg:filepod:about-t4",
+   "@type": "Transition",
+   "label": "“Share” without a share sheet",
+   "from": "urn:ujg:filepod:about-invite",
+   "to": "urn:ujg:filepod:about-noshare",
+   "tags": [
+    "error"
+   ]
+  },
+  {
+   "@id": "urn:ujg:filepod:about-t5",
+   "@type": "Transition",
+   "label": "“Copy” still works",
+   "from": "urn:ujg:filepod:about-noshare",
+   "to": "urn:ujg:filepod:about-invite",
+   "tags": [
+    "back"
+   ]
+  },
+  {
+   "@id": "urn:ujg:filepod:about-t6",
+   "@type": "Transition",
+   "label": "Tap ×",
+   "from": "urn:ujg:filepod:about-invite",
+   "to": "urn:ujg:filepod:about-closed-exit",
+   "tags": [
+    "back"
+   ]
+  },
+  {
+   "@id": "urn:ujg:filepod:about-t7",
+   "@type": "Transition",
+   "label": "Close",
+   "from": "urn:ujg:filepod:about-about",
+   "to": "urn:ujg:filepod:about-closed-exit",
+   "tags": [
+    "back"
+   ]
+  },
+  {
+   "@id": "urn:ujg:filepod:about-journey",
+   "@type": "Journey",
+   "label": "About and Invite",
+   "defaultEntryRef": "urn:ujg:filepod:about-open-entry",
+   "entryRefs": [
+    "urn:ujg:filepod:about-open-entry"
+   ],
+   "stateRefs": [
+    "urn:ujg:filepod:about-about",
+    "urn:ujg:filepod:about-invite",
+    "urn:ujg:filepod:about-noshare"
+   ],
+   "transitionRefs": [
+    "urn:ujg:filepod:about-t1",
+    "urn:ujg:filepod:about-t2",
+    "urn:ujg:filepod:about-t3",
+    "urn:ujg:filepod:about-t4",
+    "urn:ujg:filepod:about-t5",
+    "urn:ujg:filepod:about-t6",
+    "urn:ujg:filepod:about-t7"
+   ],
+   "exitRefs": [
+    "urn:ujg:filepod:about-closed-exit"
+   ]
+  },
+  {
+   "@id": "urn:ujg:filepod:logout-open-entry",
+   "@type": "JourneyEntry",
+   "label": "“Logout”",
+   "stateRef": "urn:ujg:filepod:logout-confirm"
+  },
+  {
+   "@id": "urn:ujg:filepod:logout-confirm",
+   "@type": "State",
+   "label": "“Confirm”: “Logout … from …?”"
+  },
+  {
+   "@id": "urn:ujg:filepod:logout-failed",
+   "@type": "State",
+   "label": "“Logging out failed”"
+  },
+  {
+   "@id": "urn:ujg:filepod:logout-out-exit",
+   "@type": "JourneyExit",
+   "label": "Logged out; the cached security key is removed too"
+  },
+  {
+   "@id": "urn:ujg:filepod:logout-stay-exit",
+   "@type": "JourneyExit",
+   "label": "Still in the app"
+  },
+  {
+   "@id": "urn:ujg:filepod:logout-t1",
+   "@type": "Transition",
+   "label": "“OK”",
+   "from": "urn:ujg:filepod:logout-confirm",
+   "to": "urn:ujg:filepod:logout-out-exit",
+   "tags": [
+    "primary",
+    "outcome"
+   ]
+  },
+  {
+   "@id": "urn:ujg:filepod:logout-t2",
+   "@type": "Transition",
+   "label": "“Cancel”",
+   "from": "urn:ujg:filepod:logout-confirm",
+   "to": "urn:ujg:filepod:logout-stay-exit",
+   "tags": [
+    "cancel"
+   ]
+  },
+  {
+   "@id": "urn:ujg:filepod:logout-t3",
+   "@type": "Transition",
+   "label": "“OK”, but the login data can't be removed",
+   "from": "urn:ujg:filepod:logout-confirm",
+   "to": "urn:ujg:filepod:logout-failed",
+   "tags": [
+    "error"
+   ]
+  },
+  {
+   "@id": "urn:ujg:filepod:logout-t4",
+   "@type": "Transition",
+   "label": "“Dismiss”",
+   "from": "urn:ujg:filepod:logout-failed",
+   "to": "urn:ujg:filepod:logout-stay-exit",
+   "tags": [
+    "back"
+   ]
+  },
+  {
+   "@id": "urn:ujg:filepod:logout-journey",
+   "@type": "Journey",
+   "label": "Logout",
+   "defaultEntryRef": "urn:ujg:filepod:logout-open-entry",
+   "entryRefs": [
+    "urn:ujg:filepod:logout-open-entry"
+   ],
+   "stateRefs": [
+    "urn:ujg:filepod:logout-confirm",
+    "urn:ujg:filepod:logout-failed"
+   ],
+   "transitionRefs": [
+    "urn:ujg:filepod:logout-t1",
+    "urn:ujg:filepod:logout-t2",
+    "urn:ujg:filepod:logout-t3",
+    "urn:ujg:filepod:logout-t4"
+   ],
+   "exitRefs": [
+    "urn:ujg:filepod:logout-out-exit",
+    "urn:ujg:filepod:logout-stay-exit"
+   ]
+  },
+  {
+   "@id": "urn:ujg:filepod:app-starting-surface",
+   "@type": "Surface",
+   "graphNodeRef": "urn:ujg:filepod:app-starting"
+  },
+  {
+   "@id": "urn:ujg:filepod:app-home-surface",
+   "@type": "Surface",
+   "graphNodeRef": "urn:ujg:filepod:app-home"
+  },
+  {
+   "@id": "urn:ujg:filepod:app-home-in-surface",
+   "@type": "Surface",
+   "graphNodeRef": "urn:ujg:filepod:app-home-in"
+  },
+  {
+   "@id": "urn:ujg:filepod:signin-page-surface",
+   "@type": "Surface",
+   "graphNodeRef": "urn:ujg:filepod:signin-page"
+  },
+  {
+   "@id": "urn:ujg:filepod:signin-servers-surface",
+   "@type": "Surface",
+   "graphNodeRef": "urn:ujg:filepod:signin-servers"
+  },
+  {
+   "@id": "urn:ujg:filepod:signin-waiting-surface",
+   "@type": "Surface",
+   "graphNodeRef": "urn:ujg:filepod:signin-waiting"
+  },
+  {
+   "@id": "urn:ujg:filepod:signin-checking-surface",
+   "@type": "Surface",
+   "graphNodeRef": "urn:ujg:filepod:signin-checking"
+  },
+  {
+   "@id": "urn:ujg:filepod:signin-failed-surface",
+   "@type": "Surface",
+   "graphNodeRef": "urn:ujg:filepod:signin-failed"
+  },
+  {
+   "@id": "urn:ujg:filepod:signin-storage-surface",
+   "@type": "Surface",
+   "graphNodeRef": "urn:ujg:filepod:signin-storage"
+  },
+  {
+   "@id": "urn:ujg:filepod:provider-login-surface",
+   "@type": "Surface",
+   "graphNodeRef": "urn:ujg:filepod:provider-login"
+  },
+  {
+   "@id": "urn:ujg:filepod:register-form-surface",
+   "@type": "Surface",
+   "graphNodeRef": "urn:ujg:filepod:register-form"
+  },
+  {
+   "@id": "urn:ujg:filepod:register-exists-surface",
+   "@type": "Surface",
+   "graphNodeRef": "urn:ujg:filepod:register-exists"
+  },
+  {
+   "@id": "urn:ujg:filepod:setup-new-surface",
+   "@type": "Surface",
+   "graphNodeRef": "urn:ujg:filepod:setup-new"
+  },
+  {
+   "@id": "urn:ujg:filepod:setup-update-surface",
+   "@type": "Surface",
+   "graphNodeRef": "urn:ujg:filepod:setup-update"
+  },
+  {
+   "@id": "urn:ujg:filepod:setup-resources-surface",
+   "@type": "Surface",
+   "graphNodeRef": "urn:ujg:filepod:setup-resources"
+  },
+  {
+   "@id": "urn:ujg:filepod:setup-creating-surface",
+   "@type": "Surface",
+   "graphNodeRef": "urn:ujg:filepod:setup-creating"
+  },
+  {
+   "@id": "urn:ujg:filepod:setup-logout-surface",
+   "@type": "Surface",
+   "graphNodeRef": "urn:ujg:filepod:setup-logout"
+  },
+  {
+   "@id": "urn:ujg:filepod:keyprompt-page-surface",
+   "@type": "Surface",
+   "graphNodeRef": "urn:ujg:filepod:keyprompt-page"
+  },
+  {
+   "@id": "urn:ujg:filepod:keyprompt-wrong-surface",
+   "@type": "Surface",
+   "graphNodeRef": "urn:ujg:filepod:keyprompt-wrong"
+  },
+  {
+   "@id": "urn:ujg:filepod:keyprompt-missing-surface",
+   "@type": "Surface",
+   "graphNodeRef": "urn:ujg:filepod:keyprompt-missing"
+  },
+  {
+   "@id": "urn:ujg:filepod:files-loading-surface",
+   "@type": "Surface",
+   "graphNodeRef": "urn:ujg:filepod:files-loading"
+  },
+  {
+   "@id": "urn:ujg:filepod:files-loading-all-surface",
+   "@type": "Surface",
+   "graphNodeRef": "urn:ujg:filepod:files-loading-all"
+  },
+  {
+   "@id": "urn:ujg:filepod:files-offline-surface",
+   "@type": "Surface",
+   "graphNodeRef": "urn:ujg:filepod:files-offline"
+  },
+  {
+   "@id": "urn:ujg:filepod:files-list-surface",
+   "@type": "Surface",
+   "graphNodeRef": "urn:ujg:filepod:files-list"
+  },
+  {
+   "@id": "urn:ujg:filepod:files-list-all-surface",
+   "@type": "Surface",
+   "graphNodeRef": "urn:ujg:filepod:files-list-all"
+  },
+  {
+   "@id": "urn:ujg:filepod:files-empty-surface",
+   "@type": "Surface",
+   "graphNodeRef": "urn:ujg:filepod:files-empty"
+  },
+  {
+   "@id": "urn:ujg:filepod:files-unread-surface",
+   "@type": "Surface",
+   "graphNodeRef": "urn:ujg:filepod:files-unread"
+  },
+  {
+   "@id": "urn:ujg:filepod:files-selected-surface",
+   "@type": "Surface",
+   "graphNodeRef": "urn:ujg:filepod:files-selected"
+  },
+  {
+   "@id": "urn:ujg:filepod:files-sort-surface",
+   "@type": "Surface",
+   "graphNodeRef": "urn:ujg:filepod:files-sort"
+  },
+  {
+   "@id": "urn:ujg:filepod:files-soon-surface",
+   "@type": "Surface",
+   "graphNodeRef": "urn:ujg:filepod:files-soon"
+  },
+  {
+   "@id": "urn:ujg:filepod:folder-dialog-surface",
+   "@type": "Surface",
+   "graphNodeRef": "urn:ujg:filepod:folder-dialog"
+  },
+  {
+   "@id": "urn:ujg:filepod:folder-invalid-surface",
+   "@type": "Surface",
+   "graphNodeRef": "urn:ujg:filepod:folder-invalid"
+  },
+  {
+   "@id": "urn:ujg:filepod:folder-creating-surface",
+   "@type": "Surface",
+   "graphNodeRef": "urn:ujg:filepod:folder-creating"
+  },
+  {
+   "@id": "urn:ujg:filepod:folder-failed-surface",
+   "@type": "Surface",
+   "graphNodeRef": "urn:ujg:filepod:folder-failed"
+  },
+  {
+   "@id": "urn:ujg:filepod:upload-picker-surface",
+   "@type": "Surface",
+   "graphNodeRef": "urn:ujg:filepod:upload-picker"
+  },
+  {
+   "@id": "urn:ujg:filepod:upload-uploading-surface",
+   "@type": "Surface",
+   "graphNodeRef": "urn:ujg:filepod:upload-uploading"
+  },
+  {
+   "@id": "urn:ujg:filepod:upload-writing-surface",
+   "@type": "Surface",
+   "graphNodeRef": "urn:ujg:filepod:upload-writing"
+  },
+  {
+   "@id": "urn:ujg:filepod:upload-failed-surface",
+   "@type": "Surface",
+   "graphNodeRef": "urn:ujg:filepod:upload-failed"
+  },
+  {
+   "@id": "urn:ujg:filepod:download-checking-surface",
+   "@type": "Surface",
+   "graphNodeRef": "urn:ujg:filepod:download-checking"
+  },
+  {
+   "@id": "urn:ujg:filepod:download-foreign-surface",
+   "@type": "Surface",
+   "graphNodeRef": "urn:ujg:filepod:download-foreign"
+  },
+  {
+   "@id": "urn:ujg:filepod:download-reading-surface",
+   "@type": "Surface",
+   "graphNodeRef": "urn:ujg:filepod:download-reading"
+  },
+  {
+   "@id": "urn:ujg:filepod:download-saving-surface",
+   "@type": "Surface",
+   "graphNodeRef": "urn:ujg:filepod:download-saving"
+  },
+  {
+   "@id": "urn:ujg:filepod:download-failed-surface",
+   "@type": "Surface",
+   "graphNodeRef": "urn:ujg:filepod:download-failed"
+  },
+  {
+   "@id": "urn:ujg:filepod:print-checking-surface",
+   "@type": "Surface",
+   "graphNodeRef": "urn:ujg:filepod:print-checking"
+  },
+  {
+   "@id": "urn:ujg:filepod:print-foreign-surface",
+   "@type": "Surface",
+   "graphNodeRef": "urn:ujg:filepod:print-foreign"
+  },
+  {
+   "@id": "urn:ujg:filepod:print-preparing-surface",
+   "@type": "Surface",
+   "graphNodeRef": "urn:ujg:filepod:print-preparing"
+  },
+  {
+   "@id": "urn:ujg:filepod:print-dialog-surface",
+   "@type": "Surface",
+   "graphNodeRef": "urn:ujg:filepod:print-dialog"
+  },
+  {
+   "@id": "urn:ujg:filepod:delete-confirm-surface",
+   "@type": "Surface",
+   "graphNodeRef": "urn:ujg:filepod:delete-confirm"
+  },
+  {
+   "@id": "urn:ujg:filepod:delete-deleting-surface",
+   "@type": "Surface",
+   "graphNodeRef": "urn:ujg:filepod:delete-deleting"
+  },
+  {
+   "@id": "urn:ujg:filepod:delete-failed-surface",
+   "@type": "Surface",
+   "graphNodeRef": "urn:ujg:filepod:delete-failed"
+  },
+  {
+   "@id": "urn:ujg:filepod:sharing-look-surface",
+   "@type": "Surface",
+   "graphNodeRef": "urn:ujg:filepod:sharing-look"
+  },
+  {
+   "@id": "urn:ujg:filepod:sharing-access-surface",
+   "@type": "Surface",
+   "graphNodeRef": "urn:ujg:filepod:sharing-access"
+  },
+  {
+   "@id": "urn:ujg:filepod:sharing-received-surface",
+   "@type": "Surface",
+   "graphNodeRef": "urn:ujg:filepod:sharing-received"
+  },
+  {
+   "@id": "urn:ujg:filepod:sharing-own-surface",
+   "@type": "Surface",
+   "graphNodeRef": "urn:ujg:filepod:sharing-own"
+  },
+  {
+   "@id": "urn:ujg:filepod:key-checking-surface",
+   "@type": "Surface",
+   "graphNodeRef": "urn:ujg:filepod:key-checking"
+  },
+  {
+   "@id": "urn:ujg:filepod:key-login-surface",
+   "@type": "Surface",
+   "graphNodeRef": "urn:ujg:filepod:key-login"
+  },
+  {
+   "@id": "urn:ujg:filepod:key-cached-surface",
+   "@type": "Surface",
+   "graphNodeRef": "urn:ujg:filepod:key-cached"
+  },
+  {
+   "@id": "urn:ujg:filepod:key-uncached-surface",
+   "@type": "Surface",
+   "graphNodeRef": "urn:ujg:filepod:key-uncached"
+  },
+  {
+   "@id": "urn:ujg:filepod:key-show-surface",
+   "@type": "Surface",
+   "graphNodeRef": "urn:ujg:filepod:key-show"
+  },
+  {
+   "@id": "urn:ujg:filepod:key-change-surface",
+   "@type": "Surface",
+   "graphNodeRef": "urn:ujg:filepod:key-change"
+  },
+  {
+   "@id": "urn:ujg:filepod:key-clear-surface",
+   "@type": "Surface",
+   "graphNodeRef": "urn:ujg:filepod:key-clear"
+  },
+  {
+   "@id": "urn:ujg:filepod:key-enter-surface",
+   "@type": "Surface",
+   "graphNodeRef": "urn:ujg:filepod:key-enter"
+  },
+  {
+   "@id": "urn:ujg:filepod:key-invalid-surface",
+   "@type": "Surface",
+   "graphNodeRef": "urn:ujg:filepod:key-invalid"
+  },
+  {
+   "@id": "urn:ujg:filepod:profile-edit-surface",
+   "@type": "Surface",
+   "graphNodeRef": "urn:ujg:filepod:profile-edit"
+  },
+  {
+   "@id": "urn:ujg:filepod:profile-photo-surface",
+   "@type": "Surface",
+   "graphNodeRef": "urn:ujg:filepod:profile-photo"
+  },
+  {
+   "@id": "urn:ujg:filepod:profile-public-surface",
+   "@type": "Surface",
+   "graphNodeRef": "urn:ujg:filepod:profile-public"
+  },
+  {
+   "@id": "urn:ujg:filepod:password-form-surface",
+   "@type": "Surface",
+   "graphNodeRef": "urn:ujg:filepod:password-form"
+  },
+  {
+   "@id": "urn:ujg:filepod:backup-dialog-surface",
+   "@type": "Surface",
+   "graphNodeRef": "urn:ujg:filepod:backup-dialog"
+  },
+  {
+   "@id": "urn:ujg:filepod:backup-export-surface",
+   "@type": "Surface",
+   "graphNodeRef": "urn:ujg:filepod:backup-export"
+  },
+  {
+   "@id": "urn:ujg:filepod:backup-warn-surface",
+   "@type": "Surface",
+   "graphNodeRef": "urn:ujg:filepod:backup-warn"
+  },
+  {
+   "@id": "urn:ujg:filepod:backup-import-surface",
+   "@type": "Surface",
+   "graphNodeRef": "urn:ujg:filepod:backup-import"
+  },
+  {
+   "@id": "urn:ujg:filepod:backup-restart-surface",
+   "@type": "Surface",
+   "graphNodeRef": "urn:ujg:filepod:backup-restart"
+  },
+  {
+   "@id": "urn:ujg:filepod:backup-error-surface",
+   "@type": "Surface",
+   "graphNodeRef": "urn:ujg:filepod:backup-error"
+  },
+  {
+   "@id": "urn:ujg:filepod:about-about-surface",
+   "@type": "Surface",
+   "graphNodeRef": "urn:ujg:filepod:about-about"
+  },
+  {
+   "@id": "urn:ujg:filepod:about-invite-surface",
+   "@type": "Surface",
+   "graphNodeRef": "urn:ujg:filepod:about-invite"
+  },
+  {
+   "@id": "urn:ujg:filepod:about-noshare-surface",
+   "@type": "Surface",
+   "graphNodeRef": "urn:ujg:filepod:about-noshare"
+  },
+  {
+   "@id": "urn:ujg:filepod:logout-confirm-surface",
+   "@type": "Surface",
+   "graphNodeRef": "urn:ujg:filepod:logout-confirm"
+  },
+  {
+   "@id": "urn:ujg:filepod:logout-failed-surface",
+   "@type": "Surface",
+   "graphNodeRef": "urn:ujg:filepod:logout-failed"
+  }
+ ]
+}

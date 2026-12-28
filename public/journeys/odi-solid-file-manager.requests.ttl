@@ -1,0 +1,511 @@
+@prefix acl: <http://www.w3.org/ns/auth/acl#>.
+@prefix acp: <http://www.w3.org/ns/solid/acp#>.
+@prefix dcterms: <http://purl.org/dc/terms/>.
+@prefix foaf: <http://xmlns.com/foaf/0.1/>.
+@prefix ldp: <http://www.w3.org/ns/ldp#>.
+@prefix oa: <http://www.w3.org/ns/oa#>.
+@prefix pim: <http://www.w3.org/ns/pim/space#>.
+@prefix rdfs: <http://www.w3.org/2000/01/rdf-schema#>.
+@prefix schema: <https://schema.org/>.
+@prefix sdo: <http://schema.org/>.
+@prefix sh: <http://www.w3.org/ns/shacl#>.
+@prefix solid: <http://www.w3.org/ns/solid/terms#>.
+@prefix stat: <http://www.w3.org/ns/posix/stat#>.
+@prefix vcard: <http://www.w3.org/2006/vcard/ns#>.
+@prefix xsd: <http://www.w3.org/2001/XMLSchema#>.
+
+# What ODI Solid File Manager asks the pod for at each step of its journey. A step or transition has actions
+# (sdo:potentialAction); each names method, address and the shape of the data. Web annotations on a step
+# (oa:Annotation) say which terms its screen shows or lets you change.
+<> dcterms:title "ODI Solid File Manager: requests to the pod"@en;
+  dcterms:source <https://github.com/solid/solid-file-manager/tree/022222ab68730b3d714e053755cf405d49af6c29>;
+  dcterms:requires <odi-solid-file-manager.ujg.jsonld>.
+
+<#app-home-shown> a oa:Annotation; oa:motivatedBy oa:describing; oa:hasTarget <urn:ujg:odi-solid-file-manager:app-home>;
+  oa:hasBody pim:storage, solid:storage.
+<#app-folder-shown> a oa:Annotation; oa:motivatedBy oa:describing; oa:hasTarget <urn:ujg:odi-solid-file-manager:app-folder>;
+  oa:hasBody ldp:contains, dcterms:title, rdfs:label, dcterms:modified, stat:size.
+<#browse-list-shown> a oa:Annotation; oa:motivatedBy oa:describing; oa:hasTarget <urn:ujg:odi-solid-file-manager:browse-list>;
+  oa:hasBody ldp:contains, dcterms:title, rdfs:label, dcterms:modified, stat:size.
+<#browse-tree-shown> a oa:Annotation; oa:motivatedBy oa:describing; oa:hasTarget <urn:ujg:odi-solid-file-manager:browse-tree>;
+  oa:hasBody ldp:contains, dcterms:title, rdfs:label.
+<#move-dialog-shown> a oa:Annotation; oa:motivatedBy oa:describing; oa:hasTarget <urn:ujg:odi-solid-file-manager:move-dialog>;
+  oa:hasBody ldp:contains, dcterms:title, rdfs:label.
+<#move-chosen-shown> a oa:Annotation; oa:motivatedBy oa:describing; oa:hasTarget <urn:ujg:odi-solid-file-manager:move-chosen>;
+  oa:hasBody ldp:contains, dcterms:title, rdfs:label.
+<#recipient-same-host-shown> a oa:Annotation; oa:motivatedBy oa:describing; oa:hasTarget <urn:ujg:odi-solid-file-manager:recipient-same-host>;
+  oa:hasBody ldp:contains, dcterms:title, rdfs:label.
+<#share-suggest-shown> a oa:Annotation; oa:motivatedBy oa:describing; oa:hasTarget <urn:ujg:odi-solid-file-manager:share-suggest>;
+  oa:hasBody foaf:knows, vcard:fn, foaf:name, vcard:hasEmail.
+<#share-people-shown> a oa:Annotation; oa:motivatedBy oa:describing; oa:hasTarget <urn:ujg:odi-solid-file-manager:share-people>;
+  oa:hasBody vcard:fn, foaf:name, vcard:hasEmail.
+<#share-people-edited> a oa:Annotation; oa:motivatedBy oa:editing; oa:hasTarget <urn:ujg:odi-solid-file-manager:share-people>;
+  oa:hasBody acp:agent.
+<#access-list-shown> a oa:Annotation; oa:motivatedBy oa:describing; oa:hasTarget <urn:ujg:odi-solid-file-manager:access-list>;
+  oa:hasBody acp:allow.
+<#access-list-edited> a oa:Annotation; oa:motivatedBy oa:editing; oa:hasTarget <urn:ujg:odi-solid-file-manager:access-list>;
+  oa:hasBody acp:agent.
+<#account-menu-shown> a oa:Annotation; oa:motivatedBy oa:describing; oa:hasTarget <urn:ujg:odi-solid-file-manager:account-menu>;
+  oa:hasBody vcard:fn, foaf:name, vcard:hasEmail.
+
+<urn:ujg:odi-solid-file-manager:app-storages-loading> sdo:potentialAction <#app-storages-loading-1>, <#app-storages-loading-2>.
+<#app-storages-loading-1> a sdo:ReadAction; sdo:position 1; sdo:description "Your name and which storages you have."@en;
+  sdo:target [ a sdo:EntryPoint; sdo:httpMethod "GET"; sdo:urlTemplate "{webid}" ];
+  dcterms:conformsTo <#ProfileShape>;
+  dcterms:source <https://github.com/solid/solid-file-manager/blob/022222ab68730b3d714e053755cf405d49af6c29/app/lib/helpers/profileUtils.ts#L34>.
+<#app-storages-loading-2> a sdo:ReadAction; sdo:position 2; sdo:description "Only if the profile names no storage: reads the folders above the profile one by one until one says it is a storage."@en;
+  sdo:target [ a sdo:EntryPoint; sdo:httpMethod "GET"; sdo:urlTemplate "{pod}{folder}/" ];
+  dcterms:source <https://github.com/solid/solid-file-manager/blob/022222ab68730b3d714e053755cf405d49af6c29/app/lib/hooks/useSolidStorages.ts#L52>.
+
+<urn:ujg:odi-solid-file-manager:app-t7> sdo:potentialAction <#app-t7-1>.
+<#app-t7-1> a sdo:ReadAction; sdo:position 1; sdo:description "Refused or not found. The app asks up to three times, each time for another format."@en;
+  sdo:target [ a sdo:EntryPoint; sdo:httpMethod "GET"; sdo:urlTemplate "{webid}" ];
+  dcterms:source <https://github.com/solid/solid-file-manager/blob/022222ab68730b3d714e053755cf405d49af6c29/app/lib/helpers/profileUtils.ts#L34>.
+
+<urn:ujg:odi-solid-file-manager:browse-loading> sdo:potentialAction <#browse-loading-1>, <#browse-loading-2>.
+<#browse-loading-1> a sdo:ReadAction; sdo:position 1; sdo:description "What is in the folder, with date and size of each entry. Kept in memory, so the sidebar doesn’t ask again."@en;
+  sdo:target [ a sdo:EntryPoint; sdo:httpMethod "GET"; sdo:urlTemplate "{pod}{folder}/" ];
+  dcterms:conformsTo <#ContainerShape>;
+  dcterms:source <https://github.com/solid/solid-file-manager/blob/022222ab68730b3d714e053755cf405d49af6c29/app/lib/helpers/containerListingUtils.ts#L14>.
+<#browse-loading-2> a sdo:ReadAction; sdo:position 2; sdo:description "Only for files whose type isn’t in the list: asks for the type, one file after the other."@en;
+  sdo:target [ a sdo:EntryPoint; sdo:httpMethod "HEAD"; sdo:urlTemplate "{pod}{file}" ];
+  dcterms:source <https://github.com/solid/solid-file-manager/blob/022222ab68730b3d714e053755cf405d49af6c29/app/lib/helpers/containerListingUtils.ts#L32>.
+
+<urn:ujg:odi-solid-file-manager:browse-t3> sdo:potentialAction <#browse-t3-1>.
+<#browse-t3-1> a sdo:ReadAction; sdo:position 1; sdo:description "Refused, not found or no connection."@en;
+  sdo:target [ a sdo:EntryPoint; sdo:httpMethod "GET"; sdo:urlTemplate "{pod}{folder}/" ];
+  dcterms:source <https://github.com/solid/solid-file-manager/blob/022222ab68730b3d714e053755cf405d49af6c29/app/lib/helpers/containerListingUtils.ts#L14>.
+
+<urn:ujg:odi-solid-file-manager:browse-t4> sdo:potentialAction <#browse-t4-1>.
+<#browse-t4-1> a sdo:ReadAction; sdo:position 1; sdo:description "Refused, not found or no connection."@en;
+  sdo:target [ a sdo:EntryPoint; sdo:httpMethod "GET"; sdo:urlTemplate "{pod}{folder}/" ];
+  dcterms:source <https://github.com/solid/solid-file-manager/blob/022222ab68730b3d714e053755cf405d49af6c29/app/lib/helpers/containerListingUtils.ts#L14>.
+
+<urn:ujg:odi-solid-file-manager:browse-tree> sdo:potentialAction <#browse-tree-1>, <#browse-tree-2>.
+<#browse-tree-1> a sdo:ReadAction; sdo:position 1; sdo:description "The list of each folder you open here, unless it is still in memory."@en;
+  sdo:target [ a sdo:EntryPoint; sdo:httpMethod "GET"; sdo:urlTemplate "{pod}{folder}/" ];
+  dcterms:conformsTo <#ContainerShape>;
+  dcterms:source <https://github.com/solid/solid-file-manager/blob/022222ab68730b3d714e053755cf405d49af6c29/app/lib/helpers/containerListingUtils.ts#L14>.
+<#browse-tree-2> a sdo:ReadAction; sdo:position 2; sdo:description "Asks for the type of files too, although only folders are shown here."@en;
+  sdo:target [ a sdo:EntryPoint; sdo:httpMethod "HEAD"; sdo:urlTemplate "{pod}{file}" ];
+  dcterms:source <https://github.com/solid/solid-file-manager/blob/022222ab68730b3d714e053755cf405d49af6c29/app/lib/helpers/containerListingUtils.ts#L32>.
+
+<urn:ujg:odi-solid-file-manager:browse-t11> sdo:potentialAction <#browse-t11-1>.
+<#browse-t11-1> a sdo:ReadAction; sdo:position 1; sdo:description "Refused by the pod."@en;
+  sdo:target [ a sdo:EntryPoint; sdo:httpMethod "GET"; sdo:urlTemplate "{pod}{folder}/" ];
+  dcterms:source <https://github.com/solid/solid-file-manager/blob/022222ab68730b3d714e053755cf405d49af6c29/app/lib/helpers/containerListingUtils.ts#L14>.
+
+<urn:ujg:odi-solid-file-manager:upload-check> sdo:potentialAction <#upload-check-1>.
+<#upload-check-1> a sdo:ReadAction; sdo:position 1; sdo:description "The list, to compare names. Only if it isn’t in memory any more."@en;
+  sdo:target [ a sdo:EntryPoint; sdo:httpMethod "GET"; sdo:urlTemplate "{pod}{folder}/" ];
+  dcterms:conformsTo <#ContainerShape>;
+  dcterms:source <https://github.com/solid/solid-file-manager/blob/022222ab68730b3d714e053755cf405d49af6c29/app/lib/helpers/containerListingUtils.ts#L14>.
+
+<urn:ujg:odi-solid-file-manager:upload-t16> sdo:potentialAction <#upload-t16-1>.
+<#upload-t16-1> a sdo:CreateAction; sdo:position 1; sdo:description "One request per file, one after the other. The name is only a suggestion to the pod."@en;
+  sdo:target [ a sdo:EntryPoint; sdo:httpMethod "POST"; sdo:urlTemplate "{pod}{folder}/" ];
+  dcterms:source <https://github.com/solid/solid-file-manager/blob/022222ab68730b3d714e053755cf405d49af6c29/app/lib/helpers/uploadUtils.ts#L100>.
+
+<urn:ujg:odi-solid-file-manager:upload-t21> sdo:potentialAction <#upload-t21-1>.
+<#upload-t21-1> a sdo:CreateAction; sdo:position 1; sdo:description "Refused, or the connection dropped. Files sent before stay in the pod."@en;
+  sdo:target [ a sdo:EntryPoint; sdo:httpMethod "POST"; sdo:urlTemplate "{pod}{folder}/" ];
+  dcterms:source <https://github.com/solid/solid-file-manager/blob/022222ab68730b3d714e053755cf405d49af6c29/app/lib/helpers/uploadUtils.ts#L100>.
+
+<urn:ujg:odi-solid-file-manager:upload-t23> sdo:potentialAction <#upload-t23-1>.
+<#upload-t23-1> a sdo:UpdateAction; sdo:position 1; sdo:description "Replaces the whole file."@en;
+  sdo:target [ a sdo:EntryPoint; sdo:httpMethod "PUT"; sdo:urlTemplate "{pod}{file}" ];
+  dcterms:source <https://github.com/solid/solid-file-manager/blob/022222ab68730b3d714e053755cf405d49af6c29/app/lib/helpers/uploadUtils.ts#L162>.
+
+<urn:ujg:odi-solid-file-manager:upload-t24> sdo:potentialAction <#upload-t24-1>.
+<#upload-t24-1> a sdo:CreateAction; sdo:position 1; sdo:description "A new file with (1) added to the name. If that is taken too, (2), and so on."@en;
+  sdo:target [ a sdo:EntryPoint; sdo:httpMethod "POST"; sdo:urlTemplate "{pod}{folder}/" ];
+  dcterms:source <https://github.com/solid/solid-file-manager/blob/022222ab68730b3d714e053755cf405d49af6c29/app/lib/helpers/uploadUtils.ts#L100>.
+
+<urn:ujg:odi-solid-file-manager:upload-t25> sdo:potentialAction <#upload-t25-1>, <#upload-t25-2>.
+<#upload-t25-1> a sdo:UpdateAction; sdo:position 1; sdo:description "“Replace” refused by the pod."@en;
+  sdo:target [ a sdo:EntryPoint; sdo:httpMethod "PUT"; sdo:urlTemplate "{pod}{file}" ];
+  dcterms:source <https://github.com/solid/solid-file-manager/blob/022222ab68730b3d714e053755cf405d49af6c29/app/lib/helpers/uploadUtils.ts#L162>.
+<#upload-t25-2> a sdo:CreateAction; sdo:position 2; sdo:description "“Keep both” refused by the pod."@en;
+  sdo:target [ a sdo:EntryPoint; sdo:httpMethod "POST"; sdo:urlTemplate "{pod}{folder}/" ];
+  dcterms:source <https://github.com/solid/solid-file-manager/blob/022222ab68730b3d714e053755cf405d49af6c29/app/lib/helpers/uploadUtils.ts#L100>.
+
+<urn:ujg:odi-solid-file-manager:upload-t8> sdo:potentialAction <#upload-t8-1>, <#upload-t8-2>.
+<#upload-t8-1> a sdo:UpdateAction; sdo:position 1; sdo:description "Each folder and subfolder. If one exists already, it is simply used."@en;
+  sdo:target [ a sdo:EntryPoint; sdo:httpMethod "PUT"; sdo:urlTemplate "{pod}{folder}/{newFolder}/" ];
+  dcterms:source <https://github.com/solid/solid-file-manager/blob/022222ab68730b3d714e053755cf405d49af6c29/app/lib/helpers/uploadUtils.ts#L285>.
+<#upload-t8-2> a sdo:UpdateAction; sdo:position 2; sdo:description "Every file. A file with the same name is overwritten without a question."@en;
+  sdo:target [ a sdo:EntryPoint; sdo:httpMethod "PUT"; sdo:urlTemplate "{pod}{folder}/{newFile}" ];
+  dcterms:source <https://github.com/solid/solid-file-manager/blob/022222ab68730b3d714e053755cf405d49af6c29/app/lib/helpers/uploadUtils.ts#L257>.
+
+<urn:ujg:odi-solid-file-manager:upload-t11> sdo:potentialAction <#upload-t11-1>, <#upload-t11-2>.
+<#upload-t11-1> a sdo:UpdateAction; sdo:position 1; sdo:description "Each folder and subfolder. If one exists already, it is simply used."@en;
+  sdo:target [ a sdo:EntryPoint; sdo:httpMethod "PUT"; sdo:urlTemplate "{pod}{folder}/{newFolder}/" ];
+  dcterms:source <https://github.com/solid/solid-file-manager/blob/022222ab68730b3d714e053755cf405d49af6c29/app/lib/helpers/uploadUtils.ts#L285>.
+<#upload-t11-2> a sdo:UpdateAction; sdo:position 2; sdo:description "Every file. A file with the same name is overwritten without a question."@en;
+  sdo:target [ a sdo:EntryPoint; sdo:httpMethod "PUT"; sdo:urlTemplate "{pod}{folder}/{newFile}" ];
+  dcterms:source <https://github.com/solid/solid-file-manager/blob/022222ab68730b3d714e053755cf405d49af6c29/app/lib/helpers/uploadUtils.ts#L257>.
+
+<urn:ujg:odi-solid-file-manager:upload-t28> sdo:potentialAction <#upload-t28-1>.
+<#upload-t28-1> a sdo:UpdateAction; sdo:position 1; sdo:description "Refused for some files. The others stay in the pod."@en;
+  sdo:target [ a sdo:EntryPoint; sdo:httpMethod "PUT"; sdo:urlTemplate "{pod}{folder}/{newFile}" ];
+  dcterms:source <https://github.com/solid/solid-file-manager/blob/022222ab68730b3d714e053755cf405d49af6c29/app/lib/helpers/uploadUtils.ts#L257>.
+
+<urn:ujg:odi-solid-file-manager:app-t17> sdo:potentialAction <#app-t17-1>.
+<#app-t17-1> a sdo:ReadAction; sdo:position 1; sdo:description "The list again, about a second later."@en;
+  sdo:target [ a sdo:EntryPoint; sdo:httpMethod "GET"; sdo:urlTemplate "{pod}{folder}/" ];
+  dcterms:conformsTo <#ContainerShape>;
+  dcterms:source <https://github.com/solid/solid-file-manager/blob/022222ab68730b3d714e053755cf405d49af6c29/app/components/file-manager/hooks/useContainerBrowse.ts#L79>.
+
+<urn:ujg:odi-solid-file-manager:newfolder-t1> sdo:potentialAction <#newfolder-t1-1>, <#newfolder-t1-2>.
+<#newfolder-t1-1> a sdo:ReadAction; sdo:position 1; sdo:description "Checks that the folder you are in is still there."@en;
+  sdo:target [ a sdo:EntryPoint; sdo:httpMethod "GET"; sdo:urlTemplate "{pod}{folder}/" ];
+  dcterms:source <https://github.com/solid/solid-file-manager/blob/022222ab68730b3d714e053755cf405d49af6c29/app/components/NewFolderDialog.tsx#L67>.
+<#newfolder-t1-2> a sdo:UpdateAction; sdo:position 2; sdo:description "The new, empty folder."@en;
+  sdo:target [ a sdo:EntryPoint; sdo:httpMethod "PUT"; sdo:urlTemplate "{pod}{folder}/{newFolder}/" ];
+  dcterms:source <https://github.com/solid/solid-file-manager/blob/022222ab68730b3d714e053755cf405d49af6c29/app/components/NewFolderDialog.tsx#L76>.
+
+<urn:ujg:odi-solid-file-manager:newfolder-t3> sdo:potentialAction <#newfolder-t3-1>.
+<#newfolder-t3-1> a sdo:ReadAction; sdo:position 1; sdo:description "The list again."@en;
+  sdo:target [ a sdo:EntryPoint; sdo:httpMethod "GET"; sdo:urlTemplate "{pod}{folder}/" ];
+  dcterms:conformsTo <#ContainerShape>;
+  dcterms:source <https://github.com/solid/solid-file-manager/blob/022222ab68730b3d714e053755cf405d49af6c29/app/components/file-manager/hooks/useContainerBrowse.ts#L79>.
+
+<urn:ujg:odi-solid-file-manager:newfolder-t4> sdo:potentialAction <#newfolder-t4-1>.
+<#newfolder-t4-1> a sdo:UpdateAction; sdo:position 1; sdo:description "Refused by the pod."@en;
+  sdo:target [ a sdo:EntryPoint; sdo:httpMethod "PUT"; sdo:urlTemplate "{pod}{folder}/{newFolder}/" ];
+  dcterms:source <https://github.com/solid/solid-file-manager/blob/022222ab68730b3d714e053755cf405d49af6c29/app/components/NewFolderDialog.tsx#L76>.
+
+<urn:ujg:odi-solid-file-manager:preview-loading> sdo:potentialAction <#preview-loading-1>.
+<#preview-loading-1> a sdo:ReadAction; sdo:position 1; sdo:description "The whole file, also for types that can’t be previewed: the type is only known afterwards."@en;
+  sdo:target [ a sdo:EntryPoint; sdo:httpMethod "GET"; sdo:urlTemplate "{pod}{file}" ];
+  dcterms:source <https://github.com/solid/solid-file-manager/blob/022222ab68730b3d714e053755cf405d49af6c29/app/components/PreviewModal.tsx#L83>.
+
+<urn:ujg:odi-solid-file-manager:preview-t6> sdo:potentialAction <#preview-t6-1>.
+<#preview-t6-1> a sdo:ReadAction; sdo:position 1; sdo:description "Refused or not found."@en;
+  sdo:target [ a sdo:EntryPoint; sdo:httpMethod "GET"; sdo:urlTemplate "{pod}{file}" ];
+  dcterms:source <https://github.com/solid/solid-file-manager/blob/022222ab68730b3d714e053755cf405d49af6c29/app/components/PreviewModal.tsx#L83>.
+
+<urn:ujg:odi-solid-file-manager:download-file> sdo:potentialAction <#download-file-1>.
+<#download-file-1> a sdo:ReadAction; sdo:position 1; sdo:description "The whole file."@en;
+  sdo:target [ a sdo:EntryPoint; sdo:httpMethod "GET"; sdo:urlTemplate "{pod}{file}" ];
+  dcterms:source <https://github.com/solid/solid-file-manager/blob/022222ab68730b3d714e053755cf405d49af6c29/app/lib/helpers/downloadUtils.ts#L15>.
+
+<urn:ujg:odi-solid-file-manager:download-t4> sdo:potentialAction <#download-t4-1>.
+<#download-t4-1> a sdo:ReadAction; sdo:position 1; sdo:description "Refused or not found."@en;
+  sdo:target [ a sdo:EntryPoint; sdo:httpMethod "GET"; sdo:urlTemplate "{pod}{file}" ];
+  dcterms:source <https://github.com/solid/solid-file-manager/blob/022222ab68730b3d714e053755cf405d49af6c29/app/lib/helpers/downloadUtils.ts#L15>.
+
+<urn:ujg:odi-solid-file-manager:download-zip> sdo:potentialAction <#download-zip-1>, <#download-zip-2>.
+<#download-zip-1> a sdo:ReadAction; sdo:position 1; sdo:description "The list of the folder and of each folder below."@en;
+  sdo:target [ a sdo:EntryPoint; sdo:httpMethod "GET"; sdo:urlTemplate "{pod}{folder}/" ];
+  dcterms:conformsTo <#ContainerShape>;
+  dcterms:source <https://github.com/solid/solid-file-manager/blob/022222ab68730b3d714e053755cf405d49af6c29/app/lib/helpers/downloadUtils.ts#L65>.
+<#download-zip-2> a sdo:ReadAction; sdo:position 2; sdo:description "Every file, one after the other. A file that can’t be read is left out."@en;
+  sdo:target [ a sdo:EntryPoint; sdo:httpMethod "GET"; sdo:urlTemplate "{pod}{file}" ];
+  dcterms:source <https://github.com/solid/solid-file-manager/blob/022222ab68730b3d714e053755cf405d49af6c29/app/lib/helpers/downloadUtils.ts#L77>.
+
+<urn:ujg:odi-solid-file-manager:download-t6> sdo:potentialAction <#download-t6-1>.
+<#download-t6-1> a sdo:ReadAction; sdo:position 1; sdo:description "Refused for one folder, which stops the whole download."@en;
+  sdo:target [ a sdo:EntryPoint; sdo:httpMethod "GET"; sdo:urlTemplate "{pod}{folder}/" ];
+  dcterms:source <https://github.com/solid/solid-file-manager/blob/022222ab68730b3d714e053755cf405d49af6c29/app/lib/helpers/downloadUtils.ts#L65>.
+
+<urn:ujg:odi-solid-file-manager:share-dialog> sdo:potentialAction <#share-dialog-1>, <#share-dialog-2>, <#share-dialog-3>.
+<#share-dialog-1> a sdo:ReadAction; sdo:position 1; sdo:description "Name and email of each person your profile knows, for the suggestions. A person whose profile can’t be read is listed by address."@en;
+  sdo:target [ a sdo:EntryPoint; sdo:httpMethod "GET"; sdo:urlTemplate "{theirWebid}" ];
+  dcterms:conformsTo <#ProfileShape>;
+  dcterms:source <https://github.com/solid/solid-file-manager/blob/022222ab68730b3d714e053755cf405d49af6c29/app/lib/helpers/contactUtils.ts#L31>.
+<#share-dialog-2> a sdo:ReadAction; sdo:position 2; sdo:description "Asks the pod where the access rules are."@en;
+  sdo:target [ a sdo:EntryPoint; sdo:httpMethod "HEAD"; sdo:urlTemplate "{pod}{path}" ];
+  dcterms:source <https://github.com/solid/solid-file-manager/blob/022222ab68730b3d714e053755cf405d49af6c29/app/lib/helpers/acpUtils.ts#L48>.
+<#share-dialog-3> a sdo:ReadAction; sdo:position 3; sdo:description "Who is listed already. “Not found” means nobody."@en;
+  sdo:target [ a sdo:EntryPoint; sdo:httpMethod "GET"; sdo:urlTemplate "{pod}{path}.acr" ];
+  dcterms:conformsTo <#AccessControlResourceShape>;
+  dcterms:source <https://github.com/solid/solid-file-manager/blob/022222ab68730b3d714e053755cf405d49af6c29/app/lib/helpers/acpUtils.ts#L429>.
+
+<urn:ujg:odi-solid-file-manager:access-reading> sdo:potentialAction <#access-reading-1>, <#access-reading-2>.
+<#access-reading-1> a sdo:ReadAction; sdo:position 1; sdo:description "Asks the pod where the access rules are."@en;
+  sdo:target [ a sdo:EntryPoint; sdo:httpMethod "HEAD"; sdo:urlTemplate "{pod}{path}" ];
+  dcterms:source <https://github.com/solid/solid-file-manager/blob/022222ab68730b3d714e053755cf405d49af6c29/app/lib/helpers/acpUtils.ts#L48>.
+<#access-reading-2> a sdo:ReadAction; sdo:position 2; sdo:description "Who is listed already. “Not found” means nobody."@en;
+  sdo:target [ a sdo:EntryPoint; sdo:httpMethod "GET"; sdo:urlTemplate "{pod}{path}.acr" ];
+  dcterms:conformsTo <#AccessControlResourceShape>;
+  dcterms:source <https://github.com/solid/solid-file-manager/blob/022222ab68730b3d714e053755cf405d49af6c29/app/lib/helpers/acpUtils.ts#L429>.
+
+<urn:ujg:odi-solid-file-manager:share-adding> sdo:potentialAction <#share-adding-1>.
+<#share-adding-1> a sdo:ReadAction; sdo:position 1; sdo:description "Their name and email. If this fails, the person is added anyway, just with the address."@en;
+  sdo:target [ a sdo:EntryPoint; sdo:httpMethod "GET"; sdo:urlTemplate "{theirWebid}" ];
+  dcterms:conformsTo <#ProfileShape>;
+  dcterms:source <https://github.com/solid/solid-file-manager/blob/022222ab68730b3d714e053755cf405d49af6c29/app/components/ShareDialog.tsx#L156>.
+
+<urn:ujg:odi-solid-file-manager:share-t16> sdo:potentialAction <#share-t16-1>, <#share-t16-2>.
+<#share-t16-1> a sdo:ReadAction; sdo:position 1; sdo:description "Asks the pod where the access rules are."@en;
+  sdo:target [ a sdo:EntryPoint; sdo:httpMethod "HEAD"; sdo:urlTemplate "{pod}{path}" ];
+  dcterms:source <https://github.com/solid/solid-file-manager/blob/022222ab68730b3d714e053755cf405d49af6c29/app/lib/helpers/acpUtils.ts#L48>.
+<#share-t16-2> a sdo:ReadAction; sdo:position 2; sdo:description "The rules so far. “Not found” is normal the first time."@en;
+  sdo:target [ a sdo:EntryPoint; sdo:httpMethod "GET"; sdo:urlTemplate "{pod}{path}.acr" ];
+  dcterms:conformsTo <#AccessControlResourceShape>;
+  dcterms:source <https://github.com/solid/solid-file-manager/blob/022222ab68730b3d714e053755cf405d49af6c29/app/lib/helpers/acpUtils.ts#L138>.
+
+<urn:ujg:odi-solid-file-manager:share-t18> sdo:potentialAction <#share-t18-1>.
+<#share-t18-1> a sdo:UpdateAction; sdo:position 1; sdo:description "Creates the rules, with an entry for each person. No entry names a real right, so the pod still refuses these people (reported publicly as issue 107)."@en;
+  sdo:target [ a sdo:EntryPoint; sdo:httpMethod "PUT"; sdo:urlTemplate "{pod}{path}.acr" ];
+  dcterms:conformsTo <#AccessControlResourceShape>;
+  dcterms:source <https://github.com/solid/solid-file-manager/blob/022222ab68730b3d714e053755cf405d49af6c29/app/lib/helpers/acpUtils.ts#L343>.
+
+<urn:ujg:odi-solid-file-manager:share-t19> sdo:potentialAction <#share-t19-1>.
+<#share-t19-1> a sdo:UpdateAction; sdo:position 1; sdo:description "Saves the old rules unchanged: the new people aren’t added (also in issue 107)."@en;
+  sdo:target [ a sdo:EntryPoint; sdo:httpMethod "PUT"; sdo:urlTemplate "{pod}{path}.acr" ];
+  dcterms:conformsTo <#AccessControlResourceShape>;
+  dcterms:source <https://github.com/solid/solid-file-manager/blob/022222ab68730b3d714e053755cf405d49af6c29/app/lib/helpers/acpUtils.ts#L343>.
+
+<urn:ujg:odi-solid-file-manager:share-t20> sdo:potentialAction <#share-t20-1>.
+<#share-t20-1> a sdo:UpdateAction; sdo:position 1; sdo:description "The same kind of file, next to the shared one."@en;
+  sdo:target [ a sdo:EntryPoint; sdo:httpMethod "PUT"; sdo:urlTemplate "{pod}{path}.acr" ];
+  dcterms:conformsTo <#AccessControlResourceShape>;
+  dcterms:source <https://github.com/solid/solid-file-manager/blob/022222ab68730b3d714e053755cf405d49af6c29/app/lib/helpers/acpUtils.ts#L343>.
+
+<urn:ujg:odi-solid-file-manager:share-t21> sdo:potentialAction <#share-t21-1>.
+<#share-t21-1> a sdo:ReadAction; sdo:position 1; sdo:description "Refused, for example because you may not manage access here."@en;
+  sdo:target [ a sdo:EntryPoint; sdo:httpMethod "GET"; sdo:urlTemplate "{pod}{path}.acr" ];
+  dcterms:source <https://github.com/solid/solid-file-manager/blob/022222ab68730b3d714e053755cf405d49af6c29/app/lib/helpers/acpUtils.ts#L138>.
+
+<urn:ujg:odi-solid-file-manager:share-t25> sdo:potentialAction <#share-t25-1>.
+<#share-t25-1> a sdo:UpdateAction; sdo:position 1; sdo:description "Refused by the pod."@en;
+  sdo:target [ a sdo:EntryPoint; sdo:httpMethod "PUT"; sdo:urlTemplate "{pod}{path}.acr" ];
+  dcterms:source <https://github.com/solid/solid-file-manager/blob/022222ab68730b3d714e053755cf405d49af6c29/app/lib/helpers/acpUtils.ts#L343>.
+
+<urn:ujg:odi-solid-file-manager:share-t26> sdo:potentialAction <#share-t26-1>.
+<#share-t26-1> a sdo:UpdateAction; sdo:position 1; sdo:description "Refused by the pod."@en;
+  sdo:target [ a sdo:EntryPoint; sdo:httpMethod "PUT"; sdo:urlTemplate "{pod}{path}.acr" ];
+  dcterms:source <https://github.com/solid/solid-file-manager/blob/022222ab68730b3d714e053755cf405d49af6c29/app/lib/helpers/acpUtils.ts#L343>.
+
+<urn:ujg:odi-solid-file-manager:share-success> sdo:potentialAction <#share-success-1>, <#share-success-2>.
+<#share-success-1> a sdo:ReadAction; sdo:position 1; sdo:description "Asks the pod where the access rules are."@en;
+  sdo:target [ a sdo:EntryPoint; sdo:httpMethod "HEAD"; sdo:urlTemplate "{pod}{path}" ];
+  dcterms:source <https://github.com/solid/solid-file-manager/blob/022222ab68730b3d714e053755cf405d49af6c29/app/lib/helpers/acpUtils.ts#L48>.
+<#share-success-2> a sdo:ReadAction; sdo:position 2; sdo:description "Reads the list of people again. As soon as the answer is there, the window closes."@en;
+  sdo:target [ a sdo:EntryPoint; sdo:httpMethod "GET"; sdo:urlTemplate "{pod}{path}.acr" ];
+  dcterms:conformsTo <#AccessControlResourceShape>;
+  dcterms:source <https://github.com/solid/solid-file-manager/blob/022222ab68730b3d714e053755cf405d49af6c29/app/lib/helpers/acpUtils.ts#L429>.
+
+<urn:ujg:odi-solid-file-manager:access-t6> sdo:potentialAction <#access-t6-1>, <#access-t6-2>.
+<#access-t6-1> a sdo:ReadAction; sdo:position 1; sdo:description "Asks the pod where the access rules are."@en;
+  sdo:target [ a sdo:EntryPoint; sdo:httpMethod "HEAD"; sdo:urlTemplate "{pod}{path}" ];
+  dcterms:source <https://github.com/solid/solid-file-manager/blob/022222ab68730b3d714e053755cf405d49af6c29/app/lib/helpers/acpUtils.ts#L48>.
+<#access-t6-2> a sdo:ReadAction; sdo:position 2; sdo:description "The rules as they are now."@en;
+  sdo:target [ a sdo:EntryPoint; sdo:httpMethod "GET"; sdo:urlTemplate "{pod}{path}.acr" ];
+  dcterms:conformsTo <#AccessControlResourceShape>;
+  dcterms:source <https://github.com/solid/solid-file-manager/blob/022222ab68730b3d714e053755cf405d49af6c29/app/lib/helpers/acpUtils.ts#L507>.
+
+<urn:ujg:odi-solid-file-manager:access-t8> sdo:potentialAction <#access-t8-1>, <#access-t8-2>.
+<#access-t8-1> a sdo:UpdateAction; sdo:position 1; sdo:description "The whole file without this person’s WebID. The empty entry stays in it."@en;
+  sdo:target [ a sdo:EntryPoint; sdo:httpMethod "PUT"; sdo:urlTemplate "{pod}{path}.acr" ];
+  dcterms:conformsTo <#AccessControlResourceShape>;
+  dcterms:source <https://github.com/solid/solid-file-manager/blob/022222ab68730b3d714e053755cf405d49af6c29/app/lib/helpers/acpUtils.ts#L544>.
+<#access-t8-2> a sdo:ReadAction; sdo:position 2; sdo:description "Reads the list of people again."@en;
+  sdo:target [ a sdo:EntryPoint; sdo:httpMethod "GET"; sdo:urlTemplate "{pod}{path}.acr" ];
+  dcterms:conformsTo <#AccessControlResourceShape>;
+  dcterms:source <https://github.com/solid/solid-file-manager/blob/022222ab68730b3d714e053755cf405d49af6c29/app/lib/helpers/acpUtils.ts#L429>.
+
+<urn:ujg:odi-solid-file-manager:access-t9> sdo:potentialAction <#access-t9-1>, <#access-t9-2>.
+<#access-t9-1> a sdo:UpdateAction; sdo:position 1; sdo:description "The whole file without this person’s WebID. The empty entry stays in it."@en;
+  sdo:target [ a sdo:EntryPoint; sdo:httpMethod "PUT"; sdo:urlTemplate "{pod}{path}.acr" ];
+  dcterms:conformsTo <#AccessControlResourceShape>;
+  dcterms:source <https://github.com/solid/solid-file-manager/blob/022222ab68730b3d714e053755cf405d49af6c29/app/lib/helpers/acpUtils.ts#L544>.
+<#access-t9-2> a sdo:ReadAction; sdo:position 2; sdo:description "Reads the list of people again."@en;
+  sdo:target [ a sdo:EntryPoint; sdo:httpMethod "GET"; sdo:urlTemplate "{pod}{path}.acr" ];
+  dcterms:conformsTo <#AccessControlResourceShape>;
+  dcterms:source <https://github.com/solid/solid-file-manager/blob/022222ab68730b3d714e053755cf405d49af6c29/app/lib/helpers/acpUtils.ts#L429>.
+
+<urn:ujg:odi-solid-file-manager:access-t10> sdo:potentialAction <#access-t10-1>.
+<#access-t10-1> a sdo:UpdateAction; sdo:position 1; sdo:description "Reading or saving is refused. The person stays in the list."@en;
+  sdo:target [ a sdo:EntryPoint; sdo:httpMethod "PUT"; sdo:urlTemplate "{pod}{path}.acr" ];
+  dcterms:source <https://github.com/solid/solid-file-manager/blob/022222ab68730b3d714e053755cf405d49af6c29/app/lib/helpers/acpUtils.ts#L544>.
+
+<urn:ujg:odi-solid-file-manager:access-t14> sdo:potentialAction <#access-t14-1>.
+<#access-t14-1> a sdo:UpdateAction; sdo:position 1; sdo:description "Saves the rules unchanged: the person isn’t added again (also in issue 107)."@en;
+  sdo:target [ a sdo:EntryPoint; sdo:httpMethod "PUT"; sdo:urlTemplate "{pod}{path}.acr" ];
+  dcterms:conformsTo <#AccessControlResourceShape>;
+  dcterms:source <https://github.com/solid/solid-file-manager/blob/022222ab68730b3d714e053755cf405d49af6c29/app/lib/helpers/acpUtils.ts#L343>.
+
+<urn:ujg:odi-solid-file-manager:recipient-same-host> sdo:potentialAction <#recipient-same-host-1>.
+<#recipient-same-host-1> a sdo:ReadAction; sdo:position 1; sdo:description "What is in the other person’s folder."@en;
+  sdo:target [ a sdo:EntryPoint; sdo:httpMethod "GET"; sdo:urlTemplate "{ownerPod}{folder}/" ];
+  dcterms:conformsTo <#ContainerShape>;
+  dcterms:source <https://github.com/solid/solid-file-manager/blob/022222ab68730b3d714e053755cf405d49af6c29/app/lib/helpers/containerListingUtils.ts#L14>.
+
+<urn:ujg:odi-solid-file-manager:recipient-t18> sdo:potentialAction <#recipient-t18-1>.
+<#recipient-t18-1> a sdo:ReadAction; sdo:position 1; sdo:description "Refused by the owner’s pod."@en;
+  sdo:target [ a sdo:EntryPoint; sdo:httpMethod "GET"; sdo:urlTemplate "{ownerPod}{folder}/" ];
+  dcterms:source <https://github.com/solid/solid-file-manager/blob/022222ab68730b3d714e053755cf405d49af6c29/app/lib/helpers/containerListingUtils.ts#L14>.
+
+<urn:ujg:odi-solid-file-manager:rename-t1> sdo:potentialAction <#rename-t1-1>.
+<#rename-t1-1> a sdo:ReadAction; sdo:position 1; sdo:description "Is the new name free? Only “not found” counts as free."@en;
+  sdo:target [ a sdo:EntryPoint; sdo:httpMethod "HEAD"; sdo:urlTemplate "{pod}{folder}/{newFile}" ];
+  dcterms:source <https://github.com/solid/solid-file-manager/blob/022222ab68730b3d714e053755cf405d49af6c29/app/components/RenameDialog.tsx#L77>.
+
+<urn:ujg:odi-solid-file-manager:rename-t3> sdo:potentialAction <#rename-t3-1>, <#rename-t3-2>, <#rename-t3-3>, <#rename-t3-4>, <#rename-t3-5>, <#rename-t3-6>.
+<#rename-t3-1> a sdo:ReadAction; sdo:position 1; sdo:description "The file with its old name. For a folder: every file in it."@en;
+  sdo:target [ a sdo:EntryPoint; sdo:httpMethod "GET"; sdo:urlTemplate "{pod}{file}" ];
+  dcterms:source <https://github.com/solid/solid-file-manager/blob/022222ab68730b3d714e053755cf405d49af6c29/app/components/RenameDialog.tsx#L96>.
+<#rename-t3-2> a sdo:UpdateAction; sdo:position 2; sdo:description "A copy with the new name."@en;
+  sdo:target [ a sdo:EntryPoint; sdo:httpMethod "PUT"; sdo:urlTemplate "{pod}{folder}/{newFile}" ];
+  dcterms:source <https://github.com/solid/solid-file-manager/blob/022222ab68730b3d714e053755cf405d49af6c29/app/components/RenameDialog.tsx#L99>.
+<#rename-t3-3> a sdo:DeleteAction; sdo:position 3; sdo:description "The file with the old name."@en;
+  sdo:target [ a sdo:EntryPoint; sdo:httpMethod "DELETE"; sdo:urlTemplate "{pod}{file}" ];
+  dcterms:source <https://github.com/solid/solid-file-manager/blob/022222ab68730b3d714e053755cf405d49af6c29/app/components/RenameDialog.tsx#L104>.
+<#rename-t3-4> a sdo:UpdateAction; sdo:position 4; sdo:description "Only for a folder: creates it with the new name first, then copies everything into it."@en;
+  sdo:target [ a sdo:EntryPoint; sdo:httpMethod "PUT"; sdo:urlTemplate "{pod}{folder}/{newFolder}/" ];
+  dcterms:source <https://github.com/solid/solid-file-manager/blob/022222ab68730b3d714e053755cf405d49af6c29/app/components/RenameDialog.tsx#L89>.
+<#rename-t3-5> a sdo:ReadAction; sdo:position 5; sdo:description "Only for a folder: the list of the old folder, and of each folder below."@en;
+  sdo:target [ a sdo:EntryPoint; sdo:httpMethod "GET"; sdo:urlTemplate "{pod}{folder}/" ];
+  dcterms:conformsTo <#ContainerShape>;
+  dcterms:source <https://github.com/solid/solid-file-manager/blob/022222ab68730b3d714e053755cf405d49af6c29/app/lib/helpers/copyUtils.ts#L117>.
+<#rename-t3-6> a sdo:DeleteAction; sdo:position 6; sdo:description "Only for a folder: the old folder, after everything in it."@en;
+  sdo:target [ a sdo:EntryPoint; sdo:httpMethod "DELETE"; sdo:urlTemplate "{pod}{folder}/" ];
+  dcterms:source <https://github.com/solid/solid-file-manager/blob/022222ab68730b3d714e053755cf405d49af6c29/app/components/RenameDialog.tsx#L93>.
+
+<urn:ujg:odi-solid-file-manager:rename-t5> sdo:potentialAction <#rename-t5-1>.
+<#rename-t5-1> a sdo:UpdateAction; sdo:position 1; sdo:description "Reading, writing or deleting is refused. Copies made so far stay in the pod."@en;
+  sdo:target [ a sdo:EntryPoint; sdo:httpMethod "PUT"; sdo:urlTemplate "{pod}{folder}/{newFile}" ];
+  dcterms:source <https://github.com/solid/solid-file-manager/blob/022222ab68730b3d714e053755cf405d49af6c29/app/components/RenameDialog.tsx#L99>.
+
+<urn:ujg:odi-solid-file-manager:move-dialog> sdo:potentialAction <#move-dialog-1>.
+<#move-dialog-1> a sdo:ReadAction; sdo:position 1; sdo:description "The folders of this storage, for each folder you open."@en;
+  sdo:target [ a sdo:EntryPoint; sdo:httpMethod "GET"; sdo:urlTemplate "{pod}{folder}/" ];
+  dcterms:conformsTo <#ContainerShape>;
+  dcterms:source <https://github.com/solid/solid-file-manager/blob/022222ab68730b3d714e053755cf405d49af6c29/app/lib/hooks/useFolderTree.ts#L93>.
+
+<urn:ujg:odi-solid-file-manager:move-t5> sdo:potentialAction <#move-t5-1>, <#move-t5-2>, <#move-t5-3>.
+<#move-t5-1> a sdo:ReadAction; sdo:position 1; sdo:description "The list of the chosen folder, to see whether the name is free. Only if it isn’t in memory."@en;
+  sdo:target [ a sdo:EntryPoint; sdo:httpMethod "GET"; sdo:urlTemplate "{pod}{destination}/" ];
+  dcterms:conformsTo <#ContainerShape>;
+  dcterms:source <https://github.com/solid/solid-file-manager/blob/022222ab68730b3d714e053755cf405d49af6c29/app/lib/helpers/moveUtils.ts#L63>.
+<#move-t5-2> a sdo:ReadAction; sdo:position 2; sdo:description "The whole file."@en;
+  sdo:target [ a sdo:EntryPoint; sdo:httpMethod "GET"; sdo:urlTemplate "{pod}{file}" ];
+  dcterms:source <https://github.com/solid/solid-file-manager/blob/022222ab68730b3d714e053755cf405d49af6c29/app/lib/helpers/moveUtils.ts#L144>.
+<#move-t5-3> a sdo:CreateAction; sdo:position 3; sdo:description "A copy in the chosen folder. The name is only a suggestion to the pod."@en;
+  sdo:target [ a sdo:EntryPoint; sdo:httpMethod "POST"; sdo:urlTemplate "{pod}{destination}/" ];
+  dcterms:source <https://github.com/solid/solid-file-manager/blob/022222ab68730b3d714e053755cf405d49af6c29/app/lib/helpers/slugUtils.ts#L56>.
+
+<urn:ujg:odi-solid-file-manager:move-t6> sdo:potentialAction <#move-t6-1>.
+<#move-t6-1> a sdo:ReadAction; sdo:position 1; sdo:description "The list of the chosen folder, to see whether the name is free. Only if it isn’t in memory."@en;
+  sdo:target [ a sdo:EntryPoint; sdo:httpMethod "GET"; sdo:urlTemplate "{pod}{destination}/" ];
+  dcterms:conformsTo <#ContainerShape>;
+  dcterms:source <https://github.com/solid/solid-file-manager/blob/022222ab68730b3d714e053755cf405d49af6c29/app/lib/helpers/moveUtils.ts#L63>.
+
+<urn:ujg:odi-solid-file-manager:move-t8> sdo:potentialAction <#move-t8-1>, <#move-t8-2>, <#move-t8-3>.
+<#move-t8-1> a sdo:ReadAction; sdo:position 1; sdo:description "The whole file."@en;
+  sdo:target [ a sdo:EntryPoint; sdo:httpMethod "GET"; sdo:urlTemplate "{pod}{file}" ];
+  dcterms:source <https://github.com/solid/solid-file-manager/blob/022222ab68730b3d714e053755cf405d49af6c29/app/lib/helpers/moveUtils.ts#L144>.
+<#move-t8-2> a sdo:UpdateAction; sdo:position 2; sdo:description "“Replace”: overwrites the file that is there."@en;
+  sdo:target [ a sdo:EntryPoint; sdo:httpMethod "PUT"; sdo:urlTemplate "{pod}{destination}/{file}" ];
+  dcterms:source <https://github.com/solid/solid-file-manager/blob/022222ab68730b3d714e053755cf405d49af6c29/app/lib/helpers/moveUtils.ts#L117>.
+<#move-t8-3> a sdo:CreateAction; sdo:position 3; sdo:description "“Keep both”: a copy with (1) added to the name."@en;
+  sdo:target [ a sdo:EntryPoint; sdo:httpMethod "POST"; sdo:urlTemplate "{pod}{destination}/" ];
+  dcterms:source <https://github.com/solid/solid-file-manager/blob/022222ab68730b3d714e053755cf405d49af6c29/app/lib/helpers/slugUtils.ts#L56>.
+
+<urn:ujg:odi-solid-file-manager:move-t10> sdo:potentialAction <#move-t10-1>.
+<#move-t10-1> a sdo:DeleteAction; sdo:position 1; sdo:description "The original, once the copy is there."@en;
+  sdo:target [ a sdo:EntryPoint; sdo:httpMethod "DELETE"; sdo:urlTemplate "{pod}{file}" ];
+  dcterms:source <https://github.com/solid/solid-file-manager/blob/022222ab68730b3d714e053755cf405d49af6c29/app/lib/helpers/moveUtils.ts#L224>.
+
+<urn:ujg:odi-solid-file-manager:move-t11> sdo:potentialAction <#move-t11-1>.
+<#move-t11-1> a sdo:DeleteAction; sdo:position 1; sdo:description "Refused by the pod. The file is now in both folders."@en;
+  sdo:target [ a sdo:EntryPoint; sdo:httpMethod "DELETE"; sdo:urlTemplate "{pod}{file}" ];
+  dcterms:source <https://github.com/solid/solid-file-manager/blob/022222ab68730b3d714e053755cf405d49af6c29/app/lib/helpers/moveUtils.ts#L224>.
+
+<urn:ujg:odi-solid-file-manager:move-t12> sdo:potentialAction <#move-t12-1>.
+<#move-t12-1> a sdo:CreateAction; sdo:position 1; sdo:description "No answer from the pod, so nobody knows whether the copy arrived. The original stays."@en;
+  sdo:target [ a sdo:EntryPoint; sdo:httpMethod "POST"; sdo:urlTemplate "{pod}{destination}/" ];
+  dcterms:source <https://github.com/solid/solid-file-manager/blob/022222ab68730b3d714e053755cf405d49af6c29/app/lib/helpers/slugUtils.ts#L56>.
+
+<urn:ujg:odi-solid-file-manager:move-t13> sdo:potentialAction <#move-t13-1>.
+<#move-t13-1> a sdo:CreateAction; sdo:position 1; sdo:description "Refused by the pod. The original stays."@en;
+  sdo:target [ a sdo:EntryPoint; sdo:httpMethod "POST"; sdo:urlTemplate "{pod}{destination}/" ];
+  dcterms:source <https://github.com/solid/solid-file-manager/blob/022222ab68730b3d714e053755cf405d49af6c29/app/lib/helpers/slugUtils.ts#L56>.
+
+<urn:ujg:odi-solid-file-manager:copy-copying> sdo:potentialAction <#copy-copying-1>, <#copy-copying-2>, <#copy-copying-3>.
+<#copy-copying-1> a sdo:ReadAction; sdo:position 1; sdo:description "Is “Copy of …” free? If not, asks for the next number."@en;
+  sdo:target [ a sdo:EntryPoint; sdo:httpMethod "HEAD"; sdo:urlTemplate "{pod}{folder}/{newFile}" ];
+  dcterms:source <https://github.com/solid/solid-file-manager/blob/022222ab68730b3d714e053755cf405d49af6c29/app/lib/helpers/copyUtils.ts#L59>.
+<#copy-copying-2> a sdo:ReadAction; sdo:position 2; sdo:description "The whole file."@en;
+  sdo:target [ a sdo:EntryPoint; sdo:httpMethod "GET"; sdo:urlTemplate "{pod}{file}" ];
+  dcterms:source <https://github.com/solid/solid-file-manager/blob/022222ab68730b3d714e053755cf405d49af6c29/app/lib/helpers/copyUtils.ts#L104>.
+<#copy-copying-3> a sdo:UpdateAction; sdo:position 3; sdo:description "The copy, in the same folder."@en;
+  sdo:target [ a sdo:EntryPoint; sdo:httpMethod "PUT"; sdo:urlTemplate "{pod}{folder}/{newFile}" ];
+  dcterms:source <https://github.com/solid/solid-file-manager/blob/022222ab68730b3d714e053755cf405d49af6c29/app/lib/helpers/copyUtils.ts#L106>.
+
+<urn:ujg:odi-solid-file-manager:copy-t1> sdo:potentialAction <#copy-t1-1>.
+<#copy-t1-1> a sdo:ReadAction; sdo:position 1; sdo:description "The list again."@en;
+  sdo:target [ a sdo:EntryPoint; sdo:httpMethod "GET"; sdo:urlTemplate "{pod}{folder}/" ];
+  dcterms:conformsTo <#ContainerShape>;
+  dcterms:source <https://github.com/solid/solid-file-manager/blob/022222ab68730b3d714e053755cf405d49af6c29/app/lib/helpers/containerListingUtils.ts#L14>.
+
+<urn:ujg:odi-solid-file-manager:copy-t2> sdo:potentialAction <#copy-t2-1>.
+<#copy-t2-1> a sdo:UpdateAction; sdo:position 1; sdo:description "Reading or writing is refused."@en;
+  sdo:target [ a sdo:EntryPoint; sdo:httpMethod "PUT"; sdo:urlTemplate "{pod}{folder}/{newFile}" ];
+  dcterms:source <https://github.com/solid/solid-file-manager/blob/022222ab68730b3d714e053755cf405d49af6c29/app/lib/helpers/copyUtils.ts#L106>.
+
+<urn:ujg:odi-solid-file-manager:delete-t1> sdo:potentialAction <#delete-t1-1>, <#delete-t1-2>, <#delete-t1-3>.
+<#delete-t1-1> a sdo:ReadAction; sdo:position 1; sdo:description "Only for a folder: its list, and the list of each folder below."@en;
+  sdo:target [ a sdo:EntryPoint; sdo:httpMethod "GET"; sdo:urlTemplate "{pod}{folder}/" ];
+  dcterms:conformsTo <#ContainerShape>;
+  dcterms:source <https://github.com/solid/solid-file-manager/blob/022222ab68730b3d714e053755cf405d49af6c29/app/lib/helpers/deleteUtils.ts#L28>.
+<#delete-t1-2> a sdo:DeleteAction; sdo:position 2; sdo:description "The file. For a folder: every file in it, one after the other. There is no bin."@en;
+  sdo:target [ a sdo:EntryPoint; sdo:httpMethod "DELETE"; sdo:urlTemplate "{pod}{file}" ];
+  dcterms:source <https://github.com/solid/solid-file-manager/blob/022222ab68730b3d714e053755cf405d49af6c29/app/lib/helpers/deleteUtils.ts#L67>.
+<#delete-t1-3> a sdo:DeleteAction; sdo:position 3; sdo:description "Only for a folder: the folder itself, at the end."@en;
+  sdo:target [ a sdo:EntryPoint; sdo:httpMethod "DELETE"; sdo:urlTemplate "{pod}{folder}/" ];
+  dcterms:source <https://github.com/solid/solid-file-manager/blob/022222ab68730b3d714e053755cf405d49af6c29/app/lib/helpers/deleteUtils.ts#L90>.
+
+<urn:ujg:odi-solid-file-manager:delete-t3> sdo:potentialAction <#delete-t3-1>.
+<#delete-t3-1> a sdo:ReadAction; sdo:position 1; sdo:description "The list again, about a second later."@en;
+  sdo:target [ a sdo:EntryPoint; sdo:httpMethod "GET"; sdo:urlTemplate "{pod}{folder}/" ];
+  dcterms:conformsTo <#ContainerShape>;
+  dcterms:source <https://github.com/solid/solid-file-manager/blob/022222ab68730b3d714e053755cf405d49af6c29/app/components/file-manager/hooks/useContainerBrowse.ts#L79>.
+
+<urn:ujg:odi-solid-file-manager:delete-t4> sdo:potentialAction <#delete-t4-1>.
+<#delete-t4-1> a sdo:DeleteAction; sdo:position 1; sdo:description "Refused by the pod. In a folder the app goes on with the other files, so those are gone."@en;
+  sdo:target [ a sdo:EntryPoint; sdo:httpMethod "DELETE"; sdo:urlTemplate "{pod}{file}" ];
+  dcterms:source <https://github.com/solid/solid-file-manager/blob/022222ab68730b3d714e053755cf405d49af6c29/app/lib/helpers/deleteUtils.ts#L46>.
+
+<#ProfileShape> a sh:NodeShape; sh:name "Profile";
+  sh:property [ sh:path solid:oidcIssuer; sh:order 0; sh:nodeKind sh:IRI; sh:minCount 1; sh:description "Without it the app doesn’t recognise the profile."@en ];
+  sh:property [ sh:path pim:storage; sh:order 1; sh:nodeKind sh:IRI; sh:description "Each one is a row under “My Solid Storages”."@en ];
+  sh:property [ sh:path solid:storage; sh:order 2; sh:nodeKind sh:IRI; sh:description "Counts as a storage too."@en ];
+  sh:property [ sh:path vcard:fn; sh:order 3; sh:datatype xsd:string ];
+  sh:property [ sh:path foaf:name; sh:order 4; sh:datatype xsd:string; sh:description "Used if there is no vcard:fn."@en ];
+  sh:property [ sh:path vcard:hasEmail; sh:order 5; sh:node <#EmailShape> ];
+  sh:property [ sh:path foaf:knows; sh:order 6; sh:nodeKind sh:IRI; sh:description "The people suggested when sharing."@en ].
+
+<#EmailShape> a sh:NodeShape; sh:name "Email";
+  sh:property [ sh:path vcard:hasValue; sh:order 0; sh:nodeKind sh:IRI ].
+
+<#ContainerShape> a sh:NodeShape; sh:name "Container";
+  sh:targetClass ldp:Container;
+  sh:property [ sh:path ldp:contains; sh:order 0; sh:node <#ResourceShape> ].
+
+<#ResourceShape> a sh:NodeShape; sh:name "Resource";
+  sh:property [ sh:path dcterms:title; sh:order 0; sh:datatype xsd:string; sh:description "Shown as the name if there is one; otherwise the name comes from the address."@en ];
+  sh:property [ sh:path rdfs:label; sh:order 1; sh:datatype xsd:string; sh:description "Used if there is no title."@en ];
+  sh:property [ sh:path dcterms:modified; sh:order 2; sh:datatype xsd:dateTime ];
+  sh:property [ sh:path stat:size; sh:order 3; sh:datatype xsd:integer ].
+
+<#AccessControlResourceShape> a sh:NodeShape; sh:name "AccessControlResource";
+  sh:targetClass acp:AccessControlResource;
+  sh:property [ sh:path acp:resource; sh:order 0; sh:nodeKind sh:IRI; sh:minCount 1; sh:maxCount 1 ];
+  sh:property [ sh:path acp:accessControl; sh:order 1; sh:node <#AccessControlShape>; sh:description "One per person for “Viewer”, two for “Editor”."@en ].
+
+<#AccessControlShape> a sh:NodeShape; sh:name "AccessControl";
+  sh:targetClass acp:AccessControl;
+  sh:property [ sh:path acp:apply; sh:order 0; sh:node <#PolicyShape>; sh:minCount 1 ].
+
+<#PolicyShape> a sh:NodeShape; sh:name "Policy";
+  sh:targetClass acp:Policy;
+  sh:property [ sh:path acp:allow; sh:order 0; sh:nodeKind sh:IRI; sh:minCount 1; sh:description "The app writes acp:mode here for every level, where acl:Read or acl:Write belongs."@en ];
+  sh:property [ sh:path acp:anyOf; sh:order 1; sh:node <#MatcherShape>; sh:minCount 1 ].
+
+<#MatcherShape> a sh:NodeShape; sh:name "Matcher";
+  sh:targetClass acp:Matcher;
+  sh:property [ sh:path acp:agent; sh:order 0; sh:nodeKind sh:IRI ].

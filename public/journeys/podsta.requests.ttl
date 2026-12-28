@@ -1,0 +1,977 @@
+@prefix acl: <http://www.w3.org/ns/auth/acl#>.
+@prefix dcterms: <http://purl.org/dc/terms/>.
+@prefix foaf: <http://xmlns.com/foaf/0.1/>.
+@prefix ldp: <http://www.w3.org/ns/ldp#>.
+@prefix oa: <http://www.w3.org/ns/oa#>.
+@prefix pim: <http://www.w3.org/ns/pim/space#>.
+@prefix podsta: <https://podsta.app/vocab#>.
+@prefix schema: <https://schema.org/>.
+@prefix sdo: <http://schema.org/>.
+@prefix sh: <http://www.w3.org/ns/shacl#>.
+@prefix solid: <http://www.w3.org/ns/solid/terms#>.
+@prefix vcard: <http://www.w3.org/2006/vcard/ns#>.
+@prefix xsd: <http://www.w3.org/2001/XMLSchema#>.
+
+# What Podsta asks the pod for at each step of its journey. A step or transition has actions
+# (sdo:potentialAction); each names method, address and the shape of the data. Web annotations on a step
+# (oa:Annotation) say which terms its screen shows or lets you change.
+<> dcterms:title "Podsta: requests to the pod"@en;
+  dcterms:source <https://github.com/TeebooTed/Podsta/tree/8f1d6260b3f1b2b29b2c7213c92faf7fa90654bf>;
+  dcterms:requires <podsta.ujg.jsonld>.
+
+<#app-menu-shown> a oa:Annotation; oa:motivatedBy oa:describing; oa:hasTarget <urn:ujg:podsta:app-menu>;
+  oa:hasBody foaf:name.
+<#setup-steps-edited> a oa:Annotation; oa:motivatedBy oa:editing; oa:hasTarget <urn:ujg:podsta:setup-steps>;
+  oa:hasBody foaf:name.
+<#setup-visibility-edited> a oa:Annotation; oa:motivatedBy oa:editing; oa:hasTarget <urn:ujg:podsta:setup-visibility>;
+  oa:hasBody podsta:discoverability.
+<#home-feed-shown> a oa:Annotation; oa:motivatedBy oa:describing; oa:hasTarget <urn:ujg:podsta:home-feed>;
+  oa:hasBody foaf:name, sdo:image, sdo:thumbnail, sdo:caption, sdo:dateCreated.
+<#home-liked-shown> a oa:Annotation; oa:motivatedBy oa:describing; oa:hasTarget <urn:ujg:podsta:home-liked>;
+  oa:hasBody foaf:name, sdo:image, sdo:thumbnail, sdo:caption, sdo:dateCreated, sdo:about.
+<#home-contacts-shown> a oa:Annotation; oa:motivatedBy oa:describing; oa:hasTarget <urn:ujg:podsta:home-contacts>;
+  oa:hasBody foaf:name, sdo:caption, sdo:dateCreated.
+<#home-failed-shown> a oa:Annotation; oa:motivatedBy oa:describing; oa:hasTarget <urn:ujg:podsta:home-failed>;
+  oa:hasBody foaf:name.
+<#compose-edit-edited> a oa:Annotation; oa:motivatedBy oa:editing; oa:hasTarget <urn:ujg:podsta:compose-edit>;
+  oa:hasBody sdo:image, sdo:caption, sdo:description, podsta:audience.
+<#compose-text-edited> a oa:Annotation; oa:motivatedBy oa:editing; oa:hasTarget <urn:ujg:podsta:compose-text>;
+  oa:hasBody sdo:name, sdo:articleBody, podsta:audience.
+<#compose-audience-edited> a oa:Annotation; oa:motivatedBy oa:editing; oa:hasTarget <urn:ujg:podsta:compose-audience>;
+  oa:hasBody sdo:caption, sdo:description, podsta:audience.
+<#profile-page-shown> a oa:Annotation; oa:motivatedBy oa:describing; oa:hasTarget <urn:ujg:podsta:profile-page>;
+  oa:hasBody sdo:thumbnail, podsta:audience.
+<#profile-page-edited> a oa:Annotation; oa:motivatedBy oa:editing; oa:hasTarget <urn:ujg:podsta:profile-page>;
+  oa:hasBody foaf:name, sdo:description, podsta:pinnedPosts, podsta:coverImage.
+<#profile-level-shown> a oa:Annotation; oa:motivatedBy oa:describing; oa:hasTarget <urn:ujg:podsta:profile-level>;
+  oa:hasBody foaf:name.
+<#profile-level-edited> a oa:Annotation; oa:motivatedBy oa:editing; oa:hasTarget <urn:ujg:podsta:profile-level>;
+  oa:hasBody podsta:discoverability.
+<#profile-contacts-edited> a oa:Annotation; oa:motivatedBy oa:editing; oa:hasTarget <urn:ujg:podsta:profile-contacts>;
+  oa:hasBody vcard:hasMember.
+<#profile-post-shown> a oa:Annotation; oa:motivatedBy oa:describing; oa:hasTarget <urn:ujg:podsta:profile-post>;
+  oa:hasBody sdo:image, sdo:caption, sdo:dateCreated, sdo:author.
+<#profile-post-edited> a oa:Annotation; oa:motivatedBy oa:editing; oa:hasTarget <urn:ujg:podsta:profile-post>;
+  oa:hasBody podsta:audience.
+<#profile-invite-shown> a oa:Annotation; oa:motivatedBy oa:describing; oa:hasTarget <urn:ujg:podsta:profile-invite>;
+  oa:hasBody foaf:name, sdo:description.
+<#profile-pack-edited> a oa:Annotation; oa:motivatedBy oa:editing; oa:hasTarget <urn:ujg:podsta:profile-pack>;
+  oa:hasBody sdo:url.
+<#profile-import-shown> a oa:Annotation; oa:motivatedBy oa:describing; oa:hasTarget <urn:ujg:podsta:profile-import>;
+  oa:hasBody sdo:dateCreated, sdo:caption.
+<#profile-import-edited> a oa:Annotation; oa:motivatedBy oa:editing; oa:hasTarget <urn:ujg:podsta:profile-import>;
+  oa:hasBody podsta:audience.
+<#profile-preview-shown> a oa:Annotation; oa:motivatedBy oa:describing; oa:hasTarget <urn:ujg:podsta:profile-preview>;
+  oa:hasBody sdo:thumbnail, podsta:audience.
+<#comments-list-edited> a oa:Annotation; oa:motivatedBy oa:editing; oa:hasTarget <urn:ujg:podsta:comments-list>;
+  oa:hasBody sdo:text.
+<#comments-own-shown> a oa:Annotation; oa:motivatedBy oa:describing; oa:hasTarget <urn:ujg:podsta:comments-own>;
+  oa:hasBody sdo:author, sdo:dateCreated.
+<#comments-own-edited> a oa:Annotation; oa:motivatedBy oa:editing; oa:hasTarget <urn:ujg:podsta:comments-own>;
+  oa:hasBody sdo:text.
+<#comments-edit-shown> a oa:Annotation; oa:motivatedBy oa:describing; oa:hasTarget <urn:ujg:podsta:comments-edit>;
+  oa:hasBody sdo:author.
+<#comments-edit-edited> a oa:Annotation; oa:motivatedBy oa:editing; oa:hasTarget <urn:ujg:podsta:comments-edit>;
+  oa:hasBody sdo:text.
+<#comments-author-shown> a oa:Annotation; oa:motivatedBy oa:describing; oa:hasTarget <urn:ujg:podsta:comments-author>;
+  oa:hasBody sdo:author, sdo:dateCreated.
+<#comments-author-edited> a oa:Annotation; oa:motivatedBy oa:editing; oa:hasTarget <urn:ujg:podsta:comments-author>;
+  oa:hasBody sdo:text.
+<#discover-page-edited> a oa:Annotation; oa:motivatedBy oa:editing; oa:hasTarget <urn:ujg:podsta:discover-page>;
+  oa:hasBody foaf:knows.
+<#person-page-shown> a oa:Annotation; oa:motivatedBy oa:describing; oa:hasTarget <urn:ujg:podsta:person-page>;
+  oa:hasBody foaf:name, sdo:description, sdo:image.
+<#invite-connected-shown> a oa:Annotation; oa:motivatedBy oa:describing; oa:hasTarget <urn:ujg:podsta:invite-connected>;
+  oa:hasBody foaf:name, sdo:description, sdo:image.
+<#invite-reads-shown> a oa:Annotation; oa:motivatedBy oa:describing; oa:hasTarget <urn:ujg:podsta:invite-reads>;
+  oa:hasBody foaf:name, sdo:image, sdo:thumbnail, sdo:caption, sdo:dateCreated.
+<#invite-return-shown> a oa:Annotation; oa:motivatedBy oa:describing; oa:hasTarget <urn:ujg:podsta:invite-return>;
+  oa:hasBody sdo:author, sdo:dateCreated.
+<#link-shown-shown> a oa:Annotation; oa:motivatedBy oa:describing; oa:hasTarget <urn:ujg:podsta:link-shown>;
+  oa:hasBody sdo:image, sdo:caption, sdo:dateCreated.
+<#link-nophoto-shown> a oa:Annotation; oa:motivatedBy oa:describing; oa:hasTarget <urn:ujg:podsta:link-nophoto>;
+  oa:hasBody sdo:caption, sdo:dateCreated.
+<#pack-list-shown> a oa:Annotation; oa:motivatedBy oa:describing; oa:hasTarget <urn:ujg:podsta:pack-list>;
+  oa:hasBody foaf:name, sdo:image.
+<#notices-list-shown> a oa:Annotation; oa:motivatedBy oa:describing; oa:hasTarget <urn:ujg:podsta:notices-list>;
+  oa:hasBody sdo:author, sdo:dateCreated.
+<#notices-activity-shown> a oa:Annotation; oa:motivatedBy oa:describing; oa:hasTarget <urn:ujg:podsta:notices-activity>;
+  oa:hasBody sdo:author, sdo:text, sdo:dateCreated.
+<#saved-list-shown> a oa:Annotation; oa:motivatedBy oa:describing; oa:hasTarget <urn:ujg:podsta:saved-list>;
+  oa:hasBody sdo:caption, sdo:thumbnail.
+<#saved-gone-shown> a oa:Annotation; oa:motivatedBy oa:describing; oa:hasTarget <urn:ujg:podsta:saved-gone>;
+  oa:hasBody sdo:dateCreated.
+<#saved-tag-shown> a oa:Annotation; oa:motivatedBy oa:describing; oa:hasTarget <urn:ujg:podsta:saved-tag>;
+  oa:hasBody foaf:name, sdo:caption, sdo:dateCreated.
+
+<urn:ujg:podsta:app-opening> sdo:potentialAction <#app-opening-1>, <#app-opening-2>, <#app-opening-3>, <#app-opening-4>, <#app-opening-5>, <#app-opening-6>, <#app-opening-7>, <#app-opening-8>.
+<#app-opening-1> a sdo:ReadAction; sdo:position 1; sdo:description "Where the pod is, and the name as long as Podsta has none of its own."@en;
+  sdo:target [ a sdo:EntryPoint; sdo:httpMethod "GET"; sdo:urlTemplate "{webid}" ];
+  dcterms:conformsTo <#WebIDProfileShape>;
+  dcterms:source <https://github.com/TeebooTed/Podsta/blob/8f1d6260b3f1b2b29b2c7213c92faf7fa90654bf/src/lib/friends.js#L41>.
+<#app-opening-2> a sdo:ReadAction; sdo:position 2; sdo:description "Name, bio, picture and who can find the profile."@en;
+  sdo:target [ a sdo:EntryPoint; sdo:httpMethod "GET"; sdo:urlTemplate "{pod}podsta/profile.ttl" ];
+  dcterms:conformsTo <#ProfileShape>;
+  dcterms:source <https://github.com/TeebooTed/Podsta/blob/8f1d6260b3f1b2b29b2c7213c92faf7fa90654bf/src/lib/profile.js#L62>.
+<#app-opening-3> a sdo:ReadAction; sdo:position 3; sdo:description "Which posts there are."@en;
+  sdo:target [ a sdo:EntryPoint; sdo:httpMethod "GET"; sdo:urlTemplate "{pod}podsta/posts/" ];
+  dcterms:source <https://github.com/TeebooTed/Podsta/blob/8f1d6260b3f1b2b29b2c7213c92faf7fa90654bf/src/lib/posts.js#L448>.
+<#app-opening-4> a sdo:ReadAction; sdo:position 4; sdo:description "Each of them."@en;
+  sdo:target [ a sdo:EntryPoint; sdo:httpMethod "GET"; sdo:urlTemplate "{pod}podsta/posts/{post}.ttl" ];
+  dcterms:conformsTo <#PostShape>;
+  dcterms:source <https://github.com/TeebooTed/Podsta/blob/8f1d6260b3f1b2b29b2c7213c92faf7fa90654bf/src/lib/posts.js#L396>.
+<#app-opening-5> a sdo:ReadAction; sdo:position 5; sdo:description "Which photos there are."@en;
+  sdo:target [ a sdo:EntryPoint; sdo:httpMethod "GET"; sdo:urlTemplate "{pod}podsta/photos/" ];
+  dcterms:source <https://github.com/TeebooTed/Podsta/blob/8f1d6260b3f1b2b29b2c7213c92faf7fa90654bf/src/lib/posts.js#L313>.
+<#app-opening-6> a sdo:ReadAction; sdo:position 6; sdo:description "The people one follows."@en;
+  sdo:target [ a sdo:EntryPoint; sdo:httpMethod "GET"; sdo:urlTemplate "{pod}podsta/contacts/friends.ttl" ];
+  dcterms:conformsTo <#FollowingShape>;
+  dcterms:source <https://github.com/TeebooTed/Podsta/blob/8f1d6260b3f1b2b29b2c7213c92faf7fa90654bf/src/lib/friends.js#L72>.
+<#app-opening-7> a sdo:ReadAction; sdo:position 7; sdo:description "The contacts one has approved."@en;
+  sdo:target [ a sdo:EntryPoint; sdo:httpMethod "GET"; sdo:urlTemplate "{pod}podsta/contacts/group.ttl" ];
+  dcterms:conformsTo <#ApprovedContactsShape>;
+  dcterms:source <https://github.com/TeebooTed/Podsta/blob/8f1d6260b3f1b2b29b2c7213c92faf7fa90654bf/src/lib/contactsGroup.js#L45>.
+<#app-opening-8> a sdo:ReadAction; sdo:position 8; sdo:description "The saved posts."@en;
+  sdo:target [ a sdo:EntryPoint; sdo:httpMethod "GET"; sdo:urlTemplate "{pod}podsta/favorites.ttl" ];
+  dcterms:conformsTo <#SavedPostShape>;
+  dcterms:source <https://github.com/TeebooTed/Podsta/blob/8f1d6260b3f1b2b29b2c7213c92faf7fa90654bf/src/lib/saves.js#L77>.
+
+<urn:ujg:podsta:app-nopod> sdo:potentialAction <#app-nopod-1>.
+<#app-nopod-1> a sdo:ReadAction; sdo:position 1; sdo:description "The profile is there but names no storage, so Podsta can’t go on."@en;
+  sdo:target [ a sdo:EntryPoint; sdo:httpMethod "GET"; sdo:urlTemplate "{webid}" ];
+  dcterms:conformsTo <#WebIDProfileShape>;
+  dcterms:source <https://github.com/TeebooTed/Podsta/blob/8f1d6260b3f1b2b29b2c7213c92faf7fa90654bf/src/lib/friends.js#L41>.
+
+<urn:ujg:podsta:app-stale> sdo:potentialAction <#app-stale-1>.
+<#app-stale-1> a sdo:ReadAction; sdo:position 1; sdo:description "The pod doesn’t answer, four times in a row."@en;
+  sdo:target [ a sdo:EntryPoint; sdo:httpMethod "GET"; sdo:urlTemplate "{pod}podsta/posts/" ];
+  dcterms:source <https://github.com/TeebooTed/Podsta/blob/8f1d6260b3f1b2b29b2c7213c92faf7fa90654bf/src/lib/posts.js#L482>.
+
+<urn:ujg:podsta:setup-t2> sdo:potentialAction <#setup-t2-1>.
+<#setup-t2-1> a sdo:UpdateAction; sdo:position 1; sdo:description "A new file with the name. It is separate from the pod’s own profile, which stays as it is."@en;
+  sdo:target [ a sdo:EntryPoint; sdo:httpMethod "PUT"; sdo:urlTemplate "{pod}podsta/profile.ttl" ];
+  dcterms:conformsTo <#ProfileShape>;
+  dcterms:source <https://github.com/TeebooTed/Podsta/blob/8f1d6260b3f1b2b29b2c7213c92faf7fa90654bf/src/lib/profile.js#L91>.
+
+<urn:ujg:podsta:setup-t5> sdo:potentialAction <#setup-t5-1>.
+<#setup-t5-1> a sdo:UpdateAction; sdo:position 1; sdo:description "Refused by the pod."@en;
+  sdo:target [ a sdo:EntryPoint; sdo:httpMethod "PUT"; sdo:urlTemplate "{pod}podsta/profile.ttl" ];
+  dcterms:conformsTo <#ProfileShape>;
+  dcterms:source <https://github.com/TeebooTed/Podsta/blob/8f1d6260b3f1b2b29b2c7213c92faf7fa90654bf/src/lib/profile.js#L91>.
+
+<urn:ujg:podsta:setup-t7> sdo:potentialAction <#setup-t7-1>, <#setup-t7-2>, <#setup-t7-3>, <#setup-t7-4>, <#setup-t7-5>, <#setup-t7-6>.
+<#setup-t7-1> a sdo:UpdateAction; sdo:position 1; sdo:description "Only the first time: an empty list of approved contacts."@en;
+  sdo:target [ a sdo:EntryPoint; sdo:httpMethod "PUT"; sdo:urlTemplate "{pod}podsta/contacts/group.ttl" ];
+  dcterms:conformsTo <#ApprovedContactsShape>;
+  dcterms:source <https://github.com/TeebooTed/Podsta/blob/8f1d6260b3f1b2b29b2c7213c92faf7fa90654bf/src/lib/contactsGroup.js#L57>.
+<#setup-t7-2> a sdo:UpdateAction; sdo:position 2; sdo:description "“Contacts only”, or a post for contacts: anyone may read the list, because the pod uses it to check who is a contact. The screen says so."@en;
+  sdo:target [ a sdo:EntryPoint; sdo:httpMethod "PUT"; sdo:urlTemplate "{pod}podsta/contacts/group.ttl.acl" ];
+  dcterms:conformsTo <#AuthorizationShape>;
+  dcterms:source <https://github.com/TeebooTed/Podsta/blob/8f1d6260b3f1b2b29b2c7213c92faf7fa90654bf/src/lib/applyDiscoverability.js#L37>.
+<#setup-t7-3> a sdo:UpdateAction; sdo:position 3; sdo:description "“Public” only: a card with name, bio and address, so friends of friends can find it."@en;
+  sdo:target [ a sdo:EntryPoint; sdo:httpMethod "PUT"; sdo:urlTemplate "{pod}podsta/listing.ttl" ];
+  dcterms:conformsTo <#ListingShape>;
+  dcterms:source <https://github.com/TeebooTed/Podsta/blob/8f1d6260b3f1b2b29b2c7213c92faf7fa90654bf/src/lib/listing.js#L29>.
+<#setup-t7-4> a sdo:UpdateAction; sdo:position 4; sdo:description "Only then: anyone may read the card."@en;
+  sdo:target [ a sdo:EntryPoint; sdo:httpMethod "PUT"; sdo:urlTemplate "{pod}podsta/listing.ttl.acl" ];
+  dcterms:conformsTo <#AuthorizationShape>;
+  dcterms:source <https://github.com/TeebooTed/Podsta/blob/8f1d6260b3f1b2b29b2c7213c92faf7fa90654bf/src/lib/listing.js#L29>.
+<#setup-t7-5> a sdo:UpdateAction; sdo:position 5; sdo:description "The chosen level, next to the name. If the file is there already, only the change is sent (PATCH)."@en;
+  sdo:target [ a sdo:EntryPoint; sdo:httpMethod "PUT"; sdo:urlTemplate "{pod}podsta/profile.ttl" ];
+  dcterms:conformsTo <#ProfileShape>;
+  dcterms:source <https://github.com/TeebooTed/Podsta/blob/8f1d6260b3f1b2b29b2c7213c92faf7fa90654bf/src/lib/profile.js#L91>.
+<#setup-t7-6> a sdo:UpdateAction; sdo:position 6; sdo:description "Who may read the profile, to match the level."@en;
+  sdo:target [ a sdo:EntryPoint; sdo:httpMethod "PUT"; sdo:urlTemplate "{pod}podsta/profile.ttl.acl" ];
+  dcterms:conformsTo <#AuthorizationShape>;
+  dcterms:source <https://github.com/TeebooTed/Podsta/blob/8f1d6260b3f1b2b29b2c7213c92faf7fa90654bf/src/lib/profile.js#L91>.
+
+<urn:ujg:podsta:setup-t12> sdo:potentialAction <#setup-t12-1>.
+<#setup-t12-1> a sdo:UpdateAction; sdo:position 1; sdo:description "Refused by the pod."@en;
+  sdo:target [ a sdo:EntryPoint; sdo:httpMethod "PUT"; sdo:urlTemplate "{pod}podsta/profile.ttl" ];
+  dcterms:conformsTo <#ProfileShape>;
+  dcterms:source <https://github.com/TeebooTed/Podsta/blob/8f1d6260b3f1b2b29b2c7213c92faf7fa90654bf/src/lib/profile.js#L91>.
+
+<urn:ujg:podsta:home-loading> sdo:potentialAction <#home-loading-1>, <#home-loading-2>.
+<#home-loading-1> a sdo:ReadAction; sdo:position 1; sdo:description "For everyone one follows: the list of their public posts. It already has captions and photo addresses, so the posts themselves aren’t read."@en;
+  sdo:target [ a sdo:EntryPoint; sdo:httpMethod "GET"; sdo:urlTemplate "{ownerPod}podsta/public-index.ttl" ];
+  dcterms:conformsTo <#ListedPostShape>;
+  dcterms:source <https://github.com/TeebooTed/Podsta/blob/8f1d6260b3f1b2b29b2c7213c92faf7fa90654bf/src/lib/publicIndex.js#L94>.
+<#home-loading-2> a sdo:ReadAction; sdo:position 2; sdo:description "The same for posts to contacts. Refused if one isn’t a contact; the app then just leaves them out."@en;
+  sdo:target [ a sdo:EntryPoint; sdo:httpMethod "GET"; sdo:urlTemplate "{ownerPod}podsta/contacts-index.ttl" ];
+  dcterms:conformsTo <#ListedPostShape>;
+  dcterms:source <https://github.com/TeebooTed/Podsta/blob/8f1d6260b3f1b2b29b2c7213c92faf7fa90654bf/src/lib/publicIndex.js#L103>.
+
+<urn:ujg:podsta:home-feed> sdo:potentialAction <#home-feed-1>, <#home-feed-2>, <#home-feed-3>, <#home-feed-4>.
+<#home-feed-1> a sdo:ReadAction; sdo:position 1; sdo:description "The small previews of the photos."@en;
+  sdo:target [ a sdo:EntryPoint; sdo:httpMethod "GET"; sdo:urlTemplate "{ownerPod}podsta/photos/{photo}.thumb.{type}" ];
+  dcterms:source <https://github.com/TeebooTed/Podsta/blob/8f1d6260b3f1b2b29b2c7213c92faf7fa90654bf/src/lib/posts.js#L94>.
+<#home-feed-2> a sdo:ReadAction; sdo:position 2; sdo:description "Which posts one has liked."@en;
+  sdo:target [ a sdo:EntryPoint; sdo:httpMethod "GET"; sdo:urlTemplate "{pod}podsta/likes.ttl" ];
+  dcterms:conformsTo <#LikeShape>;
+  dcterms:source <https://github.com/TeebooTed/Podsta/blob/8f1d6260b3f1b2b29b2c7213c92faf7fa90654bf/src/lib/likes.js#L194>.
+<#home-feed-3> a sdo:ReadAction; sdo:position 3; sdo:description "How many likes a post has. Refused unless the author shows the numbers."@en;
+  sdo:target [ a sdo:EntryPoint; sdo:httpMethod "GET"; sdo:urlTemplate "{ownerPod}podsta/like-sets/{post}.ttl" ];
+  dcterms:conformsTo <#LikeListShape>;
+  dcterms:source <https://github.com/TeebooTed/Podsta/blob/8f1d6260b3f1b2b29b2c7213c92faf7fa90654bf/src/lib/likes.js#L205>.
+<#home-feed-4> a sdo:ReadAction; sdo:position 4; sdo:description "Whom one has blocked."@en;
+  sdo:target [ a sdo:EntryPoint; sdo:httpMethod "GET"; sdo:urlTemplate "{pod}podsta/blocks.ttl" ];
+  dcterms:conformsTo <#BlockedPersonShape>;
+  dcterms:source <https://github.com/TeebooTed/Podsta/blob/8f1d6260b3f1b2b29b2c7213c92faf7fa90654bf/src/lib/blocks.js#L159>.
+
+<urn:ujg:podsta:home-failed> sdo:potentialAction <#home-failed-1>.
+<#home-failed-1> a sdo:ReadAction; sdo:position 1; sdo:description "No answer, or refused."@en;
+  sdo:target [ a sdo:EntryPoint; sdo:httpMethod "GET"; sdo:urlTemplate "{ownerPod}podsta/public-index.ttl" ];
+  dcterms:conformsTo <#ListedPostShape>;
+  dcterms:source <https://github.com/TeebooTed/Podsta/blob/8f1d6260b3f1b2b29b2c7213c92faf7fa90654bf/src/lib/publicIndex.js#L94>.
+
+<urn:ujg:podsta:home-t6> sdo:potentialAction <#home-t6-1>.
+<#home-t6-1> a sdo:UpdateAction; sdo:position 1; sdo:description "Takes the person off the list. They aren’t told."@en;
+  sdo:target [ a sdo:EntryPoint; sdo:httpMethod "PATCH"; sdo:urlTemplate "{pod}podsta/contacts/friends.ttl" ];
+  dcterms:conformsTo <#FollowingShape>;
+  dcterms:source <https://github.com/TeebooTed/Podsta/blob/8f1d6260b3f1b2b29b2c7213c92faf7fa90654bf/src/lib/friends.js#L127>.
+
+<urn:ujg:podsta:home-t7> sdo:potentialAction <#home-t7-1>, <#home-t7-2>, <#home-t7-3>.
+<#home-t7-1> a sdo:UpdateAction; sdo:position 1; sdo:description "All of one’s own likes, with the new one."@en;
+  sdo:target [ a sdo:EntryPoint; sdo:httpMethod "PUT"; sdo:urlTemplate "{pod}podsta/likes.ttl" ];
+  dcterms:conformsTo <#LikeShape>;
+  dcterms:source <https://github.com/TeebooTed/Podsta/blob/8f1d6260b3f1b2b29b2c7213c92faf7fa90654bf/src/lib/likes.js#L254>.
+<#home-t7-2> a sdo:UpdateAction; sdo:position 2; sdo:description "Only the owner may read this list."@en;
+  sdo:target [ a sdo:EntryPoint; sdo:httpMethod "PUT"; sdo:urlTemplate "{pod}podsta/likes.ttl.acl" ];
+  dcterms:conformsTo <#AuthorizationShape>;
+  dcterms:source <https://github.com/TeebooTed/Podsta/blob/8f1d6260b3f1b2b29b2c7213c92faf7fa90654bf/src/lib/likes.js#L240>.
+<#home-t7-3> a sdo:CreateAction; sdo:position 3; sdo:description "A note for the author. Their app does the counting."@en;
+  sdo:target [ a sdo:EntryPoint; sdo:httpMethod "POST"; sdo:urlTemplate "{ownerPod}inbox/" ];
+  dcterms:conformsTo <#LikeNoteShape>;
+  dcterms:source <https://github.com/TeebooTed/Podsta/blob/8f1d6260b3f1b2b29b2c7213c92faf7fa90654bf/src/lib/likes.js#L308>.
+
+<urn:ujg:podsta:home-t8> sdo:potentialAction <#home-t8-1>, <#home-t8-2>.
+<#home-t8-1> a sdo:UpdateAction; sdo:position 1; sdo:description "The list without this like."@en;
+  sdo:target [ a sdo:EntryPoint; sdo:httpMethod "PUT"; sdo:urlTemplate "{pod}podsta/likes.ttl" ];
+  dcterms:conformsTo <#LikeShape>;
+  dcterms:source <https://github.com/TeebooTed/Podsta/blob/8f1d6260b3f1b2b29b2c7213c92faf7fa90654bf/src/lib/likes.js#L254>.
+<#home-t8-2> a sdo:CreateAction; sdo:position 2; sdo:description "A second note: the like is taken back. The first one stays in the author’s inbox."@en;
+  sdo:target [ a sdo:EntryPoint; sdo:httpMethod "POST"; sdo:urlTemplate "{ownerPod}inbox/" ];
+  dcterms:conformsTo <#LikeNoteShape>;
+  dcterms:source <https://github.com/TeebooTed/Podsta/blob/8f1d6260b3f1b2b29b2c7213c92faf7fa90654bf/src/lib/likes.js#L308>.
+
+<urn:ujg:podsta:home-t9> sdo:potentialAction <#home-t9-1>, <#home-t9-2>.
+<#home-t9-1> a sdo:UpdateAction; sdo:position 1; sdo:description "“Save”: the list of saved posts with this address. Nothing of the post is copied."@en;
+  sdo:target [ a sdo:EntryPoint; sdo:httpMethod "PUT"; sdo:urlTemplate "{pod}podsta/favorites.ttl" ];
+  dcterms:conformsTo <#SavedPostShape>;
+  dcterms:source <https://github.com/TeebooTed/Podsta/blob/8f1d6260b3f1b2b29b2c7213c92faf7fa90654bf/src/lib/saves.js#L99>.
+<#home-t9-2> a sdo:UpdateAction; sdo:position 2; sdo:description "Only the owner may read this list."@en;
+  sdo:target [ a sdo:EntryPoint; sdo:httpMethod "PUT"; sdo:urlTemplate "{pod}podsta/favorites.ttl.acl" ];
+  dcterms:conformsTo <#AuthorizationShape>;
+  dcterms:source <https://github.com/TeebooTed/Podsta/blob/8f1d6260b3f1b2b29b2c7213c92faf7fa90654bf/src/lib/saves.js#L87>.
+
+<urn:ujg:podsta:compose-t8> sdo:potentialAction <#compose-t8-1>, <#compose-t8-2>, <#compose-t8-3>.
+<#compose-t8-1> a sdo:UpdateAction; sdo:position 1; sdo:description "Each photo. It is redrawn first, without the camera’s location."@en;
+  sdo:target [ a sdo:EntryPoint; sdo:httpMethod "PUT"; sdo:urlTemplate "{pod}podsta/photos/{photo}" ];
+  dcterms:source <https://github.com/TeebooTed/Podsta/blob/8f1d6260b3f1b2b29b2c7213c92faf7fa90654bf/src/lib/posts.js#L173>.
+<#compose-t8-2> a sdo:UpdateAction; sdo:position 2; sdo:description "A small preview for each photo."@en;
+  sdo:target [ a sdo:EntryPoint; sdo:httpMethod "PUT"; sdo:urlTemplate "{pod}podsta/photos/{photo}.thumb.{type}" ];
+  dcterms:source <https://github.com/TeebooTed/Podsta/blob/8f1d6260b3f1b2b29b2c7213c92faf7fa90654bf/src/lib/posts.js#L173>.
+<#compose-t8-3> a sdo:UpdateAction; sdo:position 3; sdo:description "The post. For photos it holds the caption and the photos’ addresses."@en;
+  sdo:target [ a sdo:EntryPoint; sdo:httpMethod "PUT"; sdo:urlTemplate "{pod}podsta/posts/{post}.ttl" ];
+  dcterms:conformsTo <#PostShape>;
+  dcterms:source <https://github.com/TeebooTed/Podsta/blob/8f1d6260b3f1b2b29b2c7213c92faf7fa90654bf/src/lib/posts.js#L173>.
+
+<urn:ujg:podsta:compose-t10> sdo:potentialAction <#compose-t10-1>, <#compose-t10-2>, <#compose-t10-3>, <#compose-t10-4>, <#compose-t10-5>, <#compose-t10-6>, <#compose-t10-7>.
+<#compose-t10-1> a sdo:UpdateAction; sdo:position 1; sdo:description "Notes who may see the post."@en;
+  sdo:target [ a sdo:EntryPoint; sdo:httpMethod "PATCH"; sdo:urlTemplate "{pod}podsta/posts/{post}.ttl" ];
+  dcterms:conformsTo <#PostShape>;
+  dcterms:source <https://github.com/TeebooTed/Podsta/blob/8f1d6260b3f1b2b29b2c7213c92faf7fa90654bf/src/lib/posts.js#L299>.
+<#compose-t10-2> a sdo:UpdateAction; sdo:position 2; sdo:description "The same rule for the post, each photo and each preview. For contacts it points to the list of approved contacts."@en;
+  sdo:target [ a sdo:EntryPoint; sdo:httpMethod "PUT"; sdo:urlTemplate "{pod}podsta/{file}.acl" ];
+  dcterms:conformsTo <#AuthorizationShape>;
+  dcterms:source <https://github.com/TeebooTed/Podsta/blob/8f1d6260b3f1b2b29b2c7213c92faf7fa90654bf/src/lib/acl.js#L48>.
+<#compose-t10-3> a sdo:UpdateAction; sdo:position 3; sdo:description "For contacts only: anyone may read the list of approved contacts, because the pod uses it for checking."@en;
+  sdo:target [ a sdo:EntryPoint; sdo:httpMethod "PUT"; sdo:urlTemplate "{pod}podsta/contacts/group.ttl.acl" ];
+  dcterms:conformsTo <#AuthorizationShape>;
+  dcterms:source <https://github.com/TeebooTed/Podsta/blob/8f1d6260b3f1b2b29b2c7213c92faf7fa90654bf/src/lib/posts.js#L505>.
+<#compose-t10-4> a sdo:UpdateAction; sdo:position 4; sdo:description "“Public”: puts the post on the list others read for their Home. Once the list exists, only the change is sent (PATCH)."@en;
+  sdo:target [ a sdo:EntryPoint; sdo:httpMethod "PUT"; sdo:urlTemplate "{pod}podsta/public-index.ttl" ];
+  dcterms:conformsTo <#ListedPostShape>;
+  dcterms:source <https://github.com/TeebooTed/Podsta/blob/8f1d6260b3f1b2b29b2c7213c92faf7fa90654bf/src/lib/publicIndex.js#L117>.
+<#compose-t10-5> a sdo:UpdateAction; sdo:position 5; sdo:description "Anyone may read this list."@en;
+  sdo:target [ a sdo:EntryPoint; sdo:httpMethod "PUT"; sdo:urlTemplate "{pod}podsta/public-index.ttl.acl" ];
+  dcterms:conformsTo <#AuthorizationShape>;
+  dcterms:source <https://github.com/TeebooTed/Podsta/blob/8f1d6260b3f1b2b29b2c7213c92faf7fa90654bf/src/lib/publicIndex.js#L156>.
+<#compose-t10-6> a sdo:UpdateAction; sdo:position 6; sdo:description "“Contacts”: the same on a list of its own."@en;
+  sdo:target [ a sdo:EntryPoint; sdo:httpMethod "PUT"; sdo:urlTemplate "{pod}podsta/contacts-index.ttl" ];
+  dcterms:conformsTo <#ListedPostShape>;
+  dcterms:source <https://github.com/TeebooTed/Podsta/blob/8f1d6260b3f1b2b29b2c7213c92faf7fa90654bf/src/lib/publicIndex.js#L117>.
+<#compose-t10-7> a sdo:UpdateAction; sdo:position 7; sdo:description "Only approved contacts may read this list."@en;
+  sdo:target [ a sdo:EntryPoint; sdo:httpMethod "PUT"; sdo:urlTemplate "{pod}podsta/contacts-index.ttl.acl" ];
+  dcterms:conformsTo <#AuthorizationShape>;
+  dcterms:source <https://github.com/TeebooTed/Podsta/blob/8f1d6260b3f1b2b29b2c7213c92faf7fa90654bf/src/lib/publicIndex.js#L162>.
+
+<urn:ujg:podsta:compose-t11> sdo:potentialAction <#compose-t11-1>.
+<#compose-t11-1> a sdo:UpdateAction; sdo:position 1; sdo:description "Refused by the pod. The post itself is saved."@en;
+  sdo:target [ a sdo:EntryPoint; sdo:httpMethod "PUT"; sdo:urlTemplate "{pod}podsta/{file}.acl" ];
+  dcterms:conformsTo <#AuthorizationShape>;
+  dcterms:source <https://github.com/TeebooTed/Podsta/blob/8f1d6260b3f1b2b29b2c7213c92faf7fa90654bf/src/lib/acl.js#L48>.
+
+<urn:ujg:podsta:compose-t13> sdo:potentialAction <#compose-t13-1>.
+<#compose-t13-1> a sdo:UpdateAction; sdo:position 1; sdo:description "Refused by the pod."@en;
+  sdo:target [ a sdo:EntryPoint; sdo:httpMethod "PUT"; sdo:urlTemplate "{pod}podsta/posts/{post}.ttl" ];
+  dcterms:conformsTo <#PostShape>;
+  dcterms:source <https://github.com/TeebooTed/Podsta/blob/8f1d6260b3f1b2b29b2c7213c92faf7fa90654bf/src/lib/posts.js#L364>.
+
+<urn:ujg:podsta:compose-t14> sdo:potentialAction <#compose-t14-1>.
+<#compose-t14-1> a sdo:UpdateAction; sdo:position 1; sdo:description "Once more. Photos that are already there aren’t sent again."@en;
+  sdo:target [ a sdo:EntryPoint; sdo:httpMethod "PUT"; sdo:urlTemplate "{pod}podsta/posts/{post}.ttl" ];
+  dcterms:conformsTo <#PostShape>;
+  dcterms:source <https://github.com/TeebooTed/Podsta/blob/8f1d6260b3f1b2b29b2c7213c92faf7fa90654bf/src/lib/posts.js#L173>.
+
+<urn:ujg:podsta:profile-page> sdo:potentialAction <#profile-page-1>, <#profile-page-2>, <#profile-page-3>, <#profile-page-4>, <#profile-page-5>.
+<#profile-page-1> a sdo:ReadAction; sdo:position 1; sdo:description "The previews of one’s own photos."@en;
+  sdo:target [ a sdo:EntryPoint; sdo:httpMethod "GET"; sdo:urlTemplate "{pod}podsta/photos/{photo}.thumb.{type}" ];
+  dcterms:source <https://github.com/TeebooTed/Podsta/blob/8f1d6260b3f1b2b29b2c7213c92faf7fa90654bf/src/lib/posts.js#L94>.
+<#profile-page-2> a sdo:ReadAction; sdo:position 2; sdo:description "Notes about new likes."@en;
+  sdo:target [ a sdo:EntryPoint; sdo:httpMethod "GET"; sdo:urlTemplate "{pod}inbox/{note}" ];
+  dcterms:conformsTo <#LikeNoteShape>;
+  dcterms:source <https://github.com/TeebooTed/Podsta/blob/8f1d6260b3f1b2b29b2c7213c92faf7fa90654bf/src/lib/likes.js#L425>.
+<#profile-page-3> a sdo:UpdateAction; sdo:position 3; sdo:description "Only if there are new likes: who liked this post, put together from the notes."@en;
+  sdo:target [ a sdo:EntryPoint; sdo:httpMethod "PUT"; sdo:urlTemplate "{pod}podsta/like-sets/{post}.ttl" ];
+  dcterms:conformsTo <#LikeListShape>;
+  dcterms:source <https://github.com/TeebooTed/Podsta/blob/8f1d6260b3f1b2b29b2c7213c92faf7fa90654bf/src/lib/likes.js#L288>.
+<#profile-page-4> a sdo:UpdateAction; sdo:position 4; sdo:description "Only the owner may read it, unless they show the numbers."@en;
+  sdo:target [ a sdo:EntryPoint; sdo:httpMethod "PUT"; sdo:urlTemplate "{pod}podsta/like-sets/{post}.ttl.acl" ];
+  dcterms:conformsTo <#AuthorizationShape>;
+  dcterms:source <https://github.com/TeebooTed/Podsta/blob/8f1d6260b3f1b2b29b2c7213c92faf7fa90654bf/src/lib/likes.js#L288>.
+<#profile-page-5> a sdo:ReadAction; sdo:position 5; sdo:description "The starter pack, if there is one."@en;
+  sdo:target [ a sdo:EntryPoint; sdo:httpMethod "GET"; sdo:urlTemplate "{pod}podsta/packs/starter.ttl" ];
+  dcterms:conformsTo <#PackMemberShape>;
+  dcterms:source <https://github.com/TeebooTed/Podsta/blob/8f1d6260b3f1b2b29b2c7213c92faf7fa90654bf/src/lib/pack.js#L131>.
+
+<urn:ujg:podsta:profile-t1> sdo:potentialAction <#profile-t1-1>, <#profile-t1-2>, <#profile-t1-3>, <#profile-t1-4>.
+<#profile-t1-1> a sdo:CreateAction; sdo:position 1; sdo:description "A new picture."@en;
+  sdo:target [ a sdo:EntryPoint; sdo:httpMethod "POST"; sdo:urlTemplate "{pod}podsta/avatars/" ];
+  dcterms:source <https://github.com/TeebooTed/Podsta/blob/8f1d6260b3f1b2b29b2c7213c92faf7fa90654bf/src/lib/profile.js#L162>.
+<#profile-t1-2> a sdo:CreateAction; sdo:position 2; sdo:description "A new cover."@en;
+  sdo:target [ a sdo:EntryPoint; sdo:httpMethod "POST"; sdo:urlTemplate "{pod}podsta/covers/" ];
+  dcterms:source <https://github.com/TeebooTed/Podsta/blob/8f1d6260b3f1b2b29b2c7213c92faf7fa90654bf/src/lib/profile.js#L162>.
+<#profile-t1-3> a sdo:DeleteAction; sdo:position 3; sdo:description "The cover it replaces. An old profile picture stays in the pod."@en;
+  sdo:target [ a sdo:EntryPoint; sdo:httpMethod "DELETE"; sdo:urlTemplate "{pod}podsta/covers/{cover}" ];
+  dcterms:source <https://github.com/TeebooTed/Podsta/blob/8f1d6260b3f1b2b29b2c7213c92faf7fa90654bf/src/lib/profileExtras.js#L136>.
+<#profile-t1-4> a sdo:UpdateAction; sdo:position 4; sdo:description "Only what has changed."@en;
+  sdo:target [ a sdo:EntryPoint; sdo:httpMethod "PATCH"; sdo:urlTemplate "{pod}podsta/profile.ttl" ];
+  dcterms:conformsTo <#ProfileShape>;
+  dcterms:source <https://github.com/TeebooTed/Podsta/blob/8f1d6260b3f1b2b29b2c7213c92faf7fa90654bf/src/lib/profile.js#L91>.
+
+<urn:ujg:podsta:profile-t3> sdo:potentialAction <#profile-t3-1>, <#profile-t3-2>, <#profile-t3-3>, <#profile-t3-4>, <#profile-t3-5>, <#profile-t3-6>.
+<#profile-t3-1> a sdo:UpdateAction; sdo:position 1; sdo:description "Only the first time: an empty list of approved contacts."@en;
+  sdo:target [ a sdo:EntryPoint; sdo:httpMethod "PUT"; sdo:urlTemplate "{pod}podsta/contacts/group.ttl" ];
+  dcterms:conformsTo <#ApprovedContactsShape>;
+  dcterms:source <https://github.com/TeebooTed/Podsta/blob/8f1d6260b3f1b2b29b2c7213c92faf7fa90654bf/src/lib/contactsGroup.js#L57>.
+<#profile-t3-2> a sdo:UpdateAction; sdo:position 2; sdo:description "“Contacts only”, or a post for contacts: anyone may read the list, because the pod uses it to check who is a contact. The screen says so."@en;
+  sdo:target [ a sdo:EntryPoint; sdo:httpMethod "PUT"; sdo:urlTemplate "{pod}podsta/contacts/group.ttl.acl" ];
+  dcterms:conformsTo <#AuthorizationShape>;
+  dcterms:source <https://github.com/TeebooTed/Podsta/blob/8f1d6260b3f1b2b29b2c7213c92faf7fa90654bf/src/lib/applyDiscoverability.js#L37>.
+<#profile-t3-3> a sdo:UpdateAction; sdo:position 3; sdo:description "“Public” only: a card with name, bio and address, so friends of friends can find it."@en;
+  sdo:target [ a sdo:EntryPoint; sdo:httpMethod "PUT"; sdo:urlTemplate "{pod}podsta/listing.ttl" ];
+  dcterms:conformsTo <#ListingShape>;
+  dcterms:source <https://github.com/TeebooTed/Podsta/blob/8f1d6260b3f1b2b29b2c7213c92faf7fa90654bf/src/lib/listing.js#L29>.
+<#profile-t3-4> a sdo:UpdateAction; sdo:position 4; sdo:description "Only then: anyone may read the card."@en;
+  sdo:target [ a sdo:EntryPoint; sdo:httpMethod "PUT"; sdo:urlTemplate "{pod}podsta/listing.ttl.acl" ];
+  dcterms:conformsTo <#AuthorizationShape>;
+  dcterms:source <https://github.com/TeebooTed/Podsta/blob/8f1d6260b3f1b2b29b2c7213c92faf7fa90654bf/src/lib/listing.js#L29>.
+<#profile-t3-5> a sdo:UpdateAction; sdo:position 5; sdo:description "The chosen level, next to the name. If the file is there already, only the change is sent (PATCH)."@en;
+  sdo:target [ a sdo:EntryPoint; sdo:httpMethod "PUT"; sdo:urlTemplate "{pod}podsta/profile.ttl" ];
+  dcterms:conformsTo <#ProfileShape>;
+  dcterms:source <https://github.com/TeebooTed/Podsta/blob/8f1d6260b3f1b2b29b2c7213c92faf7fa90654bf/src/lib/profile.js#L91>.
+<#profile-t3-6> a sdo:UpdateAction; sdo:position 6; sdo:description "Who may read the profile, to match the level."@en;
+  sdo:target [ a sdo:EntryPoint; sdo:httpMethod "PUT"; sdo:urlTemplate "{pod}podsta/profile.ttl.acl" ];
+  dcterms:conformsTo <#AuthorizationShape>;
+  dcterms:source <https://github.com/TeebooTed/Podsta/blob/8f1d6260b3f1b2b29b2c7213c92faf7fa90654bf/src/lib/profile.js#L91>.
+
+<urn:ujg:podsta:profile-t36> sdo:potentialAction <#profile-t36-1>, <#profile-t36-2>, <#profile-t36-3>, <#profile-t36-4>, <#profile-t36-5>, <#profile-t36-6>, <#profile-t36-7>.
+<#profile-t36-1> a sdo:UpdateAction; sdo:position 1; sdo:description "Every post that was open to others, with its photos: only the owner may read it."@en;
+  sdo:target [ a sdo:EntryPoint; sdo:httpMethod "PUT"; sdo:urlTemplate "{pod}podsta/{file}.acl" ];
+  dcterms:conformsTo <#AuthorizationShape>;
+  dcterms:source <https://github.com/TeebooTed/Podsta/blob/8f1d6260b3f1b2b29b2c7213c92faf7fa90654bf/src/lib/applyDiscoverability.js#L37>.
+<#profile-t36-2> a sdo:UpdateAction; sdo:position 2; sdo:description "Takes these posts off the lists for others, here and in contacts-index.ttl."@en;
+  sdo:target [ a sdo:EntryPoint; sdo:httpMethod "PATCH"; sdo:urlTemplate "{pod}podsta/public-index.ttl" ];
+  dcterms:conformsTo <#ListedPostShape>;
+  dcterms:source <https://github.com/TeebooTed/Podsta/blob/8f1d6260b3f1b2b29b2c7213c92faf7fa90654bf/src/lib/publicIndex.js#L171>.
+<#profile-t36-3> a sdo:DeleteAction; sdo:position 3; sdo:description "The public card is gone."@en;
+  sdo:target [ a sdo:EntryPoint; sdo:httpMethod "DELETE"; sdo:urlTemplate "{pod}podsta/listing.ttl" ];
+  dcterms:conformsTo <#ListingShape>;
+  dcterms:source <https://github.com/TeebooTed/Podsta/blob/8f1d6260b3f1b2b29b2c7213c92faf7fa90654bf/src/lib/listing.js#L48>.
+<#profile-t36-4> a sdo:UpdateAction; sdo:position 4; sdo:description "Only the owner may read whom one follows."@en;
+  sdo:target [ a sdo:EntryPoint; sdo:httpMethod "PUT"; sdo:urlTemplate "{pod}podsta/contacts/friends.ttl.acl" ];
+  dcterms:conformsTo <#AuthorizationShape>;
+  dcterms:source <https://github.com/TeebooTed/Podsta/blob/8f1d6260b3f1b2b29b2c7213c92faf7fa90654bf/src/lib/applyDiscoverability.js#L37>.
+<#profile-t36-5> a sdo:UpdateAction; sdo:position 5; sdo:description "Only the owner may read the list of contacts."@en;
+  sdo:target [ a sdo:EntryPoint; sdo:httpMethod "PUT"; sdo:urlTemplate "{pod}podsta/contacts/group.ttl.acl" ];
+  dcterms:conformsTo <#AuthorizationShape>;
+  dcterms:source <https://github.com/TeebooTed/Podsta/blob/8f1d6260b3f1b2b29b2c7213c92faf7fa90654bf/src/lib/applyDiscoverability.js#L37>.
+<#profile-t36-6> a sdo:UpdateAction; sdo:position 6; sdo:description "The new level."@en;
+  sdo:target [ a sdo:EntryPoint; sdo:httpMethod "PATCH"; sdo:urlTemplate "{pod}podsta/profile.ttl" ];
+  dcterms:conformsTo <#ProfileShape>;
+  dcterms:source <https://github.com/TeebooTed/Podsta/blob/8f1d6260b3f1b2b29b2c7213c92faf7fa90654bf/src/lib/profile.js#L91>.
+<#profile-t36-7> a sdo:UpdateAction; sdo:position 7; sdo:description "Only the owner may read the profile."@en;
+  sdo:target [ a sdo:EntryPoint; sdo:httpMethod "PUT"; sdo:urlTemplate "{pod}podsta/profile.ttl.acl" ];
+  dcterms:conformsTo <#AuthorizationShape>;
+  dcterms:source <https://github.com/TeebooTed/Podsta/blob/8f1d6260b3f1b2b29b2c7213c92faf7fa90654bf/src/lib/profile.js#L91>.
+
+<urn:ujg:podsta:profile-t6> sdo:potentialAction <#profile-t6-1>.
+<#profile-t6-1> a sdo:UpdateAction; sdo:position 1; sdo:description "Adds or removes the person. Their access follows from this list; the posts’ own rules stay as they are."@en;
+  sdo:target [ a sdo:EntryPoint; sdo:httpMethod "PATCH"; sdo:urlTemplate "{pod}podsta/contacts/group.ttl" ];
+  dcterms:conformsTo <#ApprovedContactsShape>;
+  dcterms:source <https://github.com/TeebooTed/Podsta/blob/8f1d6260b3f1b2b29b2c7213c92faf7fa90654bf/src/lib/contactsGroup.js#L57>.
+
+<urn:ujg:podsta:profile-post> sdo:potentialAction <#profile-post-1>.
+<#profile-post-1> a sdo:ReadAction; sdo:position 1; sdo:description "The photos in full size."@en;
+  sdo:target [ a sdo:EntryPoint; sdo:httpMethod "GET"; sdo:urlTemplate "{pod}podsta/photos/{photo}" ];
+  dcterms:source <https://github.com/TeebooTed/Podsta/blob/8f1d6260b3f1b2b29b2c7213c92faf7fa90654bf/src/lib/album.js#L20>.
+
+<urn:ujg:podsta:profile-t9> sdo:potentialAction <#profile-t9-1>, <#profile-t9-2>, <#profile-t9-3>, <#profile-t9-4>, <#profile-t9-5>, <#profile-t9-6>, <#profile-t9-7>.
+<#profile-t9-1> a sdo:UpdateAction; sdo:position 1; sdo:description "Notes who may see the post."@en;
+  sdo:target [ a sdo:EntryPoint; sdo:httpMethod "PATCH"; sdo:urlTemplate "{pod}podsta/posts/{post}.ttl" ];
+  dcterms:conformsTo <#PostShape>;
+  dcterms:source <https://github.com/TeebooTed/Podsta/blob/8f1d6260b3f1b2b29b2c7213c92faf7fa90654bf/src/lib/posts.js#L299>.
+<#profile-t9-2> a sdo:UpdateAction; sdo:position 2; sdo:description "The same rule for the post, each photo and each preview. For contacts it points to the list of approved contacts."@en;
+  sdo:target [ a sdo:EntryPoint; sdo:httpMethod "PUT"; sdo:urlTemplate "{pod}podsta/{file}.acl" ];
+  dcterms:conformsTo <#AuthorizationShape>;
+  dcterms:source <https://github.com/TeebooTed/Podsta/blob/8f1d6260b3f1b2b29b2c7213c92faf7fa90654bf/src/lib/acl.js#L48>.
+<#profile-t9-3> a sdo:UpdateAction; sdo:position 3; sdo:description "For contacts only: anyone may read the list of approved contacts, because the pod uses it for checking."@en;
+  sdo:target [ a sdo:EntryPoint; sdo:httpMethod "PUT"; sdo:urlTemplate "{pod}podsta/contacts/group.ttl.acl" ];
+  dcterms:conformsTo <#AuthorizationShape>;
+  dcterms:source <https://github.com/TeebooTed/Podsta/blob/8f1d6260b3f1b2b29b2c7213c92faf7fa90654bf/src/lib/posts.js#L505>.
+<#profile-t9-4> a sdo:UpdateAction; sdo:position 4; sdo:description "“Public”: puts the post on the list others read for their Home. And takes it off the other one."@en;
+  sdo:target [ a sdo:EntryPoint; sdo:httpMethod "PUT"; sdo:urlTemplate "{pod}podsta/public-index.ttl" ];
+  dcterms:conformsTo <#ListedPostShape>;
+  dcterms:source <https://github.com/TeebooTed/Podsta/blob/8f1d6260b3f1b2b29b2c7213c92faf7fa90654bf/src/lib/publicIndex.js#L117>.
+<#profile-t9-5> a sdo:UpdateAction; sdo:position 5; sdo:description "Anyone may read this list."@en;
+  sdo:target [ a sdo:EntryPoint; sdo:httpMethod "PUT"; sdo:urlTemplate "{pod}podsta/public-index.ttl.acl" ];
+  dcterms:conformsTo <#AuthorizationShape>;
+  dcterms:source <https://github.com/TeebooTed/Podsta/blob/8f1d6260b3f1b2b29b2c7213c92faf7fa90654bf/src/lib/publicIndex.js#L156>.
+<#profile-t9-6> a sdo:UpdateAction; sdo:position 6; sdo:description "“Contacts”: the same on a list of its own."@en;
+  sdo:target [ a sdo:EntryPoint; sdo:httpMethod "PUT"; sdo:urlTemplate "{pod}podsta/contacts-index.ttl" ];
+  dcterms:conformsTo <#ListedPostShape>;
+  dcterms:source <https://github.com/TeebooTed/Podsta/blob/8f1d6260b3f1b2b29b2c7213c92faf7fa90654bf/src/lib/publicIndex.js#L117>.
+<#profile-t9-7> a sdo:UpdateAction; sdo:position 7; sdo:description "Only approved contacts may read this list."@en;
+  sdo:target [ a sdo:EntryPoint; sdo:httpMethod "PUT"; sdo:urlTemplate "{pod}podsta/contacts-index.ttl.acl" ];
+  dcterms:conformsTo <#AuthorizationShape>;
+  dcterms:source <https://github.com/TeebooTed/Podsta/blob/8f1d6260b3f1b2b29b2c7213c92faf7fa90654bf/src/lib/publicIndex.js#L162>.
+
+<urn:ujg:podsta:profile-t10> sdo:potentialAction <#profile-t10-1>.
+<#profile-t10-1> a sdo:UpdateAction; sdo:position 1; sdo:description "Refused by the pod."@en;
+  sdo:target [ a sdo:EntryPoint; sdo:httpMethod "PUT"; sdo:urlTemplate "{pod}podsta/{file}.acl" ];
+  dcterms:conformsTo <#AuthorizationShape>;
+  dcterms:source <https://github.com/TeebooTed/Podsta/blob/8f1d6260b3f1b2b29b2c7213c92faf7fa90654bf/src/lib/acl.js#L48>.
+
+<urn:ujg:podsta:profile-t13> sdo:potentialAction <#profile-t13-1>, <#profile-t13-2>.
+<#profile-t13-1> a sdo:UpdateAction; sdo:position 1; sdo:description "The new title, text or caption."@en;
+  sdo:target [ a sdo:EntryPoint; sdo:httpMethod "PATCH"; sdo:urlTemplate "{pod}podsta/posts/{post}.ttl" ];
+  dcterms:conformsTo <#PostShape>;
+  dcterms:source <https://github.com/TeebooTed/Podsta/blob/8f1d6260b3f1b2b29b2c7213c92faf7fa90654bf/src/lib/posts.js#L670>.
+<#profile-t13-2> a sdo:UpdateAction; sdo:position 2; sdo:description "Changes the copy on the list too, or the one in contacts-index.ttl."@en;
+  sdo:target [ a sdo:EntryPoint; sdo:httpMethod "PATCH"; sdo:urlTemplate "{pod}podsta/public-index.ttl" ];
+  dcterms:conformsTo <#ListedPostShape>;
+  dcterms:source <https://github.com/TeebooTed/Podsta/blob/8f1d6260b3f1b2b29b2c7213c92faf7fa90654bf/src/lib/publicIndex.js#L117>.
+
+<urn:ujg:podsta:profile-t17> sdo:potentialAction <#profile-t17-1>, <#profile-t17-2>, <#profile-t17-3>.
+<#profile-t17-1> a sdo:UpdateAction; sdo:position 1; sdo:description "First the post goes off the list."@en;
+  sdo:target [ a sdo:EntryPoint; sdo:httpMethod "PATCH"; sdo:urlTemplate "{pod}podsta/public-index.ttl" ];
+  dcterms:conformsTo <#ListedPostShape>;
+  dcterms:source <https://github.com/TeebooTed/Podsta/blob/8f1d6260b3f1b2b29b2c7213c92faf7fa90654bf/src/lib/publicIndex.js#L171>.
+<#profile-t17-2> a sdo:DeleteAction; sdo:position 2; sdo:description "The post is gone for good; there is no bin."@en;
+  sdo:target [ a sdo:EntryPoint; sdo:httpMethod "DELETE"; sdo:urlTemplate "{pod}podsta/posts/{post}.ttl" ];
+  dcterms:conformsTo <#PostShape>;
+  dcterms:source <https://github.com/TeebooTed/Podsta/blob/8f1d6260b3f1b2b29b2c7213c92faf7fa90654bf/src/lib/posts.js#L706>.
+<#profile-t17-3> a sdo:DeleteAction; sdo:position 3; sdo:description "Each of its photos."@en;
+  sdo:target [ a sdo:EntryPoint; sdo:httpMethod "DELETE"; sdo:urlTemplate "{pod}podsta/photos/{photo}" ];
+  dcterms:source <https://github.com/TeebooTed/Podsta/blob/8f1d6260b3f1b2b29b2c7213c92faf7fa90654bf/src/lib/posts.js#L706>.
+
+<urn:ujg:podsta:profile-t24> sdo:potentialAction <#profile-t24-1>, <#profile-t24-2>.
+<#profile-t24-1> a sdo:UpdateAction; sdo:position 1; sdo:description "The whole list of addresses."@en;
+  sdo:target [ a sdo:EntryPoint; sdo:httpMethod "PUT"; sdo:urlTemplate "{pod}podsta/packs/starter.ttl" ];
+  dcterms:conformsTo <#PackMemberShape>;
+  dcterms:source <https://github.com/TeebooTed/Podsta/blob/8f1d6260b3f1b2b29b2c7213c92faf7fa90654bf/src/lib/packStore.js#L16>.
+<#profile-t24-2> a sdo:UpdateAction; sdo:position 2; sdo:description "Anyone may read it."@en;
+  sdo:target [ a sdo:EntryPoint; sdo:httpMethod "PUT"; sdo:urlTemplate "{pod}podsta/packs/starter.ttl.acl" ];
+  dcterms:conformsTo <#AuthorizationShape>;
+  dcterms:source <https://github.com/TeebooTed/Podsta/blob/8f1d6260b3f1b2b29b2c7213c92faf7fa90654bf/src/lib/packStore.js#L16>.
+
+<urn:ujg:podsta:profile-t28> sdo:potentialAction <#profile-t28-1>, <#profile-t28-2>.
+<#profile-t28-1> a sdo:UpdateAction; sdo:position 1; sdo:description "Each photo from the export, with a small preview."@en;
+  sdo:target [ a sdo:EntryPoint; sdo:httpMethod "PUT"; sdo:urlTemplate "{pod}podsta/photos/{photo}" ];
+  dcterms:source <https://github.com/TeebooTed/Podsta/blob/8f1d6260b3f1b2b29b2c7213c92faf7fa90654bf/src/lib/posts.js#L173>.
+<#profile-t28-2> a sdo:UpdateAction; sdo:position 2; sdo:description "One post for each, with its old date and where it came from."@en;
+  sdo:target [ a sdo:EntryPoint; sdo:httpMethod "PUT"; sdo:urlTemplate "{pod}podsta/posts/{post}.ttl" ];
+  dcterms:conformsTo <#PostShape>;
+  dcterms:source <https://github.com/TeebooTed/Podsta/blob/8f1d6260b3f1b2b29b2c7213c92faf7fa90654bf/src/lib/posts.js#L173>.
+
+<urn:ujg:podsta:comments-list> sdo:potentialAction <#comments-list-1>.
+<#comments-list-1> a sdo:ReadAction; sdo:position 1; sdo:description "The comments the author’s app has published. Refused until there is such a list."@en;
+  sdo:target [ a sdo:EntryPoint; sdo:httpMethod "GET"; sdo:urlTemplate "{ownerPod}podsta/comment-sets/{post}.ttl" ];
+  dcterms:conformsTo <#PublishedCommentShape>;
+  dcterms:source <https://github.com/TeebooTed/Podsta/blob/8f1d6260b3f1b2b29b2c7213c92faf7fa90654bf/src/lib/comments.js#L483>.
+
+<urn:ujg:podsta:comments-t1> sdo:potentialAction <#comments-t1-1>, <#comments-t1-2>, <#comments-t1-3>.
+<#comments-t1-1> a sdo:UpdateAction; sdo:position 1; sdo:description "The comment stays in one’s own pod, with all the others one has written."@en;
+  sdo:target [ a sdo:EntryPoint; sdo:httpMethod "PUT"; sdo:urlTemplate "{pod}podsta/my-comments.ttl" ];
+  dcterms:conformsTo <#OwnCommentShape>;
+  dcterms:source <https://github.com/TeebooTed/Podsta/blob/8f1d6260b3f1b2b29b2c7213c92faf7fa90654bf/src/lib/comments.js#L435>.
+<#comments-t1-2> a sdo:UpdateAction; sdo:position 2; sdo:description "Only the owner may read this file."@en;
+  sdo:target [ a sdo:EntryPoint; sdo:httpMethod "PUT"; sdo:urlTemplate "{pod}podsta/my-comments.ttl.acl" ];
+  dcterms:conformsTo <#AuthorizationShape>;
+  dcterms:source <https://github.com/TeebooTed/Podsta/blob/8f1d6260b3f1b2b29b2c7213c92faf7fa90654bf/src/lib/comments.js#L412>.
+<#comments-t1-3> a sdo:CreateAction; sdo:position 3; sdo:description "A note with a copy of the text for the author."@en;
+  sdo:target [ a sdo:EntryPoint; sdo:httpMethod "POST"; sdo:urlTemplate "{ownerPod}inbox/" ];
+  dcterms:conformsTo <#CommentNoteShape>;
+  dcterms:source <https://github.com/TeebooTed/Podsta/blob/8f1d6260b3f1b2b29b2c7213c92faf7fa90654bf/src/lib/comments.js#L575>.
+
+<urn:ujg:podsta:comments-t3> sdo:potentialAction <#comments-t3-1>.
+<#comments-t3-1> a sdo:UpdateAction; sdo:position 1; sdo:description "Refused by the pod. The comment waits in this browser."@en;
+  sdo:target [ a sdo:EntryPoint; sdo:httpMethod "PUT"; sdo:urlTemplate "{pod}podsta/my-comments.ttl" ];
+  dcterms:conformsTo <#OwnCommentShape>;
+  dcterms:source <https://github.com/TeebooTed/Podsta/blob/8f1d6260b3f1b2b29b2c7213c92faf7fa90654bf/src/lib/comments.js#L435>.
+
+<urn:ujg:podsta:comments-t7> sdo:potentialAction <#comments-t7-1>, <#comments-t7-2>.
+<#comments-t7-1> a sdo:UpdateAction; sdo:position 1; sdo:description "“Save edit”: the new text."@en;
+  sdo:target [ a sdo:EntryPoint; sdo:httpMethod "PUT"; sdo:urlTemplate "{pod}podsta/my-comments.ttl" ];
+  dcterms:conformsTo <#OwnCommentShape>;
+  dcterms:source <https://github.com/TeebooTed/Podsta/blob/8f1d6260b3f1b2b29b2c7213c92faf7fa90654bf/src/lib/comments.js#L435>.
+<#comments-t7-2> a sdo:CreateAction; sdo:position 2; sdo:description "Tells the author’s app about the change."@en;
+  sdo:target [ a sdo:EntryPoint; sdo:httpMethod "POST"; sdo:urlTemplate "{ownerPod}inbox/" ];
+  dcterms:conformsTo <#CommentNoteShape>;
+  dcterms:source <https://github.com/TeebooTed/Podsta/blob/8f1d6260b3f1b2b29b2c7213c92faf7fa90654bf/src/lib/comments.js#L575>.
+
+<urn:ujg:podsta:comments-t9> sdo:potentialAction <#comments-t9-1>, <#comments-t9-2>.
+<#comments-t9-1> a sdo:UpdateAction; sdo:position 1; sdo:description "All one’s comments without this one."@en;
+  sdo:target [ a sdo:EntryPoint; sdo:httpMethod "PUT"; sdo:urlTemplate "{pod}podsta/my-comments.ttl" ];
+  dcterms:conformsTo <#OwnCommentShape>;
+  dcterms:source <https://github.com/TeebooTed/Podsta/blob/8f1d6260b3f1b2b29b2c7213c92faf7fa90654bf/src/lib/comments.js#L435>.
+<#comments-t9-2> a sdo:CreateAction; sdo:position 2; sdo:description "Asks the author’s app to take it off the list. It is still shown until that app has run."@en;
+  sdo:target [ a sdo:EntryPoint; sdo:httpMethod "POST"; sdo:urlTemplate "{ownerPod}inbox/" ];
+  dcterms:conformsTo <#CommentNoteShape>;
+  dcterms:source <https://github.com/TeebooTed/Podsta/blob/8f1d6260b3f1b2b29b2c7213c92faf7fa90654bf/src/lib/comments.js#L575>.
+
+<urn:ujg:podsta:comments-author> sdo:potentialAction <#comments-author-1>.
+<#comments-author-1> a sdo:ReadAction; sdo:position 1; sdo:description "The list one’s own app has published."@en;
+  sdo:target [ a sdo:EntryPoint; sdo:httpMethod "GET"; sdo:urlTemplate "{pod}podsta/comment-sets/{post}.ttl" ];
+  dcterms:conformsTo <#PublishedCommentShape>;
+  dcterms:source <https://github.com/TeebooTed/Podsta/blob/8f1d6260b3f1b2b29b2c7213c92faf7fa90654bf/src/lib/comments.js#L996>.
+
+<urn:ujg:podsta:comments-t16> sdo:potentialAction <#comments-t16-1>, <#comments-t16-2>, <#comments-t16-3>, <#comments-t16-4>.
+<#comments-t16-1> a sdo:UpdateAction; sdo:position 1; sdo:description "“Hide”: remembers which comment. Only the owner may read this."@en;
+  sdo:target [ a sdo:EntryPoint; sdo:httpMethod "PUT"; sdo:urlTemplate "{pod}podsta/comment-hides.ttl" ];
+  dcterms:conformsTo <#HiddenCommentShape>;
+  dcterms:source <https://github.com/TeebooTed/Podsta/blob/8f1d6260b3f1b2b29b2c7213c92faf7fa90654bf/src/lib/comments.js#L476>.
+<#comments-t16-2> a sdo:UpdateAction; sdo:position 2; sdo:description "“Block”: remembers the person. They aren’t told."@en;
+  sdo:target [ a sdo:EntryPoint; sdo:httpMethod "PUT"; sdo:urlTemplate "{pod}podsta/blocks.ttl" ];
+  dcterms:conformsTo <#BlockedPersonShape>;
+  dcterms:source <https://github.com/TeebooTed/Podsta/blob/8f1d6260b3f1b2b29b2c7213c92faf7fa90654bf/src/lib/blocks.js#L169>.
+<#comments-t16-3> a sdo:UpdateAction; sdo:position 3; sdo:description "The published list without this comment, or without anything from this person. In their own pod the comment stays."@en;
+  sdo:target [ a sdo:EntryPoint; sdo:httpMethod "PUT"; sdo:urlTemplate "{pod}podsta/comment-sets/{post}.ttl" ];
+  dcterms:conformsTo <#PublishedCommentShape>;
+  dcterms:source <https://github.com/TeebooTed/Podsta/blob/8f1d6260b3f1b2b29b2c7213c92faf7fa90654bf/src/lib/comments.js#L540>.
+<#comments-t16-4> a sdo:UpdateAction; sdo:position 4; sdo:description "“Report”: a private note in one’s own pod. Nobody else gets it."@en;
+  sdo:target [ a sdo:EntryPoint; sdo:httpMethod "PUT"; sdo:urlTemplate "{pod}podsta/reports.ttl" ];
+  dcterms:conformsTo <#ReportShape>;
+  dcterms:source <https://github.com/TeebooTed/Podsta/blob/8f1d6260b3f1b2b29b2c7213c92faf7fa90654bf/src/lib/blocks.js#L184>.
+
+<urn:ujg:podsta:discover-page> sdo:potentialAction <#discover-page-1>, <#discover-page-2>.
+<#discover-page-1> a sdo:ReadAction; sdo:position 1; sdo:description "Whom the people one follows follow. Refused unless their profile is public."@en;
+  sdo:target [ a sdo:EntryPoint; sdo:httpMethod "GET"; sdo:urlTemplate "{ownerPod}podsta/contacts/friends.ttl" ];
+  dcterms:conformsTo <#FollowingShape>;
+  dcterms:source <https://github.com/TeebooTed/Podsta/blob/8f1d6260b3f1b2b29b2c7213c92faf7fa90654bf/src/lib/discover.js#L20>.
+<#discover-page-2> a sdo:ReadAction; sdo:position 2; sdo:description "The public card of each person found that way."@en;
+  sdo:target [ a sdo:EntryPoint; sdo:httpMethod "GET"; sdo:urlTemplate "{ownerPod}podsta/listing.ttl" ];
+  dcterms:conformsTo <#ListingShape>;
+  dcterms:source <https://github.com/TeebooTed/Podsta/blob/8f1d6260b3f1b2b29b2c7213c92faf7fa90654bf/src/lib/listing.js#L63>.
+
+<urn:ujg:podsta:discover-t1> sdo:potentialAction <#discover-t1-1>, <#discover-t1-2>.
+<#discover-t1-1> a sdo:ReadAction; sdo:position 1; sdo:description "Their name, picture and pod."@en;
+  sdo:target [ a sdo:EntryPoint; sdo:httpMethod "GET"; sdo:urlTemplate "{theirWebid}" ];
+  dcterms:conformsTo <#WebIDProfileShape>;
+  dcterms:source <https://github.com/TeebooTed/Podsta/blob/8f1d6260b3f1b2b29b2c7213c92faf7fa90654bf/src/lib/friends.js#L41>.
+<#discover-t1-2> a sdo:UpdateAction; sdo:position 2; sdo:description "Adds the person, with a copy of name and picture. Once the file exists, only the change is sent (PATCH). They aren’t told."@en;
+  sdo:target [ a sdo:EntryPoint; sdo:httpMethod "PUT"; sdo:urlTemplate "{pod}podsta/contacts/friends.ttl" ];
+  dcterms:conformsTo <#FollowingShape>;
+  dcterms:source <https://github.com/TeebooTed/Podsta/blob/8f1d6260b3f1b2b29b2c7213c92faf7fa90654bf/src/lib/friends.js#L91>.
+
+<urn:ujg:podsta:person-page> sdo:potentialAction <#person-page-1>, <#person-page-2>, <#person-page-3>, <#person-page-4>.
+<#person-page-1> a sdo:ReadAction; sdo:position 1; sdo:description "Name, and where the pod is."@en;
+  sdo:target [ a sdo:EntryPoint; sdo:httpMethod "GET"; sdo:urlTemplate "{theirWebid}" ];
+  dcterms:conformsTo <#WebIDProfileShape>;
+  dcterms:source <https://github.com/TeebooTed/Podsta/blob/8f1d6260b3f1b2b29b2c7213c92faf7fa90654bf/src/lib/friends.js#L41>.
+<#person-page-2> a sdo:ReadAction; sdo:position 2; sdo:description "Name, bio and picture as set in Podsta."@en;
+  sdo:target [ a sdo:EntryPoint; sdo:httpMethod "GET"; sdo:urlTemplate "{ownerPod}podsta/profile.ttl" ];
+  dcterms:conformsTo <#ProfileShape>;
+  dcterms:source <https://github.com/TeebooTed/Podsta/blob/8f1d6260b3f1b2b29b2c7213c92faf7fa90654bf/src/lib/profile.js#L62>.
+<#person-page-3> a sdo:ReadAction; sdo:position 3; sdo:description "Their public posts."@en;
+  sdo:target [ a sdo:EntryPoint; sdo:httpMethod "GET"; sdo:urlTemplate "{ownerPod}podsta/public-index.ttl" ];
+  dcterms:conformsTo <#ListedPostShape>;
+  dcterms:source <https://github.com/TeebooTed/Podsta/blob/8f1d6260b3f1b2b29b2c7213c92faf7fa90654bf/src/lib/publicIndex.js#L94>.
+<#person-page-4> a sdo:ReadAction; sdo:position 4; sdo:description "The photos."@en;
+  sdo:target [ a sdo:EntryPoint; sdo:httpMethod "GET"; sdo:urlTemplate "{ownerPod}podsta/photos/{photo}" ].
+
+<urn:ujg:podsta:person-hidden> sdo:potentialAction <#person-hidden-1>, <#person-hidden-2>.
+<#person-hidden-1> a sdo:ReadAction; sdo:position 1; sdo:description "Refused by their pod."@en;
+  sdo:target [ a sdo:EntryPoint; sdo:httpMethod "GET"; sdo:urlTemplate "{ownerPod}podsta/profile.ttl" ];
+  dcterms:conformsTo <#ProfileShape>;
+  dcterms:source <https://github.com/TeebooTed/Podsta/blob/8f1d6260b3f1b2b29b2c7213c92faf7fa90654bf/src/lib/profile.js#L62>.
+<#person-hidden-2> a sdo:ReadAction; sdo:position 2; sdo:description "Refused as well."@en;
+  sdo:target [ a sdo:EntryPoint; sdo:httpMethod "GET"; sdo:urlTemplate "{ownerPod}podsta/public-index.ttl" ];
+  dcterms:conformsTo <#ListedPostShape>;
+  dcterms:source <https://github.com/TeebooTed/Podsta/blob/8f1d6260b3f1b2b29b2c7213c92faf7fa90654bf/src/lib/publicIndex.js#L94>.
+
+<urn:ujg:podsta:person-t2> sdo:potentialAction <#person-t2-1>, <#person-t2-2>.
+<#person-t2-1> a sdo:ReadAction; sdo:position 1; sdo:description "Their name, picture and pod."@en;
+  sdo:target [ a sdo:EntryPoint; sdo:httpMethod "GET"; sdo:urlTemplate "{theirWebid}" ];
+  dcterms:conformsTo <#WebIDProfileShape>;
+  dcterms:source <https://github.com/TeebooTed/Podsta/blob/8f1d6260b3f1b2b29b2c7213c92faf7fa90654bf/src/lib/friends.js#L41>.
+<#person-t2-2> a sdo:UpdateAction; sdo:position 2; sdo:description "Adds the person, with a copy of name and picture. Once the file exists, only the change is sent (PATCH). They aren’t told."@en;
+  sdo:target [ a sdo:EntryPoint; sdo:httpMethod "PUT"; sdo:urlTemplate "{pod}podsta/contacts/friends.ttl" ];
+  dcterms:conformsTo <#FollowingShape>;
+  dcterms:source <https://github.com/TeebooTed/Podsta/blob/8f1d6260b3f1b2b29b2c7213c92faf7fa90654bf/src/lib/friends.js#L91>.
+
+<urn:ujg:podsta:person-t3> sdo:potentialAction <#person-t3-1>, <#person-t3-2>, <#person-t3-3>.
+<#person-t3-1> a sdo:UpdateAction; sdo:position 1; sdo:description "The request stays in one’s own pod, on a list with the earlier ones."@en;
+  sdo:target [ a sdo:EntryPoint; sdo:httpMethod "PUT"; sdo:urlTemplate "{pod}podsta/contact-requests.ttl" ];
+  dcterms:conformsTo <#ContactRequestShape>;
+  dcterms:source <https://github.com/TeebooTed/Podsta/blob/8f1d6260b3f1b2b29b2c7213c92faf7fa90654bf/src/lib/contactRequest.js#L293>.
+<#person-t3-2> a sdo:UpdateAction; sdo:position 2; sdo:description "Anyone may read this list, so the other person’s app can find the request."@en;
+  sdo:target [ a sdo:EntryPoint; sdo:httpMethod "PUT"; sdo:urlTemplate "{pod}podsta/contact-requests.ttl.acl" ];
+  dcterms:conformsTo <#AuthorizationShape>;
+  dcterms:source <https://github.com/TeebooTed/Podsta/blob/8f1d6260b3f1b2b29b2c7213c92faf7fa90654bf/src/lib/contactRequest.js#L293>.
+<#person-t3-3> a sdo:CreateAction; sdo:position 3; sdo:description "A note for the other person. If their inbox refuses it, the list is enough."@en;
+  sdo:target [ a sdo:EntryPoint; sdo:httpMethod "POST"; sdo:urlTemplate "{ownerPod}inbox/" ];
+  dcterms:conformsTo <#ContactRequestShape>;
+  dcterms:source <https://github.com/TeebooTed/Podsta/blob/8f1d6260b3f1b2b29b2c7213c92faf7fa90654bf/src/lib/contactRequest.js#L278>.
+
+<urn:ujg:podsta:person-t4> sdo:potentialAction <#person-t4-1>, <#person-t4-2>, <#person-t4-3>.
+<#person-t4-1> a sdo:UpdateAction; sdo:position 1; sdo:description "The request stays in one’s own pod, on a list with the earlier ones."@en;
+  sdo:target [ a sdo:EntryPoint; sdo:httpMethod "PUT"; sdo:urlTemplate "{pod}podsta/contact-requests.ttl" ];
+  dcterms:conformsTo <#ContactRequestShape>;
+  dcterms:source <https://github.com/TeebooTed/Podsta/blob/8f1d6260b3f1b2b29b2c7213c92faf7fa90654bf/src/lib/contactRequest.js#L293>.
+<#person-t4-2> a sdo:UpdateAction; sdo:position 2; sdo:description "Anyone may read this list, so the other person’s app can find the request."@en;
+  sdo:target [ a sdo:EntryPoint; sdo:httpMethod "PUT"; sdo:urlTemplate "{pod}podsta/contact-requests.ttl.acl" ];
+  dcterms:conformsTo <#AuthorizationShape>;
+  dcterms:source <https://github.com/TeebooTed/Podsta/blob/8f1d6260b3f1b2b29b2c7213c92faf7fa90654bf/src/lib/contactRequest.js#L293>.
+<#person-t4-3> a sdo:CreateAction; sdo:position 3; sdo:description "A note for the other person. If their inbox refuses it, the list is enough."@en;
+  sdo:target [ a sdo:EntryPoint; sdo:httpMethod "POST"; sdo:urlTemplate "{ownerPod}inbox/" ];
+  dcterms:conformsTo <#ContactRequestShape>;
+  dcterms:source <https://github.com/TeebooTed/Podsta/blob/8f1d6260b3f1b2b29b2c7213c92faf7fa90654bf/src/lib/contactRequest.js#L278>.
+
+<urn:ujg:podsta:invite-private> sdo:potentialAction <#invite-private-1>.
+<#invite-private-1> a sdo:ReadAction; sdo:position 1; sdo:description "Asked without a sign-in. Refused unless the profile is public."@en;
+  sdo:target [ a sdo:EntryPoint; sdo:httpMethod "GET"; sdo:urlTemplate "{ownerPod}podsta/profile.ttl" ];
+  dcterms:conformsTo <#ProfileShape>;
+  dcterms:source <https://github.com/TeebooTed/Podsta/blob/8f1d6260b3f1b2b29b2c7213c92faf7fa90654bf/src/lib/profile.js#L62>.
+
+<urn:ujg:podsta:invite-t7> sdo:potentialAction <#invite-t7-1>, <#invite-t7-2>, <#invite-t7-3>.
+<#invite-t7-1> a sdo:ReadAction; sdo:position 1; sdo:description "The inviter’s name and pod."@en;
+  sdo:target [ a sdo:EntryPoint; sdo:httpMethod "GET"; sdo:urlTemplate "{theirWebid}" ];
+  dcterms:conformsTo <#WebIDProfileShape>;
+  dcterms:source <https://github.com/TeebooTed/Podsta/blob/8f1d6260b3f1b2b29b2c7213c92faf7fa90654bf/src/lib/friends.js#L41>.
+<#invite-t7-2> a sdo:UpdateAction; sdo:position 2; sdo:description "Follows the inviter."@en;
+  sdo:target [ a sdo:EntryPoint; sdo:httpMethod "PUT"; sdo:urlTemplate "{pod}podsta/contacts/friends.ttl" ];
+  dcterms:conformsTo <#FollowingShape>;
+  dcterms:source <https://github.com/TeebooTed/Podsta/blob/8f1d6260b3f1b2b29b2c7213c92faf7fa90654bf/src/lib/friends.js#L91>.
+<#invite-t7-3> a sdo:CreateAction; sdo:position 3; sdo:description "Tells the inviter that the invite was used."@en;
+  sdo:target [ a sdo:EntryPoint; sdo:httpMethod "POST"; sdo:urlTemplate "{ownerPod}inbox/" ];
+  dcterms:conformsTo <#InviteAcceptShape>;
+  dcterms:source <https://github.com/TeebooTed/Podsta/blob/8f1d6260b3f1b2b29b2c7213c92faf7fa90654bf/src/lib/inviteConnect.js#L88>.
+
+<urn:ujg:podsta:invite-connected> sdo:potentialAction <#invite-connected-1>, <#invite-connected-2>.
+<#invite-connected-1> a sdo:ReadAction; sdo:position 1; sdo:description "The inviter’s profile."@en;
+  sdo:target [ a sdo:EntryPoint; sdo:httpMethod "GET"; sdo:urlTemplate "{ownerPod}podsta/profile.ttl" ];
+  dcterms:conformsTo <#ProfileShape>;
+  dcterms:source <https://github.com/TeebooTed/Podsta/blob/8f1d6260b3f1b2b29b2c7213c92faf7fa90654bf/src/lib/profile.js#L62>.
+<#invite-connected-2> a sdo:ReadAction; sdo:position 2; sdo:description "Their public posts."@en;
+  sdo:target [ a sdo:EntryPoint; sdo:httpMethod "GET"; sdo:urlTemplate "{ownerPod}podsta/public-index.ttl" ];
+  dcterms:conformsTo <#ListedPostShape>;
+  dcterms:source <https://github.com/TeebooTed/Podsta/blob/8f1d6260b3f1b2b29b2c7213c92faf7fa90654bf/src/lib/publicIndex.js#L94>.
+
+<urn:ujg:podsta:invite-t9> sdo:potentialAction <#invite-t9-1>.
+<#invite-t9-1> a sdo:UpdateAction; sdo:position 1; sdo:description "“Undo”: stops following the inviter."@en;
+  sdo:target [ a sdo:EntryPoint; sdo:httpMethod "PATCH"; sdo:urlTemplate "{pod}podsta/contacts/friends.ttl" ];
+  dcterms:conformsTo <#FollowingShape>;
+  dcterms:source <https://github.com/TeebooTed/Podsta/blob/8f1d6260b3f1b2b29b2c7213c92faf7fa90654bf/src/lib/friends.js#L127>.
+
+<urn:ujg:podsta:invite-return> sdo:potentialAction <#invite-return-1>.
+<#invite-return-1> a sdo:ReadAction; sdo:position 1; sdo:description "The note that the invite was used."@en;
+  sdo:target [ a sdo:EntryPoint; sdo:httpMethod "GET"; sdo:urlTemplate "{pod}inbox/{note}" ];
+  dcterms:conformsTo <#InviteAcceptShape>;
+  dcterms:source <https://github.com/TeebooTed/Podsta/blob/8f1d6260b3f1b2b29b2c7213c92faf7fa90654bf/src/lib/inviteConnect.js#L49>.
+
+<urn:ujg:podsta:link-loading> sdo:potentialAction <#link-loading-1>.
+<#link-loading-1> a sdo:ReadAction; sdo:position 1; sdo:description "With the sign-in and, if refused, without. Tried up to five times."@en;
+  sdo:target [ a sdo:EntryPoint; sdo:httpMethod "GET"; sdo:urlTemplate "{ownerPod}podsta/posts/{post}.ttl" ];
+  dcterms:conformsTo <#PostShape>;
+  dcterms:source <https://github.com/TeebooTed/Podsta/blob/8f1d6260b3f1b2b29b2c7213c92faf7fa90654bf/src/lib/posts.js#L765>.
+
+<urn:ujg:podsta:link-shown> sdo:potentialAction <#link-shown-1>.
+<#link-shown-1> a sdo:ReadAction; sdo:position 1; sdo:description "The photos."@en;
+  sdo:target [ a sdo:EntryPoint; sdo:httpMethod "GET"; sdo:urlTemplate "{ownerPod}podsta/photos/{photo}" ].
+
+<urn:ujg:podsta:link-denied> sdo:potentialAction <#link-denied-1>.
+<#link-denied-1> a sdo:ReadAction; sdo:position 1; sdo:description "Refused by the author’s pod."@en;
+  sdo:target [ a sdo:EntryPoint; sdo:httpMethod "GET"; sdo:urlTemplate "{ownerPod}podsta/posts/{post}.ttl" ];
+  dcterms:conformsTo <#PostShape>;
+  dcterms:source <https://github.com/TeebooTed/Podsta/blob/8f1d6260b3f1b2b29b2c7213c92faf7fa90654bf/src/lib/posts.js#L765>.
+
+<urn:ujg:podsta:link-nophoto> sdo:potentialAction <#link-nophoto-1>.
+<#link-nophoto-1> a sdo:ReadAction; sdo:position 1; sdo:description "Refused, because the app asks for the photo without the sign-in. The pod would give it to a contact."@en;
+  sdo:target [ a sdo:EntryPoint; sdo:httpMethod "GET"; sdo:urlTemplate "{ownerPod}podsta/photos/{photo}" ].
+
+<urn:ujg:podsta:pack-loading> sdo:potentialAction <#pack-loading-1>.
+<#pack-loading-1> a sdo:ReadAction; sdo:position 1; sdo:description "The list of addresses."@en;
+  sdo:target [ a sdo:EntryPoint; sdo:httpMethod "GET"; sdo:urlTemplate "{ownerPod}podsta/packs/{pack}.ttl" ];
+  dcterms:conformsTo <#PackMemberShape>;
+  dcterms:source <https://github.com/TeebooTed/Podsta/blob/8f1d6260b3f1b2b29b2c7213c92faf7fa90654bf/src/lib/pack.js#L140>.
+
+<urn:ujg:podsta:pack-list> sdo:potentialAction <#pack-list-1>.
+<#pack-list-1> a sdo:ReadAction; sdo:position 1; sdo:description "Name and picture of each person."@en;
+  sdo:target [ a sdo:EntryPoint; sdo:httpMethod "GET"; sdo:urlTemplate "{theirWebid}" ];
+  dcterms:conformsTo <#WebIDProfileShape>;
+  dcterms:source <https://github.com/TeebooTed/Podsta/blob/8f1d6260b3f1b2b29b2c7213c92faf7fa90654bf/src/lib/friends.js#L41>.
+
+<urn:ujg:podsta:pack-failed> sdo:potentialAction <#pack-failed-1>.
+<#pack-failed-1> a sdo:ReadAction; sdo:position 1; sdo:description "Refused by the pod, or no answer."@en;
+  sdo:target [ a sdo:EntryPoint; sdo:httpMethod "GET"; sdo:urlTemplate "{ownerPod}podsta/packs/{pack}.ttl" ];
+  dcterms:conformsTo <#PackMemberShape>;
+  dcterms:source <https://github.com/TeebooTed/Podsta/blob/8f1d6260b3f1b2b29b2c7213c92faf7fa90654bf/src/lib/pack.js#L140>.
+
+<urn:ujg:podsta:pack-t6> sdo:potentialAction <#pack-t6-1>, <#pack-t6-2>.
+<#pack-t6-1> a sdo:ReadAction; sdo:position 1; sdo:description "Their name, picture and pod."@en;
+  sdo:target [ a sdo:EntryPoint; sdo:httpMethod "GET"; sdo:urlTemplate "{theirWebid}" ];
+  dcterms:conformsTo <#WebIDProfileShape>;
+  dcterms:source <https://github.com/TeebooTed/Podsta/blob/8f1d6260b3f1b2b29b2c7213c92faf7fa90654bf/src/lib/friends.js#L41>.
+<#pack-t6-2> a sdo:UpdateAction; sdo:position 2; sdo:description "Adds the person, with a copy of name and picture. Once the file exists, only the change is sent (PATCH). They aren’t told."@en;
+  sdo:target [ a sdo:EntryPoint; sdo:httpMethod "PUT"; sdo:urlTemplate "{pod}podsta/contacts/friends.ttl" ];
+  dcterms:conformsTo <#FollowingShape>;
+  dcterms:source <https://github.com/TeebooTed/Podsta/blob/8f1d6260b3f1b2b29b2c7213c92faf7fa90654bf/src/lib/friends.js#L91>.
+
+<urn:ujg:podsta:notices-list> sdo:potentialAction <#notices-list-1>, <#notices-list-2>, <#notices-list-3>, <#notices-list-4>, <#notices-list-5>.
+<#notices-list-1> a sdo:ReadAction; sdo:position 1; sdo:description "Every 45 seconds while the tab is open: are there new notes?"@en;
+  sdo:target [ a sdo:EntryPoint; sdo:httpMethod "GET"; sdo:urlTemplate "{pod}inbox/" ];
+  dcterms:source <https://github.com/TeebooTed/Podsta/blob/8f1d6260b3f1b2b29b2c7213c92faf7fa90654bf/src/lib/pollSchedule.js#L3>.
+<#notices-list-2> a sdo:ReadAction; sdo:position 2; sdo:description "The newest notes: requests to be a contact. Notes stay in the inbox after they are read."@en;
+  sdo:target [ a sdo:EntryPoint; sdo:httpMethod "GET"; sdo:urlTemplate "{pod}inbox/{note}" ];
+  dcterms:conformsTo <#ContactRequestShape>;
+  dcterms:source <https://github.com/TeebooTed/Podsta/blob/8f1d6260b3f1b2b29b2c7213c92faf7fa90654bf/src/lib/contactRequest.js#L254>.
+<#notices-list-3> a sdo:ReadAction; sdo:position 3; sdo:description "New posts of the people one follows."@en;
+  sdo:target [ a sdo:EntryPoint; sdo:httpMethod "GET"; sdo:urlTemplate "{ownerPod}podsta/public-index.ttl" ];
+  dcterms:conformsTo <#ListedPostShape>;
+  dcterms:source <https://github.com/TeebooTed/Podsta/blob/8f1d6260b3f1b2b29b2c7213c92faf7fa90654bf/src/lib/publicIndex.js#L94>.
+<#notices-list-4> a sdo:ReadAction; sdo:position 4; sdo:description "Has one of them asked to be a contact?"@en;
+  sdo:target [ a sdo:EntryPoint; sdo:httpMethod "GET"; sdo:urlTemplate "{ownerPod}podsta/contact-requests.ttl" ];
+  dcterms:conformsTo <#ContactRequestShape>;
+  dcterms:source <https://github.com/TeebooTed/Podsta/blob/8f1d6260b3f1b2b29b2c7213c92faf7fa90654bf/src/lib/contactRequest.js#L234>.
+<#notices-list-5> a sdo:ReadAction; sdo:position 5; sdo:description "After a request of one’s own: is one on their list now?"@en;
+  sdo:target [ a sdo:EntryPoint; sdo:httpMethod "GET"; sdo:urlTemplate "{ownerPod}podsta/contacts/group.ttl" ];
+  dcterms:conformsTo <#ApprovedContactsShape>;
+  dcterms:source <https://github.com/TeebooTed/Podsta/blob/8f1d6260b3f1b2b29b2c7213c92faf7fa90654bf/src/lib/contactRequest.js#L244>.
+
+<urn:ujg:podsta:notices-t1> sdo:potentialAction <#notices-t1-1>, <#notices-t1-2>.
+<#notices-t1-1> a sdo:UpdateAction; sdo:position 1; sdo:description "Adds the person to the approved contacts. They can read all posts for contacts from now on."@en;
+  sdo:target [ a sdo:EntryPoint; sdo:httpMethod "PATCH"; sdo:urlTemplate "{pod}podsta/contacts/group.ttl" ];
+  dcterms:conformsTo <#ApprovedContactsShape>;
+  dcterms:source <https://github.com/TeebooTed/Podsta/blob/8f1d6260b3f1b2b29b2c7213c92faf7fa90654bf/src/lib/contactsGroup.js#L57>.
+<#notices-t1-2> a sdo:CreateAction; sdo:position 2; sdo:description "Tells them."@en;
+  sdo:target [ a sdo:EntryPoint; sdo:httpMethod "POST"; sdo:urlTemplate "{ownerPod}inbox/" ];
+  dcterms:conformsTo <#ContactApprovalShape>;
+  dcterms:source <https://github.com/TeebooTed/Podsta/blob/8f1d6260b3f1b2b29b2c7213c92faf7fa90654bf/src/lib/contactRequest.js#L363>.
+
+<urn:ujg:podsta:notices-t7> sdo:potentialAction <#notices-t7-1>, <#notices-t7-2>, <#notices-t7-3>.
+<#notices-t7-1> a sdo:ReadAction; sdo:position 1; sdo:description "The note with the comment."@en;
+  sdo:target [ a sdo:EntryPoint; sdo:httpMethod "GET"; sdo:urlTemplate "{pod}inbox/{note}" ];
+  dcterms:conformsTo <#CommentNoteShape>;
+  dcterms:source <https://github.com/TeebooTed/Podsta/blob/8f1d6260b3f1b2b29b2c7213c92faf7fa90654bf/src/lib/comments.js#L634>.
+<#notices-t7-2> a sdo:UpdateAction; sdo:position 2; sdo:description "Publishes the comment on the list for this post, without asking first. Until then nobody else sees it."@en;
+  sdo:target [ a sdo:EntryPoint; sdo:httpMethod "PUT"; sdo:urlTemplate "{pod}podsta/comment-sets/{post}.ttl" ];
+  dcterms:conformsTo <#PublishedCommentShape>;
+  dcterms:source <https://github.com/TeebooTed/Podsta/blob/8f1d6260b3f1b2b29b2c7213c92faf7fa90654bf/src/lib/comments.js#L540>.
+<#notices-t7-3> a sdo:UpdateAction; sdo:position 3; sdo:description "Whoever may read the post may read its comments."@en;
+  sdo:target [ a sdo:EntryPoint; sdo:httpMethod "PUT"; sdo:urlTemplate "{pod}podsta/comment-sets/{post}.ttl.acl" ];
+  dcterms:conformsTo <#AuthorizationShape>;
+  dcterms:source <https://github.com/TeebooTed/Podsta/blob/8f1d6260b3f1b2b29b2c7213c92faf7fa90654bf/src/lib/comments.js#L540>.
+
+<urn:ujg:podsta:saved-list> sdo:potentialAction <#saved-list-1>, <#saved-list-2>, <#saved-list-3>.
+<#saved-list-1> a sdo:ReadAction; sdo:position 1; sdo:description "The addresses of the saved posts."@en;
+  sdo:target [ a sdo:EntryPoint; sdo:httpMethod "GET"; sdo:urlTemplate "{pod}podsta/favorites.ttl" ];
+  dcterms:conformsTo <#SavedPostShape>;
+  dcterms:source <https://github.com/TeebooTed/Podsta/blob/8f1d6260b3f1b2b29b2c7213c92faf7fa90654bf/src/lib/saves.js#L77>.
+<#saved-list-2> a sdo:ReadAction; sdo:position 2; sdo:description "Each post, read again from its author’s pod."@en;
+  sdo:target [ a sdo:EntryPoint; sdo:httpMethod "GET"; sdo:urlTemplate "{ownerPod}podsta/posts/{post}.ttl" ];
+  dcterms:conformsTo <#PostShape>;
+  dcterms:source <https://github.com/TeebooTed/Podsta/blob/8f1d6260b3f1b2b29b2c7213c92faf7fa90654bf/src/lib/posts.js#L765>.
+<#saved-list-3> a sdo:ReadAction; sdo:position 3; sdo:description "The previews. Refused for posts to contacts, because the app asks without the sign-in."@en;
+  sdo:target [ a sdo:EntryPoint; sdo:httpMethod "GET"; sdo:urlTemplate "{ownerPod}podsta/photos/{photo}.thumb.{type}" ].
+
+<urn:ujg:podsta:saved-gone> sdo:potentialAction <#saved-gone-1>.
+<#saved-gone-1> a sdo:ReadAction; sdo:position 1; sdo:description "Refused: the post is private now, or gone."@en;
+  sdo:target [ a sdo:EntryPoint; sdo:httpMethod "GET"; sdo:urlTemplate "{ownerPod}podsta/posts/{post}.ttl" ];
+  dcterms:conformsTo <#PostShape>;
+  dcterms:source <https://github.com/TeebooTed/Podsta/blob/8f1d6260b3f1b2b29b2c7213c92faf7fa90654bf/src/lib/posts.js#L765>.
+
+<urn:ujg:podsta:saved-t2> sdo:potentialAction <#saved-t2-1>.
+<#saved-t2-1> a sdo:UpdateAction; sdo:position 1; sdo:description "The list without this post."@en;
+  sdo:target [ a sdo:EntryPoint; sdo:httpMethod "PUT"; sdo:urlTemplate "{pod}podsta/favorites.ttl" ];
+  dcterms:conformsTo <#SavedPostShape>;
+  dcterms:source <https://github.com/TeebooTed/Podsta/blob/8f1d6260b3f1b2b29b2c7213c92faf7fa90654bf/src/lib/saves.js#L99>.
+
+<urn:ujg:podsta:saved-tag> sdo:potentialAction <#saved-tag-1>.
+<#saved-tag-1> a sdo:ReadAction; sdo:position 1; sdo:description "The #tags come from the same lists as Home."@en;
+  sdo:target [ a sdo:EntryPoint; sdo:httpMethod "GET"; sdo:urlTemplate "{ownerPod}podsta/public-index.ttl" ];
+  dcterms:conformsTo <#ListedPostShape>;
+  dcterms:source <https://github.com/TeebooTed/Podsta/blob/8f1d6260b3f1b2b29b2c7213c92faf7fa90654bf/src/lib/publicIndex.js#L94>.
+
+<#PostShape> a sh:NodeShape; sh:name "Post";
+  sh:property [ sh:path podsta:PostType; sh:order 0; sh:datatype xsd:string; sh:minCount 1; sh:maxCount 1; sh:description "“photo” or “text”."@en ];
+  sh:property [ sh:path sdo:dateCreated; sh:order 1; sh:datatype xsd:string; sh:minCount 1; sh:maxCount 1 ];
+  sh:property [ sh:path sdo:name; sh:order 2; sh:datatype xsd:string; sh:maxCount 1; sh:description "The title of a text post."@en ];
+  sh:property [ sh:path sdo:articleBody; sh:order 3; sh:datatype xsd:string; sh:maxCount 1 ];
+  sh:property [ sh:path sdo:caption; sh:order 4; sh:datatype xsd:string; sh:maxCount 1 ];
+  sh:property [ sh:path sdo:image; sh:order 5; sh:nodeKind sh:IRI ];
+  sh:property [ sh:path sdo:thumbnail; sh:order 6; sh:nodeKind sh:IRI ];
+  sh:property [ sh:path sdo:description; sh:order 7; sh:datatype xsd:string; sh:maxCount 1; sh:description "The description of a photo. It belongs to the photo, not to the post."@en ];
+  sh:property [ sh:path podsta:audience; sh:order 8; sh:datatype xsd:string; sh:maxCount 1; sh:description "“private”, “contacts” or “public”."@en ];
+  sh:property [ sh:path podsta:importedFrom; sh:order 9; sh:datatype xsd:string; sh:maxCount 1 ].
+
+<#ListedPostShape> a sh:NodeShape; sh:name "ListedPost";
+  sh:property [ sh:path sdo:url; sh:order 0; sh:datatype xsd:string; sh:minCount 1; sh:maxCount 1 ];
+  sh:property [ sh:path podsta:PostType; sh:order 1; sh:datatype xsd:string; sh:minCount 1; sh:maxCount 1 ];
+  sh:property [ sh:path sdo:dateCreated; sh:order 2; sh:datatype xsd:string; sh:minCount 1; sh:maxCount 1 ];
+  sh:property [ sh:path sdo:name; sh:order 3; sh:datatype xsd:string; sh:minCount 1; sh:maxCount 1 ];
+  sh:property [ sh:path sdo:caption; sh:order 4; sh:datatype xsd:string; sh:minCount 1; sh:maxCount 1 ];
+  sh:property [ sh:path sdo:image; sh:order 5; sh:nodeKind sh:IRI ];
+  sh:property [ sh:path sdo:thumbnail; sh:order 6; sh:nodeKind sh:IRI ];
+  sh:property [ sh:path sdo:keywords; sh:order 7; sh:datatype xsd:string; sh:description "The #tags."@en ];
+  sh:property [ sh:path podsta:imageAlt; sh:order 8; sh:datatype xsd:string ].
+
+<#ProfileShape> a sh:NodeShape; sh:name "Profile";
+  sh:property [ sh:path foaf:name; sh:order 0; sh:datatype xsd:string; sh:maxCount 1 ];
+  sh:property [ sh:path sdo:description; sh:order 1; sh:datatype xsd:string; sh:maxCount 1 ];
+  sh:property [ sh:path sdo:image; sh:order 2; sh:datatype xsd:string; sh:maxCount 1 ];
+  sh:property [ sh:path podsta:discoverability; sh:order 3; sh:datatype xsd:string; sh:maxCount 1; sh:description "“public”, “contacts” or “hidden”."@en ];
+  sh:property [ sh:path podsta:coverImage; sh:order 4; sh:datatype xsd:string; sh:maxCount 1 ];
+  sh:property [ sh:path podsta:pinnedPosts; sh:order 5; sh:datatype xsd:string; sh:maxCount 1; sh:description "Up to three addresses in one text."@en ];
+  sh:property [ sh:path podsta:showLikeCounts; sh:order 6; sh:datatype xsd:string; sh:maxCount 1 ].
+
+<#WebIDProfileShape> a sh:NodeShape; sh:name "WebIDProfile";
+  sh:property [ sh:path foaf:name; sh:order 0; sh:datatype xsd:string; sh:maxCount 1 ];
+  sh:property [ sh:path sdo:name; sh:order 1; sh:datatype xsd:string; sh:maxCount 1 ];
+  sh:property [ sh:path sdo:image; sh:order 2; sh:datatype xsd:string; sh:maxCount 1 ];
+  sh:property [ sh:path pim:storage; sh:order 3; sh:nodeKind sh:IRI ].
+
+<#ListingShape> a sh:NodeShape; sh:name "Listing";
+  sh:targetClass sdo:Person;
+  sh:property [ sh:path foaf:name; sh:order 0; sh:datatype xsd:string; sh:minCount 1; sh:maxCount 1 ];
+  sh:property [ sh:path sdo:description; sh:order 1; sh:datatype xsd:string; sh:minCount 1; sh:maxCount 1 ];
+  sh:property [ sh:path sdo:url; sh:order 2; sh:nodeKind sh:IRI; sh:maxCount 1 ];
+  sh:property [ sh:path sdo:image; sh:order 3; sh:datatype xsd:string; sh:minCount 1; sh:maxCount 1 ].
+
+<#FollowingShape> a sh:NodeShape; sh:name "Following";
+  sh:property [ sh:path foaf:knows; sh:order 0; sh:datatype xsd:string; sh:minCount 1; sh:maxCount 1 ];
+  sh:property [ sh:path foaf:name; sh:order 1; sh:datatype xsd:string; sh:maxCount 1 ];
+  sh:property [ sh:path sdo:image; sh:order 2; sh:datatype xsd:string; sh:maxCount 1 ];
+  sh:property [ sh:path sdo:url; sh:order 3; sh:datatype xsd:string; sh:maxCount 1; sh:description "Where their pod is."@en ].
+
+<#ApprovedContactsShape> a sh:NodeShape; sh:name "ApprovedContacts";
+  sh:targetClass vcard:Group;
+  sh:property [ sh:path vcard:hasMember; sh:order 0; sh:nodeKind sh:IRI ].
+
+<#LikeShape> a sh:NodeShape; sh:name "Like";
+  sh:targetClass podsta:Like;
+  sh:property [ sh:path sdo:about; sh:order 0; sh:nodeKind sh:IRI; sh:minCount 1; sh:maxCount 1 ];
+  sh:property [ sh:path sdo:dateCreated; sh:order 1; sh:datatype xsd:string; sh:minCount 1; sh:maxCount 1 ].
+
+<#LikeListShape> a sh:NodeShape; sh:name "LikeList";
+  sh:targetClass podsta:Like;
+  sh:property [ sh:path sdo:about; sh:order 0; sh:nodeKind sh:IRI; sh:minCount 1; sh:maxCount 1 ];
+  sh:property [ sh:path sdo:author; sh:order 1; sh:nodeKind sh:IRI ];
+  sh:property [ sh:path sdo:dateCreated; sh:order 2; sh:datatype xsd:string; sh:minCount 1; sh:maxCount 1 ].
+
+<#LikeNoteShape> a sh:NodeShape; sh:name "LikeNote";
+  sh:targetClass podsta:Like;
+  sh:property [ sh:path sdo:author; sh:order 0; sh:nodeKind sh:IRI; sh:minCount 1; sh:maxCount 1 ];
+  sh:property [ sh:path sdo:about; sh:order 1; sh:nodeKind sh:IRI; sh:minCount 1; sh:maxCount 1 ];
+  sh:property [ sh:path sdo:action; sh:order 2; sh:datatype xsd:string; sh:minCount 1; sh:maxCount 1; sh:description "“add” or “remove”."@en ];
+  sh:property [ sh:path sdo:dateCreated; sh:order 3; sh:datatype xsd:string; sh:minCount 1; sh:maxCount 1 ].
+
+<#OwnCommentShape> a sh:NodeShape; sh:name "OwnComment";
+  sh:targetClass podsta:Comment;
+  sh:property [ sh:path sdo:about; sh:order 0; sh:nodeKind sh:IRI; sh:minCount 1; sh:maxCount 1 ];
+  sh:property [ sh:path sdo:identifier; sh:order 1; sh:datatype xsd:string; sh:minCount 1; sh:maxCount 1 ];
+  sh:property [ sh:path sdo:text; sh:order 2; sh:datatype xsd:string; sh:minCount 1; sh:maxCount 1 ];
+  sh:property [ sh:path sdo:dateCreated; sh:order 3; sh:datatype xsd:string; sh:minCount 1; sh:maxCount 1 ];
+  sh:property [ sh:path sdo:dateModified; sh:order 4; sh:datatype xsd:string; sh:minCount 1; sh:maxCount 1 ].
+
+<#PublishedCommentShape> a sh:NodeShape; sh:name "PublishedComment";
+  sh:targetClass podsta:Comment;
+  sh:property [ sh:path sdo:author; sh:order 0; sh:nodeKind sh:IRI; sh:minCount 1; sh:maxCount 1 ];
+  sh:property [ sh:path sdo:identifier; sh:order 1; sh:datatype xsd:string; sh:minCount 1; sh:maxCount 1 ];
+  sh:property [ sh:path sdo:text; sh:order 2; sh:datatype xsd:string; sh:minCount 1; sh:maxCount 1 ];
+  sh:property [ sh:path sdo:dateCreated; sh:order 3; sh:datatype xsd:string; sh:minCount 1; sh:maxCount 1 ];
+  sh:property [ sh:path sdo:dateModified; sh:order 4; sh:datatype xsd:string; sh:minCount 1; sh:maxCount 1 ].
+
+<#CommentNoteShape> a sh:NodeShape; sh:name "CommentNote";
+  sh:targetClass podsta:Comment;
+  sh:property [ sh:path sdo:author; sh:order 0; sh:nodeKind sh:IRI; sh:minCount 1; sh:maxCount 1 ];
+  sh:property [ sh:path sdo:identifier; sh:order 1; sh:datatype xsd:string; sh:minCount 1; sh:maxCount 1 ];
+  sh:property [ sh:path sdo:about; sh:order 2; sh:nodeKind sh:IRI; sh:minCount 1; sh:maxCount 1 ];
+  sh:property [ sh:path sdo:text; sh:order 3; sh:datatype xsd:string; sh:minCount 1; sh:maxCount 1 ];
+  sh:property [ sh:path sdo:action; sh:order 4; sh:datatype xsd:string; sh:minCount 1; sh:maxCount 1; sh:description "“add”, “edit” or “remove”."@en ];
+  sh:property [ sh:path sdo:dateCreated; sh:order 5; sh:datatype xsd:string; sh:minCount 1; sh:maxCount 1 ].
+
+<#HiddenCommentShape> a sh:NodeShape; sh:name "HiddenComment";
+  sh:targetClass podsta:Hide;
+  sh:property [ sh:path sdo:about; sh:order 0; sh:nodeKind sh:IRI; sh:minCount 1; sh:maxCount 1 ];
+  sh:property [ sh:path sdo:identifier; sh:order 1; sh:datatype xsd:string; sh:minCount 1; sh:maxCount 1 ].
+
+<#BlockedPersonShape> a sh:NodeShape; sh:name "BlockedPerson";
+  sh:targetClass podsta:Block;
+  sh:property [ sh:path sdo:author; sh:order 0; sh:nodeKind sh:IRI; sh:minCount 1; sh:maxCount 1 ];
+  sh:property [ sh:path sdo:dateCreated; sh:order 1; sh:datatype xsd:string; sh:minCount 1; sh:maxCount 1 ].
+
+<#ReportShape> a sh:NodeShape; sh:name "Report";
+  sh:targetClass podsta:Report;
+  sh:property [ sh:path sdo:identifier; sh:order 0; sh:datatype xsd:string; sh:minCount 1; sh:maxCount 1 ];
+  sh:property [ sh:path sdo:author; sh:order 1; sh:nodeKind sh:IRI; sh:minCount 1; sh:maxCount 1 ];
+  sh:property [ sh:path sdo:about; sh:order 2; sh:nodeKind sh:IRI; sh:minCount 1; sh:maxCount 1 ];
+  sh:property [ sh:path sdo:text; sh:order 3; sh:datatype xsd:string; sh:minCount 1; sh:maxCount 1 ];
+  sh:property [ sh:path sdo:dateCreated; sh:order 4; sh:datatype xsd:string; sh:minCount 1; sh:maxCount 1 ].
+
+<#SavedPostShape> a sh:NodeShape; sh:name "SavedPost";
+  sh:targetClass podsta:Save;
+  sh:property [ sh:path sdo:about; sh:order 0; sh:nodeKind sh:IRI; sh:minCount 1; sh:maxCount 1 ];
+  sh:property [ sh:path sdo:dateCreated; sh:order 1; sh:datatype xsd:string; sh:minCount 1; sh:maxCount 1 ].
+
+<#PackMemberShape> a sh:NodeShape; sh:name "PackMember";
+  sh:property [ sh:path sdo:url; sh:order 0; sh:nodeKind sh:IRI; sh:minCount 1; sh:maxCount 1 ].
+
+<#ContactRequestShape> a sh:NodeShape; sh:name "ContactRequest";
+  sh:targetClass podsta:ContactRequest;
+  sh:property [ sh:path sdo:author; sh:order 0; sh:nodeKind sh:IRI; sh:minCount 1; sh:maxCount 1 ];
+  sh:property [ sh:path sdo:recipient; sh:order 1; sh:nodeKind sh:IRI; sh:minCount 1; sh:maxCount 1 ];
+  sh:property [ sh:path sdo:url; sh:order 2; sh:nodeKind sh:IRI; sh:maxCount 1 ];
+  sh:property [ sh:path sdo:dateCreated; sh:order 3; sh:datatype xsd:string; sh:minCount 1; sh:maxCount 1 ].
+
+<#ContactApprovalShape> a sh:NodeShape; sh:name "ContactApproval";
+  sh:targetClass podsta:ContactApproval;
+  sh:property [ sh:path sdo:author; sh:order 0; sh:nodeKind sh:IRI; sh:minCount 1; sh:maxCount 1 ];
+  sh:property [ sh:path sdo:recipient; sh:order 1; sh:nodeKind sh:IRI; sh:minCount 1; sh:maxCount 1 ];
+  sh:property [ sh:path sdo:dateCreated; sh:order 2; sh:datatype xsd:string; sh:minCount 1; sh:maxCount 1 ].
+
+<#InviteAcceptShape> a sh:NodeShape; sh:name "InviteAccept";
+  sh:targetClass podsta:InviteAccept;
+  sh:property [ sh:path sdo:author; sh:order 0; sh:nodeKind sh:IRI; sh:minCount 1; sh:maxCount 1 ];
+  sh:property [ sh:path sdo:recipient; sh:order 1; sh:nodeKind sh:IRI; sh:minCount 1; sh:maxCount 1 ];
+  sh:property [ sh:path sdo:dateCreated; sh:order 2; sh:datatype xsd:string; sh:minCount 1; sh:maxCount 1 ].
+
+<#AuthorizationShape> a sh:NodeShape; sh:name "Authorization";
+  sh:targetClass acl:Authorization;
+  sh:property [ sh:path acl:accessTo; sh:order 0; sh:nodeKind sh:IRI ];
+  sh:property [ sh:path acl:default; sh:order 1; sh:nodeKind sh:IRI ];
+  sh:property [ sh:path acl:agent; sh:order 2; sh:nodeKind sh:IRI ];
+  sh:property [ sh:path acl:agentClass; sh:order 3; sh:nodeKind sh:IRI ];
+  sh:property [ sh:path acl:agentGroup; sh:order 4; sh:nodeKind sh:IRI ];
+  sh:property [ sh:path acl:mode; sh:order 5; sh:nodeKind sh:IRI; sh:minCount 1 ].

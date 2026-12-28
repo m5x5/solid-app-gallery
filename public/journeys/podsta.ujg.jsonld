@@ -1,0 +1,3855 @@
+{
+ "@context": [
+  "https://ujg.specs.openuji.org/ed/ns/core.context.jsonld",
+  "https://ujg.specs.openuji.org/ed/ns/graph.context.jsonld",
+  "https://ujg.specs.openuji.org/ed/ns/surface.context.jsonld",
+  "https://solid-app-gallery.mpeters.dev/journeys/ujg-ref-keys.context.jsonld"
+ ],
+ "@id": "urn:ujg:podsta",
+ "@type": "UJGDocument",
+ "nodes": [
+  {
+   "@id": "urn:ujg:podsta:web",
+   "@type": "Touchpoint",
+   "label": "Podsta in the browser",
+   "journeyRefs": [
+    "urn:ujg:podsta:app-journey",
+    "urn:ujg:podsta:signin-journey",
+    "urn:ujg:podsta:signup-journey",
+    "urn:ujg:podsta:setup-journey",
+    "urn:ujg:podsta:home-journey",
+    "urn:ujg:podsta:compose-journey",
+    "urn:ujg:podsta:profile-journey",
+    "urn:ujg:podsta:comments-journey",
+    "urn:ujg:podsta:discover-journey",
+    "urn:ujg:podsta:person-journey",
+    "urn:ujg:podsta:invite-journey",
+    "urn:ujg:podsta:link-journey",
+    "urn:ujg:podsta:pack-journey",
+    "urn:ujg:podsta:notices-journey",
+    "urn:ujg:podsta:saved-journey"
+   ]
+  },
+  {
+   "@id": "urn:ujg:podsta:app-open-entry",
+   "@type": "JourneyEntry",
+   "label": "Open teebooted.github.io/Podsta/",
+   "stateRef": "urn:ujg:podsta:app-opening"
+  },
+  {
+   "@id": "urn:ujg:podsta:app-invite-entry",
+   "@type": "JourneyEntry",
+   "label": "Open an invite link (/invite?webid=…)",
+   "stateRef": "urn:ujg:podsta:app-invite-flow"
+  },
+  {
+   "@id": "urn:ujg:podsta:app-post-entry",
+   "@type": "JourneyEntry",
+   "label": "Open a link to a post (/post?url=…)",
+   "stateRef": "urn:ujg:podsta:app-link-flow"
+  },
+  {
+   "@id": "urn:ujg:podsta:app-pack-entry",
+   "@type": "JourneyEntry",
+   "label": "Open a starter pack link (/pack?url=…)",
+   "stateRef": "urn:ujg:podsta:app-pack-flow"
+  },
+  {
+   "@id": "urn:ujg:podsta:app-opening",
+   "@type": "State",
+   "label": "“Opening your pod…” while the app looks for an earlier sign-in and loads profile, posts, people and saved posts"
+  },
+  {
+   "@id": "urn:ujg:podsta:app-landing",
+   "@type": "State",
+   "label": "Start page, signed out: “Your photos. Your pod. Your rules.”, “Create my Pod”, “I already have an account”"
+  },
+  {
+   "@id": "urn:ujg:podsta:app-keypicker",
+   "@type": "State",
+   "label": "“Who gets a key?”: try out “Only me”, “Contacts” and “Public” and see who could open a post"
+  },
+  {
+   "@id": "urn:ujg:podsta:app-nopod",
+   "@type": "State",
+   "label": "Signed in, but “We couldn't find a pod at your address. Your profile needs to list where your pod's storage is (pim:storage).”",
+   "tags": [
+    "error"
+   ]
+  },
+  {
+   "@id": "urn:ujg:podsta:app-stale",
+   "@type": "State",
+   "label": "Banner when the pod doesn't answer: “Something went wrong on our end. Your posts are safe in your pod. Try again, …”, “Try again”",
+   "tags": [
+    "error"
+   ]
+  },
+  {
+   "@id": "urn:ujg:podsta:app-expired",
+   "@type": "State",
+   "label": "The sign-in has ended: the start page appears without any message (the source has a banner “Your sign-in expired”, but it did not appear)",
+   "tags": [
+    "error"
+   ]
+  },
+  {
+   "@id": "urn:ujg:podsta:app-menu",
+   "@type": "State",
+   "label": "Account menu: light or dark theme, “Edit profile”, “Saved posts”, “Open my Pod ↗”, “Sign out”"
+  },
+  {
+   "@id": "urn:ujg:podsta:app-signedout",
+   "@type": "State",
+   "label": "Start page after “Sign out”; the copy of the posts and the photos kept in this browser stay"
+  },
+  {
+   "@id": "urn:ujg:podsta:app-signin-flow",
+   "@type": "CompositeState",
+   "label": "Sign in",
+   "subjourneyRefs": [
+    "urn:ujg:podsta:signin-journey"
+   ]
+  },
+  {
+   "@id": "urn:ujg:podsta:app-signup-flow",
+   "@type": "CompositeState",
+   "label": "Get a pod first",
+   "subjourneyRefs": [
+    "urn:ujg:podsta:signup-journey"
+   ]
+  },
+  {
+   "@id": "urn:ujg:podsta:app-setup-flow",
+   "@type": "CompositeState",
+   "label": "First steps after the first sign-in",
+   "subjourneyRefs": [
+    "urn:ujg:podsta:setup-journey"
+   ]
+  },
+  {
+   "@id": "urn:ujg:podsta:app-home-flow",
+   "@type": "CompositeState",
+   "label": "Home: posts of the people you follow",
+   "subjourneyRefs": [
+    "urn:ujg:podsta:home-journey"
+   ]
+  },
+  {
+   "@id": "urn:ujg:podsta:app-discover-flow",
+   "@type": "CompositeState",
+   "label": "Discover: find people",
+   "subjourneyRefs": [
+    "urn:ujg:podsta:discover-journey"
+   ]
+  },
+  {
+   "@id": "urn:ujg:podsta:app-profile-flow",
+   "@type": "CompositeState",
+   "label": "Profile: own posts and settings",
+   "subjourneyRefs": [
+    "urn:ujg:podsta:profile-journey"
+   ]
+  },
+  {
+   "@id": "urn:ujg:podsta:app-compose-flow",
+   "@type": "CompositeState",
+   "label": "Write a post",
+   "subjourneyRefs": [
+    "urn:ujg:podsta:compose-journey"
+   ]
+  },
+  {
+   "@id": "urn:ujg:podsta:app-notices-flow",
+   "@type": "CompositeState",
+   "label": "Notifications",
+   "subjourneyRefs": [
+    "urn:ujg:podsta:notices-journey"
+   ]
+  },
+  {
+   "@id": "urn:ujg:podsta:app-saved-flow",
+   "@type": "CompositeState",
+   "label": "Saved posts and tags",
+   "subjourneyRefs": [
+    "urn:ujg:podsta:saved-journey"
+   ]
+  },
+  {
+   "@id": "urn:ujg:podsta:app-invite-flow",
+   "@type": "CompositeState",
+   "label": "An invite link",
+   "subjourneyRefs": [
+    "urn:ujg:podsta:invite-journey"
+   ]
+  },
+  {
+   "@id": "urn:ujg:podsta:app-link-flow",
+   "@type": "CompositeState",
+   "label": "A link to one post",
+   "subjourneyRefs": [
+    "urn:ujg:podsta:link-journey"
+   ]
+  },
+  {
+   "@id": "urn:ujg:podsta:app-pack-flow",
+   "@type": "CompositeState",
+   "label": "A starter pack",
+   "subjourneyRefs": [
+    "urn:ujg:podsta:pack-journey"
+   ]
+  },
+  {
+   "@id": "urn:ujg:podsta:app-closed-exit",
+   "@type": "JourneyExit",
+   "label": "Podsta closed"
+  },
+  {
+   "@id": "urn:ujg:podsta:app-pod-exit",
+   "@type": "JourneyExit",
+   "label": "The pod opened in a new tab"
+  },
+  {
+   "@id": "urn:ujg:podsta:app-t1",
+   "@type": "Transition",
+   "label": "Still signed in; a link to a person, a post or an invite is lost on this way and Home opens",
+   "from": "urn:ujg:podsta:app-opening",
+   "to": "urn:ujg:podsta:app-home-flow",
+   "tags": [
+    "primary"
+   ]
+  },
+  {
+   "@id": "urn:ujg:podsta:app-t2",
+   "@type": "Transition",
+   "label": "Not signed in",
+   "from": "urn:ujg:podsta:app-opening",
+   "to": "urn:ujg:podsta:app-landing"
+  },
+  {
+   "@id": "urn:ujg:podsta:app-t3",
+   "@type": "Transition",
+   "label": "The WebID names no storage",
+   "from": "urn:ujg:podsta:app-opening",
+   "to": "urn:ujg:podsta:app-nopod",
+   "tags": [
+    "error"
+   ]
+  },
+  {
+   "@id": "urn:ujg:podsta:app-t4",
+   "@type": "Transition",
+   "label": "The posts could not be loaded after four attempts",
+   "from": "urn:ujg:podsta:app-opening",
+   "to": "urn:ujg:podsta:app-stale",
+   "tags": [
+    "error"
+   ]
+  },
+  {
+   "@id": "urn:ujg:podsta:app-t5",
+   "@type": "Transition",
+   "label": "First sign-in in this browser",
+   "from": "urn:ujg:podsta:app-opening",
+   "to": "urn:ujg:podsta:app-setup-flow"
+  },
+  {
+   "@id": "urn:ujg:podsta:app-t6",
+   "@type": "Transition",
+   "label": "“I already have an account”",
+   "from": "urn:ujg:podsta:app-landing",
+   "to": "urn:ujg:podsta:app-signin-flow",
+   "tags": [
+    "primary"
+   ]
+  },
+  {
+   "@id": "urn:ujg:podsta:app-t7",
+   "@type": "Transition",
+   "label": "“Create my Pod”, or open the guide at /start/",
+   "from": "urn:ujg:podsta:app-landing",
+   "to": "urn:ujg:podsta:app-signup-flow"
+  },
+  {
+   "@id": "urn:ujg:podsta:app-t8",
+   "@type": "Transition",
+   "label": "Scroll to “Your account” and choose an audience",
+   "from": "urn:ujg:podsta:app-landing",
+   "to": "urn:ujg:podsta:app-keypicker"
+  },
+  {
+   "@id": "urn:ujg:podsta:app-t9",
+   "@type": "Transition",
+   "label": "Scroll on to the sign-in card",
+   "from": "urn:ujg:podsta:app-keypicker",
+   "to": "urn:ujg:podsta:app-signin-flow"
+  },
+  {
+   "@id": "urn:ujg:podsta:app-t10",
+   "@type": "Transition",
+   "label": "Leave the page",
+   "from": "urn:ujg:podsta:app-landing",
+   "to": "urn:ujg:podsta:app-closed-exit"
+  },
+  {
+   "@id": "urn:ujg:podsta:app-t11",
+   "@type": "Transition",
+   "label": "Back from the provider",
+   "from": "urn:ujg:podsta:app-signin-flow",
+   "to": "urn:ujg:podsta:app-opening"
+  },
+  {
+   "@id": "urn:ujg:podsta:app-t12",
+   "@type": "Transition",
+   "label": "“I already have a pod”",
+   "from": "urn:ujg:podsta:app-signup-flow",
+   "to": "urn:ujg:podsta:app-landing"
+  },
+  {
+   "@id": "urn:ujg:podsta:app-t13",
+   "@type": "Transition",
+   "label": "Finish or skip",
+   "from": "urn:ujg:podsta:app-setup-flow",
+   "to": "urn:ujg:podsta:app-home-flow",
+   "tags": [
+    "primary"
+   ]
+  },
+  {
+   "@id": "urn:ujg:podsta:app-t14",
+   "@type": "Transition",
+   "label": "Write the first post from the last step",
+   "from": "urn:ujg:podsta:app-setup-flow",
+   "to": "urn:ujg:podsta:app-compose-flow"
+  },
+  {
+   "@id": "urn:ujg:podsta:app-t15",
+   "@type": "Transition",
+   "label": "Open the account menu to sign out",
+   "from": "urn:ujg:podsta:app-nopod",
+   "to": "urn:ujg:podsta:app-menu"
+  },
+  {
+   "@id": "urn:ujg:podsta:app-t16",
+   "@type": "Transition",
+   "label": "“Try again”",
+   "from": "urn:ujg:podsta:app-stale",
+   "to": "urn:ujg:podsta:app-home-flow"
+  },
+  {
+   "@id": "urn:ujg:podsta:app-t17",
+   "@type": "Transition",
+   "label": "“Discover”, or press D",
+   "from": "urn:ujg:podsta:app-home-flow",
+   "to": "urn:ujg:podsta:app-discover-flow"
+  },
+  {
+   "@id": "urn:ujg:podsta:app-t18",
+   "@type": "Transition",
+   "label": "“Profile”, or press P",
+   "from": "urn:ujg:podsta:app-home-flow",
+   "to": "urn:ujg:podsta:app-profile-flow"
+  },
+  {
+   "@id": "urn:ujg:podsta:app-t19",
+   "@type": "Transition",
+   "label": "“New post”, or press N",
+   "from": "urn:ujg:podsta:app-home-flow",
+   "to": "urn:ujg:podsta:app-compose-flow",
+   "tags": [
+    "primary"
+   ]
+  },
+  {
+   "@id": "urn:ujg:podsta:app-t20",
+   "@type": "Transition",
+   "label": "Bell in the header",
+   "from": "urn:ujg:podsta:app-home-flow",
+   "to": "urn:ujg:podsta:app-notices-flow"
+  },
+  {
+   "@id": "urn:ujg:podsta:app-t21",
+   "@type": "Transition",
+   "label": "Picture at the top right",
+   "from": "urn:ujg:podsta:app-home-flow",
+   "to": "urn:ujg:podsta:app-menu"
+  },
+  {
+   "@id": "urn:ujg:podsta:app-t22",
+   "@type": "Transition",
+   "label": "The provider ends the session",
+   "from": "urn:ujg:podsta:app-home-flow",
+   "to": "urn:ujg:podsta:app-expired",
+   "tags": [
+    "error"
+   ]
+  },
+  {
+   "@id": "urn:ujg:podsta:app-t23",
+   "@type": "Transition",
+   "label": "Sign in again",
+   "from": "urn:ujg:podsta:app-expired",
+   "to": "urn:ujg:podsta:app-signin-flow"
+  },
+  {
+   "@id": "urn:ujg:podsta:app-t24",
+   "@type": "Transition",
+   "label": "“Home”, or press H",
+   "from": "urn:ujg:podsta:app-discover-flow",
+   "to": "urn:ujg:podsta:app-home-flow"
+  },
+  {
+   "@id": "urn:ujg:podsta:app-t25",
+   "@type": "Transition",
+   "label": "“Home”",
+   "from": "urn:ujg:podsta:app-profile-flow",
+   "to": "urn:ujg:podsta:app-home-flow"
+  },
+  {
+   "@id": "urn:ujg:podsta:app-t26",
+   "@type": "Transition",
+   "label": "“Saved posts”",
+   "from": "urn:ujg:podsta:app-profile-flow",
+   "to": "urn:ujg:podsta:app-saved-flow"
+  },
+  {
+   "@id": "urn:ujg:podsta:app-t27",
+   "@type": "Transition",
+   "label": "“New post” or “Make your first post”",
+   "from": "urn:ujg:podsta:app-profile-flow",
+   "to": "urn:ujg:podsta:app-compose-flow"
+  },
+  {
+   "@id": "urn:ujg:podsta:app-t28",
+   "@type": "Transition",
+   "label": "Posted, queued or cancelled",
+   "from": "urn:ujg:podsta:app-compose-flow",
+   "to": "urn:ujg:podsta:app-home-flow"
+  },
+  {
+   "@id": "urn:ujg:podsta:app-t29",
+   "@type": "Transition",
+   "label": "“Home”",
+   "from": "urn:ujg:podsta:app-notices-flow",
+   "to": "urn:ujg:podsta:app-home-flow"
+  },
+  {
+   "@id": "urn:ujg:podsta:app-t30",
+   "@type": "Transition",
+   "label": "“Edit profile”",
+   "from": "urn:ujg:podsta:app-menu",
+   "to": "urn:ujg:podsta:app-profile-flow"
+  },
+  {
+   "@id": "urn:ujg:podsta:app-t31",
+   "@type": "Transition",
+   "label": "“Saved posts”",
+   "from": "urn:ujg:podsta:app-menu",
+   "to": "urn:ujg:podsta:app-saved-flow"
+  },
+  {
+   "@id": "urn:ujg:podsta:app-t32",
+   "@type": "Transition",
+   "label": "“Open my Pod ↗”",
+   "from": "urn:ujg:podsta:app-menu",
+   "to": "urn:ujg:podsta:app-pod-exit"
+  },
+  {
+   "@id": "urn:ujg:podsta:app-t33",
+   "@type": "Transition",
+   "label": "“Sign out”",
+   "from": "urn:ujg:podsta:app-menu",
+   "to": "urn:ujg:podsta:app-signedout"
+  },
+  {
+   "@id": "urn:ujg:podsta:app-t34",
+   "@type": "Transition",
+   "label": "“I already have an account”",
+   "from": "urn:ujg:podsta:app-signedout",
+   "to": "urn:ujg:podsta:app-signin-flow"
+  },
+  {
+   "@id": "urn:ujg:podsta:app-t35",
+   "@type": "Transition",
+   "label": "Leave the page",
+   "from": "urn:ujg:podsta:app-signedout",
+   "to": "urn:ujg:podsta:app-closed-exit"
+  },
+  {
+   "@id": "urn:ujg:podsta:app-t36",
+   "@type": "Transition",
+   "label": "“Back home”",
+   "from": "urn:ujg:podsta:app-saved-flow",
+   "to": "urn:ujg:podsta:app-home-flow"
+  },
+  {
+   "@id": "urn:ujg:podsta:app-t37",
+   "@type": "Transition",
+   "label": "Connected",
+   "from": "urn:ujg:podsta:app-invite-flow",
+   "to": "urn:ujg:podsta:app-home-flow"
+  },
+  {
+   "@id": "urn:ujg:podsta:app-t38",
+   "@type": "Transition",
+   "label": "Back from the provider after “Sign in to connect”",
+   "from": "urn:ujg:podsta:app-invite-flow",
+   "to": "urn:ujg:podsta:app-opening"
+  },
+  {
+   "@id": "urn:ujg:podsta:app-t39",
+   "@type": "Transition",
+   "label": "“Back home”, or the logo",
+   "from": "urn:ujg:podsta:app-link-flow",
+   "to": "urn:ujg:podsta:app-home-flow"
+  },
+  {
+   "@id": "urn:ujg:podsta:app-t40",
+   "@type": "Transition",
+   "label": "Followed; go to Home",
+   "from": "urn:ujg:podsta:app-pack-flow",
+   "to": "urn:ujg:podsta:app-home-flow"
+  },
+  {
+   "@id": "urn:ujg:podsta:app-t41",
+   "@type": "Transition",
+   "label": "Back from the provider after “Sign in to follow all”",
+   "from": "urn:ujg:podsta:app-pack-flow",
+   "to": "urn:ujg:podsta:app-opening"
+  },
+  {
+   "@id": "urn:ujg:podsta:app-t42",
+   "@type": "Transition",
+   "label": "Close the tab",
+   "from": "urn:ujg:podsta:app-home-flow",
+   "to": "urn:ujg:podsta:app-closed-exit"
+  },
+  {
+   "@id": "urn:ujg:podsta:app-journey",
+   "@type": "Journey",
+   "label": "Podsta: start and main screens",
+   "defaultEntryRef": "urn:ujg:podsta:app-open-entry",
+   "entryRefs": [
+    "urn:ujg:podsta:app-open-entry",
+    "urn:ujg:podsta:app-invite-entry",
+    "urn:ujg:podsta:app-post-entry",
+    "urn:ujg:podsta:app-pack-entry"
+   ],
+   "stateRefs": [
+    "urn:ujg:podsta:app-opening",
+    "urn:ujg:podsta:app-landing",
+    "urn:ujg:podsta:app-keypicker",
+    "urn:ujg:podsta:app-nopod",
+    "urn:ujg:podsta:app-stale",
+    "urn:ujg:podsta:app-expired",
+    "urn:ujg:podsta:app-menu",
+    "urn:ujg:podsta:app-signedout",
+    "urn:ujg:podsta:app-signin-flow",
+    "urn:ujg:podsta:app-signup-flow",
+    "urn:ujg:podsta:app-setup-flow",
+    "urn:ujg:podsta:app-home-flow",
+    "urn:ujg:podsta:app-discover-flow",
+    "urn:ujg:podsta:app-profile-flow",
+    "urn:ujg:podsta:app-compose-flow",
+    "urn:ujg:podsta:app-notices-flow",
+    "urn:ujg:podsta:app-saved-flow",
+    "urn:ujg:podsta:app-invite-flow",
+    "urn:ujg:podsta:app-link-flow",
+    "urn:ujg:podsta:app-pack-flow"
+   ],
+   "transitionRefs": [
+    "urn:ujg:podsta:app-t1",
+    "urn:ujg:podsta:app-t2",
+    "urn:ujg:podsta:app-t3",
+    "urn:ujg:podsta:app-t4",
+    "urn:ujg:podsta:app-t5",
+    "urn:ujg:podsta:app-t6",
+    "urn:ujg:podsta:app-t7",
+    "urn:ujg:podsta:app-t8",
+    "urn:ujg:podsta:app-t9",
+    "urn:ujg:podsta:app-t10",
+    "urn:ujg:podsta:app-t11",
+    "urn:ujg:podsta:app-t12",
+    "urn:ujg:podsta:app-t13",
+    "urn:ujg:podsta:app-t14",
+    "urn:ujg:podsta:app-t15",
+    "urn:ujg:podsta:app-t16",
+    "urn:ujg:podsta:app-t17",
+    "urn:ujg:podsta:app-t18",
+    "urn:ujg:podsta:app-t19",
+    "urn:ujg:podsta:app-t20",
+    "urn:ujg:podsta:app-t21",
+    "urn:ujg:podsta:app-t22",
+    "urn:ujg:podsta:app-t23",
+    "urn:ujg:podsta:app-t24",
+    "urn:ujg:podsta:app-t25",
+    "urn:ujg:podsta:app-t26",
+    "urn:ujg:podsta:app-t27",
+    "urn:ujg:podsta:app-t28",
+    "urn:ujg:podsta:app-t29",
+    "urn:ujg:podsta:app-t30",
+    "urn:ujg:podsta:app-t31",
+    "urn:ujg:podsta:app-t32",
+    "urn:ujg:podsta:app-t33",
+    "urn:ujg:podsta:app-t34",
+    "urn:ujg:podsta:app-t35",
+    "urn:ujg:podsta:app-t36",
+    "urn:ujg:podsta:app-t37",
+    "urn:ujg:podsta:app-t38",
+    "urn:ujg:podsta:app-t39",
+    "urn:ujg:podsta:app-t40",
+    "urn:ujg:podsta:app-t41",
+    "urn:ujg:podsta:app-t42"
+   ],
+   "exitRefs": [
+    "urn:ujg:podsta:app-closed-exit",
+    "urn:ujg:podsta:app-pod-exit"
+   ]
+  },
+  {
+   "@id": "urn:ujg:podsta:signin-start-entry",
+   "@type": "JourneyEntry",
+   "label": "Go to the sign-in card",
+   "stateRef": "urn:ujg:podsta:signin-card"
+  },
+  {
+   "@id": "urn:ujg:podsta:signin-card",
+   "@type": "State",
+   "label": "Sign-in card: “Your account” (@yourname, @yourname@example.com or a web address) and “Sign in”; blank means solidcommunity.net"
+  },
+  {
+   "@id": "urn:ujg:podsta:signin-advanced",
+   "@type": "State",
+   "label": "“Advanced”: SolidWeb, Inrupt PodSpaces (“Sharing doesn't work here yet”) or the address of any other provider"
+  },
+  {
+   "@id": "urn:ujg:podsta:signin-invalid",
+   "@type": "State",
+   "label": "“That doesn't look like an account. Try @yourname, @yourname@example.com, or a web address.”",
+   "tags": [
+    "error"
+   ]
+  },
+  {
+   "@id": "urn:ujg:podsta:signin-failed",
+   "@type": "State",
+   "label": "“We couldn't sign you in. That account didn't answer or said no.” This also happens with a provider on http://localhost: the published app only allows https",
+   "tags": [
+    "error"
+   ]
+  },
+  {
+   "@id": "urn:ujg:podsta:signin-provider",
+   "@type": "State",
+   "label": "Sign-in and permission page of the chosen provider"
+  },
+  {
+   "@id": "urn:ujg:podsta:signin-refused",
+   "@type": "State",
+   "label": "Start page again, without any message",
+   "tags": [
+    "error"
+   ]
+  },
+  {
+   "@id": "urn:ujg:podsta:signin-done-exit",
+   "@type": "JourneyExit",
+   "label": "Signed in, back in Podsta"
+  },
+  {
+   "@id": "urn:ujg:podsta:signin-left-exit",
+   "@type": "JourneyExit",
+   "label": "Not signed in"
+  },
+  {
+   "@id": "urn:ujg:podsta:signin-t1",
+   "@type": "Transition",
+   "label": "“Sign in”",
+   "from": "urn:ujg:podsta:signin-card",
+   "to": "urn:ujg:podsta:signin-provider",
+   "tags": [
+    "primary"
+   ]
+  },
+  {
+   "@id": "urn:ujg:podsta:signin-t2",
+   "@type": "Transition",
+   "label": "The text is neither a name nor an address",
+   "from": "urn:ujg:podsta:signin-card",
+   "to": "urn:ujg:podsta:signin-invalid",
+   "tags": [
+    "error"
+   ]
+  },
+  {
+   "@id": "urn:ujg:podsta:signin-t3",
+   "@type": "Transition",
+   "label": "Correct it",
+   "from": "urn:ujg:podsta:signin-invalid",
+   "to": "urn:ujg:podsta:signin-card"
+  },
+  {
+   "@id": "urn:ujg:podsta:signin-t4",
+   "@type": "Transition",
+   "label": "“Advanced”",
+   "from": "urn:ujg:podsta:signin-card",
+   "to": "urn:ujg:podsta:signin-advanced"
+  },
+  {
+   "@id": "urn:ujg:podsta:signin-t5",
+   "@type": "Transition",
+   "label": "“Hide advanced”",
+   "from": "urn:ujg:podsta:signin-advanced",
+   "to": "urn:ujg:podsta:signin-card"
+  },
+  {
+   "@id": "urn:ujg:podsta:signin-t6",
+   "@type": "Transition",
+   "label": "Choose SolidWeb or Inrupt, or enter an address and “Sign in with this host”",
+   "from": "urn:ujg:podsta:signin-advanced",
+   "to": "urn:ujg:podsta:signin-provider"
+  },
+  {
+   "@id": "urn:ujg:podsta:signin-t7",
+   "@type": "Transition",
+   "label": "The provider can't be reached",
+   "from": "urn:ujg:podsta:signin-card",
+   "to": "urn:ujg:podsta:signin-failed",
+   "tags": [
+    "error"
+   ]
+  },
+  {
+   "@id": "urn:ujg:podsta:signin-t8",
+   "@type": "Transition",
+   "label": "The provider can't be reached, or its address is http",
+   "from": "urn:ujg:podsta:signin-advanced",
+   "to": "urn:ujg:podsta:signin-failed",
+   "tags": [
+    "error"
+   ]
+  },
+  {
+   "@id": "urn:ujg:podsta:signin-t9",
+   "@type": "Transition",
+   "label": "Try again",
+   "from": "urn:ujg:podsta:signin-failed",
+   "to": "urn:ujg:podsta:signin-card"
+  },
+  {
+   "@id": "urn:ujg:podsta:signin-t10",
+   "@type": "Transition",
+   "label": "Sign in and authorise",
+   "from": "urn:ujg:podsta:signin-provider",
+   "to": "urn:ujg:podsta:signin-done-exit",
+   "tags": [
+    "primary"
+   ]
+  },
+  {
+   "@id": "urn:ujg:podsta:signin-t11",
+   "@type": "Transition",
+   "label": "Refuse",
+   "from": "urn:ujg:podsta:signin-provider",
+   "to": "urn:ujg:podsta:signin-refused",
+   "tags": [
+    "error"
+   ]
+  },
+  {
+   "@id": "urn:ujg:podsta:signin-t12",
+   "@type": "Transition",
+   "label": "Try again",
+   "from": "urn:ujg:podsta:signin-refused",
+   "to": "urn:ujg:podsta:signin-card"
+  },
+  {
+   "@id": "urn:ujg:podsta:signin-t13",
+   "@type": "Transition",
+   "label": "Scroll away or leave",
+   "from": "urn:ujg:podsta:signin-card",
+   "to": "urn:ujg:podsta:signin-left-exit"
+  },
+  {
+   "@id": "urn:ujg:podsta:signin-journey",
+   "@type": "Journey",
+   "label": "Sign in",
+   "defaultEntryRef": "urn:ujg:podsta:signin-start-entry",
+   "entryRefs": [
+    "urn:ujg:podsta:signin-start-entry"
+   ],
+   "stateRefs": [
+    "urn:ujg:podsta:signin-card",
+    "urn:ujg:podsta:signin-advanced",
+    "urn:ujg:podsta:signin-invalid",
+    "urn:ujg:podsta:signin-failed",
+    "urn:ujg:podsta:signin-provider",
+    "urn:ujg:podsta:signin-refused"
+   ],
+   "transitionRefs": [
+    "urn:ujg:podsta:signin-t1",
+    "urn:ujg:podsta:signin-t2",
+    "urn:ujg:podsta:signin-t3",
+    "urn:ujg:podsta:signin-t4",
+    "urn:ujg:podsta:signin-t5",
+    "urn:ujg:podsta:signin-t6",
+    "urn:ujg:podsta:signin-t7",
+    "urn:ujg:podsta:signin-t8",
+    "urn:ujg:podsta:signin-t9",
+    "urn:ujg:podsta:signin-t10",
+    "urn:ujg:podsta:signin-t11",
+    "urn:ujg:podsta:signin-t12",
+    "urn:ujg:podsta:signin-t13"
+   ],
+   "exitRefs": [
+    "urn:ujg:podsta:signin-done-exit",
+    "urn:ujg:podsta:signin-left-exit"
+   ]
+  },
+  {
+   "@id": "urn:ujg:podsta:signup-guide-entry",
+   "@type": "JourneyEntry",
+   "label": "“Create my Pod” or /start/",
+   "stateRef": "urn:ujg:podsta:signup-guide"
+  },
+  {
+   "@id": "urn:ujg:podsta:signup-guide",
+   "@type": "State",
+   "label": "“Let's get you a pod”: four steps, with the warning to create the pod before “Continue authentication”"
+  },
+  {
+   "@id": "urn:ujg:podsta:signup-failed",
+   "@type": "State",
+   "label": "Solid Community can't be opened; the guide shows the bare message “Failed to fetch”",
+   "tags": [
+    "error"
+   ]
+  },
+  {
+   "@id": "urn:ujg:podsta:signup-host",
+   "@type": "State",
+   "label": "Sign-up at solidcommunity.net (outside Podsta); it doesn't send people back by itself"
+  },
+  {
+   "@id": "urn:ujg:podsta:signup-back-exit",
+   "@type": "JourneyExit",
+   "label": "Back on Podsta's start page to sign in"
+  },
+  {
+   "@id": "urn:ujg:podsta:signup-t1",
+   "@type": "Transition",
+   "label": "“Continue to Solid Community”",
+   "from": "urn:ujg:podsta:signup-guide",
+   "to": "urn:ujg:podsta:signup-host",
+   "tags": [
+    "primary"
+   ]
+  },
+  {
+   "@id": "urn:ujg:podsta:signup-t2",
+   "@type": "Transition",
+   "label": "No connection",
+   "from": "urn:ujg:podsta:signup-guide",
+   "to": "urn:ujg:podsta:signup-failed",
+   "tags": [
+    "error"
+   ]
+  },
+  {
+   "@id": "urn:ujg:podsta:signup-t3",
+   "@type": "Transition",
+   "label": "Try again",
+   "from": "urn:ujg:podsta:signup-failed",
+   "to": "urn:ujg:podsta:signup-guide"
+  },
+  {
+   "@id": "urn:ujg:podsta:signup-t4",
+   "@type": "Transition",
+   "label": "“I already have a pod”",
+   "from": "urn:ujg:podsta:signup-guide",
+   "to": "urn:ujg:podsta:signup-back-exit"
+  },
+  {
+   "@id": "urn:ujg:podsta:signup-t5",
+   "@type": "Transition",
+   "label": "Pod created; open Podsta again",
+   "from": "urn:ujg:podsta:signup-host",
+   "to": "urn:ujg:podsta:signup-back-exit"
+  },
+  {
+   "@id": "urn:ujg:podsta:signup-journey",
+   "@type": "Journey",
+   "label": "Get a pod",
+   "defaultEntryRef": "urn:ujg:podsta:signup-guide-entry",
+   "entryRefs": [
+    "urn:ujg:podsta:signup-guide-entry"
+   ],
+   "stateRefs": [
+    "urn:ujg:podsta:signup-guide",
+    "urn:ujg:podsta:signup-failed",
+    "urn:ujg:podsta:signup-host"
+   ],
+   "transitionRefs": [
+    "urn:ujg:podsta:signup-t1",
+    "urn:ujg:podsta:signup-t2",
+    "urn:ujg:podsta:signup-t3",
+    "urn:ujg:podsta:signup-t4",
+    "urn:ujg:podsta:signup-t5"
+   ],
+   "exitRefs": [
+    "urn:ujg:podsta:signup-back-exit"
+   ]
+  },
+  {
+   "@id": "urn:ujg:podsta:setup-first-entry",
+   "@type": "JourneyEntry",
+   "label": "First sign-in in this browser",
+   "stateRef": "urn:ujg:podsta:setup-steps"
+  },
+  {
+   "@id": "urn:ujg:podsta:setup-created-entry",
+   "@type": "JourneyEntry",
+   "label": "First sign-in after “Create my Pod”",
+   "stateRef": "urn:ujg:podsta:setup-welcome"
+  },
+  {
+   "@id": "urn:ujg:podsta:setup-steps",
+   "@type": "State",
+   "label": "Welcome steps 1 and 2: what a pod is, and “What should people call you?”; a name in the pod's profile is filled in"
+  },
+  {
+   "@id": "urn:ujg:podsta:setup-address",
+   "@type": "State",
+   "label": "Step 3: your address and your invite link to copy"
+  },
+  {
+   "@id": "urn:ujg:podsta:setup-welcome",
+   "@type": "State",
+   "label": "“We found you”: “Solid Community sent you back signed in …”, “Continue” (shown when the sign-in started from “Create my Pod”)"
+  },
+  {
+   "@id": "urn:ujg:podsta:setup-visibility",
+   "@type": "State",
+   "label": "Step 4: “Who can find you?” Public, Contacts only or Hidden (Hidden is preselected)"
+  },
+  {
+   "@id": "urn:ujg:podsta:setup-first",
+   "@type": "State",
+   "label": "Step 5: the first post, “Not now”"
+  },
+  {
+   "@id": "urn:ujg:podsta:setup-notsaved",
+   "@type": "State",
+   "label": "“Could not save …”; the step stays open",
+   "tags": [
+    "error"
+   ]
+  },
+  {
+   "@id": "urn:ujg:podsta:setup-done-exit",
+   "@type": "JourneyExit",
+   "label": "Set up"
+  },
+  {
+   "@id": "urn:ujg:podsta:setup-write-exit",
+   "@type": "JourneyExit",
+   "label": "On to the first post"
+  },
+  {
+   "@id": "urn:ujg:podsta:setup-t1",
+   "@type": "Transition",
+   "label": "“Continue”",
+   "from": "urn:ujg:podsta:setup-welcome",
+   "to": "urn:ujg:podsta:setup-steps"
+  },
+  {
+   "@id": "urn:ujg:podsta:setup-t2",
+   "@type": "Transition",
+   "label": "“Next”; the name goes to podsta/profile.ttl",
+   "from": "urn:ujg:podsta:setup-steps",
+   "to": "urn:ujg:podsta:setup-address",
+   "tags": [
+    "primary"
+   ]
+  },
+  {
+   "@id": "urn:ujg:podsta:setup-t3",
+   "@type": "Transition",
+   "label": "“Next”",
+   "from": "urn:ujg:podsta:setup-address",
+   "to": "urn:ujg:podsta:setup-visibility",
+   "tags": [
+    "primary"
+   ]
+  },
+  {
+   "@id": "urn:ujg:podsta:setup-t4",
+   "@type": "Transition",
+   "label": "“Skip”",
+   "from": "urn:ujg:podsta:setup-address",
+   "to": "urn:ujg:podsta:setup-done-exit"
+  },
+  {
+   "@id": "urn:ujg:podsta:setup-t5",
+   "@type": "Transition",
+   "label": "The pod refuses",
+   "from": "urn:ujg:podsta:setup-steps",
+   "to": "urn:ujg:podsta:setup-notsaved",
+   "tags": [
+    "error"
+   ]
+  },
+  {
+   "@id": "urn:ujg:podsta:setup-t6",
+   "@type": "Transition",
+   "label": "Try again",
+   "from": "urn:ujg:podsta:setup-notsaved",
+   "to": "urn:ujg:podsta:setup-steps"
+  },
+  {
+   "@id": "urn:ujg:podsta:setup-t7",
+   "@type": "Transition",
+   "label": "“Next”; the level is saved",
+   "from": "urn:ujg:podsta:setup-visibility",
+   "to": "urn:ujg:podsta:setup-first",
+   "tags": [
+    "primary"
+   ]
+  },
+  {
+   "@id": "urn:ujg:podsta:setup-t8",
+   "@type": "Transition",
+   "label": "“Skip”",
+   "from": "urn:ujg:podsta:setup-visibility",
+   "to": "urn:ujg:podsta:setup-done-exit"
+  },
+  {
+   "@id": "urn:ujg:podsta:setup-t9",
+   "@type": "Transition",
+   "label": "Write the first post",
+   "from": "urn:ujg:podsta:setup-first",
+   "to": "urn:ujg:podsta:setup-write-exit",
+   "tags": [
+    "primary"
+   ]
+  },
+  {
+   "@id": "urn:ujg:podsta:setup-t10",
+   "@type": "Transition",
+   "label": "“Not now”",
+   "from": "urn:ujg:podsta:setup-first",
+   "to": "urn:ujg:podsta:setup-done-exit"
+  },
+  {
+   "@id": "urn:ujg:podsta:setup-t11",
+   "@type": "Transition",
+   "label": "Skip",
+   "from": "urn:ujg:podsta:setup-steps",
+   "to": "urn:ujg:podsta:setup-done-exit"
+  },
+  {
+   "@id": "urn:ujg:podsta:setup-t12",
+   "@type": "Transition",
+   "label": "The pod refuses",
+   "from": "urn:ujg:podsta:setup-visibility",
+   "to": "urn:ujg:podsta:setup-notsaved",
+   "tags": [
+    "error"
+   ]
+  },
+  {
+   "@id": "urn:ujg:podsta:setup-t13",
+   "@type": "Transition",
+   "label": "Try again with the level",
+   "from": "urn:ujg:podsta:setup-notsaved",
+   "to": "urn:ujg:podsta:setup-visibility"
+  },
+  {
+   "@id": "urn:ujg:podsta:setup-journey",
+   "@type": "Journey",
+   "label": "First steps",
+   "defaultEntryRef": "urn:ujg:podsta:setup-first-entry",
+   "entryRefs": [
+    "urn:ujg:podsta:setup-first-entry",
+    "urn:ujg:podsta:setup-created-entry"
+   ],
+   "stateRefs": [
+    "urn:ujg:podsta:setup-steps",
+    "urn:ujg:podsta:setup-address",
+    "urn:ujg:podsta:setup-welcome",
+    "urn:ujg:podsta:setup-visibility",
+    "urn:ujg:podsta:setup-first",
+    "urn:ujg:podsta:setup-notsaved"
+   ],
+   "transitionRefs": [
+    "urn:ujg:podsta:setup-t1",
+    "urn:ujg:podsta:setup-t2",
+    "urn:ujg:podsta:setup-t3",
+    "urn:ujg:podsta:setup-t4",
+    "urn:ujg:podsta:setup-t5",
+    "urn:ujg:podsta:setup-t6",
+    "urn:ujg:podsta:setup-t7",
+    "urn:ujg:podsta:setup-t8",
+    "urn:ujg:podsta:setup-t9",
+    "urn:ujg:podsta:setup-t10",
+    "urn:ujg:podsta:setup-t11",
+    "urn:ujg:podsta:setup-t12",
+    "urn:ujg:podsta:setup-t13"
+   ],
+   "exitRefs": [
+    "urn:ujg:podsta:setup-done-exit",
+    "urn:ujg:podsta:setup-write-exit"
+   ]
+  },
+  {
+   "@id": "urn:ujg:podsta:home-open-entry",
+   "@type": "JourneyEntry",
+   "label": "Open Home",
+   "stateRef": "urn:ujg:podsta:home-loading"
+  },
+  {
+   "@id": "urn:ujg:podsta:home-loading",
+   "@type": "State",
+   "label": "Grey cards while the public and contacts lists of everyone you follow are read"
+  },
+  {
+   "@id": "urn:ujg:podsta:home-empty",
+   "@type": "State",
+   "label": "You follow nobody: “Your feed starts with one person”: “Copy my invite link”, “Follow someone”, “Write a post instead”"
+  },
+  {
+   "@id": "urn:ujg:podsta:home-feed",
+   "@type": "State",
+   "label": "Posts, newest first, with like, comment, save, share and link; above them the people you follow"
+  },
+  {
+   "@id": "urn:ujg:podsta:home-contacts",
+   "@type": "State",
+   "label": "A photo post for contacts, seen by an approved contact: the text shows, the photo stays a grey box because Home never requests it",
+   "tags": [
+    "error"
+   ]
+  },
+  {
+   "@id": "urn:ujg:podsta:home-liked",
+   "@type": "State",
+   "label": "A liked post with a filled heart, and “Saved”"
+  },
+  {
+   "@id": "urn:ujg:podsta:home-failed",
+   "@type": "State",
+   "label": "“The feed did not load”, “1 pod didn't answer in time, so a few posts may be missing”. Also shown for someone who has no public post yet: their public list is missing and the pod answers 403",
+   "tags": [
+    "error"
+   ]
+  },
+  {
+   "@id": "urn:ujg:podsta:home-waiting",
+   "@type": "State",
+   "label": "“Waiting to send”: posts and comments the pod didn't take, with “Discard”; the box stays on top of every page",
+   "tags": [
+    "error"
+   ]
+  },
+  {
+   "@id": "urn:ujg:podsta:home-comments-flow",
+   "@type": "CompositeState",
+   "label": "Comments on a post",
+   "subjourneyRefs": [
+    "urn:ujg:podsta:comments-journey"
+   ]
+  },
+  {
+   "@id": "urn:ujg:podsta:home-person-flow",
+   "@type": "CompositeState",
+   "label": "Someone's profile",
+   "subjourneyRefs": [
+    "urn:ujg:podsta:person-journey"
+   ]
+  },
+  {
+   "@id": "urn:ujg:podsta:home-elsewhere-exit",
+   "@type": "JourneyExit",
+   "label": "On to another page"
+  },
+  {
+   "@id": "urn:ujg:podsta:home-t1",
+   "@type": "Transition",
+   "label": "Posts found",
+   "from": "urn:ujg:podsta:home-loading",
+   "to": "urn:ujg:podsta:home-feed",
+   "tags": [
+    "primary"
+   ]
+  },
+  {
+   "@id": "urn:ujg:podsta:home-t2",
+   "@type": "Transition",
+   "label": "You follow nobody",
+   "from": "urn:ujg:podsta:home-loading",
+   "to": "urn:ujg:podsta:home-empty"
+  },
+  {
+   "@id": "urn:ujg:podsta:home-t3",
+   "@type": "Transition",
+   "label": "No pod answers",
+   "from": "urn:ujg:podsta:home-loading",
+   "to": "urn:ujg:podsta:home-failed",
+   "tags": [
+    "error"
+   ]
+  },
+  {
+   "@id": "urn:ujg:podsta:home-t4",
+   "@type": "Transition",
+   "label": "“Try again”",
+   "from": "urn:ujg:podsta:home-failed",
+   "to": "urn:ujg:podsta:home-loading"
+  },
+  {
+   "@id": "urn:ujg:podsta:home-t5",
+   "@type": "Transition",
+   "label": "“Refresh”, or pull down",
+   "from": "urn:ujg:podsta:home-feed",
+   "to": "urn:ujg:podsta:home-loading"
+  },
+  {
+   "@id": "urn:ujg:podsta:home-t6",
+   "@type": "Transition",
+   "label": "“Unfollow” and “Confirm”",
+   "from": "urn:ujg:podsta:home-feed",
+   "to": "urn:ujg:podsta:home-feed"
+  },
+  {
+   "@id": "urn:ujg:podsta:home-t7",
+   "@type": "Transition",
+   "label": "Like: noted privately in your pod, and a note goes to the author's inbox",
+   "from": "urn:ujg:podsta:home-feed",
+   "to": "urn:ujg:podsta:home-liked"
+  },
+  {
+   "@id": "urn:ujg:podsta:home-t8",
+   "@type": "Transition",
+   "label": "Like again takes it back",
+   "from": "urn:ujg:podsta:home-liked",
+   "to": "urn:ujg:podsta:home-feed"
+  },
+  {
+   "@id": "urn:ujg:podsta:home-t9",
+   "@type": "Transition",
+   "label": "“Save”, “Share” or copy the link; for a contacts post only the link is shared, not the text",
+   "from": "urn:ujg:podsta:home-feed",
+   "to": "urn:ujg:podsta:home-feed"
+  },
+  {
+   "@id": "urn:ujg:podsta:home-t10",
+   "@type": "Transition",
+   "label": "Comments",
+   "from": "urn:ujg:podsta:home-feed",
+   "to": "urn:ujg:podsta:home-comments-flow"
+  },
+  {
+   "@id": "urn:ujg:podsta:home-t11",
+   "@type": "Transition",
+   "label": "Close",
+   "from": "urn:ujg:podsta:home-comments-flow",
+   "to": "urn:ujg:podsta:home-feed"
+  },
+  {
+   "@id": "urn:ujg:podsta:home-t12",
+   "@type": "Transition",
+   "label": "Name of the author",
+   "from": "urn:ujg:podsta:home-feed",
+   "to": "urn:ujg:podsta:home-person-flow"
+  },
+  {
+   "@id": "urn:ujg:podsta:home-t13",
+   "@type": "Transition",
+   "label": "Back",
+   "from": "urn:ujg:podsta:home-person-flow",
+   "to": "urn:ujg:podsta:home-feed"
+  },
+  {
+   "@id": "urn:ujg:podsta:home-t14",
+   "@type": "Transition",
+   "label": "“Follow someone”",
+   "from": "urn:ujg:podsta:home-empty",
+   "to": "urn:ujg:podsta:home-elsewhere-exit"
+  },
+  {
+   "@id": "urn:ujg:podsta:home-t15",
+   "@type": "Transition",
+   "label": "Choose another page",
+   "from": "urn:ujg:podsta:home-feed",
+   "to": "urn:ujg:podsta:home-elsewhere-exit"
+  },
+  {
+   "@id": "urn:ujg:podsta:home-t16",
+   "@type": "Transition",
+   "label": "The pod refused or didn't answer",
+   "from": "urn:ujg:podsta:home-feed",
+   "to": "urn:ujg:podsta:home-waiting",
+   "tags": [
+    "error"
+   ]
+  },
+  {
+   "@id": "urn:ujg:podsta:home-t17",
+   "@type": "Transition",
+   "label": "Sent later, or “Discard”",
+   "from": "urn:ujg:podsta:home-waiting",
+   "to": "urn:ujg:podsta:home-feed"
+  },
+  {
+   "@id": "urn:ujg:podsta:home-t18",
+   "@type": "Transition",
+   "label": "Scroll to a photo post for contacts",
+   "from": "urn:ujg:podsta:home-feed",
+   "to": "urn:ujg:podsta:home-contacts",
+   "tags": [
+    "error"
+   ]
+  },
+  {
+   "@id": "urn:ujg:podsta:home-t19",
+   "@type": "Transition",
+   "label": "Go on",
+   "from": "urn:ujg:podsta:home-contacts",
+   "to": "urn:ujg:podsta:home-feed"
+  },
+  {
+   "@id": "urn:ujg:podsta:home-journey",
+   "@type": "Journey",
+   "label": "Home feed",
+   "defaultEntryRef": "urn:ujg:podsta:home-open-entry",
+   "entryRefs": [
+    "urn:ujg:podsta:home-open-entry"
+   ],
+   "stateRefs": [
+    "urn:ujg:podsta:home-loading",
+    "urn:ujg:podsta:home-empty",
+    "urn:ujg:podsta:home-feed",
+    "urn:ujg:podsta:home-contacts",
+    "urn:ujg:podsta:home-liked",
+    "urn:ujg:podsta:home-failed",
+    "urn:ujg:podsta:home-waiting",
+    "urn:ujg:podsta:home-comments-flow",
+    "urn:ujg:podsta:home-person-flow"
+   ],
+   "transitionRefs": [
+    "urn:ujg:podsta:home-t1",
+    "urn:ujg:podsta:home-t2",
+    "urn:ujg:podsta:home-t3",
+    "urn:ujg:podsta:home-t4",
+    "urn:ujg:podsta:home-t5",
+    "urn:ujg:podsta:home-t6",
+    "urn:ujg:podsta:home-t7",
+    "urn:ujg:podsta:home-t8",
+    "urn:ujg:podsta:home-t9",
+    "urn:ujg:podsta:home-t10",
+    "urn:ujg:podsta:home-t11",
+    "urn:ujg:podsta:home-t12",
+    "urn:ujg:podsta:home-t13",
+    "urn:ujg:podsta:home-t14",
+    "urn:ujg:podsta:home-t15",
+    "urn:ujg:podsta:home-t16",
+    "urn:ujg:podsta:home-t17",
+    "urn:ujg:podsta:home-t18",
+    "urn:ujg:podsta:home-t19"
+   ],
+   "exitRefs": [
+    "urn:ujg:podsta:home-elsewhere-exit"
+   ]
+  },
+  {
+   "@id": "urn:ujg:podsta:compose-new-entry",
+   "@type": "JourneyEntry",
+   "label": "“New post”",
+   "stateRef": "urn:ujg:podsta:compose-photo"
+  },
+  {
+   "@id": "urn:ujg:podsta:compose-photo",
+   "@type": "State",
+   "label": "“New post”, Photo: choose or drop up to ten JPEG, PNG, GIF or WebP files of up to 10 MB"
+  },
+  {
+   "@id": "urn:ujg:podsta:compose-badfile",
+   "@type": "State",
+   "label": "“We can't use that file.”, “That photo is too big.” or “One post holds up to ten photos.”",
+   "tags": [
+    "error"
+   ]
+  },
+  {
+   "@id": "urn:ujg:podsta:compose-edit",
+   "@type": "State",
+   "label": "Looks, crop, rotate, zoom, brightness, warmth, caption (280 characters) and a description for each photo"
+  },
+  {
+   "@id": "urn:ujg:podsta:compose-text",
+   "@type": "State",
+   "label": "Text: optional title and up to 5,000 characters"
+  },
+  {
+   "@id": "urn:ujg:podsta:compose-audience",
+   "@type": "State",
+   "label": "Who can see it: “Only me” (preselected), “Contacts” or “Public”; whatever is more open than the profile is disabled (“Your profile is Hidden. …”)"
+  },
+  {
+   "@id": "urn:ujg:podsta:compose-hidden",
+   "@type": "State",
+   "label": "With a Hidden profile “Contacts” and “Public” are disabled: “Your profile is Hidden. Change discoverability on your profile to share.”"
+  },
+  {
+   "@id": "urn:ujg:podsta:compose-sending",
+   "@type": "State",
+   "label": "“Uploading photo 1 of …”, then “Saving the post”; photos are redrawn first, which drops the camera location"
+  },
+  {
+   "@id": "urn:ujg:podsta:compose-only",
+   "@type": "State",
+   "label": "“Posted to your pod.” Only me: no own permission file is written, the post inherits the rule of the pod's folder"
+  },
+  {
+   "@id": "urn:ujg:podsta:compose-shared",
+   "@type": "State",
+   "label": "“Shared with your contacts.” or “Shared with everyone.” Post, photos and small previews get the same rule in .acl files (WAC only)"
+  },
+  {
+   "@id": "urn:ujg:podsta:compose-sharefail",
+   "@type": "State",
+   "label": "“Saved in your pod, but sharing didn't finish. It's still Only me for now.” Tested with refused permissions; by the source always the case on pods that use ACP",
+   "tags": [
+    "error"
+   ]
+  },
+  {
+   "@id": "urn:ujg:podsta:compose-queued",
+   "@type": "State",
+   "label": "“Waiting to send”: the post is kept in this browser and goes out when the pod answers; “Discard” drops it"
+  },
+  {
+   "@id": "urn:ujg:podsta:compose-failed",
+   "@type": "State",
+   "label": "The pod refuses; the message and “Retry” appear, photos already sent are not sent again",
+   "tags": [
+    "error"
+   ]
+  },
+  {
+   "@id": "urn:ujg:podsta:compose-done-exit",
+   "@type": "JourneyExit",
+   "label": "Post finished"
+  },
+  {
+   "@id": "urn:ujg:podsta:compose-cancel-exit",
+   "@type": "JourneyExit",
+   "label": "Cancelled; the draft is gone"
+  },
+  {
+   "@id": "urn:ujg:podsta:compose-t1",
+   "@type": "Transition",
+   "label": "Choose photos",
+   "from": "urn:ujg:podsta:compose-photo",
+   "to": "urn:ujg:podsta:compose-edit",
+   "tags": [
+    "primary"
+   ]
+  },
+  {
+   "@id": "urn:ujg:podsta:compose-t2",
+   "@type": "Transition",
+   "label": "Wrong type, too large or too many",
+   "from": "urn:ujg:podsta:compose-photo",
+   "to": "urn:ujg:podsta:compose-badfile",
+   "tags": [
+    "error"
+   ]
+  },
+  {
+   "@id": "urn:ujg:podsta:compose-t3",
+   "@type": "Transition",
+   "label": "Choose another",
+   "from": "urn:ujg:podsta:compose-badfile",
+   "to": "urn:ujg:podsta:compose-photo"
+  },
+  {
+   "@id": "urn:ujg:podsta:compose-t4",
+   "@type": "Transition",
+   "label": "“Text”",
+   "from": "urn:ujg:podsta:compose-photo",
+   "to": "urn:ujg:podsta:compose-text"
+  },
+  {
+   "@id": "urn:ujg:podsta:compose-t5",
+   "@type": "Transition",
+   "label": "“Photo”",
+   "from": "urn:ujg:podsta:compose-text",
+   "to": "urn:ujg:podsta:compose-photo"
+  },
+  {
+   "@id": "urn:ujg:podsta:compose-t6",
+   "@type": "Transition",
+   "label": "Choose who can see it",
+   "from": "urn:ujg:podsta:compose-edit",
+   "to": "urn:ujg:podsta:compose-audience",
+   "tags": [
+    "primary"
+   ]
+  },
+  {
+   "@id": "urn:ujg:podsta:compose-t7",
+   "@type": "Transition",
+   "label": "Choose who can see it",
+   "from": "urn:ujg:podsta:compose-text",
+   "to": "urn:ujg:podsta:compose-audience"
+  },
+  {
+   "@id": "urn:ujg:podsta:compose-t8",
+   "@type": "Transition",
+   "label": "“Post”",
+   "from": "urn:ujg:podsta:compose-audience",
+   "to": "urn:ujg:podsta:compose-sending",
+   "tags": [
+    "primary"
+   ]
+  },
+  {
+   "@id": "urn:ujg:podsta:compose-t9",
+   "@type": "Transition",
+   "label": "Audience “Only me”",
+   "from": "urn:ujg:podsta:compose-sending",
+   "to": "urn:ujg:podsta:compose-only"
+  },
+  {
+   "@id": "urn:ujg:podsta:compose-t10",
+   "@type": "Transition",
+   "label": "Audience “Contacts” or “Public”",
+   "from": "urn:ujg:podsta:compose-sending",
+   "to": "urn:ujg:podsta:compose-shared",
+   "tags": [
+    "primary"
+   ]
+  },
+  {
+   "@id": "urn:ujg:podsta:compose-t11",
+   "@type": "Transition",
+   "label": "The post is saved, but its permissions aren't",
+   "from": "urn:ujg:podsta:compose-sending",
+   "to": "urn:ujg:podsta:compose-sharefail",
+   "tags": [
+    "error"
+   ]
+  },
+  {
+   "@id": "urn:ujg:podsta:compose-t12",
+   "@type": "Transition",
+   "label": "Offline or the pod doesn't answer",
+   "from": "urn:ujg:podsta:compose-sending",
+   "to": "urn:ujg:podsta:compose-queued",
+   "tags": [
+    "error"
+   ]
+  },
+  {
+   "@id": "urn:ujg:podsta:compose-t13",
+   "@type": "Transition",
+   "label": "The pod refuses",
+   "from": "urn:ujg:podsta:compose-sending",
+   "to": "urn:ujg:podsta:compose-failed",
+   "tags": [
+    "error"
+   ]
+  },
+  {
+   "@id": "urn:ujg:podsta:compose-t14",
+   "@type": "Transition",
+   "label": "“Retry”",
+   "from": "urn:ujg:podsta:compose-failed",
+   "to": "urn:ujg:podsta:compose-sending"
+  },
+  {
+   "@id": "urn:ujg:podsta:compose-t15",
+   "@type": "Transition",
+   "label": "Go on",
+   "from": "urn:ujg:podsta:compose-only",
+   "to": "urn:ujg:podsta:compose-done-exit"
+  },
+  {
+   "@id": "urn:ujg:podsta:compose-t16",
+   "@type": "Transition",
+   "label": "Go on",
+   "from": "urn:ujg:podsta:compose-shared",
+   "to": "urn:ujg:podsta:compose-done-exit"
+  },
+  {
+   "@id": "urn:ujg:podsta:compose-t17",
+   "@type": "Transition",
+   "label": "Try sharing again later from the profile",
+   "from": "urn:ujg:podsta:compose-sharefail",
+   "to": "urn:ujg:podsta:compose-done-exit"
+  },
+  {
+   "@id": "urn:ujg:podsta:compose-t18",
+   "@type": "Transition",
+   "label": "Go on",
+   "from": "urn:ujg:podsta:compose-queued",
+   "to": "urn:ujg:podsta:compose-done-exit"
+  },
+  {
+   "@id": "urn:ujg:podsta:compose-t19",
+   "@type": "Transition",
+   "label": "“Cancel”",
+   "from": "urn:ujg:podsta:compose-photo",
+   "to": "urn:ujg:podsta:compose-cancel-exit"
+  },
+  {
+   "@id": "urn:ujg:podsta:compose-t20",
+   "@type": "Transition",
+   "label": "“Cancel”",
+   "from": "urn:ujg:podsta:compose-audience",
+   "to": "urn:ujg:podsta:compose-cancel-exit"
+  },
+  {
+   "@id": "urn:ujg:podsta:compose-t21",
+   "@type": "Transition",
+   "label": "The profile is Hidden",
+   "from": "urn:ujg:podsta:compose-photo",
+   "to": "urn:ujg:podsta:compose-hidden"
+  },
+  {
+   "@id": "urn:ujg:podsta:compose-t22",
+   "@type": "Transition",
+   "label": "“Post” as “Only me”",
+   "from": "urn:ujg:podsta:compose-hidden",
+   "to": "urn:ujg:podsta:compose-sending"
+  },
+  {
+   "@id": "urn:ujg:podsta:compose-t23",
+   "@type": "Transition",
+   "label": "“Cancel”",
+   "from": "urn:ujg:podsta:compose-hidden",
+   "to": "urn:ujg:podsta:compose-cancel-exit"
+  },
+  {
+   "@id": "urn:ujg:podsta:compose-journey",
+   "@type": "Journey",
+   "label": "Write a post",
+   "defaultEntryRef": "urn:ujg:podsta:compose-new-entry",
+   "entryRefs": [
+    "urn:ujg:podsta:compose-new-entry"
+   ],
+   "stateRefs": [
+    "urn:ujg:podsta:compose-photo",
+    "urn:ujg:podsta:compose-badfile",
+    "urn:ujg:podsta:compose-edit",
+    "urn:ujg:podsta:compose-text",
+    "urn:ujg:podsta:compose-audience",
+    "urn:ujg:podsta:compose-hidden",
+    "urn:ujg:podsta:compose-sending",
+    "urn:ujg:podsta:compose-only",
+    "urn:ujg:podsta:compose-shared",
+    "urn:ujg:podsta:compose-sharefail",
+    "urn:ujg:podsta:compose-queued",
+    "urn:ujg:podsta:compose-failed"
+   ],
+   "transitionRefs": [
+    "urn:ujg:podsta:compose-t1",
+    "urn:ujg:podsta:compose-t2",
+    "urn:ujg:podsta:compose-t3",
+    "urn:ujg:podsta:compose-t4",
+    "urn:ujg:podsta:compose-t5",
+    "urn:ujg:podsta:compose-t6",
+    "urn:ujg:podsta:compose-t7",
+    "urn:ujg:podsta:compose-t8",
+    "urn:ujg:podsta:compose-t9",
+    "urn:ujg:podsta:compose-t10",
+    "urn:ujg:podsta:compose-t11",
+    "urn:ujg:podsta:compose-t12",
+    "urn:ujg:podsta:compose-t13",
+    "urn:ujg:podsta:compose-t14",
+    "urn:ujg:podsta:compose-t15",
+    "urn:ujg:podsta:compose-t16",
+    "urn:ujg:podsta:compose-t17",
+    "urn:ujg:podsta:compose-t18",
+    "urn:ujg:podsta:compose-t19",
+    "urn:ujg:podsta:compose-t20",
+    "urn:ujg:podsta:compose-t21",
+    "urn:ujg:podsta:compose-t22",
+    "urn:ujg:podsta:compose-t23"
+   ],
+   "exitRefs": [
+    "urn:ujg:podsta:compose-done-exit",
+    "urn:ujg:podsta:compose-cancel-exit"
+   ]
+  },
+  {
+   "@id": "urn:ujg:podsta:profile-open-entry",
+   "@type": "JourneyEntry",
+   "label": "Open Profile",
+   "stateRef": "urn:ujg:podsta:profile-page"
+  },
+  {
+   "@id": "urn:ujg:podsta:profile-page",
+   "@type": "State",
+   "label": "Profile: cover, picture, name, bio, discoverability, invite, starter pack, Instagram import and a grid of own posts marked Private, Contacts or Public"
+  },
+  {
+   "@id": "urn:ujg:podsta:profile-empty",
+   "@type": "State",
+   "label": "“Nothing here yet”: no own posts"
+  },
+  {
+   "@id": "urn:ujg:podsta:profile-level",
+   "@type": "State",
+   "label": "Discoverability: Public, Contacts only or Hidden; lowering it also closes posts that are more open, raising it opens none"
+  },
+  {
+   "@id": "urn:ujg:podsta:profile-hidden",
+   "@type": "State",
+   "label": "Level Hidden saved: contacts posts become “Only me”"
+  },
+  {
+   "@id": "urn:ujg:podsta:profile-contacts",
+   "@type": "State",
+   "label": "Approved contacts: “Approve” an address, “Remove”, “Add the people I follow”; the page says the list itself is readable by everyone"
+  },
+  {
+   "@id": "urn:ujg:podsta:profile-post",
+   "@type": "State",
+   "label": "One own post with “Only me”, “Contacts”, “Public”, Edit, Comments and Delete"
+  },
+  {
+   "@id": "urn:ujg:podsta:profile-preview",
+   "@type": "State",
+   "label": "After a photo post the grid lists the small preview file as a second post, “Private post: Photo”",
+   "tags": [
+    "error"
+   ]
+  },
+  {
+   "@id": "urn:ujg:podsta:profile-changed",
+   "@type": "State",
+   "label": "“Shared with your contacts”, “Now public” or “Now only you”: rewritten rules and lists"
+  },
+  {
+   "@id": "urn:ujg:podsta:profile-audfail",
+   "@type": "State",
+   "label": "“We saved your post, but couldn't change who can see it.”",
+   "tags": [
+    "error"
+   ]
+  },
+  {
+   "@id": "urn:ujg:podsta:profile-confirm",
+   "@type": "State",
+   "label": "“Confirm delete”"
+  },
+  {
+   "@id": "urn:ujg:podsta:profile-deleted",
+   "@type": "State",
+   "label": "“Deleted”: post and photos are gone",
+   "tags": [
+    "error"
+   ]
+  },
+  {
+   "@id": "urn:ujg:podsta:profile-invite",
+   "@type": "State",
+   "label": "Invite link, QR code and “Make a profile card” as a picture"
+  },
+  {
+   "@id": "urn:ujg:podsta:profile-pack",
+   "@type": "State",
+   "label": "Starter pack: choose up to 50 addresses, “Save pack” publishes the list"
+  },
+  {
+   "@id": "urn:ujg:podsta:profile-import",
+   "@type": "State",
+   "label": "Posts found in the export: the JSON download is read on this device; chosen posts are saved as “Only me” unless changed, and an interrupted import can continue"
+  },
+  {
+   "@id": "urn:ujg:podsta:profile-importchoose",
+   "@type": "State",
+   "label": "“Bring in Instagram posts”: how to get the download, and choosing the file"
+  },
+  {
+   "@id": "urn:ujg:podsta:profile-imported",
+   "@type": "State",
+   "label": "Import finished"
+  },
+  {
+   "@id": "urn:ujg:podsta:profile-comments-flow",
+   "@type": "CompositeState",
+   "label": "Comments on an own post",
+   "subjourneyRefs": [
+    "urn:ujg:podsta:comments-journey"
+   ]
+  },
+  {
+   "@id": "urn:ujg:podsta:profile-leave-exit",
+   "@type": "JourneyExit",
+   "label": "On to another page"
+  },
+  {
+   "@id": "urn:ujg:podsta:profile-t1",
+   "@type": "Transition",
+   "label": "Change name, bio, picture or cover and “Save profile”",
+   "from": "urn:ujg:podsta:profile-page",
+   "to": "urn:ujg:podsta:profile-page"
+  },
+  {
+   "@id": "urn:ujg:podsta:profile-t2",
+   "@type": "Transition",
+   "label": "Choose who can find you",
+   "from": "urn:ujg:podsta:profile-page",
+   "to": "urn:ujg:podsta:profile-level"
+  },
+  {
+   "@id": "urn:ujg:podsta:profile-t3",
+   "@type": "Transition",
+   "label": "“Save discoverability”",
+   "from": "urn:ujg:podsta:profile-level",
+   "to": "urn:ujg:podsta:profile-page"
+  },
+  {
+   "@id": "urn:ujg:podsta:profile-t4",
+   "@type": "Transition",
+   "label": "A step fails: “Discoverability was not saved: …”",
+   "from": "urn:ujg:podsta:profile-level",
+   "to": "urn:ujg:podsta:profile-level",
+   "tags": [
+    "error"
+   ]
+  },
+  {
+   "@id": "urn:ujg:podsta:profile-t5",
+   "@type": "Transition",
+   "label": "“Contacts only”",
+   "from": "urn:ujg:podsta:profile-level",
+   "to": "urn:ujg:podsta:profile-contacts"
+  },
+  {
+   "@id": "urn:ujg:podsta:profile-t6",
+   "@type": "Transition",
+   "label": "Approve or remove someone; removed people lose access to contacts posts at once",
+   "from": "urn:ujg:podsta:profile-contacts",
+   "to": "urn:ujg:podsta:profile-contacts"
+  },
+  {
+   "@id": "urn:ujg:podsta:profile-t7",
+   "@type": "Transition",
+   "label": "Done",
+   "from": "urn:ujg:podsta:profile-contacts",
+   "to": "urn:ujg:podsta:profile-page"
+  },
+  {
+   "@id": "urn:ujg:podsta:profile-t8",
+   "@type": "Transition",
+   "label": "Open an own post",
+   "from": "urn:ujg:podsta:profile-page",
+   "to": "urn:ujg:podsta:profile-post",
+   "tags": [
+    "primary"
+   ]
+  },
+  {
+   "@id": "urn:ujg:podsta:profile-t9",
+   "@type": "Transition",
+   "label": "Choose another audience",
+   "from": "urn:ujg:podsta:profile-post",
+   "to": "urn:ujg:podsta:profile-changed",
+   "tags": [
+    "primary"
+   ]
+  },
+  {
+   "@id": "urn:ujg:podsta:profile-t10",
+   "@type": "Transition",
+   "label": "The pod refuses, or uses ACP",
+   "from": "urn:ujg:podsta:profile-post",
+   "to": "urn:ujg:podsta:profile-audfail",
+   "tags": [
+    "error"
+   ]
+  },
+  {
+   "@id": "urn:ujg:podsta:profile-t11",
+   "@type": "Transition",
+   "label": "Go on",
+   "from": "urn:ujg:podsta:profile-changed",
+   "to": "urn:ujg:podsta:profile-post"
+  },
+  {
+   "@id": "urn:ujg:podsta:profile-t12",
+   "@type": "Transition",
+   "label": "Try again",
+   "from": "urn:ujg:podsta:profile-audfail",
+   "to": "urn:ujg:podsta:profile-post"
+  },
+  {
+   "@id": "urn:ujg:podsta:profile-t13",
+   "@type": "Transition",
+   "label": "“Edit” caption or text and “Save changes”",
+   "from": "urn:ujg:podsta:profile-post",
+   "to": "urn:ujg:podsta:profile-post"
+  },
+  {
+   "@id": "urn:ujg:podsta:profile-t14",
+   "@type": "Transition",
+   "label": "“Comments”",
+   "from": "urn:ujg:podsta:profile-post",
+   "to": "urn:ujg:podsta:profile-comments-flow"
+  },
+  {
+   "@id": "urn:ujg:podsta:profile-t15",
+   "@type": "Transition",
+   "label": "Close",
+   "from": "urn:ujg:podsta:profile-comments-flow",
+   "to": "urn:ujg:podsta:profile-post"
+  },
+  {
+   "@id": "urn:ujg:podsta:profile-t16",
+   "@type": "Transition",
+   "label": "“Delete”",
+   "from": "urn:ujg:podsta:profile-post",
+   "to": "urn:ujg:podsta:profile-confirm"
+  },
+  {
+   "@id": "urn:ujg:podsta:profile-t17",
+   "@type": "Transition",
+   "label": "“Confirm delete”",
+   "from": "urn:ujg:podsta:profile-confirm",
+   "to": "urn:ujg:podsta:profile-deleted"
+  },
+  {
+   "@id": "urn:ujg:podsta:profile-t18",
+   "@type": "Transition",
+   "label": "Close the post",
+   "from": "urn:ujg:podsta:profile-confirm",
+   "to": "urn:ujg:podsta:profile-page"
+  },
+  {
+   "@id": "urn:ujg:podsta:profile-t19",
+   "@type": "Transition",
+   "label": "Go on",
+   "from": "urn:ujg:podsta:profile-deleted",
+   "to": "urn:ujg:podsta:profile-page"
+  },
+  {
+   "@id": "urn:ujg:podsta:profile-t20",
+   "@type": "Transition",
+   "label": "Close",
+   "from": "urn:ujg:podsta:profile-post",
+   "to": "urn:ujg:podsta:profile-page"
+  },
+  {
+   "@id": "urn:ujg:podsta:profile-t21",
+   "@type": "Transition",
+   "label": "“Copy invite link” or “Make a profile card”",
+   "from": "urn:ujg:podsta:profile-page",
+   "to": "urn:ujg:podsta:profile-invite"
+  },
+  {
+   "@id": "urn:ujg:podsta:profile-t22",
+   "@type": "Transition",
+   "label": "Done",
+   "from": "urn:ujg:podsta:profile-invite",
+   "to": "urn:ujg:podsta:profile-page"
+  },
+  {
+   "@id": "urn:ujg:podsta:profile-t23",
+   "@type": "Transition",
+   "label": "Starter pack",
+   "from": "urn:ujg:podsta:profile-page",
+   "to": "urn:ujg:podsta:profile-pack"
+  },
+  {
+   "@id": "urn:ujg:podsta:profile-t24",
+   "@type": "Transition",
+   "label": "“Save pack”",
+   "from": "urn:ujg:podsta:profile-pack",
+   "to": "urn:ujg:podsta:profile-page"
+  },
+  {
+   "@id": "urn:ujg:podsta:profile-t25",
+   "@type": "Transition",
+   "label": "“Choose an export”",
+   "from": "urn:ujg:podsta:profile-page",
+   "to": "urn:ujg:podsta:profile-importchoose"
+  },
+  {
+   "@id": "urn:ujg:podsta:profile-t26",
+   "@type": "Transition",
+   "label": "Choose the file",
+   "from": "urn:ujg:podsta:profile-importchoose",
+   "to": "urn:ujg:podsta:profile-import"
+  },
+  {
+   "@id": "urn:ujg:podsta:profile-t27",
+   "@type": "Transition",
+   "label": "“Close”",
+   "from": "urn:ujg:podsta:profile-importchoose",
+   "to": "urn:ujg:podsta:profile-page"
+  },
+  {
+   "@id": "urn:ujg:podsta:profile-t28",
+   "@type": "Transition",
+   "label": "“Import”",
+   "from": "urn:ujg:podsta:profile-import",
+   "to": "urn:ujg:podsta:profile-imported"
+  },
+  {
+   "@id": "urn:ujg:podsta:profile-t29",
+   "@type": "Transition",
+   "label": "“Close”",
+   "from": "urn:ujg:podsta:profile-import",
+   "to": "urn:ujg:podsta:profile-page"
+  },
+  {
+   "@id": "urn:ujg:podsta:profile-t30",
+   "@type": "Transition",
+   "label": "“Close”",
+   "from": "urn:ujg:podsta:profile-imported",
+   "to": "urn:ujg:podsta:profile-page"
+  },
+  {
+   "@id": "urn:ujg:podsta:profile-t31",
+   "@type": "Transition",
+   "label": "Choose another page",
+   "from": "urn:ujg:podsta:profile-page",
+   "to": "urn:ujg:podsta:profile-leave-exit"
+  },
+  {
+   "@id": "urn:ujg:podsta:profile-t32",
+   "@type": "Transition",
+   "label": "No own posts yet",
+   "from": "urn:ujg:podsta:profile-page",
+   "to": "urn:ujg:podsta:profile-empty"
+  },
+  {
+   "@id": "urn:ujg:podsta:profile-t33",
+   "@type": "Transition",
+   "label": "“Make your first post”, or another page",
+   "from": "urn:ujg:podsta:profile-empty",
+   "to": "urn:ujg:podsta:profile-leave-exit"
+  },
+  {
+   "@id": "urn:ujg:podsta:profile-t34",
+   "@type": "Transition",
+   "label": "Post a photo",
+   "from": "urn:ujg:podsta:profile-page",
+   "to": "urn:ujg:podsta:profile-preview",
+   "tags": [
+    "error"
+   ]
+  },
+  {
+   "@id": "urn:ujg:podsta:profile-t35",
+   "@type": "Transition",
+   "label": "Go on",
+   "from": "urn:ujg:podsta:profile-preview",
+   "to": "urn:ujg:podsta:profile-page"
+  },
+  {
+   "@id": "urn:ujg:podsta:profile-t36",
+   "@type": "Transition",
+   "label": "“Hidden” and “Save discoverability”",
+   "from": "urn:ujg:podsta:profile-level",
+   "to": "urn:ujg:podsta:profile-hidden"
+  },
+  {
+   "@id": "urn:ujg:podsta:profile-t37",
+   "@type": "Transition",
+   "label": "Go on",
+   "from": "urn:ujg:podsta:profile-hidden",
+   "to": "urn:ujg:podsta:profile-page"
+  },
+  {
+   "@id": "urn:ujg:podsta:profile-journey",
+   "@type": "Journey",
+   "label": "Profile, own posts and who can see them",
+   "defaultEntryRef": "urn:ujg:podsta:profile-open-entry",
+   "entryRefs": [
+    "urn:ujg:podsta:profile-open-entry"
+   ],
+   "stateRefs": [
+    "urn:ujg:podsta:profile-page",
+    "urn:ujg:podsta:profile-empty",
+    "urn:ujg:podsta:profile-level",
+    "urn:ujg:podsta:profile-hidden",
+    "urn:ujg:podsta:profile-contacts",
+    "urn:ujg:podsta:profile-post",
+    "urn:ujg:podsta:profile-preview",
+    "urn:ujg:podsta:profile-changed",
+    "urn:ujg:podsta:profile-audfail",
+    "urn:ujg:podsta:profile-confirm",
+    "urn:ujg:podsta:profile-deleted",
+    "urn:ujg:podsta:profile-invite",
+    "urn:ujg:podsta:profile-pack",
+    "urn:ujg:podsta:profile-import",
+    "urn:ujg:podsta:profile-importchoose",
+    "urn:ujg:podsta:profile-imported",
+    "urn:ujg:podsta:profile-comments-flow"
+   ],
+   "transitionRefs": [
+    "urn:ujg:podsta:profile-t1",
+    "urn:ujg:podsta:profile-t2",
+    "urn:ujg:podsta:profile-t3",
+    "urn:ujg:podsta:profile-t4",
+    "urn:ujg:podsta:profile-t5",
+    "urn:ujg:podsta:profile-t6",
+    "urn:ujg:podsta:profile-t7",
+    "urn:ujg:podsta:profile-t8",
+    "urn:ujg:podsta:profile-t9",
+    "urn:ujg:podsta:profile-t10",
+    "urn:ujg:podsta:profile-t11",
+    "urn:ujg:podsta:profile-t12",
+    "urn:ujg:podsta:profile-t13",
+    "urn:ujg:podsta:profile-t14",
+    "urn:ujg:podsta:profile-t15",
+    "urn:ujg:podsta:profile-t16",
+    "urn:ujg:podsta:profile-t17",
+    "urn:ujg:podsta:profile-t18",
+    "urn:ujg:podsta:profile-t19",
+    "urn:ujg:podsta:profile-t20",
+    "urn:ujg:podsta:profile-t21",
+    "urn:ujg:podsta:profile-t22",
+    "urn:ujg:podsta:profile-t23",
+    "urn:ujg:podsta:profile-t24",
+    "urn:ujg:podsta:profile-t25",
+    "urn:ujg:podsta:profile-t26",
+    "urn:ujg:podsta:profile-t27",
+    "urn:ujg:podsta:profile-t28",
+    "urn:ujg:podsta:profile-t29",
+    "urn:ujg:podsta:profile-t30",
+    "urn:ujg:podsta:profile-t31",
+    "urn:ujg:podsta:profile-t32",
+    "urn:ujg:podsta:profile-t33",
+    "urn:ujg:podsta:profile-t34",
+    "urn:ujg:podsta:profile-t35",
+    "urn:ujg:podsta:profile-t36",
+    "urn:ujg:podsta:profile-t37"
+   ],
+   "exitRefs": [
+    "urn:ujg:podsta:profile-leave-exit"
+   ]
+  },
+  {
+   "@id": "urn:ujg:podsta:comments-open-entry",
+   "@type": "JourneyEntry",
+   "label": "Open the comments",
+   "stateRef": "urn:ujg:podsta:comments-list"
+  },
+  {
+   "@id": "urn:ujg:podsta:comments-list",
+   "@type": "State",
+   "label": "Comments drawer: “Each comment stays in the commenter's pod.” Before the author's app has published a list, others read “Comments on this post are not available to you.”"
+  },
+  {
+   "@id": "urn:ujg:podsta:comments-sent",
+   "@type": "State",
+   "label": "“Saved in your pod. The author was notified.” The comment isn't shown until the author's app has published it"
+  },
+  {
+   "@id": "urn:ujg:podsta:comments-notsent",
+   "@type": "State",
+   "label": "“It's saved on this device.”",
+   "tags": [
+    "error"
+   ]
+  },
+  {
+   "@id": "urn:ujg:podsta:comments-own",
+   "@type": "State",
+   "label": "An own comment in the list, with “Edit” and “Delete”"
+  },
+  {
+   "@id": "urn:ujg:podsta:comments-edit",
+   "@type": "State",
+   "label": "Editing an own comment: “Save edit”, “Cancel”"
+  },
+  {
+   "@id": "urn:ujg:podsta:comments-delete",
+   "@type": "State",
+   "label": "“Confirm delete”"
+  },
+  {
+   "@id": "urn:ujg:podsta:comments-behind",
+   "@type": "State",
+   "label": "On the profile, “Comments” in an opened post: the panel opens behind the post and can't be seen",
+   "tags": [
+    "error"
+   ]
+  },
+  {
+   "@id": "urn:ujg:podsta:comments-author",
+   "@type": "State",
+   "label": "The author's view: “Hide”, “Report”, “Block” under someone else's comment"
+  },
+  {
+   "@id": "urn:ujg:podsta:comments-moderate",
+   "@type": "State",
+   "label": "“Confirm block” (or “Confirm hide”); “Report” writes a private note in your pod, “Podsta has nowhere to send it”"
+  },
+  {
+   "@id": "urn:ujg:podsta:comments-close-exit",
+   "@type": "JourneyExit",
+   "label": "Comments closed"
+  },
+  {
+   "@id": "urn:ujg:podsta:comments-t1",
+   "@type": "Transition",
+   "label": "“Post comment”",
+   "from": "urn:ujg:podsta:comments-list",
+   "to": "urn:ujg:podsta:comments-sent",
+   "tags": [
+    "primary"
+   ]
+  },
+  {
+   "@id": "urn:ujg:podsta:comments-t2",
+   "@type": "Transition",
+   "label": "Go on",
+   "from": "urn:ujg:podsta:comments-sent",
+   "to": "urn:ujg:podsta:comments-list"
+  },
+  {
+   "@id": "urn:ujg:podsta:comments-t3",
+   "@type": "Transition",
+   "label": "The pod refuses or doesn't answer",
+   "from": "urn:ujg:podsta:comments-list",
+   "to": "urn:ujg:podsta:comments-notsent",
+   "tags": [
+    "error"
+   ]
+  },
+  {
+   "@id": "urn:ujg:podsta:comments-t4",
+   "@type": "Transition",
+   "label": "Go on",
+   "from": "urn:ujg:podsta:comments-notsent",
+   "to": "urn:ujg:podsta:comments-list"
+  },
+  {
+   "@id": "urn:ujg:podsta:comments-t5",
+   "@type": "Transition",
+   "label": "The author's app has published the comment",
+   "from": "urn:ujg:podsta:comments-list",
+   "to": "urn:ujg:podsta:comments-own"
+  },
+  {
+   "@id": "urn:ujg:podsta:comments-t6",
+   "@type": "Transition",
+   "label": "“Edit”",
+   "from": "urn:ujg:podsta:comments-own",
+   "to": "urn:ujg:podsta:comments-edit"
+  },
+  {
+   "@id": "urn:ujg:podsta:comments-t7",
+   "@type": "Transition",
+   "label": "“Save edit” or “Cancel”",
+   "from": "urn:ujg:podsta:comments-edit",
+   "to": "urn:ujg:podsta:comments-own"
+  },
+  {
+   "@id": "urn:ujg:podsta:comments-t8",
+   "@type": "Transition",
+   "label": "“Delete”",
+   "from": "urn:ujg:podsta:comments-own",
+   "to": "urn:ujg:podsta:comments-delete"
+  },
+  {
+   "@id": "urn:ujg:podsta:comments-t9",
+   "@type": "Transition",
+   "label": "“Confirm delete”",
+   "from": "urn:ujg:podsta:comments-delete",
+   "to": "urn:ujg:podsta:comments-list"
+  },
+  {
+   "@id": "urn:ujg:podsta:comments-t10",
+   "@type": "Transition",
+   "label": "“Cancel”",
+   "from": "urn:ujg:podsta:comments-delete",
+   "to": "urn:ujg:podsta:comments-own"
+  },
+  {
+   "@id": "urn:ujg:podsta:comments-t11",
+   "@type": "Transition",
+   "label": "Close",
+   "from": "urn:ujg:podsta:comments-own",
+   "to": "urn:ujg:podsta:comments-close-exit"
+  },
+  {
+   "@id": "urn:ujg:podsta:comments-t12",
+   "@type": "Transition",
+   "label": "Someone else's comment on an own post",
+   "from": "urn:ujg:podsta:comments-list",
+   "to": "urn:ujg:podsta:comments-author"
+  },
+  {
+   "@id": "urn:ujg:podsta:comments-t13",
+   "@type": "Transition",
+   "label": "Opened from an own post on the profile",
+   "from": "urn:ujg:podsta:comments-list",
+   "to": "urn:ujg:podsta:comments-behind",
+   "tags": [
+    "error"
+   ]
+  },
+  {
+   "@id": "urn:ujg:podsta:comments-t14",
+   "@type": "Transition",
+   "label": "Close the post",
+   "from": "urn:ujg:podsta:comments-behind",
+   "to": "urn:ujg:podsta:comments-author"
+  },
+  {
+   "@id": "urn:ujg:podsta:comments-t15",
+   "@type": "Transition",
+   "label": "“Hide” or “Block”",
+   "from": "urn:ujg:podsta:comments-author",
+   "to": "urn:ujg:podsta:comments-moderate"
+  },
+  {
+   "@id": "urn:ujg:podsta:comments-t16",
+   "@type": "Transition",
+   "label": "Confirm",
+   "from": "urn:ujg:podsta:comments-moderate",
+   "to": "urn:ujg:podsta:comments-author"
+  },
+  {
+   "@id": "urn:ujg:podsta:comments-t17",
+   "@type": "Transition",
+   "label": "Close",
+   "from": "urn:ujg:podsta:comments-author",
+   "to": "urn:ujg:podsta:comments-close-exit"
+  },
+  {
+   "@id": "urn:ujg:podsta:comments-t18",
+   "@type": "Transition",
+   "label": "Close",
+   "from": "urn:ujg:podsta:comments-list",
+   "to": "urn:ujg:podsta:comments-close-exit",
+   "tags": [
+    "primary"
+   ]
+  },
+  {
+   "@id": "urn:ujg:podsta:comments-journey",
+   "@type": "Journey",
+   "label": "Comments",
+   "defaultEntryRef": "urn:ujg:podsta:comments-open-entry",
+   "entryRefs": [
+    "urn:ujg:podsta:comments-open-entry"
+   ],
+   "stateRefs": [
+    "urn:ujg:podsta:comments-list",
+    "urn:ujg:podsta:comments-sent",
+    "urn:ujg:podsta:comments-notsent",
+    "urn:ujg:podsta:comments-own",
+    "urn:ujg:podsta:comments-edit",
+    "urn:ujg:podsta:comments-delete",
+    "urn:ujg:podsta:comments-behind",
+    "urn:ujg:podsta:comments-author",
+    "urn:ujg:podsta:comments-moderate"
+   ],
+   "transitionRefs": [
+    "urn:ujg:podsta:comments-t1",
+    "urn:ujg:podsta:comments-t2",
+    "urn:ujg:podsta:comments-t3",
+    "urn:ujg:podsta:comments-t4",
+    "urn:ujg:podsta:comments-t5",
+    "urn:ujg:podsta:comments-t6",
+    "urn:ujg:podsta:comments-t7",
+    "urn:ujg:podsta:comments-t8",
+    "urn:ujg:podsta:comments-t9",
+    "urn:ujg:podsta:comments-t10",
+    "urn:ujg:podsta:comments-t11",
+    "urn:ujg:podsta:comments-t12",
+    "urn:ujg:podsta:comments-t13",
+    "urn:ujg:podsta:comments-t14",
+    "urn:ujg:podsta:comments-t15",
+    "urn:ujg:podsta:comments-t16",
+    "urn:ujg:podsta:comments-t17",
+    "urn:ujg:podsta:comments-t18"
+   ],
+   "exitRefs": [
+    "urn:ujg:podsta:comments-close-exit"
+   ]
+  },
+  {
+   "@id": "urn:ujg:podsta:discover-open-entry",
+   "@type": "JourneyEntry",
+   "label": "Open Discover",
+   "stateRef": "urn:ujg:podsta:discover-page"
+  },
+  {
+   "@id": "urn:ujg:podsta:discover-page",
+   "@type": "State",
+   "label": "“Your address”, “Follow someone”, “People you may know” and “Directory”, both drawn from the public lists of people you follow"
+  },
+  {
+   "@id": "urn:ujg:podsta:discover-bad",
+   "@type": "State",
+   "label": "“Enter an address, or a short name like @ada or @ada@solidweb.org”",
+   "tags": [
+    "error"
+   ]
+  },
+  {
+   "@id": "urn:ujg:podsta:discover-person-flow",
+   "@type": "CompositeState",
+   "label": "Someone's profile",
+   "subjourneyRefs": [
+    "urn:ujg:podsta:person-journey"
+   ]
+  },
+  {
+   "@id": "urn:ujg:podsta:discover-leave-exit",
+   "@type": "JourneyExit",
+   "label": "On to another page"
+  },
+  {
+   "@id": "urn:ujg:podsta:discover-t1",
+   "@type": "Transition",
+   "label": "Enter an address or @name and “Follow”; following gives no access to your posts",
+   "from": "urn:ujg:podsta:discover-page",
+   "to": "urn:ujg:podsta:discover-page",
+   "tags": [
+    "primary"
+   ]
+  },
+  {
+   "@id": "urn:ujg:podsta:discover-t2",
+   "@type": "Transition",
+   "label": "Not an address",
+   "from": "urn:ujg:podsta:discover-page",
+   "to": "urn:ujg:podsta:discover-bad",
+   "tags": [
+    "error"
+   ]
+  },
+  {
+   "@id": "urn:ujg:podsta:discover-t3",
+   "@type": "Transition",
+   "label": "Correct it",
+   "from": "urn:ujg:podsta:discover-bad",
+   "to": "urn:ujg:podsta:discover-page"
+  },
+  {
+   "@id": "urn:ujg:podsta:discover-t4",
+   "@type": "Transition",
+   "label": "“View profile”",
+   "from": "urn:ujg:podsta:discover-page",
+   "to": "urn:ujg:podsta:discover-person-flow"
+  },
+  {
+   "@id": "urn:ujg:podsta:discover-t5",
+   "@type": "Transition",
+   "label": "Back",
+   "from": "urn:ujg:podsta:discover-person-flow",
+   "to": "urn:ujg:podsta:discover-page"
+  },
+  {
+   "@id": "urn:ujg:podsta:discover-t6",
+   "@type": "Transition",
+   "label": "Choose another page",
+   "from": "urn:ujg:podsta:discover-page",
+   "to": "urn:ujg:podsta:discover-leave-exit"
+  },
+  {
+   "@id": "urn:ujg:podsta:discover-journey",
+   "@type": "Journey",
+   "label": "Discover people",
+   "defaultEntryRef": "urn:ujg:podsta:discover-open-entry",
+   "entryRefs": [
+    "urn:ujg:podsta:discover-open-entry"
+   ],
+   "stateRefs": [
+    "urn:ujg:podsta:discover-page",
+    "urn:ujg:podsta:discover-bad",
+    "urn:ujg:podsta:discover-person-flow"
+   ],
+   "transitionRefs": [
+    "urn:ujg:podsta:discover-t1",
+    "urn:ujg:podsta:discover-t2",
+    "urn:ujg:podsta:discover-t3",
+    "urn:ujg:podsta:discover-t4",
+    "urn:ujg:podsta:discover-t5",
+    "urn:ujg:podsta:discover-t6"
+   ],
+   "exitRefs": [
+    "urn:ujg:podsta:discover-leave-exit"
+   ]
+  },
+  {
+   "@id": "urn:ujg:podsta:person-open-entry",
+   "@type": "JourneyEntry",
+   "label": "Open a person",
+   "stateRef": "urn:ujg:podsta:person-page"
+  },
+  {
+   "@id": "urn:ujg:podsta:person-page",
+   "@type": "State",
+   "label": "Name, bio, pinned and public posts; posts for contacts appear only on Home"
+  },
+  {
+   "@id": "urn:ujg:podsta:person-hidden",
+   "@type": "State",
+   "label": "“This link does not open their Podsta profile or posts. Hidden and Contacts profiles stay private. You can still follow them.”"
+  },
+  {
+   "@id": "urn:ujg:podsta:person-asked",
+   "@type": "State",
+   "label": "Contact request sent, or “Request saved on your pod.” if their inbox refused it; the request file is readable by everyone"
+  },
+  {
+   "@id": "urn:ujg:podsta:person-back-exit",
+   "@type": "JourneyExit",
+   "label": "Back"
+  },
+  {
+   "@id": "urn:ujg:podsta:person-t1",
+   "@type": "Transition",
+   "label": "The profile isn't public",
+   "from": "urn:ujg:podsta:person-page",
+   "to": "urn:ujg:podsta:person-hidden"
+  },
+  {
+   "@id": "urn:ujg:podsta:person-t2",
+   "@type": "Transition",
+   "label": "“Follow”",
+   "from": "urn:ujg:podsta:person-page",
+   "to": "urn:ujg:podsta:person-page",
+   "tags": [
+    "primary"
+   ]
+  },
+  {
+   "@id": "urn:ujg:podsta:person-t3",
+   "@type": "Transition",
+   "label": "“Ask to be a contact”",
+   "from": "urn:ujg:podsta:person-hidden",
+   "to": "urn:ujg:podsta:person-asked"
+  },
+  {
+   "@id": "urn:ujg:podsta:person-t4",
+   "@type": "Transition",
+   "label": "“Ask to be a contact”",
+   "from": "urn:ujg:podsta:person-page",
+   "to": "urn:ujg:podsta:person-asked"
+  },
+  {
+   "@id": "urn:ujg:podsta:person-t5",
+   "@type": "Transition",
+   "label": "Back",
+   "from": "urn:ujg:podsta:person-asked",
+   "to": "urn:ujg:podsta:person-back-exit"
+  },
+  {
+   "@id": "urn:ujg:podsta:person-t6",
+   "@type": "Transition",
+   "label": "Back, or follow anyway",
+   "from": "urn:ujg:podsta:person-hidden",
+   "to": "urn:ujg:podsta:person-back-exit"
+  },
+  {
+   "@id": "urn:ujg:podsta:person-t7",
+   "@type": "Transition",
+   "label": "Back",
+   "from": "urn:ujg:podsta:person-page",
+   "to": "urn:ujg:podsta:person-back-exit"
+  },
+  {
+   "@id": "urn:ujg:podsta:person-journey",
+   "@type": "Journey",
+   "label": "Someone's profile",
+   "defaultEntryRef": "urn:ujg:podsta:person-open-entry",
+   "entryRefs": [
+    "urn:ujg:podsta:person-open-entry"
+   ],
+   "stateRefs": [
+    "urn:ujg:podsta:person-page",
+    "urn:ujg:podsta:person-hidden",
+    "urn:ujg:podsta:person-asked"
+   ],
+   "transitionRefs": [
+    "urn:ujg:podsta:person-t1",
+    "urn:ujg:podsta:person-t2",
+    "urn:ujg:podsta:person-t3",
+    "urn:ujg:podsta:person-t4",
+    "urn:ujg:podsta:person-t5",
+    "urn:ujg:podsta:person-t6",
+    "urn:ujg:podsta:person-t7"
+   ],
+   "exitRefs": [
+    "urn:ujg:podsta:person-back-exit"
+   ]
+  },
+  {
+   "@id": "urn:ujg:podsta:invite-open-entry",
+   "@type": "JourneyEntry",
+   "label": "Open the link",
+   "stateRef": "urn:ujg:podsta:invite-check"
+  },
+  {
+   "@id": "urn:ujg:podsta:invite-check",
+   "@type": "State",
+   "label": "The app looks at who invites and whether you are signed in"
+  },
+  {
+   "@id": "urn:ujg:podsta:invite-missing",
+   "@type": "State",
+   "label": "“This invite is missing someone”",
+   "tags": [
+    "error"
+   ]
+  },
+  {
+   "@id": "urn:ujg:podsta:invite-private",
+   "@type": "State",
+   "label": "Signed out: the person's name and “Sign in to connect”; a private or unreachable profile looks the same"
+  },
+  {
+   "@id": "urn:ujg:podsta:invite-failed",
+   "@type": "State",
+   "label": "“We couldn't sign you in. That account didn't answer or said no. …”: signing in from an invite only works at solidcommunity.net",
+   "tags": [
+    "error"
+   ]
+  },
+  {
+   "@id": "urn:ujg:podsta:invite-connected",
+   "@type": "State",
+   "label": "The inviter's page with “Following”"
+  },
+  {
+   "@id": "urn:ujg:podsta:invite-reads",
+   "@type": "State",
+   "label": "Home of the person who opened the link: “You're following … You approved them as a contact. They follow you back when their app checks.”, “Undo”, and now the inviter's contacts posts"
+  },
+  {
+   "@id": "urn:ujg:podsta:invite-return",
+   "@type": "State",
+   "label": "Later, in the inviter's app: “… joined from your invite. You're connected.”"
+  },
+  {
+   "@id": "urn:ujg:podsta:invite-home-exit",
+   "@type": "JourneyExit",
+   "label": "Home"
+  },
+  {
+   "@id": "urn:ujg:podsta:invite-provider-exit",
+   "@type": "JourneyExit",
+   "label": "At solidcommunity.net to sign in"
+  },
+  {
+   "@id": "urn:ujg:podsta:invite-left-exit",
+   "@type": "JourneyExit",
+   "label": "Page closed"
+  },
+  {
+   "@id": "urn:ujg:podsta:invite-t1",
+   "@type": "Transition",
+   "label": "The link names nobody",
+   "from": "urn:ujg:podsta:invite-check",
+   "to": "urn:ujg:podsta:invite-missing",
+   "tags": [
+    "error"
+   ]
+  },
+  {
+   "@id": "urn:ujg:podsta:invite-t2",
+   "@type": "Transition",
+   "label": "Close",
+   "from": "urn:ujg:podsta:invite-missing",
+   "to": "urn:ujg:podsta:invite-left-exit"
+  },
+  {
+   "@id": "urn:ujg:podsta:invite-t3",
+   "@type": "Transition",
+   "label": "Not signed in",
+   "from": "urn:ujg:podsta:invite-check",
+   "to": "urn:ujg:podsta:invite-private"
+  },
+  {
+   "@id": "urn:ujg:podsta:invite-t4",
+   "@type": "Transition",
+   "label": "“Sign in to connect”",
+   "from": "urn:ujg:podsta:invite-private",
+   "to": "urn:ujg:podsta:invite-provider-exit",
+   "tags": [
+    "primary"
+   ]
+  },
+  {
+   "@id": "urn:ujg:podsta:invite-t5",
+   "@type": "Transition",
+   "label": "Solid Community can't be reached",
+   "from": "urn:ujg:podsta:invite-private",
+   "to": "urn:ujg:podsta:invite-failed",
+   "tags": [
+    "error"
+   ]
+  },
+  {
+   "@id": "urn:ujg:podsta:invite-t6",
+   "@type": "Transition",
+   "label": "Try again",
+   "from": "urn:ujg:podsta:invite-failed",
+   "to": "urn:ujg:podsta:invite-private"
+  },
+  {
+   "@id": "urn:ujg:podsta:invite-t7",
+   "@type": "Transition",
+   "label": "Signed in",
+   "from": "urn:ujg:podsta:invite-check",
+   "to": "urn:ujg:podsta:invite-connected",
+   "tags": [
+    "primary"
+   ]
+  },
+  {
+   "@id": "urn:ujg:podsta:invite-t8",
+   "@type": "Transition",
+   "label": "“Home”",
+   "from": "urn:ujg:podsta:invite-connected",
+   "to": "urn:ujg:podsta:invite-reads"
+  },
+  {
+   "@id": "urn:ujg:podsta:invite-t9",
+   "@type": "Transition",
+   "label": "Go on, or “Undo”: unfollow and take back the approval",
+   "from": "urn:ujg:podsta:invite-reads",
+   "to": "urn:ujg:podsta:invite-home-exit"
+  },
+  {
+   "@id": "urn:ujg:podsta:invite-t10",
+   "@type": "Transition",
+   "label": "A note reaches the inviter's inbox",
+   "from": "urn:ujg:podsta:invite-connected",
+   "to": "urn:ujg:podsta:invite-return"
+  },
+  {
+   "@id": "urn:ujg:podsta:invite-t11",
+   "@type": "Transition",
+   "label": "Go on",
+   "from": "urn:ujg:podsta:invite-return",
+   "to": "urn:ujg:podsta:invite-home-exit"
+  },
+  {
+   "@id": "urn:ujg:podsta:invite-journey",
+   "@type": "Journey",
+   "label": "Invite link",
+   "defaultEntryRef": "urn:ujg:podsta:invite-open-entry",
+   "entryRefs": [
+    "urn:ujg:podsta:invite-open-entry"
+   ],
+   "stateRefs": [
+    "urn:ujg:podsta:invite-check",
+    "urn:ujg:podsta:invite-missing",
+    "urn:ujg:podsta:invite-private",
+    "urn:ujg:podsta:invite-failed",
+    "urn:ujg:podsta:invite-connected",
+    "urn:ujg:podsta:invite-reads",
+    "urn:ujg:podsta:invite-return"
+   ],
+   "transitionRefs": [
+    "urn:ujg:podsta:invite-t1",
+    "urn:ujg:podsta:invite-t2",
+    "urn:ujg:podsta:invite-t3",
+    "urn:ujg:podsta:invite-t4",
+    "urn:ujg:podsta:invite-t5",
+    "urn:ujg:podsta:invite-t6",
+    "urn:ujg:podsta:invite-t7",
+    "urn:ujg:podsta:invite-t8",
+    "urn:ujg:podsta:invite-t9",
+    "urn:ujg:podsta:invite-t10",
+    "urn:ujg:podsta:invite-t11"
+   ],
+   "exitRefs": [
+    "urn:ujg:podsta:invite-home-exit",
+    "urn:ujg:podsta:invite-provider-exit",
+    "urn:ujg:podsta:invite-left-exit"
+   ]
+  },
+  {
+   "@id": "urn:ujg:podsta:link-open-entry",
+   "@type": "JourneyEntry",
+   "label": "Open the link",
+   "stateRef": "urn:ujg:podsta:link-loading"
+  },
+  {
+   "@id": "urn:ujg:podsta:link-loading",
+   "@type": "State",
+   "label": "“Post” with a grey card; up to five attempts, about 30 seconds"
+  },
+  {
+   "@id": "urn:ujg:podsta:link-missing",
+   "@type": "State",
+   "label": "“This link is missing its post”",
+   "tags": [
+    "error"
+   ]
+  },
+  {
+   "@id": "urn:ujg:podsta:link-shown",
+   "@type": "State",
+   "label": "The post with “Open original” and “Comments”; public posts open without signing in"
+  },
+  {
+   "@id": "urn:ujg:podsta:link-denied",
+   "@type": "State",
+   "label": "“This post isn't shared with you”: “It may be private, or their pod didn't answer.”",
+   "tags": [
+    "error"
+   ]
+  },
+  {
+   "@id": "urn:ujg:podsta:link-nophoto",
+   "@type": "State",
+   "label": "Contacts post opened by an approved contact: the text shows, but the photo is requested without the sign-in and stays a grey box",
+   "tags": [
+    "error"
+   ]
+  },
+  {
+   "@id": "urn:ujg:podsta:link-comments-flow",
+   "@type": "CompositeState",
+   "label": "Comments",
+   "subjourneyRefs": [
+    "urn:ujg:podsta:comments-journey"
+   ]
+  },
+  {
+   "@id": "urn:ujg:podsta:link-home-exit",
+   "@type": "JourneyExit",
+   "label": "Home"
+  },
+  {
+   "@id": "urn:ujg:podsta:link-original-exit",
+   "@type": "JourneyExit",
+   "label": "The file in the author's pod, in a new tab"
+  },
+  {
+   "@id": "urn:ujg:podsta:link-t1",
+   "@type": "Transition",
+   "label": "No address in the link",
+   "from": "urn:ujg:podsta:link-loading",
+   "to": "urn:ujg:podsta:link-missing",
+   "tags": [
+    "error"
+   ]
+  },
+  {
+   "@id": "urn:ujg:podsta:link-t2",
+   "@type": "Transition",
+   "label": "“Back home”",
+   "from": "urn:ujg:podsta:link-missing",
+   "to": "urn:ujg:podsta:link-home-exit"
+  },
+  {
+   "@id": "urn:ujg:podsta:link-t3",
+   "@type": "Transition",
+   "label": "May read it",
+   "from": "urn:ujg:podsta:link-loading",
+   "to": "urn:ujg:podsta:link-shown",
+   "tags": [
+    "primary"
+   ]
+  },
+  {
+   "@id": "urn:ujg:podsta:link-t4",
+   "@type": "Transition",
+   "label": "May not read it, or no answer",
+   "from": "urn:ujg:podsta:link-loading",
+   "to": "urn:ujg:podsta:link-denied",
+   "tags": [
+    "error"
+   ]
+  },
+  {
+   "@id": "urn:ujg:podsta:link-t5",
+   "@type": "Transition",
+   "label": "Photo post for contacts",
+   "from": "urn:ujg:podsta:link-loading",
+   "to": "urn:ujg:podsta:link-nophoto",
+   "tags": [
+    "error"
+   ]
+  },
+  {
+   "@id": "urn:ujg:podsta:link-t6",
+   "@type": "Transition",
+   "label": "Home; the photo doesn't show there either",
+   "from": "urn:ujg:podsta:link-nophoto",
+   "to": "urn:ujg:podsta:link-home-exit"
+  },
+  {
+   "@id": "urn:ujg:podsta:link-t7",
+   "@type": "Transition",
+   "label": "“Open original”",
+   "from": "urn:ujg:podsta:link-denied",
+   "to": "urn:ujg:podsta:link-original-exit"
+  },
+  {
+   "@id": "urn:ujg:podsta:link-t8",
+   "@type": "Transition",
+   "label": "Logo",
+   "from": "urn:ujg:podsta:link-denied",
+   "to": "urn:ujg:podsta:link-home-exit"
+  },
+  {
+   "@id": "urn:ujg:podsta:link-t9",
+   "@type": "Transition",
+   "label": "“Comments”",
+   "from": "urn:ujg:podsta:link-shown",
+   "to": "urn:ujg:podsta:link-comments-flow"
+  },
+  {
+   "@id": "urn:ujg:podsta:link-t10",
+   "@type": "Transition",
+   "label": "Close",
+   "from": "urn:ujg:podsta:link-comments-flow",
+   "to": "urn:ujg:podsta:link-shown"
+  },
+  {
+   "@id": "urn:ujg:podsta:link-t11",
+   "@type": "Transition",
+   "label": "“Open original”",
+   "from": "urn:ujg:podsta:link-shown",
+   "to": "urn:ujg:podsta:link-original-exit"
+  },
+  {
+   "@id": "urn:ujg:podsta:link-t12",
+   "@type": "Transition",
+   "label": "Logo or Home",
+   "from": "urn:ujg:podsta:link-shown",
+   "to": "urn:ujg:podsta:link-home-exit"
+  },
+  {
+   "@id": "urn:ujg:podsta:link-journey",
+   "@type": "Journey",
+   "label": "A link to one post",
+   "defaultEntryRef": "urn:ujg:podsta:link-open-entry",
+   "entryRefs": [
+    "urn:ujg:podsta:link-open-entry"
+   ],
+   "stateRefs": [
+    "urn:ujg:podsta:link-loading",
+    "urn:ujg:podsta:link-missing",
+    "urn:ujg:podsta:link-shown",
+    "urn:ujg:podsta:link-denied",
+    "urn:ujg:podsta:link-nophoto",
+    "urn:ujg:podsta:link-comments-flow"
+   ],
+   "transitionRefs": [
+    "urn:ujg:podsta:link-t1",
+    "urn:ujg:podsta:link-t2",
+    "urn:ujg:podsta:link-t3",
+    "urn:ujg:podsta:link-t4",
+    "urn:ujg:podsta:link-t5",
+    "urn:ujg:podsta:link-t6",
+    "urn:ujg:podsta:link-t7",
+    "urn:ujg:podsta:link-t8",
+    "urn:ujg:podsta:link-t9",
+    "urn:ujg:podsta:link-t10",
+    "urn:ujg:podsta:link-t11",
+    "urn:ujg:podsta:link-t12"
+   ],
+   "exitRefs": [
+    "urn:ujg:podsta:link-home-exit",
+    "urn:ujg:podsta:link-original-exit"
+   ]
+  },
+  {
+   "@id": "urn:ujg:podsta:pack-open-entry",
+   "@type": "JourneyEntry",
+   "label": "Open the link",
+   "stateRef": "urn:ujg:podsta:pack-loading"
+  },
+  {
+   "@id": "urn:ujg:podsta:pack-loading",
+   "@type": "State",
+   "label": "“Opening this pack…”"
+  },
+  {
+   "@id": "urn:ujg:podsta:pack-missing",
+   "@type": "State",
+   "label": "“This link does not point at a starter pack.”",
+   "tags": [
+    "error"
+   ]
+  },
+  {
+   "@id": "urn:ujg:podsta:pack-failed",
+   "@type": "State",
+   "label": "“That pack didn't load. The address may be wrong, or the pod said no.”",
+   "tags": [
+    "error"
+   ]
+  },
+  {
+   "@id": "urn:ujg:podsta:pack-list",
+   "@type": "State",
+   "label": "The people in the pack with “Follow all”"
+  },
+  {
+   "@id": "urn:ujg:podsta:pack-signedout",
+   "@type": "State",
+   "label": "Signed out: the people in the pack and “Sign in to follow all”"
+  },
+  {
+   "@id": "urn:ujg:podsta:pack-result",
+   "@type": "State",
+   "label": "Notice how many people are followed now"
+  },
+  {
+   "@id": "urn:ujg:podsta:pack-home-exit",
+   "@type": "JourneyExit",
+   "label": "Home"
+  },
+  {
+   "@id": "urn:ujg:podsta:pack-provider-exit",
+   "@type": "JourneyExit",
+   "label": "At solidcommunity.net to sign in"
+  },
+  {
+   "@id": "urn:ujg:podsta:pack-t1",
+   "@type": "Transition",
+   "label": "Pack read",
+   "from": "urn:ujg:podsta:pack-loading",
+   "to": "urn:ujg:podsta:pack-list",
+   "tags": [
+    "primary"
+   ]
+  },
+  {
+   "@id": "urn:ujg:podsta:pack-t2",
+   "@type": "Transition",
+   "label": "No address in the link",
+   "from": "urn:ujg:podsta:pack-loading",
+   "to": "urn:ujg:podsta:pack-missing",
+   "tags": [
+    "error"
+   ]
+  },
+  {
+   "@id": "urn:ujg:podsta:pack-t3",
+   "@type": "Transition",
+   "label": "The pod doesn't answer",
+   "from": "urn:ujg:podsta:pack-loading",
+   "to": "urn:ujg:podsta:pack-failed",
+   "tags": [
+    "error"
+   ]
+  },
+  {
+   "@id": "urn:ujg:podsta:pack-t4",
+   "@type": "Transition",
+   "label": "Logo",
+   "from": "urn:ujg:podsta:pack-missing",
+   "to": "urn:ujg:podsta:pack-home-exit"
+  },
+  {
+   "@id": "urn:ujg:podsta:pack-t5",
+   "@type": "Transition",
+   "label": "Logo",
+   "from": "urn:ujg:podsta:pack-failed",
+   "to": "urn:ujg:podsta:pack-home-exit"
+  },
+  {
+   "@id": "urn:ujg:podsta:pack-t6",
+   "@type": "Transition",
+   "label": "“Follow all” or “Follow”",
+   "from": "urn:ujg:podsta:pack-list",
+   "to": "urn:ujg:podsta:pack-result",
+   "tags": [
+    "primary"
+   ]
+  },
+  {
+   "@id": "urn:ujg:podsta:pack-t7",
+   "@type": "Transition",
+   "label": "Not signed in",
+   "from": "urn:ujg:podsta:pack-loading",
+   "to": "urn:ujg:podsta:pack-signedout"
+  },
+  {
+   "@id": "urn:ujg:podsta:pack-t8",
+   "@type": "Transition",
+   "label": "“Sign in to follow all”",
+   "from": "urn:ujg:podsta:pack-signedout",
+   "to": "urn:ujg:podsta:pack-provider-exit"
+  },
+  {
+   "@id": "urn:ujg:podsta:pack-t9",
+   "@type": "Transition",
+   "label": "Logo",
+   "from": "urn:ujg:podsta:pack-signedout",
+   "to": "urn:ujg:podsta:pack-home-exit"
+  },
+  {
+   "@id": "urn:ujg:podsta:pack-t10",
+   "@type": "Transition",
+   "label": "Go to Home",
+   "from": "urn:ujg:podsta:pack-result",
+   "to": "urn:ujg:podsta:pack-home-exit"
+  },
+  {
+   "@id": "urn:ujg:podsta:pack-journey",
+   "@type": "Journey",
+   "label": "Starter pack",
+   "defaultEntryRef": "urn:ujg:podsta:pack-open-entry",
+   "entryRefs": [
+    "urn:ujg:podsta:pack-open-entry"
+   ],
+   "stateRefs": [
+    "urn:ujg:podsta:pack-loading",
+    "urn:ujg:podsta:pack-missing",
+    "urn:ujg:podsta:pack-failed",
+    "urn:ujg:podsta:pack-list",
+    "urn:ujg:podsta:pack-signedout",
+    "urn:ujg:podsta:pack-result"
+   ],
+   "transitionRefs": [
+    "urn:ujg:podsta:pack-t1",
+    "urn:ujg:podsta:pack-t2",
+    "urn:ujg:podsta:pack-t3",
+    "urn:ujg:podsta:pack-t4",
+    "urn:ujg:podsta:pack-t5",
+    "urn:ujg:podsta:pack-t6",
+    "urn:ujg:podsta:pack-t7",
+    "urn:ujg:podsta:pack-t8",
+    "urn:ujg:podsta:pack-t9",
+    "urn:ujg:podsta:pack-t10"
+   ],
+   "exitRefs": [
+    "urn:ujg:podsta:pack-home-exit",
+    "urn:ujg:podsta:pack-provider-exit"
+   ]
+  },
+  {
+   "@id": "urn:ujg:podsta:notices-open-entry",
+   "@type": "JourneyEntry",
+   "label": "Click the bell",
+   "stateRef": "urn:ujg:podsta:notices-list"
+  },
+  {
+   "@id": "urn:ujg:podsta:notices-list",
+   "@type": "State",
+   "label": "New posts, comments, likes, contact requests, approvals and accepted invites; checked about once a minute while the tab is open"
+  },
+  {
+   "@id": "urn:ujg:podsta:notices-empty",
+   "@type": "State",
+   "label": "No notifications yet"
+  },
+  {
+   "@id": "urn:ujg:podsta:notices-approved",
+   "@type": "State",
+   "label": "“Approved. They have been notified.”: the person can read contacts posts from now on"
+  },
+  {
+   "@id": "urn:ujg:podsta:notices-activity",
+   "@type": "State",
+   "label": "Comments, likes and the approved request; “Mark as read”, “Check now”"
+  },
+  {
+   "@id": "urn:ujg:podsta:notices-leave-exit",
+   "@type": "JourneyExit",
+   "label": "On to another page"
+  },
+  {
+   "@id": "urn:ujg:podsta:notices-t1",
+   "@type": "Transition",
+   "label": "“Approve” a contact request",
+   "from": "urn:ujg:podsta:notices-list",
+   "to": "urn:ujg:podsta:notices-approved",
+   "tags": [
+    "primary"
+   ]
+  },
+  {
+   "@id": "urn:ujg:podsta:notices-t2",
+   "@type": "Transition",
+   "label": "Go on",
+   "from": "urn:ujg:podsta:notices-approved",
+   "to": "urn:ujg:podsta:notices-list"
+  },
+  {
+   "@id": "urn:ujg:podsta:notices-t3",
+   "@type": "Transition",
+   "label": "“Mark as read” (only in this browser)",
+   "from": "urn:ujg:podsta:notices-list",
+   "to": "urn:ujg:podsta:notices-list"
+  },
+  {
+   "@id": "urn:ujg:podsta:notices-t4",
+   "@type": "Transition",
+   "label": "Open an entry or another page",
+   "from": "urn:ujg:podsta:notices-list",
+   "to": "urn:ujg:podsta:notices-leave-exit"
+  },
+  {
+   "@id": "urn:ujg:podsta:notices-t5",
+   "@type": "Transition",
+   "label": "Nothing has happened",
+   "from": "urn:ujg:podsta:notices-list",
+   "to": "urn:ujg:podsta:notices-empty"
+  },
+  {
+   "@id": "urn:ujg:podsta:notices-t6",
+   "@type": "Transition",
+   "label": "Another page",
+   "from": "urn:ujg:podsta:notices-empty",
+   "to": "urn:ujg:podsta:notices-leave-exit"
+  },
+  {
+   "@id": "urn:ujg:podsta:notices-t7",
+   "@type": "Transition",
+   "label": "Someone liked or commented",
+   "from": "urn:ujg:podsta:notices-list",
+   "to": "urn:ujg:podsta:notices-activity"
+  },
+  {
+   "@id": "urn:ujg:podsta:notices-t8",
+   "@type": "Transition",
+   "label": "Open an entry or another page",
+   "from": "urn:ujg:podsta:notices-activity",
+   "to": "urn:ujg:podsta:notices-leave-exit"
+  },
+  {
+   "@id": "urn:ujg:podsta:notices-journey",
+   "@type": "Journey",
+   "label": "Notifications",
+   "defaultEntryRef": "urn:ujg:podsta:notices-open-entry",
+   "entryRefs": [
+    "urn:ujg:podsta:notices-open-entry"
+   ],
+   "stateRefs": [
+    "urn:ujg:podsta:notices-list",
+    "urn:ujg:podsta:notices-empty",
+    "urn:ujg:podsta:notices-approved",
+    "urn:ujg:podsta:notices-activity"
+   ],
+   "transitionRefs": [
+    "urn:ujg:podsta:notices-t1",
+    "urn:ujg:podsta:notices-t2",
+    "urn:ujg:podsta:notices-t3",
+    "urn:ujg:podsta:notices-t4",
+    "urn:ujg:podsta:notices-t5",
+    "urn:ujg:podsta:notices-t6",
+    "urn:ujg:podsta:notices-t7",
+    "urn:ujg:podsta:notices-t8"
+   ],
+   "exitRefs": [
+    "urn:ujg:podsta:notices-leave-exit"
+   ]
+  },
+  {
+   "@id": "urn:ujg:podsta:saved-open-entry",
+   "@type": "JourneyEntry",
+   "label": "“Saved posts”",
+   "stateRef": "urn:ujg:podsta:saved-list"
+  },
+  {
+   "@id": "urn:ujg:podsta:saved-list",
+   "@type": "State",
+   "label": "Saved posts: a private list of addresses in your pod, without copies; the photo of a contacts post stays a grey box"
+  },
+  {
+   "@id": "urn:ujg:podsta:saved-empty",
+   "@type": "State",
+   "label": "Nothing saved yet"
+  },
+  {
+   "@id": "urn:ujg:podsta:saved-gone",
+   "@type": "State",
+   "label": "A saved post that is private now or deleted: only a note is left",
+   "tags": [
+    "error"
+   ]
+  },
+  {
+   "@id": "urn:ujg:podsta:saved-tag",
+   "@type": "State",
+   "label": "Posts with a #tag among your own and those of people you follow"
+  },
+  {
+   "@id": "urn:ujg:podsta:saved-home-exit",
+   "@type": "JourneyExit",
+   "label": "Home"
+  },
+  {
+   "@id": "urn:ujg:podsta:saved-t1",
+   "@type": "Transition",
+   "label": "The post can't be read any more",
+   "from": "urn:ujg:podsta:saved-list",
+   "to": "urn:ujg:podsta:saved-gone",
+   "tags": [
+    "error"
+   ]
+  },
+  {
+   "@id": "urn:ujg:podsta:saved-t2",
+   "@type": "Transition",
+   "label": "“Saved” removes it",
+   "from": "urn:ujg:podsta:saved-gone",
+   "to": "urn:ujg:podsta:saved-list"
+  },
+  {
+   "@id": "urn:ujg:podsta:saved-t3",
+   "@type": "Transition",
+   "label": "Click a #tag",
+   "from": "urn:ujg:podsta:saved-list",
+   "to": "urn:ujg:podsta:saved-tag"
+  },
+  {
+   "@id": "urn:ujg:podsta:saved-t4",
+   "@type": "Transition",
+   "label": "Home",
+   "from": "urn:ujg:podsta:saved-tag",
+   "to": "urn:ujg:podsta:saved-home-exit"
+  },
+  {
+   "@id": "urn:ujg:podsta:saved-t5",
+   "@type": "Transition",
+   "label": "Home",
+   "from": "urn:ujg:podsta:saved-list",
+   "to": "urn:ujg:podsta:saved-home-exit"
+  },
+  {
+   "@id": "urn:ujg:podsta:saved-t6",
+   "@type": "Transition",
+   "label": "Nothing saved",
+   "from": "urn:ujg:podsta:saved-list",
+   "to": "urn:ujg:podsta:saved-empty"
+  },
+  {
+   "@id": "urn:ujg:podsta:saved-t7",
+   "@type": "Transition",
+   "label": "“Back home”",
+   "from": "urn:ujg:podsta:saved-empty",
+   "to": "urn:ujg:podsta:saved-home-exit"
+  },
+  {
+   "@id": "urn:ujg:podsta:saved-journey",
+   "@type": "Journey",
+   "label": "Saved posts and tags",
+   "defaultEntryRef": "urn:ujg:podsta:saved-open-entry",
+   "entryRefs": [
+    "urn:ujg:podsta:saved-open-entry"
+   ],
+   "stateRefs": [
+    "urn:ujg:podsta:saved-list",
+    "urn:ujg:podsta:saved-empty",
+    "urn:ujg:podsta:saved-gone",
+    "urn:ujg:podsta:saved-tag"
+   ],
+   "transitionRefs": [
+    "urn:ujg:podsta:saved-t1",
+    "urn:ujg:podsta:saved-t2",
+    "urn:ujg:podsta:saved-t3",
+    "urn:ujg:podsta:saved-t4",
+    "urn:ujg:podsta:saved-t5",
+    "urn:ujg:podsta:saved-t6",
+    "urn:ujg:podsta:saved-t7"
+   ],
+   "exitRefs": [
+    "urn:ujg:podsta:saved-home-exit"
+   ]
+  },
+  {
+   "@id": "urn:ujg:podsta:app-opening-surface",
+   "@type": "Surface",
+   "graphNodeRef": "urn:ujg:podsta:app-opening"
+  },
+  {
+   "@id": "urn:ujg:podsta:app-landing-surface",
+   "@type": "Surface",
+   "graphNodeRef": "urn:ujg:podsta:app-landing"
+  },
+  {
+   "@id": "urn:ujg:podsta:app-keypicker-surface",
+   "@type": "Surface",
+   "graphNodeRef": "urn:ujg:podsta:app-keypicker"
+  },
+  {
+   "@id": "urn:ujg:podsta:app-nopod-surface",
+   "@type": "Surface",
+   "graphNodeRef": "urn:ujg:podsta:app-nopod"
+  },
+  {
+   "@id": "urn:ujg:podsta:app-stale-surface",
+   "@type": "Surface",
+   "graphNodeRef": "urn:ujg:podsta:app-stale"
+  },
+  {
+   "@id": "urn:ujg:podsta:app-expired-surface",
+   "@type": "Surface",
+   "graphNodeRef": "urn:ujg:podsta:app-expired"
+  },
+  {
+   "@id": "urn:ujg:podsta:app-menu-surface",
+   "@type": "Surface",
+   "graphNodeRef": "urn:ujg:podsta:app-menu"
+  },
+  {
+   "@id": "urn:ujg:podsta:app-signedout-surface",
+   "@type": "Surface",
+   "graphNodeRef": "urn:ujg:podsta:app-signedout"
+  },
+  {
+   "@id": "urn:ujg:podsta:signin-card-surface",
+   "@type": "Surface",
+   "graphNodeRef": "urn:ujg:podsta:signin-card"
+  },
+  {
+   "@id": "urn:ujg:podsta:signin-advanced-surface",
+   "@type": "Surface",
+   "graphNodeRef": "urn:ujg:podsta:signin-advanced"
+  },
+  {
+   "@id": "urn:ujg:podsta:signin-invalid-surface",
+   "@type": "Surface",
+   "graphNodeRef": "urn:ujg:podsta:signin-invalid"
+  },
+  {
+   "@id": "urn:ujg:podsta:signin-failed-surface",
+   "@type": "Surface",
+   "graphNodeRef": "urn:ujg:podsta:signin-failed"
+  },
+  {
+   "@id": "urn:ujg:podsta:signin-provider-surface",
+   "@type": "Surface",
+   "graphNodeRef": "urn:ujg:podsta:signin-provider"
+  },
+  {
+   "@id": "urn:ujg:podsta:signin-refused-surface",
+   "@type": "Surface",
+   "graphNodeRef": "urn:ujg:podsta:signin-refused"
+  },
+  {
+   "@id": "urn:ujg:podsta:signup-guide-surface",
+   "@type": "Surface",
+   "graphNodeRef": "urn:ujg:podsta:signup-guide"
+  },
+  {
+   "@id": "urn:ujg:podsta:signup-failed-surface",
+   "@type": "Surface",
+   "graphNodeRef": "urn:ujg:podsta:signup-failed"
+  },
+  {
+   "@id": "urn:ujg:podsta:signup-host-surface",
+   "@type": "Surface",
+   "graphNodeRef": "urn:ujg:podsta:signup-host"
+  },
+  {
+   "@id": "urn:ujg:podsta:setup-steps-surface",
+   "@type": "Surface",
+   "graphNodeRef": "urn:ujg:podsta:setup-steps"
+  },
+  {
+   "@id": "urn:ujg:podsta:setup-address-surface",
+   "@type": "Surface",
+   "graphNodeRef": "urn:ujg:podsta:setup-address"
+  },
+  {
+   "@id": "urn:ujg:podsta:setup-welcome-surface",
+   "@type": "Surface",
+   "graphNodeRef": "urn:ujg:podsta:setup-welcome"
+  },
+  {
+   "@id": "urn:ujg:podsta:setup-visibility-surface",
+   "@type": "Surface",
+   "graphNodeRef": "urn:ujg:podsta:setup-visibility"
+  },
+  {
+   "@id": "urn:ujg:podsta:setup-first-surface",
+   "@type": "Surface",
+   "graphNodeRef": "urn:ujg:podsta:setup-first"
+  },
+  {
+   "@id": "urn:ujg:podsta:setup-notsaved-surface",
+   "@type": "Surface",
+   "graphNodeRef": "urn:ujg:podsta:setup-notsaved"
+  },
+  {
+   "@id": "urn:ujg:podsta:home-loading-surface",
+   "@type": "Surface",
+   "graphNodeRef": "urn:ujg:podsta:home-loading"
+  },
+  {
+   "@id": "urn:ujg:podsta:home-empty-surface",
+   "@type": "Surface",
+   "graphNodeRef": "urn:ujg:podsta:home-empty"
+  },
+  {
+   "@id": "urn:ujg:podsta:home-feed-surface",
+   "@type": "Surface",
+   "graphNodeRef": "urn:ujg:podsta:home-feed"
+  },
+  {
+   "@id": "urn:ujg:podsta:home-contacts-surface",
+   "@type": "Surface",
+   "graphNodeRef": "urn:ujg:podsta:home-contacts"
+  },
+  {
+   "@id": "urn:ujg:podsta:home-liked-surface",
+   "@type": "Surface",
+   "graphNodeRef": "urn:ujg:podsta:home-liked"
+  },
+  {
+   "@id": "urn:ujg:podsta:home-failed-surface",
+   "@type": "Surface",
+   "graphNodeRef": "urn:ujg:podsta:home-failed"
+  },
+  {
+   "@id": "urn:ujg:podsta:home-waiting-surface",
+   "@type": "Surface",
+   "graphNodeRef": "urn:ujg:podsta:home-waiting"
+  },
+  {
+   "@id": "urn:ujg:podsta:compose-photo-surface",
+   "@type": "Surface",
+   "graphNodeRef": "urn:ujg:podsta:compose-photo"
+  },
+  {
+   "@id": "urn:ujg:podsta:compose-badfile-surface",
+   "@type": "Surface",
+   "graphNodeRef": "urn:ujg:podsta:compose-badfile"
+  },
+  {
+   "@id": "urn:ujg:podsta:compose-edit-surface",
+   "@type": "Surface",
+   "graphNodeRef": "urn:ujg:podsta:compose-edit"
+  },
+  {
+   "@id": "urn:ujg:podsta:compose-text-surface",
+   "@type": "Surface",
+   "graphNodeRef": "urn:ujg:podsta:compose-text"
+  },
+  {
+   "@id": "urn:ujg:podsta:compose-audience-surface",
+   "@type": "Surface",
+   "graphNodeRef": "urn:ujg:podsta:compose-audience"
+  },
+  {
+   "@id": "urn:ujg:podsta:compose-hidden-surface",
+   "@type": "Surface",
+   "graphNodeRef": "urn:ujg:podsta:compose-hidden"
+  },
+  {
+   "@id": "urn:ujg:podsta:compose-sending-surface",
+   "@type": "Surface",
+   "graphNodeRef": "urn:ujg:podsta:compose-sending"
+  },
+  {
+   "@id": "urn:ujg:podsta:compose-only-surface",
+   "@type": "Surface",
+   "graphNodeRef": "urn:ujg:podsta:compose-only"
+  },
+  {
+   "@id": "urn:ujg:podsta:compose-shared-surface",
+   "@type": "Surface",
+   "graphNodeRef": "urn:ujg:podsta:compose-shared"
+  },
+  {
+   "@id": "urn:ujg:podsta:compose-sharefail-surface",
+   "@type": "Surface",
+   "graphNodeRef": "urn:ujg:podsta:compose-sharefail"
+  },
+  {
+   "@id": "urn:ujg:podsta:compose-queued-surface",
+   "@type": "Surface",
+   "graphNodeRef": "urn:ujg:podsta:compose-queued"
+  },
+  {
+   "@id": "urn:ujg:podsta:compose-failed-surface",
+   "@type": "Surface",
+   "graphNodeRef": "urn:ujg:podsta:compose-failed"
+  },
+  {
+   "@id": "urn:ujg:podsta:profile-page-surface",
+   "@type": "Surface",
+   "graphNodeRef": "urn:ujg:podsta:profile-page"
+  },
+  {
+   "@id": "urn:ujg:podsta:profile-empty-surface",
+   "@type": "Surface",
+   "graphNodeRef": "urn:ujg:podsta:profile-empty"
+  },
+  {
+   "@id": "urn:ujg:podsta:profile-level-surface",
+   "@type": "Surface",
+   "graphNodeRef": "urn:ujg:podsta:profile-level"
+  },
+  {
+   "@id": "urn:ujg:podsta:profile-hidden-surface",
+   "@type": "Surface",
+   "graphNodeRef": "urn:ujg:podsta:profile-hidden"
+  },
+  {
+   "@id": "urn:ujg:podsta:profile-contacts-surface",
+   "@type": "Surface",
+   "graphNodeRef": "urn:ujg:podsta:profile-contacts"
+  },
+  {
+   "@id": "urn:ujg:podsta:profile-post-surface",
+   "@type": "Surface",
+   "graphNodeRef": "urn:ujg:podsta:profile-post"
+  },
+  {
+   "@id": "urn:ujg:podsta:profile-preview-surface",
+   "@type": "Surface",
+   "graphNodeRef": "urn:ujg:podsta:profile-preview"
+  },
+  {
+   "@id": "urn:ujg:podsta:profile-changed-surface",
+   "@type": "Surface",
+   "graphNodeRef": "urn:ujg:podsta:profile-changed"
+  },
+  {
+   "@id": "urn:ujg:podsta:profile-audfail-surface",
+   "@type": "Surface",
+   "graphNodeRef": "urn:ujg:podsta:profile-audfail"
+  },
+  {
+   "@id": "urn:ujg:podsta:profile-confirm-surface",
+   "@type": "Surface",
+   "graphNodeRef": "urn:ujg:podsta:profile-confirm"
+  },
+  {
+   "@id": "urn:ujg:podsta:profile-deleted-surface",
+   "@type": "Surface",
+   "graphNodeRef": "urn:ujg:podsta:profile-deleted"
+  },
+  {
+   "@id": "urn:ujg:podsta:profile-invite-surface",
+   "@type": "Surface",
+   "graphNodeRef": "urn:ujg:podsta:profile-invite"
+  },
+  {
+   "@id": "urn:ujg:podsta:profile-pack-surface",
+   "@type": "Surface",
+   "graphNodeRef": "urn:ujg:podsta:profile-pack"
+  },
+  {
+   "@id": "urn:ujg:podsta:profile-import-surface",
+   "@type": "Surface",
+   "graphNodeRef": "urn:ujg:podsta:profile-import"
+  },
+  {
+   "@id": "urn:ujg:podsta:profile-importchoose-surface",
+   "@type": "Surface",
+   "graphNodeRef": "urn:ujg:podsta:profile-importchoose"
+  },
+  {
+   "@id": "urn:ujg:podsta:profile-imported-surface",
+   "@type": "Surface",
+   "graphNodeRef": "urn:ujg:podsta:profile-imported"
+  },
+  {
+   "@id": "urn:ujg:podsta:comments-list-surface",
+   "@type": "Surface",
+   "graphNodeRef": "urn:ujg:podsta:comments-list"
+  },
+  {
+   "@id": "urn:ujg:podsta:comments-sent-surface",
+   "@type": "Surface",
+   "graphNodeRef": "urn:ujg:podsta:comments-sent"
+  },
+  {
+   "@id": "urn:ujg:podsta:comments-notsent-surface",
+   "@type": "Surface",
+   "graphNodeRef": "urn:ujg:podsta:comments-notsent"
+  },
+  {
+   "@id": "urn:ujg:podsta:comments-own-surface",
+   "@type": "Surface",
+   "graphNodeRef": "urn:ujg:podsta:comments-own"
+  },
+  {
+   "@id": "urn:ujg:podsta:comments-edit-surface",
+   "@type": "Surface",
+   "graphNodeRef": "urn:ujg:podsta:comments-edit"
+  },
+  {
+   "@id": "urn:ujg:podsta:comments-delete-surface",
+   "@type": "Surface",
+   "graphNodeRef": "urn:ujg:podsta:comments-delete"
+  },
+  {
+   "@id": "urn:ujg:podsta:comments-behind-surface",
+   "@type": "Surface",
+   "graphNodeRef": "urn:ujg:podsta:comments-behind"
+  },
+  {
+   "@id": "urn:ujg:podsta:comments-author-surface",
+   "@type": "Surface",
+   "graphNodeRef": "urn:ujg:podsta:comments-author"
+  },
+  {
+   "@id": "urn:ujg:podsta:comments-moderate-surface",
+   "@type": "Surface",
+   "graphNodeRef": "urn:ujg:podsta:comments-moderate"
+  },
+  {
+   "@id": "urn:ujg:podsta:discover-page-surface",
+   "@type": "Surface",
+   "graphNodeRef": "urn:ujg:podsta:discover-page"
+  },
+  {
+   "@id": "urn:ujg:podsta:discover-bad-surface",
+   "@type": "Surface",
+   "graphNodeRef": "urn:ujg:podsta:discover-bad"
+  },
+  {
+   "@id": "urn:ujg:podsta:person-page-surface",
+   "@type": "Surface",
+   "graphNodeRef": "urn:ujg:podsta:person-page"
+  },
+  {
+   "@id": "urn:ujg:podsta:person-hidden-surface",
+   "@type": "Surface",
+   "graphNodeRef": "urn:ujg:podsta:person-hidden"
+  },
+  {
+   "@id": "urn:ujg:podsta:person-asked-surface",
+   "@type": "Surface",
+   "graphNodeRef": "urn:ujg:podsta:person-asked"
+  },
+  {
+   "@id": "urn:ujg:podsta:invite-check-surface",
+   "@type": "Surface",
+   "graphNodeRef": "urn:ujg:podsta:invite-check"
+  },
+  {
+   "@id": "urn:ujg:podsta:invite-missing-surface",
+   "@type": "Surface",
+   "graphNodeRef": "urn:ujg:podsta:invite-missing"
+  },
+  {
+   "@id": "urn:ujg:podsta:invite-private-surface",
+   "@type": "Surface",
+   "graphNodeRef": "urn:ujg:podsta:invite-private"
+  },
+  {
+   "@id": "urn:ujg:podsta:invite-failed-surface",
+   "@type": "Surface",
+   "graphNodeRef": "urn:ujg:podsta:invite-failed"
+  },
+  {
+   "@id": "urn:ujg:podsta:invite-connected-surface",
+   "@type": "Surface",
+   "graphNodeRef": "urn:ujg:podsta:invite-connected"
+  },
+  {
+   "@id": "urn:ujg:podsta:invite-reads-surface",
+   "@type": "Surface",
+   "graphNodeRef": "urn:ujg:podsta:invite-reads"
+  },
+  {
+   "@id": "urn:ujg:podsta:invite-return-surface",
+   "@type": "Surface",
+   "graphNodeRef": "urn:ujg:podsta:invite-return"
+  },
+  {
+   "@id": "urn:ujg:podsta:link-loading-surface",
+   "@type": "Surface",
+   "graphNodeRef": "urn:ujg:podsta:link-loading"
+  },
+  {
+   "@id": "urn:ujg:podsta:link-missing-surface",
+   "@type": "Surface",
+   "graphNodeRef": "urn:ujg:podsta:link-missing"
+  },
+  {
+   "@id": "urn:ujg:podsta:link-shown-surface",
+   "@type": "Surface",
+   "graphNodeRef": "urn:ujg:podsta:link-shown"
+  },
+  {
+   "@id": "urn:ujg:podsta:link-denied-surface",
+   "@type": "Surface",
+   "graphNodeRef": "urn:ujg:podsta:link-denied"
+  },
+  {
+   "@id": "urn:ujg:podsta:link-nophoto-surface",
+   "@type": "Surface",
+   "graphNodeRef": "urn:ujg:podsta:link-nophoto"
+  },
+  {
+   "@id": "urn:ujg:podsta:pack-loading-surface",
+   "@type": "Surface",
+   "graphNodeRef": "urn:ujg:podsta:pack-loading"
+  },
+  {
+   "@id": "urn:ujg:podsta:pack-missing-surface",
+   "@type": "Surface",
+   "graphNodeRef": "urn:ujg:podsta:pack-missing"
+  },
+  {
+   "@id": "urn:ujg:podsta:pack-failed-surface",
+   "@type": "Surface",
+   "graphNodeRef": "urn:ujg:podsta:pack-failed"
+  },
+  {
+   "@id": "urn:ujg:podsta:pack-list-surface",
+   "@type": "Surface",
+   "graphNodeRef": "urn:ujg:podsta:pack-list"
+  },
+  {
+   "@id": "urn:ujg:podsta:pack-signedout-surface",
+   "@type": "Surface",
+   "graphNodeRef": "urn:ujg:podsta:pack-signedout"
+  },
+  {
+   "@id": "urn:ujg:podsta:pack-result-surface",
+   "@type": "Surface",
+   "graphNodeRef": "urn:ujg:podsta:pack-result"
+  },
+  {
+   "@id": "urn:ujg:podsta:notices-list-surface",
+   "@type": "Surface",
+   "graphNodeRef": "urn:ujg:podsta:notices-list"
+  },
+  {
+   "@id": "urn:ujg:podsta:notices-empty-surface",
+   "@type": "Surface",
+   "graphNodeRef": "urn:ujg:podsta:notices-empty"
+  },
+  {
+   "@id": "urn:ujg:podsta:notices-approved-surface",
+   "@type": "Surface",
+   "graphNodeRef": "urn:ujg:podsta:notices-approved"
+  },
+  {
+   "@id": "urn:ujg:podsta:notices-activity-surface",
+   "@type": "Surface",
+   "graphNodeRef": "urn:ujg:podsta:notices-activity"
+  },
+  {
+   "@id": "urn:ujg:podsta:saved-list-surface",
+   "@type": "Surface",
+   "graphNodeRef": "urn:ujg:podsta:saved-list"
+  },
+  {
+   "@id": "urn:ujg:podsta:saved-empty-surface",
+   "@type": "Surface",
+   "graphNodeRef": "urn:ujg:podsta:saved-empty"
+  },
+  {
+   "@id": "urn:ujg:podsta:saved-gone-surface",
+   "@type": "Surface",
+   "graphNodeRef": "urn:ujg:podsta:saved-gone"
+  },
+  {
+   "@id": "urn:ujg:podsta:saved-tag-surface",
+   "@type": "Surface",
+   "graphNodeRef": "urn:ujg:podsta:saved-tag"
+  }
+ ]
+}

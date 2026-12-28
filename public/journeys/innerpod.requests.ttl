@@ -1,0 +1,499 @@
+@prefix acl: <http://www.w3.org/ns/auth/acl#>.
+@prefix dcterms: <http://purl.org/dc/terms/>.
+@prefix foaf: <http://xmlns.com/foaf/0.1/>.
+@prefix inner: <https://pod.example/innerpod/data/sessions.ttl#>.
+@prefix ldp: <http://www.w3.org/ns/ldp#>.
+@prefix oa: <http://www.w3.org/ns/oa#>.
+@prefix pim: <http://www.w3.org/ns/pim/space#>.
+@prefix schema: <https://schema.org/>.
+@prefix sdo: <http://schema.org/>.
+@prefix sh: <http://www.w3.org/ns/shacl#>.
+@prefix solid: <http://www.w3.org/ns/solid/terms#>.
+@prefix terms: <https://solidcommunity.au/predicates/terms#>.
+@prefix vcard: <http://www.w3.org/2006/vcard/ns#>.
+@prefix xsd: <http://www.w3.org/2001/XMLSchema#>.
+
+# What InnerPod asks the pod for at each step of its journey. A step or transition has actions
+# (sdo:potentialAction); each names method, address and the shape of the data. Web annotations on a step
+# (oa:Annotation) say which terms its screen shows or lets you change.
+<> dcterms:title "InnerPod: requests to the pod"@en;
+  dcterms:source <https://github.com/gjwgit/innerpod/tree/be217e2c01f9ca6af8429ee5d86b1f9e74058038>;
+  dcterms:requires <innerpod.ujg.jsonld>.
+
+<#account-profile-edited> a oa:Annotation; oa:motivatedBy oa:editing; oa:hasTarget <urn:ujg:innerpod:account-profile>;
+  oa:hasBody foaf:name, vcard:hasPhoto, acl:agentClass.
+<#app-home-edited> a oa:Annotation; oa:motivatedBy oa:editing; oa:hasTarget <urn:ujg:innerpod:app-home>;
+  oa:hasBody inner:title, inner:silenceDuration.
+<#app-home-in-edited> a oa:Annotation; oa:motivatedBy oa:editing; oa:hasTarget <urn:ujg:innerpod:app-home-in>;
+  oa:hasBody inner:title, inner:silenceDuration.
+<#session-running-edited> a oa:Annotation; oa:motivatedBy oa:editing; oa:hasTarget <urn:ujg:innerpod:session-running>;
+  oa:hasBody inner:title, inner:silenceDuration.
+<#session-paused-edited> a oa:Annotation; oa:motivatedBy oa:editing; oa:hasTarget <urn:ujg:innerpod:session-paused>;
+  oa:hasBody inner:title, inner:silenceDuration.
+<#history-list-shown> a oa:Annotation; oa:motivatedBy oa:describing; oa:hasTarget <urn:ujg:innerpod:history-list>;
+  oa:hasBody inner:start, inner:end, inner:silenceDuration, inner:title, inner:description.
+<#history-local-shown> a oa:Annotation; oa:motivatedBy oa:describing; oa:hasTarget <urn:ujg:innerpod:history-local>;
+  oa:hasBody inner:start, inner:end, inner:silenceDuration, inner:title, inner:description.
+<#history-lost-shown> a oa:Annotation; oa:motivatedBy oa:describing; oa:hasTarget <urn:ujg:innerpod:history-lost>;
+  oa:hasBody inner:start, inner:end, inner:silenceDuration, inner:title, inner:description.
+<#history-edit-edited> a oa:Annotation; oa:motivatedBy oa:editing; oa:hasTarget <urn:ujg:innerpod:history-edit>;
+  oa:hasBody inner:title, inner:description, inner:start, inner:end.
+
+<urn:ujg:innerpod:app-starting> sdo:potentialAction <#app-starting-1>, <#app-starting-2>, <#app-starting-3>, <#app-starting-4>, <#app-starting-5>, <#app-starting-6>, <#app-starting-7>, <#app-starting-8>, <#app-starting-9>, <#app-starting-10>, <#app-starting-11>, <#app-starting-12>.
+<#app-starting-1> a sdo:ReadAction; sdo:position 1; sdo:description "Only with a saved login: reads the profile, to see that the login still works."@en;
+  sdo:target [ a sdo:EntryPoint; sdo:httpMethod "GET"; sdo:urlTemplate "{webid}" ].
+<#app-starting-2> a sdo:ReadAction; sdo:position 2; sdo:description "Is the app’s folder there?"@en;
+  sdo:target [ a sdo:EntryPoint; sdo:httpMethod "GET"; sdo:urlTemplate "{pod}innerpod/" ].
+<#app-starting-3> a sdo:ReadAction; sdo:position 3; sdo:description "And its parts: data, encryption, sharing, shared, logs, notifications and profile? If one is missing, the set-up page opens."@en;
+  sdo:target [ a sdo:EntryPoint; sdo:httpMethod "GET"; sdo:urlTemplate "{pod}innerpod/{part}/" ].
+<#app-starting-4> a sdo:ReadAction; sdo:position 4; sdo:description "Is the file with the encrypted private key there?"@en;
+  sdo:target [ a sdo:EntryPoint; sdo:httpMethod "GET"; sdo:urlTemplate "{pod}innerpod/encryption/enc-keys.ttl" ];
+  dcterms:conformsTo <#EncryptionKeysShape>.
+<#app-starting-5> a sdo:ReadAction; sdo:position 5; sdo:description "Is the file with the keys of the single files there?"@en;
+  sdo:target [ a sdo:EntryPoint; sdo:httpMethod "GET"; sdo:urlTemplate "{pod}innerpod/encryption/ind-keys.ttl" ];
+  dcterms:conformsTo <#FileKeysShape>.
+<#app-starting-6> a sdo:ReadAction; sdo:position 6; sdo:description "Is the public key there?"@en;
+  sdo:target [ a sdo:EntryPoint; sdo:httpMethod "GET"; sdo:urlTemplate "{pod}innerpod/sharing/public-key.ttl" ];
+  dcterms:conformsTo <#PublicKeyShape>.
+<#app-starting-7> a sdo:ReadAction; sdo:position 7; sdo:description "Is the log of permissions there?"@en;
+  sdo:target [ a sdo:EntryPoint; sdo:httpMethod "GET"; sdo:urlTemplate "{pod}innerpod/logs/permissions-log.ttl" ];
+  dcterms:conformsTo <#PermissionsLogShape>.
+<#app-starting-8> a sdo:ReadAction; sdo:position 8; sdo:description "Are its permissions there?"@en;
+  sdo:target [ a sdo:EntryPoint; sdo:httpMethod "GET"; sdo:urlTemplate "{pod}innerpod/sharing/public-key.ttl.acl" ];
+  dcterms:conformsTo <#AuthorizationShape>.
+<#app-starting-9> a sdo:ReadAction; sdo:position 9; sdo:description "Are its permissions there?"@en;
+  sdo:target [ a sdo:EntryPoint; sdo:httpMethod "GET"; sdo:urlTemplate "{pod}innerpod/logs/permissions-log.ttl.acl" ];
+  dcterms:conformsTo <#AuthorizationShape>.
+<#app-starting-10> a sdo:ReadAction; sdo:position 10; sdo:description "Are its permissions there?"@en;
+  sdo:target [ a sdo:EntryPoint; sdo:httpMethod "GET"; sdo:urlTemplate "{pod}innerpod/shared/.acl" ];
+  dcterms:conformsTo <#AuthorizationShape>.
+<#app-starting-11> a sdo:ReadAction; sdo:position 11; sdo:description "Are its permissions there?"@en;
+  sdo:target [ a sdo:EntryPoint; sdo:httpMethod "GET"; sdo:urlTemplate "{pod}innerpod/notifications/.acl" ];
+  dcterms:conformsTo <#AuthorizationShape>.
+<#app-starting-12> a sdo:ReadAction; sdo:position 12; sdo:description "Are its permissions there?"@en;
+  sdo:target [ a sdo:EntryPoint; sdo:httpMethod "GET"; sdo:urlTemplate "{pod}innerpod/profile/.acl" ];
+  dcterms:conformsTo <#AuthorizationShape>.
+
+<urn:ujg:innerpod:signin-checking> sdo:potentialAction <#signin-checking-1>, <#signin-checking-2>, <#signin-checking-3>, <#signin-checking-4>, <#signin-checking-5>, <#signin-checking-6>, <#signin-checking-7>, <#signin-checking-8>, <#signin-checking-9>, <#signin-checking-10>, <#signin-checking-11>, <#signin-checking-12>.
+<#signin-checking-1> a sdo:ReadAction; sdo:position 1; sdo:description "Reads the profile right after the login."@en;
+  sdo:target [ a sdo:EntryPoint; sdo:httpMethod "GET"; sdo:urlTemplate "{webid}" ].
+<#signin-checking-2> a sdo:ReadAction; sdo:position 2; sdo:description "Is the app’s folder there?"@en;
+  sdo:target [ a sdo:EntryPoint; sdo:httpMethod "GET"; sdo:urlTemplate "{pod}innerpod/" ].
+<#signin-checking-3> a sdo:ReadAction; sdo:position 3; sdo:description "And its parts: data, encryption, sharing, shared, logs, notifications and profile? If one is missing, the set-up page opens."@en;
+  sdo:target [ a sdo:EntryPoint; sdo:httpMethod "GET"; sdo:urlTemplate "{pod}innerpod/{part}/" ].
+<#signin-checking-4> a sdo:ReadAction; sdo:position 4; sdo:description "Is the file with the encrypted private key there?"@en;
+  sdo:target [ a sdo:EntryPoint; sdo:httpMethod "GET"; sdo:urlTemplate "{pod}innerpod/encryption/enc-keys.ttl" ];
+  dcterms:conformsTo <#EncryptionKeysShape>.
+<#signin-checking-5> a sdo:ReadAction; sdo:position 5; sdo:description "Is the file with the keys of the single files there?"@en;
+  sdo:target [ a sdo:EntryPoint; sdo:httpMethod "GET"; sdo:urlTemplate "{pod}innerpod/encryption/ind-keys.ttl" ];
+  dcterms:conformsTo <#FileKeysShape>.
+<#signin-checking-6> a sdo:ReadAction; sdo:position 6; sdo:description "Is the public key there?"@en;
+  sdo:target [ a sdo:EntryPoint; sdo:httpMethod "GET"; sdo:urlTemplate "{pod}innerpod/sharing/public-key.ttl" ];
+  dcterms:conformsTo <#PublicKeyShape>.
+<#signin-checking-7> a sdo:ReadAction; sdo:position 7; sdo:description "Is the log of permissions there?"@en;
+  sdo:target [ a sdo:EntryPoint; sdo:httpMethod "GET"; sdo:urlTemplate "{pod}innerpod/logs/permissions-log.ttl" ];
+  dcterms:conformsTo <#PermissionsLogShape>.
+<#signin-checking-8> a sdo:ReadAction; sdo:position 8; sdo:description "Are its permissions there?"@en;
+  sdo:target [ a sdo:EntryPoint; sdo:httpMethod "GET"; sdo:urlTemplate "{pod}innerpod/sharing/public-key.ttl.acl" ];
+  dcterms:conformsTo <#AuthorizationShape>.
+<#signin-checking-9> a sdo:ReadAction; sdo:position 9; sdo:description "Are its permissions there?"@en;
+  sdo:target [ a sdo:EntryPoint; sdo:httpMethod "GET"; sdo:urlTemplate "{pod}innerpod/logs/permissions-log.ttl.acl" ];
+  dcterms:conformsTo <#AuthorizationShape>.
+<#signin-checking-10> a sdo:ReadAction; sdo:position 10; sdo:description "Are its permissions there?"@en;
+  sdo:target [ a sdo:EntryPoint; sdo:httpMethod "GET"; sdo:urlTemplate "{pod}innerpod/shared/.acl" ];
+  dcterms:conformsTo <#AuthorizationShape>.
+<#signin-checking-11> a sdo:ReadAction; sdo:position 11; sdo:description "Are its permissions there?"@en;
+  sdo:target [ a sdo:EntryPoint; sdo:httpMethod "GET"; sdo:urlTemplate "{pod}innerpod/notifications/.acl" ];
+  dcterms:conformsTo <#AuthorizationShape>.
+<#signin-checking-12> a sdo:ReadAction; sdo:position 12; sdo:description "Are its permissions there?"@en;
+  sdo:target [ a sdo:EntryPoint; sdo:httpMethod "GET"; sdo:urlTemplate "{pod}innerpod/profile/.acl" ];
+  dcterms:conformsTo <#AuthorizationShape>.
+
+<urn:ujg:innerpod:app-home-in> sdo:potentialAction <#app-home-in-1>, <#app-home-in-2>, <#app-home-in-3>, <#app-home-in-4>, <#app-home-in-5>, <#app-home-in-6>, <#app-home-in-7>.
+<#app-home-in-1> a sdo:ReadAction; sdo:position 1; sdo:description "Is the profile folder there? If not, it is made."@en;
+  sdo:target [ a sdo:EntryPoint; sdo:httpMethod "GET"; sdo:urlTemplate "{pod}innerpod/profile/" ].
+<#app-home-in-2> a sdo:ReadAction; sdo:position 2; sdo:description "Are its permissions there?"@en;
+  sdo:target [ a sdo:EntryPoint; sdo:httpMethod "GET"; sdo:urlTemplate "{pod}innerpod/profile/.acl" ];
+  dcterms:conformsTo <#AuthorizationShape>.
+<#app-home-in-3> a sdo:ReadAction; sdo:position 3; sdo:description "Your display name in this app. Not there until you set one."@en;
+  sdo:target [ a sdo:EntryPoint; sdo:httpMethod "GET"; sdo:urlTemplate "{pod}innerpod/profile/display-name.ttl" ];
+  dcterms:conformsTo <#DisplayNameShape>.
+<#app-home-in-4> a sdo:ReadAction; sdo:position 4; sdo:description "Your picture in this app. Not there until you set one."@en;
+  sdo:target [ a sdo:EntryPoint; sdo:httpMethod "GET"; sdo:urlTemplate "{pod}innerpod/profile/avatar.ttl" ];
+  dcterms:conformsTo <#ProfilePictureShape>.
+<#app-home-in-5> a sdo:ReadAction; sdo:position 5; sdo:description "Is there a file with sessions? Asked before every read and every write."@en;
+  sdo:target [ a sdo:EntryPoint; sdo:httpMethod "HEAD"; sdo:urlTemplate "{pod}innerpod/data/sessions.ttl" ];
+  dcterms:source <https://github.com/gjwgit/innerpod/blob/be217e2c01f9ca6af8429ee5d86b1f9e74058038/lib/widgets/history.dart#L163>.
+<#app-home-in-6> a sdo:ReadAction; sdo:position 6; sdo:description "All sessions, although the history isn’t on screen yet. One file holds them all."@en;
+  sdo:target [ a sdo:EntryPoint; sdo:httpMethod "GET"; sdo:urlTemplate "{pod}innerpod/data/sessions.ttl" ];
+  dcterms:conformsTo <#SessionsFileShape>;
+  dcterms:source <https://github.com/gjwgit/innerpod/blob/be217e2c01f9ca6af8429ee5d86b1f9e74058038/lib/widgets/history.dart#L163>.
+<#app-home-in-7> a sdo:ReadAction; sdo:position 7; sdo:description "The key that opens the sessions."@en;
+  sdo:target [ a sdo:EntryPoint; sdo:httpMethod "GET"; sdo:urlTemplate "{pod}innerpod/encryption/ind-keys.ttl" ];
+  dcterms:conformsTo <#FileKeysShape>;
+  dcterms:source <https://github.com/gjwgit/innerpod/blob/be217e2c01f9ca6af8429ee5d86b1f9e74058038/lib/widgets/history_pod.dart#L51>.
+
+<urn:ujg:innerpod:setup-creating> sdo:potentialAction <#setup-creating-1>, <#setup-creating-2>, <#setup-creating-3>, <#setup-creating-4>, <#setup-creating-5>, <#setup-creating-6>, <#setup-creating-7>, <#setup-creating-8>, <#setup-creating-9>, <#setup-creating-10>, <#setup-creating-11>, <#setup-creating-12>.
+<#setup-creating-1> a sdo:ReadAction; sdo:position 1; sdo:description "Does the pod already have a security key for this app? Then that key is kept."@en;
+  sdo:target [ a sdo:EntryPoint; sdo:httpMethod "GET"; sdo:urlTemplate "{pod}innerpod/encryption/" ].
+<#setup-creating-2> a sdo:CreateAction; sdo:position 2; sdo:description "Creates the folder innerpod."@en;
+  sdo:target [ a sdo:EntryPoint; sdo:httpMethod "POST"; sdo:urlTemplate "{pod}" ].
+<#setup-creating-3> a sdo:CreateAction; sdo:position 3; sdo:description "Creates the folders in it: sharing, shared, data, encryption, logs, notifications and profile."@en;
+  sdo:target [ a sdo:EntryPoint; sdo:httpMethod "POST"; sdo:urlTemplate "{pod}innerpod/" ].
+<#setup-creating-4> a sdo:UpdateAction; sdo:position 4; sdo:description "A new private key, encrypted with your security key."@en;
+  sdo:target [ a sdo:EntryPoint; sdo:httpMethod "PUT"; sdo:urlTemplate "{pod}innerpod/encryption/enc-keys.ttl" ];
+  dcterms:conformsTo <#EncryptionKeysShape>.
+<#setup-creating-5> a sdo:UpdateAction; sdo:position 5; sdo:description "The list of keys for single files, still empty."@en;
+  sdo:target [ a sdo:EntryPoint; sdo:httpMethod "PUT"; sdo:urlTemplate "{pod}innerpod/encryption/ind-keys.ttl" ];
+  dcterms:conformsTo <#FileKeysShape>.
+<#setup-creating-6> a sdo:UpdateAction; sdo:position 6; sdo:description "The public key that goes with it."@en;
+  sdo:target [ a sdo:EntryPoint; sdo:httpMethod "PUT"; sdo:urlTemplate "{pod}innerpod/sharing/public-key.ttl" ];
+  dcterms:conformsTo <#PublicKeyShape>.
+<#setup-creating-7> a sdo:UpdateAction; sdo:position 7; sdo:description "Everybody may read the public key."@en;
+  sdo:target [ a sdo:EntryPoint; sdo:httpMethod "PUT"; sdo:urlTemplate "{pod}innerpod/sharing/public-key.ttl.acl" ];
+  dcterms:conformsTo <#AuthorizationShape>.
+<#setup-creating-8> a sdo:CreateAction; sdo:position 8; sdo:description "Creates the log of permissions, permissions-log.ttl, with just a title."@en;
+  sdo:target [ a sdo:EntryPoint; sdo:httpMethod "POST"; sdo:urlTemplate "{pod}innerpod/logs/" ];
+  dcterms:conformsTo <#PermissionsLogShape>.
+<#setup-creating-9> a sdo:UpdateAction; sdo:position 9; sdo:description "Everybody may add to the log; only you can read it."@en;
+  sdo:target [ a sdo:EntryPoint; sdo:httpMethod "PUT"; sdo:urlTemplate "{pod}innerpod/logs/permissions-log.ttl.acl" ];
+  dcterms:conformsTo <#AuthorizationShape>.
+<#setup-creating-10> a sdo:UpdateAction; sdo:position 10; sdo:description "The access rules of this folder."@en;
+  sdo:target [ a sdo:EntryPoint; sdo:httpMethod "PUT"; sdo:urlTemplate "{pod}innerpod/shared/.acl" ];
+  dcterms:conformsTo <#AuthorizationShape>.
+<#setup-creating-11> a sdo:UpdateAction; sdo:position 11; sdo:description "Everybody may add to this folder; only you can read it."@en;
+  sdo:target [ a sdo:EntryPoint; sdo:httpMethod "PUT"; sdo:urlTemplate "{pod}innerpod/notifications/.acl" ];
+  dcterms:conformsTo <#AuthorizationShape>.
+<#setup-creating-12> a sdo:UpdateAction; sdo:position 12; sdo:description "Only you."@en;
+  sdo:target [ a sdo:EntryPoint; sdo:httpMethod "PUT"; sdo:urlTemplate "{pod}innerpod/profile/.acl" ];
+  dcterms:conformsTo <#AuthorizationShape>.
+
+<urn:ujg:innerpod:keyprompt-t1> sdo:potentialAction <#keyprompt-t1-1>, <#keyprompt-t1-2>, <#keyprompt-t1-3>.
+<#keyprompt-t1-1> a sdo:ReadAction; sdo:position 1; sdo:description "The check value, to see that the key is right. The key you typed stays on this device."@en;
+  sdo:target [ a sdo:EntryPoint; sdo:httpMethod "GET"; sdo:urlTemplate "{pod}innerpod/encryption/enc-keys.ttl" ];
+  dcterms:conformsTo <#EncryptionKeysShape>.
+<#keyprompt-t1-2> a sdo:UpdateAction; sdo:position 2; sdo:description "Only for a pod set up with an older version: encrypts the private key in the newer way."@en;
+  sdo:target [ a sdo:EntryPoint; sdo:httpMethod "PUT"; sdo:urlTemplate "{pod}innerpod/encryption/enc-keys.ttl" ];
+  dcterms:conformsTo <#EncryptionKeysShape>.
+<#keyprompt-t1-3> a sdo:UpdateAction; sdo:position 3; sdo:description "Only then: the keys of all files, encrypted again."@en;
+  sdo:target [ a sdo:EntryPoint; sdo:httpMethod "PUT"; sdo:urlTemplate "{pod}innerpod/encryption/ind-keys.ttl" ];
+  dcterms:conformsTo <#FileKeysShape>.
+
+<urn:ujg:innerpod:key-t5> sdo:potentialAction <#key-t5-1>, <#key-t5-2>, <#key-t5-3>.
+<#key-t5-1> a sdo:ReadAction; sdo:position 1; sdo:description "The check value, to see that the key is right. The key you typed stays on this device."@en;
+  sdo:target [ a sdo:EntryPoint; sdo:httpMethod "GET"; sdo:urlTemplate "{pod}innerpod/encryption/enc-keys.ttl" ];
+  dcterms:conformsTo <#EncryptionKeysShape>.
+<#key-t5-2> a sdo:UpdateAction; sdo:position 2; sdo:description "Only for a pod set up with an older version: encrypts the private key in the newer way."@en;
+  sdo:target [ a sdo:EntryPoint; sdo:httpMethod "PUT"; sdo:urlTemplate "{pod}innerpod/encryption/enc-keys.ttl" ];
+  dcterms:conformsTo <#EncryptionKeysShape>.
+<#key-t5-3> a sdo:UpdateAction; sdo:position 3; sdo:description "Only then: the keys of all files, encrypted again."@en;
+  sdo:target [ a sdo:EntryPoint; sdo:httpMethod "PUT"; sdo:urlTemplate "{pod}innerpod/encryption/ind-keys.ttl" ];
+  dcterms:conformsTo <#FileKeysShape>.
+
+<urn:ujg:innerpod:keyprompt-t2> sdo:potentialAction <#keyprompt-t2-1>.
+<#keyprompt-t2-1> a sdo:ReadAction; sdo:position 1; sdo:description "The check value: the key you typed doesn’t match it."@en;
+  sdo:target [ a sdo:EntryPoint; sdo:httpMethod "GET"; sdo:urlTemplate "{pod}innerpod/encryption/enc-keys.ttl" ];
+  dcterms:conformsTo <#EncryptionKeysShape>.
+
+<urn:ujg:innerpod:key-t6> sdo:potentialAction <#key-t6-1>.
+<#key-t6-1> a sdo:ReadAction; sdo:position 1; sdo:description "The check value: the key you typed doesn’t match it."@en;
+  sdo:target [ a sdo:EntryPoint; sdo:httpMethod "GET"; sdo:urlTemplate "{pod}innerpod/encryption/enc-keys.ttl" ];
+  dcterms:conformsTo <#EncryptionKeysShape>.
+
+<urn:ujg:innerpod:key-t2> sdo:potentialAction <#key-t2-1>, <#key-t2-2>, <#key-t2-3>.
+<#key-t2-1> a sdo:ReadAction; sdo:position 1; sdo:description "The check value, to see that the current key is right."@en;
+  sdo:target [ a sdo:EntryPoint; sdo:httpMethod "GET"; sdo:urlTemplate "{pod}innerpod/encryption/enc-keys.ttl" ];
+  dcterms:conformsTo <#EncryptionKeysShape>.
+<#key-t2-2> a sdo:UpdateAction; sdo:position 2; sdo:description "The private key, encrypted with the new security key."@en;
+  sdo:target [ a sdo:EntryPoint; sdo:httpMethod "PUT"; sdo:urlTemplate "{pod}innerpod/encryption/enc-keys.ttl" ];
+  dcterms:conformsTo <#EncryptionKeysShape>.
+<#key-t2-3> a sdo:UpdateAction; sdo:position 3; sdo:description "The keys of all files, encrypted with the new security key. The files themselves don’t change."@en;
+  sdo:target [ a sdo:EntryPoint; sdo:httpMethod "PUT"; sdo:urlTemplate "{pod}innerpod/encryption/ind-keys.ttl" ];
+  dcterms:conformsTo <#FileKeysShape>.
+
+<urn:ujg:innerpod:account-t2> sdo:potentialAction <#account-t2-1>, <#account-t2-2>, <#account-t2-3>, <#account-t2-4>, <#account-t2-5>.
+<#account-t2-1> a sdo:UpdateAction; sdo:position 1; sdo:description "Only for “Private”, the first time: a key for the name and one for the picture."@en;
+  sdo:target [ a sdo:EntryPoint; sdo:httpMethod "PUT"; sdo:urlTemplate "{pod}innerpod/encryption/ind-keys.ttl" ];
+  dcterms:conformsTo <#FileKeysShape>.
+<#account-t2-2> a sdo:UpdateAction; sdo:position 2; sdo:description "The new name. “Private” encrypts the file, “Public” leaves it as plain RDF. Your WebID profile stays as it is."@en;
+  sdo:target [ a sdo:EntryPoint; sdo:httpMethod "PUT"; sdo:urlTemplate "{pod}innerpod/profile/display-name.ttl" ];
+  dcterms:conformsTo <#DisplayNameShape>.
+<#account-t2-3> a sdo:UpdateAction; sdo:position 3; sdo:description "The new picture, in the same way."@en;
+  sdo:target [ a sdo:EntryPoint; sdo:httpMethod "PUT"; sdo:urlTemplate "{pod}innerpod/profile/avatar.ttl" ];
+  dcterms:conformsTo <#ProfilePictureShape>.
+<#account-t2-4> a sdo:DeleteAction; sdo:position 4; sdo:description "Only if you removed the picture."@en;
+  sdo:target [ a sdo:EntryPoint; sdo:httpMethod "DELETE"; sdo:urlTemplate "{pod}innerpod/profile/avatar.ttl" ];
+  dcterms:conformsTo <#ProfilePictureShape>.
+<#account-t2-5> a sdo:UpdateAction; sdo:position 5; sdo:description "Only if you switched between “Private” and “Public”: “Public” lets everybody read the folder."@en;
+  sdo:target [ a sdo:EntryPoint; sdo:httpMethod "PUT"; sdo:urlTemplate "{pod}innerpod/profile/.acl" ];
+  dcterms:conformsTo <#AuthorizationShape>.
+
+<urn:ujg:innerpod:session-t8> sdo:potentialAction <#session-t8-1>, <#session-t8-2>, <#session-t8-3>, <#session-t8-4>, <#session-t8-5>, <#session-t8-6>.
+<#session-t8-1> a sdo:ReadAction; sdo:position 1; sdo:description "The sessions so far."@en;
+  sdo:target [ a sdo:EntryPoint; sdo:httpMethod "GET"; sdo:urlTemplate "{pod}innerpod/data/sessions.ttl" ];
+  dcterms:conformsTo <#SessionsFileShape>;
+  dcterms:source <https://github.com/gjwgit/innerpod/blob/be217e2c01f9ca6af8429ee5d86b1f9e74058038/lib/widgets/timer_session.dart#L248>.
+<#session-t8-2> a sdo:ReadAction; sdo:position 2; sdo:description "The keys of the single files."@en;
+  sdo:target [ a sdo:EntryPoint; sdo:httpMethod "GET"; sdo:urlTemplate "{pod}innerpod/encryption/ind-keys.ttl" ];
+  dcterms:conformsTo <#FileKeysShape>;
+  dcterms:source <https://github.com/gjwgit/innerpod/blob/be217e2c01f9ca6af8429ee5d86b1f9e74058038/lib/widgets/timer_session.dart#L254>.
+<#session-t8-3> a sdo:UpdateAction; sdo:position 3; sdo:description "Only the first time: a key for the sessions file."@en;
+  sdo:target [ a sdo:EntryPoint; sdo:httpMethod "PUT"; sdo:urlTemplate "{pod}innerpod/encryption/ind-keys.ttl" ];
+  dcterms:conformsTo <#FileKeysShape>;
+  dcterms:source <https://github.com/gjwgit/innerpod/blob/be217e2c01f9ca6af8429ee5d86b1f9e74058038/lib/widgets/timer_session.dart#L254>.
+<#session-t8-4> a sdo:UpdateAction; sdo:position 4; sdo:description "The whole file again, with the new session. The title goes in; the description from this page doesn’t."@en;
+  sdo:target [ a sdo:EntryPoint; sdo:httpMethod "PUT"; sdo:urlTemplate "{pod}innerpod/data/sessions.ttl" ];
+  dcterms:conformsTo <#SessionsFileShape>;
+  dcterms:source <https://github.com/gjwgit/innerpod/blob/be217e2c01f9ca6af8429ee5d86b1f9e74058038/lib/widgets/timer_session.dart#L254>.
+<#session-t8-5> a sdo:ReadAction; sdo:position 5; sdo:description "Does the file have its own permissions?"@en;
+  sdo:target [ a sdo:EntryPoint; sdo:httpMethod "HEAD"; sdo:urlTemplate "{pod}innerpod/data/sessions.ttl.acl" ];
+  dcterms:conformsTo <#AuthorizationShape>;
+  dcterms:source <https://github.com/gjwgit/innerpod/blob/be217e2c01f9ca6af8429ee5d86b1f9e74058038/lib/widgets/timer_session.dart#L254>.
+<#session-t8-6> a sdo:UpdateAction; sdo:position 6; sdo:description "Only the first time: nobody but you."@en;
+  sdo:target [ a sdo:EntryPoint; sdo:httpMethod "PUT"; sdo:urlTemplate "{pod}innerpod/data/sessions.ttl.acl" ];
+  dcterms:conformsTo <#AuthorizationShape>;
+  dcterms:source <https://github.com/gjwgit/innerpod/blob/be217e2c01f9ca6af8429ee5d86b1f9e74058038/lib/widgets/timer_session.dart#L254>.
+
+<urn:ujg:innerpod:session-t10> sdo:potentialAction <#session-t10-1>, <#session-t10-2>, <#session-t10-3>, <#session-t10-4>, <#session-t10-5>, <#session-t10-6>.
+<#session-t10-1> a sdo:ReadAction; sdo:position 1; sdo:description "The sessions so far."@en;
+  sdo:target [ a sdo:EntryPoint; sdo:httpMethod "GET"; sdo:urlTemplate "{pod}innerpod/data/sessions.ttl" ];
+  dcterms:conformsTo <#SessionsFileShape>;
+  dcterms:source <https://github.com/gjwgit/innerpod/blob/be217e2c01f9ca6af8429ee5d86b1f9e74058038/lib/widgets/timer_session.dart#L248>.
+<#session-t10-2> a sdo:ReadAction; sdo:position 2; sdo:description "The keys of the single files."@en;
+  sdo:target [ a sdo:EntryPoint; sdo:httpMethod "GET"; sdo:urlTemplate "{pod}innerpod/encryption/ind-keys.ttl" ];
+  dcterms:conformsTo <#FileKeysShape>;
+  dcterms:source <https://github.com/gjwgit/innerpod/blob/be217e2c01f9ca6af8429ee5d86b1f9e74058038/lib/widgets/timer_session.dart#L254>.
+<#session-t10-3> a sdo:UpdateAction; sdo:position 3; sdo:description "Only the first time: a key for the sessions file."@en;
+  sdo:target [ a sdo:EntryPoint; sdo:httpMethod "PUT"; sdo:urlTemplate "{pod}innerpod/encryption/ind-keys.ttl" ];
+  dcterms:conformsTo <#FileKeysShape>;
+  dcterms:source <https://github.com/gjwgit/innerpod/blob/be217e2c01f9ca6af8429ee5d86b1f9e74058038/lib/widgets/timer_session.dart#L254>.
+<#session-t10-4> a sdo:UpdateAction; sdo:position 4; sdo:description "The whole file again, with the new session."@en;
+  sdo:target [ a sdo:EntryPoint; sdo:httpMethod "PUT"; sdo:urlTemplate "{pod}innerpod/data/sessions.ttl" ];
+  dcterms:conformsTo <#SessionsFileShape>;
+  dcterms:source <https://github.com/gjwgit/innerpod/blob/be217e2c01f9ca6af8429ee5d86b1f9e74058038/lib/widgets/timer_session.dart#L254>.
+<#session-t10-5> a sdo:ReadAction; sdo:position 5; sdo:description "Does the file have its own permissions?"@en;
+  sdo:target [ a sdo:EntryPoint; sdo:httpMethod "HEAD"; sdo:urlTemplate "{pod}innerpod/data/sessions.ttl.acl" ];
+  dcterms:conformsTo <#AuthorizationShape>;
+  dcterms:source <https://github.com/gjwgit/innerpod/blob/be217e2c01f9ca6af8429ee5d86b1f9e74058038/lib/widgets/timer_session.dart#L254>.
+<#session-t10-6> a sdo:UpdateAction; sdo:position 6; sdo:description "Only the first time: nobody but you."@en;
+  sdo:target [ a sdo:EntryPoint; sdo:httpMethod "PUT"; sdo:urlTemplate "{pod}innerpod/data/sessions.ttl.acl" ];
+  dcterms:conformsTo <#AuthorizationShape>;
+  dcterms:source <https://github.com/gjwgit/innerpod/blob/be217e2c01f9ca6af8429ee5d86b1f9e74058038/lib/widgets/timer_session.dart#L254>.
+
+<urn:ujg:innerpod:session-t12> sdo:potentialAction <#session-t12-1>.
+<#session-t12-1> a sdo:UpdateAction; sdo:position 1; sdo:description "Refused by the pod, or it can’t be reached. The session stays on this device."@en;
+  sdo:target [ a sdo:EntryPoint; sdo:httpMethod "PUT"; sdo:urlTemplate "{pod}innerpod/data/sessions.ttl" ];
+  dcterms:conformsTo <#SessionsFileShape>;
+  dcterms:source <https://github.com/gjwgit/innerpod/blob/be217e2c01f9ca6af8429ee5d86b1f9e74058038/lib/widgets/timer_session.dart#L254>.
+
+<urn:ujg:innerpod:history-loading> sdo:potentialAction <#history-loading-1>, <#history-loading-2>.
+<#history-loading-1> a sdo:ReadAction; sdo:position 1; sdo:description "Is there a file with sessions? Asked before every read and every write."@en;
+  sdo:target [ a sdo:EntryPoint; sdo:httpMethod "HEAD"; sdo:urlTemplate "{pod}innerpod/data/sessions.ttl" ];
+  dcterms:source <https://github.com/gjwgit/innerpod/blob/be217e2c01f9ca6af8429ee5d86b1f9e74058038/lib/widgets/history.dart#L163>.
+<#history-loading-2> a sdo:ReadAction; sdo:position 2; sdo:description "All sessions, each time the page loads."@en;
+  sdo:target [ a sdo:EntryPoint; sdo:httpMethod "GET"; sdo:urlTemplate "{pod}innerpod/data/sessions.ttl" ];
+  dcterms:conformsTo <#SessionsFileShape>;
+  dcterms:source <https://github.com/gjwgit/innerpod/blob/be217e2c01f9ca6af8429ee5d86b1f9e74058038/lib/widgets/history.dart#L163>.
+
+<urn:ujg:innerpod:history-t7> sdo:potentialAction <#history-t7-1>.
+<#history-t7-1> a sdo:ReadAction; sdo:position 1; sdo:description "Refused by the pod, or it can’t be reached."@en;
+  sdo:target [ a sdo:EntryPoint; sdo:httpMethod "GET"; sdo:urlTemplate "{pod}innerpod/data/sessions.ttl" ];
+  dcterms:conformsTo <#SessionsFileShape>;
+  dcterms:source <https://github.com/gjwgit/innerpod/blob/be217e2c01f9ca6af8429ee5d86b1f9e74058038/lib/widgets/history_pod.dart#L51>.
+
+<urn:ujg:innerpod:history-t10> sdo:potentialAction <#history-t10-1>, <#history-t10-2>, <#history-t10-3>, <#history-t10-4>, <#history-t10-5>, <#history-t10-6>.
+<#history-t10-1> a sdo:ReadAction; sdo:position 1; sdo:description "The current sessions."@en;
+  sdo:target [ a sdo:EntryPoint; sdo:httpMethod "GET"; sdo:urlTemplate "{pod}innerpod/data/sessions.ttl" ];
+  dcterms:conformsTo <#SessionsFileShape>;
+  dcterms:source <https://github.com/gjwgit/innerpod/blob/be217e2c01f9ca6af8429ee5d86b1f9e74058038/lib/widgets/history_pod.dart#L78>.
+<#history-t10-2> a sdo:ReadAction; sdo:position 2; sdo:description "The keys of the single files."@en;
+  sdo:target [ a sdo:EntryPoint; sdo:httpMethod "GET"; sdo:urlTemplate "{pod}innerpod/encryption/ind-keys.ttl" ];
+  dcterms:conformsTo <#FileKeysShape>;
+  dcterms:source <https://github.com/gjwgit/innerpod/blob/be217e2c01f9ca6af8429ee5d86b1f9e74058038/lib/widgets/history_pod.dart#L78>.
+<#history-t10-3> a sdo:UpdateAction; sdo:position 3; sdo:description "Only the first time: a key for the sessions file."@en;
+  sdo:target [ a sdo:EntryPoint; sdo:httpMethod "PUT"; sdo:urlTemplate "{pod}innerpod/encryption/ind-keys.ttl" ];
+  dcterms:conformsTo <#FileKeysShape>;
+  dcterms:source <https://github.com/gjwgit/innerpod/blob/be217e2c01f9ca6af8429ee5d86b1f9e74058038/lib/widgets/history_pod.dart#L78>.
+<#history-t10-4> a sdo:UpdateAction; sdo:position 4; sdo:description "The whole file again, with this session. Then the copy on the device is deleted."@en;
+  sdo:target [ a sdo:EntryPoint; sdo:httpMethod "PUT"; sdo:urlTemplate "{pod}innerpod/data/sessions.ttl" ];
+  dcterms:conformsTo <#SessionsFileShape>;
+  dcterms:source <https://github.com/gjwgit/innerpod/blob/be217e2c01f9ca6af8429ee5d86b1f9e74058038/lib/widgets/history_pod.dart#L78>.
+<#history-t10-5> a sdo:ReadAction; sdo:position 5; sdo:description "Does the file have its own permissions?"@en;
+  sdo:target [ a sdo:EntryPoint; sdo:httpMethod "HEAD"; sdo:urlTemplate "{pod}innerpod/data/sessions.ttl.acl" ];
+  dcterms:conformsTo <#AuthorizationShape>;
+  dcterms:source <https://github.com/gjwgit/innerpod/blob/be217e2c01f9ca6af8429ee5d86b1f9e74058038/lib/widgets/history_pod.dart#L78>.
+<#history-t10-6> a sdo:UpdateAction; sdo:position 6; sdo:description "Only the first time: nobody but you."@en;
+  sdo:target [ a sdo:EntryPoint; sdo:httpMethod "PUT"; sdo:urlTemplate "{pod}innerpod/data/sessions.ttl.acl" ];
+  dcterms:conformsTo <#AuthorizationShape>;
+  dcterms:source <https://github.com/gjwgit/innerpod/blob/be217e2c01f9ca6af8429ee5d86b1f9e74058038/lib/widgets/history_pod.dart#L78>.
+
+<urn:ujg:innerpod:history-t9> sdo:potentialAction <#history-t9-1>, <#history-t9-2>, <#history-t9-3>, <#history-t9-4>, <#history-t9-5>, <#history-t9-6>.
+<#history-t9-1> a sdo:ReadAction; sdo:position 1; sdo:description "The current sessions."@en;
+  sdo:target [ a sdo:EntryPoint; sdo:httpMethod "GET"; sdo:urlTemplate "{pod}innerpod/data/sessions.ttl" ];
+  dcterms:conformsTo <#SessionsFileShape>;
+  dcterms:source <https://github.com/gjwgit/innerpod/blob/be217e2c01f9ca6af8429ee5d86b1f9e74058038/lib/widgets/history_pod.dart#L108>.
+<#history-t9-2> a sdo:ReadAction; sdo:position 2; sdo:description "The keys of the single files."@en;
+  sdo:target [ a sdo:EntryPoint; sdo:httpMethod "GET"; sdo:urlTemplate "{pod}innerpod/encryption/ind-keys.ttl" ];
+  dcterms:conformsTo <#FileKeysShape>;
+  dcterms:source <https://github.com/gjwgit/innerpod/blob/be217e2c01f9ca6af8429ee5d86b1f9e74058038/lib/widgets/history_pod.dart#L108>.
+<#history-t9-3> a sdo:UpdateAction; sdo:position 3; sdo:description "Only the first time: a key for the sessions file."@en;
+  sdo:target [ a sdo:EntryPoint; sdo:httpMethod "PUT"; sdo:urlTemplate "{pod}innerpod/encryption/ind-keys.ttl" ];
+  dcterms:conformsTo <#FileKeysShape>;
+  dcterms:source <https://github.com/gjwgit/innerpod/blob/be217e2c01f9ca6af8429ee5d86b1f9e74058038/lib/widgets/history_pod.dart#L108>.
+<#history-t9-4> a sdo:UpdateAction; sdo:position 4; sdo:description "The whole file again, with the sessions from the backup that weren’t there yet."@en;
+  sdo:target [ a sdo:EntryPoint; sdo:httpMethod "PUT"; sdo:urlTemplate "{pod}innerpod/data/sessions.ttl" ];
+  dcterms:conformsTo <#SessionsFileShape>;
+  dcterms:source <https://github.com/gjwgit/innerpod/blob/be217e2c01f9ca6af8429ee5d86b1f9e74058038/lib/widgets/history_pod.dart#L108>.
+<#history-t9-5> a sdo:ReadAction; sdo:position 5; sdo:description "Does the file have its own permissions?"@en;
+  sdo:target [ a sdo:EntryPoint; sdo:httpMethod "HEAD"; sdo:urlTemplate "{pod}innerpod/data/sessions.ttl.acl" ];
+  dcterms:conformsTo <#AuthorizationShape>;
+  dcterms:source <https://github.com/gjwgit/innerpod/blob/be217e2c01f9ca6af8429ee5d86b1f9e74058038/lib/widgets/history_pod.dart#L108>.
+<#history-t9-6> a sdo:UpdateAction; sdo:position 6; sdo:description "Only the first time: nobody but you."@en;
+  sdo:target [ a sdo:EntryPoint; sdo:httpMethod "PUT"; sdo:urlTemplate "{pod}innerpod/data/sessions.ttl.acl" ];
+  dcterms:conformsTo <#AuthorizationShape>;
+  dcterms:source <https://github.com/gjwgit/innerpod/blob/be217e2c01f9ca6af8429ee5d86b1f9e74058038/lib/widgets/history_pod.dart#L108>.
+
+<urn:ujg:innerpod:history-t32> sdo:potentialAction <#history-t32-1>, <#history-t32-2>, <#history-t32-3>, <#history-t32-4>, <#history-t32-5>, <#history-t32-6>.
+<#history-t32-1> a sdo:ReadAction; sdo:position 1; sdo:description "The current sessions."@en;
+  sdo:target [ a sdo:EntryPoint; sdo:httpMethod "GET"; sdo:urlTemplate "{pod}innerpod/data/sessions.ttl" ];
+  dcterms:conformsTo <#SessionsFileShape>;
+  dcterms:source <https://github.com/gjwgit/innerpod/blob/be217e2c01f9ca6af8429ee5d86b1f9e74058038/lib/widgets/history_pod.dart#L108>.
+<#history-t32-2> a sdo:ReadAction; sdo:position 2; sdo:description "The keys of the single files."@en;
+  sdo:target [ a sdo:EntryPoint; sdo:httpMethod "GET"; sdo:urlTemplate "{pod}innerpod/encryption/ind-keys.ttl" ];
+  dcterms:conformsTo <#FileKeysShape>;
+  dcterms:source <https://github.com/gjwgit/innerpod/blob/be217e2c01f9ca6af8429ee5d86b1f9e74058038/lib/widgets/history_pod.dart#L108>.
+<#history-t32-3> a sdo:UpdateAction; sdo:position 3; sdo:description "Only the first time: a key for the sessions file."@en;
+  sdo:target [ a sdo:EntryPoint; sdo:httpMethod "PUT"; sdo:urlTemplate "{pod}innerpod/encryption/ind-keys.ttl" ];
+  dcterms:conformsTo <#FileKeysShape>;
+  dcterms:source <https://github.com/gjwgit/innerpod/blob/be217e2c01f9ca6af8429ee5d86b1f9e74058038/lib/widgets/history_pod.dart#L108>.
+<#history-t32-4> a sdo:UpdateAction; sdo:position 4; sdo:description "The whole file again, with the sessions from the backup that weren’t there yet."@en;
+  sdo:target [ a sdo:EntryPoint; sdo:httpMethod "PUT"; sdo:urlTemplate "{pod}innerpod/data/sessions.ttl" ];
+  dcterms:conformsTo <#SessionsFileShape>;
+  dcterms:source <https://github.com/gjwgit/innerpod/blob/be217e2c01f9ca6af8429ee5d86b1f9e74058038/lib/widgets/history_pod.dart#L108>.
+<#history-t32-5> a sdo:ReadAction; sdo:position 5; sdo:description "Does the file have its own permissions?"@en;
+  sdo:target [ a sdo:EntryPoint; sdo:httpMethod "HEAD"; sdo:urlTemplate "{pod}innerpod/data/sessions.ttl.acl" ];
+  dcterms:conformsTo <#AuthorizationShape>;
+  dcterms:source <https://github.com/gjwgit/innerpod/blob/be217e2c01f9ca6af8429ee5d86b1f9e74058038/lib/widgets/history_pod.dart#L108>.
+<#history-t32-6> a sdo:UpdateAction; sdo:position 6; sdo:description "Only the first time: nobody but you."@en;
+  sdo:target [ a sdo:EntryPoint; sdo:httpMethod "PUT"; sdo:urlTemplate "{pod}innerpod/data/sessions.ttl.acl" ];
+  dcterms:conformsTo <#AuthorizationShape>;
+  dcterms:source <https://github.com/gjwgit/innerpod/blob/be217e2c01f9ca6af8429ee5d86b1f9e74058038/lib/widgets/history_pod.dart#L108>.
+
+<urn:ujg:innerpod:history-t17> sdo:potentialAction <#history-t17-1>, <#history-t17-2>.
+<#history-t17-1> a sdo:ReadAction; sdo:position 1; sdo:description "The current sessions."@en;
+  sdo:target [ a sdo:EntryPoint; sdo:httpMethod "GET"; sdo:urlTemplate "{pod}innerpod/data/sessions.ttl" ];
+  dcterms:conformsTo <#SessionsFileShape>;
+  dcterms:source <https://github.com/gjwgit/innerpod/blob/be217e2c01f9ca6af8429ee5d86b1f9e74058038/lib/widgets/history_pod.dart#L100>.
+<#history-t17-2> a sdo:UpdateAction; sdo:position 2; sdo:description "The whole file again, with the changed session."@en;
+  sdo:target [ a sdo:EntryPoint; sdo:httpMethod "PUT"; sdo:urlTemplate "{pod}innerpod/data/sessions.ttl" ];
+  dcterms:conformsTo <#SessionsFileShape>;
+  dcterms:source <https://github.com/gjwgit/innerpod/blob/be217e2c01f9ca6af8429ee5d86b1f9e74058038/lib/widgets/history_pod.dart#L100>.
+
+<urn:ujg:innerpod:history-t20> sdo:potentialAction <#history-t20-1>, <#history-t20-2>.
+<#history-t20-1> a sdo:ReadAction; sdo:position 1; sdo:description "The current sessions."@en;
+  sdo:target [ a sdo:EntryPoint; sdo:httpMethod "GET"; sdo:urlTemplate "{pod}innerpod/data/sessions.ttl" ];
+  dcterms:conformsTo <#SessionsFileShape>;
+  dcterms:source <https://github.com/gjwgit/innerpod/blob/be217e2c01f9ca6af8429ee5d86b1f9e74058038/lib/widgets/history_pod.dart#L100>.
+<#history-t20-2> a sdo:UpdateAction; sdo:position 2; sdo:description "The whole file again. The text goes in as typed, and the app can’t read it back completely."@en;
+  sdo:target [ a sdo:EntryPoint; sdo:httpMethod "PUT"; sdo:urlTemplate "{pod}innerpod/data/sessions.ttl" ];
+  dcterms:conformsTo <#SessionsFileShape>;
+  dcterms:source <https://github.com/gjwgit/innerpod/blob/be217e2c01f9ca6af8429ee5d86b1f9e74058038/lib/widgets/history_pod.dart#L100>.
+
+<urn:ujg:innerpod:history-t25> sdo:potentialAction <#history-t25-1>, <#history-t25-2>.
+<#history-t25-1> a sdo:ReadAction; sdo:position 1; sdo:description "The current sessions."@en;
+  sdo:target [ a sdo:EntryPoint; sdo:httpMethod "GET"; sdo:urlTemplate "{pod}innerpod/data/sessions.ttl" ];
+  dcterms:conformsTo <#SessionsFileShape>;
+  dcterms:source <https://github.com/gjwgit/innerpod/blob/be217e2c01f9ca6af8429ee5d86b1f9e74058038/lib/widgets/history_pod.dart#L86>.
+<#history-t25-2> a sdo:UpdateAction; sdo:position 2; sdo:description "The whole file again, without this session. A session kept only on the device doesn’t touch the pod."@en;
+  sdo:target [ a sdo:EntryPoint; sdo:httpMethod "PUT"; sdo:urlTemplate "{pod}innerpod/data/sessions.ttl" ];
+  dcterms:conformsTo <#SessionsFileShape>;
+  dcterms:source <https://github.com/gjwgit/innerpod/blob/be217e2c01f9ca6af8429ee5d86b1f9e74058038/lib/widgets/history_pod.dart#L86>.
+
+<urn:ujg:innerpod:history-t28> sdo:potentialAction <#history-t28-1>.
+<#history-t28-1> a sdo:UpdateAction; sdo:position 1; sdo:description "An empty list. The file itself stays."@en;
+  sdo:target [ a sdo:EntryPoint; sdo:httpMethod "PUT"; sdo:urlTemplate "{pod}innerpod/data/sessions.ttl" ];
+  dcterms:conformsTo <#SessionsFileShape>;
+  dcterms:source <https://github.com/gjwgit/innerpod/blob/be217e2c01f9ca6af8429ee5d86b1f9e74058038/lib/widgets/history_pod.dart#L91>.
+
+<urn:ujg:innerpod:history-t31> sdo:potentialAction <#history-t31-1>.
+<#history-t31-1> a sdo:ReadAction; sdo:position 1; sdo:description "All sessions. The backup file on your device is not encrypted."@en;
+  sdo:target [ a sdo:EntryPoint; sdo:httpMethod "GET"; sdo:urlTemplate "{pod}innerpod/data/sessions.ttl" ];
+  dcterms:conformsTo <#SessionsFileShape>;
+  dcterms:source <https://github.com/gjwgit/innerpod/blob/be217e2c01f9ca6af8429ee5d86b1f9e74058038/lib/widgets/history.dart#L278>.
+
+<urn:ujg:innerpod:history-imported> sdo:potentialAction <#history-imported-1>.
+<#history-imported-1> a sdo:ReadAction; sdo:position 1; sdo:description "The list is read again, so the new sessions appear."@en;
+  sdo:target [ a sdo:EntryPoint; sdo:httpMethod "GET"; sdo:urlTemplate "{pod}innerpod/data/sessions.ttl" ];
+  dcterms:conformsTo <#SessionsFileShape>;
+  dcterms:source <https://github.com/gjwgit/innerpod/blob/be217e2c01f9ca6af8429ee5d86b1f9e74058038/lib/widgets/history_pod.dart#L51>.
+
+<urn:ujg:innerpod:history-t34> sdo:potentialAction <#history-t34-1>.
+<#history-t34-1> a sdo:UpdateAction; sdo:position 1; sdo:description "Refused by the pod. Nothing changes."@en;
+  sdo:target [ a sdo:EntryPoint; sdo:httpMethod "PUT"; sdo:urlTemplate "{pod}innerpod/data/sessions.ttl" ];
+  dcterms:conformsTo <#SessionsFileShape>;
+  dcterms:source <https://github.com/gjwgit/innerpod/blob/be217e2c01f9ca6af8429ee5d86b1f9e74058038/lib/widgets/history_pod.dart#L60>.
+
+<urn:ujg:innerpod:account-t9> sdo:potentialAction <#account-t9-1>, <#account-t9-2>, <#account-t9-3>, <#account-t9-4>.
+<#account-t9-1> a sdo:ReadAction; sdo:position 1; sdo:description "Is the security key you typed the right one?"@en;
+  sdo:target [ a sdo:EntryPoint; sdo:httpMethod "GET"; sdo:urlTemplate "{pod}innerpod/encryption/enc-keys.ttl" ];
+  dcterms:conformsTo <#EncryptionKeysShape>.
+<#account-t9-2> a sdo:ReadAction; sdo:position 2; sdo:description "Which files there are, here and in the folders below."@en;
+  sdo:target [ a sdo:EntryPoint; sdo:httpMethod "GET"; sdo:urlTemplate "{pod}innerpod/data/" ].
+<#account-t9-3> a sdo:ReadAction; sdo:position 3; sdo:description "“Export Backup”: the sessions, opened and packed into one encrypted file on this device."@en;
+  sdo:target [ a sdo:EntryPoint; sdo:httpMethod "GET"; sdo:urlTemplate "{pod}innerpod/data/sessions.ttl" ];
+  dcterms:conformsTo <#SessionsFileShape>.
+<#account-t9-4> a sdo:UpdateAction; sdo:position 4; sdo:description "“Import Backup”: files from the backup replace those in the pod."@en;
+  sdo:target [ a sdo:EntryPoint; sdo:httpMethod "PUT"; sdo:urlTemplate "{pod}innerpod/data/sessions.ttl" ];
+  dcterms:conformsTo <#SessionsFileShape>.
+
+<#EncryptionKeysShape> a sh:NodeShape; sh:name "EncryptionKeys";
+  sh:property [ sh:path dcterms:title; sh:order 0; sh:datatype xsd:string; sh:minCount 1; sh:maxCount 1 ];
+  sh:property [ sh:path terms:encKey; sh:order 1; sh:datatype xsd:string; sh:minCount 1; sh:maxCount 1; sh:description "A check value: tells whether a typed security key is right. The key itself is never stored in the pod."@en ];
+  sh:property [ sh:path terms:prvKey; sh:order 2; sh:datatype xsd:string; sh:minCount 1; sh:maxCount 1; sh:description "The private key, encrypted with the security key."@en ];
+  sh:property [ sh:path terms:iv; sh:order 3; sh:datatype xsd:string; sh:minCount 1; sh:maxCount 1 ];
+  sh:property [ sh:path terms:salt; sh:order 4; sh:datatype xsd:string; sh:maxCount 1 ];
+  sh:property [ sh:path terms:keyVersion; sh:order 5; sh:datatype xsd:string; sh:maxCount 1 ].
+
+<#FileKeysShape> a sh:NodeShape; sh:name "FileKeys";
+  sh:property [ sh:path dcterms:title; sh:order 0; sh:datatype xsd:string; sh:maxCount 1 ];
+  sh:property [ sh:path terms:path; sh:order 1; sh:datatype xsd:string; sh:maxCount 1; sh:description "The file this key belongs to. One entry per encrypted file."@en ];
+  sh:property [ sh:path terms:sessionKey; sh:order 2; sh:datatype xsd:string; sh:maxCount 1; sh:description "The key of that file, encrypted with the security key."@en ];
+  sh:property [ sh:path terms:iv; sh:order 3; sh:datatype xsd:string; sh:maxCount 1 ].
+
+<#PublicKeyShape> a sh:NodeShape; sh:name "PublicKey";
+  sh:property [ sh:path dcterms:title; sh:order 0; sh:datatype xsd:string; sh:minCount 1; sh:maxCount 1 ];
+  sh:property [ sh:path terms:pubKey; sh:order 1; sh:datatype xsd:string; sh:minCount 1; sh:maxCount 1 ].
+
+<#PermissionsLogShape> a sh:NodeShape; sh:name "PermissionsLog";
+  sh:targetClass foaf:PersonalProfileDocument;
+  sh:property [ sh:path dcterms:title; sh:order 0; sh:datatype xsd:string; sh:minCount 1; sh:maxCount 1 ].
+
+<#DisplayNameShape> a sh:NodeShape; sh:name "DisplayName";
+  sh:property [ sh:path foaf:name; sh:order 0; sh:datatype xsd:string; sh:minCount 1; sh:maxCount 1 ];
+  sh:property [ sh:path vcard:fn; sh:order 1; sh:datatype xsd:string; sh:minCount 1; sh:maxCount 1 ].
+
+<#ProfilePictureShape> a sh:NodeShape; sh:name "ProfilePicture";
+  sh:property [ sh:path vcard:hasPhoto; sh:order 0; sh:nodeKind sh:IRI; sh:minCount 1; sh:maxCount 1; sh:description "The whole picture, as a data: address."@en ].
+
+<#AuthorizationShape> a sh:NodeShape; sh:name "Authorization";
+  sh:targetClass acl:Authorization;
+  sh:property [ sh:path acl:accessTo; sh:order 0; sh:nodeKind sh:IRI ];
+  sh:property [ sh:path acl:default; sh:order 1; sh:nodeKind sh:IRI ];
+  sh:property [ sh:path acl:agent; sh:order 2; sh:nodeKind sh:IRI ];
+  sh:property [ sh:path acl:agentClass; sh:order 3; sh:nodeKind sh:IRI ];
+  sh:property [ sh:path acl:mode; sh:order 4; sh:nodeKind sh:IRI; sh:minCount 1 ].
+
+<#SessionsFileShape> a sh:NodeShape; sh:name "SessionsFile";
+  sh:property [ sh:path terms:path; sh:order 0; sh:datatype xsd:string; sh:minCount 1; sh:maxCount 1 ];
+  sh:property [ sh:path terms:iv; sh:order 1; sh:datatype xsd:string; sh:minCount 1; sh:maxCount 1 ];
+  sh:property [ sh:path terms:encVersion; sh:order 2; sh:datatype xsd:string; sh:minCount 1; sh:maxCount 1 ];
+  sh:property [ sh:path terms:encData; sh:order 3; sh:node <#SessionShape>; sh:minCount 1; sh:maxCount 1; sh:description "One encrypted text. Opened with your key it is Turtle again, with these sessions."@en ].
+
+<#SessionShape> a sh:NodeShape; sh:name "Session";
+  sh:targetClass inner:Session;
+  sh:property [ sh:path inner:start; sh:order 0; sh:datatype xsd:dateTime; sh:minCount 1; sh:maxCount 1; sh:description "The terms belong to this file; they are no shared vocabulary."@en ];
+  sh:property [ sh:path inner:end; sh:order 1; sh:datatype xsd:dateTime; sh:minCount 1; sh:maxCount 1 ];
+  sh:property [ sh:path inner:type; sh:order 2; sh:datatype xsd:string; sh:minCount 1; sh:maxCount 1; sh:description "How it was started, for example “bell”."@en ];
+  sh:property [ sh:path inner:silenceDuration; sh:order 3; sh:datatype xsd:integer; sh:minCount 1; sh:maxCount 1; sh:description "In seconds."@en ];
+  sh:property [ sh:path inner:title; sh:order 4; sh:datatype xsd:string; sh:maxCount 1 ];
+  sh:property [ sh:path inner:description; sh:order 5; sh:datatype xsd:string; sh:maxCount 1 ].

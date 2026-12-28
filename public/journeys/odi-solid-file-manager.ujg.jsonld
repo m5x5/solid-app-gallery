@@ -1,0 +1,4030 @@
+{
+ "@context": [
+  "https://ujg.specs.openuji.org/ed/ns/core.context.jsonld",
+  "https://ujg.specs.openuji.org/ed/ns/graph.context.jsonld",
+  "https://ujg.specs.openuji.org/ed/ns/surface.context.jsonld",
+  "https://solid-app-gallery.mpeters.dev/journeys/ujg-ref-keys.context.jsonld"
+ ],
+ "@id": "urn:ujg:odi-solid-file-manager",
+ "@type": "UJGDocument",
+ "nodes": [
+  {
+   "@id": "urn:ujg:odi-solid-file-manager:web",
+   "@type": "Touchpoint",
+   "label": "ODI Solid File Manager (web app)",
+   "journeyRefs": [
+    "urn:ujg:odi-solid-file-manager:app-journey",
+    "urn:ujg:odi-solid-file-manager:signin-journey",
+    "urn:ujg:odi-solid-file-manager:browse-journey",
+    "urn:ujg:odi-solid-file-manager:upload-journey",
+    "urn:ujg:odi-solid-file-manager:newfolder-journey",
+    "urn:ujg:odi-solid-file-manager:preview-journey",
+    "urn:ujg:odi-solid-file-manager:download-journey",
+    "urn:ujg:odi-solid-file-manager:share-journey",
+    "urn:ujg:odi-solid-file-manager:access-journey",
+    "urn:ujg:odi-solid-file-manager:recipient-journey",
+    "urn:ujg:odi-solid-file-manager:rename-journey",
+    "urn:ujg:odi-solid-file-manager:move-journey",
+    "urn:ujg:odi-solid-file-manager:copy-journey",
+    "urn:ujg:odi-solid-file-manager:delete-journey",
+    "urn:ujg:odi-solid-file-manager:account-journey"
+   ]
+  },
+  {
+   "@id": "urn:ujg:odi-solid-file-manager:provider",
+   "@type": "Touchpoint",
+   "label": "Solid provider (sign-in page)",
+   "journeyRefs": [
+    "urn:ujg:odi-solid-file-manager:signin-journey"
+   ]
+  },
+  {
+   "@id": "urn:ujg:odi-solid-file-manager:pod",
+   "@type": "Touchpoint",
+   "label": "Solid pod (files and permissions)",
+   "journeyRefs": [
+    "urn:ujg:odi-solid-file-manager:upload-journey",
+    "urn:ujg:odi-solid-file-manager:newfolder-journey",
+    "urn:ujg:odi-solid-file-manager:share-journey",
+    "urn:ujg:odi-solid-file-manager:access-journey",
+    "urn:ujg:odi-solid-file-manager:rename-journey",
+    "urn:ujg:odi-solid-file-manager:move-journey",
+    "urn:ujg:odi-solid-file-manager:copy-journey",
+    "urn:ujg:odi-solid-file-manager:delete-journey"
+   ]
+  },
+  {
+   "@id": "urn:ujg:odi-solid-file-manager:app-open-entry",
+   "@type": "JourneyEntry",
+   "label": "Open the app at “/”",
+   "stateRef": "urn:ujg:odi-solid-file-manager:app-checking"
+  },
+  {
+   "@id": "urn:ujg:odi-solid-file-manager:app-got-link-entry",
+   "@type": "JourneyEntry",
+   "label": "Someone sent me the URL of something they shared",
+   "stateRef": "urn:ujg:odi-solid-file-manager:app-recipient-flow"
+  },
+  {
+   "@id": "urn:ujg:odi-solid-file-manager:app-checking",
+   "@type": "State",
+   "label": "“Loading...” while the session is restored"
+  },
+  {
+   "@id": "urn:ujg:odi-solid-file-manager:app-signin-flow",
+   "@type": "CompositeState",
+   "label": "Sign in",
+   "subjourneyRefs": [
+    "urn:ujg:odi-solid-file-manager:signin-journey"
+   ]
+  },
+  {
+   "@id": "urn:ujg:odi-solid-file-manager:app-storages-loading",
+   "@type": "State",
+   "label": "“Loading your Solid storages...”: storages named in the WebID profile; if none, the folders above the WebID are searched; if still none, the root of the WebID’s host is taken"
+  },
+  {
+   "@id": "urn:ujg:odi-solid-file-manager:app-storages-failed",
+   "@type": "State",
+   "label": "“Failed to Load Storages” with the error message and “Try Again”"
+  },
+  {
+   "@id": "urn:ujg:odi-solid-file-manager:app-home",
+   "@type": "State",
+   "label": "“My Solid Storages”: one row per storage; sidebar with “New” and “My Storages”, theme switch and profile picture at the top. A storage row has the same menu as a folder, so even a whole storage can be renamed, shared or deleted"
+  },
+  {
+   "@id": "urn:ujg:odi-solid-file-manager:app-browse-flow",
+   "@type": "CompositeState",
+   "label": "Browse a storage",
+   "subjourneyRefs": [
+    "urn:ujg:odi-solid-file-manager:browse-journey"
+   ]
+  },
+  {
+   "@id": "urn:ujg:odi-solid-file-manager:app-folder",
+   "@type": "State",
+   "label": "A folder is open: its files and folders; right-click or the ⋮ button on a row shows the actions"
+  },
+  {
+   "@id": "urn:ujg:odi-solid-file-manager:app-upload-flow",
+   "@type": "CompositeState",
+   "label": "Upload files or a folder",
+   "subjourneyRefs": [
+    "urn:ujg:odi-solid-file-manager:upload-journey"
+   ]
+  },
+  {
+   "@id": "urn:ujg:odi-solid-file-manager:app-newfolder-flow",
+   "@type": "CompositeState",
+   "label": "Create a folder",
+   "subjourneyRefs": [
+    "urn:ujg:odi-solid-file-manager:newfolder-journey"
+   ]
+  },
+  {
+   "@id": "urn:ujg:odi-solid-file-manager:app-preview-flow",
+   "@type": "CompositeState",
+   "label": "Preview a file",
+   "subjourneyRefs": [
+    "urn:ujg:odi-solid-file-manager:preview-journey"
+   ]
+  },
+  {
+   "@id": "urn:ujg:odi-solid-file-manager:app-download-flow",
+   "@type": "CompositeState",
+   "label": "Download",
+   "subjourneyRefs": [
+    "urn:ujg:odi-solid-file-manager:download-journey"
+   ]
+  },
+  {
+   "@id": "urn:ujg:odi-solid-file-manager:app-share-flow",
+   "@type": "CompositeState",
+   "label": "Share with people",
+   "subjourneyRefs": [
+    "urn:ujg:odi-solid-file-manager:share-journey"
+   ]
+  },
+  {
+   "@id": "urn:ujg:odi-solid-file-manager:app-access-flow",
+   "@type": "CompositeState",
+   "label": "See, change or remove access",
+   "subjourneyRefs": [
+    "urn:ujg:odi-solid-file-manager:access-journey"
+   ]
+  },
+  {
+   "@id": "urn:ujg:odi-solid-file-manager:app-rename-flow",
+   "@type": "CompositeState",
+   "label": "Rename",
+   "subjourneyRefs": [
+    "urn:ujg:odi-solid-file-manager:rename-journey"
+   ]
+  },
+  {
+   "@id": "urn:ujg:odi-solid-file-manager:app-move-flow",
+   "@type": "CompositeState",
+   "label": "Move a file",
+   "subjourneyRefs": [
+    "urn:ujg:odi-solid-file-manager:move-journey"
+   ]
+  },
+  {
+   "@id": "urn:ujg:odi-solid-file-manager:app-copy-flow",
+   "@type": "CompositeState",
+   "label": "Make a copy",
+   "subjourneyRefs": [
+    "urn:ujg:odi-solid-file-manager:copy-journey"
+   ]
+  },
+  {
+   "@id": "urn:ujg:odi-solid-file-manager:app-delete-flow",
+   "@type": "CompositeState",
+   "label": "Delete",
+   "subjourneyRefs": [
+    "urn:ujg:odi-solid-file-manager:delete-journey"
+   ]
+  },
+  {
+   "@id": "urn:ujg:odi-solid-file-manager:app-account-flow",
+   "@type": "CompositeState",
+   "label": "Profile menu",
+   "subjourneyRefs": [
+    "urn:ujg:odi-solid-file-manager:account-journey"
+   ]
+  },
+  {
+   "@id": "urn:ujg:odi-solid-file-manager:app-recipient-flow",
+   "@type": "CompositeState",
+   "label": "Open what someone shared with me",
+   "subjourneyRefs": [
+    "urn:ujg:odi-solid-file-manager:recipient-journey"
+   ]
+  },
+  {
+   "@id": "urn:ujg:odi-solid-file-manager:app-t1",
+   "@type": "Transition",
+   "label": "Session restored",
+   "from": "urn:ujg:odi-solid-file-manager:app-checking",
+   "to": "urn:ujg:odi-solid-file-manager:app-storages-loading",
+   "tags": [
+    "primary"
+   ]
+  },
+  {
+   "@id": "urn:ujg:odi-solid-file-manager:app-t2",
+   "@type": "Transition",
+   "label": "No session: sent to /login (a ?url=… in the address is dropped)",
+   "from": "urn:ujg:odi-solid-file-manager:app-checking",
+   "to": "urn:ujg:odi-solid-file-manager:app-signin-flow"
+  },
+  {
+   "@id": "urn:ujg:odi-solid-file-manager:app-t3",
+   "@type": "Transition",
+   "label": "Signed in",
+   "from": "urn:ujg:odi-solid-file-manager:app-signin-flow",
+   "to": "urn:ujg:odi-solid-file-manager:app-storages-loading",
+   "tags": [
+    "outcome"
+   ]
+  },
+  {
+   "@id": "urn:ujg:odi-solid-file-manager:app-t4",
+   "@type": "Transition",
+   "label": "Not signed in: open the app again",
+   "from": "urn:ujg:odi-solid-file-manager:app-signin-flow",
+   "to": "urn:ujg:odi-solid-file-manager:app-checking",
+   "tags": [
+    "cancel"
+   ]
+  },
+  {
+   "@id": "urn:ujg:odi-solid-file-manager:app-t5",
+   "@type": "Transition",
+   "label": "Storages found",
+   "from": "urn:ujg:odi-solid-file-manager:app-storages-loading",
+   "to": "urn:ujg:odi-solid-file-manager:app-home",
+   "tags": [
+    "primary"
+   ]
+  },
+  {
+   "@id": "urn:ujg:odi-solid-file-manager:app-t6",
+   "@type": "Transition",
+   "label": "This tab remembers its last folder: opens there",
+   "from": "urn:ujg:odi-solid-file-manager:app-storages-loading",
+   "to": "urn:ujg:odi-solid-file-manager:app-folder"
+  },
+  {
+   "@id": "urn:ujg:odi-solid-file-manager:app-t7",
+   "@type": "Transition",
+   "label": "The profile can’t be read",
+   "from": "urn:ujg:odi-solid-file-manager:app-storages-loading",
+   "to": "urn:ujg:odi-solid-file-manager:app-storages-failed",
+   "tags": [
+    "error"
+   ]
+  },
+  {
+   "@id": "urn:ujg:odi-solid-file-manager:app-t8",
+   "@type": "Transition",
+   "label": "Click “Try Again”: the page reloads",
+   "from": "urn:ujg:odi-solid-file-manager:app-storages-failed",
+   "to": "urn:ujg:odi-solid-file-manager:app-checking"
+  },
+  {
+   "@id": "urn:ujg:odi-solid-file-manager:app-t9",
+   "@type": "Transition",
+   "label": "Double-click a storage, or click it under “My Storages”",
+   "from": "urn:ujg:odi-solid-file-manager:app-home",
+   "to": "urn:ujg:odi-solid-file-manager:app-browse-flow",
+   "tags": [
+    "primary"
+   ]
+  },
+  {
+   "@id": "urn:ujg:odi-solid-file-manager:app-t10",
+   "@type": "Transition",
+   "label": "At the folder I was looking for",
+   "from": "urn:ujg:odi-solid-file-manager:app-browse-flow",
+   "to": "urn:ujg:odi-solid-file-manager:app-folder",
+   "tags": [
+    "primary"
+   ]
+  },
+  {
+   "@id": "urn:ujg:odi-solid-file-manager:app-t11",
+   "@type": "Transition",
+   "label": "Click “My Solid Storages” in the breadcrumb",
+   "from": "urn:ujg:odi-solid-file-manager:app-browse-flow",
+   "to": "urn:ujg:odi-solid-file-manager:app-home",
+   "tags": [
+    "back"
+   ]
+  },
+  {
+   "@id": "urn:ujg:odi-solid-file-manager:app-t12",
+   "@type": "Transition",
+   "label": "Go to another folder",
+   "from": "urn:ujg:odi-solid-file-manager:app-folder",
+   "to": "urn:ujg:odi-solid-file-manager:app-browse-flow"
+  },
+  {
+   "@id": "urn:ujg:odi-solid-file-manager:app-t13",
+   "@type": "Transition",
+   "label": "Click “My Solid Storages” in the breadcrumb",
+   "from": "urn:ujg:odi-solid-file-manager:app-folder",
+   "to": "urn:ujg:odi-solid-file-manager:app-home",
+   "tags": [
+    "back"
+   ]
+  },
+  {
+   "@id": "urn:ujg:odi-solid-file-manager:app-t14",
+   "@type": "Transition",
+   "label": "“New” → “File Upload” or “Folder Upload” with no storage open",
+   "from": "urn:ujg:odi-solid-file-manager:app-home",
+   "to": "urn:ujg:odi-solid-file-manager:app-upload-flow"
+  },
+  {
+   "@id": "urn:ujg:odi-solid-file-manager:app-t15",
+   "@type": "Transition",
+   "label": "Asked to select a storage first",
+   "from": "urn:ujg:odi-solid-file-manager:app-upload-flow",
+   "to": "urn:ujg:odi-solid-file-manager:app-home",
+   "tags": [
+    "error"
+   ]
+  },
+  {
+   "@id": "urn:ujg:odi-solid-file-manager:app-t16",
+   "@type": "Transition",
+   "label": "“New” → “File Upload” or “Folder Upload”, the same in the right-click menu, or drop files on the page",
+   "from": "urn:ujg:odi-solid-file-manager:app-folder",
+   "to": "urn:ujg:odi-solid-file-manager:app-upload-flow",
+   "tags": [
+    "primary"
+   ]
+  },
+  {
+   "@id": "urn:ujg:odi-solid-file-manager:app-t17",
+   "@type": "Transition",
+   "label": "Upload finished or cancelled; the list refreshes after about a second",
+   "from": "urn:ujg:odi-solid-file-manager:app-upload-flow",
+   "to": "urn:ujg:odi-solid-file-manager:app-folder"
+  },
+  {
+   "@id": "urn:ujg:odi-solid-file-manager:app-t18",
+   "@type": "Transition",
+   "label": "“New” → “New Folder”",
+   "from": "urn:ujg:odi-solid-file-manager:app-folder",
+   "to": "urn:ujg:odi-solid-file-manager:app-newfolder-flow"
+  },
+  {
+   "@id": "urn:ujg:odi-solid-file-manager:app-t19",
+   "@type": "Transition",
+   "label": "Dialog closed",
+   "from": "urn:ujg:odi-solid-file-manager:app-newfolder-flow",
+   "to": "urn:ujg:odi-solid-file-manager:app-folder"
+  },
+  {
+   "@id": "urn:ujg:odi-solid-file-manager:app-t20",
+   "@type": "Transition",
+   "label": "Double-click a file, or “Preview” in its menu",
+   "from": "urn:ujg:odi-solid-file-manager:app-folder",
+   "to": "urn:ujg:odi-solid-file-manager:app-preview-flow"
+  },
+  {
+   "@id": "urn:ujg:odi-solid-file-manager:app-t21",
+   "@type": "Transition",
+   "label": "Preview closed",
+   "from": "urn:ujg:odi-solid-file-manager:app-preview-flow",
+   "to": "urn:ujg:odi-solid-file-manager:app-folder",
+   "tags": [
+    "back"
+   ]
+  },
+  {
+   "@id": "urn:ujg:odi-solid-file-manager:app-t22",
+   "@type": "Transition",
+   "label": "“Download” in the menu of a file or folder",
+   "from": "urn:ujg:odi-solid-file-manager:app-folder",
+   "to": "urn:ujg:odi-solid-file-manager:app-download-flow"
+  },
+  {
+   "@id": "urn:ujg:odi-solid-file-manager:app-t23",
+   "@type": "Transition",
+   "label": "Download over",
+   "from": "urn:ujg:odi-solid-file-manager:app-download-flow",
+   "to": "urn:ujg:odi-solid-file-manager:app-folder",
+   "tags": [
+    "back"
+   ]
+  },
+  {
+   "@id": "urn:ujg:odi-solid-file-manager:app-t24",
+   "@type": "Transition",
+   "label": "“Share” in the menu of a file or folder",
+   "from": "urn:ujg:odi-solid-file-manager:app-folder",
+   "to": "urn:ujg:odi-solid-file-manager:app-share-flow",
+   "tags": [
+    "primary"
+   ]
+  },
+  {
+   "@id": "urn:ujg:odi-solid-file-manager:app-t25",
+   "@type": "Transition",
+   "label": "“Share” in the menu of a whole storage",
+   "from": "urn:ujg:odi-solid-file-manager:app-home",
+   "to": "urn:ujg:odi-solid-file-manager:app-share-flow"
+  },
+  {
+   "@id": "urn:ujg:odi-solid-file-manager:app-t26",
+   "@type": "Transition",
+   "label": "Sharing over, failed or cancelled",
+   "from": "urn:ujg:odi-solid-file-manager:app-share-flow",
+   "to": "urn:ujg:odi-solid-file-manager:app-folder"
+  },
+  {
+   "@id": "urn:ujg:odi-solid-file-manager:app-t27",
+   "@type": "Transition",
+   "label": "“Share” in the menu, to see who has access",
+   "from": "urn:ujg:odi-solid-file-manager:app-folder",
+   "to": "urn:ujg:odi-solid-file-manager:app-access-flow"
+  },
+  {
+   "@id": "urn:ujg:odi-solid-file-manager:app-t28",
+   "@type": "Transition",
+   "label": "Dialog closed",
+   "from": "urn:ujg:odi-solid-file-manager:app-access-flow",
+   "to": "urn:ujg:odi-solid-file-manager:app-folder",
+   "tags": [
+    "back"
+   ]
+  },
+  {
+   "@id": "urn:ujg:odi-solid-file-manager:app-t29",
+   "@type": "Transition",
+   "label": "“Rename” in the menu of a file or folder",
+   "from": "urn:ujg:odi-solid-file-manager:app-folder",
+   "to": "urn:ujg:odi-solid-file-manager:app-rename-flow"
+  },
+  {
+   "@id": "urn:ujg:odi-solid-file-manager:app-t30",
+   "@type": "Transition",
+   "label": "Dialog closed",
+   "from": "urn:ujg:odi-solid-file-manager:app-rename-flow",
+   "to": "urn:ujg:odi-solid-file-manager:app-folder"
+  },
+  {
+   "@id": "urn:ujg:odi-solid-file-manager:app-t31",
+   "@type": "Transition",
+   "label": "“Move” in the menu of a file (folders don’t have it)",
+   "from": "urn:ujg:odi-solid-file-manager:app-folder",
+   "to": "urn:ujg:odi-solid-file-manager:app-move-flow"
+  },
+  {
+   "@id": "urn:ujg:odi-solid-file-manager:app-t32",
+   "@type": "Transition",
+   "label": "Dialog closed",
+   "from": "urn:ujg:odi-solid-file-manager:app-move-flow",
+   "to": "urn:ujg:odi-solid-file-manager:app-folder"
+  },
+  {
+   "@id": "urn:ujg:odi-solid-file-manager:app-t33",
+   "@type": "Transition",
+   "label": "“Make a Copy” in the menu of a file (folders don’t have it)",
+   "from": "urn:ujg:odi-solid-file-manager:app-folder",
+   "to": "urn:ujg:odi-solid-file-manager:app-copy-flow"
+  },
+  {
+   "@id": "urn:ujg:odi-solid-file-manager:app-t34",
+   "@type": "Transition",
+   "label": "Copy finished or failed",
+   "from": "urn:ujg:odi-solid-file-manager:app-copy-flow",
+   "to": "urn:ujg:odi-solid-file-manager:app-folder"
+  },
+  {
+   "@id": "urn:ujg:odi-solid-file-manager:app-t35",
+   "@type": "Transition",
+   "label": "“Delete” in the menu of a file or folder",
+   "from": "urn:ujg:odi-solid-file-manager:app-folder",
+   "to": "urn:ujg:odi-solid-file-manager:app-delete-flow",
+   "tags": [
+    "delete"
+   ]
+  },
+  {
+   "@id": "urn:ujg:odi-solid-file-manager:app-t36",
+   "@type": "Transition",
+   "label": "“Delete” in the menu of a whole storage",
+   "from": "urn:ujg:odi-solid-file-manager:app-home",
+   "to": "urn:ujg:odi-solid-file-manager:app-delete-flow",
+   "tags": [
+    "delete"
+   ]
+  },
+  {
+   "@id": "urn:ujg:odi-solid-file-manager:app-t37",
+   "@type": "Transition",
+   "label": "Deleted, failed or cancelled",
+   "from": "urn:ujg:odi-solid-file-manager:app-delete-flow",
+   "to": "urn:ujg:odi-solid-file-manager:app-folder"
+  },
+  {
+   "@id": "urn:ujg:odi-solid-file-manager:app-t38",
+   "@type": "Transition",
+   "label": "Click the profile picture",
+   "from": "urn:ujg:odi-solid-file-manager:app-home",
+   "to": "urn:ujg:odi-solid-file-manager:app-account-flow"
+  },
+  {
+   "@id": "urn:ujg:odi-solid-file-manager:app-t39",
+   "@type": "Transition",
+   "label": "Menu closed",
+   "from": "urn:ujg:odi-solid-file-manager:app-account-flow",
+   "to": "urn:ujg:odi-solid-file-manager:app-home",
+   "tags": [
+    "back"
+   ]
+  },
+  {
+   "@id": "urn:ujg:odi-solid-file-manager:app-t40",
+   "@type": "Transition",
+   "label": "Signed out",
+   "from": "urn:ujg:odi-solid-file-manager:app-account-flow",
+   "to": "urn:ujg:odi-solid-file-manager:app-signin-flow"
+  },
+  {
+   "@id": "urn:ujg:odi-solid-file-manager:app-t41",
+   "@type": "Transition",
+   "label": "Look for files other people shared with me",
+   "from": "urn:ujg:odi-solid-file-manager:app-home",
+   "to": "urn:ujg:odi-solid-file-manager:app-recipient-flow"
+  },
+  {
+   "@id": "urn:ujg:odi-solid-file-manager:app-t42",
+   "@type": "Transition",
+   "label": "Not opened: only my own storages are listed",
+   "from": "urn:ujg:odi-solid-file-manager:app-recipient-flow",
+   "to": "urn:ujg:odi-solid-file-manager:app-home",
+   "tags": [
+    "back"
+   ]
+  },
+  {
+   "@id": "urn:ujg:odi-solid-file-manager:app-t43",
+   "@type": "Transition",
+   "label": "The other pod is in my list of storages: opened",
+   "from": "urn:ujg:odi-solid-file-manager:app-recipient-flow",
+   "to": "urn:ujg:odi-solid-file-manager:app-folder",
+   "tags": [
+    "outcome"
+   ]
+  },
+  {
+   "@id": "urn:ujg:odi-solid-file-manager:app-journey",
+   "@type": "Journey",
+   "label": "Solid File Manager (opening the app)",
+   "defaultEntryRef": "urn:ujg:odi-solid-file-manager:app-open-entry",
+   "entryRefs": [
+    "urn:ujg:odi-solid-file-manager:app-open-entry",
+    "urn:ujg:odi-solid-file-manager:app-got-link-entry"
+   ],
+   "stateRefs": [
+    "urn:ujg:odi-solid-file-manager:app-checking",
+    "urn:ujg:odi-solid-file-manager:app-signin-flow",
+    "urn:ujg:odi-solid-file-manager:app-storages-loading",
+    "urn:ujg:odi-solid-file-manager:app-storages-failed",
+    "urn:ujg:odi-solid-file-manager:app-home",
+    "urn:ujg:odi-solid-file-manager:app-browse-flow",
+    "urn:ujg:odi-solid-file-manager:app-folder",
+    "urn:ujg:odi-solid-file-manager:app-upload-flow",
+    "urn:ujg:odi-solid-file-manager:app-newfolder-flow",
+    "urn:ujg:odi-solid-file-manager:app-preview-flow",
+    "urn:ujg:odi-solid-file-manager:app-download-flow",
+    "urn:ujg:odi-solid-file-manager:app-share-flow",
+    "urn:ujg:odi-solid-file-manager:app-access-flow",
+    "urn:ujg:odi-solid-file-manager:app-rename-flow",
+    "urn:ujg:odi-solid-file-manager:app-move-flow",
+    "urn:ujg:odi-solid-file-manager:app-copy-flow",
+    "urn:ujg:odi-solid-file-manager:app-delete-flow",
+    "urn:ujg:odi-solid-file-manager:app-account-flow",
+    "urn:ujg:odi-solid-file-manager:app-recipient-flow"
+   ],
+   "transitionRefs": [
+    "urn:ujg:odi-solid-file-manager:app-t1",
+    "urn:ujg:odi-solid-file-manager:app-t2",
+    "urn:ujg:odi-solid-file-manager:app-t3",
+    "urn:ujg:odi-solid-file-manager:app-t4",
+    "urn:ujg:odi-solid-file-manager:app-t5",
+    "urn:ujg:odi-solid-file-manager:app-t6",
+    "urn:ujg:odi-solid-file-manager:app-t7",
+    "urn:ujg:odi-solid-file-manager:app-t8",
+    "urn:ujg:odi-solid-file-manager:app-t9",
+    "urn:ujg:odi-solid-file-manager:app-t10",
+    "urn:ujg:odi-solid-file-manager:app-t11",
+    "urn:ujg:odi-solid-file-manager:app-t12",
+    "urn:ujg:odi-solid-file-manager:app-t13",
+    "urn:ujg:odi-solid-file-manager:app-t14",
+    "urn:ujg:odi-solid-file-manager:app-t15",
+    "urn:ujg:odi-solid-file-manager:app-t16",
+    "urn:ujg:odi-solid-file-manager:app-t17",
+    "urn:ujg:odi-solid-file-manager:app-t18",
+    "urn:ujg:odi-solid-file-manager:app-t19",
+    "urn:ujg:odi-solid-file-manager:app-t20",
+    "urn:ujg:odi-solid-file-manager:app-t21",
+    "urn:ujg:odi-solid-file-manager:app-t22",
+    "urn:ujg:odi-solid-file-manager:app-t23",
+    "urn:ujg:odi-solid-file-manager:app-t24",
+    "urn:ujg:odi-solid-file-manager:app-t25",
+    "urn:ujg:odi-solid-file-manager:app-t26",
+    "urn:ujg:odi-solid-file-manager:app-t27",
+    "urn:ujg:odi-solid-file-manager:app-t28",
+    "urn:ujg:odi-solid-file-manager:app-t29",
+    "urn:ujg:odi-solid-file-manager:app-t30",
+    "urn:ujg:odi-solid-file-manager:app-t31",
+    "urn:ujg:odi-solid-file-manager:app-t32",
+    "urn:ujg:odi-solid-file-manager:app-t33",
+    "urn:ujg:odi-solid-file-manager:app-t34",
+    "urn:ujg:odi-solid-file-manager:app-t35",
+    "urn:ujg:odi-solid-file-manager:app-t36",
+    "urn:ujg:odi-solid-file-manager:app-t37",
+    "urn:ujg:odi-solid-file-manager:app-t38",
+    "urn:ujg:odi-solid-file-manager:app-t39",
+    "urn:ujg:odi-solid-file-manager:app-t40",
+    "urn:ujg:odi-solid-file-manager:app-t41",
+    "urn:ujg:odi-solid-file-manager:app-t42",
+    "urn:ujg:odi-solid-file-manager:app-t43"
+   ]
+  },
+  {
+   "@id": "urn:ujg:odi-solid-file-manager:signin-login-entry",
+   "@type": "JourneyEntry",
+   "label": "The login page opens",
+   "stateRef": "urn:ujg:odi-solid-file-manager:signin-page"
+  },
+  {
+   "@id": "urn:ujg:odi-solid-file-manager:signin-page",
+   "@type": "State",
+   "label": "/login: “Sign in” “to continue to Solid File Manager”; the provider last used in this browser is filled in (the form itself comes from the package solid-react-component)"
+  },
+  {
+   "@id": "urn:ujg:odi-solid-file-manager:signin-provider",
+   "@type": "State",
+   "label": "The Solid provider’s own sign-in page"
+  },
+  {
+   "@id": "urn:ujg:odi-solid-file-manager:signin-callback",
+   "@type": "State",
+   "label": "Back in the app: “Loading...” until the sign-in is complete"
+  },
+  {
+   "@id": "urn:ujg:odi-solid-file-manager:signin-stuck",
+   "@type": "State",
+   "label": "The sign-in page is there again, with the provider filled in but no word about what went wrong"
+  },
+  {
+   "@id": "urn:ujg:odi-solid-file-manager:signin-done-exit",
+   "@type": "JourneyExit",
+   "label": "Signed in, at “/”"
+  },
+  {
+   "@id": "urn:ujg:odi-solid-file-manager:signin-cancelled-exit",
+   "@type": "JourneyExit",
+   "label": "Not signed in"
+  },
+  {
+   "@id": "urn:ujg:odi-solid-file-manager:signin-t1",
+   "@type": "Transition",
+   "label": "Submit a provider; it is remembered in this browser",
+   "from": "urn:ujg:odi-solid-file-manager:signin-page",
+   "to": "urn:ujg:odi-solid-file-manager:signin-provider",
+   "tags": [
+    "primary"
+   ]
+  },
+  {
+   "@id": "urn:ujg:odi-solid-file-manager:signin-t2",
+   "@type": "Transition",
+   "label": "Leave the page",
+   "from": "urn:ujg:odi-solid-file-manager:signin-page",
+   "to": "urn:ujg:odi-solid-file-manager:signin-cancelled-exit",
+   "tags": [
+    "cancel"
+   ]
+  },
+  {
+   "@id": "urn:ujg:odi-solid-file-manager:signin-t3",
+   "@type": "Transition",
+   "label": "Already signed in: sent on to “/”",
+   "from": "urn:ujg:odi-solid-file-manager:signin-page",
+   "to": "urn:ujg:odi-solid-file-manager:signin-done-exit"
+  },
+  {
+   "@id": "urn:ujg:odi-solid-file-manager:signin-t4",
+   "@type": "Transition",
+   "label": "Sign in and give the app access",
+   "from": "urn:ujg:odi-solid-file-manager:signin-provider",
+   "to": "urn:ujg:odi-solid-file-manager:signin-callback",
+   "tags": [
+    "primary"
+   ]
+  },
+  {
+   "@id": "urn:ujg:odi-solid-file-manager:signin-t5",
+   "@type": "Transition",
+   "label": "Leave without signing in",
+   "from": "urn:ujg:odi-solid-file-manager:signin-provider",
+   "to": "urn:ujg:odi-solid-file-manager:signin-cancelled-exit",
+   "tags": [
+    "cancel"
+   ]
+  },
+  {
+   "@id": "urn:ujg:odi-solid-file-manager:signin-t6",
+   "@type": "Transition",
+   "label": "Session ready: the page loads “/”",
+   "from": "urn:ujg:odi-solid-file-manager:signin-callback",
+   "to": "urn:ujg:odi-solid-file-manager:signin-done-exit",
+   "tags": [
+    "outcome"
+   ]
+  },
+  {
+   "@id": "urn:ujg:odi-solid-file-manager:signin-t7",
+   "@type": "Transition",
+   "label": "The provider’s answer can’t be exchanged for a session",
+   "from": "urn:ujg:odi-solid-file-manager:signin-callback",
+   "to": "urn:ujg:odi-solid-file-manager:signin-stuck",
+   "tags": [
+    "error"
+   ]
+  },
+  {
+   "@id": "urn:ujg:odi-solid-file-manager:signin-t8",
+   "@type": "Transition",
+   "label": "Try again",
+   "from": "urn:ujg:odi-solid-file-manager:signin-stuck",
+   "to": "urn:ujg:odi-solid-file-manager:signin-page"
+  },
+  {
+   "@id": "urn:ujg:odi-solid-file-manager:signin-journey",
+   "@type": "Journey",
+   "label": "Sign in",
+   "defaultEntryRef": "urn:ujg:odi-solid-file-manager:signin-login-entry",
+   "entryRefs": [
+    "urn:ujg:odi-solid-file-manager:signin-login-entry"
+   ],
+   "stateRefs": [
+    "urn:ujg:odi-solid-file-manager:signin-page",
+    "urn:ujg:odi-solid-file-manager:signin-provider",
+    "urn:ujg:odi-solid-file-manager:signin-callback",
+    "urn:ujg:odi-solid-file-manager:signin-stuck"
+   ],
+   "transitionRefs": [
+    "urn:ujg:odi-solid-file-manager:signin-t1",
+    "urn:ujg:odi-solid-file-manager:signin-t2",
+    "urn:ujg:odi-solid-file-manager:signin-t3",
+    "urn:ujg:odi-solid-file-manager:signin-t4",
+    "urn:ujg:odi-solid-file-manager:signin-t5",
+    "urn:ujg:odi-solid-file-manager:signin-t6",
+    "urn:ujg:odi-solid-file-manager:signin-t7",
+    "urn:ujg:odi-solid-file-manager:signin-t8"
+   ],
+   "exitRefs": [
+    "urn:ujg:odi-solid-file-manager:signin-done-exit",
+    "urn:ujg:odi-solid-file-manager:signin-cancelled-exit"
+   ]
+  },
+  {
+   "@id": "urn:ujg:odi-solid-file-manager:browse-storage-entry",
+   "@type": "JourneyEntry",
+   "label": "Open a storage",
+   "stateRef": "urn:ujg:odi-solid-file-manager:browse-loading"
+  },
+  {
+   "@id": "urn:ujg:odi-solid-file-manager:browse-loading",
+   "@type": "State",
+   "label": "“Loading folder contents...”"
+  },
+  {
+   "@id": "urn:ujg:odi-solid-file-manager:browse-list",
+   "@type": "State",
+   "label": "The folder: folders first, then files, with date and size; the number of items on the right; breadcrumb from “My Solid Storages” down; the address shows ?url=…, but as a link it doesn’t lead back here in a new tab"
+  },
+  {
+   "@id": "urn:ujg:odi-solid-file-manager:browse-empty",
+   "@type": "State",
+   "label": "“No files or folders”"
+  },
+  {
+   "@id": "urn:ujg:odi-solid-file-manager:browse-tree",
+   "@type": "State",
+   "label": "“My Storages” in the sidebar: folders open and close with the arrow (on small screens the sidebar opens from the header)"
+  },
+  {
+   "@id": "urn:ujg:odi-solid-file-manager:browse-tree-failed",
+   "@type": "State",
+   "label": "“Failed to load folders” under that folder"
+  },
+  {
+   "@id": "urn:ujg:odi-solid-file-manager:browse-failed",
+   "@type": "State",
+   "label": "“Failed to Load Container Contents” fills the whole page, with the error message and “Try Again”"
+  },
+  {
+   "@id": "urn:ujg:odi-solid-file-manager:browse-failed-root",
+   "@type": "State",
+   "label": "The storage’s top folder itself fails: “Try Again” goes to the folder that is already open, so nothing happens"
+  },
+  {
+   "@id": "urn:ujg:odi-solid-file-manager:browse-found-exit",
+   "@type": "JourneyExit",
+   "label": "At the folder"
+  },
+  {
+   "@id": "urn:ujg:odi-solid-file-manager:browse-storages-exit",
+   "@type": "JourneyExit",
+   "label": "Back at the list of storages"
+  },
+  {
+   "@id": "urn:ujg:odi-solid-file-manager:browse-t1",
+   "@type": "Transition",
+   "label": "Contents loaded",
+   "from": "urn:ujg:odi-solid-file-manager:browse-loading",
+   "to": "urn:ujg:odi-solid-file-manager:browse-list",
+   "tags": [
+    "primary"
+   ]
+  },
+  {
+   "@id": "urn:ujg:odi-solid-file-manager:browse-t2",
+   "@type": "Transition",
+   "label": "Nothing in the folder",
+   "from": "urn:ujg:odi-solid-file-manager:browse-loading",
+   "to": "urn:ujg:odi-solid-file-manager:browse-empty"
+  },
+  {
+   "@id": "urn:ujg:odi-solid-file-manager:browse-t3",
+   "@type": "Transition",
+   "label": "Folder missing, no access or no connection",
+   "from": "urn:ujg:odi-solid-file-manager:browse-loading",
+   "to": "urn:ujg:odi-solid-file-manager:browse-failed",
+   "tags": [
+    "error"
+   ]
+  },
+  {
+   "@id": "urn:ujg:odi-solid-file-manager:browse-t4",
+   "@type": "Transition",
+   "label": "The same at the top of the storage",
+   "from": "urn:ujg:odi-solid-file-manager:browse-loading",
+   "to": "urn:ujg:odi-solid-file-manager:browse-failed-root",
+   "tags": [
+    "error"
+   ]
+  },
+  {
+   "@id": "urn:ujg:odi-solid-file-manager:browse-t5",
+   "@type": "Transition",
+   "label": "Click “Try Again”: goes to the top of the storage, not back to the folder",
+   "from": "urn:ujg:odi-solid-file-manager:browse-failed",
+   "to": "urn:ujg:odi-solid-file-manager:browse-loading"
+  },
+  {
+   "@id": "urn:ujg:odi-solid-file-manager:browse-t6",
+   "@type": "Transition",
+   "label": "Open the app in a new tab",
+   "from": "urn:ujg:odi-solid-file-manager:browse-failed-root",
+   "to": "urn:ujg:odi-solid-file-manager:browse-storages-exit"
+  },
+  {
+   "@id": "urn:ujg:odi-solid-file-manager:browse-t7",
+   "@type": "Transition",
+   "label": "Double-click a folder, or click a breadcrumb entry",
+   "from": "urn:ujg:odi-solid-file-manager:browse-list",
+   "to": "urn:ujg:odi-solid-file-manager:browse-loading",
+   "tags": [
+    "primary"
+   ]
+  },
+  {
+   "@id": "urn:ujg:odi-solid-file-manager:browse-t8",
+   "@type": "Transition",
+   "label": "Click a row to highlight it (nothing else depends on it), or switch “List view” / “Grid view” (remembered in this browser)",
+   "from": "urn:ujg:odi-solid-file-manager:browse-list",
+   "to": "urn:ujg:odi-solid-file-manager:browse-list"
+  },
+  {
+   "@id": "urn:ujg:odi-solid-file-manager:browse-t9",
+   "@type": "Transition",
+   "label": "Look for a folder in the sidebar",
+   "from": "urn:ujg:odi-solid-file-manager:browse-list",
+   "to": "urn:ujg:odi-solid-file-manager:browse-tree"
+  },
+  {
+   "@id": "urn:ujg:odi-solid-file-manager:browse-t10",
+   "@type": "Transition",
+   "label": "Click a folder’s name",
+   "from": "urn:ujg:odi-solid-file-manager:browse-tree",
+   "to": "urn:ujg:odi-solid-file-manager:browse-loading"
+  },
+  {
+   "@id": "urn:ujg:odi-solid-file-manager:browse-t11",
+   "@type": "Transition",
+   "label": "Open a folder that can’t be read",
+   "from": "urn:ujg:odi-solid-file-manager:browse-tree",
+   "to": "urn:ujg:odi-solid-file-manager:browse-tree-failed",
+   "tags": [
+    "error"
+   ]
+  },
+  {
+   "@id": "urn:ujg:odi-solid-file-manager:browse-t12",
+   "@type": "Transition",
+   "label": "Close the folder; opening it again retries",
+   "from": "urn:ujg:odi-solid-file-manager:browse-tree-failed",
+   "to": "urn:ujg:odi-solid-file-manager:browse-tree"
+  },
+  {
+   "@id": "urn:ujg:odi-solid-file-manager:browse-t13",
+   "@type": "Transition",
+   "label": "Found it",
+   "from": "urn:ujg:odi-solid-file-manager:browse-list",
+   "to": "urn:ujg:odi-solid-file-manager:browse-found-exit",
+   "tags": [
+    "outcome"
+   ]
+  },
+  {
+   "@id": "urn:ujg:odi-solid-file-manager:browse-t14",
+   "@type": "Transition",
+   "label": "Click “My Solid Storages”; often it takes a second click, the first one only leads to the top of the storage",
+   "from": "urn:ujg:odi-solid-file-manager:browse-list",
+   "to": "urn:ujg:odi-solid-file-manager:browse-storages-exit",
+   "tags": [
+    "back"
+   ]
+  },
+  {
+   "@id": "urn:ujg:odi-solid-file-manager:browse-t15",
+   "@type": "Transition",
+   "label": "Use the empty folder, for example to upload",
+   "from": "urn:ujg:odi-solid-file-manager:browse-empty",
+   "to": "urn:ujg:odi-solid-file-manager:browse-found-exit"
+  },
+  {
+   "@id": "urn:ujg:odi-solid-file-manager:browse-t16",
+   "@type": "Transition",
+   "label": "Click a breadcrumb entry",
+   "from": "urn:ujg:odi-solid-file-manager:browse-empty",
+   "to": "urn:ujg:odi-solid-file-manager:browse-loading",
+   "tags": [
+    "back"
+   ]
+  },
+  {
+   "@id": "urn:ujg:odi-solid-file-manager:browse-journey",
+   "@type": "Journey",
+   "label": "Browse storages and folders",
+   "defaultEntryRef": "urn:ujg:odi-solid-file-manager:browse-storage-entry",
+   "entryRefs": [
+    "urn:ujg:odi-solid-file-manager:browse-storage-entry"
+   ],
+   "stateRefs": [
+    "urn:ujg:odi-solid-file-manager:browse-loading",
+    "urn:ujg:odi-solid-file-manager:browse-list",
+    "urn:ujg:odi-solid-file-manager:browse-empty",
+    "urn:ujg:odi-solid-file-manager:browse-tree",
+    "urn:ujg:odi-solid-file-manager:browse-tree-failed",
+    "urn:ujg:odi-solid-file-manager:browse-failed",
+    "urn:ujg:odi-solid-file-manager:browse-failed-root"
+   ],
+   "transitionRefs": [
+    "urn:ujg:odi-solid-file-manager:browse-t1",
+    "urn:ujg:odi-solid-file-manager:browse-t2",
+    "urn:ujg:odi-solid-file-manager:browse-t3",
+    "urn:ujg:odi-solid-file-manager:browse-t4",
+    "urn:ujg:odi-solid-file-manager:browse-t5",
+    "urn:ujg:odi-solid-file-manager:browse-t6",
+    "urn:ujg:odi-solid-file-manager:browse-t7",
+    "urn:ujg:odi-solid-file-manager:browse-t8",
+    "urn:ujg:odi-solid-file-manager:browse-t9",
+    "urn:ujg:odi-solid-file-manager:browse-t10",
+    "urn:ujg:odi-solid-file-manager:browse-t11",
+    "urn:ujg:odi-solid-file-manager:browse-t12",
+    "urn:ujg:odi-solid-file-manager:browse-t13",
+    "urn:ujg:odi-solid-file-manager:browse-t14",
+    "urn:ujg:odi-solid-file-manager:browse-t15",
+    "urn:ujg:odi-solid-file-manager:browse-t16"
+   ],
+   "exitRefs": [
+    "urn:ujg:odi-solid-file-manager:browse-found-exit",
+    "urn:ujg:odi-solid-file-manager:browse-storages-exit"
+   ]
+  },
+  {
+   "@id": "urn:ujg:odi-solid-file-manager:upload-start-entry",
+   "@type": "JourneyEntry",
+   "label": "Start an upload",
+   "stateRef": "urn:ujg:odi-solid-file-manager:upload-start"
+  },
+  {
+   "@id": "urn:ujg:odi-solid-file-manager:upload-start",
+   "@type": "State",
+   "label": "“New” (or right-click on the empty area): “File Upload”, “Folder Upload”; or drag from the computer"
+  },
+  {
+   "@id": "urn:ujg:odi-solid-file-manager:upload-no-storage",
+   "@type": "State",
+   "label": "Message “Please select a storage first.”"
+  },
+  {
+   "@id": "urn:ujg:odi-solid-file-manager:upload-file-picker",
+   "@type": "State",
+   "label": "The browser’s file picker, several files allowed"
+  },
+  {
+   "@id": "urn:ujg:odi-solid-file-manager:upload-folder-picker",
+   "@type": "State",
+   "label": "The browser’s folder picker"
+  },
+  {
+   "@id": "urn:ujg:odi-solid-file-manager:upload-drop",
+   "@type": "State",
+   "label": "While dragging: “Drop files or folders to upload” “They will be uploaded to the current folder”. Of several files dropped together only the first is uploaded, without a word about the others (tested in Chromium)"
+  },
+  {
+   "@id": "urn:ujg:odi-solid-file-manager:upload-check",
+   "@type": "State",
+   "label": "Names are compared with the files already in the folder"
+  },
+  {
+   "@id": "urn:ujg:odi-solid-file-manager:upload-uploading",
+   "@type": "State",
+   "label": "Files are uploaded one after the other; no progress is shown"
+  },
+  {
+   "@id": "urn:ujg:odi-solid-file-manager:upload-conflict",
+   "@type": "State",
+   "label": "“File already exists”: “A file named \"…\" already exists in this folder. Do you want to replace it or keep both?” Asked per file, after the new files are uploaded"
+  },
+  {
+   "@id": "urn:ujg:odi-solid-file-manager:upload-folder-uploading",
+   "@type": "State",
+   "label": "Subfolders are created and all files uploaded; no progress. A file with the same name is overwritten without asking; for an existing folder at most “Folder \"…\" already exists” appears"
+  },
+  {
+   "@id": "urn:ujg:odi-solid-file-manager:upload-done",
+   "@type": "State",
+   "label": "“File uploaded successfully” or “… files uploaded successfully”"
+  },
+  {
+   "@id": "urn:ujg:odi-solid-file-manager:upload-failed",
+   "@type": "State",
+   "label": "“Failed to upload \"…\"” or “Failed to upload … files”; the reason is not given. Files that did work stay"
+  },
+  {
+   "@id": "urn:ujg:odi-solid-file-manager:upload-unsupported",
+   "@type": "State",
+   "label": "“Folder drag-and-drop is not supported in this browser. Please use the 'Folder Upload' button in the menu.” (only from the code, not tested)"
+  },
+  {
+   "@id": "urn:ujg:odi-solid-file-manager:upload-uploaded-exit",
+   "@type": "JourneyExit",
+   "label": "In the pod; the list refreshes"
+  },
+  {
+   "@id": "urn:ujg:odi-solid-file-manager:upload-closed-exit",
+   "@type": "JourneyExit",
+   "label": "Nothing uploaded"
+  },
+  {
+   "@id": "urn:ujg:odi-solid-file-manager:upload-needs-storage-exit",
+   "@type": "JourneyExit",
+   "label": "No storage open: pick one first"
+  },
+  {
+   "@id": "urn:ujg:odi-solid-file-manager:upload-t1",
+   "@type": "Transition",
+   "label": "No storage is open",
+   "from": "urn:ujg:odi-solid-file-manager:upload-start",
+   "to": "urn:ujg:odi-solid-file-manager:upload-no-storage",
+   "tags": [
+    "error"
+   ]
+  },
+  {
+   "@id": "urn:ujg:odi-solid-file-manager:upload-t2",
+   "@type": "Transition",
+   "label": "Open a storage, then try again",
+   "from": "urn:ujg:odi-solid-file-manager:upload-no-storage",
+   "to": "urn:ujg:odi-solid-file-manager:upload-needs-storage-exit"
+  },
+  {
+   "@id": "urn:ujg:odi-solid-file-manager:upload-t3",
+   "@type": "Transition",
+   "label": "“File Upload”",
+   "from": "urn:ujg:odi-solid-file-manager:upload-start",
+   "to": "urn:ujg:odi-solid-file-manager:upload-file-picker",
+   "tags": [
+    "primary"
+   ]
+  },
+  {
+   "@id": "urn:ujg:odi-solid-file-manager:upload-t4",
+   "@type": "Transition",
+   "label": "“Folder Upload”",
+   "from": "urn:ujg:odi-solid-file-manager:upload-start",
+   "to": "urn:ujg:odi-solid-file-manager:upload-folder-picker"
+  },
+  {
+   "@id": "urn:ujg:odi-solid-file-manager:upload-t5",
+   "@type": "Transition",
+   "label": "Drag files or a folder over the page",
+   "from": "urn:ujg:odi-solid-file-manager:upload-start",
+   "to": "urn:ujg:odi-solid-file-manager:upload-drop"
+  },
+  {
+   "@id": "urn:ujg:odi-solid-file-manager:upload-t6",
+   "@type": "Transition",
+   "label": "Choose files",
+   "from": "urn:ujg:odi-solid-file-manager:upload-file-picker",
+   "to": "urn:ujg:odi-solid-file-manager:upload-check",
+   "tags": [
+    "primary"
+   ]
+  },
+  {
+   "@id": "urn:ujg:odi-solid-file-manager:upload-t7",
+   "@type": "Transition",
+   "label": "Close the picker",
+   "from": "urn:ujg:odi-solid-file-manager:upload-file-picker",
+   "to": "urn:ujg:odi-solid-file-manager:upload-closed-exit",
+   "tags": [
+    "cancel"
+   ]
+  },
+  {
+   "@id": "urn:ujg:odi-solid-file-manager:upload-t8",
+   "@type": "Transition",
+   "label": "Choose a folder",
+   "from": "urn:ujg:odi-solid-file-manager:upload-folder-picker",
+   "to": "urn:ujg:odi-solid-file-manager:upload-folder-uploading",
+   "tags": [
+    "pod-write"
+   ]
+  },
+  {
+   "@id": "urn:ujg:odi-solid-file-manager:upload-t9",
+   "@type": "Transition",
+   "label": "Close the picker",
+   "from": "urn:ujg:odi-solid-file-manager:upload-folder-picker",
+   "to": "urn:ujg:odi-solid-file-manager:upload-closed-exit",
+   "tags": [
+    "cancel"
+   ]
+  },
+  {
+   "@id": "urn:ujg:odi-solid-file-manager:upload-t10",
+   "@type": "Transition",
+   "label": "Drop files",
+   "from": "urn:ujg:odi-solid-file-manager:upload-drop",
+   "to": "urn:ujg:odi-solid-file-manager:upload-check"
+  },
+  {
+   "@id": "urn:ujg:odi-solid-file-manager:upload-t11",
+   "@type": "Transition",
+   "label": "Drop a folder, in a browser that can read dropped folders",
+   "from": "urn:ujg:odi-solid-file-manager:upload-drop",
+   "to": "urn:ujg:odi-solid-file-manager:upload-folder-uploading",
+   "tags": [
+    "pod-write"
+   ]
+  },
+  {
+   "@id": "urn:ujg:odi-solid-file-manager:upload-t12",
+   "@type": "Transition",
+   "label": "The browser can’t read dropped folders",
+   "from": "urn:ujg:odi-solid-file-manager:upload-drop",
+   "to": "urn:ujg:odi-solid-file-manager:upload-unsupported",
+   "tags": [
+    "error"
+   ]
+  },
+  {
+   "@id": "urn:ujg:odi-solid-file-manager:upload-t13",
+   "@type": "Transition",
+   "label": "Drop while no storage is open",
+   "from": "urn:ujg:odi-solid-file-manager:upload-drop",
+   "to": "urn:ujg:odi-solid-file-manager:upload-no-storage",
+   "tags": [
+    "error"
+   ]
+  },
+  {
+   "@id": "urn:ujg:odi-solid-file-manager:upload-t14",
+   "@type": "Transition",
+   "label": "Drag out of the page again",
+   "from": "urn:ujg:odi-solid-file-manager:upload-drop",
+   "to": "urn:ujg:odi-solid-file-manager:upload-closed-exit",
+   "tags": [
+    "cancel"
+   ]
+  },
+  {
+   "@id": "urn:ujg:odi-solid-file-manager:upload-t15",
+   "@type": "Transition",
+   "label": "Use “Folder Upload” instead",
+   "from": "urn:ujg:odi-solid-file-manager:upload-unsupported",
+   "to": "urn:ujg:odi-solid-file-manager:upload-start"
+  },
+  {
+   "@id": "urn:ujg:odi-solid-file-manager:upload-t16",
+   "@type": "Transition",
+   "label": "There are files with new names",
+   "from": "urn:ujg:odi-solid-file-manager:upload-check",
+   "to": "urn:ujg:odi-solid-file-manager:upload-uploading",
+   "tags": [
+    "primary",
+    "pod-write"
+   ]
+  },
+  {
+   "@id": "urn:ujg:odi-solid-file-manager:upload-t17",
+   "@type": "Transition",
+   "label": "Only names that already exist",
+   "from": "urn:ujg:odi-solid-file-manager:upload-check",
+   "to": "urn:ujg:odi-solid-file-manager:upload-conflict"
+  },
+  {
+   "@id": "urn:ujg:odi-solid-file-manager:upload-t18",
+   "@type": "Transition",
+   "label": "The folder can’t be read: “Failed to upload files”",
+   "from": "urn:ujg:odi-solid-file-manager:upload-check",
+   "to": "urn:ujg:odi-solid-file-manager:upload-failed",
+   "tags": [
+    "error"
+   ]
+  },
+  {
+   "@id": "urn:ujg:odi-solid-file-manager:upload-t19",
+   "@type": "Transition",
+   "label": "New files done, some names already exist",
+   "from": "urn:ujg:odi-solid-file-manager:upload-uploading",
+   "to": "urn:ujg:odi-solid-file-manager:upload-conflict"
+  },
+  {
+   "@id": "urn:ujg:odi-solid-file-manager:upload-t20",
+   "@type": "Transition",
+   "label": "Uploaded",
+   "from": "urn:ujg:odi-solid-file-manager:upload-uploading",
+   "to": "urn:ujg:odi-solid-file-manager:upload-done",
+   "tags": [
+    "primary"
+   ]
+  },
+  {
+   "@id": "urn:ujg:odi-solid-file-manager:upload-t21",
+   "@type": "Transition",
+   "label": "A file is refused or the connection drops",
+   "from": "urn:ujg:odi-solid-file-manager:upload-uploading",
+   "to": "urn:ujg:odi-solid-file-manager:upload-failed",
+   "tags": [
+    "error"
+   ]
+  },
+  {
+   "@id": "urn:ujg:odi-solid-file-manager:upload-t22",
+   "@type": "Transition",
+   "label": "Next file with an existing name",
+   "from": "urn:ujg:odi-solid-file-manager:upload-conflict",
+   "to": "urn:ujg:odi-solid-file-manager:upload-conflict"
+  },
+  {
+   "@id": "urn:ujg:odi-solid-file-manager:upload-t23",
+   "@type": "Transition",
+   "label": "“Replace”: overwrites the file at its address",
+   "from": "urn:ujg:odi-solid-file-manager:upload-conflict",
+   "to": "urn:ujg:odi-solid-file-manager:upload-done",
+   "tags": [
+    "pod-write"
+   ]
+  },
+  {
+   "@id": "urn:ujg:odi-solid-file-manager:upload-t24",
+   "@type": "Transition",
+   "label": "“Keep both”: saved as “name (1)”, “name (2)” …",
+   "from": "urn:ujg:odi-solid-file-manager:upload-conflict",
+   "to": "urn:ujg:odi-solid-file-manager:upload-done",
+   "tags": [
+    "pod-write"
+   ]
+  },
+  {
+   "@id": "urn:ujg:odi-solid-file-manager:upload-t25",
+   "@type": "Transition",
+   "label": "The upload is refused",
+   "from": "urn:ujg:odi-solid-file-manager:upload-conflict",
+   "to": "urn:ujg:odi-solid-file-manager:upload-failed",
+   "tags": [
+    "error"
+   ]
+  },
+  {
+   "@id": "urn:ujg:odi-solid-file-manager:upload-t26",
+   "@type": "Transition",
+   "label": "“Cancel”: this file is skipped without a message",
+   "from": "urn:ujg:odi-solid-file-manager:upload-conflict",
+   "to": "urn:ujg:odi-solid-file-manager:upload-closed-exit",
+   "tags": [
+    "cancel"
+   ]
+  },
+  {
+   "@id": "urn:ujg:odi-solid-file-manager:upload-t27",
+   "@type": "Transition",
+   "label": "All files uploaded",
+   "from": "urn:ujg:odi-solid-file-manager:upload-folder-uploading",
+   "to": "urn:ujg:odi-solid-file-manager:upload-done"
+  },
+  {
+   "@id": "urn:ujg:odi-solid-file-manager:upload-t28",
+   "@type": "Transition",
+   "label": "Some files failed",
+   "from": "urn:ujg:odi-solid-file-manager:upload-folder-uploading",
+   "to": "urn:ujg:odi-solid-file-manager:upload-failed",
+   "tags": [
+    "error"
+   ]
+  },
+  {
+   "@id": "urn:ujg:odi-solid-file-manager:upload-t29",
+   "@type": "Transition",
+   "label": "Back to the list",
+   "from": "urn:ujg:odi-solid-file-manager:upload-done",
+   "to": "urn:ujg:odi-solid-file-manager:upload-uploaded-exit",
+   "tags": [
+    "outcome"
+   ]
+  },
+  {
+   "@id": "urn:ujg:odi-solid-file-manager:upload-t30",
+   "@type": "Transition",
+   "label": "Some files did work",
+   "from": "urn:ujg:odi-solid-file-manager:upload-failed",
+   "to": "urn:ujg:odi-solid-file-manager:upload-uploaded-exit"
+  },
+  {
+   "@id": "urn:ujg:odi-solid-file-manager:upload-t31",
+   "@type": "Transition",
+   "label": "None worked",
+   "from": "urn:ujg:odi-solid-file-manager:upload-failed",
+   "to": "urn:ujg:odi-solid-file-manager:upload-closed-exit"
+  },
+  {
+   "@id": "urn:ujg:odi-solid-file-manager:upload-journey",
+   "@type": "Journey",
+   "label": "Upload files or a folder",
+   "defaultEntryRef": "urn:ujg:odi-solid-file-manager:upload-start-entry",
+   "entryRefs": [
+    "urn:ujg:odi-solid-file-manager:upload-start-entry"
+   ],
+   "stateRefs": [
+    "urn:ujg:odi-solid-file-manager:upload-start",
+    "urn:ujg:odi-solid-file-manager:upload-no-storage",
+    "urn:ujg:odi-solid-file-manager:upload-file-picker",
+    "urn:ujg:odi-solid-file-manager:upload-folder-picker",
+    "urn:ujg:odi-solid-file-manager:upload-drop",
+    "urn:ujg:odi-solid-file-manager:upload-check",
+    "urn:ujg:odi-solid-file-manager:upload-uploading",
+    "urn:ujg:odi-solid-file-manager:upload-conflict",
+    "urn:ujg:odi-solid-file-manager:upload-folder-uploading",
+    "urn:ujg:odi-solid-file-manager:upload-done",
+    "urn:ujg:odi-solid-file-manager:upload-failed",
+    "urn:ujg:odi-solid-file-manager:upload-unsupported"
+   ],
+   "transitionRefs": [
+    "urn:ujg:odi-solid-file-manager:upload-t1",
+    "urn:ujg:odi-solid-file-manager:upload-t2",
+    "urn:ujg:odi-solid-file-manager:upload-t3",
+    "urn:ujg:odi-solid-file-manager:upload-t4",
+    "urn:ujg:odi-solid-file-manager:upload-t5",
+    "urn:ujg:odi-solid-file-manager:upload-t6",
+    "urn:ujg:odi-solid-file-manager:upload-t7",
+    "urn:ujg:odi-solid-file-manager:upload-t8",
+    "urn:ujg:odi-solid-file-manager:upload-t9",
+    "urn:ujg:odi-solid-file-manager:upload-t10",
+    "urn:ujg:odi-solid-file-manager:upload-t11",
+    "urn:ujg:odi-solid-file-manager:upload-t12",
+    "urn:ujg:odi-solid-file-manager:upload-t13",
+    "urn:ujg:odi-solid-file-manager:upload-t14",
+    "urn:ujg:odi-solid-file-manager:upload-t15",
+    "urn:ujg:odi-solid-file-manager:upload-t16",
+    "urn:ujg:odi-solid-file-manager:upload-t17",
+    "urn:ujg:odi-solid-file-manager:upload-t18",
+    "urn:ujg:odi-solid-file-manager:upload-t19",
+    "urn:ujg:odi-solid-file-manager:upload-t20",
+    "urn:ujg:odi-solid-file-manager:upload-t21",
+    "urn:ujg:odi-solid-file-manager:upload-t22",
+    "urn:ujg:odi-solid-file-manager:upload-t23",
+    "urn:ujg:odi-solid-file-manager:upload-t24",
+    "urn:ujg:odi-solid-file-manager:upload-t25",
+    "urn:ujg:odi-solid-file-manager:upload-t26",
+    "urn:ujg:odi-solid-file-manager:upload-t27",
+    "urn:ujg:odi-solid-file-manager:upload-t28",
+    "urn:ujg:odi-solid-file-manager:upload-t29",
+    "urn:ujg:odi-solid-file-manager:upload-t30",
+    "urn:ujg:odi-solid-file-manager:upload-t31"
+   ],
+   "exitRefs": [
+    "urn:ujg:odi-solid-file-manager:upload-uploaded-exit",
+    "urn:ujg:odi-solid-file-manager:upload-closed-exit",
+    "urn:ujg:odi-solid-file-manager:upload-needs-storage-exit"
+   ]
+  },
+  {
+   "@id": "urn:ujg:odi-solid-file-manager:newfolder-open-entry",
+   "@type": "JourneyEntry",
+   "label": "“New Folder”",
+   "stateRef": "urn:ujg:odi-solid-file-manager:newfolder-dialog"
+  },
+  {
+   "@id": "urn:ujg:odi-solid-file-manager:newfolder-dialog",
+   "@type": "State",
+   "label": "“New folder”: “Enter a name for the new folder.”, filled in with “Untitled folder”; “Create” is off while the name is empty"
+  },
+  {
+   "@id": "urn:ujg:odi-solid-file-manager:newfolder-creating",
+   "@type": "State",
+   "label": "The folder is created; the characters < > : \" / \\ | ? * are removed from the name without a word"
+  },
+  {
+   "@id": "urn:ujg:odi-solid-file-manager:newfolder-failed",
+   "@type": "State",
+   "label": "“Failed to create folder: …”; the dialog stays open. The message sits blurred behind the open dialog"
+  },
+  {
+   "@id": "urn:ujg:odi-solid-file-manager:newfolder-created-exit",
+   "@type": "JourneyExit",
+   "label": "“Folder \"…\" created successfully”"
+  },
+  {
+   "@id": "urn:ujg:odi-solid-file-manager:newfolder-cancelled-exit",
+   "@type": "JourneyExit",
+   "label": "No folder created"
+  },
+  {
+   "@id": "urn:ujg:odi-solid-file-manager:newfolder-t1",
+   "@type": "Transition",
+   "label": "“Create” or Enter",
+   "from": "urn:ujg:odi-solid-file-manager:newfolder-dialog",
+   "to": "urn:ujg:odi-solid-file-manager:newfolder-creating",
+   "tags": [
+    "primary",
+    "pod-write"
+   ]
+  },
+  {
+   "@id": "urn:ujg:odi-solid-file-manager:newfolder-t2",
+   "@type": "Transition",
+   "label": "“Cancel”, × or Esc",
+   "from": "urn:ujg:odi-solid-file-manager:newfolder-dialog",
+   "to": "urn:ujg:odi-solid-file-manager:newfolder-cancelled-exit",
+   "tags": [
+    "cancel"
+   ]
+  },
+  {
+   "@id": "urn:ujg:odi-solid-file-manager:newfolder-t3",
+   "@type": "Transition",
+   "label": "Created",
+   "from": "urn:ujg:odi-solid-file-manager:newfolder-creating",
+   "to": "urn:ujg:odi-solid-file-manager:newfolder-created-exit",
+   "tags": [
+    "outcome"
+   ]
+  },
+  {
+   "@id": "urn:ujg:odi-solid-file-manager:newfolder-t4",
+   "@type": "Transition",
+   "label": "The server refuses, for example no write access",
+   "from": "urn:ujg:odi-solid-file-manager:newfolder-creating",
+   "to": "urn:ujg:odi-solid-file-manager:newfolder-failed",
+   "tags": [
+    "error"
+   ]
+  },
+  {
+   "@id": "urn:ujg:odi-solid-file-manager:newfolder-t5",
+   "@type": "Transition",
+   "label": "Try another name",
+   "from": "urn:ujg:odi-solid-file-manager:newfolder-failed",
+   "to": "urn:ujg:odi-solid-file-manager:newfolder-dialog"
+  },
+  {
+   "@id": "urn:ujg:odi-solid-file-manager:newfolder-journey",
+   "@type": "Journey",
+   "label": "Create a folder",
+   "defaultEntryRef": "urn:ujg:odi-solid-file-manager:newfolder-open-entry",
+   "entryRefs": [
+    "urn:ujg:odi-solid-file-manager:newfolder-open-entry"
+   ],
+   "stateRefs": [
+    "urn:ujg:odi-solid-file-manager:newfolder-dialog",
+    "urn:ujg:odi-solid-file-manager:newfolder-creating",
+    "urn:ujg:odi-solid-file-manager:newfolder-failed"
+   ],
+   "transitionRefs": [
+    "urn:ujg:odi-solid-file-manager:newfolder-t1",
+    "urn:ujg:odi-solid-file-manager:newfolder-t2",
+    "urn:ujg:odi-solid-file-manager:newfolder-t3",
+    "urn:ujg:odi-solid-file-manager:newfolder-t4",
+    "urn:ujg:odi-solid-file-manager:newfolder-t5"
+   ],
+   "exitRefs": [
+    "urn:ujg:odi-solid-file-manager:newfolder-created-exit",
+    "urn:ujg:odi-solid-file-manager:newfolder-cancelled-exit"
+   ]
+  },
+  {
+   "@id": "urn:ujg:odi-solid-file-manager:preview-open-entry",
+   "@type": "JourneyEntry",
+   "label": "Double-click a file or “Preview”",
+   "stateRef": "urn:ujg:odi-solid-file-manager:preview-loading"
+  },
+  {
+   "@id": "urn:ujg:odi-solid-file-manager:preview-loading",
+   "@type": "State",
+   "label": "“Preview” window: “Loading preview...”"
+  },
+  {
+   "@id": "urn:ujg:odi-solid-file-manager:preview-image",
+   "@type": "State",
+   "label": "The image in the window"
+  },
+  {
+   "@id": "urn:ujg:odi-solid-file-manager:preview-text",
+   "@type": "State",
+   "label": "The text in the window (text, JSON, XML, CSV and similar, under 10 MB)"
+  },
+  {
+   "@id": "urn:ujg:odi-solid-file-manager:preview-unavailable",
+   "@type": "State",
+   "label": "“Preview not available” with a reason and the advice to download; there is no download button in the window"
+  },
+  {
+   "@id": "urn:ujg:odi-solid-file-manager:preview-failed",
+   "@type": "State",
+   "label": "“Preview failed” with the error message"
+  },
+  {
+   "@id": "urn:ujg:odi-solid-file-manager:preview-closed-exit",
+   "@type": "JourneyExit",
+   "label": "Window closed"
+  },
+  {
+   "@id": "urn:ujg:odi-solid-file-manager:preview-pdf-exit",
+   "@type": "JourneyExit",
+   "label": "PDF: opened in a new browser tab, the window closes"
+  },
+  {
+   "@id": "urn:ujg:odi-solid-file-manager:preview-word-exit",
+   "@type": "JourneyExit",
+   "label": "Word document: downloaded, the window closes"
+  },
+  {
+   "@id": "urn:ujg:odi-solid-file-manager:preview-t1",
+   "@type": "Transition",
+   "label": "It is an image",
+   "from": "urn:ujg:odi-solid-file-manager:preview-loading",
+   "to": "urn:ujg:odi-solid-file-manager:preview-image",
+   "tags": [
+    "primary"
+   ]
+  },
+  {
+   "@id": "urn:ujg:odi-solid-file-manager:preview-t2",
+   "@type": "Transition",
+   "label": "It is text",
+   "from": "urn:ujg:odi-solid-file-manager:preview-loading",
+   "to": "urn:ujg:odi-solid-file-manager:preview-text"
+  },
+  {
+   "@id": "urn:ujg:odi-solid-file-manager:preview-t3",
+   "@type": "Transition",
+   "label": "It is a PDF",
+   "from": "urn:ujg:odi-solid-file-manager:preview-loading",
+   "to": "urn:ujg:odi-solid-file-manager:preview-pdf-exit"
+  },
+  {
+   "@id": "urn:ujg:odi-solid-file-manager:preview-t4",
+   "@type": "Transition",
+   "label": "It is a Word document",
+   "from": "urn:ujg:odi-solid-file-manager:preview-loading",
+   "to": "urn:ujg:odi-solid-file-manager:preview-word-exit"
+  },
+  {
+   "@id": "urn:ujg:odi-solid-file-manager:preview-t5",
+   "@type": "Transition",
+   "label": "Any other type, an empty file, or text of 10 MB and more",
+   "from": "urn:ujg:odi-solid-file-manager:preview-loading",
+   "to": "urn:ujg:odi-solid-file-manager:preview-unavailable",
+   "tags": [
+    "error"
+   ]
+  },
+  {
+   "@id": "urn:ujg:odi-solid-file-manager:preview-t6",
+   "@type": "Transition",
+   "label": "The file can’t be read",
+   "from": "urn:ujg:odi-solid-file-manager:preview-loading",
+   "to": "urn:ujg:odi-solid-file-manager:preview-failed",
+   "tags": [
+    "error"
+   ]
+  },
+  {
+   "@id": "urn:ujg:odi-solid-file-manager:preview-t7",
+   "@type": "Transition",
+   "label": "“Failed to load image”",
+   "from": "urn:ujg:odi-solid-file-manager:preview-image",
+   "to": "urn:ujg:odi-solid-file-manager:preview-failed",
+   "tags": [
+    "error"
+   ]
+  },
+  {
+   "@id": "urn:ujg:odi-solid-file-manager:preview-t8",
+   "@type": "Transition",
+   "label": "“Close”, × or Esc",
+   "from": "urn:ujg:odi-solid-file-manager:preview-image",
+   "to": "urn:ujg:odi-solid-file-manager:preview-closed-exit",
+   "tags": [
+    "outcome"
+   ]
+  },
+  {
+   "@id": "urn:ujg:odi-solid-file-manager:preview-t9",
+   "@type": "Transition",
+   "label": "“Close”, × or Esc",
+   "from": "urn:ujg:odi-solid-file-manager:preview-text",
+   "to": "urn:ujg:odi-solid-file-manager:preview-closed-exit",
+   "tags": [
+    "outcome"
+   ]
+  },
+  {
+   "@id": "urn:ujg:odi-solid-file-manager:preview-t10",
+   "@type": "Transition",
+   "label": "“Close”, × or Esc",
+   "from": "urn:ujg:odi-solid-file-manager:preview-unavailable",
+   "to": "urn:ujg:odi-solid-file-manager:preview-closed-exit",
+   "tags": [
+    "back"
+   ]
+  },
+  {
+   "@id": "urn:ujg:odi-solid-file-manager:preview-t11",
+   "@type": "Transition",
+   "label": "“Close”, × or Esc",
+   "from": "urn:ujg:odi-solid-file-manager:preview-failed",
+   "to": "urn:ujg:odi-solid-file-manager:preview-closed-exit",
+   "tags": [
+    "back"
+   ]
+  },
+  {
+   "@id": "urn:ujg:odi-solid-file-manager:preview-journey",
+   "@type": "Journey",
+   "label": "Preview a file",
+   "defaultEntryRef": "urn:ujg:odi-solid-file-manager:preview-open-entry",
+   "entryRefs": [
+    "urn:ujg:odi-solid-file-manager:preview-open-entry"
+   ],
+   "stateRefs": [
+    "urn:ujg:odi-solid-file-manager:preview-loading",
+    "urn:ujg:odi-solid-file-manager:preview-image",
+    "urn:ujg:odi-solid-file-manager:preview-text",
+    "urn:ujg:odi-solid-file-manager:preview-unavailable",
+    "urn:ujg:odi-solid-file-manager:preview-failed"
+   ],
+   "transitionRefs": [
+    "urn:ujg:odi-solid-file-manager:preview-t1",
+    "urn:ujg:odi-solid-file-manager:preview-t2",
+    "urn:ujg:odi-solid-file-manager:preview-t3",
+    "urn:ujg:odi-solid-file-manager:preview-t4",
+    "urn:ujg:odi-solid-file-manager:preview-t5",
+    "urn:ujg:odi-solid-file-manager:preview-t6",
+    "urn:ujg:odi-solid-file-manager:preview-t7",
+    "urn:ujg:odi-solid-file-manager:preview-t8",
+    "urn:ujg:odi-solid-file-manager:preview-t9",
+    "urn:ujg:odi-solid-file-manager:preview-t10",
+    "urn:ujg:odi-solid-file-manager:preview-t11"
+   ],
+   "exitRefs": [
+    "urn:ujg:odi-solid-file-manager:preview-closed-exit",
+    "urn:ujg:odi-solid-file-manager:preview-pdf-exit",
+    "urn:ujg:odi-solid-file-manager:preview-word-exit"
+   ]
+  },
+  {
+   "@id": "urn:ujg:odi-solid-file-manager:download-start-entry",
+   "@type": "JourneyEntry",
+   "label": "“Download”",
+   "stateRef": "urn:ujg:odi-solid-file-manager:download-kind"
+  },
+  {
+   "@id": "urn:ujg:odi-solid-file-manager:download-kind",
+   "@type": "State",
+   "label": "The download starts without a dialog"
+  },
+  {
+   "@id": "urn:ujg:odi-solid-file-manager:download-file",
+   "@type": "State",
+   "label": "“Downloading \"…\"...”"
+  },
+  {
+   "@id": "urn:ujg:odi-solid-file-manager:download-zip",
+   "@type": "State",
+   "label": "“Preparing \"…\" for download...”: every file inside is fetched and packed as a ZIP in the browser. Files that can’t be read are left out without a message"
+  },
+  {
+   "@id": "urn:ujg:odi-solid-file-manager:download-failed",
+   "@type": "State",
+   "label": "“Failed to download: …”"
+  },
+  {
+   "@id": "urn:ujg:odi-solid-file-manager:download-saved-exit",
+   "@type": "JourneyExit",
+   "label": "“Downloaded \"…\"”, saved by the browser"
+  },
+  {
+   "@id": "urn:ujg:odi-solid-file-manager:download-none-exit",
+   "@type": "JourneyExit",
+   "label": "Nothing saved"
+  },
+  {
+   "@id": "urn:ujg:odi-solid-file-manager:download-t1",
+   "@type": "Transition",
+   "label": "A file",
+   "from": "urn:ujg:odi-solid-file-manager:download-kind",
+   "to": "urn:ujg:odi-solid-file-manager:download-file",
+   "tags": [
+    "primary"
+   ]
+  },
+  {
+   "@id": "urn:ujg:odi-solid-file-manager:download-t2",
+   "@type": "Transition",
+   "label": "A folder",
+   "from": "urn:ujg:odi-solid-file-manager:download-kind",
+   "to": "urn:ujg:odi-solid-file-manager:download-zip"
+  },
+  {
+   "@id": "urn:ujg:odi-solid-file-manager:download-t3",
+   "@type": "Transition",
+   "label": "File fetched",
+   "from": "urn:ujg:odi-solid-file-manager:download-file",
+   "to": "urn:ujg:odi-solid-file-manager:download-saved-exit",
+   "tags": [
+    "outcome"
+   ]
+  },
+  {
+   "@id": "urn:ujg:odi-solid-file-manager:download-t4",
+   "@type": "Transition",
+   "label": "The file can’t be read",
+   "from": "urn:ujg:odi-solid-file-manager:download-file",
+   "to": "urn:ujg:odi-solid-file-manager:download-failed",
+   "tags": [
+    "error"
+   ]
+  },
+  {
+   "@id": "urn:ujg:odi-solid-file-manager:download-t5",
+   "@type": "Transition",
+   "label": "Saved as “<folder>.zip”",
+   "from": "urn:ujg:odi-solid-file-manager:download-zip",
+   "to": "urn:ujg:odi-solid-file-manager:download-saved-exit",
+   "tags": [
+    "outcome"
+   ]
+  },
+  {
+   "@id": "urn:ujg:odi-solid-file-manager:download-t6",
+   "@type": "Transition",
+   "label": "The folder or a subfolder can’t be listed",
+   "from": "urn:ujg:odi-solid-file-manager:download-zip",
+   "to": "urn:ujg:odi-solid-file-manager:download-failed",
+   "tags": [
+    "error"
+   ]
+  },
+  {
+   "@id": "urn:ujg:odi-solid-file-manager:download-t7",
+   "@type": "Transition",
+   "label": "Back to the list",
+   "from": "urn:ujg:odi-solid-file-manager:download-failed",
+   "to": "urn:ujg:odi-solid-file-manager:download-none-exit",
+   "tags": [
+    "back"
+   ]
+  },
+  {
+   "@id": "urn:ujg:odi-solid-file-manager:download-journey",
+   "@type": "Journey",
+   "label": "Download a file or folder",
+   "defaultEntryRef": "urn:ujg:odi-solid-file-manager:download-start-entry",
+   "entryRefs": [
+    "urn:ujg:odi-solid-file-manager:download-start-entry"
+   ],
+   "stateRefs": [
+    "urn:ujg:odi-solid-file-manager:download-kind",
+    "urn:ujg:odi-solid-file-manager:download-file",
+    "urn:ujg:odi-solid-file-manager:download-zip",
+    "urn:ujg:odi-solid-file-manager:download-failed"
+   ],
+   "transitionRefs": [
+    "urn:ujg:odi-solid-file-manager:download-t1",
+    "urn:ujg:odi-solid-file-manager:download-t2",
+    "urn:ujg:odi-solid-file-manager:download-t3",
+    "urn:ujg:odi-solid-file-manager:download-t4",
+    "urn:ujg:odi-solid-file-manager:download-t5",
+    "urn:ujg:odi-solid-file-manager:download-t6",
+    "urn:ujg:odi-solid-file-manager:download-t7"
+   ],
+   "exitRefs": [
+    "urn:ujg:odi-solid-file-manager:download-saved-exit",
+    "urn:ujg:odi-solid-file-manager:download-none-exit"
+   ]
+  },
+  {
+   "@id": "urn:ujg:odi-solid-file-manager:share-open-entry",
+   "@type": "JourneyEntry",
+   "label": "“Share” in the menu",
+   "stateRef": "urn:ujg:odi-solid-file-manager:share-dialog"
+  },
+  {
+   "@id": "urn:ujg:odi-solid-file-manager:share-dialog",
+   "@type": "State",
+   "label": "“Share” with the file’s name: “Add a WebID”; “General access” with “Editor” (preset) or “Viewer”; “People with access” if any are found. “Share” is off until a person is added"
+  },
+  {
+   "@id": "urn:ujg:odi-solid-file-manager:share-no-public",
+   "@type": "State",
+   "label": "No choice for everyone, for anyone with the link or for a group: only single WebIDs. “General access” is just the level for the people added"
+  },
+  {
+   "@id": "urn:ujg:odi-solid-file-manager:share-suggest",
+   "@type": "State",
+   "label": "Suggestions while typing: the people my profile knows (foaf:knows), by name, email or WebID; otherwise “No matches”"
+  },
+  {
+   "@id": "urn:ujg:odi-solid-file-manager:share-ignored",
+   "@type": "State",
+   "label": "The field is emptied, nobody is added and no message appears"
+  },
+  {
+   "@id": "urn:ujg:odi-solid-file-manager:share-adding",
+   "@type": "State",
+   "label": "The person’s profile is read for a name and email"
+  },
+  {
+   "@id": "urn:ujg:odi-solid-file-manager:share-people",
+   "@type": "State",
+   "label": "People as chips with name, email or WebID, each with × to remove; “Share” is on. One level applies to all of them"
+  },
+  {
+   "@id": "urn:ujg:odi-solid-file-manager:share-sharing",
+   "@type": "State",
+   "label": "“Sharing...”, message “Sharing \"…\"...”. The app asks the server where the permissions file is and always writes ACP; it never checks whether the server uses WAC or ACP"
+  },
+  {
+   "@id": "urn:ujg:odi-solid-file-manager:share-acp-new",
+   "@type": "State",
+   "label": "ACP server, no permissions file yet: a new .acr is written, one entry per person (two for “Editor”). Every entry allows “acp:mode” instead of Read or Write. Tested: as “Viewer” and as “Editor”, for a file and for a folder, the other person is still refused (403)"
+  },
+  {
+   "@id": "urn:ujg:odi-solid-file-manager:share-acp-existing",
+   "@type": "State",
+   "label": "A permissions file already exists: the new entries are built but never added. The old file is saved again with the same content, so a new person or another level is not even written down (tested)"
+  },
+  {
+   "@id": "urn:ujg:odi-solid-file-manager:share-wac",
+   "@type": "State",
+   "label": "WAC server: ACP data is written to an ordinary new file “<name>.acr”, which then turns up in the folder. The real .acl isn’t touched. Tested: the other person is still refused (403)"
+  },
+  {
+   "@id": "urn:ujg:odi-solid-file-manager:share-success",
+   "@type": "State",
+   "label": "“Shared successfully”: “… has been shared. Copy the URL below and send it to the people you shared with.” “Resource URL” is the file’s own pod address, not a link into this app. Buttons “Copy”, “Open in File Manager”, “Open in Browser”, “Done”"
+  },
+  {
+   "@id": "urn:ujg:odi-solid-file-manager:share-vanished",
+   "@type": "State",
+   "label": "The window closes by itself as soon as the list of people with access has been read again: after 0.1 to 0.2 seconds in the test. Only the message “Successfully shared \"…\"” is left. The URL can’t be opened again except by sharing once more"
+  },
+  {
+   "@id": "urn:ujg:odi-solid-file-manager:share-copied",
+   "@type": "State",
+   "label": "“Copied!”: the pod address is on the clipboard. The app itself tells the other person nothing"
+  },
+  {
+   "@id": "urn:ujg:odi-solid-file-manager:share-recipient-flow",
+   "@type": "CompositeState",
+   "label": "The other person opens the URL",
+   "subjourneyRefs": [
+    "urn:ujg:odi-solid-file-manager:recipient-journey"
+   ]
+  },
+  {
+   "@id": "urn:ujg:odi-solid-file-manager:share-access-flow",
+   "@type": "CompositeState",
+   "label": "See or remove who has access",
+   "subjourneyRefs": [
+    "urn:ujg:odi-solid-file-manager:access-journey"
+   ]
+  },
+  {
+   "@id": "urn:ujg:odi-solid-file-manager:share-in-app-file",
+   "@type": "State",
+   "label": "“Open in File Manager” with a file: the app treats its address as a folder, so “Failed to Load Container Contents” fills the page; “Try Again” leads to the top of the storage"
+  },
+  {
+   "@id": "urn:ujg:odi-solid-file-manager:share-failed",
+   "@type": "State",
+   "label": "“Failed to share: …”, for example “Failed to fetch ACR: …” or “Failed to save ACR: …”. The dialog closes anyway and the added people are lost"
+  },
+  {
+   "@id": "urn:ujg:odi-solid-file-manager:share-shared-exit",
+   "@type": "JourneyExit",
+   "label": "The app reports it as shared"
+  },
+  {
+   "@id": "urn:ujg:odi-solid-file-manager:share-cancelled-exit",
+   "@type": "JourneyExit",
+   "label": "Not shared"
+  },
+  {
+   "@id": "urn:ujg:odi-solid-file-manager:share-t1",
+   "@type": "Transition",
+   "label": "Type a name or WebID",
+   "from": "urn:ujg:odi-solid-file-manager:share-dialog",
+   "to": "urn:ujg:odi-solid-file-manager:share-suggest",
+   "tags": [
+    "primary"
+   ]
+  },
+  {
+   "@id": "urn:ujg:odi-solid-file-manager:share-t2",
+   "@type": "Transition",
+   "label": "Look for a public link",
+   "from": "urn:ujg:odi-solid-file-manager:share-dialog",
+   "to": "urn:ujg:odi-solid-file-manager:share-no-public"
+  },
+  {
+   "@id": "urn:ujg:odi-solid-file-manager:share-t3",
+   "@type": "Transition",
+   "label": "Add single people instead",
+   "from": "urn:ujg:odi-solid-file-manager:share-no-public",
+   "to": "urn:ujg:odi-solid-file-manager:share-dialog",
+   "tags": [
+    "back"
+   ]
+  },
+  {
+   "@id": "urn:ujg:odi-solid-file-manager:share-t4",
+   "@type": "Transition",
+   "label": "Give up on a public link",
+   "from": "urn:ujg:odi-solid-file-manager:share-no-public",
+   "to": "urn:ujg:odi-solid-file-manager:share-cancelled-exit",
+   "tags": [
+    "cancel"
+   ]
+  },
+  {
+   "@id": "urn:ujg:odi-solid-file-manager:share-t5",
+   "@type": "Transition",
+   "label": "Choose “Editor” or “Viewer”",
+   "from": "urn:ujg:odi-solid-file-manager:share-dialog",
+   "to": "urn:ujg:odi-solid-file-manager:share-dialog"
+  },
+  {
+   "@id": "urn:ujg:odi-solid-file-manager:share-t6",
+   "@type": "Transition",
+   "label": "Look at “People with access”",
+   "from": "urn:ujg:odi-solid-file-manager:share-dialog",
+   "to": "urn:ujg:odi-solid-file-manager:share-access-flow"
+  },
+  {
+   "@id": "urn:ujg:odi-solid-file-manager:share-t7",
+   "@type": "Transition",
+   "label": "Dialog closed",
+   "from": "urn:ujg:odi-solid-file-manager:share-access-flow",
+   "to": "urn:ujg:odi-solid-file-manager:share-cancelled-exit",
+   "tags": [
+    "back"
+   ]
+  },
+  {
+   "@id": "urn:ujg:odi-solid-file-manager:share-t8",
+   "@type": "Transition",
+   "label": "× or Esc",
+   "from": "urn:ujg:odi-solid-file-manager:share-dialog",
+   "to": "urn:ujg:odi-solid-file-manager:share-cancelled-exit",
+   "tags": [
+    "cancel"
+   ]
+  },
+  {
+   "@id": "urn:ujg:odi-solid-file-manager:share-t9",
+   "@type": "Transition",
+   "label": "Click a suggestion",
+   "from": "urn:ujg:odi-solid-file-manager:share-suggest",
+   "to": "urn:ujg:odi-solid-file-manager:share-adding",
+   "tags": [
+    "primary"
+   ]
+  },
+  {
+   "@id": "urn:ujg:odi-solid-file-manager:share-t10",
+   "@type": "Transition",
+   "label": "Press Enter on a typed address starting with “http” (there is no add button)",
+   "from": "urn:ujg:odi-solid-file-manager:share-suggest",
+   "to": "urn:ujg:odi-solid-file-manager:share-adding"
+  },
+  {
+   "@id": "urn:ujg:odi-solid-file-manager:share-t11",
+   "@type": "Transition",
+   "label": "Press Enter on anything else, such as a name or email",
+   "from": "urn:ujg:odi-solid-file-manager:share-suggest",
+   "to": "urn:ujg:odi-solid-file-manager:share-ignored",
+   "tags": [
+    "error"
+   ]
+  },
+  {
+   "@id": "urn:ujg:odi-solid-file-manager:share-t12",
+   "@type": "Transition",
+   "label": "Type a full WebID",
+   "from": "urn:ujg:odi-solid-file-manager:share-ignored",
+   "to": "urn:ujg:odi-solid-file-manager:share-suggest"
+  },
+  {
+   "@id": "urn:ujg:odi-solid-file-manager:share-t13",
+   "@type": "Transition",
+   "label": "Added; if the profile can’t be read, it is added anyway with just the address, so typing mistakes go unnoticed",
+   "from": "urn:ujg:odi-solid-file-manager:share-adding",
+   "to": "urn:ujg:odi-solid-file-manager:share-people",
+   "tags": [
+    "primary"
+   ]
+  },
+  {
+   "@id": "urn:ujg:odi-solid-file-manager:share-t14",
+   "@type": "Transition",
+   "label": "Add another person",
+   "from": "urn:ujg:odi-solid-file-manager:share-people",
+   "to": "urn:ujg:odi-solid-file-manager:share-suggest"
+  },
+  {
+   "@id": "urn:ujg:odi-solid-file-manager:share-t15",
+   "@type": "Transition",
+   "label": "× on the last chip",
+   "from": "urn:ujg:odi-solid-file-manager:share-people",
+   "to": "urn:ujg:odi-solid-file-manager:share-dialog"
+  },
+  {
+   "@id": "urn:ujg:odi-solid-file-manager:share-t16",
+   "@type": "Transition",
+   "label": "Click “Share”",
+   "from": "urn:ujg:odi-solid-file-manager:share-people",
+   "to": "urn:ujg:odi-solid-file-manager:share-sharing",
+   "tags": [
+    "primary"
+   ]
+  },
+  {
+   "@id": "urn:ujg:odi-solid-file-manager:share-t17",
+   "@type": "Transition",
+   "label": "× or Esc",
+   "from": "urn:ujg:odi-solid-file-manager:share-people",
+   "to": "urn:ujg:odi-solid-file-manager:share-cancelled-exit",
+   "tags": [
+    "cancel"
+   ]
+  },
+  {
+   "@id": "urn:ujg:odi-solid-file-manager:share-t18",
+   "@type": "Transition",
+   "label": "ACP, and the server answers 404 for the .acr",
+   "from": "urn:ujg:odi-solid-file-manager:share-sharing",
+   "to": "urn:ujg:odi-solid-file-manager:share-acp-new",
+   "tags": [
+    "pod-write"
+   ]
+  },
+  {
+   "@id": "urn:ujg:odi-solid-file-manager:share-t19",
+   "@type": "Transition",
+   "label": "ACP, and there already is an .acr, for example after sharing once before",
+   "from": "urn:ujg:odi-solid-file-manager:share-sharing",
+   "to": "urn:ujg:odi-solid-file-manager:share-acp-existing",
+   "tags": [
+    "pod-write",
+    "error"
+   ]
+  },
+  {
+   "@id": "urn:ujg:odi-solid-file-manager:share-t20",
+   "@type": "Transition",
+   "label": "The server names an .acl (WAC)",
+   "from": "urn:ujg:odi-solid-file-manager:share-sharing",
+   "to": "urn:ujg:odi-solid-file-manager:share-wac",
+   "tags": [
+    "pod-write",
+    "error"
+   ]
+  },
+  {
+   "@id": "urn:ujg:odi-solid-file-manager:share-t21",
+   "@type": "Transition",
+   "label": "No right to manage permissions, no connection, or an answer that can’t be used",
+   "from": "urn:ujg:odi-solid-file-manager:share-sharing",
+   "to": "urn:ujg:odi-solid-file-manager:share-failed",
+   "tags": [
+    "error"
+   ]
+  },
+  {
+   "@id": "urn:ujg:odi-solid-file-manager:share-t22",
+   "@type": "Transition",
+   "label": "The server accepts the file",
+   "from": "urn:ujg:odi-solid-file-manager:share-acp-new",
+   "to": "urn:ujg:odi-solid-file-manager:share-success",
+   "tags": [
+    "primary"
+   ]
+  },
+  {
+   "@id": "urn:ujg:odi-solid-file-manager:share-t23",
+   "@type": "Transition",
+   "label": "Saved unchanged, still reported as success",
+   "from": "urn:ujg:odi-solid-file-manager:share-acp-existing",
+   "to": "urn:ujg:odi-solid-file-manager:share-success"
+  },
+  {
+   "@id": "urn:ujg:odi-solid-file-manager:share-t24",
+   "@type": "Transition",
+   "label": "The server accepts the write: reported as success",
+   "from": "urn:ujg:odi-solid-file-manager:share-wac",
+   "to": "urn:ujg:odi-solid-file-manager:share-success",
+   "tags": [
+    "error"
+   ]
+  },
+  {
+   "@id": "urn:ujg:odi-solid-file-manager:share-t25",
+   "@type": "Transition",
+   "label": "The server refuses the write",
+   "from": "urn:ujg:odi-solid-file-manager:share-wac",
+   "to": "urn:ujg:odi-solid-file-manager:share-failed",
+   "tags": [
+    "error"
+   ]
+  },
+  {
+   "@id": "urn:ujg:odi-solid-file-manager:share-t26",
+   "@type": "Transition",
+   "label": "The server refuses the file",
+   "from": "urn:ujg:odi-solid-file-manager:share-acp-new",
+   "to": "urn:ujg:odi-solid-file-manager:share-failed",
+   "tags": [
+    "error"
+   ]
+  },
+  {
+   "@id": "urn:ujg:odi-solid-file-manager:share-t27",
+   "@type": "Transition",
+   "label": "Click “Copy” in time (only realistic on a slow connection)",
+   "from": "urn:ujg:odi-solid-file-manager:share-success",
+   "to": "urn:ujg:odi-solid-file-manager:share-copied"
+  },
+  {
+   "@id": "urn:ujg:odi-solid-file-manager:share-t28",
+   "@type": "Transition",
+   "label": "A moment later, without a click",
+   "from": "urn:ujg:odi-solid-file-manager:share-success",
+   "to": "urn:ujg:odi-solid-file-manager:share-vanished",
+   "tags": [
+    "error"
+   ]
+  },
+  {
+   "@id": "urn:ujg:odi-solid-file-manager:share-t29",
+   "@type": "Transition",
+   "label": "“Done”",
+   "from": "urn:ujg:odi-solid-file-manager:share-success",
+   "to": "urn:ujg:odi-solid-file-manager:share-shared-exit",
+   "tags": [
+    "outcome"
+   ]
+  },
+  {
+   "@id": "urn:ujg:odi-solid-file-manager:share-t30",
+   "@type": "Transition",
+   "label": "“Open in File Manager” with a folder: opens it here",
+   "from": "urn:ujg:odi-solid-file-manager:share-success",
+   "to": "urn:ujg:odi-solid-file-manager:share-shared-exit"
+  },
+  {
+   "@id": "urn:ujg:odi-solid-file-manager:share-t31",
+   "@type": "Transition",
+   "label": "“Open in File Manager” with a file",
+   "from": "urn:ujg:odi-solid-file-manager:share-success",
+   "to": "urn:ujg:odi-solid-file-manager:share-in-app-file",
+   "tags": [
+    "error"
+   ]
+  },
+  {
+   "@id": "urn:ujg:odi-solid-file-manager:share-t32",
+   "@type": "Transition",
+   "label": "Click “Try Again”",
+   "from": "urn:ujg:odi-solid-file-manager:share-in-app-file",
+   "to": "urn:ujg:odi-solid-file-manager:share-shared-exit"
+  },
+  {
+   "@id": "urn:ujg:odi-solid-file-manager:share-t33",
+   "@type": "Transition",
+   "label": "“Open in Browser”: the pod address in a new tab, without this app’s sign-in",
+   "from": "urn:ujg:odi-solid-file-manager:share-success",
+   "to": "urn:ujg:odi-solid-file-manager:share-shared-exit"
+  },
+  {
+   "@id": "urn:ujg:odi-solid-file-manager:share-t34",
+   "@type": "Transition",
+   "label": "Back at the list",
+   "from": "urn:ujg:odi-solid-file-manager:share-vanished",
+   "to": "urn:ujg:odi-solid-file-manager:share-shared-exit"
+  },
+  {
+   "@id": "urn:ujg:odi-solid-file-manager:share-t35",
+   "@type": "Transition",
+   "label": "Send the URL in some other way, such as chat or email",
+   "from": "urn:ujg:odi-solid-file-manager:share-copied",
+   "to": "urn:ujg:odi-solid-file-manager:share-recipient-flow"
+  },
+  {
+   "@id": "urn:ujg:odi-solid-file-manager:share-t36",
+   "@type": "Transition",
+   "label": "“Done”",
+   "from": "urn:ujg:odi-solid-file-manager:share-copied",
+   "to": "urn:ujg:odi-solid-file-manager:share-shared-exit",
+   "tags": [
+    "outcome"
+   ]
+  },
+  {
+   "@id": "urn:ujg:odi-solid-file-manager:share-t37",
+   "@type": "Transition",
+   "label": "The other person has tried it",
+   "from": "urn:ujg:odi-solid-file-manager:share-recipient-flow",
+   "to": "urn:ujg:odi-solid-file-manager:share-shared-exit"
+  },
+  {
+   "@id": "urn:ujg:odi-solid-file-manager:share-t38",
+   "@type": "Transition",
+   "label": "Back at the list; start again from the menu",
+   "from": "urn:ujg:odi-solid-file-manager:share-failed",
+   "to": "urn:ujg:odi-solid-file-manager:share-cancelled-exit",
+   "tags": [
+    "back"
+   ]
+  },
+  {
+   "@id": "urn:ujg:odi-solid-file-manager:share-journey",
+   "@type": "Journey",
+   "label": "Share a file or folder with people",
+   "defaultEntryRef": "urn:ujg:odi-solid-file-manager:share-open-entry",
+   "entryRefs": [
+    "urn:ujg:odi-solid-file-manager:share-open-entry"
+   ],
+   "stateRefs": [
+    "urn:ujg:odi-solid-file-manager:share-dialog",
+    "urn:ujg:odi-solid-file-manager:share-no-public",
+    "urn:ujg:odi-solid-file-manager:share-suggest",
+    "urn:ujg:odi-solid-file-manager:share-ignored",
+    "urn:ujg:odi-solid-file-manager:share-adding",
+    "urn:ujg:odi-solid-file-manager:share-people",
+    "urn:ujg:odi-solid-file-manager:share-sharing",
+    "urn:ujg:odi-solid-file-manager:share-acp-new",
+    "urn:ujg:odi-solid-file-manager:share-acp-existing",
+    "urn:ujg:odi-solid-file-manager:share-wac",
+    "urn:ujg:odi-solid-file-manager:share-success",
+    "urn:ujg:odi-solid-file-manager:share-vanished",
+    "urn:ujg:odi-solid-file-manager:share-copied",
+    "urn:ujg:odi-solid-file-manager:share-recipient-flow",
+    "urn:ujg:odi-solid-file-manager:share-access-flow",
+    "urn:ujg:odi-solid-file-manager:share-in-app-file",
+    "urn:ujg:odi-solid-file-manager:share-failed"
+   ],
+   "transitionRefs": [
+    "urn:ujg:odi-solid-file-manager:share-t1",
+    "urn:ujg:odi-solid-file-manager:share-t2",
+    "urn:ujg:odi-solid-file-manager:share-t3",
+    "urn:ujg:odi-solid-file-manager:share-t4",
+    "urn:ujg:odi-solid-file-manager:share-t5",
+    "urn:ujg:odi-solid-file-manager:share-t6",
+    "urn:ujg:odi-solid-file-manager:share-t7",
+    "urn:ujg:odi-solid-file-manager:share-t8",
+    "urn:ujg:odi-solid-file-manager:share-t9",
+    "urn:ujg:odi-solid-file-manager:share-t10",
+    "urn:ujg:odi-solid-file-manager:share-t11",
+    "urn:ujg:odi-solid-file-manager:share-t12",
+    "urn:ujg:odi-solid-file-manager:share-t13",
+    "urn:ujg:odi-solid-file-manager:share-t14",
+    "urn:ujg:odi-solid-file-manager:share-t15",
+    "urn:ujg:odi-solid-file-manager:share-t16",
+    "urn:ujg:odi-solid-file-manager:share-t17",
+    "urn:ujg:odi-solid-file-manager:share-t18",
+    "urn:ujg:odi-solid-file-manager:share-t19",
+    "urn:ujg:odi-solid-file-manager:share-t20",
+    "urn:ujg:odi-solid-file-manager:share-t21",
+    "urn:ujg:odi-solid-file-manager:share-t22",
+    "urn:ujg:odi-solid-file-manager:share-t23",
+    "urn:ujg:odi-solid-file-manager:share-t24",
+    "urn:ujg:odi-solid-file-manager:share-t25",
+    "urn:ujg:odi-solid-file-manager:share-t26",
+    "urn:ujg:odi-solid-file-manager:share-t27",
+    "urn:ujg:odi-solid-file-manager:share-t28",
+    "urn:ujg:odi-solid-file-manager:share-t29",
+    "urn:ujg:odi-solid-file-manager:share-t30",
+    "urn:ujg:odi-solid-file-manager:share-t31",
+    "urn:ujg:odi-solid-file-manager:share-t32",
+    "urn:ujg:odi-solid-file-manager:share-t33",
+    "urn:ujg:odi-solid-file-manager:share-t34",
+    "urn:ujg:odi-solid-file-manager:share-t35",
+    "urn:ujg:odi-solid-file-manager:share-t36",
+    "urn:ujg:odi-solid-file-manager:share-t37",
+    "urn:ujg:odi-solid-file-manager:share-t38"
+   ],
+   "exitRefs": [
+    "urn:ujg:odi-solid-file-manager:share-shared-exit",
+    "urn:ujg:odi-solid-file-manager:share-cancelled-exit"
+   ]
+  },
+  {
+   "@id": "urn:ujg:odi-solid-file-manager:access-open-entry",
+   "@type": "JourneyEntry",
+   "label": "Open “Share” again on the same file",
+   "stateRef": "urn:ujg:odi-solid-file-manager:access-reading"
+  },
+  {
+   "@id": "urn:ujg:odi-solid-file-manager:access-reading",
+   "@type": "State",
+   "label": "The permissions file is read (always as .acr); nothing shows meanwhile"
+  },
+  {
+   "@id": "urn:ujg:odi-solid-file-manager:access-list",
+   "@type": "State",
+   "label": "“People with access”: WebIDs with “Editor” or “Viewer” and a bin button “Remove access”. Everyone added here shows as “Viewer”, also when “Editor” was chosen, and is listed although they have no access"
+  },
+  {
+   "@id": "urn:ujg:odi-solid-file-manager:access-hidden",
+   "@type": "State",
+   "label": "No “People with access” section at all: nobody is listed, or the file can’t be read (no message). Rights inherited from a folder aren’t shown, and on a WAC server the real .acl is never read"
+  },
+  {
+   "@id": "urn:ujg:odi-solid-file-manager:access-no-change",
+   "@type": "State",
+   "label": "The level of a listed person can’t be edited. Adding them again with another level is reported as shared but changes nothing"
+  },
+  {
+   "@id": "urn:ujg:odi-solid-file-manager:access-removing",
+   "@type": "State",
+   "label": "A spinner in place of the bin; there is no question first"
+  },
+  {
+   "@id": "urn:ujg:odi-solid-file-manager:access-removed",
+   "@type": "State",
+   "label": "The person is gone from the list"
+  },
+  {
+   "@id": "urn:ujg:odi-solid-file-manager:access-wac-removed",
+   "@type": "State",
+   "label": "On a WAC server the person is gone from the list; the change is written to the extra .acr file"
+  },
+  {
+   "@id": "urn:ujg:odi-solid-file-manager:access-remove-failed",
+   "@type": "State",
+   "label": "The spinner ends and the person is still listed; no message"
+  },
+  {
+   "@id": "urn:ujg:odi-solid-file-manager:access-re-add",
+   "@type": "State",
+   "label": "Sharing with them again is reported as success but adds nothing, because the permissions file now exists"
+  },
+  {
+   "@id": "urn:ujg:odi-solid-file-manager:access-closed-exit",
+   "@type": "JourneyExit",
+   "label": "Dialog closed"
+  },
+  {
+   "@id": "urn:ujg:odi-solid-file-manager:access-t1",
+   "@type": "Transition",
+   "label": "People found",
+   "from": "urn:ujg:odi-solid-file-manager:access-reading",
+   "to": "urn:ujg:odi-solid-file-manager:access-list",
+   "tags": [
+    "primary"
+   ]
+  },
+  {
+   "@id": "urn:ujg:odi-solid-file-manager:access-t2",
+   "@type": "Transition",
+   "label": "None found, or not readable",
+   "from": "urn:ujg:odi-solid-file-manager:access-reading",
+   "to": "urn:ujg:odi-solid-file-manager:access-hidden"
+  },
+  {
+   "@id": "urn:ujg:odi-solid-file-manager:access-t3",
+   "@type": "Transition",
+   "label": "× or Esc",
+   "from": "urn:ujg:odi-solid-file-manager:access-hidden",
+   "to": "urn:ujg:odi-solid-file-manager:access-closed-exit",
+   "tags": [
+    "back"
+   ]
+  },
+  {
+   "@id": "urn:ujg:odi-solid-file-manager:access-t4",
+   "@type": "Transition",
+   "label": "Try to change someone from “Viewer” to “Editor”",
+   "from": "urn:ujg:odi-solid-file-manager:access-list",
+   "to": "urn:ujg:odi-solid-file-manager:access-no-change",
+   "tags": [
+    "error"
+   ]
+  },
+  {
+   "@id": "urn:ujg:odi-solid-file-manager:access-t5",
+   "@type": "Transition",
+   "label": "Look at the list again",
+   "from": "urn:ujg:odi-solid-file-manager:access-no-change",
+   "to": "urn:ujg:odi-solid-file-manager:access-list",
+   "tags": [
+    "back"
+   ]
+  },
+  {
+   "@id": "urn:ujg:odi-solid-file-manager:access-t6",
+   "@type": "Transition",
+   "label": "Click the bin next to a person",
+   "from": "urn:ujg:odi-solid-file-manager:access-list",
+   "to": "urn:ujg:odi-solid-file-manager:access-removing",
+   "tags": [
+    "primary",
+    "delete",
+    "pod-write"
+   ]
+  },
+  {
+   "@id": "urn:ujg:odi-solid-file-manager:access-t7",
+   "@type": "Transition",
+   "label": "× or Esc",
+   "from": "urn:ujg:odi-solid-file-manager:access-list",
+   "to": "urn:ujg:odi-solid-file-manager:access-closed-exit",
+   "tags": [
+    "back"
+   ]
+  },
+  {
+   "@id": "urn:ujg:odi-solid-file-manager:access-t8",
+   "@type": "Transition",
+   "label": "Saved: their WebID is taken out of the permissions file",
+   "from": "urn:ujg:odi-solid-file-manager:access-removing",
+   "to": "urn:ujg:odi-solid-file-manager:access-removed",
+   "tags": [
+    "outcome"
+   ]
+  },
+  {
+   "@id": "urn:ujg:odi-solid-file-manager:access-t9",
+   "@type": "Transition",
+   "label": "The server uses WAC",
+   "from": "urn:ujg:odi-solid-file-manager:access-removing",
+   "to": "urn:ujg:odi-solid-file-manager:access-wac-removed",
+   "tags": [
+    "error"
+   ]
+  },
+  {
+   "@id": "urn:ujg:odi-solid-file-manager:access-t10",
+   "@type": "Transition",
+   "label": "Reading or saving is refused",
+   "from": "urn:ujg:odi-solid-file-manager:access-removing",
+   "to": "urn:ujg:odi-solid-file-manager:access-remove-failed",
+   "tags": [
+    "error"
+   ]
+  },
+  {
+   "@id": "urn:ujg:odi-solid-file-manager:access-t11",
+   "@type": "Transition",
+   "label": "Try again",
+   "from": "urn:ujg:odi-solid-file-manager:access-remove-failed",
+   "to": "urn:ujg:odi-solid-file-manager:access-list"
+  },
+  {
+   "@id": "urn:ujg:odi-solid-file-manager:access-t12",
+   "@type": "Transition",
+   "label": "× or Esc",
+   "from": "urn:ujg:odi-solid-file-manager:access-wac-removed",
+   "to": "urn:ujg:odi-solid-file-manager:access-closed-exit",
+   "tags": [
+    "back"
+   ]
+  },
+  {
+   "@id": "urn:ujg:odi-solid-file-manager:access-t13",
+   "@type": "Transition",
+   "label": "Others are still listed",
+   "from": "urn:ujg:odi-solid-file-manager:access-removed",
+   "to": "urn:ujg:odi-solid-file-manager:access-list"
+  },
+  {
+   "@id": "urn:ujg:odi-solid-file-manager:access-t14",
+   "@type": "Transition",
+   "label": "Give the same person access again",
+   "from": "urn:ujg:odi-solid-file-manager:access-removed",
+   "to": "urn:ujg:odi-solid-file-manager:access-re-add",
+   "tags": [
+    "error"
+   ]
+  },
+  {
+   "@id": "urn:ujg:odi-solid-file-manager:access-t15",
+   "@type": "Transition",
+   "label": "× or Esc",
+   "from": "urn:ujg:odi-solid-file-manager:access-removed",
+   "to": "urn:ujg:odi-solid-file-manager:access-closed-exit",
+   "tags": [
+    "back"
+   ]
+  },
+  {
+   "@id": "urn:ujg:odi-solid-file-manager:access-t16",
+   "@type": "Transition",
+   "label": "Dialog closed",
+   "from": "urn:ujg:odi-solid-file-manager:access-re-add",
+   "to": "urn:ujg:odi-solid-file-manager:access-closed-exit",
+   "tags": [
+    "back"
+   ]
+  },
+  {
+   "@id": "urn:ujg:odi-solid-file-manager:access-journey",
+   "@type": "Journey",
+   "label": "See, change and remove access",
+   "defaultEntryRef": "urn:ujg:odi-solid-file-manager:access-open-entry",
+   "entryRefs": [
+    "urn:ujg:odi-solid-file-manager:access-open-entry"
+   ],
+   "stateRefs": [
+    "urn:ujg:odi-solid-file-manager:access-reading",
+    "urn:ujg:odi-solid-file-manager:access-list",
+    "urn:ujg:odi-solid-file-manager:access-hidden",
+    "urn:ujg:odi-solid-file-manager:access-no-change",
+    "urn:ujg:odi-solid-file-manager:access-removing",
+    "urn:ujg:odi-solid-file-manager:access-removed",
+    "urn:ujg:odi-solid-file-manager:access-wac-removed",
+    "urn:ujg:odi-solid-file-manager:access-remove-failed",
+    "urn:ujg:odi-solid-file-manager:access-re-add"
+   ],
+   "transitionRefs": [
+    "urn:ujg:odi-solid-file-manager:access-t1",
+    "urn:ujg:odi-solid-file-manager:access-t2",
+    "urn:ujg:odi-solid-file-manager:access-t3",
+    "urn:ujg:odi-solid-file-manager:access-t4",
+    "urn:ujg:odi-solid-file-manager:access-t5",
+    "urn:ujg:odi-solid-file-manager:access-t6",
+    "urn:ujg:odi-solid-file-manager:access-t7",
+    "urn:ujg:odi-solid-file-manager:access-t8",
+    "urn:ujg:odi-solid-file-manager:access-t9",
+    "urn:ujg:odi-solid-file-manager:access-t10",
+    "urn:ujg:odi-solid-file-manager:access-t11",
+    "urn:ujg:odi-solid-file-manager:access-t12",
+    "urn:ujg:odi-solid-file-manager:access-t13",
+    "urn:ujg:odi-solid-file-manager:access-t14",
+    "urn:ujg:odi-solid-file-manager:access-t15",
+    "urn:ujg:odi-solid-file-manager:access-t16"
+   ],
+   "exitRefs": [
+    "urn:ujg:odi-solid-file-manager:access-closed-exit"
+   ]
+  },
+  {
+   "@id": "urn:ujg:odi-solid-file-manager:recipient-url-entry",
+   "@type": "JourneyEntry",
+   "label": "I got the pod address of a shared file or folder",
+   "stateRef": "urn:ujg:odi-solid-file-manager:recipient-url"
+  },
+  {
+   "@id": "urn:ujg:odi-solid-file-manager:recipient-url",
+   "@type": "State",
+   "label": "A plain pod address such as https://…/file.pdf. It needs a WebID the owner added, a working Read right, and an app that signs in and can open any pod address"
+  },
+  {
+   "@id": "urn:ujg:odi-solid-file-manager:recipient-browser",
+   "@type": "State",
+   "label": "The address in a browser tab: the pod’s server answers, and this app’s sign-in doesn’t count there"
+  },
+  {
+   "@id": "urn:ujg:odi-solid-file-manager:recipient-denied",
+   "@type": "State",
+   "label": "The server refuses; a private file needs a signed-in Solid app"
+  },
+  {
+   "@id": "urn:ujg:odi-solid-file-manager:recipient-app",
+   "@type": "State",
+   "label": "Solid File Manager lists only the storages of my own profile. There is no “shared with me”, no notification and no field for a pasted address"
+  },
+  {
+   "@id": "urn:ujg:odi-solid-file-manager:recipient-by-hand",
+   "@type": "State",
+   "label": "Build the link by hand: the app’s address with /?url= and the encoded pod address (the app never offers this link)"
+  },
+  {
+   "@id": "urn:ujg:odi-solid-file-manager:recipient-url-lost",
+   "@type": "State",
+   "label": "Not signed in: /login and then “/”, the ?url=… is gone"
+  },
+  {
+   "@id": "urn:ujg:odi-solid-file-manager:recipient-ignored",
+   "@type": "State",
+   "label": "Signed in: the app first renews the session at the provider and comes back at “/”, so ?url=… is lost here too. “My Solid Storages” or the tab’s last folder is shown, without a message (tested, even for a storage of my own list)"
+  },
+  {
+   "@id": "urn:ujg:odi-solid-file-manager:recipient-same-host",
+   "@type": "State",
+   "label": "The other person’s pod is in my list of storages, so I can browse to what I may read. That needs my own profile to name their pod as a storage (or no storage to be found at all, then the whole host of my WebID counts as mine)"
+  },
+  {
+   "@id": "urn:ujg:odi-solid-file-manager:recipient-no-read",
+   "@type": "State",
+   "label": "“Failed to Load Container Contents”: no right to read the folder"
+  },
+  {
+   "@id": "urn:ujg:odi-solid-file-manager:recipient-opened-exit",
+   "@type": "JourneyExit",
+   "label": "Opened"
+  },
+  {
+   "@id": "urn:ujg:odi-solid-file-manager:recipient-other-app-exit",
+   "@type": "JourneyExit",
+   "label": "Continue in another Solid app that opens foreign addresses"
+  },
+  {
+   "@id": "urn:ujg:odi-solid-file-manager:recipient-not-opened-exit",
+   "@type": "JourneyExit",
+   "label": "Not opened here"
+  },
+  {
+   "@id": "urn:ujg:odi-solid-file-manager:recipient-t1",
+   "@type": "Transition",
+   "label": "Click the address",
+   "from": "urn:ujg:odi-solid-file-manager:recipient-url",
+   "to": "urn:ujg:odi-solid-file-manager:recipient-browser",
+   "tags": [
+    "primary"
+   ]
+  },
+  {
+   "@id": "urn:ujg:odi-solid-file-manager:recipient-t2",
+   "@type": "Transition",
+   "label": "Open Solid File Manager and look for it",
+   "from": "urn:ujg:odi-solid-file-manager:recipient-url",
+   "to": "urn:ujg:odi-solid-file-manager:recipient-app"
+  },
+  {
+   "@id": "urn:ujg:odi-solid-file-manager:recipient-t3",
+   "@type": "Transition",
+   "label": "Paste it into another Solid app",
+   "from": "urn:ujg:odi-solid-file-manager:recipient-url",
+   "to": "urn:ujg:odi-solid-file-manager:recipient-other-app-exit"
+  },
+  {
+   "@id": "urn:ujg:odi-solid-file-manager:recipient-t4",
+   "@type": "Transition",
+   "label": "The server lets everyone read it (this app can’t set that)",
+   "from": "urn:ujg:odi-solid-file-manager:recipient-browser",
+   "to": "urn:ujg:odi-solid-file-manager:recipient-opened-exit",
+   "tags": [
+    "outcome"
+   ]
+  },
+  {
+   "@id": "urn:ujg:odi-solid-file-manager:recipient-t5",
+   "@type": "Transition",
+   "label": "Shared only with my WebID",
+   "from": "urn:ujg:odi-solid-file-manager:recipient-browser",
+   "to": "urn:ujg:odi-solid-file-manager:recipient-denied",
+   "tags": [
+    "error"
+   ]
+  },
+  {
+   "@id": "urn:ujg:odi-solid-file-manager:recipient-t6",
+   "@type": "Transition",
+   "label": "Try it with Solid File Manager",
+   "from": "urn:ujg:odi-solid-file-manager:recipient-denied",
+   "to": "urn:ujg:odi-solid-file-manager:recipient-app"
+  },
+  {
+   "@id": "urn:ujg:odi-solid-file-manager:recipient-t7",
+   "@type": "Transition",
+   "label": "Try it with another Solid app",
+   "from": "urn:ujg:odi-solid-file-manager:recipient-denied",
+   "to": "urn:ujg:odi-solid-file-manager:recipient-other-app-exit"
+  },
+  {
+   "@id": "urn:ujg:odi-solid-file-manager:recipient-t8",
+   "@type": "Transition",
+   "label": "Nothing to be found",
+   "from": "urn:ujg:odi-solid-file-manager:recipient-app",
+   "to": "urn:ujg:odi-solid-file-manager:recipient-not-opened-exit",
+   "tags": [
+    "error"
+   ]
+  },
+  {
+   "@id": "urn:ujg:odi-solid-file-manager:recipient-t9",
+   "@type": "Transition",
+   "label": "Know the trick with ?url=",
+   "from": "urn:ujg:odi-solid-file-manager:recipient-app",
+   "to": "urn:ujg:odi-solid-file-manager:recipient-by-hand"
+  },
+  {
+   "@id": "urn:ujg:odi-solid-file-manager:recipient-t10",
+   "@type": "Transition",
+   "label": "Not signed in yet",
+   "from": "urn:ujg:odi-solid-file-manager:recipient-by-hand",
+   "to": "urn:ujg:odi-solid-file-manager:recipient-url-lost",
+   "tags": [
+    "error"
+   ]
+  },
+  {
+   "@id": "urn:ujg:odi-solid-file-manager:recipient-t11",
+   "@type": "Transition",
+   "label": "Now signed in: open the link once more",
+   "from": "urn:ujg:odi-solid-file-manager:recipient-url-lost",
+   "to": "urn:ujg:odi-solid-file-manager:recipient-ignored"
+  },
+  {
+   "@id": "urn:ujg:odi-solid-file-manager:recipient-t12",
+   "@type": "Transition",
+   "label": "Give up",
+   "from": "urn:ujg:odi-solid-file-manager:recipient-url-lost",
+   "to": "urn:ujg:odi-solid-file-manager:recipient-not-opened-exit",
+   "tags": [
+    "cancel"
+   ]
+  },
+  {
+   "@id": "urn:ujg:odi-solid-file-manager:recipient-t13",
+   "@type": "Transition",
+   "label": "Already signed in",
+   "from": "urn:ujg:odi-solid-file-manager:recipient-by-hand",
+   "to": "urn:ujg:odi-solid-file-manager:recipient-ignored",
+   "tags": [
+    "error"
+   ]
+  },
+  {
+   "@id": "urn:ujg:odi-solid-file-manager:recipient-t14",
+   "@type": "Transition",
+   "label": "Back to my own storages",
+   "from": "urn:ujg:odi-solid-file-manager:recipient-ignored",
+   "to": "urn:ujg:odi-solid-file-manager:recipient-not-opened-exit",
+   "tags": [
+    "back"
+   ]
+  },
+  {
+   "@id": "urn:ujg:odi-solid-file-manager:recipient-t15",
+   "@type": "Transition",
+   "label": "Use another Solid app",
+   "from": "urn:ujg:odi-solid-file-manager:recipient-ignored",
+   "to": "urn:ujg:odi-solid-file-manager:recipient-other-app-exit"
+  },
+  {
+   "@id": "urn:ujg:odi-solid-file-manager:recipient-t16",
+   "@type": "Transition",
+   "label": "I added the other pod to my own profile by some other means",
+   "from": "urn:ujg:odi-solid-file-manager:recipient-app",
+   "to": "urn:ujg:odi-solid-file-manager:recipient-same-host"
+  },
+  {
+   "@id": "urn:ujg:odi-solid-file-manager:recipient-t17",
+   "@type": "Transition",
+   "label": "Double-click a folder I may read",
+   "from": "urn:ujg:odi-solid-file-manager:recipient-same-host",
+   "to": "urn:ujg:odi-solid-file-manager:recipient-opened-exit",
+   "tags": [
+    "outcome"
+   ]
+  },
+  {
+   "@id": "urn:ujg:odi-solid-file-manager:recipient-t18",
+   "@type": "Transition",
+   "label": "Double-click a folder I may not read",
+   "from": "urn:ujg:odi-solid-file-manager:recipient-same-host",
+   "to": "urn:ujg:odi-solid-file-manager:recipient-no-read",
+   "tags": [
+    "error"
+   ]
+  },
+  {
+   "@id": "urn:ujg:odi-solid-file-manager:recipient-t19",
+   "@type": "Transition",
+   "label": "Click “Try Again”: goes to the top of that storage",
+   "from": "urn:ujg:odi-solid-file-manager:recipient-no-read",
+   "to": "urn:ujg:odi-solid-file-manager:recipient-not-opened-exit",
+   "tags": [
+    "back"
+   ]
+  },
+  {
+   "@id": "urn:ujg:odi-solid-file-manager:recipient-journey",
+   "@type": "Journey",
+   "label": "The other person: open what was shared with me",
+   "defaultEntryRef": "urn:ujg:odi-solid-file-manager:recipient-url-entry",
+   "entryRefs": [
+    "urn:ujg:odi-solid-file-manager:recipient-url-entry"
+   ],
+   "stateRefs": [
+    "urn:ujg:odi-solid-file-manager:recipient-url",
+    "urn:ujg:odi-solid-file-manager:recipient-browser",
+    "urn:ujg:odi-solid-file-manager:recipient-denied",
+    "urn:ujg:odi-solid-file-manager:recipient-app",
+    "urn:ujg:odi-solid-file-manager:recipient-by-hand",
+    "urn:ujg:odi-solid-file-manager:recipient-url-lost",
+    "urn:ujg:odi-solid-file-manager:recipient-ignored",
+    "urn:ujg:odi-solid-file-manager:recipient-same-host",
+    "urn:ujg:odi-solid-file-manager:recipient-no-read"
+   ],
+   "transitionRefs": [
+    "urn:ujg:odi-solid-file-manager:recipient-t1",
+    "urn:ujg:odi-solid-file-manager:recipient-t2",
+    "urn:ujg:odi-solid-file-manager:recipient-t3",
+    "urn:ujg:odi-solid-file-manager:recipient-t4",
+    "urn:ujg:odi-solid-file-manager:recipient-t5",
+    "urn:ujg:odi-solid-file-manager:recipient-t6",
+    "urn:ujg:odi-solid-file-manager:recipient-t7",
+    "urn:ujg:odi-solid-file-manager:recipient-t8",
+    "urn:ujg:odi-solid-file-manager:recipient-t9",
+    "urn:ujg:odi-solid-file-manager:recipient-t10",
+    "urn:ujg:odi-solid-file-manager:recipient-t11",
+    "urn:ujg:odi-solid-file-manager:recipient-t12",
+    "urn:ujg:odi-solid-file-manager:recipient-t13",
+    "urn:ujg:odi-solid-file-manager:recipient-t14",
+    "urn:ujg:odi-solid-file-manager:recipient-t15",
+    "urn:ujg:odi-solid-file-manager:recipient-t16",
+    "urn:ujg:odi-solid-file-manager:recipient-t17",
+    "urn:ujg:odi-solid-file-manager:recipient-t18",
+    "urn:ujg:odi-solid-file-manager:recipient-t19"
+   ],
+   "exitRefs": [
+    "urn:ujg:odi-solid-file-manager:recipient-opened-exit",
+    "urn:ujg:odi-solid-file-manager:recipient-other-app-exit",
+    "urn:ujg:odi-solid-file-manager:recipient-not-opened-exit"
+   ]
+  },
+  {
+   "@id": "urn:ujg:odi-solid-file-manager:rename-open-entry",
+   "@type": "JourneyEntry",
+   "label": "“Rename”",
+   "stateRef": "urn:ujg:odi-solid-file-manager:rename-dialog"
+  },
+  {
+   "@id": "urn:ujg:odi-solid-file-manager:rename-dialog",
+   "@type": "State",
+   "label": "“Rename” with the current name selected; the button is off while the name is empty or unchanged"
+  },
+  {
+   "@id": "urn:ujg:odi-solid-file-manager:rename-working",
+   "@type": "State",
+   "label": "Solid has no rename: the content is copied to a new address and the old one deleted, for folders file by file"
+  },
+  {
+   "@id": "urn:ujg:odi-solid-file-manager:rename-exists",
+   "@type": "State",
+   "label": "“A resource with the name \"…\" already exists” (any answer but 404 counts as existing). The message sits blurred behind the open dialog"
+  },
+  {
+   "@id": "urn:ujg:odi-solid-file-manager:rename-failed",
+   "@type": "State",
+   "label": "“Failed to rename: …”; if a folder breaks off halfway, the new folder stays behind half filled and the old one is untouched (tested). The message sits blurred behind the open dialog"
+  },
+  {
+   "@id": "urn:ujg:odi-solid-file-manager:rename-renamed-exit",
+   "@type": "JourneyExit",
+   "label": "“Renamed to \"…\"”. The address is new: URLs sent earlier no longer work and the file’s own sharing isn’t carried over"
+  },
+  {
+   "@id": "urn:ujg:odi-solid-file-manager:rename-cancelled-exit",
+   "@type": "JourneyExit",
+   "label": "Name unchanged"
+  },
+  {
+   "@id": "urn:ujg:odi-solid-file-manager:rename-t1",
+   "@type": "Transition",
+   "label": "“Rename” or Enter",
+   "from": "urn:ujg:odi-solid-file-manager:rename-dialog",
+   "to": "urn:ujg:odi-solid-file-manager:rename-working",
+   "tags": [
+    "primary",
+    "pod-write"
+   ]
+  },
+  {
+   "@id": "urn:ujg:odi-solid-file-manager:rename-t2",
+   "@type": "Transition",
+   "label": "“Cancel”, × or Esc",
+   "from": "urn:ujg:odi-solid-file-manager:rename-dialog",
+   "to": "urn:ujg:odi-solid-file-manager:rename-cancelled-exit",
+   "tags": [
+    "cancel"
+   ]
+  },
+  {
+   "@id": "urn:ujg:odi-solid-file-manager:rename-t3",
+   "@type": "Transition",
+   "label": "Copied and the old one deleted",
+   "from": "urn:ujg:odi-solid-file-manager:rename-working",
+   "to": "urn:ujg:odi-solid-file-manager:rename-renamed-exit",
+   "tags": [
+    "outcome"
+   ]
+  },
+  {
+   "@id": "urn:ujg:odi-solid-file-manager:rename-t4",
+   "@type": "Transition",
+   "label": "The name is taken",
+   "from": "urn:ujg:odi-solid-file-manager:rename-working",
+   "to": "urn:ujg:odi-solid-file-manager:rename-exists",
+   "tags": [
+    "error"
+   ]
+  },
+  {
+   "@id": "urn:ujg:odi-solid-file-manager:rename-t5",
+   "@type": "Transition",
+   "label": "Reading, writing or deleting is refused",
+   "from": "urn:ujg:odi-solid-file-manager:rename-working",
+   "to": "urn:ujg:odi-solid-file-manager:rename-failed",
+   "tags": [
+    "error"
+   ]
+  },
+  {
+   "@id": "urn:ujg:odi-solid-file-manager:rename-t6",
+   "@type": "Transition",
+   "label": "Choose another name",
+   "from": "urn:ujg:odi-solid-file-manager:rename-exists",
+   "to": "urn:ujg:odi-solid-file-manager:rename-dialog"
+  },
+  {
+   "@id": "urn:ujg:odi-solid-file-manager:rename-t7",
+   "@type": "Transition",
+   "label": "The dialog is still open",
+   "from": "urn:ujg:odi-solid-file-manager:rename-failed",
+   "to": "urn:ujg:odi-solid-file-manager:rename-dialog"
+  },
+  {
+   "@id": "urn:ujg:odi-solid-file-manager:rename-journey",
+   "@type": "Journey",
+   "label": "Rename a file or folder",
+   "defaultEntryRef": "urn:ujg:odi-solid-file-manager:rename-open-entry",
+   "entryRefs": [
+    "urn:ujg:odi-solid-file-manager:rename-open-entry"
+   ],
+   "stateRefs": [
+    "urn:ujg:odi-solid-file-manager:rename-dialog",
+    "urn:ujg:odi-solid-file-manager:rename-working",
+    "urn:ujg:odi-solid-file-manager:rename-exists",
+    "urn:ujg:odi-solid-file-manager:rename-failed"
+   ],
+   "transitionRefs": [
+    "urn:ujg:odi-solid-file-manager:rename-t1",
+    "urn:ujg:odi-solid-file-manager:rename-t2",
+    "urn:ujg:odi-solid-file-manager:rename-t3",
+    "urn:ujg:odi-solid-file-manager:rename-t4",
+    "urn:ujg:odi-solid-file-manager:rename-t5",
+    "urn:ujg:odi-solid-file-manager:rename-t6",
+    "urn:ujg:odi-solid-file-manager:rename-t7"
+   ],
+   "exitRefs": [
+    "urn:ujg:odi-solid-file-manager:rename-renamed-exit",
+    "urn:ujg:odi-solid-file-manager:rename-cancelled-exit"
+   ]
+  },
+  {
+   "@id": "urn:ujg:odi-solid-file-manager:move-open-entry",
+   "@type": "JourneyEntry",
+   "label": "“Move”",
+   "stateRef": "urn:ujg:odi-solid-file-manager:move-dialog"
+  },
+  {
+   "@id": "urn:ujg:odi-solid-file-manager:move-dialog",
+   "@type": "State",
+   "label": "“Move”: “Pick a destination folder, and rename the file if you need to.” Name, “Current location:” and a folder tree of the same storage; the current folder can’t be chosen"
+  },
+  {
+   "@id": "urn:ujg:odi-solid-file-manager:move-bad-name",
+   "@type": "State",
+   "label": "“A name cannot contain / or \\”; “Move” is off"
+  },
+  {
+   "@id": "urn:ujg:odi-solid-file-manager:move-chosen",
+   "@type": "State",
+   "label": "“Moving to” with the path of the chosen folder"
+  },
+  {
+   "@id": "urn:ujg:odi-solid-file-manager:move-moving",
+   "@type": "State",
+   "label": "The file is copied to the new folder, then the original deleted"
+  },
+  {
+   "@id": "urn:ujg:odi-solid-file-manager:move-conflict",
+   "@type": "State",
+   "label": "“File already exists”: replace it or keep both?"
+  },
+  {
+   "@id": "urn:ujg:odi-solid-file-manager:move-both",
+   "@type": "State",
+   "label": "“Copied \"…\", but the original could not be removed. Both copies now exist.”"
+  },
+  {
+   "@id": "urn:ujg:odi-solid-file-manager:move-unsure",
+   "@type": "State",
+   "label": "“Could not confirm the move. Check the destination folder before trying again — the original has been left in place.” The message sits blurred behind the open dialog"
+  },
+  {
+   "@id": "urn:ujg:odi-solid-file-manager:move-failed",
+   "@type": "State",
+   "label": "The reason, such as “You do not have permission to write to that folder. Nothing was moved.” or “There is not enough space in that storage. Nothing was moved.” The message sits blurred behind the open dialog"
+  },
+  {
+   "@id": "urn:ujg:odi-solid-file-manager:move-moved-exit",
+   "@type": "JourneyExit",
+   "label": "“Moved \"…\"”. New address: URLs sent earlier no longer work and the file’s own sharing isn’t carried over"
+  },
+  {
+   "@id": "urn:ujg:odi-solid-file-manager:move-copied-exit",
+   "@type": "JourneyExit",
+   "label": "The file is in both folders"
+  },
+  {
+   "@id": "urn:ujg:odi-solid-file-manager:move-cancelled-exit",
+   "@type": "JourneyExit",
+   "label": "Not moved"
+  },
+  {
+   "@id": "urn:ujg:odi-solid-file-manager:move-t1",
+   "@type": "Transition",
+   "label": "Click a folder",
+   "from": "urn:ujg:odi-solid-file-manager:move-dialog",
+   "to": "urn:ujg:odi-solid-file-manager:move-chosen",
+   "tags": [
+    "primary"
+   ]
+  },
+  {
+   "@id": "urn:ujg:odi-solid-file-manager:move-t2",
+   "@type": "Transition",
+   "label": "Type a name with / or \\",
+   "from": "urn:ujg:odi-solid-file-manager:move-dialog",
+   "to": "urn:ujg:odi-solid-file-manager:move-bad-name",
+   "tags": [
+    "error"
+   ]
+  },
+  {
+   "@id": "urn:ujg:odi-solid-file-manager:move-t3",
+   "@type": "Transition",
+   "label": "Correct the name",
+   "from": "urn:ujg:odi-solid-file-manager:move-bad-name",
+   "to": "urn:ujg:odi-solid-file-manager:move-dialog"
+  },
+  {
+   "@id": "urn:ujg:odi-solid-file-manager:move-t4",
+   "@type": "Transition",
+   "label": "“Cancel”, × or Esc",
+   "from": "urn:ujg:odi-solid-file-manager:move-dialog",
+   "to": "urn:ujg:odi-solid-file-manager:move-cancelled-exit",
+   "tags": [
+    "cancel"
+   ]
+  },
+  {
+   "@id": "urn:ujg:odi-solid-file-manager:move-t5",
+   "@type": "Transition",
+   "label": "“Move”, the name is free",
+   "from": "urn:ujg:odi-solid-file-manager:move-chosen",
+   "to": "urn:ujg:odi-solid-file-manager:move-moving",
+   "tags": [
+    "primary",
+    "pod-write"
+   ]
+  },
+  {
+   "@id": "urn:ujg:odi-solid-file-manager:move-t6",
+   "@type": "Transition",
+   "label": "“Move”, the name is taken there",
+   "from": "urn:ujg:odi-solid-file-manager:move-chosen",
+   "to": "urn:ujg:odi-solid-file-manager:move-conflict"
+  },
+  {
+   "@id": "urn:ujg:odi-solid-file-manager:move-t7",
+   "@type": "Transition",
+   "label": "“Cancel”, × or Esc",
+   "from": "urn:ujg:odi-solid-file-manager:move-chosen",
+   "to": "urn:ujg:odi-solid-file-manager:move-cancelled-exit",
+   "tags": [
+    "cancel"
+   ]
+  },
+  {
+   "@id": "urn:ujg:odi-solid-file-manager:move-t8",
+   "@type": "Transition",
+   "label": "“Replace”, or “Keep both” as “name (1)”",
+   "from": "urn:ujg:odi-solid-file-manager:move-conflict",
+   "to": "urn:ujg:odi-solid-file-manager:move-moving",
+   "tags": [
+    "pod-write"
+   ]
+  },
+  {
+   "@id": "urn:ujg:odi-solid-file-manager:move-t9",
+   "@type": "Transition",
+   "label": "“Cancel”",
+   "from": "urn:ujg:odi-solid-file-manager:move-conflict",
+   "to": "urn:ujg:odi-solid-file-manager:move-chosen",
+   "tags": [
+    "cancel"
+   ]
+  },
+  {
+   "@id": "urn:ujg:odi-solid-file-manager:move-t10",
+   "@type": "Transition",
+   "label": "Moved",
+   "from": "urn:ujg:odi-solid-file-manager:move-moving",
+   "to": "urn:ujg:odi-solid-file-manager:move-moved-exit",
+   "tags": [
+    "outcome"
+   ]
+  },
+  {
+   "@id": "urn:ujg:odi-solid-file-manager:move-t11",
+   "@type": "Transition",
+   "label": "The original can’t be deleted",
+   "from": "urn:ujg:odi-solid-file-manager:move-moving",
+   "to": "urn:ujg:odi-solid-file-manager:move-both",
+   "tags": [
+    "error"
+   ]
+  },
+  {
+   "@id": "urn:ujg:odi-solid-file-manager:move-t12",
+   "@type": "Transition",
+   "label": "The connection breaks while writing",
+   "from": "urn:ujg:odi-solid-file-manager:move-moving",
+   "to": "urn:ujg:odi-solid-file-manager:move-unsure",
+   "tags": [
+    "error"
+   ]
+  },
+  {
+   "@id": "urn:ujg:odi-solid-file-manager:move-t13",
+   "@type": "Transition",
+   "label": "The server refuses",
+   "from": "urn:ujg:odi-solid-file-manager:move-moving",
+   "to": "urn:ujg:odi-solid-file-manager:move-failed",
+   "tags": [
+    "error"
+   ]
+  },
+  {
+   "@id": "urn:ujg:odi-solid-file-manager:move-t14",
+   "@type": "Transition",
+   "label": "Delete the original by hand",
+   "from": "urn:ujg:odi-solid-file-manager:move-both",
+   "to": "urn:ujg:odi-solid-file-manager:move-copied-exit"
+  },
+  {
+   "@id": "urn:ujg:odi-solid-file-manager:move-t15",
+   "@type": "Transition",
+   "label": "Check the folder, then try again",
+   "from": "urn:ujg:odi-solid-file-manager:move-unsure",
+   "to": "urn:ujg:odi-solid-file-manager:move-chosen"
+  },
+  {
+   "@id": "urn:ujg:odi-solid-file-manager:move-t16",
+   "@type": "Transition",
+   "label": "The dialog is still open",
+   "from": "urn:ujg:odi-solid-file-manager:move-failed",
+   "to": "urn:ujg:odi-solid-file-manager:move-chosen"
+  },
+  {
+   "@id": "urn:ujg:odi-solid-file-manager:move-journey",
+   "@type": "Journey",
+   "label": "Move a file",
+   "defaultEntryRef": "urn:ujg:odi-solid-file-manager:move-open-entry",
+   "entryRefs": [
+    "urn:ujg:odi-solid-file-manager:move-open-entry"
+   ],
+   "stateRefs": [
+    "urn:ujg:odi-solid-file-manager:move-dialog",
+    "urn:ujg:odi-solid-file-manager:move-bad-name",
+    "urn:ujg:odi-solid-file-manager:move-chosen",
+    "urn:ujg:odi-solid-file-manager:move-moving",
+    "urn:ujg:odi-solid-file-manager:move-conflict",
+    "urn:ujg:odi-solid-file-manager:move-both",
+    "urn:ujg:odi-solid-file-manager:move-unsure",
+    "urn:ujg:odi-solid-file-manager:move-failed"
+   ],
+   "transitionRefs": [
+    "urn:ujg:odi-solid-file-manager:move-t1",
+    "urn:ujg:odi-solid-file-manager:move-t2",
+    "urn:ujg:odi-solid-file-manager:move-t3",
+    "urn:ujg:odi-solid-file-manager:move-t4",
+    "urn:ujg:odi-solid-file-manager:move-t5",
+    "urn:ujg:odi-solid-file-manager:move-t6",
+    "urn:ujg:odi-solid-file-manager:move-t7",
+    "urn:ujg:odi-solid-file-manager:move-t8",
+    "urn:ujg:odi-solid-file-manager:move-t9",
+    "urn:ujg:odi-solid-file-manager:move-t10",
+    "urn:ujg:odi-solid-file-manager:move-t11",
+    "urn:ujg:odi-solid-file-manager:move-t12",
+    "urn:ujg:odi-solid-file-manager:move-t13",
+    "urn:ujg:odi-solid-file-manager:move-t14",
+    "urn:ujg:odi-solid-file-manager:move-t15",
+    "urn:ujg:odi-solid-file-manager:move-t16"
+   ],
+   "exitRefs": [
+    "urn:ujg:odi-solid-file-manager:move-moved-exit",
+    "urn:ujg:odi-solid-file-manager:move-copied-exit",
+    "urn:ujg:odi-solid-file-manager:move-cancelled-exit"
+   ]
+  },
+  {
+   "@id": "urn:ujg:odi-solid-file-manager:copy-start-entry",
+   "@type": "JourneyEntry",
+   "label": "“Make a Copy”",
+   "stateRef": "urn:ujg:odi-solid-file-manager:copy-copying"
+  },
+  {
+   "@id": "urn:ujg:odi-solid-file-manager:copy-copying",
+   "@type": "State",
+   "label": "“Copying \"…\"...”: “Copy of <name>” is made in the same folder, with (1), (2) … if that exists"
+  },
+  {
+   "@id": "urn:ujg:odi-solid-file-manager:copy-failed",
+   "@type": "State",
+   "label": "“Failed to copy: …”"
+  },
+  {
+   "@id": "urn:ujg:odi-solid-file-manager:copy-copied-exit",
+   "@type": "JourneyExit",
+   "label": "“Copied \"…\"”"
+  },
+  {
+   "@id": "urn:ujg:odi-solid-file-manager:copy-none-exit",
+   "@type": "JourneyExit",
+   "label": "No copy made"
+  },
+  {
+   "@id": "urn:ujg:odi-solid-file-manager:copy-t1",
+   "@type": "Transition",
+   "label": "Copy written",
+   "from": "urn:ujg:odi-solid-file-manager:copy-copying",
+   "to": "urn:ujg:odi-solid-file-manager:copy-copied-exit",
+   "tags": [
+    "outcome",
+    "pod-write"
+   ]
+  },
+  {
+   "@id": "urn:ujg:odi-solid-file-manager:copy-t2",
+   "@type": "Transition",
+   "label": "Reading or writing is refused",
+   "from": "urn:ujg:odi-solid-file-manager:copy-copying",
+   "to": "urn:ujg:odi-solid-file-manager:copy-failed",
+   "tags": [
+    "error"
+   ]
+  },
+  {
+   "@id": "urn:ujg:odi-solid-file-manager:copy-t3",
+   "@type": "Transition",
+   "label": "Back to the list",
+   "from": "urn:ujg:odi-solid-file-manager:copy-failed",
+   "to": "urn:ujg:odi-solid-file-manager:copy-none-exit",
+   "tags": [
+    "back"
+   ]
+  },
+  {
+   "@id": "urn:ujg:odi-solid-file-manager:copy-journey",
+   "@type": "Journey",
+   "label": "Make a copy of a file",
+   "defaultEntryRef": "urn:ujg:odi-solid-file-manager:copy-start-entry",
+   "entryRefs": [
+    "urn:ujg:odi-solid-file-manager:copy-start-entry"
+   ],
+   "stateRefs": [
+    "urn:ujg:odi-solid-file-manager:copy-copying",
+    "urn:ujg:odi-solid-file-manager:copy-failed"
+   ],
+   "transitionRefs": [
+    "urn:ujg:odi-solid-file-manager:copy-t1",
+    "urn:ujg:odi-solid-file-manager:copy-t2",
+    "urn:ujg:odi-solid-file-manager:copy-t3"
+   ],
+   "exitRefs": [
+    "urn:ujg:odi-solid-file-manager:copy-copied-exit",
+    "urn:ujg:odi-solid-file-manager:copy-none-exit"
+   ]
+  },
+  {
+   "@id": "urn:ujg:odi-solid-file-manager:delete-open-entry",
+   "@type": "JourneyEntry",
+   "label": "“Delete”",
+   "stateRef": "urn:ujg:odi-solid-file-manager:delete-confirm"
+  },
+  {
+   "@id": "urn:ujg:odi-solid-file-manager:delete-confirm",
+   "@type": "State",
+   "label": "“Delete File” or “Delete Folder”: “Are you sure you want to delete \"…\"?” “This action cannot be undone.” For folders also “This will permanently delete the folder and all its contents.”"
+  },
+  {
+   "@id": "urn:ujg:odi-solid-file-manager:delete-deleting",
+   "@type": "State",
+   "label": "“Deleting \"…\"...”; a folder is emptied file by file first"
+  },
+  {
+   "@id": "urn:ujg:odi-solid-file-manager:delete-failed",
+   "@type": "State",
+   "label": "“Failed to delete: …”; the dialog stays open and blurs the message. In a folder, what was deleted before the error is gone"
+  },
+  {
+   "@id": "urn:ujg:odi-solid-file-manager:delete-deleted-exit",
+   "@type": "JourneyExit",
+   "label": "“Deleted \"…\"”; there is no trash"
+  },
+  {
+   "@id": "urn:ujg:odi-solid-file-manager:delete-cancelled-exit",
+   "@type": "JourneyExit",
+   "label": "Nothing more is deleted"
+  },
+  {
+   "@id": "urn:ujg:odi-solid-file-manager:delete-t1",
+   "@type": "Transition",
+   "label": "“Delete”",
+   "from": "urn:ujg:odi-solid-file-manager:delete-confirm",
+   "to": "urn:ujg:odi-solid-file-manager:delete-deleting",
+   "tags": [
+    "primary",
+    "delete",
+    "pod-write"
+   ]
+  },
+  {
+   "@id": "urn:ujg:odi-solid-file-manager:delete-t2",
+   "@type": "Transition",
+   "label": "“Cancel” or Esc",
+   "from": "urn:ujg:odi-solid-file-manager:delete-confirm",
+   "to": "urn:ujg:odi-solid-file-manager:delete-cancelled-exit",
+   "tags": [
+    "cancel"
+   ]
+  },
+  {
+   "@id": "urn:ujg:odi-solid-file-manager:delete-t3",
+   "@type": "Transition",
+   "label": "Deleted",
+   "from": "urn:ujg:odi-solid-file-manager:delete-deleting",
+   "to": "urn:ujg:odi-solid-file-manager:delete-deleted-exit",
+   "tags": [
+    "outcome"
+   ]
+  },
+  {
+   "@id": "urn:ujg:odi-solid-file-manager:delete-t4",
+   "@type": "Transition",
+   "label": "The server refuses, or something in the folder couldn’t be deleted",
+   "from": "urn:ujg:odi-solid-file-manager:delete-deleting",
+   "to": "urn:ujg:odi-solid-file-manager:delete-failed",
+   "tags": [
+    "error"
+   ]
+  },
+  {
+   "@id": "urn:ujg:odi-solid-file-manager:delete-t5",
+   "@type": "Transition",
+   "label": "Try again or cancel",
+   "from": "urn:ujg:odi-solid-file-manager:delete-failed",
+   "to": "urn:ujg:odi-solid-file-manager:delete-confirm"
+  },
+  {
+   "@id": "urn:ujg:odi-solid-file-manager:delete-journey",
+   "@type": "Journey",
+   "label": "Delete a file or folder",
+   "defaultEntryRef": "urn:ujg:odi-solid-file-manager:delete-open-entry",
+   "entryRefs": [
+    "urn:ujg:odi-solid-file-manager:delete-open-entry"
+   ],
+   "stateRefs": [
+    "urn:ujg:odi-solid-file-manager:delete-confirm",
+    "urn:ujg:odi-solid-file-manager:delete-deleting",
+    "urn:ujg:odi-solid-file-manager:delete-failed"
+   ],
+   "transitionRefs": [
+    "urn:ujg:odi-solid-file-manager:delete-t1",
+    "urn:ujg:odi-solid-file-manager:delete-t2",
+    "urn:ujg:odi-solid-file-manager:delete-t3",
+    "urn:ujg:odi-solid-file-manager:delete-t4",
+    "urn:ujg:odi-solid-file-manager:delete-t5"
+   ],
+   "exitRefs": [
+    "urn:ujg:odi-solid-file-manager:delete-deleted-exit",
+    "urn:ujg:odi-solid-file-manager:delete-cancelled-exit"
+   ]
+  },
+  {
+   "@id": "urn:ujg:odi-solid-file-manager:account-open-entry",
+   "@type": "JourneyEntry",
+   "label": "Click the profile picture",
+   "stateRef": "urn:ujg:odi-solid-file-manager:account-menu"
+  },
+  {
+   "@id": "urn:ujg:odi-solid-file-manager:account-menu",
+   "@type": "State",
+   "label": "Name, email, organisation and WebID from the profile; “Copy WebID” and “Sign out”"
+  },
+  {
+   "@id": "urn:ujg:odi-solid-file-manager:account-copied",
+   "@type": "State",
+   "label": "“WebID copied to clipboard”: what others need in order to share with me"
+  },
+  {
+   "@id": "urn:ujg:odi-solid-file-manager:account-failed",
+   "@type": "State",
+   "label": "“Failed to sign out”"
+  },
+  {
+   "@id": "urn:ujg:odi-solid-file-manager:account-signed-out-exit",
+   "@type": "JourneyExit",
+   "label": "Signed out, at /login"
+  },
+  {
+   "@id": "urn:ujg:odi-solid-file-manager:account-closed-exit",
+   "@type": "JourneyExit",
+   "label": "Menu closed"
+  },
+  {
+   "@id": "urn:ujg:odi-solid-file-manager:account-t1",
+   "@type": "Transition",
+   "label": "“Copy WebID”",
+   "from": "urn:ujg:odi-solid-file-manager:account-menu",
+   "to": "urn:ujg:odi-solid-file-manager:account-copied",
+   "tags": [
+    "primary"
+   ]
+  },
+  {
+   "@id": "urn:ujg:odi-solid-file-manager:account-t2",
+   "@type": "Transition",
+   "label": "Send it to the person who wants to share",
+   "from": "urn:ujg:odi-solid-file-manager:account-copied",
+   "to": "urn:ujg:odi-solid-file-manager:account-closed-exit",
+   "tags": [
+    "outcome"
+   ]
+  },
+  {
+   "@id": "urn:ujg:odi-solid-file-manager:account-t3",
+   "@type": "Transition",
+   "label": "“Sign out”",
+   "from": "urn:ujg:odi-solid-file-manager:account-menu",
+   "to": "urn:ujg:odi-solid-file-manager:account-signed-out-exit",
+   "tags": [
+    "outcome"
+   ]
+  },
+  {
+   "@id": "urn:ujg:odi-solid-file-manager:account-t4",
+   "@type": "Transition",
+   "label": "Signing out fails",
+   "from": "urn:ujg:odi-solid-file-manager:account-menu",
+   "to": "urn:ujg:odi-solid-file-manager:account-failed",
+   "tags": [
+    "error"
+   ]
+  },
+  {
+   "@id": "urn:ujg:odi-solid-file-manager:account-t5",
+   "@type": "Transition",
+   "label": "Try again",
+   "from": "urn:ujg:odi-solid-file-manager:account-failed",
+   "to": "urn:ujg:odi-solid-file-manager:account-menu"
+  },
+  {
+   "@id": "urn:ujg:odi-solid-file-manager:account-t6",
+   "@type": "Transition",
+   "label": "Click elsewhere",
+   "from": "urn:ujg:odi-solid-file-manager:account-menu",
+   "to": "urn:ujg:odi-solid-file-manager:account-closed-exit",
+   "tags": [
+    "back"
+   ]
+  },
+  {
+   "@id": "urn:ujg:odi-solid-file-manager:account-journey",
+   "@type": "Journey",
+   "label": "Profile menu",
+   "defaultEntryRef": "urn:ujg:odi-solid-file-manager:account-open-entry",
+   "entryRefs": [
+    "urn:ujg:odi-solid-file-manager:account-open-entry"
+   ],
+   "stateRefs": [
+    "urn:ujg:odi-solid-file-manager:account-menu",
+    "urn:ujg:odi-solid-file-manager:account-copied",
+    "urn:ujg:odi-solid-file-manager:account-failed"
+   ],
+   "transitionRefs": [
+    "urn:ujg:odi-solid-file-manager:account-t1",
+    "urn:ujg:odi-solid-file-manager:account-t2",
+    "urn:ujg:odi-solid-file-manager:account-t3",
+    "urn:ujg:odi-solid-file-manager:account-t4",
+    "urn:ujg:odi-solid-file-manager:account-t5",
+    "urn:ujg:odi-solid-file-manager:account-t6"
+   ],
+   "exitRefs": [
+    "urn:ujg:odi-solid-file-manager:account-signed-out-exit",
+    "urn:ujg:odi-solid-file-manager:account-closed-exit"
+   ]
+  },
+  {
+   "@id": "urn:ujg:odi-solid-file-manager:app-checking-surface",
+   "@type": "Surface",
+   "graphNodeRef": "urn:ujg:odi-solid-file-manager:app-checking"
+  },
+  {
+   "@id": "urn:ujg:odi-solid-file-manager:app-storages-loading-surface",
+   "@type": "Surface",
+   "graphNodeRef": "urn:ujg:odi-solid-file-manager:app-storages-loading"
+  },
+  {
+   "@id": "urn:ujg:odi-solid-file-manager:app-storages-failed-surface",
+   "@type": "Surface",
+   "graphNodeRef": "urn:ujg:odi-solid-file-manager:app-storages-failed"
+  },
+  {
+   "@id": "urn:ujg:odi-solid-file-manager:app-home-surface",
+   "@type": "Surface",
+   "graphNodeRef": "urn:ujg:odi-solid-file-manager:app-home"
+  },
+  {
+   "@id": "urn:ujg:odi-solid-file-manager:app-folder-surface",
+   "@type": "Surface",
+   "graphNodeRef": "urn:ujg:odi-solid-file-manager:app-folder"
+  },
+  {
+   "@id": "urn:ujg:odi-solid-file-manager:signin-page-surface",
+   "@type": "Surface",
+   "graphNodeRef": "urn:ujg:odi-solid-file-manager:signin-page"
+  },
+  {
+   "@id": "urn:ujg:odi-solid-file-manager:signin-provider-surface",
+   "@type": "Surface",
+   "graphNodeRef": "urn:ujg:odi-solid-file-manager:signin-provider"
+  },
+  {
+   "@id": "urn:ujg:odi-solid-file-manager:signin-callback-surface",
+   "@type": "Surface",
+   "graphNodeRef": "urn:ujg:odi-solid-file-manager:signin-callback"
+  },
+  {
+   "@id": "urn:ujg:odi-solid-file-manager:signin-stuck-surface",
+   "@type": "Surface",
+   "graphNodeRef": "urn:ujg:odi-solid-file-manager:signin-stuck"
+  },
+  {
+   "@id": "urn:ujg:odi-solid-file-manager:browse-loading-surface",
+   "@type": "Surface",
+   "graphNodeRef": "urn:ujg:odi-solid-file-manager:browse-loading"
+  },
+  {
+   "@id": "urn:ujg:odi-solid-file-manager:browse-list-surface",
+   "@type": "Surface",
+   "graphNodeRef": "urn:ujg:odi-solid-file-manager:browse-list"
+  },
+  {
+   "@id": "urn:ujg:odi-solid-file-manager:browse-empty-surface",
+   "@type": "Surface",
+   "graphNodeRef": "urn:ujg:odi-solid-file-manager:browse-empty"
+  },
+  {
+   "@id": "urn:ujg:odi-solid-file-manager:browse-tree-surface",
+   "@type": "Surface",
+   "graphNodeRef": "urn:ujg:odi-solid-file-manager:browse-tree"
+  },
+  {
+   "@id": "urn:ujg:odi-solid-file-manager:browse-tree-failed-surface",
+   "@type": "Surface",
+   "graphNodeRef": "urn:ujg:odi-solid-file-manager:browse-tree-failed"
+  },
+  {
+   "@id": "urn:ujg:odi-solid-file-manager:browse-failed-surface",
+   "@type": "Surface",
+   "graphNodeRef": "urn:ujg:odi-solid-file-manager:browse-failed"
+  },
+  {
+   "@id": "urn:ujg:odi-solid-file-manager:browse-failed-root-surface",
+   "@type": "Surface",
+   "graphNodeRef": "urn:ujg:odi-solid-file-manager:browse-failed-root"
+  },
+  {
+   "@id": "urn:ujg:odi-solid-file-manager:upload-start-surface",
+   "@type": "Surface",
+   "graphNodeRef": "urn:ujg:odi-solid-file-manager:upload-start"
+  },
+  {
+   "@id": "urn:ujg:odi-solid-file-manager:upload-no-storage-surface",
+   "@type": "Surface",
+   "graphNodeRef": "urn:ujg:odi-solid-file-manager:upload-no-storage"
+  },
+  {
+   "@id": "urn:ujg:odi-solid-file-manager:upload-file-picker-surface",
+   "@type": "Surface",
+   "graphNodeRef": "urn:ujg:odi-solid-file-manager:upload-file-picker"
+  },
+  {
+   "@id": "urn:ujg:odi-solid-file-manager:upload-folder-picker-surface",
+   "@type": "Surface",
+   "graphNodeRef": "urn:ujg:odi-solid-file-manager:upload-folder-picker"
+  },
+  {
+   "@id": "urn:ujg:odi-solid-file-manager:upload-drop-surface",
+   "@type": "Surface",
+   "graphNodeRef": "urn:ujg:odi-solid-file-manager:upload-drop"
+  },
+  {
+   "@id": "urn:ujg:odi-solid-file-manager:upload-check-surface",
+   "@type": "Surface",
+   "graphNodeRef": "urn:ujg:odi-solid-file-manager:upload-check"
+  },
+  {
+   "@id": "urn:ujg:odi-solid-file-manager:upload-uploading-surface",
+   "@type": "Surface",
+   "graphNodeRef": "urn:ujg:odi-solid-file-manager:upload-uploading"
+  },
+  {
+   "@id": "urn:ujg:odi-solid-file-manager:upload-conflict-surface",
+   "@type": "Surface",
+   "graphNodeRef": "urn:ujg:odi-solid-file-manager:upload-conflict"
+  },
+  {
+   "@id": "urn:ujg:odi-solid-file-manager:upload-folder-uploading-surface",
+   "@type": "Surface",
+   "graphNodeRef": "urn:ujg:odi-solid-file-manager:upload-folder-uploading"
+  },
+  {
+   "@id": "urn:ujg:odi-solid-file-manager:upload-done-surface",
+   "@type": "Surface",
+   "graphNodeRef": "urn:ujg:odi-solid-file-manager:upload-done"
+  },
+  {
+   "@id": "urn:ujg:odi-solid-file-manager:upload-failed-surface",
+   "@type": "Surface",
+   "graphNodeRef": "urn:ujg:odi-solid-file-manager:upload-failed"
+  },
+  {
+   "@id": "urn:ujg:odi-solid-file-manager:upload-unsupported-surface",
+   "@type": "Surface",
+   "graphNodeRef": "urn:ujg:odi-solid-file-manager:upload-unsupported"
+  },
+  {
+   "@id": "urn:ujg:odi-solid-file-manager:newfolder-dialog-surface",
+   "@type": "Surface",
+   "graphNodeRef": "urn:ujg:odi-solid-file-manager:newfolder-dialog"
+  },
+  {
+   "@id": "urn:ujg:odi-solid-file-manager:newfolder-creating-surface",
+   "@type": "Surface",
+   "graphNodeRef": "urn:ujg:odi-solid-file-manager:newfolder-creating"
+  },
+  {
+   "@id": "urn:ujg:odi-solid-file-manager:newfolder-failed-surface",
+   "@type": "Surface",
+   "graphNodeRef": "urn:ujg:odi-solid-file-manager:newfolder-failed"
+  },
+  {
+   "@id": "urn:ujg:odi-solid-file-manager:preview-loading-surface",
+   "@type": "Surface",
+   "graphNodeRef": "urn:ujg:odi-solid-file-manager:preview-loading"
+  },
+  {
+   "@id": "urn:ujg:odi-solid-file-manager:preview-image-surface",
+   "@type": "Surface",
+   "graphNodeRef": "urn:ujg:odi-solid-file-manager:preview-image"
+  },
+  {
+   "@id": "urn:ujg:odi-solid-file-manager:preview-text-surface",
+   "@type": "Surface",
+   "graphNodeRef": "urn:ujg:odi-solid-file-manager:preview-text"
+  },
+  {
+   "@id": "urn:ujg:odi-solid-file-manager:preview-unavailable-surface",
+   "@type": "Surface",
+   "graphNodeRef": "urn:ujg:odi-solid-file-manager:preview-unavailable"
+  },
+  {
+   "@id": "urn:ujg:odi-solid-file-manager:preview-failed-surface",
+   "@type": "Surface",
+   "graphNodeRef": "urn:ujg:odi-solid-file-manager:preview-failed"
+  },
+  {
+   "@id": "urn:ujg:odi-solid-file-manager:download-kind-surface",
+   "@type": "Surface",
+   "graphNodeRef": "urn:ujg:odi-solid-file-manager:download-kind"
+  },
+  {
+   "@id": "urn:ujg:odi-solid-file-manager:download-file-surface",
+   "@type": "Surface",
+   "graphNodeRef": "urn:ujg:odi-solid-file-manager:download-file"
+  },
+  {
+   "@id": "urn:ujg:odi-solid-file-manager:download-zip-surface",
+   "@type": "Surface",
+   "graphNodeRef": "urn:ujg:odi-solid-file-manager:download-zip"
+  },
+  {
+   "@id": "urn:ujg:odi-solid-file-manager:download-failed-surface",
+   "@type": "Surface",
+   "graphNodeRef": "urn:ujg:odi-solid-file-manager:download-failed"
+  },
+  {
+   "@id": "urn:ujg:odi-solid-file-manager:share-dialog-surface",
+   "@type": "Surface",
+   "graphNodeRef": "urn:ujg:odi-solid-file-manager:share-dialog"
+  },
+  {
+   "@id": "urn:ujg:odi-solid-file-manager:share-no-public-surface",
+   "@type": "Surface",
+   "graphNodeRef": "urn:ujg:odi-solid-file-manager:share-no-public"
+  },
+  {
+   "@id": "urn:ujg:odi-solid-file-manager:share-suggest-surface",
+   "@type": "Surface",
+   "graphNodeRef": "urn:ujg:odi-solid-file-manager:share-suggest"
+  },
+  {
+   "@id": "urn:ujg:odi-solid-file-manager:share-ignored-surface",
+   "@type": "Surface",
+   "graphNodeRef": "urn:ujg:odi-solid-file-manager:share-ignored"
+  },
+  {
+   "@id": "urn:ujg:odi-solid-file-manager:share-adding-surface",
+   "@type": "Surface",
+   "graphNodeRef": "urn:ujg:odi-solid-file-manager:share-adding"
+  },
+  {
+   "@id": "urn:ujg:odi-solid-file-manager:share-people-surface",
+   "@type": "Surface",
+   "graphNodeRef": "urn:ujg:odi-solid-file-manager:share-people"
+  },
+  {
+   "@id": "urn:ujg:odi-solid-file-manager:share-sharing-surface",
+   "@type": "Surface",
+   "graphNodeRef": "urn:ujg:odi-solid-file-manager:share-sharing"
+  },
+  {
+   "@id": "urn:ujg:odi-solid-file-manager:share-acp-new-surface",
+   "@type": "Surface",
+   "graphNodeRef": "urn:ujg:odi-solid-file-manager:share-acp-new"
+  },
+  {
+   "@id": "urn:ujg:odi-solid-file-manager:share-acp-existing-surface",
+   "@type": "Surface",
+   "graphNodeRef": "urn:ujg:odi-solid-file-manager:share-acp-existing"
+  },
+  {
+   "@id": "urn:ujg:odi-solid-file-manager:share-wac-surface",
+   "@type": "Surface",
+   "graphNodeRef": "urn:ujg:odi-solid-file-manager:share-wac"
+  },
+  {
+   "@id": "urn:ujg:odi-solid-file-manager:share-success-surface",
+   "@type": "Surface",
+   "graphNodeRef": "urn:ujg:odi-solid-file-manager:share-success"
+  },
+  {
+   "@id": "urn:ujg:odi-solid-file-manager:share-vanished-surface",
+   "@type": "Surface",
+   "graphNodeRef": "urn:ujg:odi-solid-file-manager:share-vanished"
+  },
+  {
+   "@id": "urn:ujg:odi-solid-file-manager:share-copied-surface",
+   "@type": "Surface",
+   "graphNodeRef": "urn:ujg:odi-solid-file-manager:share-copied"
+  },
+  {
+   "@id": "urn:ujg:odi-solid-file-manager:share-in-app-file-surface",
+   "@type": "Surface",
+   "graphNodeRef": "urn:ujg:odi-solid-file-manager:share-in-app-file"
+  },
+  {
+   "@id": "urn:ujg:odi-solid-file-manager:share-failed-surface",
+   "@type": "Surface",
+   "graphNodeRef": "urn:ujg:odi-solid-file-manager:share-failed"
+  },
+  {
+   "@id": "urn:ujg:odi-solid-file-manager:access-reading-surface",
+   "@type": "Surface",
+   "graphNodeRef": "urn:ujg:odi-solid-file-manager:access-reading"
+  },
+  {
+   "@id": "urn:ujg:odi-solid-file-manager:access-list-surface",
+   "@type": "Surface",
+   "graphNodeRef": "urn:ujg:odi-solid-file-manager:access-list"
+  },
+  {
+   "@id": "urn:ujg:odi-solid-file-manager:access-hidden-surface",
+   "@type": "Surface",
+   "graphNodeRef": "urn:ujg:odi-solid-file-manager:access-hidden"
+  },
+  {
+   "@id": "urn:ujg:odi-solid-file-manager:access-no-change-surface",
+   "@type": "Surface",
+   "graphNodeRef": "urn:ujg:odi-solid-file-manager:access-no-change"
+  },
+  {
+   "@id": "urn:ujg:odi-solid-file-manager:access-removing-surface",
+   "@type": "Surface",
+   "graphNodeRef": "urn:ujg:odi-solid-file-manager:access-removing"
+  },
+  {
+   "@id": "urn:ujg:odi-solid-file-manager:access-removed-surface",
+   "@type": "Surface",
+   "graphNodeRef": "urn:ujg:odi-solid-file-manager:access-removed"
+  },
+  {
+   "@id": "urn:ujg:odi-solid-file-manager:access-wac-removed-surface",
+   "@type": "Surface",
+   "graphNodeRef": "urn:ujg:odi-solid-file-manager:access-wac-removed"
+  },
+  {
+   "@id": "urn:ujg:odi-solid-file-manager:access-remove-failed-surface",
+   "@type": "Surface",
+   "graphNodeRef": "urn:ujg:odi-solid-file-manager:access-remove-failed"
+  },
+  {
+   "@id": "urn:ujg:odi-solid-file-manager:access-re-add-surface",
+   "@type": "Surface",
+   "graphNodeRef": "urn:ujg:odi-solid-file-manager:access-re-add"
+  },
+  {
+   "@id": "urn:ujg:odi-solid-file-manager:recipient-url-surface",
+   "@type": "Surface",
+   "graphNodeRef": "urn:ujg:odi-solid-file-manager:recipient-url"
+  },
+  {
+   "@id": "urn:ujg:odi-solid-file-manager:recipient-browser-surface",
+   "@type": "Surface",
+   "graphNodeRef": "urn:ujg:odi-solid-file-manager:recipient-browser"
+  },
+  {
+   "@id": "urn:ujg:odi-solid-file-manager:recipient-denied-surface",
+   "@type": "Surface",
+   "graphNodeRef": "urn:ujg:odi-solid-file-manager:recipient-denied"
+  },
+  {
+   "@id": "urn:ujg:odi-solid-file-manager:recipient-app-surface",
+   "@type": "Surface",
+   "graphNodeRef": "urn:ujg:odi-solid-file-manager:recipient-app"
+  },
+  {
+   "@id": "urn:ujg:odi-solid-file-manager:recipient-by-hand-surface",
+   "@type": "Surface",
+   "graphNodeRef": "urn:ujg:odi-solid-file-manager:recipient-by-hand"
+  },
+  {
+   "@id": "urn:ujg:odi-solid-file-manager:recipient-url-lost-surface",
+   "@type": "Surface",
+   "graphNodeRef": "urn:ujg:odi-solid-file-manager:recipient-url-lost"
+  },
+  {
+   "@id": "urn:ujg:odi-solid-file-manager:recipient-ignored-surface",
+   "@type": "Surface",
+   "graphNodeRef": "urn:ujg:odi-solid-file-manager:recipient-ignored"
+  },
+  {
+   "@id": "urn:ujg:odi-solid-file-manager:recipient-same-host-surface",
+   "@type": "Surface",
+   "graphNodeRef": "urn:ujg:odi-solid-file-manager:recipient-same-host"
+  },
+  {
+   "@id": "urn:ujg:odi-solid-file-manager:recipient-no-read-surface",
+   "@type": "Surface",
+   "graphNodeRef": "urn:ujg:odi-solid-file-manager:recipient-no-read"
+  },
+  {
+   "@id": "urn:ujg:odi-solid-file-manager:rename-dialog-surface",
+   "@type": "Surface",
+   "graphNodeRef": "urn:ujg:odi-solid-file-manager:rename-dialog"
+  },
+  {
+   "@id": "urn:ujg:odi-solid-file-manager:rename-working-surface",
+   "@type": "Surface",
+   "graphNodeRef": "urn:ujg:odi-solid-file-manager:rename-working"
+  },
+  {
+   "@id": "urn:ujg:odi-solid-file-manager:rename-exists-surface",
+   "@type": "Surface",
+   "graphNodeRef": "urn:ujg:odi-solid-file-manager:rename-exists"
+  },
+  {
+   "@id": "urn:ujg:odi-solid-file-manager:rename-failed-surface",
+   "@type": "Surface",
+   "graphNodeRef": "urn:ujg:odi-solid-file-manager:rename-failed"
+  },
+  {
+   "@id": "urn:ujg:odi-solid-file-manager:move-dialog-surface",
+   "@type": "Surface",
+   "graphNodeRef": "urn:ujg:odi-solid-file-manager:move-dialog"
+  },
+  {
+   "@id": "urn:ujg:odi-solid-file-manager:move-bad-name-surface",
+   "@type": "Surface",
+   "graphNodeRef": "urn:ujg:odi-solid-file-manager:move-bad-name"
+  },
+  {
+   "@id": "urn:ujg:odi-solid-file-manager:move-chosen-surface",
+   "@type": "Surface",
+   "graphNodeRef": "urn:ujg:odi-solid-file-manager:move-chosen"
+  },
+  {
+   "@id": "urn:ujg:odi-solid-file-manager:move-moving-surface",
+   "@type": "Surface",
+   "graphNodeRef": "urn:ujg:odi-solid-file-manager:move-moving"
+  },
+  {
+   "@id": "urn:ujg:odi-solid-file-manager:move-conflict-surface",
+   "@type": "Surface",
+   "graphNodeRef": "urn:ujg:odi-solid-file-manager:move-conflict"
+  },
+  {
+   "@id": "urn:ujg:odi-solid-file-manager:move-both-surface",
+   "@type": "Surface",
+   "graphNodeRef": "urn:ujg:odi-solid-file-manager:move-both"
+  },
+  {
+   "@id": "urn:ujg:odi-solid-file-manager:move-unsure-surface",
+   "@type": "Surface",
+   "graphNodeRef": "urn:ujg:odi-solid-file-manager:move-unsure"
+  },
+  {
+   "@id": "urn:ujg:odi-solid-file-manager:move-failed-surface",
+   "@type": "Surface",
+   "graphNodeRef": "urn:ujg:odi-solid-file-manager:move-failed"
+  },
+  {
+   "@id": "urn:ujg:odi-solid-file-manager:copy-copying-surface",
+   "@type": "Surface",
+   "graphNodeRef": "urn:ujg:odi-solid-file-manager:copy-copying"
+  },
+  {
+   "@id": "urn:ujg:odi-solid-file-manager:copy-failed-surface",
+   "@type": "Surface",
+   "graphNodeRef": "urn:ujg:odi-solid-file-manager:copy-failed"
+  },
+  {
+   "@id": "urn:ujg:odi-solid-file-manager:delete-confirm-surface",
+   "@type": "Surface",
+   "graphNodeRef": "urn:ujg:odi-solid-file-manager:delete-confirm"
+  },
+  {
+   "@id": "urn:ujg:odi-solid-file-manager:delete-deleting-surface",
+   "@type": "Surface",
+   "graphNodeRef": "urn:ujg:odi-solid-file-manager:delete-deleting"
+  },
+  {
+   "@id": "urn:ujg:odi-solid-file-manager:delete-failed-surface",
+   "@type": "Surface",
+   "graphNodeRef": "urn:ujg:odi-solid-file-manager:delete-failed"
+  },
+  {
+   "@id": "urn:ujg:odi-solid-file-manager:account-menu-surface",
+   "@type": "Surface",
+   "graphNodeRef": "urn:ujg:odi-solid-file-manager:account-menu"
+  },
+  {
+   "@id": "urn:ujg:odi-solid-file-manager:account-copied-surface",
+   "@type": "Surface",
+   "graphNodeRef": "urn:ujg:odi-solid-file-manager:account-copied"
+  },
+  {
+   "@id": "urn:ujg:odi-solid-file-manager:account-failed-surface",
+   "@type": "Surface",
+   "graphNodeRef": "urn:ujg:odi-solid-file-manager:account-failed"
+  }
+ ]
+}

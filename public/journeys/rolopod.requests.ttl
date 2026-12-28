@@ -1,0 +1,994 @@
+@prefix acl: <http://www.w3.org/ns/auth/acl#>.
+@prefix anu: <https://solidcommunity.au/predicates/terms#>.
+@prefix anudata: <https://solidcommunity.au/predicates/data#>.
+@prefix dcterms: <http://purl.org/dc/terms/>.
+@prefix foaf: <http://xmlns.com/foaf/0.1/>.
+@prefix ldp: <http://www.w3.org/ns/ldp#>.
+@prefix oa: <http://www.w3.org/ns/oa#>.
+@prefix pim: <http://www.w3.org/ns/pim/space#>.
+@prefix rolopod: <https://rolopod.solidcommunity.au/ont/>.
+@prefix schema: <https://schema.org/>.
+@prefix sdo: <http://schema.org/>.
+@prefix sh: <http://www.w3.org/ns/shacl#>.
+@prefix solid: <http://www.w3.org/ns/solid/terms#>.
+@prefix vcard: <http://www.w3.org/2006/vcard/ns#>.
+@prefix xsd: <http://www.w3.org/2001/XMLSchema#>.
+
+# What RoloPod asks the pod for at each step of its journey. A step or transition has actions
+# (sdo:potentialAction); each names method, address and the shape of the data. Web annotations on a step
+# (oa:Annotation) say which terms its screen shows or lets you change.
+<> dcterms:title "RoloPod: requests to the pod"@en;
+  dcterms:source <https://github.com/gjwgit/rolopod/tree/75e3ebc2a5c2a0defb3a484f45f274917d10d81b>;
+  dcterms:requires <rolopod.ujg.jsonld>.
+
+<#contacts-list-shown> a oa:Annotation; oa:motivatedBy oa:describing; oa:hasTarget <urn:ujg:rolopod:contacts-list>;
+  oa:hasBody rolopod:addressBook.
+<#contact-card-shown> a oa:Annotation; oa:motivatedBy oa:describing; oa:hasTarget <urn:ujg:rolopod:contact-card>;
+  oa:hasBody rolopod:addressBook.
+<#contact-readonly-shown> a oa:Annotation; oa:motivatedBy oa:describing; oa:hasTarget <urn:ujg:rolopod:contact-readonly>;
+  oa:hasBody rolopod:addressBook.
+<#contact-delete-shown> a oa:Annotation; oa:motivatedBy oa:describing; oa:hasTarget <urn:ujg:rolopod:contact-delete>;
+  oa:hasBody rolopod:addressBook.
+<#contacts-pdf-shown> a oa:Annotation; oa:motivatedBy oa:describing; oa:hasTarget <urn:ujg:rolopod:contacts-pdf>;
+  oa:hasBody rolopod:addressBook.
+<#birthdays-month-shown> a oa:Annotation; oa:motivatedBy oa:describing; oa:hasTarget <urn:ujg:rolopod:birthdays-month>;
+  oa:hasBody rolopod:addressBook.
+<#birthdays-day-shown> a oa:Annotation; oa:motivatedBy oa:describing; oa:hasTarget <urn:ujg:rolopod:birthdays-day>;
+  oa:hasBody rolopod:addressBook.
+<#tags-list-shown> a oa:Annotation; oa:motivatedBy oa:describing; oa:hasTarget <urn:ujg:rolopod:tags-list>;
+  oa:hasBody rolopod:addressBook.
+<#tags-renamed-shown> a oa:Annotation; oa:motivatedBy oa:describing; oa:hasTarget <urn:ujg:rolopod:tags-renamed>;
+  oa:hasBody rolopod:addressBook.
+<#duplicates-pairs-shown> a oa:Annotation; oa:motivatedBy oa:describing; oa:hasTarget <urn:ujg:rolopod:duplicates-pairs>;
+  oa:hasBody rolopod:addressBook.
+<#duplicates-compare-shown> a oa:Annotation; oa:motivatedBy oa:describing; oa:hasTarget <urn:ujg:rolopod:duplicates-compare>;
+  oa:hasBody rolopod:addressBook.
+<#contact-new-edited> a oa:Annotation; oa:motivatedBy oa:editing; oa:hasTarget <urn:ujg:rolopod:contact-new>;
+  oa:hasBody rolopod:addressBook.
+<#contact-edit-edited> a oa:Annotation; oa:motivatedBy oa:editing; oa:hasTarget <urn:ujg:rolopod:contact-edit>;
+  oa:hasBody rolopod:addressBook.
+<#tags-rename-edited> a oa:Annotation; oa:motivatedBy oa:editing; oa:hasTarget <urn:ujg:rolopod:tags-rename>;
+  oa:hasBody rolopod:addressBook.
+<#books-page-shown> a oa:Annotation; oa:motivatedBy oa:describing; oa:hasTarget <urn:ujg:rolopod:books-page>;
+  oa:hasBody acl:agent.
+<#books-shared-shown> a oa:Annotation; oa:motivatedBy oa:describing; oa:hasTarget <urn:ujg:rolopod:books-shared>;
+  oa:hasBody acl:agent, acl:agentClass.
+<#books-received-shown> a oa:Annotation; oa:motivatedBy oa:describing; oa:hasTarget <urn:ujg:rolopod:books-received>;
+  oa:hasBody anudata:log.
+<#share-dialog-edited> a oa:Annotation; oa:motivatedBy oa:editing; oa:hasTarget <urn:ujg:rolopod:share-dialog>;
+  oa:hasBody acl:agent, acl:agentClass, vcard:hasMember, acl:mode.
+<#share-access-shown> a oa:Annotation; oa:motivatedBy oa:describing; oa:hasTarget <urn:ujg:rolopod:share-access>;
+  oa:hasBody acl:agent, acl:agentClass, acl:mode, anudata:log.
+<#share-revoke-shown> a oa:Annotation; oa:motivatedBy oa:describing; oa:hasTarget <urn:ujg:rolopod:share-revoke>;
+  oa:hasBody acl:agent, acl:agentClass, acl:mode.
+<#account-key-shown> a oa:Annotation; oa:motivatedBy oa:describing; oa:hasTarget <urn:ujg:rolopod:account-key>;
+  oa:hasBody anu:encKey, anu:iv, anu:prvKey, anu:salt, anu:keyVersion.
+<#account-profile-edited> a oa:Annotation; oa:motivatedBy oa:editing; oa:hasTarget <urn:ujg:rolopod:account-profile>;
+  oa:hasBody foaf:name, vcard:hasPhoto.
+
+<urn:ujg:rolopod:app-starting> sdo:potentialAction <#app-starting-1>, <#app-starting-2>, <#app-starting-3>, <#app-starting-4>, <#app-starting-5>, <#app-starting-6>, <#app-starting-7>, <#app-starting-8>, <#app-starting-9>, <#app-starting-10>, <#app-starting-11>, <#app-starting-12>, <#app-starting-13>, <#app-starting-14>, <#app-starting-15>, <#app-starting-16>, <#app-starting-17>, <#app-starting-18>, <#app-starting-19>, <#app-starting-20>, <#app-starting-21>, <#app-starting-22>.
+<#app-starting-1> a sdo:ReadAction; sdo:position 1; sdo:description "Fetched when the saved login is restored. The pod’s address isn’t taken from it: the app works it out from the WebID’s own address."@en;
+  sdo:target [ a sdo:EntryPoint; sdo:httpMethod "GET"; sdo:urlTemplate "{webid}" ];
+  dcterms:source <https://github.com/anusii/solidpod/blob/7f5b70a2cec473f6ff28b096835bd6cd052b5764/lib/src/solid/authenticate.dart#L247>.
+<#app-starting-2> a sdo:ReadAction; sdo:position 2; sdo:description "Is the app’s folder there?"@en;
+  sdo:target [ a sdo:EntryPoint; sdo:httpMethod "GET"; sdo:urlTemplate "{pod}rolopod/" ];
+  dcterms:source <https://github.com/anusii/solidpod/blob/7f5b70a2cec473f6ff28b096835bd6cd052b5764/lib/src/solid/api/rest_api.dart#L133>.
+<#app-starting-3> a sdo:ReadAction; sdo:position 3; sdo:description "Is each folder there? data, encryption, sharing, shared, logs, notifications and profile."@en;
+  sdo:target [ a sdo:EntryPoint; sdo:httpMethod "GET"; sdo:urlTemplate "{pod}rolopod/{folder}/" ];
+  dcterms:source <https://github.com/anusii/solidpod/blob/7f5b70a2cec473f6ff28b096835bd6cd052b5764/lib/src/solid/api/rest_api.dart#L133>.
+<#app-starting-4> a sdo:ReadAction; sdo:position 4; sdo:description "Is it there? If not, the setup page opens; if only other files are missing, the update page."@en;
+  sdo:target [ a sdo:EntryPoint; sdo:httpMethod "GET"; sdo:urlTemplate "{pod}rolopod/encryption/enc-keys.ttl" ];
+  dcterms:conformsTo <#KeyFileShape>;
+  dcterms:source <https://github.com/anusii/solidpod/blob/7f5b70a2cec473f6ff28b096835bd6cd052b5764/lib/src/solid/api/rest_api.dart#L133>.
+<#app-starting-5> a sdo:ReadAction; sdo:position 5; sdo:description "Is it there?"@en;
+  sdo:target [ a sdo:EntryPoint; sdo:httpMethod "GET"; sdo:urlTemplate "{pod}rolopod/encryption/ind-keys.ttl" ];
+  dcterms:conformsTo <#FileKeyShape>;
+  dcterms:source <https://github.com/anusii/solidpod/blob/7f5b70a2cec473f6ff28b096835bd6cd052b5764/lib/src/solid/api/rest_api.dart#L133>.
+<#app-starting-6> a sdo:ReadAction; sdo:position 6; sdo:description "Is it there?"@en;
+  sdo:target [ a sdo:EntryPoint; sdo:httpMethod "GET"; sdo:urlTemplate "{pod}rolopod/sharing/public-key.ttl" ];
+  dcterms:conformsTo <#PublicKeyShape>;
+  dcterms:source <https://github.com/anusii/solidpod/blob/7f5b70a2cec473f6ff28b096835bd6cd052b5764/lib/src/solid/api/rest_api.dart#L133>.
+<#app-starting-7> a sdo:ReadAction; sdo:position 7; sdo:description "Is it there?"@en;
+  sdo:target [ a sdo:EntryPoint; sdo:httpMethod "GET"; sdo:urlTemplate "{pod}rolopod/logs/permissions-log.ttl" ];
+  dcterms:conformsTo <#LogEntryShape>;
+  dcterms:source <https://github.com/anusii/solidpod/blob/7f5b70a2cec473f6ff28b096835bd6cd052b5764/lib/src/solid/api/rest_api.dart#L133>.
+<#app-starting-8> a sdo:ReadAction; sdo:position 8; sdo:description "Are its access rules there?"@en;
+  sdo:target [ a sdo:EntryPoint; sdo:httpMethod "GET"; sdo:urlTemplate "{pod}rolopod/sharing/public-key.ttl.acl" ];
+  dcterms:conformsTo <#AuthorizationShape>;
+  dcterms:source <https://github.com/anusii/solidpod/blob/7f5b70a2cec473f6ff28b096835bd6cd052b5764/lib/src/solid/api/rest_api.dart#L133>.
+<#app-starting-9> a sdo:ReadAction; sdo:position 9; sdo:description "Are its access rules there?"@en;
+  sdo:target [ a sdo:EntryPoint; sdo:httpMethod "GET"; sdo:urlTemplate "{pod}rolopod/logs/permissions-log.ttl.acl" ];
+  dcterms:conformsTo <#AuthorizationShape>;
+  dcterms:source <https://github.com/anusii/solidpod/blob/7f5b70a2cec473f6ff28b096835bd6cd052b5764/lib/src/solid/api/rest_api.dart#L133>.
+<#app-starting-10> a sdo:ReadAction; sdo:position 10; sdo:description "Are its access rules there?"@en;
+  sdo:target [ a sdo:EntryPoint; sdo:httpMethod "GET"; sdo:urlTemplate "{pod}rolopod/shared/.acl" ];
+  dcterms:conformsTo <#AuthorizationShape>;
+  dcterms:source <https://github.com/anusii/solidpod/blob/7f5b70a2cec473f6ff28b096835bd6cd052b5764/lib/src/solid/api/rest_api.dart#L133>.
+<#app-starting-11> a sdo:ReadAction; sdo:position 11; sdo:description "Are its access rules there?"@en;
+  sdo:target [ a sdo:EntryPoint; sdo:httpMethod "GET"; sdo:urlTemplate "{pod}rolopod/notifications/.acl" ];
+  dcterms:conformsTo <#AuthorizationShape>;
+  dcterms:source <https://github.com/anusii/solidpod/blob/7f5b70a2cec473f6ff28b096835bd6cd052b5764/lib/src/solid/api/rest_api.dart#L133>.
+<#app-starting-12> a sdo:ReadAction; sdo:position 12; sdo:description "Are its access rules there?"@en;
+  sdo:target [ a sdo:EntryPoint; sdo:httpMethod "GET"; sdo:urlTemplate "{pod}rolopod/profile/.acl" ];
+  dcterms:conformsTo <#AuthorizationShape>;
+  dcterms:source <https://github.com/anusii/solidpod/blob/7f5b70a2cec473f6ff28b096835bd6cd052b5764/lib/src/solid/api/rest_api.dart#L133>.
+<#app-starting-13> a sdo:ReadAction; sdo:position 13; sdo:description "Is it there, and may the app read it?"@en;
+  sdo:target [ a sdo:EntryPoint; sdo:httpMethod "HEAD"; sdo:urlTemplate "{pod}rolopod/data/index.ttl" ];
+  dcterms:source <https://github.com/gjwgit/rolopod/blob/75e3ebc2a5c2a0defb3a484f45f274917d10d81b/lib/services/pod_service.dart#L207>.
+<#app-starting-14> a sdo:ReadAction; sdo:position 14; sdo:description "The names of your books, as a JSON list in Turtle, encrypted."@en;
+  sdo:target [ a sdo:EntryPoint; sdo:httpMethod "GET"; sdo:urlTemplate "{pod}rolopod/data/index.ttl" ];
+  dcterms:conformsTo <#EncryptedFileShape>;
+  dcterms:source <https://github.com/gjwgit/rolopod/blob/75e3ebc2a5c2a0defb3a484f45f274917d10d81b/lib/services/pod_service.dart#L207>.
+<#app-starting-15> a sdo:ReadAction; sdo:position 15; sdo:description "The access rules of each book, for “Private” or “Shared with …”."@en;
+  sdo:target [ a sdo:EntryPoint; sdo:httpMethod "GET"; sdo:urlTemplate "{pod}rolopod/data/{book}.ttl.acl" ];
+  dcterms:conformsTo <#AuthorizationShape>;
+  dcterms:source <https://github.com/gjwgit/rolopod/blob/75e3ebc2a5c2a0defb3a484f45f274917d10d81b/lib/services/pod_service.dart#L158>.
+<#app-starting-16> a sdo:ReadAction; sdo:position 16; sdo:description "Is it there, and may the app read it?"@en;
+  sdo:target [ a sdo:EntryPoint; sdo:httpMethod "HEAD"; sdo:urlTemplate "{pod}rolopod/data/{book}.ttl" ];
+  dcterms:source <https://github.com/gjwgit/rolopod/blob/75e3ebc2a5c2a0defb3a484f45f274917d10d81b/lib/services/pod_service.dart#L115>.
+<#app-starting-17> a sdo:ReadAction; sdo:position 17; sdo:description "Each book with all its contacts, one after the other. Decrypted on this device; what is in it is in the shape AddressBook."@en;
+  sdo:target [ a sdo:EntryPoint; sdo:httpMethod "GET"; sdo:urlTemplate "{pod}rolopod/data/{book}.ttl" ];
+  dcterms:conformsTo <#EncryptedFileShape>;
+  dcterms:source <https://github.com/gjwgit/rolopod/blob/75e3ebc2a5c2a0defb3a484f45f274917d10d81b/lib/services/pod_service.dart#L115>.
+<#app-starting-18> a sdo:ReadAction; sdo:position 18; sdo:description "Your own log: which books of others are shared with you?"@en;
+  sdo:target [ a sdo:EntryPoint; sdo:httpMethod "GET"; sdo:urlTemplate "{pod}rolopod/logs/permissions-log.ttl" ];
+  dcterms:conformsTo <#LogEntryShape>;
+  dcterms:source <https://github.com/gjwgit/rolopod/blob/75e3ebc2a5c2a0defb3a484f45f274917d10d81b/lib/services/shared_books.dart#L51>.
+<#app-starting-19> a sdo:ReadAction; sdo:position 19; sdo:description "Is it there, and may the app read it?"@en;
+  sdo:target [ a sdo:EntryPoint; sdo:httpMethod "HEAD"; sdo:urlTemplate "{ownerPod}rolopod/data/{book}.ttl" ];
+  dcterms:source <https://github.com/anusii/solidpod/blob/7f5b70a2cec473f6ff28b096835bd6cd052b5764/lib/src/solid/read_pod.dart#L122>.
+<#app-starting-20> a sdo:ReadAction; sdo:position 20; sdo:description "Each book shared with you, from the other person’s pod."@en;
+  sdo:target [ a sdo:EntryPoint; sdo:httpMethod "GET"; sdo:urlTemplate "{ownerPod}rolopod/data/{book}.ttl" ];
+  dcterms:conformsTo <#EncryptedFileShape>;
+  dcterms:source <https://github.com/anusii/solidpod/blob/7f5b70a2cec473f6ff28b096835bd6cd052b5764/lib/src/solid/read_pod.dart#L122>.
+<#app-starting-21> a sdo:ReadAction; sdo:position 21; sdo:description "The keys others left for you, in your own pod. Without the right one the file can’t be opened."@en;
+  sdo:target [ a sdo:EntryPoint; sdo:httpMethod "GET"; sdo:urlTemplate "{pod}rolopod/shared/shared-keys.ttl" ];
+  dcterms:conformsTo <#SharedKeyShape>;
+  dcterms:source <https://github.com/anusii/solidpod/blob/7f5b70a2cec473f6ff28b096835bd6cd052b5764/lib/src/solid/utils/shared_key_manager.dart#L132>.
+<#app-starting-22> a sdo:ReadAction; sdo:position 22; sdo:description "The keys of your books. Once after the login."@en;
+  sdo:target [ a sdo:EntryPoint; sdo:httpMethod "GET"; sdo:urlTemplate "{pod}rolopod/encryption/ind-keys.ttl" ];
+  dcterms:conformsTo <#FileKeyShape>;
+  dcterms:source <https://github.com/anusii/solidpod/blob/7f5b70a2cec473f6ff28b096835bd6cd052b5764/lib/src/solid/utils/individual_key_manager.dart#L144>.
+
+<urn:ujg:rolopod:signin-checking> sdo:potentialAction <#signin-checking-1>, <#signin-checking-2>, <#signin-checking-3>, <#signin-checking-4>, <#signin-checking-5>, <#signin-checking-6>, <#signin-checking-7>, <#signin-checking-8>, <#signin-checking-9>, <#signin-checking-10>, <#signin-checking-11>, <#signin-checking-12>.
+<#signin-checking-1> a sdo:ReadAction; sdo:position 1; sdo:description "Fetched right after the login. The pod’s address isn’t taken from it: the app works it out from the WebID’s own address."@en;
+  sdo:target [ a sdo:EntryPoint; sdo:httpMethod "GET"; sdo:urlTemplate "{webid}" ];
+  dcterms:source <https://github.com/anusii/solidpod/blob/7f5b70a2cec473f6ff28b096835bd6cd052b5764/lib/src/solid/authenticate.dart#L247>.
+<#signin-checking-2> a sdo:ReadAction; sdo:position 2; sdo:description "Is the app’s folder there?"@en;
+  sdo:target [ a sdo:EntryPoint; sdo:httpMethod "GET"; sdo:urlTemplate "{pod}rolopod/" ];
+  dcterms:source <https://github.com/anusii/solidpod/blob/7f5b70a2cec473f6ff28b096835bd6cd052b5764/lib/src/solid/api/rest_api.dart#L133>.
+<#signin-checking-3> a sdo:ReadAction; sdo:position 3; sdo:description "Is each folder there? data, encryption, sharing, shared, logs, notifications and profile."@en;
+  sdo:target [ a sdo:EntryPoint; sdo:httpMethod "GET"; sdo:urlTemplate "{pod}rolopod/{folder}/" ];
+  dcterms:source <https://github.com/anusii/solidpod/blob/7f5b70a2cec473f6ff28b096835bd6cd052b5764/lib/src/solid/api/rest_api.dart#L133>.
+<#signin-checking-4> a sdo:ReadAction; sdo:position 4; sdo:description "Is it there? If not, the setup page opens; if only other files are missing, the update page."@en;
+  sdo:target [ a sdo:EntryPoint; sdo:httpMethod "GET"; sdo:urlTemplate "{pod}rolopod/encryption/enc-keys.ttl" ];
+  dcterms:conformsTo <#KeyFileShape>;
+  dcterms:source <https://github.com/anusii/solidpod/blob/7f5b70a2cec473f6ff28b096835bd6cd052b5764/lib/src/solid/api/rest_api.dart#L133>.
+<#signin-checking-5> a sdo:ReadAction; sdo:position 5; sdo:description "Is it there?"@en;
+  sdo:target [ a sdo:EntryPoint; sdo:httpMethod "GET"; sdo:urlTemplate "{pod}rolopod/encryption/ind-keys.ttl" ];
+  dcterms:conformsTo <#FileKeyShape>;
+  dcterms:source <https://github.com/anusii/solidpod/blob/7f5b70a2cec473f6ff28b096835bd6cd052b5764/lib/src/solid/api/rest_api.dart#L133>.
+<#signin-checking-6> a sdo:ReadAction; sdo:position 6; sdo:description "Is it there?"@en;
+  sdo:target [ a sdo:EntryPoint; sdo:httpMethod "GET"; sdo:urlTemplate "{pod}rolopod/sharing/public-key.ttl" ];
+  dcterms:conformsTo <#PublicKeyShape>;
+  dcterms:source <https://github.com/anusii/solidpod/blob/7f5b70a2cec473f6ff28b096835bd6cd052b5764/lib/src/solid/api/rest_api.dart#L133>.
+<#signin-checking-7> a sdo:ReadAction; sdo:position 7; sdo:description "Is it there?"@en;
+  sdo:target [ a sdo:EntryPoint; sdo:httpMethod "GET"; sdo:urlTemplate "{pod}rolopod/logs/permissions-log.ttl" ];
+  dcterms:conformsTo <#LogEntryShape>;
+  dcterms:source <https://github.com/anusii/solidpod/blob/7f5b70a2cec473f6ff28b096835bd6cd052b5764/lib/src/solid/api/rest_api.dart#L133>.
+<#signin-checking-8> a sdo:ReadAction; sdo:position 8; sdo:description "Are its access rules there?"@en;
+  sdo:target [ a sdo:EntryPoint; sdo:httpMethod "GET"; sdo:urlTemplate "{pod}rolopod/sharing/public-key.ttl.acl" ];
+  dcterms:conformsTo <#AuthorizationShape>;
+  dcterms:source <https://github.com/anusii/solidpod/blob/7f5b70a2cec473f6ff28b096835bd6cd052b5764/lib/src/solid/api/rest_api.dart#L133>.
+<#signin-checking-9> a sdo:ReadAction; sdo:position 9; sdo:description "Are its access rules there?"@en;
+  sdo:target [ a sdo:EntryPoint; sdo:httpMethod "GET"; sdo:urlTemplate "{pod}rolopod/logs/permissions-log.ttl.acl" ];
+  dcterms:conformsTo <#AuthorizationShape>;
+  dcterms:source <https://github.com/anusii/solidpod/blob/7f5b70a2cec473f6ff28b096835bd6cd052b5764/lib/src/solid/api/rest_api.dart#L133>.
+<#signin-checking-10> a sdo:ReadAction; sdo:position 10; sdo:description "Are its access rules there?"@en;
+  sdo:target [ a sdo:EntryPoint; sdo:httpMethod "GET"; sdo:urlTemplate "{pod}rolopod/shared/.acl" ];
+  dcterms:conformsTo <#AuthorizationShape>;
+  dcterms:source <https://github.com/anusii/solidpod/blob/7f5b70a2cec473f6ff28b096835bd6cd052b5764/lib/src/solid/api/rest_api.dart#L133>.
+<#signin-checking-11> a sdo:ReadAction; sdo:position 11; sdo:description "Are its access rules there?"@en;
+  sdo:target [ a sdo:EntryPoint; sdo:httpMethod "GET"; sdo:urlTemplate "{pod}rolopod/notifications/.acl" ];
+  dcterms:conformsTo <#AuthorizationShape>;
+  dcterms:source <https://github.com/anusii/solidpod/blob/7f5b70a2cec473f6ff28b096835bd6cd052b5764/lib/src/solid/api/rest_api.dart#L133>.
+<#signin-checking-12> a sdo:ReadAction; sdo:position 12; sdo:description "Are its access rules there?"@en;
+  sdo:target [ a sdo:EntryPoint; sdo:httpMethod "GET"; sdo:urlTemplate "{pod}rolopod/profile/.acl" ];
+  dcterms:conformsTo <#AuthorizationShape>;
+  dcterms:source <https://github.com/anusii/solidpod/blob/7f5b70a2cec473f6ff28b096835bd6cd052b5764/lib/src/solid/api/rest_api.dart#L133>.
+
+<urn:ujg:rolopod:setup-t3> sdo:potentialAction <#setup-t3-1>, <#setup-t3-2>, <#setup-t3-3>, <#setup-t3-4>, <#setup-t3-5>, <#setup-t3-6>, <#setup-t3-7>, <#setup-t3-8>, <#setup-t3-9>, <#setup-t3-10>, <#setup-t3-11>.
+<#setup-t3-1> a sdo:CreateAction; sdo:position 1; sdo:description "Creates the app’s folder."@en;
+  sdo:target [ a sdo:EntryPoint; sdo:httpMethod "POST"; sdo:urlTemplate "{pod}" ];
+  dcterms:source <https://github.com/anusii/solidpod/blob/7f5b70a2cec473f6ff28b096835bd6cd052b5764/lib/src/solid/utils/init_helper.dart#L243>.
+<#setup-t3-2> a sdo:CreateAction; sdo:position 2; sdo:description "Creates seven folders in it: data, encryption, sharing, shared, logs, notifications and profile."@en;
+  sdo:target [ a sdo:EntryPoint; sdo:httpMethod "POST"; sdo:urlTemplate "{pod}rolopod/" ];
+  dcterms:source <https://github.com/anusii/solidpod/blob/7f5b70a2cec473f6ff28b096835bd6cd052b5764/lib/src/solid/utils/init_helper.dart#L243>.
+<#setup-t3-3> a sdo:UpdateAction; sdo:position 3; sdo:description "What is needed to check the security key, and the new private key, encrypted. The security key itself never goes to the pod."@en;
+  sdo:target [ a sdo:EntryPoint; sdo:httpMethod "PUT"; sdo:urlTemplate "{pod}rolopod/encryption/enc-keys.ttl" ];
+  dcterms:conformsTo <#KeyFileShape>;
+  dcterms:source <https://github.com/anusii/solidpod/blob/7f5b70a2cec473f6ff28b096835bd6cd052b5764/lib/src/solid/utils/key_operations.dart#L127>.
+<#setup-t3-4> a sdo:UpdateAction; sdo:position 4; sdo:description "The list of file keys, still empty."@en;
+  sdo:target [ a sdo:EntryPoint; sdo:httpMethod "PUT"; sdo:urlTemplate "{pod}rolopod/encryption/ind-keys.ttl" ];
+  dcterms:conformsTo <#FileKeyShape>;
+  dcterms:source <https://github.com/anusii/solidpod/blob/7f5b70a2cec473f6ff28b096835bd6cd052b5764/lib/src/solid/utils/key_manager.dart#L187>.
+<#setup-t3-5> a sdo:UpdateAction; sdo:position 5; sdo:description "The public key. Others need it to share something with you."@en;
+  sdo:target [ a sdo:EntryPoint; sdo:httpMethod "PUT"; sdo:urlTemplate "{pod}rolopod/sharing/public-key.ttl" ];
+  dcterms:conformsTo <#PublicKeyShape>;
+  dcterms:source <https://github.com/anusii/solidpod/blob/7f5b70a2cec473f6ff28b096835bd6cd052b5764/lib/src/solid/utils/key_operations.dart#L159>.
+<#setup-t3-6> a sdo:UpdateAction; sdo:position 6; sdo:description "Everyone may read the public key."@en;
+  sdo:target [ a sdo:EntryPoint; sdo:httpMethod "PUT"; sdo:urlTemplate "{pod}rolopod/sharing/public-key.ttl.acl" ];
+  dcterms:conformsTo <#AuthorizationShape>;
+  dcterms:source <https://github.com/anusii/solidpod/blob/7f5b70a2cec473f6ff28b096835bd6cd052b5764/lib/src/solid/utils/init_helper.dart#L298>.
+<#setup-t3-7> a sdo:CreateAction; sdo:position 7; sdo:description "Creates the empty log of access given and taken back."@en;
+  sdo:target [ a sdo:EntryPoint; sdo:httpMethod "POST"; sdo:urlTemplate "{pod}rolopod/logs/" ];
+  dcterms:conformsTo <#PermissionLogShape>;
+  dcterms:source <https://github.com/anusii/solidpod/blob/7f5b70a2cec473f6ff28b096835bd6cd052b5764/lib/src/solid/utils/init_helper.dart#L334>.
+<#setup-t3-8> a sdo:UpdateAction; sdo:position 8; sdo:description "Everyone may add to the log, so that others can note what they share with you."@en;
+  sdo:target [ a sdo:EntryPoint; sdo:httpMethod "PUT"; sdo:urlTemplate "{pod}rolopod/logs/permissions-log.ttl.acl" ];
+  dcterms:conformsTo <#AuthorizationShape>;
+  dcterms:source <https://github.com/anusii/solidpod/blob/7f5b70a2cec473f6ff28b096835bd6cd052b5764/lib/src/solid/utils/init_helper.dart#L300>.
+<#setup-t3-9> a sdo:UpdateAction; sdo:position 9; sdo:description "The access rules of this folder. Others put the keys for shared files here."@en;
+  sdo:target [ a sdo:EntryPoint; sdo:httpMethod "PUT"; sdo:urlTemplate "{pod}rolopod/shared/.acl" ];
+  dcterms:conformsTo <#AuthorizationShape>;
+  dcterms:source <https://github.com/anusii/solidpod/blob/7f5b70a2cec473f6ff28b096835bd6cd052b5764/lib/src/solid/utils/init_helper.dart#L318>.
+<#setup-t3-10> a sdo:UpdateAction; sdo:position 10; sdo:description "Everyone may add messages, only you may read them."@en;
+  sdo:target [ a sdo:EntryPoint; sdo:httpMethod "PUT"; sdo:urlTemplate "{pod}rolopod/notifications/.acl" ];
+  dcterms:conformsTo <#AuthorizationShape>;
+  dcterms:source <https://github.com/anusii/solidpod/blob/7f5b70a2cec473f6ff28b096835bd6cd052b5764/lib/src/solid/utils/init_helper.dart#L315>.
+<#setup-t3-11> a sdo:UpdateAction; sdo:position 11; sdo:description "Only you."@en;
+  sdo:target [ a sdo:EntryPoint; sdo:httpMethod "PUT"; sdo:urlTemplate "{pod}rolopod/profile/.acl" ];
+  dcterms:conformsTo <#AuthorizationShape>;
+  dcterms:source <https://github.com/anusii/solidpod/blob/7f5b70a2cec473f6ff28b096835bd6cd052b5764/lib/src/solid/utils/init_helper.dart#L320>.
+
+<urn:ujg:rolopod:keyprompt-page> sdo:potentialAction <#keyprompt-page-1>.
+<#keyprompt-page-1> a sdo:ReadAction; sdo:position 1; sdo:description "Is there a key file at all? Without one, no key could be right."@en;
+  sdo:target [ a sdo:EntryPoint; sdo:httpMethod "GET"; sdo:urlTemplate "{pod}rolopod/encryption/enc-keys.ttl" ];
+  dcterms:conformsTo <#KeyFileShape>;
+  dcterms:source <https://github.com/anusii/solidui/blob/acf555da0e8555f0716f5c09d395abe6ac80d034/lib/src/utils/solid_pod_helpers.dart#L170>.
+
+<urn:ujg:rolopod:keyprompt-t1> sdo:potentialAction <#keyprompt-t1-1>, <#keyprompt-t1-2>, <#keyprompt-t1-3>.
+<#keyprompt-t1-1> a sdo:ReadAction; sdo:position 1; sdo:description "Checks the key on this device. What you type is never sent."@en;
+  sdo:target [ a sdo:EntryPoint; sdo:httpMethod "GET"; sdo:urlTemplate "{pod}rolopod/encryption/enc-keys.ttl" ];
+  dcterms:conformsTo <#KeyFileShape>;
+  dcterms:source <https://github.com/anusii/solidpod/blob/7f5b70a2cec473f6ff28b096835bd6cd052b5764/lib/src/solid/utils/key_operations.dart#L100>.
+<#keyprompt-t1-2> a sdo:UpdateAction; sdo:position 2; sdo:description "Only once, if the pod was set up with an older version: moves to the newer encryption without asking."@en;
+  sdo:target [ a sdo:EntryPoint; sdo:httpMethod "PUT"; sdo:urlTemplate "{pod}rolopod/encryption/enc-keys.ttl" ];
+  dcterms:conformsTo <#KeyFileShape>;
+  dcterms:source <https://github.com/anusii/solidpod/blob/7f5b70a2cec473f6ff28b096835bd6cd052b5764/lib/src/solid/utils/key_manager.dart#L283>.
+<#keyprompt-t1-3> a sdo:UpdateAction; sdo:position 3; sdo:description "Only then: every file key, encrypted anew."@en;
+  sdo:target [ a sdo:EntryPoint; sdo:httpMethod "PUT"; sdo:urlTemplate "{pod}rolopod/encryption/ind-keys.ttl" ];
+  dcterms:conformsTo <#FileKeyShape>;
+  dcterms:source <https://github.com/anusii/solidpod/blob/7f5b70a2cec473f6ff28b096835bd6cd052b5764/lib/src/solid/utils/key_manager.dart#L283>.
+
+<urn:ujg:rolopod:keyprompt-t2> sdo:potentialAction <#keyprompt-t2-1>.
+<#keyprompt-t2-1> a sdo:ReadAction; sdo:position 1; sdo:description "Checks the key on this device: it doesn’t fit. Later tries need no new request."@en;
+  sdo:target [ a sdo:EntryPoint; sdo:httpMethod "GET"; sdo:urlTemplate "{pod}rolopod/encryption/enc-keys.ttl" ];
+  dcterms:conformsTo <#KeyFileShape>;
+  dcterms:source <https://github.com/anusii/solidpod/blob/7f5b70a2cec473f6ff28b096835bd6cd052b5764/lib/src/solid/utils/key_operations.dart#L100>.
+
+<urn:ujg:rolopod:share-page> sdo:potentialAction <#share-page-1>, <#share-page-2>, <#share-page-3>.
+<#share-page-1> a sdo:ReadAction; sdo:position 1; sdo:description "Is it there?"@en;
+  sdo:target [ a sdo:EntryPoint; sdo:httpMethod "GET"; sdo:urlTemplate "{pod}rolopod/data/{book}.ttl" ];
+  dcterms:source <https://github.com/anusii/solidui/blob/acf555da0e8555f0716f5c09d395abe6ac80d034/lib/src/widgets/grant_permission_ui_state.dart#L100>.
+<#share-page-2> a sdo:ReadAction; sdo:position 2; sdo:description "Who has access now."@en;
+  sdo:target [ a sdo:EntryPoint; sdo:httpMethod "GET"; sdo:urlTemplate "{pod}rolopod/data/{book}.ttl.acl" ];
+  dcterms:conformsTo <#AuthorizationShape>;
+  dcterms:source <https://github.com/anusii/solidui/blob/acf555da0e8555f0716f5c09d395abe6ac80d034/lib/src/widgets/grant_permission_ui_state.dart#L108>.
+<#share-page-3> a sdo:ReadAction; sdo:position 3; sdo:description "What was given and taken back before."@en;
+  sdo:target [ a sdo:EntryPoint; sdo:httpMethod "GET"; sdo:urlTemplate "{pod}rolopod/logs/permissions-log.ttl" ];
+  dcterms:conformsTo <#LogEntryShape>;
+  dcterms:source <https://github.com/anusii/solidui/blob/acf555da0e8555f0716f5c09d395abe6ac80d034/lib/src/widgets/grant_permission_ui_state.dart#L169>.
+
+<urn:ujg:rolopod:share-dialog> sdo:potentialAction <#share-dialog-1>, <#share-dialog-2>, <#share-dialog-3>, <#share-dialog-4>.
+<#share-dialog-1> a sdo:ReadAction; sdo:position 1; sdo:description "Is it there, and may the app read it?"@en;
+  sdo:target [ a sdo:EntryPoint; sdo:httpMethod "HEAD"; sdo:urlTemplate "{pod}rolopod/data/shared_groups.json" ];
+  dcterms:source <https://github.com/anusii/solidui/blob/acf555da0e8555f0716f5c09d395abe6ac80d034/lib/src/widgets/grant_permission_form.dart#L257>.
+<#share-dialog-2> a sdo:ReadAction; sdo:position 2; sdo:description "Groups you used before, to choose from. JSON, not RDF. Missing until the first group."@en;
+  sdo:target [ a sdo:EntryPoint; sdo:httpMethod "GET"; sdo:urlTemplate "{pod}rolopod/data/shared_groups.json" ];
+  dcterms:source <https://github.com/anusii/solidui/blob/acf555da0e8555f0716f5c09d395abe6ac80d034/lib/src/widgets/grant_permission_form.dart#L257>.
+<#share-dialog-3> a sdo:ReadAction; sdo:position 3; sdo:description "Which files there are."@en;
+  sdo:target [ a sdo:EntryPoint; sdo:httpMethod "GET"; sdo:urlTemplate "{pod}rolopod/data/" ];
+  dcterms:source <https://github.com/anusii/solidpod/blob/7f5b70a2cec473f6ff28b096835bd6cd052b5764/lib/src/solid/get_recipient_list.dart#L49>.
+<#share-dialog-4> a sdo:ReadAction; sdo:position 4; sdo:description "The access rules of every file, to suggest people you shared with before."@en;
+  sdo:target [ a sdo:EntryPoint; sdo:httpMethod "GET"; sdo:urlTemplate "{pod}rolopod/data/{book}.ttl.acl" ];
+  dcterms:conformsTo <#AuthorizationShape>;
+  dcterms:source <https://github.com/anusii/solidpod/blob/7f5b70a2cec473f6ff28b096835bd6cd052b5764/lib/src/solid/get_recipient_list.dart#L53>.
+
+<urn:ujg:rolopod:share-t5> sdo:potentialAction <#share-t5-1>.
+<#share-t5-1> a sdo:ReadAction; sdo:position 1; sdo:description "Not there: the other person has never set up this app. Nothing is written."@en;
+  sdo:target [ a sdo:EntryPoint; sdo:httpMethod "GET"; sdo:urlTemplate "{personPod}rolopod/shared/" ];
+  dcterms:source <https://github.com/anusii/solidpod/blob/7f5b70a2cec473f6ff28b096835bd6cd052b5764/lib/src/solid/grant_permission.dart#L140>.
+
+<urn:ujg:rolopod:share-t7> sdo:potentialAction <#share-t7-1>, <#share-t7-2>, <#share-t7-3>, <#share-t7-4>, <#share-t7-5>, <#share-t7-6>, <#share-t7-7>, <#share-t7-8>, <#share-t7-9>, <#share-t7-10>, <#share-t7-11>, <#share-t7-12>, <#share-t7-13>, <#share-t7-14>, <#share-t7-15>.
+<#share-t7-1> a sdo:ReadAction; sdo:position 1; sdo:description "Has the other person set up this app?"@en;
+  sdo:target [ a sdo:EntryPoint; sdo:httpMethod "GET"; sdo:urlTemplate "{personPod}rolopod/shared/" ];
+  dcterms:source <https://github.com/anusii/solidpod/blob/7f5b70a2cec473f6ff28b096835bd6cd052b5764/lib/src/solid/grant_permission.dart#L140>.
+<#share-t7-2> a sdo:ReadAction; sdo:position 2; sdo:description "Who has access now."@en;
+  sdo:target [ a sdo:EntryPoint; sdo:httpMethod "GET"; sdo:urlTemplate "{pod}rolopod/data/{book}.ttl.acl" ];
+  dcterms:conformsTo <#AuthorizationShape>;
+  dcterms:source <https://github.com/anusii/solidpod/blob/7f5b70a2cec473f6ff28b096835bd6cd052b5764/lib/src/solid/api/grant_permission_api.dart#L64>.
+<#share-t7-3> a sdo:UpdateAction; sdo:position 3; sdo:description "Only for a group: the members of the group, as a list of WebIDs. Not encrypted."@en;
+  sdo:target [ a sdo:EntryPoint; sdo:httpMethod "PUT"; sdo:urlTemplate "{pod}rolopod/data/{group}.ttl" ];
+  dcterms:conformsTo <#GroupShape>;
+  dcterms:source <https://github.com/anusii/solidpod/blob/7f5b70a2cec473f6ff28b096835bd6cd052b5764/lib/src/solid/api/grant_permission_api.dart#L169>.
+<#share-t7-4> a sdo:UpdateAction; sdo:position 4; sdo:description "Adds the person or the group with the chosen rights."@en;
+  sdo:target [ a sdo:EntryPoint; sdo:httpMethod "PUT"; sdo:urlTemplate "{pod}rolopod/data/{book}.ttl.acl" ];
+  dcterms:conformsTo <#AuthorizationShape>;
+  dcterms:source <https://github.com/anusii/solidpod/blob/7f5b70a2cec473f6ff28b096835bd6cd052b5764/lib/src/solid/api/grant_permission_api.dart#L183>.
+<#share-t7-5> a sdo:ReadAction; sdo:position 5; sdo:description "Their public key, to encrypt the file’s key for them."@en;
+  sdo:target [ a sdo:EntryPoint; sdo:httpMethod "GET"; sdo:urlTemplate "{personPod}rolopod/sharing/public-key.ttl" ];
+  dcterms:conformsTo <#PublicKeyShape>;
+  dcterms:source <https://github.com/anusii/solidpod/blob/7f5b70a2cec473f6ff28b096835bd6cd052b5764/lib/src/solid/utils/key_helper.dart#L623>.
+<#share-t7-6> a sdo:ReadAction; sdo:position 6; sdo:description "Is this file’s key there already?"@en;
+  sdo:target [ a sdo:EntryPoint; sdo:httpMethod "GET"; sdo:urlTemplate "{personPod}rolopod/shared/shared-keys.ttl" ];
+  dcterms:conformsTo <#SharedKeyShape>;
+  dcterms:source <https://github.com/anusii/solidpod/blob/7f5b70a2cec473f6ff28b096835bd6cd052b5764/lib/src/solid/api/grant_permission_api.dart#L216>.
+<#share-t7-7> a sdo:UpdateAction; sdo:position 7; sdo:description "Puts the file’s key into their pod, encrypted for them. If the list isn’t there yet, it is created with PUT."@en;
+  sdo:target [ a sdo:EntryPoint; sdo:httpMethod "PATCH"; sdo:urlTemplate "{personPod}rolopod/shared/shared-keys.ttl" ];
+  dcterms:conformsTo <#SharedKeyShape>;
+  dcterms:source <https://github.com/anusii/solidpod/blob/7f5b70a2cec473f6ff28b096835bd6cd052b5764/lib/src/solid/api/grant_permission_api.dart#L260>.
+<#share-t7-8> a sdo:UpdateAction; sdo:position 8; sdo:description "Notes who got which rights."@en;
+  sdo:target [ a sdo:EntryPoint; sdo:httpMethod "PATCH"; sdo:urlTemplate "{pod}rolopod/logs/permissions-log.ttl" ];
+  dcterms:conformsTo <#LogEntryShape>;
+  dcterms:source <https://github.com/anusii/solidpod/blob/7f5b70a2cec473f6ff28b096835bd6cd052b5764/lib/src/solid/grant_permission.dart#L304>.
+<#share-t7-9> a sdo:UpdateAction; sdo:position 9; sdo:description "The same line in their log. That is how their app finds out what is shared with them."@en;
+  sdo:target [ a sdo:EntryPoint; sdo:httpMethod "PATCH"; sdo:urlTemplate "{personPod}rolopod/logs/permissions-log.ttl" ];
+  dcterms:conformsTo <#LogEntryShape>;
+  dcterms:source <https://github.com/anusii/solidpod/blob/7f5b70a2cec473f6ff28b096835bd6cd052b5764/lib/src/solid/grant_permission.dart#L324>.
+<#share-t7-10> a sdo:ReadAction; sdo:position 10; sdo:description "Does the WebID exist? Now a message follows."@en;
+  sdo:target [ a sdo:EntryPoint; sdo:httpMethod "GET"; sdo:urlTemplate "{theirWebid}" ];
+  dcterms:source <https://github.com/anusii/solidpod/blob/7f5b70a2cec473f6ff28b096835bd6cd052b5764/lib/src/solid/send_notification.dart#L79>.
+<#share-t7-11> a sdo:UpdateAction; sdo:position 11; sdo:description "Only the first time: a key for messages to this person, encrypted. JSON, not RDF."@en;
+  sdo:target [ a sdo:EntryPoint; sdo:httpMethod "PUT"; sdo:urlTemplate "{pod}rolopod/encryption/notification-{person}.json" ];
+  dcterms:source <https://github.com/anusii/solidpod/blob/7f5b70a2cec473f6ff28b096835bd6cd052b5764/lib/src/solid/utils/notification_pair_key_manager.dart#L158>.
+<#share-t7-12> a sdo:UpdateAction; sdo:position 12; sdo:description "All messages to this person, in your own pod and encrypted. Their app fetches them from here. JSON, not RDF."@en;
+  sdo:target [ a sdo:EntryPoint; sdo:httpMethod "PUT"; sdo:urlTemplate "{pod}rolopod/notifications/{person}.json" ];
+  dcterms:source <https://github.com/anusii/solidpod/blob/7f5b70a2cec473f6ff28b096835bd6cd052b5764/lib/src/solid/utils/notification_pair_outbox.dart#L190>.
+<#share-t7-13> a sdo:UpdateAction; sdo:position 13; sdo:description "This person may read them."@en;
+  sdo:target [ a sdo:EntryPoint; sdo:httpMethod "PUT"; sdo:urlTemplate "{pod}rolopod/notifications/{person}.json.acl" ];
+  dcterms:conformsTo <#AuthorizationShape>;
+  dcterms:source <https://github.com/anusii/solidpod/blob/7f5b70a2cec473f6ff28b096835bd6cd052b5764/lib/src/solid/utils/notification_pair_outbox.dart#L219>.
+<#share-t7-14> a sdo:CreateAction; sdo:position 14; sdo:description "Only the first time: an invitation with the key for the messages, encrypted for them. JSON, not RDF."@en;
+  sdo:target [ a sdo:EntryPoint; sdo:httpMethod "POST"; sdo:urlTemplate "{personPod}rolopod/notifications/" ];
+  dcterms:source <https://github.com/anusii/solidpod/blob/7f5b70a2cec473f6ff28b096835bd6cd052b5764/lib/src/solid/send_notification.dart#L182>.
+<#share-t7-15> a sdo:UpdateAction; sdo:position 15; sdo:description "Only for a group: remembers the group for next time. JSON, not RDF, not encrypted."@en;
+  sdo:target [ a sdo:EntryPoint; sdo:httpMethod "PUT"; sdo:urlTemplate "{pod}rolopod/data/shared_groups.json" ];
+  dcterms:source <https://github.com/anusii/solidpod/blob/7f5b70a2cec473f6ff28b096835bd6cd052b5764/lib/src/solid/shared_groups.dart#L184>.
+
+<urn:ujg:rolopod:share-t9> sdo:potentialAction <#share-t9-1>, <#share-t9-2>, <#share-t9-3>, <#share-t9-4>, <#share-t9-5>.
+<#share-t9-1> a sdo:ReadAction; sdo:position 1; sdo:description "Who has access now."@en;
+  sdo:target [ a sdo:EntryPoint; sdo:httpMethod "GET"; sdo:urlTemplate "{pod}rolopod/data/{book}.ttl.acl" ];
+  dcterms:conformsTo <#AuthorizationShape>;
+  dcterms:source <https://github.com/anusii/solidpod/blob/7f5b70a2cec473f6ff28b096835bd6cd052b5764/lib/src/solid/api/grant_permission_api.dart#L64>.
+<#share-t9-2> a sdo:UpdateAction; sdo:position 2; sdo:description "Everyone may use the book with the chosen rights, or everybody who is logged in."@en;
+  sdo:target [ a sdo:EntryPoint; sdo:httpMethod "PUT"; sdo:urlTemplate "{pod}rolopod/data/{book}.ttl.acl" ];
+  dcterms:conformsTo <#AuthorizationShape>;
+  dcterms:source <https://github.com/anusii/solidpod/blob/7f5b70a2cec473f6ff28b096835bd6cd052b5764/lib/src/solid/api/grant_permission_api.dart#L183>.
+<#share-t9-3> a sdo:ReadAction; sdo:position 3; sdo:description "The encrypted file."@en;
+  sdo:target [ a sdo:EntryPoint; sdo:httpMethod "GET"; sdo:urlTemplate "{pod}rolopod/data/{book}.ttl" ];
+  dcterms:conformsTo <#EncryptedFileShape>;
+  dcterms:source <https://github.com/anusii/solidpod/blob/7f5b70a2cec473f6ff28b096835bd6cd052b5764/lib/src/solid/utils/enc_in_place.dart#L227>.
+<#share-t9-4> a sdo:UpdateAction; sdo:position 4; sdo:description "The whole book, no longer encrypted."@en;
+  sdo:target [ a sdo:EntryPoint; sdo:httpMethod "PUT"; sdo:urlTemplate "{pod}rolopod/data/{book}.ttl" ];
+  dcterms:conformsTo <#AddressBookShape>;
+  dcterms:source <https://github.com/anusii/solidpod/blob/7f5b70a2cec473f6ff28b096835bd6cd052b5764/lib/src/solid/utils/enc_in_place.dart#L267>.
+<#share-t9-5> a sdo:UpdateAction; sdo:position 5; sdo:description "Notes that access was given."@en;
+  sdo:target [ a sdo:EntryPoint; sdo:httpMethod "PATCH"; sdo:urlTemplate "{pod}rolopod/logs/permissions-log.ttl" ];
+  dcterms:conformsTo <#LogEntryShape>;
+  dcterms:source <https://github.com/anusii/solidpod/blob/7f5b70a2cec473f6ff28b096835bd6cd052b5764/lib/src/solid/grant_permission.dart#L304>.
+
+<urn:ujg:rolopod:share-access> sdo:potentialAction <#share-access-1>, <#share-access-2>.
+<#share-access-1> a sdo:ReadAction; sdo:position 1; sdo:description "Who has access."@en;
+  sdo:target [ a sdo:EntryPoint; sdo:httpMethod "GET"; sdo:urlTemplate "{pod}rolopod/data/{book}.ttl.acl" ];
+  dcterms:conformsTo <#AuthorizationShape>;
+  dcterms:source <https://github.com/anusii/solidui/blob/acf555da0e8555f0716f5c09d395abe6ac80d034/lib/src/widgets/grant_permission_ui_state.dart#L108>.
+<#share-access-2> a sdo:ReadAction; sdo:position 2; sdo:description "The history: who gave or took what, and when."@en;
+  sdo:target [ a sdo:EntryPoint; sdo:httpMethod "GET"; sdo:urlTemplate "{pod}rolopod/logs/permissions-log.ttl" ];
+  dcterms:conformsTo <#LogEntryShape>;
+  dcterms:source <https://github.com/anusii/solidui/blob/acf555da0e8555f0716f5c09d395abe6ac80d034/lib/src/widgets/grant_permission_ui_state.dart#L195>.
+
+<urn:ujg:rolopod:share-t15> sdo:potentialAction <#share-t15-1>, <#share-t15-2>, <#share-t15-3>, <#share-t15-4>, <#share-t15-5>, <#share-t15-6>, <#share-t15-7>, <#share-t15-8>, <#share-t15-9>, <#share-t15-10>.
+<#share-t15-1> a sdo:ReadAction; sdo:position 1; sdo:description "Is it still there?"@en;
+  sdo:target [ a sdo:EntryPoint; sdo:httpMethod "GET"; sdo:urlTemplate "{pod}rolopod/data/{book}.ttl" ];
+  dcterms:source <https://github.com/anusii/solidpod/blob/7f5b70a2cec473f6ff28b096835bd6cd052b5764/lib/src/solid/revoke_permission.dart#L87>.
+<#share-t15-2> a sdo:ReadAction; sdo:position 2; sdo:description "Public file: looks for a key that older versions left for everyone."@en;
+  sdo:target [ a sdo:EntryPoint; sdo:httpMethod "GET"; sdo:urlTemplate "{pod}rolopod/sharing/public-ind-keys.ttl" ];
+  dcterms:source <https://github.com/anusii/solidpod/blob/7f5b70a2cec473f6ff28b096835bd6cd052b5764/lib/src/solid/api/revoke_permission_api.dart#L220>.
+<#share-t15-3> a sdo:ReadAction; sdo:position 3; sdo:description "For a person: is the file’s key in their pod?"@en;
+  sdo:target [ a sdo:EntryPoint; sdo:httpMethod "GET"; sdo:urlTemplate "{personPod}rolopod/shared/shared-keys.ttl" ];
+  dcterms:conformsTo <#SharedKeyShape>;
+  dcterms:source <https://github.com/anusii/solidpod/blob/7f5b70a2cec473f6ff28b096835bd6cd052b5764/lib/src/solid/api/revoke_permission_api.dart#L172>.
+<#share-t15-4> a sdo:UpdateAction; sdo:position 4; sdo:description "For a person: removes the key from their pod."@en;
+  sdo:target [ a sdo:EntryPoint; sdo:httpMethod "PATCH"; sdo:urlTemplate "{personPod}rolopod/shared/shared-keys.ttl" ];
+  dcterms:conformsTo <#SharedKeyShape>;
+  dcterms:source <https://github.com/anusii/solidpod/blob/7f5b70a2cec473f6ff28b096835bd6cd052b5764/lib/src/solid/api/revoke_permission_api.dart#L198>.
+<#share-t15-5> a sdo:ReadAction; sdo:position 5; sdo:description "Who has access now."@en;
+  sdo:target [ a sdo:EntryPoint; sdo:httpMethod "GET"; sdo:urlTemplate "{pod}rolopod/data/{book}.ttl.acl" ];
+  dcterms:conformsTo <#AuthorizationShape>;
+  dcterms:source <https://github.com/anusii/solidpod/blob/7f5b70a2cec473f6ff28b096835bd6cd052b5764/lib/src/solid/api/revoke_permission_api.dart#L67>.
+<#share-t15-6> a sdo:DeleteAction; sdo:position 6; sdo:description "Only for a group: the list of its members."@en;
+  sdo:target [ a sdo:EntryPoint; sdo:httpMethod "DELETE"; sdo:urlTemplate "{pod}rolopod/data/{group}.ttl" ];
+  dcterms:source <https://github.com/anusii/solidpod/blob/7f5b70a2cec473f6ff28b096835bd6cd052b5764/lib/src/solid/api/revoke_permission_api.dart#L137>.
+<#share-t15-7> a sdo:UpdateAction; sdo:position 7; sdo:description "The access rules without this entry."@en;
+  sdo:target [ a sdo:EntryPoint; sdo:httpMethod "PUT"; sdo:urlTemplate "{pod}rolopod/data/{book}.ttl.acl" ];
+  dcterms:conformsTo <#AuthorizationShape>;
+  dcterms:source <https://github.com/anusii/solidpod/blob/7f5b70a2cec473f6ff28b096835bd6cd052b5764/lib/src/solid/api/revoke_permission_api.dart#L151>.
+<#share-t15-8> a sdo:UpdateAction; sdo:position 8; sdo:description "Public file: encrypts the file again, with the same key as before."@en;
+  sdo:target [ a sdo:EntryPoint; sdo:httpMethod "PUT"; sdo:urlTemplate "{pod}rolopod/data/{book}.ttl" ];
+  dcterms:conformsTo <#EncryptedFileShape>;
+  dcterms:source <https://github.com/anusii/solidpod/blob/7f5b70a2cec473f6ff28b096835bd6cd052b5764/lib/src/solid/revoke_permission.dart#L162>.
+<#share-t15-9> a sdo:UpdateAction; sdo:position 9; sdo:description "Notes that access was taken back. The earlier line stays."@en;
+  sdo:target [ a sdo:EntryPoint; sdo:httpMethod "PATCH"; sdo:urlTemplate "{pod}rolopod/logs/permissions-log.ttl" ];
+  dcterms:conformsTo <#LogEntryShape>;
+  dcterms:source <https://github.com/anusii/solidpod/blob/7f5b70a2cec473f6ff28b096835bd6cd052b5764/lib/src/solid/revoke_permission.dart#L192>.
+<#share-t15-10> a sdo:UpdateAction; sdo:position 10; sdo:description "For a person: the same line in their log."@en;
+  sdo:target [ a sdo:EntryPoint; sdo:httpMethod "PATCH"; sdo:urlTemplate "{personPod}rolopod/logs/permissions-log.ttl" ];
+  dcterms:conformsTo <#LogEntryShape>;
+  dcterms:source <https://github.com/anusii/solidpod/blob/7f5b70a2cec473f6ff28b096835bd6cd052b5764/lib/src/solid/revoke_permission.dart#L213>.
+
+<urn:ujg:rolopod:account-key> sdo:potentialAction <#account-key-1>, <#account-key-2>.
+<#account-key-1> a sdo:ReadAction; sdo:position 1; sdo:description "For “Show Security Key”: is it there?"@en;
+  sdo:target [ a sdo:EntryPoint; sdo:httpMethod "HEAD"; sdo:urlTemplate "{pod}rolopod/encryption/enc-keys.ttl" ];
+  dcterms:source <https://github.com/anusii/solidui/blob/acf555da0e8555f0716f5c09d395abe6ac80d034/lib/src/widgets/solid_security_key_view_dialogs.dart#L61>.
+<#account-key-2> a sdo:ReadAction; sdo:position 2; sdo:description "For “Show Security Key”: what is stored for checking the key. The key itself isn’t in the pod, so it can’t be shown."@en;
+  sdo:target [ a sdo:EntryPoint; sdo:httpMethod "GET"; sdo:urlTemplate "{pod}rolopod/encryption/enc-keys.ttl" ];
+  dcterms:conformsTo <#KeyFileShape>;
+  dcterms:source <https://github.com/anusii/solidui/blob/acf555da0e8555f0716f5c09d395abe6ac80d034/lib/src/widgets/solid_security_key_view_dialogs.dart#L61>.
+
+<urn:ujg:rolopod:account-t2> sdo:potentialAction <#account-t2-1>, <#account-t2-2>, <#account-t2-3>, <#account-t2-4>, <#account-t2-5>.
+<#account-t2-1> a sdo:UpdateAction; sdo:position 1; sdo:description "Only the first time: a key each for name and photo."@en;
+  sdo:target [ a sdo:EntryPoint; sdo:httpMethod "PUT"; sdo:urlTemplate "{pod}rolopod/encryption/ind-keys.ttl" ];
+  dcterms:conformsTo <#FileKeyShape>;
+  dcterms:source <https://github.com/anusii/solidpod/blob/7f5b70a2cec473f6ff28b096835bd6cd052b5764/lib/src/solid/utils/key_inheritance.dart#L92>.
+<#account-t2-2> a sdo:UpdateAction; sdo:position 2; sdo:description "Only if you changed it. The photo, encrypted. Not encrypted in a public profile."@en;
+  sdo:target [ a sdo:EntryPoint; sdo:httpMethod "PUT"; sdo:urlTemplate "{pod}rolopod/profile/avatar.ttl" ];
+  dcterms:conformsTo <#EncryptedFileShape>;
+  dcterms:source <https://github.com/anusii/solidui/blob/acf555da0e8555f0716f5c09d395abe6ac80d034/lib/src/services/solid_profile_service.dart#L264>.
+<#account-t2-3> a sdo:UpdateAction; sdo:position 3; sdo:description "Only if you changed it. The name, encrypted. Not encrypted in a public profile."@en;
+  sdo:target [ a sdo:EntryPoint; sdo:httpMethod "PUT"; sdo:urlTemplate "{pod}rolopod/profile/display-name.ttl" ];
+  dcterms:conformsTo <#EncryptedFileShape>;
+  dcterms:source <https://github.com/anusii/solidui/blob/acf555da0e8555f0716f5c09d395abe6ac80d034/lib/src/services/solid_profile_service.dart#L313>.
+<#account-t2-4> a sdo:UpdateAction; sdo:position 4; sdo:description "Only if you changed the visibility: everyone may read the folder, or only you."@en;
+  sdo:target [ a sdo:EntryPoint; sdo:httpMethod "PUT"; sdo:urlTemplate "{pod}rolopod/profile/.acl" ];
+  dcterms:conformsTo <#AuthorizationShape>;
+  dcterms:source <https://github.com/anusii/solidui/blob/acf555da0e8555f0716f5c09d395abe6ac80d034/lib/src/services/solid_profile_service.dart#L359>.
+<#account-t2-5> a sdo:DeleteAction; sdo:position 5; sdo:description "Only if you removed the photo."@en;
+  sdo:target [ a sdo:EntryPoint; sdo:httpMethod "DELETE"; sdo:urlTemplate "{pod}rolopod/profile/avatar.ttl" ];
+  dcterms:source <https://github.com/anusii/solidui/blob/acf555da0e8555f0716f5c09d395abe6ac80d034/lib/src/services/solid_profile_service.dart#L289>.
+
+<urn:ujg:rolopod:account-t6> sdo:potentialAction <#account-t6-1>, <#account-t6-2>, <#account-t6-3>, <#account-t6-4>.
+<#account-t6-1> a sdo:ReadAction; sdo:position 1; sdo:description "Entering the key again: checks it on this device."@en;
+  sdo:target [ a sdo:EntryPoint; sdo:httpMethod "GET"; sdo:urlTemplate "{pod}rolopod/encryption/enc-keys.ttl" ];
+  dcterms:conformsTo <#KeyFileShape>;
+  dcterms:source <https://github.com/anusii/solidpod/blob/7f5b70a2cec473f6ff28b096835bd6cd052b5764/lib/src/solid/utils/key_operations.dart#L100>.
+<#account-t6-2> a sdo:ReadAction; sdo:position 2; sdo:description "A new key: all file keys, if they weren’t read yet."@en;
+  sdo:target [ a sdo:EntryPoint; sdo:httpMethod "GET"; sdo:urlTemplate "{pod}rolopod/encryption/ind-keys.ttl" ];
+  dcterms:conformsTo <#FileKeyShape>;
+  dcterms:source <https://github.com/anusii/solidpod/blob/7f5b70a2cec473f6ff28b096835bd6cd052b5764/lib/src/solid/utils/key_manager.dart#L305>.
+<#account-t6-3> a sdo:UpdateAction; sdo:position 3; sdo:description "A new key: the private key, encrypted with the new security key."@en;
+  sdo:target [ a sdo:EntryPoint; sdo:httpMethod "PUT"; sdo:urlTemplate "{pod}rolopod/encryption/enc-keys.ttl" ];
+  dcterms:conformsTo <#KeyFileShape>;
+  dcterms:source <https://github.com/anusii/solidpod/blob/7f5b70a2cec473f6ff28b096835bd6cd052b5764/lib/src/solid/utils/key_manager.dart#L181>.
+<#account-t6-4> a sdo:UpdateAction; sdo:position 4; sdo:description "A new key: every file key, encrypted anew. The files themselves stay as they are."@en;
+  sdo:target [ a sdo:EntryPoint; sdo:httpMethod "PUT"; sdo:urlTemplate "{pod}rolopod/encryption/ind-keys.ttl" ];
+  dcterms:conformsTo <#FileKeyShape>;
+  dcterms:source <https://github.com/anusii/solidpod/blob/7f5b70a2cec473f6ff28b096835bd6cd052b5764/lib/src/solid/utils/key_manager.dart#L342>.
+
+<urn:ujg:rolopod:account-backup> sdo:potentialAction <#account-backup-1>, <#account-backup-2>, <#account-backup-3>, <#account-backup-4>, <#account-backup-5>, <#account-backup-6>, <#account-backup-7>, <#account-backup-8>.
+<#account-backup-1> a sdo:ReadAction; sdo:position 1; sdo:description "For “Export Backup”: checks the security key you typed."@en;
+  sdo:target [ a sdo:EntryPoint; sdo:httpMethod "GET"; sdo:urlTemplate "{pod}rolopod/encryption/enc-keys.ttl" ];
+  dcterms:conformsTo <#KeyFileShape>;
+  dcterms:source <https://github.com/anusii/solidui/blob/acf555da0e8555f0716f5c09d395abe6ac80d034/lib/src/services/solid_backup_service.dart#L155>.
+<#account-backup-2> a sdo:ReadAction; sdo:position 2; sdo:description "For “Export Backup”: which files there are, also in the folders below."@en;
+  sdo:target [ a sdo:EntryPoint; sdo:httpMethod "GET"; sdo:urlTemplate "{pod}rolopod/data/" ];
+  dcterms:source <https://github.com/anusii/solidui/blob/acf555da0e8555f0716f5c09d395abe6ac80d034/lib/src/services/solid_backup_service.dart#L160>.
+<#account-backup-3> a sdo:ReadAction; sdo:position 3; sdo:description "For “Export Backup”: every file. The app decrypts them, packs them into one file and encrypts that with the same security key. Nothing is written to the pod."@en;
+  sdo:target [ a sdo:EntryPoint; sdo:httpMethod "GET"; sdo:urlTemplate "{pod}rolopod/data/{file}" ];
+  dcterms:conformsTo <#EncryptedFileShape>;
+  dcterms:source <https://github.com/anusii/solidui/blob/acf555da0e8555f0716f5c09d395abe6ac80d034/lib/src/services/solid_backup_service.dart#L174>.
+<#account-backup-4> a sdo:ReadAction; sdo:position 4; sdo:description "For “Import Backup”: checks the current security key."@en;
+  sdo:target [ a sdo:EntryPoint; sdo:httpMethod "GET"; sdo:urlTemplate "{pod}rolopod/encryption/enc-keys.ttl" ];
+  dcterms:conformsTo <#KeyFileShape>;
+  dcterms:source <https://github.com/anusii/solidui/blob/acf555da0e8555f0716f5c09d395abe6ac80d034/lib/src/services/solid_backup_service.dart#L361>.
+<#account-backup-5> a sdo:ReadAction; sdo:position 5; sdo:description "For “Import Backup”: which files there are now."@en;
+  sdo:target [ a sdo:EntryPoint; sdo:httpMethod "GET"; sdo:urlTemplate "{pod}rolopod/data/" ];
+  dcterms:source <https://github.com/anusii/solidui/blob/acf555da0e8555f0716f5c09d395abe6ac80d034/lib/src/services/solid_backup_service.dart#L398>.
+<#account-backup-6> a sdo:DeleteAction; sdo:position 6; sdo:description "For “Import Backup”: every file that isn’t in the backup."@en;
+  sdo:target [ a sdo:EntryPoint; sdo:httpMethod "DELETE"; sdo:urlTemplate "{pod}rolopod/data/{file}" ];
+  dcterms:source <https://github.com/anusii/solidui/blob/acf555da0e8555f0716f5c09d395abe6ac80d034/lib/src/services/solid_backup_service.dart#L421>.
+<#account-backup-7> a sdo:UpdateAction; sdo:position 7; sdo:description "For “Import Backup”: the list of file keys, without the deleted files and with any new ones."@en;
+  sdo:target [ a sdo:EntryPoint; sdo:httpMethod "PUT"; sdo:urlTemplate "{pod}rolopod/encryption/ind-keys.ttl" ];
+  dcterms:conformsTo <#FileKeyShape>;
+  dcterms:source <https://github.com/anusii/solidpod/blob/7f5b70a2cec473f6ff28b096835bd6cd052b5764/lib/src/solid/utils/delete_helper.dart#L274>.
+<#account-backup-8> a sdo:UpdateAction; sdo:position 8; sdo:description "For “Import Backup”: every file from the backup. A file of the same name is replaced."@en;
+  sdo:target [ a sdo:EntryPoint; sdo:httpMethod "PUT"; sdo:urlTemplate "{pod}rolopod/data/{file}" ];
+  dcterms:conformsTo <#EncryptedFileShape>;
+  dcterms:source <https://github.com/anusii/solidui/blob/acf555da0e8555f0716f5c09d395abe6ac80d034/lib/src/services/solid_backup_service.dart#L445>.
+
+<urn:ujg:rolopod:contacts-list> sdo:potentialAction <#contacts-list-1>, <#contacts-list-2>, <#contacts-list-3>, <#contacts-list-4>.
+<#contacts-list-1> a sdo:ReadAction; sdo:position 1; sdo:description "Is the folder there? It is made again if not."@en;
+  sdo:target [ a sdo:EntryPoint; sdo:httpMethod "GET"; sdo:urlTemplate "{pod}rolopod/profile/" ];
+  dcterms:source <https://github.com/anusii/solidui/blob/acf555da0e8555f0716f5c09d395abe6ac80d034/lib/src/services/solid_profile_service.dart#L121>.
+<#contacts-list-2> a sdo:ReadAction; sdo:position 2; sdo:description "Are its access rules there?"@en;
+  sdo:target [ a sdo:EntryPoint; sdo:httpMethod "GET"; sdo:urlTemplate "{pod}rolopod/profile/.acl" ];
+  dcterms:conformsTo <#AuthorizationShape>;
+  dcterms:source <https://github.com/anusii/solidui/blob/acf555da0e8555f0716f5c09d395abe6ac80d034/lib/src/services/solid_profile_service.dart#L135>.
+<#contacts-list-3> a sdo:ReadAction; sdo:position 3; sdo:description "Your name, only for this app. Your WebID profile isn’t used. Encrypted, unless you made it public."@en;
+  sdo:target [ a sdo:EntryPoint; sdo:httpMethod "GET"; sdo:urlTemplate "{pod}rolopod/profile/display-name.ttl" ];
+  dcterms:conformsTo <#ProfileNameShape>;
+  dcterms:source <https://github.com/anusii/solidui/blob/acf555da0e8555f0716f5c09d395abe6ac80d034/lib/src/services/solid_profile_service.dart#L230>.
+<#contacts-list-4> a sdo:ReadAction; sdo:position 4; sdo:description "Your photo, only for this app. Encrypted, unless you made it public."@en;
+  sdo:target [ a sdo:EntryPoint; sdo:httpMethod "GET"; sdo:urlTemplate "{pod}rolopod/profile/avatar.ttl" ];
+  dcterms:conformsTo <#ProfilePhotoShape>;
+  dcterms:source <https://github.com/anusii/solidui/blob/acf555da0e8555f0716f5c09d395abe6ac80d034/lib/src/services/solid_profile_service.dart#L209>.
+
+<urn:ujg:rolopod:contacts-t4> sdo:potentialAction <#contacts-t4-1>, <#contacts-t4-2>, <#contacts-t4-3>, <#contacts-t4-4>, <#contacts-t4-5>, <#contacts-t4-6>, <#contacts-t4-7>, <#contacts-t4-8>, <#contacts-t4-9>, <#contacts-t4-10>, <#contacts-t4-11>, <#contacts-t4-12>, <#contacts-t4-13>, <#contacts-t4-14>, <#contacts-t4-15>, <#contacts-t4-16>, <#contacts-t4-17>.
+<#contacts-t4-1> a sdo:ReadAction; sdo:position 1; sdo:description "Is it there, and may the app read it?"@en;
+  sdo:target [ a sdo:EntryPoint; sdo:httpMethod "HEAD"; sdo:urlTemplate "{pod}rolopod/data/index.ttl" ];
+  dcterms:source <https://github.com/gjwgit/rolopod/blob/75e3ebc2a5c2a0defb3a484f45f274917d10d81b/lib/services/pod_service.dart#L207>.
+<#contacts-t4-2> a sdo:ReadAction; sdo:position 2; sdo:description "The names of your books, as a JSON list in Turtle, encrypted."@en;
+  sdo:target [ a sdo:EntryPoint; sdo:httpMethod "GET"; sdo:urlTemplate "{pod}rolopod/data/index.ttl" ];
+  dcterms:conformsTo <#EncryptedFileShape>;
+  dcterms:source <https://github.com/gjwgit/rolopod/blob/75e3ebc2a5c2a0defb3a484f45f274917d10d81b/lib/services/pod_service.dart#L207>.
+<#contacts-t4-3> a sdo:ReadAction; sdo:position 3; sdo:description "The access rules of each book, for “Private” or “Shared with …”."@en;
+  sdo:target [ a sdo:EntryPoint; sdo:httpMethod "GET"; sdo:urlTemplate "{pod}rolopod/data/{book}.ttl.acl" ];
+  dcterms:conformsTo <#AuthorizationShape>;
+  dcterms:source <https://github.com/gjwgit/rolopod/blob/75e3ebc2a5c2a0defb3a484f45f274917d10d81b/lib/services/pod_service.dart#L158>.
+<#contacts-t4-4> a sdo:ReadAction; sdo:position 4; sdo:description "Is it there, and may the app read it?"@en;
+  sdo:target [ a sdo:EntryPoint; sdo:httpMethod "HEAD"; sdo:urlTemplate "{pod}rolopod/data/{book}.ttl" ];
+  dcterms:source <https://github.com/gjwgit/rolopod/blob/75e3ebc2a5c2a0defb3a484f45f274917d10d81b/lib/services/pod_service.dart#L115>.
+<#contacts-t4-5> a sdo:ReadAction; sdo:position 5; sdo:description "Each book with all its contacts, one after the other. Decrypted on this device; what is in it is in the shape AddressBook."@en;
+  sdo:target [ a sdo:EntryPoint; sdo:httpMethod "GET"; sdo:urlTemplate "{pod}rolopod/data/{book}.ttl" ];
+  dcterms:conformsTo <#EncryptedFileShape>;
+  dcterms:source <https://github.com/gjwgit/rolopod/blob/75e3ebc2a5c2a0defb3a484f45f274917d10d81b/lib/services/pod_service.dart#L115>.
+<#contacts-t4-6> a sdo:ReadAction; sdo:position 6; sdo:description "Your own log: which books of others are shared with you?"@en;
+  sdo:target [ a sdo:EntryPoint; sdo:httpMethod "GET"; sdo:urlTemplate "{pod}rolopod/logs/permissions-log.ttl" ];
+  dcterms:conformsTo <#LogEntryShape>;
+  dcterms:source <https://github.com/gjwgit/rolopod/blob/75e3ebc2a5c2a0defb3a484f45f274917d10d81b/lib/services/shared_books.dart#L51>.
+<#contacts-t4-7> a sdo:ReadAction; sdo:position 7; sdo:description "Is it there, and may the app read it?"@en;
+  sdo:target [ a sdo:EntryPoint; sdo:httpMethod "HEAD"; sdo:urlTemplate "{ownerPod}rolopod/data/{book}.ttl" ];
+  dcterms:source <https://github.com/anusii/solidpod/blob/7f5b70a2cec473f6ff28b096835bd6cd052b5764/lib/src/solid/read_pod.dart#L122>.
+<#contacts-t4-8> a sdo:ReadAction; sdo:position 8; sdo:description "Each book shared with you, from the other person’s pod."@en;
+  sdo:target [ a sdo:EntryPoint; sdo:httpMethod "GET"; sdo:urlTemplate "{ownerPod}rolopod/data/{book}.ttl" ];
+  dcterms:conformsTo <#EncryptedFileShape>;
+  dcterms:source <https://github.com/anusii/solidpod/blob/7f5b70a2cec473f6ff28b096835bd6cd052b5764/lib/src/solid/read_pod.dart#L122>.
+<#contacts-t4-9> a sdo:ReadAction; sdo:position 9; sdo:description "The keys others left for you, in your own pod. Without the right one the file can’t be opened."@en;
+  sdo:target [ a sdo:EntryPoint; sdo:httpMethod "GET"; sdo:urlTemplate "{pod}rolopod/shared/shared-keys.ttl" ];
+  dcterms:conformsTo <#SharedKeyShape>;
+  dcterms:source <https://github.com/anusii/solidpod/blob/7f5b70a2cec473f6ff28b096835bd6cd052b5764/lib/src/solid/utils/shared_key_manager.dart#L132>.
+<#contacts-t4-10> a sdo:UpdateAction; sdo:position 10; sdo:description "Only for a new file: its own key, added to the list of all file keys. The whole list is written again."@en;
+  sdo:target [ a sdo:EntryPoint; sdo:httpMethod "PUT"; sdo:urlTemplate "{pod}rolopod/encryption/ind-keys.ttl" ];
+  dcterms:conformsTo <#FileKeyShape>;
+  dcterms:source <https://github.com/anusii/solidpod/blob/7f5b70a2cec473f6ff28b096835bd6cd052b5764/lib/src/solid/write_pod.dart#L157>.
+<#contacts-t4-11> a sdo:ReadAction; sdo:position 11; sdo:description "May it be written?"@en;
+  sdo:target [ a sdo:EntryPoint; sdo:httpMethod "HEAD"; sdo:urlTemplate "{pod}rolopod/data/{book}.ttl" ];
+  dcterms:source <https://github.com/anusii/solidpod/blob/7f5b70a2cec473f6ff28b096835bd6cd052b5764/lib/src/solid/write_pod.dart#L170>.
+<#contacts-t4-12> a sdo:UpdateAction; sdo:position 12; sdo:description "Each book of this browser together with the one in the pod, encrypted."@en;
+  sdo:target [ a sdo:EntryPoint; sdo:httpMethod "PUT"; sdo:urlTemplate "{pod}rolopod/data/{book}.ttl" ];
+  dcterms:conformsTo <#EncryptedFileShape>;
+  dcterms:source <https://github.com/gjwgit/rolopod/blob/75e3ebc2a5c2a0defb3a484f45f274917d10d81b/lib/services/pod_service.dart#L91>.
+<#contacts-t4-13> a sdo:ReadAction; sdo:position 13; sdo:description "Has the file its own access rules?"@en;
+  sdo:target [ a sdo:EntryPoint; sdo:httpMethod "HEAD"; sdo:urlTemplate "{pod}rolopod/data/{book}.ttl.acl" ];
+  dcterms:source <https://github.com/anusii/solidpod/blob/7f5b70a2cec473f6ff28b096835bd6cd052b5764/lib/src/solid/write_pod.dart#L221>.
+<#contacts-t4-14> a sdo:UpdateAction; sdo:position 14; sdo:description "Only for a new file: only you."@en;
+  sdo:target [ a sdo:EntryPoint; sdo:httpMethod "PUT"; sdo:urlTemplate "{pod}rolopod/data/{book}.ttl.acl" ];
+  dcterms:conformsTo <#AuthorizationShape>;
+  dcterms:source <https://github.com/anusii/solidpod/blob/7f5b70a2cec473f6ff28b096835bd6cd052b5764/lib/src/solid/write_pod.dart#L223>.
+<#contacts-t4-15> a sdo:ReadAction; sdo:position 15; sdo:description "Is it there, and may the app read it?"@en;
+  sdo:target [ a sdo:EntryPoint; sdo:httpMethod "HEAD"; sdo:urlTemplate "{pod}rolopod/data/index.ttl" ];
+  dcterms:source <https://github.com/gjwgit/rolopod/blob/75e3ebc2a5c2a0defb3a484f45f274917d10d81b/lib/services/pod_service.dart#L207>.
+<#contacts-t4-16> a sdo:ReadAction; sdo:position 16; sdo:description "The names of your books, as a JSON list in Turtle, encrypted. Is this book in it?"@en;
+  sdo:target [ a sdo:EntryPoint; sdo:httpMethod "GET"; sdo:urlTemplate "{pod}rolopod/data/index.ttl" ];
+  dcterms:conformsTo <#EncryptedFileShape>;
+  dcterms:source <https://github.com/gjwgit/rolopod/blob/75e3ebc2a5c2a0defb3a484f45f274917d10d81b/lib/services/pod_service.dart#L207>.
+<#contacts-t4-17> a sdo:UpdateAction; sdo:position 17; sdo:description "Only for a new book: the list with its name, encrypted."@en;
+  sdo:target [ a sdo:EntryPoint; sdo:httpMethod "PUT"; sdo:urlTemplate "{pod}rolopod/data/index.ttl" ];
+  dcterms:conformsTo <#EncryptedFileShape>;
+  dcterms:source <https://github.com/gjwgit/rolopod/blob/75e3ebc2a5c2a0defb3a484f45f274917d10d81b/lib/services/pod_service.dart#L231>.
+
+<urn:ujg:rolopod:contacts-t18> sdo:potentialAction <#contacts-t18-1>, <#contacts-t18-2>, <#contacts-t18-3>, <#contacts-t18-4>, <#contacts-t18-5>, <#contacts-t18-6>, <#contacts-t18-7>, <#contacts-t18-8>, <#contacts-t18-9>.
+<#contacts-t18-1> a sdo:ReadAction; sdo:position 1; sdo:description "Is it there, and may the app read it?"@en;
+  sdo:target [ a sdo:EntryPoint; sdo:httpMethod "HEAD"; sdo:urlTemplate "{pod}rolopod/data/index.ttl" ];
+  dcterms:source <https://github.com/gjwgit/rolopod/blob/75e3ebc2a5c2a0defb3a484f45f274917d10d81b/lib/services/pod_service.dart#L207>.
+<#contacts-t18-2> a sdo:ReadAction; sdo:position 2; sdo:description "The names of your books, as a JSON list in Turtle, encrypted."@en;
+  sdo:target [ a sdo:EntryPoint; sdo:httpMethod "GET"; sdo:urlTemplate "{pod}rolopod/data/index.ttl" ];
+  dcterms:conformsTo <#EncryptedFileShape>;
+  dcterms:source <https://github.com/gjwgit/rolopod/blob/75e3ebc2a5c2a0defb3a484f45f274917d10d81b/lib/services/pod_service.dart#L207>.
+<#contacts-t18-3> a sdo:ReadAction; sdo:position 3; sdo:description "The access rules of each book, for “Private” or “Shared with …”."@en;
+  sdo:target [ a sdo:EntryPoint; sdo:httpMethod "GET"; sdo:urlTemplate "{pod}rolopod/data/{book}.ttl.acl" ];
+  dcterms:conformsTo <#AuthorizationShape>;
+  dcterms:source <https://github.com/gjwgit/rolopod/blob/75e3ebc2a5c2a0defb3a484f45f274917d10d81b/lib/services/pod_service.dart#L158>.
+<#contacts-t18-4> a sdo:ReadAction; sdo:position 4; sdo:description "Is it there, and may the app read it?"@en;
+  sdo:target [ a sdo:EntryPoint; sdo:httpMethod "HEAD"; sdo:urlTemplate "{pod}rolopod/data/{book}.ttl" ];
+  dcterms:source <https://github.com/gjwgit/rolopod/blob/75e3ebc2a5c2a0defb3a484f45f274917d10d81b/lib/services/pod_service.dart#L115>.
+<#contacts-t18-5> a sdo:ReadAction; sdo:position 5; sdo:description "Each book with all its contacts, one after the other. Decrypted on this device; what is in it is in the shape AddressBook."@en;
+  sdo:target [ a sdo:EntryPoint; sdo:httpMethod "GET"; sdo:urlTemplate "{pod}rolopod/data/{book}.ttl" ];
+  dcterms:conformsTo <#EncryptedFileShape>;
+  dcterms:source <https://github.com/gjwgit/rolopod/blob/75e3ebc2a5c2a0defb3a484f45f274917d10d81b/lib/services/pod_service.dart#L115>.
+<#contacts-t18-6> a sdo:ReadAction; sdo:position 6; sdo:description "Your own log: which books of others are shared with you?"@en;
+  sdo:target [ a sdo:EntryPoint; sdo:httpMethod "GET"; sdo:urlTemplate "{pod}rolopod/logs/permissions-log.ttl" ];
+  dcterms:conformsTo <#LogEntryShape>;
+  dcterms:source <https://github.com/gjwgit/rolopod/blob/75e3ebc2a5c2a0defb3a484f45f274917d10d81b/lib/services/shared_books.dart#L51>.
+<#contacts-t18-7> a sdo:ReadAction; sdo:position 7; sdo:description "Is it there, and may the app read it?"@en;
+  sdo:target [ a sdo:EntryPoint; sdo:httpMethod "HEAD"; sdo:urlTemplate "{ownerPod}rolopod/data/{book}.ttl" ];
+  dcterms:source <https://github.com/anusii/solidpod/blob/7f5b70a2cec473f6ff28b096835bd6cd052b5764/lib/src/solid/read_pod.dart#L122>.
+<#contacts-t18-8> a sdo:ReadAction; sdo:position 8; sdo:description "Each book shared with you, from the other person’s pod."@en;
+  sdo:target [ a sdo:EntryPoint; sdo:httpMethod "GET"; sdo:urlTemplate "{ownerPod}rolopod/data/{book}.ttl" ];
+  dcterms:conformsTo <#EncryptedFileShape>;
+  dcterms:source <https://github.com/anusii/solidpod/blob/7f5b70a2cec473f6ff28b096835bd6cd052b5764/lib/src/solid/read_pod.dart#L122>.
+<#contacts-t18-9> a sdo:ReadAction; sdo:position 9; sdo:description "The keys others left for you, in your own pod. Without the right one the file can’t be opened."@en;
+  sdo:target [ a sdo:EntryPoint; sdo:httpMethod "GET"; sdo:urlTemplate "{pod}rolopod/shared/shared-keys.ttl" ];
+  dcterms:conformsTo <#SharedKeyShape>;
+  dcterms:source <https://github.com/anusii/solidpod/blob/7f5b70a2cec473f6ff28b096835bd6cd052b5764/lib/src/solid/utils/shared_key_manager.dart#L132>.
+
+<urn:ujg:rolopod:contacts-t17> sdo:potentialAction <#contacts-t17-1>, <#contacts-t17-2>, <#contacts-t17-3>, <#contacts-t17-4>, <#contacts-t17-5>, <#contacts-t17-6>, <#contacts-t17-7>, <#contacts-t17-8>, <#contacts-t17-9>.
+<#contacts-t17-1> a sdo:ReadAction; sdo:position 1; sdo:description "Is it there, and may the app read it?"@en;
+  sdo:target [ a sdo:EntryPoint; sdo:httpMethod "HEAD"; sdo:urlTemplate "{pod}rolopod/data/index.ttl" ];
+  dcterms:source <https://github.com/gjwgit/rolopod/blob/75e3ebc2a5c2a0defb3a484f45f274917d10d81b/lib/services/pod_service.dart#L207>.
+<#contacts-t17-2> a sdo:ReadAction; sdo:position 2; sdo:description "The names of your books, as a JSON list in Turtle, encrypted."@en;
+  sdo:target [ a sdo:EntryPoint; sdo:httpMethod "GET"; sdo:urlTemplate "{pod}rolopod/data/index.ttl" ];
+  dcterms:conformsTo <#EncryptedFileShape>;
+  dcterms:source <https://github.com/gjwgit/rolopod/blob/75e3ebc2a5c2a0defb3a484f45f274917d10d81b/lib/services/pod_service.dart#L207>.
+<#contacts-t17-3> a sdo:ReadAction; sdo:position 3; sdo:description "The access rules of each book, for “Private” or “Shared with …”."@en;
+  sdo:target [ a sdo:EntryPoint; sdo:httpMethod "GET"; sdo:urlTemplate "{pod}rolopod/data/{book}.ttl.acl" ];
+  dcterms:conformsTo <#AuthorizationShape>;
+  dcterms:source <https://github.com/gjwgit/rolopod/blob/75e3ebc2a5c2a0defb3a484f45f274917d10d81b/lib/services/pod_service.dart#L158>.
+<#contacts-t17-4> a sdo:ReadAction; sdo:position 4; sdo:description "Is it there, and may the app read it?"@en;
+  sdo:target [ a sdo:EntryPoint; sdo:httpMethod "HEAD"; sdo:urlTemplate "{pod}rolopod/data/{book}.ttl" ];
+  dcterms:source <https://github.com/gjwgit/rolopod/blob/75e3ebc2a5c2a0defb3a484f45f274917d10d81b/lib/services/pod_service.dart#L115>.
+<#contacts-t17-5> a sdo:ReadAction; sdo:position 5; sdo:description "Each book with all its contacts, one after the other. Decrypted on this device; what is in it is in the shape AddressBook."@en;
+  sdo:target [ a sdo:EntryPoint; sdo:httpMethod "GET"; sdo:urlTemplate "{pod}rolopod/data/{book}.ttl" ];
+  dcterms:conformsTo <#EncryptedFileShape>;
+  dcterms:source <https://github.com/gjwgit/rolopod/blob/75e3ebc2a5c2a0defb3a484f45f274917d10d81b/lib/services/pod_service.dart#L115>.
+<#contacts-t17-6> a sdo:ReadAction; sdo:position 6; sdo:description "Your own log: which books of others are shared with you?"@en;
+  sdo:target [ a sdo:EntryPoint; sdo:httpMethod "GET"; sdo:urlTemplate "{pod}rolopod/logs/permissions-log.ttl" ];
+  dcterms:conformsTo <#LogEntryShape>;
+  dcterms:source <https://github.com/gjwgit/rolopod/blob/75e3ebc2a5c2a0defb3a484f45f274917d10d81b/lib/services/shared_books.dart#L51>.
+<#contacts-t17-7> a sdo:ReadAction; sdo:position 7; sdo:description "Is it there, and may the app read it?"@en;
+  sdo:target [ a sdo:EntryPoint; sdo:httpMethod "HEAD"; sdo:urlTemplate "{ownerPod}rolopod/data/{book}.ttl" ];
+  dcterms:source <https://github.com/anusii/solidpod/blob/7f5b70a2cec473f6ff28b096835bd6cd052b5764/lib/src/solid/read_pod.dart#L122>.
+<#contacts-t17-8> a sdo:ReadAction; sdo:position 8; sdo:description "Each book shared with you, from the other person’s pod."@en;
+  sdo:target [ a sdo:EntryPoint; sdo:httpMethod "GET"; sdo:urlTemplate "{ownerPod}rolopod/data/{book}.ttl" ];
+  dcterms:conformsTo <#EncryptedFileShape>;
+  dcterms:source <https://github.com/anusii/solidpod/blob/7f5b70a2cec473f6ff28b096835bd6cd052b5764/lib/src/solid/read_pod.dart#L122>.
+<#contacts-t17-9> a sdo:ReadAction; sdo:position 9; sdo:description "The keys others left for you, in your own pod. Without the right one the file can’t be opened."@en;
+  sdo:target [ a sdo:EntryPoint; sdo:httpMethod "GET"; sdo:urlTemplate "{pod}rolopod/shared/shared-keys.ttl" ];
+  dcterms:conformsTo <#SharedKeyShape>;
+  dcterms:source <https://github.com/anusii/solidpod/blob/7f5b70a2cec473f6ff28b096835bd6cd052b5764/lib/src/solid/utils/shared_key_manager.dart#L132>.
+
+<urn:ujg:rolopod:contacts-t15> sdo:potentialAction <#contacts-t15-1>, <#contacts-t15-2>.
+<#contacts-t15-1> a sdo:ReadAction; sdo:position 1; sdo:description "Answered with an error. Then only the book “Personal” is looked for."@en;
+  sdo:target [ a sdo:EntryPoint; sdo:httpMethod "GET"; sdo:urlTemplate "{pod}rolopod/data/index.ttl" ];
+  dcterms:source <https://github.com/gjwgit/rolopod/blob/75e3ebc2a5c2a0defb3a484f45f274917d10d81b/lib/services/pod_service.dart#L207>.
+<#contacts-t15-2> a sdo:ReadAction; sdo:position 2; sdo:description "Answered with an error too."@en;
+  sdo:target [ a sdo:EntryPoint; sdo:httpMethod "GET"; sdo:urlTemplate "{pod}rolopod/data/{book}.ttl" ];
+  dcterms:source <https://github.com/gjwgit/rolopod/blob/75e3ebc2a5c2a0defb3a484f45f274917d10d81b/lib/services/pod_service.dart#L115>.
+
+<urn:ujg:rolopod:contact-t11> sdo:potentialAction <#contact-t11-1>, <#contact-t11-2>, <#contact-t11-3>, <#contact-t11-4>, <#contact-t11-5>, <#contact-t11-6>, <#contact-t11-7>, <#contact-t11-8>, <#contact-t11-9>, <#contact-t11-10>.
+<#contact-t11-1> a sdo:ReadAction; sdo:position 1; sdo:description "Only if the book is empty so far: is it there, and may the app read it?"@en;
+  sdo:target [ a sdo:EntryPoint; sdo:httpMethod "HEAD"; sdo:urlTemplate "{pod}rolopod/data/{book}.ttl" ];
+  dcterms:source <https://github.com/gjwgit/rolopod/blob/75e3ebc2a5c2a0defb3a484f45f274917d10d81b/lib/services/pod_service.dart#L115>.
+<#contact-t11-2> a sdo:ReadAction; sdo:position 2; sdo:description "Only if the book is empty so far: are there contacts in the pod by now?"@en;
+  sdo:target [ a sdo:EntryPoint; sdo:httpMethod "GET"; sdo:urlTemplate "{pod}rolopod/data/{book}.ttl" ];
+  dcterms:conformsTo <#EncryptedFileShape>;
+  dcterms:source <https://github.com/gjwgit/rolopod/blob/75e3ebc2a5c2a0defb3a484f45f274917d10d81b/lib/services/pod_service.dart#L115>.
+<#contact-t11-3> a sdo:UpdateAction; sdo:position 3; sdo:description "Only for a new file: its own key, added to the list of all file keys. The whole list is written again."@en;
+  sdo:target [ a sdo:EntryPoint; sdo:httpMethod "PUT"; sdo:urlTemplate "{pod}rolopod/encryption/ind-keys.ttl" ];
+  dcterms:conformsTo <#FileKeyShape>;
+  dcterms:source <https://github.com/anusii/solidpod/blob/7f5b70a2cec473f6ff28b096835bd6cd052b5764/lib/src/solid/write_pod.dart#L157>.
+<#contact-t11-4> a sdo:ReadAction; sdo:position 4; sdo:description "May it be written?"@en;
+  sdo:target [ a sdo:EntryPoint; sdo:httpMethod "HEAD"; sdo:urlTemplate "{pod}rolopod/data/{book}.ttl" ];
+  dcterms:source <https://github.com/anusii/solidpod/blob/7f5b70a2cec473f6ff28b096835bd6cd052b5764/lib/src/solid/write_pod.dart#L170>.
+<#contact-t11-5> a sdo:UpdateAction; sdo:position 5; sdo:description "The whole book, encrypted. For a book with contacts, the version in the pod isn’t read first."@en;
+  sdo:target [ a sdo:EntryPoint; sdo:httpMethod "PUT"; sdo:urlTemplate "{pod}rolopod/data/{book}.ttl" ];
+  dcterms:conformsTo <#EncryptedFileShape>;
+  dcterms:source <https://github.com/gjwgit/rolopod/blob/75e3ebc2a5c2a0defb3a484f45f274917d10d81b/lib/services/pod_service.dart#L91>.
+<#contact-t11-6> a sdo:ReadAction; sdo:position 6; sdo:description "Has the file its own access rules?"@en;
+  sdo:target [ a sdo:EntryPoint; sdo:httpMethod "HEAD"; sdo:urlTemplate "{pod}rolopod/data/{book}.ttl.acl" ];
+  dcterms:source <https://github.com/anusii/solidpod/blob/7f5b70a2cec473f6ff28b096835bd6cd052b5764/lib/src/solid/write_pod.dart#L221>.
+<#contact-t11-7> a sdo:UpdateAction; sdo:position 7; sdo:description "Only for a new file: only you."@en;
+  sdo:target [ a sdo:EntryPoint; sdo:httpMethod "PUT"; sdo:urlTemplate "{pod}rolopod/data/{book}.ttl.acl" ];
+  dcterms:conformsTo <#AuthorizationShape>;
+  dcterms:source <https://github.com/anusii/solidpod/blob/7f5b70a2cec473f6ff28b096835bd6cd052b5764/lib/src/solid/write_pod.dart#L223>.
+<#contact-t11-8> a sdo:ReadAction; sdo:position 8; sdo:description "Is it there, and may the app read it?"@en;
+  sdo:target [ a sdo:EntryPoint; sdo:httpMethod "HEAD"; sdo:urlTemplate "{pod}rolopod/data/index.ttl" ];
+  dcterms:source <https://github.com/gjwgit/rolopod/blob/75e3ebc2a5c2a0defb3a484f45f274917d10d81b/lib/services/pod_service.dart#L207>.
+<#contact-t11-9> a sdo:ReadAction; sdo:position 9; sdo:description "The names of your books, as a JSON list in Turtle, encrypted. Is this book in it?"@en;
+  sdo:target [ a sdo:EntryPoint; sdo:httpMethod "GET"; sdo:urlTemplate "{pod}rolopod/data/index.ttl" ];
+  dcterms:conformsTo <#EncryptedFileShape>;
+  dcterms:source <https://github.com/gjwgit/rolopod/blob/75e3ebc2a5c2a0defb3a484f45f274917d10d81b/lib/services/pod_service.dart#L207>.
+<#contact-t11-10> a sdo:UpdateAction; sdo:position 10; sdo:description "Only for a new book: the list with its name, encrypted."@en;
+  sdo:target [ a sdo:EntryPoint; sdo:httpMethod "PUT"; sdo:urlTemplate "{pod}rolopod/data/index.ttl" ];
+  dcterms:conformsTo <#EncryptedFileShape>;
+  dcterms:source <https://github.com/gjwgit/rolopod/blob/75e3ebc2a5c2a0defb3a484f45f274917d10d81b/lib/services/pod_service.dart#L231>.
+
+<urn:ujg:rolopod:contact-t15> sdo:potentialAction <#contact-t15-1>, <#contact-t15-2>, <#contact-t15-3>, <#contact-t15-4>, <#contact-t15-5>.
+<#contact-t15-1> a sdo:ReadAction; sdo:position 1; sdo:description "May it be written?"@en;
+  sdo:target [ a sdo:EntryPoint; sdo:httpMethod "HEAD"; sdo:urlTemplate "{pod}rolopod/data/{book}.ttl" ];
+  dcterms:source <https://github.com/anusii/solidpod/blob/7f5b70a2cec473f6ff28b096835bd6cd052b5764/lib/src/solid/write_pod.dart#L170>.
+<#contact-t15-2> a sdo:UpdateAction; sdo:position 2; sdo:description "The whole book, encrypted, even if only one contact changed."@en;
+  sdo:target [ a sdo:EntryPoint; sdo:httpMethod "PUT"; sdo:urlTemplate "{pod}rolopod/data/{book}.ttl" ];
+  dcterms:conformsTo <#EncryptedFileShape>;
+  dcterms:source <https://github.com/gjwgit/rolopod/blob/75e3ebc2a5c2a0defb3a484f45f274917d10d81b/lib/services/pod_service.dart#L91>.
+<#contact-t15-3> a sdo:ReadAction; sdo:position 3; sdo:description "Has the file its own access rules?"@en;
+  sdo:target [ a sdo:EntryPoint; sdo:httpMethod "HEAD"; sdo:urlTemplate "{pod}rolopod/data/{book}.ttl.acl" ];
+  dcterms:source <https://github.com/anusii/solidpod/blob/7f5b70a2cec473f6ff28b096835bd6cd052b5764/lib/src/solid/write_pod.dart#L221>.
+<#contact-t15-4> a sdo:ReadAction; sdo:position 4; sdo:description "Is it there, and may the app read it?"@en;
+  sdo:target [ a sdo:EntryPoint; sdo:httpMethod "HEAD"; sdo:urlTemplate "{pod}rolopod/data/index.ttl" ];
+  dcterms:source <https://github.com/gjwgit/rolopod/blob/75e3ebc2a5c2a0defb3a484f45f274917d10d81b/lib/services/pod_service.dart#L207>.
+<#contact-t15-5> a sdo:ReadAction; sdo:position 5; sdo:description "The names of your books, as a JSON list in Turtle, encrypted. Is this book in it?"@en;
+  sdo:target [ a sdo:EntryPoint; sdo:httpMethod "GET"; sdo:urlTemplate "{pod}rolopod/data/index.ttl" ];
+  dcterms:conformsTo <#EncryptedFileShape>;
+  dcterms:source <https://github.com/gjwgit/rolopod/blob/75e3ebc2a5c2a0defb3a484f45f274917d10d81b/lib/services/pod_service.dart#L207>.
+
+<urn:ujg:rolopod:contact-t21> sdo:potentialAction <#contact-t21-1>, <#contact-t21-2>, <#contact-t21-3>, <#contact-t21-4>, <#contact-t21-5>, <#contact-t21-6>, <#contact-t21-7>, <#contact-t21-8>.
+<#contact-t21-1> a sdo:UpdateAction; sdo:position 1; sdo:description "Only for a new file: its own key, added to the list of all file keys. The whole list is written again."@en;
+  sdo:target [ a sdo:EntryPoint; sdo:httpMethod "PUT"; sdo:urlTemplate "{pod}rolopod/encryption/ind-keys.ttl" ];
+  dcterms:conformsTo <#FileKeyShape>;
+  dcterms:source <https://github.com/anusii/solidpod/blob/7f5b70a2cec473f6ff28b096835bd6cd052b5764/lib/src/solid/write_pod.dart#L157>.
+<#contact-t21-2> a sdo:ReadAction; sdo:position 2; sdo:description "May it be written?"@en;
+  sdo:target [ a sdo:EntryPoint; sdo:httpMethod "HEAD"; sdo:urlTemplate "{pod}rolopod/data/{book}.ttl" ];
+  dcterms:source <https://github.com/anusii/solidpod/blob/7f5b70a2cec473f6ff28b096835bd6cd052b5764/lib/src/solid/write_pod.dart#L170>.
+<#contact-t21-3> a sdo:UpdateAction; sdo:position 3; sdo:description "The whole book, encrypted, even if only one contact changed."@en;
+  sdo:target [ a sdo:EntryPoint; sdo:httpMethod "PUT"; sdo:urlTemplate "{pod}rolopod/data/{book}.ttl" ];
+  dcterms:conformsTo <#EncryptedFileShape>;
+  dcterms:source <https://github.com/gjwgit/rolopod/blob/75e3ebc2a5c2a0defb3a484f45f274917d10d81b/lib/services/pod_service.dart#L91>.
+<#contact-t21-4> a sdo:ReadAction; sdo:position 4; sdo:description "Has the file its own access rules?"@en;
+  sdo:target [ a sdo:EntryPoint; sdo:httpMethod "HEAD"; sdo:urlTemplate "{pod}rolopod/data/{book}.ttl.acl" ];
+  dcterms:source <https://github.com/anusii/solidpod/blob/7f5b70a2cec473f6ff28b096835bd6cd052b5764/lib/src/solid/write_pod.dart#L221>.
+<#contact-t21-5> a sdo:UpdateAction; sdo:position 5; sdo:description "Only for a new file: only you."@en;
+  sdo:target [ a sdo:EntryPoint; sdo:httpMethod "PUT"; sdo:urlTemplate "{pod}rolopod/data/{book}.ttl.acl" ];
+  dcterms:conformsTo <#AuthorizationShape>;
+  dcterms:source <https://github.com/anusii/solidpod/blob/7f5b70a2cec473f6ff28b096835bd6cd052b5764/lib/src/solid/write_pod.dart#L223>.
+<#contact-t21-6> a sdo:ReadAction; sdo:position 6; sdo:description "Is it there, and may the app read it?"@en;
+  sdo:target [ a sdo:EntryPoint; sdo:httpMethod "HEAD"; sdo:urlTemplate "{pod}rolopod/data/index.ttl" ];
+  dcterms:source <https://github.com/gjwgit/rolopod/blob/75e3ebc2a5c2a0defb3a484f45f274917d10d81b/lib/services/pod_service.dart#L207>.
+<#contact-t21-7> a sdo:ReadAction; sdo:position 7; sdo:description "The names of your books, as a JSON list in Turtle, encrypted. Is this book in it?"@en;
+  sdo:target [ a sdo:EntryPoint; sdo:httpMethod "GET"; sdo:urlTemplate "{pod}rolopod/data/index.ttl" ];
+  dcterms:conformsTo <#EncryptedFileShape>;
+  dcterms:source <https://github.com/gjwgit/rolopod/blob/75e3ebc2a5c2a0defb3a484f45f274917d10d81b/lib/services/pod_service.dart#L207>.
+<#contact-t21-8> a sdo:UpdateAction; sdo:position 8; sdo:description "Only for a new book: the list with its name, encrypted."@en;
+  sdo:target [ a sdo:EntryPoint; sdo:httpMethod "PUT"; sdo:urlTemplate "{pod}rolopod/data/index.ttl" ];
+  dcterms:conformsTo <#EncryptedFileShape>;
+  dcterms:source <https://github.com/gjwgit/rolopod/blob/75e3ebc2a5c2a0defb3a484f45f274917d10d81b/lib/services/pod_service.dart#L231>.
+
+<urn:ujg:rolopod:contact-t8> sdo:potentialAction <#contact-t8-1>, <#contact-t8-2>, <#contact-t8-3>, <#contact-t8-4>, <#contact-t8-5>.
+<#contact-t8-1> a sdo:ReadAction; sdo:position 1; sdo:description "May it be written?"@en;
+  sdo:target [ a sdo:EntryPoint; sdo:httpMethod "HEAD"; sdo:urlTemplate "{pod}rolopod/data/{book}.ttl" ];
+  dcterms:source <https://github.com/anusii/solidpod/blob/7f5b70a2cec473f6ff28b096835bd6cd052b5764/lib/src/solid/write_pod.dart#L170>.
+<#contact-t8-2> a sdo:UpdateAction; sdo:position 2; sdo:description "The whole book, encrypted, without the contact."@en;
+  sdo:target [ a sdo:EntryPoint; sdo:httpMethod "PUT"; sdo:urlTemplate "{pod}rolopod/data/{book}.ttl" ];
+  dcterms:conformsTo <#EncryptedFileShape>;
+  dcterms:source <https://github.com/gjwgit/rolopod/blob/75e3ebc2a5c2a0defb3a484f45f274917d10d81b/lib/services/pod_service.dart#L91>.
+<#contact-t8-3> a sdo:ReadAction; sdo:position 3; sdo:description "Has the file its own access rules?"@en;
+  sdo:target [ a sdo:EntryPoint; sdo:httpMethod "HEAD"; sdo:urlTemplate "{pod}rolopod/data/{book}.ttl.acl" ];
+  dcterms:source <https://github.com/anusii/solidpod/blob/7f5b70a2cec473f6ff28b096835bd6cd052b5764/lib/src/solid/write_pod.dart#L221>.
+<#contact-t8-4> a sdo:ReadAction; sdo:position 4; sdo:description "Is it there, and may the app read it?"@en;
+  sdo:target [ a sdo:EntryPoint; sdo:httpMethod "HEAD"; sdo:urlTemplate "{pod}rolopod/data/index.ttl" ];
+  dcterms:source <https://github.com/gjwgit/rolopod/blob/75e3ebc2a5c2a0defb3a484f45f274917d10d81b/lib/services/pod_service.dart#L207>.
+<#contact-t8-5> a sdo:ReadAction; sdo:position 5; sdo:description "The names of your books, as a JSON list in Turtle, encrypted. Is this book in it?"@en;
+  sdo:target [ a sdo:EntryPoint; sdo:httpMethod "GET"; sdo:urlTemplate "{pod}rolopod/data/index.ttl" ];
+  dcterms:conformsTo <#EncryptedFileShape>;
+  dcterms:source <https://github.com/gjwgit/rolopod/blob/75e3ebc2a5c2a0defb3a484f45f274917d10d81b/lib/services/pod_service.dart#L207>.
+
+<urn:ujg:rolopod:contact-t14> sdo:potentialAction <#contact-t14-1>.
+<#contact-t14-1> a sdo:UpdateAction; sdo:position 1; sdo:description "Refused. The book in the pod stays as it was."@en;
+  sdo:target [ a sdo:EntryPoint; sdo:httpMethod "PUT"; sdo:urlTemplate "{pod}rolopod/data/{book}.ttl" ];
+  dcterms:conformsTo <#EncryptedFileShape>;
+  dcterms:source <https://github.com/gjwgit/rolopod/blob/75e3ebc2a5c2a0defb3a484f45f274917d10d81b/lib/services/pod_service.dart#L91>.
+
+<urn:ujg:rolopod:contact-t18> sdo:potentialAction <#contact-t18-1>.
+<#contact-t18-1> a sdo:UpdateAction; sdo:position 1; sdo:description "Refused. The book in the pod stays as it was."@en;
+  sdo:target [ a sdo:EntryPoint; sdo:httpMethod "PUT"; sdo:urlTemplate "{pod}rolopod/data/{book}.ttl" ];
+  dcterms:conformsTo <#EncryptedFileShape>;
+  dcterms:source <https://github.com/gjwgit/rolopod/blob/75e3ebc2a5c2a0defb3a484f45f274917d10d81b/lib/services/pod_service.dart#L91>.
+
+<urn:ujg:rolopod:tags-t4> sdo:potentialAction <#tags-t4-1>, <#tags-t4-2>, <#tags-t4-3>, <#tags-t4-4>, <#tags-t4-5>.
+<#tags-t4-1> a sdo:ReadAction; sdo:position 1; sdo:description "May it be written?"@en;
+  sdo:target [ a sdo:EntryPoint; sdo:httpMethod "HEAD"; sdo:urlTemplate "{pod}rolopod/data/{book}.ttl" ];
+  dcterms:source <https://github.com/anusii/solidpod/blob/7f5b70a2cec473f6ff28b096835bd6cd052b5764/lib/src/solid/write_pod.dart#L170>.
+<#tags-t4-2> a sdo:UpdateAction; sdo:position 2; sdo:description "Each book with this tag, whole and encrypted."@en;
+  sdo:target [ a sdo:EntryPoint; sdo:httpMethod "PUT"; sdo:urlTemplate "{pod}rolopod/data/{book}.ttl" ];
+  dcterms:conformsTo <#EncryptedFileShape>;
+  dcterms:source <https://github.com/gjwgit/rolopod/blob/75e3ebc2a5c2a0defb3a484f45f274917d10d81b/lib/services/pod_service.dart#L91>.
+<#tags-t4-3> a sdo:ReadAction; sdo:position 3; sdo:description "Has the file its own access rules?"@en;
+  sdo:target [ a sdo:EntryPoint; sdo:httpMethod "HEAD"; sdo:urlTemplate "{pod}rolopod/data/{book}.ttl.acl" ];
+  dcterms:source <https://github.com/anusii/solidpod/blob/7f5b70a2cec473f6ff28b096835bd6cd052b5764/lib/src/solid/write_pod.dart#L221>.
+<#tags-t4-4> a sdo:ReadAction; sdo:position 4; sdo:description "Is it there, and may the app read it?"@en;
+  sdo:target [ a sdo:EntryPoint; sdo:httpMethod "HEAD"; sdo:urlTemplate "{pod}rolopod/data/index.ttl" ];
+  dcterms:source <https://github.com/gjwgit/rolopod/blob/75e3ebc2a5c2a0defb3a484f45f274917d10d81b/lib/services/pod_service.dart#L207>.
+<#tags-t4-5> a sdo:ReadAction; sdo:position 5; sdo:description "The names of your books, as a JSON list in Turtle, encrypted. Is this book in it?"@en;
+  sdo:target [ a sdo:EntryPoint; sdo:httpMethod "GET"; sdo:urlTemplate "{pod}rolopod/data/index.ttl" ];
+  dcterms:conformsTo <#EncryptedFileShape>;
+  dcterms:source <https://github.com/gjwgit/rolopod/blob/75e3ebc2a5c2a0defb3a484f45f274917d10d81b/lib/services/pod_service.dart#L207>.
+
+<urn:ujg:rolopod:tags-t8> sdo:potentialAction <#tags-t8-1>, <#tags-t8-2>, <#tags-t8-3>, <#tags-t8-4>, <#tags-t8-5>.
+<#tags-t8-1> a sdo:ReadAction; sdo:position 1; sdo:description "May it be written?"@en;
+  sdo:target [ a sdo:EntryPoint; sdo:httpMethod "HEAD"; sdo:urlTemplate "{pod}rolopod/data/{book}.ttl" ];
+  dcterms:source <https://github.com/anusii/solidpod/blob/7f5b70a2cec473f6ff28b096835bd6cd052b5764/lib/src/solid/write_pod.dart#L170>.
+<#tags-t8-2> a sdo:UpdateAction; sdo:position 2; sdo:description "Each book with this tag, whole and encrypted. The contacts stay."@en;
+  sdo:target [ a sdo:EntryPoint; sdo:httpMethod "PUT"; sdo:urlTemplate "{pod}rolopod/data/{book}.ttl" ];
+  dcterms:conformsTo <#EncryptedFileShape>;
+  dcterms:source <https://github.com/gjwgit/rolopod/blob/75e3ebc2a5c2a0defb3a484f45f274917d10d81b/lib/services/pod_service.dart#L91>.
+<#tags-t8-3> a sdo:ReadAction; sdo:position 3; sdo:description "Has the file its own access rules?"@en;
+  sdo:target [ a sdo:EntryPoint; sdo:httpMethod "HEAD"; sdo:urlTemplate "{pod}rolopod/data/{book}.ttl.acl" ];
+  dcterms:source <https://github.com/anusii/solidpod/blob/7f5b70a2cec473f6ff28b096835bd6cd052b5764/lib/src/solid/write_pod.dart#L221>.
+<#tags-t8-4> a sdo:ReadAction; sdo:position 4; sdo:description "Is it there, and may the app read it?"@en;
+  sdo:target [ a sdo:EntryPoint; sdo:httpMethod "HEAD"; sdo:urlTemplate "{pod}rolopod/data/index.ttl" ];
+  dcterms:source <https://github.com/gjwgit/rolopod/blob/75e3ebc2a5c2a0defb3a484f45f274917d10d81b/lib/services/pod_service.dart#L207>.
+<#tags-t8-5> a sdo:ReadAction; sdo:position 5; sdo:description "The names of your books, as a JSON list in Turtle, encrypted. Is this book in it?"@en;
+  sdo:target [ a sdo:EntryPoint; sdo:httpMethod "GET"; sdo:urlTemplate "{pod}rolopod/data/index.ttl" ];
+  dcterms:conformsTo <#EncryptedFileShape>;
+  dcterms:source <https://github.com/gjwgit/rolopod/blob/75e3ebc2a5c2a0defb3a484f45f274917d10d81b/lib/services/pod_service.dart#L207>.
+
+<urn:ujg:rolopod:duplicates-t5> sdo:potentialAction <#duplicates-t5-1>, <#duplicates-t5-2>, <#duplicates-t5-3>, <#duplicates-t5-4>, <#duplicates-t5-5>.
+<#duplicates-t5-1> a sdo:ReadAction; sdo:position 1; sdo:description "Only for “Merge”: may it be written?"@en;
+  sdo:target [ a sdo:EntryPoint; sdo:httpMethod "HEAD"; sdo:urlTemplate "{pod}rolopod/data/{book}.ttl" ];
+  dcterms:source <https://github.com/anusii/solidpod/blob/7f5b70a2cec473f6ff28b096835bd6cd052b5764/lib/src/solid/write_pod.dart#L170>.
+<#duplicates-t5-2> a sdo:UpdateAction; sdo:position 2; sdo:description "Only for “Merge”: the whole book, encrypted, with one contact instead of two. If they are in different books, only the first book is written, so the other one is back after the next refresh."@en;
+  sdo:target [ a sdo:EntryPoint; sdo:httpMethod "PUT"; sdo:urlTemplate "{pod}rolopod/data/{book}.ttl" ];
+  dcterms:conformsTo <#EncryptedFileShape>;
+  dcterms:source <https://github.com/gjwgit/rolopod/blob/75e3ebc2a5c2a0defb3a484f45f274917d10d81b/lib/services/pod_service.dart#L91>.
+<#duplicates-t5-3> a sdo:ReadAction; sdo:position 3; sdo:description "Only for “Merge”: has the file its own access rules?"@en;
+  sdo:target [ a sdo:EntryPoint; sdo:httpMethod "HEAD"; sdo:urlTemplate "{pod}rolopod/data/{book}.ttl.acl" ];
+  dcterms:source <https://github.com/anusii/solidpod/blob/7f5b70a2cec473f6ff28b096835bd6cd052b5764/lib/src/solid/write_pod.dart#L221>.
+<#duplicates-t5-4> a sdo:ReadAction; sdo:position 4; sdo:description "Only for “Merge”: is it there, and may the app read it?"@en;
+  sdo:target [ a sdo:EntryPoint; sdo:httpMethod "HEAD"; sdo:urlTemplate "{pod}rolopod/data/index.ttl" ];
+  dcterms:source <https://github.com/gjwgit/rolopod/blob/75e3ebc2a5c2a0defb3a484f45f274917d10d81b/lib/services/pod_service.dart#L207>.
+<#duplicates-t5-5> a sdo:ReadAction; sdo:position 5; sdo:description "Only for “Merge”: the names of your books, as a JSON list in Turtle, encrypted. Is this book in it?"@en;
+  sdo:target [ a sdo:EntryPoint; sdo:httpMethod "GET"; sdo:urlTemplate "{pod}rolopod/data/index.ttl" ];
+  dcterms:conformsTo <#EncryptedFileShape>;
+  dcterms:source <https://github.com/gjwgit/rolopod/blob/75e3ebc2a5c2a0defb3a484f45f274917d10d81b/lib/services/pod_service.dart#L207>.
+
+<urn:ujg:rolopod:duplicates-t6> sdo:potentialAction <#duplicates-t6-1>, <#duplicates-t6-2>, <#duplicates-t6-3>, <#duplicates-t6-4>, <#duplicates-t6-5>.
+<#duplicates-t6-1> a sdo:ReadAction; sdo:position 1; sdo:description "May it be written?"@en;
+  sdo:target [ a sdo:EntryPoint; sdo:httpMethod "HEAD"; sdo:urlTemplate "{pod}rolopod/data/{book}.ttl" ];
+  dcterms:source <https://github.com/anusii/solidpod/blob/7f5b70a2cec473f6ff28b096835bd6cd052b5764/lib/src/solid/write_pod.dart#L170>.
+<#duplicates-t6-2> a sdo:UpdateAction; sdo:position 2; sdo:description "The whole book, encrypted, with one contact instead of two. If they are in different books, only the first book is written, so the other one is back after the next refresh."@en;
+  sdo:target [ a sdo:EntryPoint; sdo:httpMethod "PUT"; sdo:urlTemplate "{pod}rolopod/data/{book}.ttl" ];
+  dcterms:conformsTo <#EncryptedFileShape>;
+  dcterms:source <https://github.com/gjwgit/rolopod/blob/75e3ebc2a5c2a0defb3a484f45f274917d10d81b/lib/services/pod_service.dart#L91>.
+<#duplicates-t6-3> a sdo:ReadAction; sdo:position 3; sdo:description "Has the file its own access rules?"@en;
+  sdo:target [ a sdo:EntryPoint; sdo:httpMethod "HEAD"; sdo:urlTemplate "{pod}rolopod/data/{book}.ttl.acl" ];
+  dcterms:source <https://github.com/anusii/solidpod/blob/7f5b70a2cec473f6ff28b096835bd6cd052b5764/lib/src/solid/write_pod.dart#L221>.
+<#duplicates-t6-4> a sdo:ReadAction; sdo:position 4; sdo:description "Is it there, and may the app read it?"@en;
+  sdo:target [ a sdo:EntryPoint; sdo:httpMethod "HEAD"; sdo:urlTemplate "{pod}rolopod/data/index.ttl" ];
+  dcterms:source <https://github.com/gjwgit/rolopod/blob/75e3ebc2a5c2a0defb3a484f45f274917d10d81b/lib/services/pod_service.dart#L207>.
+<#duplicates-t6-5> a sdo:ReadAction; sdo:position 5; sdo:description "The names of your books, as a JSON list in Turtle, encrypted. Is this book in it?"@en;
+  sdo:target [ a sdo:EntryPoint; sdo:httpMethod "GET"; sdo:urlTemplate "{pod}rolopod/data/index.ttl" ];
+  dcterms:conformsTo <#EncryptedFileShape>;
+  dcterms:source <https://github.com/gjwgit/rolopod/blob/75e3ebc2a5c2a0defb3a484f45f274917d10d81b/lib/services/pod_service.dart#L207>.
+
+<urn:ujg:rolopod:files-t6> sdo:potentialAction <#files-t6-1>, <#files-t6-2>, <#files-t6-3>, <#files-t6-4>, <#files-t6-5>, <#files-t6-6>, <#files-t6-7>, <#files-t6-8>.
+<#files-t6-1> a sdo:UpdateAction; sdo:position 1; sdo:description "Only for a new file: its own key, added to the list of all file keys. The whole list is written again."@en;
+  sdo:target [ a sdo:EntryPoint; sdo:httpMethod "PUT"; sdo:urlTemplate "{pod}rolopod/encryption/ind-keys.ttl" ];
+  dcterms:conformsTo <#FileKeyShape>;
+  dcterms:source <https://github.com/anusii/solidpod/blob/7f5b70a2cec473f6ff28b096835bd6cd052b5764/lib/src/solid/write_pod.dart#L157>.
+<#files-t6-2> a sdo:ReadAction; sdo:position 2; sdo:description "May it be written?"@en;
+  sdo:target [ a sdo:EntryPoint; sdo:httpMethod "HEAD"; sdo:urlTemplate "{pod}rolopod/data/{book}.ttl" ];
+  dcterms:source <https://github.com/anusii/solidpod/blob/7f5b70a2cec473f6ff28b096835bd6cd052b5764/lib/src/solid/write_pod.dart#L170>.
+<#files-t6-3> a sdo:UpdateAction; sdo:position 3; sdo:description "The chosen book with the new contacts, encrypted."@en;
+  sdo:target [ a sdo:EntryPoint; sdo:httpMethod "PUT"; sdo:urlTemplate "{pod}rolopod/data/{book}.ttl" ];
+  dcterms:conformsTo <#EncryptedFileShape>;
+  dcterms:source <https://github.com/gjwgit/rolopod/blob/75e3ebc2a5c2a0defb3a484f45f274917d10d81b/lib/services/pod_service.dart#L91>.
+<#files-t6-4> a sdo:ReadAction; sdo:position 4; sdo:description "Has the file its own access rules?"@en;
+  sdo:target [ a sdo:EntryPoint; sdo:httpMethod "HEAD"; sdo:urlTemplate "{pod}rolopod/data/{book}.ttl.acl" ];
+  dcterms:source <https://github.com/anusii/solidpod/blob/7f5b70a2cec473f6ff28b096835bd6cd052b5764/lib/src/solid/write_pod.dart#L221>.
+<#files-t6-5> a sdo:UpdateAction; sdo:position 5; sdo:description "Only for a new file: only you."@en;
+  sdo:target [ a sdo:EntryPoint; sdo:httpMethod "PUT"; sdo:urlTemplate "{pod}rolopod/data/{book}.ttl.acl" ];
+  dcterms:conformsTo <#AuthorizationShape>;
+  dcterms:source <https://github.com/anusii/solidpod/blob/7f5b70a2cec473f6ff28b096835bd6cd052b5764/lib/src/solid/write_pod.dart#L223>.
+<#files-t6-6> a sdo:ReadAction; sdo:position 6; sdo:description "Is it there, and may the app read it?"@en;
+  sdo:target [ a sdo:EntryPoint; sdo:httpMethod "HEAD"; sdo:urlTemplate "{pod}rolopod/data/index.ttl" ];
+  dcterms:source <https://github.com/gjwgit/rolopod/blob/75e3ebc2a5c2a0defb3a484f45f274917d10d81b/lib/services/pod_service.dart#L207>.
+<#files-t6-7> a sdo:ReadAction; sdo:position 7; sdo:description "The names of your books, as a JSON list in Turtle, encrypted. Is this book in it?"@en;
+  sdo:target [ a sdo:EntryPoint; sdo:httpMethod "GET"; sdo:urlTemplate "{pod}rolopod/data/index.ttl" ];
+  dcterms:conformsTo <#EncryptedFileShape>;
+  dcterms:source <https://github.com/gjwgit/rolopod/blob/75e3ebc2a5c2a0defb3a484f45f274917d10d81b/lib/services/pod_service.dart#L207>.
+<#files-t6-8> a sdo:UpdateAction; sdo:position 8; sdo:description "Only for a new book: the list with its name, encrypted."@en;
+  sdo:target [ a sdo:EntryPoint; sdo:httpMethod "PUT"; sdo:urlTemplate "{pod}rolopod/data/index.ttl" ];
+  dcterms:conformsTo <#EncryptedFileShape>;
+  dcterms:source <https://github.com/gjwgit/rolopod/blob/75e3ebc2a5c2a0defb3a484f45f274917d10d81b/lib/services/pod_service.dart#L231>.
+
+<urn:ujg:rolopod:files-t8> sdo:potentialAction <#files-t8-1>.
+<#files-t8-1> a sdo:UpdateAction; sdo:position 1; sdo:description "Refused. The book in the pod stays as it was."@en;
+  sdo:target [ a sdo:EntryPoint; sdo:httpMethod "PUT"; sdo:urlTemplate "{pod}rolopod/data/{book}.ttl" ];
+  dcterms:conformsTo <#EncryptedFileShape>;
+  dcterms:source <https://github.com/gjwgit/rolopod/blob/75e3ebc2a5c2a0defb3a484f45f274917d10d81b/lib/services/pod_service.dart#L91>.
+
+<urn:ujg:rolopod:books-t6> sdo:potentialAction <#books-t6-1>.
+<#books-t6-1> a sdo:ReadAction; sdo:position 1; sdo:description "Read again for the line below the book."@en;
+  sdo:target [ a sdo:EntryPoint; sdo:httpMethod "GET"; sdo:urlTemplate "{pod}rolopod/data/{book}.ttl.acl" ];
+  dcterms:conformsTo <#AuthorizationShape>;
+  dcterms:source <https://github.com/gjwgit/rolopod/blob/75e3ebc2a5c2a0defb3a484f45f274917d10d81b/lib/services/pod_service.dart#L158>.
+
+<urn:ujg:rolopod:books-t7> sdo:potentialAction <#books-t7-1>.
+<#books-t7-1> a sdo:ReadAction; sdo:position 1; sdo:description "Read again for the line below the book."@en;
+  sdo:target [ a sdo:EntryPoint; sdo:httpMethod "GET"; sdo:urlTemplate "{pod}rolopod/data/{book}.ttl.acl" ];
+  dcterms:conformsTo <#AuthorizationShape>;
+  dcterms:source <https://github.com/gjwgit/rolopod/blob/75e3ebc2a5c2a0defb3a484f45f274917d10d81b/lib/services/pod_service.dart#L158>.
+
+<urn:ujg:rolopod:share-t12> sdo:potentialAction <#share-t12-1>, <#share-t12-2>, <#share-t12-3>, <#share-t12-4>, <#share-t12-5>.
+<#share-t12-1> a sdo:ReadAction; sdo:position 1; sdo:description "May it be written?"@en;
+  sdo:target [ a sdo:EntryPoint; sdo:httpMethod "HEAD"; sdo:urlTemplate "{pod}rolopod/data/{book}.ttl" ];
+  dcterms:source <https://github.com/anusii/solidpod/blob/7f5b70a2cec473f6ff28b096835bd6cd052b5764/lib/src/solid/write_pod.dart#L170>.
+<#share-t12-2> a sdo:UpdateAction; sdo:position 2; sdo:description "Encrypted again on the next save, although the access rules still let others read it."@en;
+  sdo:target [ a sdo:EntryPoint; sdo:httpMethod "PUT"; sdo:urlTemplate "{pod}rolopod/data/{book}.ttl" ];
+  dcterms:conformsTo <#EncryptedFileShape>;
+  dcterms:source <https://github.com/gjwgit/rolopod/blob/75e3ebc2a5c2a0defb3a484f45f274917d10d81b/lib/services/pod_service.dart#L91>.
+<#share-t12-3> a sdo:ReadAction; sdo:position 3; sdo:description "Has the file its own access rules?"@en;
+  sdo:target [ a sdo:EntryPoint; sdo:httpMethod "HEAD"; sdo:urlTemplate "{pod}rolopod/data/{book}.ttl.acl" ];
+  dcterms:source <https://github.com/anusii/solidpod/blob/7f5b70a2cec473f6ff28b096835bd6cd052b5764/lib/src/solid/write_pod.dart#L221>.
+<#share-t12-4> a sdo:ReadAction; sdo:position 4; sdo:description "Is it there, and may the app read it?"@en;
+  sdo:target [ a sdo:EntryPoint; sdo:httpMethod "HEAD"; sdo:urlTemplate "{pod}rolopod/data/index.ttl" ];
+  dcterms:source <https://github.com/gjwgit/rolopod/blob/75e3ebc2a5c2a0defb3a484f45f274917d10d81b/lib/services/pod_service.dart#L207>.
+<#share-t12-5> a sdo:ReadAction; sdo:position 5; sdo:description "The names of your books, as a JSON list in Turtle, encrypted. Is this book in it?"@en;
+  sdo:target [ a sdo:EntryPoint; sdo:httpMethod "GET"; sdo:urlTemplate "{pod}rolopod/data/index.ttl" ];
+  dcterms:conformsTo <#EncryptedFileShape>;
+  dcterms:source <https://github.com/gjwgit/rolopod/blob/75e3ebc2a5c2a0defb3a484f45f274917d10d81b/lib/services/pod_service.dart#L207>.
+
+<urn:ujg:rolopod:books-received> sdo:potentialAction <#books-received-1>.
+<#books-received-1> a sdo:ReadAction; sdo:position 1; sdo:description "Your own log. The apps of others write a line here when they share something with you."@en;
+  sdo:target [ a sdo:EntryPoint; sdo:httpMethod "GET"; sdo:urlTemplate "{pod}rolopod/logs/permissions-log.ttl" ];
+  dcterms:conformsTo <#LogEntryShape>;
+  dcterms:source <https://github.com/anusii/solidpod/blob/7f5b70a2cec473f6ff28b096835bd6cd052b5764/lib/src/solid/shared_resources.dart#L62>.
+
+<#AddressBookShape> a sh:NodeShape; sh:name "AddressBook";
+  sh:property [ sh:path rolopod:addressBook; sh:order 0; sh:datatype xsd:string; sh:minCount 1; sh:maxCount 1; sh:description "All contacts of the book in one text, as JSON: names, organisation, e-mails, phones, addresses, web, notes, tags, birthday, family. A single contact has no address of its own."@en ].
+
+<#KeyFileShape> a sh:NodeShape; sh:name "KeyFile";
+  sh:property [ sh:path dcterms:title; sh:order 0; sh:datatype xsd:string; sh:minCount 1; sh:maxCount 1 ];
+  sh:property [ sh:path anu:encKey; sh:order 1; sh:datatype xsd:string; sh:minCount 1; sh:maxCount 1; sh:description "Only for checking the security key you type. The key itself is not in the pod."@en ];
+  sh:property [ sh:path anu:iv; sh:order 2; sh:datatype xsd:string; sh:minCount 1; sh:maxCount 1 ];
+  sh:property [ sh:path anu:prvKey; sh:order 3; sh:datatype xsd:string; sh:minCount 1; sh:maxCount 1; sh:description "Your private key, encrypted with the security key."@en ];
+  sh:property [ sh:path anu:salt; sh:order 4; sh:datatype xsd:string; sh:maxCount 1 ];
+  sh:property [ sh:path anu:keyVersion; sh:order 5; sh:datatype xsd:string; sh:maxCount 1 ].
+
+<#FileKeyShape> a sh:NodeShape; sh:name "FileKey";
+  sh:property [ sh:path anu:path; sh:order 0; sh:datatype xsd:string; sh:minCount 1; sh:maxCount 1 ];
+  sh:property [ sh:path anu:iv; sh:order 1; sh:datatype xsd:string; sh:minCount 1; sh:maxCount 1 ];
+  sh:property [ sh:path anu:sessionKey; sh:order 2; sh:datatype xsd:string; sh:minCount 1; sh:maxCount 1; sh:description "The key of this one file, encrypted with the security key."@en ].
+
+<#PublicKeyShape> a sh:NodeShape; sh:name "PublicKey";
+  sh:property [ sh:path dcterms:title; sh:order 0; sh:datatype xsd:string; sh:minCount 1; sh:maxCount 1 ];
+  sh:property [ sh:path anu:pubKey; sh:order 1; sh:datatype xsd:string; sh:minCount 1; sh:maxCount 1 ].
+
+<#LogEntryShape> a sh:NodeShape; sh:name "LogEntry";
+  sh:property [ sh:path anudata:log; sh:order 0; sh:datatype xsd:string; sh:minCount 1; sh:maxCount 1; sh:description "One line of text: time, file, owner, grant or revoke, who did it, for whom, which rights."@en ].
+
+<#AuthorizationShape> a sh:NodeShape; sh:name "Authorization";
+  sh:targetClass acl:Authorization;
+  sh:property [ sh:path acl:accessTo; sh:order 0; sh:nodeKind sh:IRI; sh:minCount 1; sh:maxCount 1 ];
+  sh:property [ sh:path acl:default; sh:order 1; sh:nodeKind sh:IRI; sh:maxCount 1; sh:description "Only for a folder: also for everything in it."@en ];
+  sh:property [ sh:path acl:agent; sh:order 2; sh:nodeKind sh:IRI ];
+  sh:property [ sh:path acl:agentGroup; sh:order 3; sh:nodeKind sh:IRI ];
+  sh:property [ sh:path acl:agentClass; sh:order 4; sh:nodeKind sh:IRI ];
+  sh:property [ sh:path acl:mode; sh:order 5; sh:nodeKind sh:IRI; sh:minCount 1; sh:maxCount 1 ].
+
+<#PermissionLogShape> a sh:NodeShape; sh:name "PermissionLog";
+  sh:targetClass foaf:PersonalProfileDocument;
+  sh:property [ sh:path dcterms:title; sh:order 0; sh:datatype xsd:string; sh:minCount 1; sh:maxCount 1 ].
+
+<#GroupShape> a sh:NodeShape; sh:name "Group";
+  sh:targetClass vcard:Group;
+  sh:property [ sh:path vcard:hasMember; sh:order 0; sh:nodeKind sh:IRI; sh:minCount 1 ].
+
+<#SharedKeyShape> a sh:NodeShape; sh:name "SharedKey";
+  sh:property [ sh:path anudata:path; sh:order 0; sh:datatype xsd:string; sh:minCount 1; sh:maxCount 1; sh:description "Encrypted for the person it is meant for."@en ];
+  sh:property [ sh:path anudata:accessList; sh:order 1; sh:datatype xsd:string; sh:minCount 1; sh:maxCount 1; sh:description "Encrypted for the person it is meant for."@en ];
+  sh:property [ sh:path anudata:sharedKey; sh:order 2; sh:datatype xsd:string; sh:minCount 1; sh:maxCount 1; sh:description "Encrypted for the person it is meant for."@en ].
+
+<#EncryptedFileShape> a sh:NodeShape; sh:name "EncryptedFile";
+  sh:property [ sh:path anu:path; sh:order 0; sh:datatype xsd:string; sh:minCount 1; sh:maxCount 1; sh:description "Where the file is in the pod."@en ];
+  sh:property [ sh:path anu:iv; sh:order 1; sh:datatype xsd:string; sh:minCount 1; sh:maxCount 1 ];
+  sh:property [ sh:path anu:encData; sh:order 2; sh:datatype xsd:string; sh:minCount 1; sh:maxCount 1; sh:description "The whole content, encrypted."@en ];
+  sh:property [ sh:path anu:encVersion; sh:order 3; sh:datatype xsd:string; sh:maxCount 1; sh:description "Missing in files from older versions."@en ];
+  sh:property [ sh:path anu:inheritKeyFrom; sh:order 4; sh:datatype xsd:string; sh:maxCount 1; sh:description "Only if the key belongs to the folder."@en ].
+
+<#ProfileNameShape> a sh:NodeShape; sh:name "ProfileName";
+  sh:property [ sh:path foaf:name; sh:order 0; sh:datatype xsd:string; sh:minCount 1; sh:maxCount 1 ];
+  sh:property [ sh:path vcard:fn; sh:order 1; sh:datatype xsd:string; sh:minCount 1; sh:maxCount 1 ].
+
+<#ProfilePhotoShape> a sh:NodeShape; sh:name "ProfilePhoto";
+  sh:property [ sh:path vcard:hasPhoto; sh:order 0; sh:nodeKind sh:IRI; sh:minCount 1; sh:maxCount 1; sh:description "The picture itself, as a data: address."@en ].

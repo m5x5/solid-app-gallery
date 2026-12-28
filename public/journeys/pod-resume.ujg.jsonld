@@ -1,0 +1,1777 @@
+{
+ "@context": [
+  "https://ujg.specs.openuji.org/ed/ns/core.context.jsonld",
+  "https://ujg.specs.openuji.org/ed/ns/graph.context.jsonld",
+  "https://ujg.specs.openuji.org/ed/ns/surface.context.jsonld",
+  "https://solid-app-gallery.mpeters.dev/journeys/ujg-ref-keys.context.jsonld"
+ ],
+ "@id": "urn:ujg:pod-resume",
+ "@type": "UJGDocument",
+ "nodes": [
+  {
+   "@id": "urn:ujg:pod-resume:web",
+   "@type": "Touchpoint",
+   "label": "Pod Resume (web app)",
+   "journeyRefs": [
+    "urn:ujg:pod-resume:app-journey",
+    "urn:ujg:pod-resume:signin-journey",
+    "urn:ujg:pod-resume:profile-journey",
+    "urn:ujg:pod-resume:build-journey",
+    "urn:ujg:pod-resume:preview-journey",
+    "urn:ujg:pod-resume:resumes-journey",
+    "urn:ujg:pod-resume:applications-journey",
+    "urn:ujg:pod-resume:support-journey"
+   ]
+  },
+  {
+   "@id": "urn:ujg:pod-resume:app-open-entry",
+   "@type": "JourneyEntry",
+   "label": "Open Pod Resume",
+   "stateRef": "urn:ujg:pod-resume:app-restoring"
+  },
+  {
+   "@id": "urn:ujg:pod-resume:app-restoring",
+   "@type": "State",
+   "label": "“Connecting to your Solid pod…” while an earlier session is restored or the return from the provider is handled"
+  },
+  {
+   "@id": "urn:ujg:pod-resume:app-signin-flow",
+   "@type": "CompositeState",
+   "label": "Sign in",
+   "subjourneyRefs": [
+    "urn:ujg:pod-resume:signin-journey"
+   ]
+  },
+  {
+   "@id": "urn:ujg:pod-resume:app-storage-error",
+   "@type": "State",
+   "label": "Toast “Could not find your pod storage: …”; nothing can be loaded or saved",
+   "tags": [
+    "error"
+   ]
+  },
+  {
+   "@id": "urn:ujg:pod-resume:app-dashboard",
+   "@type": "State",
+   "label": "“Good to see you, …”: number of resumes, profile completion, recent resumes, quick actions"
+  },
+  {
+   "@id": "urn:ujg:pod-resume:app-profile-flow",
+   "@type": "CompositeState",
+   "label": "Fill in the profile",
+   "subjourneyRefs": [
+    "urn:ujg:pod-resume:profile-journey"
+   ]
+  },
+  {
+   "@id": "urn:ujg:pod-resume:app-build-flow",
+   "@type": "CompositeState",
+   "label": "Build a resume",
+   "subjourneyRefs": [
+    "urn:ujg:pod-resume:build-journey"
+   ]
+  },
+  {
+   "@id": "urn:ujg:pod-resume:app-resumes-flow",
+   "@type": "CompositeState",
+   "label": "Look through the resumes",
+   "subjourneyRefs": [
+    "urn:ujg:pod-resume:resumes-journey"
+   ]
+  },
+  {
+   "@id": "urn:ujg:pod-resume:app-applications-flow",
+   "@type": "CompositeState",
+   "label": "Keep track of job applications",
+   "subjourneyRefs": [
+    "urn:ujg:pod-resume:applications-journey"
+   ]
+  },
+  {
+   "@id": "urn:ujg:pod-resume:app-support-flow",
+   "@type": "CompositeState",
+   "label": "Get support",
+   "subjourneyRefs": [
+    "urn:ujg:pod-resume:support-journey"
+   ]
+  },
+  {
+   "@id": "urn:ujg:pod-resume:app-closed-exit",
+   "@type": "JourneyExit",
+   "label": "Pod Resume closed"
+  },
+  {
+   "@id": "urn:ujg:pod-resume:app-t1",
+   "@type": "Transition",
+   "label": "No session",
+   "from": "urn:ujg:pod-resume:app-restoring",
+   "to": "urn:ujg:pod-resume:app-signin-flow"
+  },
+  {
+   "@id": "urn:ujg:pod-resume:app-t2",
+   "@type": "Transition",
+   "label": "Session restored; profile, resumes and applications are read from <storage>/resume-builder/",
+   "from": "urn:ujg:pod-resume:app-restoring",
+   "to": "urn:ujg:pod-resume:app-dashboard",
+   "tags": [
+    "primary"
+   ]
+  },
+  {
+   "@id": "urn:ujg:pod-resume:app-t3",
+   "@type": "Transition",
+   "label": "The WebID profile names no storage and the address can’t be guessed from the WebID either",
+   "from": "urn:ujg:pod-resume:app-restoring",
+   "to": "urn:ujg:pod-resume:app-storage-error",
+   "tags": [
+    "error"
+   ]
+  },
+  {
+   "@id": "urn:ujg:pod-resume:app-t4",
+   "@type": "Transition",
+   "label": "“Sign out”",
+   "from": "urn:ujg:pod-resume:app-storage-error",
+   "to": "urn:ujg:pod-resume:app-signin-flow"
+  },
+  {
+   "@id": "urn:ujg:pod-resume:app-t5",
+   "@type": "Transition",
+   "label": "Back from the provider, signed in",
+   "from": "urn:ujg:pod-resume:app-signin-flow",
+   "to": "urn:ujg:pod-resume:app-dashboard",
+   "tags": [
+    "primary"
+   ]
+  },
+  {
+   "@id": "urn:ujg:pod-resume:app-t6",
+   "@type": "Transition",
+   "label": "Leave without signing in",
+   "from": "urn:ujg:pod-resume:app-signin-flow",
+   "to": "urn:ujg:pod-resume:app-closed-exit",
+   "tags": [
+    "cancel"
+   ]
+  },
+  {
+   "@id": "urn:ujg:pod-resume:app-t7",
+   "@type": "Transition",
+   "label": "“My Profile”, “Complete your profile” or “Add →”",
+   "from": "urn:ujg:pod-resume:app-dashboard",
+   "to": "urn:ujg:pod-resume:app-profile-flow",
+   "tags": [
+    "primary"
+   ]
+  },
+  {
+   "@id": "urn:ujg:pod-resume:app-t8",
+   "@type": "Transition",
+   "label": "“Dashboard”; changes not saved stay in the open page only",
+   "from": "urn:ujg:pod-resume:app-profile-flow",
+   "to": "urn:ujg:pod-resume:app-dashboard",
+   "tags": [
+    "back"
+   ]
+  },
+  {
+   "@id": "urn:ujg:pod-resume:app-t9",
+   "@type": "Transition",
+   "label": "“Build Resume”, “New Resume” or “Generate a resume”",
+   "from": "urn:ujg:pod-resume:app-dashboard",
+   "to": "urn:ujg:pod-resume:app-build-flow",
+   "tags": [
+    "primary"
+   ]
+  },
+  {
+   "@id": "urn:ujg:pod-resume:app-t10",
+   "@type": "Transition",
+   "label": "“Back” from the finished resume",
+   "from": "urn:ujg:pod-resume:app-build-flow",
+   "to": "urn:ujg:pod-resume:app-resumes-flow"
+  },
+  {
+   "@id": "urn:ujg:pod-resume:app-t11",
+   "@type": "Transition",
+   "label": "“Dashboard”",
+   "from": "urn:ujg:pod-resume:app-build-flow",
+   "to": "urn:ujg:pod-resume:app-dashboard",
+   "tags": [
+    "back"
+   ]
+  },
+  {
+   "@id": "urn:ujg:pod-resume:app-t12",
+   "@type": "Transition",
+   "label": "“My Resumes”, “See all” or “View” on a recent resume",
+   "from": "urn:ujg:pod-resume:app-dashboard",
+   "to": "urn:ujg:pod-resume:app-resumes-flow"
+  },
+  {
+   "@id": "urn:ujg:pod-resume:app-t13",
+   "@type": "Transition",
+   "label": "“New Resume”",
+   "from": "urn:ujg:pod-resume:app-resumes-flow",
+   "to": "urn:ujg:pod-resume:app-build-flow"
+  },
+  {
+   "@id": "urn:ujg:pod-resume:app-t14",
+   "@type": "Transition",
+   "label": "“Dashboard”",
+   "from": "urn:ujg:pod-resume:app-resumes-flow",
+   "to": "urn:ujg:pod-resume:app-dashboard",
+   "tags": [
+    "back"
+   ]
+  },
+  {
+   "@id": "urn:ujg:pod-resume:app-t15",
+   "@type": "Transition",
+   "label": "“Applications”",
+   "from": "urn:ujg:pod-resume:app-dashboard",
+   "to": "urn:ujg:pod-resume:app-applications-flow"
+  },
+  {
+   "@id": "urn:ujg:pod-resume:app-t16",
+   "@type": "Transition",
+   "label": "“Dashboard”",
+   "from": "urn:ujg:pod-resume:app-applications-flow",
+   "to": "urn:ujg:pod-resume:app-dashboard",
+   "tags": [
+    "back"
+   ]
+  },
+  {
+   "@id": "urn:ujg:pod-resume:app-t17",
+   "@type": "Transition",
+   "label": "“Get Support”",
+   "from": "urn:ujg:pod-resume:app-dashboard",
+   "to": "urn:ujg:pod-resume:app-support-flow"
+  },
+  {
+   "@id": "urn:ujg:pod-resume:app-t18",
+   "@type": "Transition",
+   "label": "Dialog closed",
+   "from": "urn:ujg:pod-resume:app-support-flow",
+   "to": "urn:ujg:pod-resume:app-dashboard"
+  },
+  {
+   "@id": "urn:ujg:pod-resume:app-t19",
+   "@type": "Transition",
+   "label": "“Sign out” (of Pod Resume, not of the provider); a stored OpenAI key stays in this browser",
+   "from": "urn:ujg:pod-resume:app-dashboard",
+   "to": "urn:ujg:pod-resume:app-signin-flow"
+  },
+  {
+   "@id": "urn:ujg:pod-resume:app-t20",
+   "@type": "Transition",
+   "label": "Close the tab; changes to the profile that weren’t saved are lost without a question",
+   "from": "urn:ujg:pod-resume:app-dashboard",
+   "to": "urn:ujg:pod-resume:app-closed-exit"
+  },
+  {
+   "@id": "urn:ujg:pod-resume:app-journey",
+   "@type": "Journey",
+   "label": "Pod Resume (start and dashboard)",
+   "defaultEntryRef": "urn:ujg:pod-resume:app-open-entry",
+   "entryRefs": [
+    "urn:ujg:pod-resume:app-open-entry"
+   ],
+   "stateRefs": [
+    "urn:ujg:pod-resume:app-restoring",
+    "urn:ujg:pod-resume:app-signin-flow",
+    "urn:ujg:pod-resume:app-storage-error",
+    "urn:ujg:pod-resume:app-dashboard",
+    "urn:ujg:pod-resume:app-profile-flow",
+    "urn:ujg:pod-resume:app-build-flow",
+    "urn:ujg:pod-resume:app-resumes-flow",
+    "urn:ujg:pod-resume:app-applications-flow",
+    "urn:ujg:pod-resume:app-support-flow"
+   ],
+   "transitionRefs": [
+    "urn:ujg:pod-resume:app-t1",
+    "urn:ujg:pod-resume:app-t2",
+    "urn:ujg:pod-resume:app-t3",
+    "urn:ujg:pod-resume:app-t4",
+    "urn:ujg:pod-resume:app-t5",
+    "urn:ujg:pod-resume:app-t6",
+    "urn:ujg:pod-resume:app-t7",
+    "urn:ujg:pod-resume:app-t8",
+    "urn:ujg:pod-resume:app-t9",
+    "urn:ujg:pod-resume:app-t10",
+    "urn:ujg:pod-resume:app-t11",
+    "urn:ujg:pod-resume:app-t12",
+    "urn:ujg:pod-resume:app-t13",
+    "urn:ujg:pod-resume:app-t14",
+    "urn:ujg:pod-resume:app-t15",
+    "urn:ujg:pod-resume:app-t16",
+    "urn:ujg:pod-resume:app-t17",
+    "urn:ujg:pod-resume:app-t18",
+    "urn:ujg:pod-resume:app-t19",
+    "urn:ujg:pod-resume:app-t20"
+   ],
+   "exitRefs": [
+    "urn:ujg:pod-resume:app-closed-exit"
+   ]
+  },
+  {
+   "@id": "urn:ujg:pod-resume:signin-start-entry",
+   "@type": "JourneyEntry",
+   "label": "Not signed in",
+   "stateRef": "urn:ujg:pod-resume:signin-form"
+  },
+  {
+   "@id": "urn:ujg:pod-resume:signin-form",
+   "@type": "State",
+   "label": "“Sign in to Resume Builder”: “Continue with PrivateDataPod” (“Recommended”), or Inrupt PodSpaces, solidcommunity.net, solidweb.org, trinpod.us"
+  },
+  {
+   "@id": "urn:ujg:pod-resume:signin-custom",
+   "@type": "State",
+   "label": "“Use a custom provider URL”: field for any provider; a WebID isn’t looked up"
+  },
+  {
+   "@id": "urn:ujg:pod-resume:signin-redirecting",
+   "@type": "State",
+   "label": "Button with spinner while the provider’s configuration is read"
+  },
+  {
+   "@id": "urn:ujg:pod-resume:signin-error",
+   "@type": "State",
+   "label": "Toast “Login failed: …” and the error’s own text above the providers",
+   "tags": [
+    "error"
+   ]
+  },
+  {
+   "@id": "urn:ujg:pod-resume:signin-provider",
+   "@type": "State",
+   "label": "The provider’s own sign-in and consent pages"
+  },
+  {
+   "@id": "urn:ujg:pod-resume:signin-support-flow",
+   "@type": "CompositeState",
+   "label": "Get support",
+   "subjourneyRefs": [
+    "urn:ujg:pod-resume:support-journey"
+   ]
+  },
+  {
+   "@id": "urn:ujg:pod-resume:signin-success-exit",
+   "@type": "JourneyExit",
+   "label": "Signed in"
+  },
+  {
+   "@id": "urn:ujg:pod-resume:signin-cancel-exit",
+   "@type": "JourneyExit",
+   "label": "Not signed in"
+  },
+  {
+   "@id": "urn:ujg:pod-resume:signin-t1",
+   "@type": "Transition",
+   "label": "“Continue with PrivateDataPod”, or pick another and “Continue”",
+   "from": "urn:ujg:pod-resume:signin-form",
+   "to": "urn:ujg:pod-resume:signin-redirecting",
+   "tags": [
+    "primary"
+   ]
+  },
+  {
+   "@id": "urn:ujg:pod-resume:signin-t2",
+   "@type": "Transition",
+   "label": "“Use a custom provider URL”",
+   "from": "urn:ujg:pod-resume:signin-form",
+   "to": "urn:ujg:pod-resume:signin-custom"
+  },
+  {
+   "@id": "urn:ujg:pod-resume:signin-t3",
+   "@type": "Transition",
+   "label": "“← Choose from list”",
+   "from": "urn:ujg:pod-resume:signin-custom",
+   "to": "urn:ujg:pod-resume:signin-form",
+   "tags": [
+    "back"
+   ]
+  },
+  {
+   "@id": "urn:ujg:pod-resume:signin-t4",
+   "@type": "Transition",
+   "label": "Type the address, “Continue”",
+   "from": "urn:ujg:pod-resume:signin-custom",
+   "to": "urn:ujg:pod-resume:signin-redirecting"
+  },
+  {
+   "@id": "urn:ujg:pod-resume:signin-t5",
+   "@type": "Transition",
+   "label": "Provider found: the browser goes there",
+   "from": "urn:ujg:pod-resume:signin-redirecting",
+   "to": "urn:ujg:pod-resume:signin-provider",
+   "tags": [
+    "primary"
+   ]
+  },
+  {
+   "@id": "urn:ujg:pod-resume:signin-t6",
+   "@type": "Transition",
+   "label": "Provider can’t be reached",
+   "from": "urn:ujg:pod-resume:signin-redirecting",
+   "to": "urn:ujg:pod-resume:signin-error",
+   "tags": [
+    "error"
+   ]
+  },
+  {
+   "@id": "urn:ujg:pod-resume:signin-t7",
+   "@type": "Transition",
+   "label": "Try again or take another provider",
+   "from": "urn:ujg:pod-resume:signin-error",
+   "to": "urn:ujg:pod-resume:signin-redirecting"
+  },
+  {
+   "@id": "urn:ujg:pod-resume:signin-t8",
+   "@type": "Transition",
+   "label": "Signed in and access allowed",
+   "from": "urn:ujg:pod-resume:signin-provider",
+   "to": "urn:ujg:pod-resume:signin-success-exit",
+   "tags": [
+    "primary",
+    "outcome"
+   ]
+  },
+  {
+   "@id": "urn:ujg:pod-resume:signin-t9",
+   "@type": "Transition",
+   "label": "Refused, or the return fails",
+   "from": "urn:ujg:pod-resume:signin-provider",
+   "to": "urn:ujg:pod-resume:signin-form",
+   "tags": [
+    "error"
+   ]
+  },
+  {
+   "@id": "urn:ujg:pod-resume:signin-t10",
+   "@type": "Transition",
+   "label": "“Having trouble? Get support”",
+   "from": "urn:ujg:pod-resume:signin-form",
+   "to": "urn:ujg:pod-resume:signin-support-flow"
+  },
+  {
+   "@id": "urn:ujg:pod-resume:signin-t11",
+   "@type": "Transition",
+   "label": "Dialog closed",
+   "from": "urn:ujg:pod-resume:signin-support-flow",
+   "to": "urn:ujg:pod-resume:signin-form"
+  },
+  {
+   "@id": "urn:ujg:pod-resume:signin-t12",
+   "@type": "Transition",
+   "label": "“Create a free account →” (opens privatedatapod.com) or leave",
+   "from": "urn:ujg:pod-resume:signin-form",
+   "to": "urn:ujg:pod-resume:signin-cancel-exit",
+   "tags": [
+    "cancel"
+   ]
+  },
+  {
+   "@id": "urn:ujg:pod-resume:signin-journey",
+   "@type": "Journey",
+   "label": "Sign in with a Solid provider",
+   "defaultEntryRef": "urn:ujg:pod-resume:signin-start-entry",
+   "entryRefs": [
+    "urn:ujg:pod-resume:signin-start-entry"
+   ],
+   "stateRefs": [
+    "urn:ujg:pod-resume:signin-form",
+    "urn:ujg:pod-resume:signin-custom",
+    "urn:ujg:pod-resume:signin-redirecting",
+    "urn:ujg:pod-resume:signin-error",
+    "urn:ujg:pod-resume:signin-provider",
+    "urn:ujg:pod-resume:signin-support-flow"
+   ],
+   "transitionRefs": [
+    "urn:ujg:pod-resume:signin-t1",
+    "urn:ujg:pod-resume:signin-t2",
+    "urn:ujg:pod-resume:signin-t3",
+    "urn:ujg:pod-resume:signin-t4",
+    "urn:ujg:pod-resume:signin-t5",
+    "urn:ujg:pod-resume:signin-t6",
+    "urn:ujg:pod-resume:signin-t7",
+    "urn:ujg:pod-resume:signin-t8",
+    "urn:ujg:pod-resume:signin-t9",
+    "urn:ujg:pod-resume:signin-t10",
+    "urn:ujg:pod-resume:signin-t11",
+    "urn:ujg:pod-resume:signin-t12"
+   ],
+   "exitRefs": [
+    "urn:ujg:pod-resume:signin-success-exit",
+    "urn:ujg:pod-resume:signin-cancel-exit"
+   ]
+  },
+  {
+   "@id": "urn:ujg:pod-resume:profile-open-entry",
+   "@type": "JourneyEntry",
+   "label": "“My Profile”",
+   "stateRef": "urn:ujg:pod-resume:profile-personal"
+  },
+  {
+   "@id": "urn:ujg:pod-resume:profile-personal",
+   "@type": "State",
+   "label": "“Personal Info”: name, headline, email, phone, location, links, professional summary"
+  },
+  {
+   "@id": "urn:ujg:pod-resume:profile-unread",
+   "@type": "State",
+   "label": "The stored profile couldn’t be read: the dashboard says 0 % and the form is empty, without a message",
+   "tags": [
+    "error"
+   ]
+  },
+  {
+   "@id": "urn:ujg:pod-resume:profile-experience",
+   "@type": "State",
+   "label": "“Experience”: positions with company, dates, description and bullet points"
+  },
+  {
+   "@id": "urn:ujg:pod-resume:profile-education",
+   "@type": "State",
+   "label": "“Education”"
+  },
+  {
+   "@id": "urn:ujg:pod-resume:profile-skills",
+   "@type": "State",
+   "label": "“Skills”: typed or picked from suggestions, each with a level"
+  },
+  {
+   "@id": "urn:ujg:pod-resume:profile-projects",
+   "@type": "State",
+   "label": "“Projects” with technologies"
+  },
+  {
+   "@id": "urn:ujg:pod-resume:profile-certifications",
+   "@type": "State",
+   "label": "“Certifications”"
+  },
+  {
+   "@id": "urn:ujg:pod-resume:profile-saving",
+   "@type": "State",
+   "label": "The whole profile is written to resume-builder/profile.ttl, over whatever is there"
+  },
+  {
+   "@id": "urn:ujg:pod-resume:profile-error",
+   "@type": "State",
+   "label": "Toast “Save failed: …” with the whole record as a technical list; the entries stay in the form",
+   "tags": [
+    "error"
+   ]
+  },
+  {
+   "@id": "urn:ujg:pod-resume:profile-saved-exit",
+   "@type": "JourneyExit",
+   "label": "Profile in the pod"
+  },
+  {
+   "@id": "urn:ujg:pod-resume:profile-left-exit",
+   "@type": "JourneyExit",
+   "label": "Not saved"
+  },
+  {
+   "@id": "urn:ujg:pod-resume:profile-t1",
+   "@type": "Transition",
+   "label": "“Experience”",
+   "from": "urn:ujg:pod-resume:profile-personal",
+   "to": "urn:ujg:pod-resume:profile-experience",
+   "tags": [
+    "primary"
+   ]
+  },
+  {
+   "@id": "urn:ujg:pod-resume:profile-t2",
+   "@type": "Transition",
+   "label": "“Add Position”, open one, “Currently working here”, add bullet points, or remove it (no question)",
+   "from": "urn:ujg:pod-resume:profile-experience",
+   "to": "urn:ujg:pod-resume:profile-experience"
+  },
+  {
+   "@id": "urn:ujg:pod-resume:profile-t3",
+   "@type": "Transition",
+   "label": "“Education”",
+   "from": "urn:ujg:pod-resume:profile-experience",
+   "to": "urn:ujg:pod-resume:profile-education",
+   "tags": [
+    "primary"
+   ]
+  },
+  {
+   "@id": "urn:ujg:pod-resume:profile-t4",
+   "@type": "Transition",
+   "label": "“Add Education”, or remove an entry",
+   "from": "urn:ujg:pod-resume:profile-education",
+   "to": "urn:ujg:pod-resume:profile-education"
+  },
+  {
+   "@id": "urn:ujg:pod-resume:profile-t5",
+   "@type": "Transition",
+   "label": "“Skills”",
+   "from": "urn:ujg:pod-resume:profile-education",
+   "to": "urn:ujg:pod-resume:profile-skills",
+   "tags": [
+    "primary"
+   ]
+  },
+  {
+   "@id": "urn:ujg:pod-resume:profile-t6",
+   "@type": "Transition",
+   "label": "Type a skill and press Enter, pick a suggestion, set the level, double-click to rename",
+   "from": "urn:ujg:pod-resume:profile-skills",
+   "to": "urn:ujg:pod-resume:profile-skills"
+  },
+  {
+   "@id": "urn:ujg:pod-resume:profile-t7",
+   "@type": "Transition",
+   "label": "“Projects”",
+   "from": "urn:ujg:pod-resume:profile-skills",
+   "to": "urn:ujg:pod-resume:profile-projects"
+  },
+  {
+   "@id": "urn:ujg:pod-resume:profile-t8",
+   "@type": "Transition",
+   "label": "“Add Project”, or remove one",
+   "from": "urn:ujg:pod-resume:profile-projects",
+   "to": "urn:ujg:pod-resume:profile-projects"
+  },
+  {
+   "@id": "urn:ujg:pod-resume:profile-t9",
+   "@type": "Transition",
+   "label": "“Certifications”",
+   "from": "urn:ujg:pod-resume:profile-projects",
+   "to": "urn:ujg:pod-resume:profile-certifications"
+  },
+  {
+   "@id": "urn:ujg:pod-resume:profile-t10",
+   "@type": "Transition",
+   "label": "“Add Certification”, or remove one",
+   "from": "urn:ujg:pod-resume:profile-certifications",
+   "to": "urn:ujg:pod-resume:profile-certifications"
+  },
+  {
+   "@id": "urn:ujg:pod-resume:profile-t11",
+   "@type": "Transition",
+   "label": "“Personal Info”",
+   "from": "urn:ujg:pod-resume:profile-certifications",
+   "to": "urn:ujg:pod-resume:profile-personal"
+  },
+  {
+   "@id": "urn:ujg:pod-resume:profile-t12",
+   "@type": "Transition",
+   "label": "Reading the stored profile failed",
+   "from": "urn:ujg:pod-resume:profile-personal",
+   "to": "urn:ujg:pod-resume:profile-unread",
+   "tags": [
+    "error"
+   ]
+  },
+  {
+   "@id": "urn:ujg:pod-resume:profile-t13",
+   "@type": "Transition",
+   "label": "“Save to Pod”: the almost empty form replaces the stored profile, experience and skills included",
+   "from": "urn:ujg:pod-resume:profile-unread",
+   "to": "urn:ujg:pod-resume:profile-saving",
+   "tags": [
+    "error",
+    "pod-write"
+   ]
+  },
+  {
+   "@id": "urn:ujg:pod-resume:profile-t14",
+   "@type": "Transition",
+   "label": "Reload the page",
+   "from": "urn:ujg:pod-resume:profile-unread",
+   "to": "urn:ujg:pod-resume:profile-left-exit"
+  },
+  {
+   "@id": "urn:ujg:pod-resume:profile-t15",
+   "@type": "Transition",
+   "label": "“Save to Pod”",
+   "from": "urn:ujg:pod-resume:profile-personal",
+   "to": "urn:ujg:pod-resume:profile-saving",
+   "tags": [
+    "pod-write"
+   ]
+  },
+  {
+   "@id": "urn:ujg:pod-resume:profile-t16",
+   "@type": "Transition",
+   "label": "“Save to Pod” (the button is on every tab)",
+   "from": "urn:ujg:pod-resume:profile-skills",
+   "to": "urn:ujg:pod-resume:profile-saving",
+   "tags": [
+    "primary",
+    "pod-write"
+   ]
+  },
+  {
+   "@id": "urn:ujg:pod-resume:profile-t17",
+   "@type": "Transition",
+   "label": "Toast “Profile saved to your pod”, “Last saved …”",
+   "from": "urn:ujg:pod-resume:profile-saving",
+   "to": "urn:ujg:pod-resume:profile-saved-exit",
+   "tags": [
+    "primary",
+    "outcome"
+   ]
+  },
+  {
+   "@id": "urn:ujg:pod-resume:profile-t18",
+   "@type": "Transition",
+   "label": "Server refuses",
+   "from": "urn:ujg:pod-resume:profile-saving",
+   "to": "urn:ujg:pod-resume:profile-error",
+   "tags": [
+    "error"
+   ]
+  },
+  {
+   "@id": "urn:ujg:pod-resume:profile-t19",
+   "@type": "Transition",
+   "label": "“Save to Pod” again",
+   "from": "urn:ujg:pod-resume:profile-error",
+   "to": "urn:ujg:pod-resume:profile-saving"
+  },
+  {
+   "@id": "urn:ujg:pod-resume:profile-t20",
+   "@type": "Transition",
+   "label": "Go elsewhere; the entries stay until the page is closed",
+   "from": "urn:ujg:pod-resume:profile-error",
+   "to": "urn:ujg:pod-resume:profile-left-exit"
+  },
+  {
+   "@id": "urn:ujg:pod-resume:profile-t21",
+   "@type": "Transition",
+   "label": "Go elsewhere without saving",
+   "from": "urn:ujg:pod-resume:profile-personal",
+   "to": "urn:ujg:pod-resume:profile-left-exit",
+   "tags": [
+    "cancel"
+   ]
+  },
+  {
+   "@id": "urn:ujg:pod-resume:profile-journey",
+   "@type": "Journey",
+   "label": "Fill in the profile",
+   "defaultEntryRef": "urn:ujg:pod-resume:profile-open-entry",
+   "entryRefs": [
+    "urn:ujg:pod-resume:profile-open-entry"
+   ],
+   "stateRefs": [
+    "urn:ujg:pod-resume:profile-personal",
+    "urn:ujg:pod-resume:profile-unread",
+    "urn:ujg:pod-resume:profile-experience",
+    "urn:ujg:pod-resume:profile-education",
+    "urn:ujg:pod-resume:profile-skills",
+    "urn:ujg:pod-resume:profile-projects",
+    "urn:ujg:pod-resume:profile-certifications",
+    "urn:ujg:pod-resume:profile-saving",
+    "urn:ujg:pod-resume:profile-error"
+   ],
+   "transitionRefs": [
+    "urn:ujg:pod-resume:profile-t1",
+    "urn:ujg:pod-resume:profile-t2",
+    "urn:ujg:pod-resume:profile-t3",
+    "urn:ujg:pod-resume:profile-t4",
+    "urn:ujg:pod-resume:profile-t5",
+    "urn:ujg:pod-resume:profile-t6",
+    "urn:ujg:pod-resume:profile-t7",
+    "urn:ujg:pod-resume:profile-t8",
+    "urn:ujg:pod-resume:profile-t9",
+    "urn:ujg:pod-resume:profile-t10",
+    "urn:ujg:pod-resume:profile-t11",
+    "urn:ujg:pod-resume:profile-t12",
+    "urn:ujg:pod-resume:profile-t13",
+    "urn:ujg:pod-resume:profile-t14",
+    "urn:ujg:pod-resume:profile-t15",
+    "urn:ujg:pod-resume:profile-t16",
+    "urn:ujg:pod-resume:profile-t17",
+    "urn:ujg:pod-resume:profile-t18",
+    "urn:ujg:pod-resume:profile-t19",
+    "urn:ujg:pod-resume:profile-t20",
+    "urn:ujg:pod-resume:profile-t21"
+   ],
+   "exitRefs": [
+    "urn:ujg:pod-resume:profile-saved-exit",
+    "urn:ujg:pod-resume:profile-left-exit"
+   ]
+  },
+  {
+   "@id": "urn:ujg:pod-resume:build-open-entry",
+   "@type": "JourneyEntry",
+   "label": "“Build Resume”",
+   "stateRef": "urn:ujg:pod-resume:build-form"
+  },
+  {
+   "@id": "urn:ujg:pod-resume:build-form",
+   "@type": "State",
+   "label": "“Build a Resume”: title and job description; “No API key set — using template generation.” or “Generate with AI”; a thin profile is pointed out"
+  },
+  {
+   "@id": "urn:ujg:pod-resume:build-ai-settings",
+   "@type": "State",
+   "label": "“AI Generation Settings”: your own OpenAI API key (“stored only in your browser's localStorage — never sent anywhere except OpenAI”) and the model"
+  },
+  {
+   "@id": "urn:ujg:pod-resume:build-template",
+   "@type": "State",
+   "label": "Without a key: the resume is put together in the browser. A position without bullet points gets ready-made claims such as “Delivered impactful solutions driving measurable improvements”"
+  },
+  {
+   "@id": "urn:ujg:pod-resume:build-ai",
+   "@type": "State",
+   "label": "With a key: “Generating…”. Name, headline, summary, experience, education, skills, projects, certifications and the job description go straight from the browser to api.openai.com; email, phone and address don’t. OpenAI is also told to “estimate plausibly” where figures are missing (from the code, not tested)"
+  },
+  {
+   "@id": "urn:ujg:pod-resume:build-error",
+   "@type": "State",
+   "label": "The error’s own text, for example OpenAI’s message about the key, or “AI returned invalid JSON. Please try again.”",
+   "tags": [
+    "error"
+   ]
+  },
+  {
+   "@id": "urn:ujg:pod-resume:build-preview-flow",
+   "@type": "CompositeState",
+   "label": "Look at the finished resume, export it",
+   "subjourneyRefs": [
+    "urn:ujg:pod-resume:preview-journey"
+   ]
+  },
+  {
+   "@id": "urn:ujg:pod-resume:build-done-exit",
+   "@type": "JourneyExit",
+   "label": "Resume made"
+  },
+  {
+   "@id": "urn:ujg:pod-resume:build-cancel-exit",
+   "@type": "JourneyExit",
+   "label": "Nothing made"
+  },
+  {
+   "@id": "urn:ujg:pod-resume:build-t1",
+   "@type": "Transition",
+   "label": "“AI Settings” or “Add OpenAI key for AI-powered generation →”",
+   "from": "urn:ujg:pod-resume:build-form",
+   "to": "urn:ujg:pod-resume:build-ai-settings"
+  },
+  {
+   "@id": "urn:ujg:pod-resume:build-t2",
+   "@type": "Transition",
+   "label": "“Save Settings”: the key is kept in this browser, unencrypted, until it is emptied here",
+   "from": "urn:ujg:pod-resume:build-ai-settings",
+   "to": "urn:ujg:pod-resume:build-form"
+  },
+  {
+   "@id": "urn:ujg:pod-resume:build-t3",
+   "@type": "Transition",
+   "label": "“Cancel”",
+   "from": "urn:ujg:pod-resume:build-ai-settings",
+   "to": "urn:ujg:pod-resume:build-form",
+   "tags": [
+    "cancel"
+   ]
+  },
+  {
+   "@id": "urn:ujg:pod-resume:build-t4",
+   "@type": "Transition",
+   "label": "“Generate Resume” (no key)",
+   "from": "urn:ujg:pod-resume:build-form",
+   "to": "urn:ujg:pod-resume:build-template",
+   "tags": [
+    "primary"
+   ]
+  },
+  {
+   "@id": "urn:ujg:pod-resume:build-t5",
+   "@type": "Transition",
+   "label": "“Generate with AI” (key set); no further notice of what is sent",
+   "from": "urn:ujg:pod-resume:build-form",
+   "to": "urn:ujg:pod-resume:build-ai"
+  },
+  {
+   "@id": "urn:ujg:pod-resume:build-t6",
+   "@type": "Transition",
+   "label": "OpenAI refuses or the answer can’t be used",
+   "from": "urn:ujg:pod-resume:build-ai",
+   "to": "urn:ujg:pod-resume:build-error",
+   "tags": [
+    "error"
+   ]
+  },
+  {
+   "@id": "urn:ujg:pod-resume:build-t7",
+   "@type": "Transition",
+   "label": "Change something, try again",
+   "from": "urn:ujg:pod-resume:build-error",
+   "to": "urn:ujg:pod-resume:build-form"
+  },
+  {
+   "@id": "urn:ujg:pod-resume:build-t8",
+   "@type": "Transition",
+   "label": "Saved to the pod at once (toast “Resume saved to your pod”) and opened",
+   "from": "urn:ujg:pod-resume:build-template",
+   "to": "urn:ujg:pod-resume:build-preview-flow",
+   "tags": [
+    "primary",
+    "pod-write"
+   ]
+  },
+  {
+   "@id": "urn:ujg:pod-resume:build-t9",
+   "@type": "Transition",
+   "label": "Answer received: saved to the pod and opened",
+   "from": "urn:ujg:pod-resume:build-ai",
+   "to": "urn:ujg:pod-resume:build-preview-flow",
+   "tags": [
+    "pod-write"
+   ]
+  },
+  {
+   "@id": "urn:ujg:pod-resume:build-t10",
+   "@type": "Transition",
+   "label": "Saving refused: toast “Could not save resume: …”; the resume opens all the same",
+   "from": "urn:ujg:pod-resume:build-template",
+   "to": "urn:ujg:pod-resume:build-preview-flow",
+   "tags": [
+    "error"
+   ]
+  },
+  {
+   "@id": "urn:ujg:pod-resume:build-t11",
+   "@type": "Transition",
+   "label": "“Back”",
+   "from": "urn:ujg:pod-resume:build-preview-flow",
+   "to": "urn:ujg:pod-resume:build-done-exit",
+   "tags": [
+    "primary",
+    "outcome"
+   ]
+  },
+  {
+   "@id": "urn:ujg:pod-resume:build-t12",
+   "@type": "Transition",
+   "label": "Choose another page in the menu",
+   "from": "urn:ujg:pod-resume:build-form",
+   "to": "urn:ujg:pod-resume:build-cancel-exit",
+   "tags": [
+    "cancel"
+   ]
+  },
+  {
+   "@id": "urn:ujg:pod-resume:build-journey",
+   "@type": "Journey",
+   "label": "Build a resume",
+   "defaultEntryRef": "urn:ujg:pod-resume:build-open-entry",
+   "entryRefs": [
+    "urn:ujg:pod-resume:build-open-entry"
+   ],
+   "stateRefs": [
+    "urn:ujg:pod-resume:build-form",
+    "urn:ujg:pod-resume:build-ai-settings",
+    "urn:ujg:pod-resume:build-template",
+    "urn:ujg:pod-resume:build-ai",
+    "urn:ujg:pod-resume:build-error",
+    "urn:ujg:pod-resume:build-preview-flow"
+   ],
+   "transitionRefs": [
+    "urn:ujg:pod-resume:build-t1",
+    "urn:ujg:pod-resume:build-t2",
+    "urn:ujg:pod-resume:build-t3",
+    "urn:ujg:pod-resume:build-t4",
+    "urn:ujg:pod-resume:build-t5",
+    "urn:ujg:pod-resume:build-t6",
+    "urn:ujg:pod-resume:build-t7",
+    "urn:ujg:pod-resume:build-t8",
+    "urn:ujg:pod-resume:build-t9",
+    "urn:ujg:pod-resume:build-t10",
+    "urn:ujg:pod-resume:build-t11",
+    "urn:ujg:pod-resume:build-t12"
+   ],
+   "exitRefs": [
+    "urn:ujg:pod-resume:build-done-exit",
+    "urn:ujg:pod-resume:build-cancel-exit"
+   ]
+  },
+  {
+   "@id": "urn:ujg:pod-resume:preview-open-entry",
+   "@type": "JourneyEntry",
+   "label": "A resume is opened",
+   "stateRef": "urn:ujg:pod-resume:preview-shown"
+  },
+  {
+   "@id": "urn:ujg:pod-resume:preview-shown",
+   "@type": "State",
+   "label": "Resume on a white page; name and contact details come from today’s profile, the rest is as generated. The text can’t be edited"
+  },
+  {
+   "@id": "urn:ujg:pod-resume:preview-exporting",
+   "@type": "State",
+   "label": "PDF is made in the browser, as a picture of the page"
+  },
+  {
+   "@id": "urn:ujg:pod-resume:preview-print",
+   "@type": "State",
+   "label": "The browser’s print dialog"
+  },
+  {
+   "@id": "urn:ujg:pod-resume:preview-save-error",
+   "@type": "State",
+   "label": "Toast “Could not save resume: …”, yet the button says “Saved!”",
+   "tags": [
+    "error"
+   ]
+  },
+  {
+   "@id": "urn:ujg:pod-resume:preview-back-exit",
+   "@type": "JourneyExit",
+   "label": "Back to the resumes"
+  },
+  {
+   "@id": "urn:ujg:pod-resume:preview-file-exit",
+   "@type": "JourneyExit",
+   "label": "PDF on the computer"
+  },
+  {
+   "@id": "urn:ujg:pod-resume:preview-t1",
+   "@type": "Transition",
+   "label": "“Export PDF”",
+   "from": "urn:ujg:pod-resume:preview-shown",
+   "to": "urn:ujg:pod-resume:preview-exporting",
+   "tags": [
+    "primary"
+   ]
+  },
+  {
+   "@id": "urn:ujg:pod-resume:preview-t2",
+   "@type": "Transition",
+   "label": "Download starts",
+   "from": "urn:ujg:pod-resume:preview-exporting",
+   "to": "urn:ujg:pod-resume:preview-file-exit",
+   "tags": [
+    "primary",
+    "outcome"
+   ]
+  },
+  {
+   "@id": "urn:ujg:pod-resume:preview-t3",
+   "@type": "Transition",
+   "label": "“PDF export failed. Please try again.”",
+   "from": "urn:ujg:pod-resume:preview-exporting",
+   "to": "urn:ujg:pod-resume:preview-shown",
+   "tags": [
+    "error"
+   ]
+  },
+  {
+   "@id": "urn:ujg:pod-resume:preview-t4",
+   "@type": "Transition",
+   "label": "“Print”",
+   "from": "urn:ujg:pod-resume:preview-shown",
+   "to": "urn:ujg:pod-resume:preview-print"
+  },
+  {
+   "@id": "urn:ujg:pod-resume:preview-t5",
+   "@type": "Transition",
+   "label": "Printed or cancelled",
+   "from": "urn:ujg:pod-resume:preview-print",
+   "to": "urn:ujg:pod-resume:preview-shown"
+  },
+  {
+   "@id": "urn:ujg:pod-resume:preview-t6",
+   "@type": "Transition",
+   "label": "“Save to Pod”: “Saved!”",
+   "from": "urn:ujg:pod-resume:preview-shown",
+   "to": "urn:ujg:pod-resume:preview-shown",
+   "tags": [
+    "pod-write"
+   ]
+  },
+  {
+   "@id": "urn:ujg:pod-resume:preview-t7",
+   "@type": "Transition",
+   "label": "“Save to Pod”, but the server refuses",
+   "from": "urn:ujg:pod-resume:preview-shown",
+   "to": "urn:ujg:pod-resume:preview-save-error",
+   "tags": [
+    "error"
+   ]
+  },
+  {
+   "@id": "urn:ujg:pod-resume:preview-t8",
+   "@type": "Transition",
+   "label": "Toast fades",
+   "from": "urn:ujg:pod-resume:preview-save-error",
+   "to": "urn:ujg:pod-resume:preview-shown"
+  },
+  {
+   "@id": "urn:ujg:pod-resume:preview-t9",
+   "@type": "Transition",
+   "label": "“Back”",
+   "from": "urn:ujg:pod-resume:preview-shown",
+   "to": "urn:ujg:pod-resume:preview-back-exit",
+   "tags": [
+    "back"
+   ]
+  },
+  {
+   "@id": "urn:ujg:pod-resume:preview-journey",
+   "@type": "Journey",
+   "label": "The finished resume",
+   "defaultEntryRef": "urn:ujg:pod-resume:preview-open-entry",
+   "entryRefs": [
+    "urn:ujg:pod-resume:preview-open-entry"
+   ],
+   "stateRefs": [
+    "urn:ujg:pod-resume:preview-shown",
+    "urn:ujg:pod-resume:preview-exporting",
+    "urn:ujg:pod-resume:preview-print",
+    "urn:ujg:pod-resume:preview-save-error"
+   ],
+   "transitionRefs": [
+    "urn:ujg:pod-resume:preview-t1",
+    "urn:ujg:pod-resume:preview-t2",
+    "urn:ujg:pod-resume:preview-t3",
+    "urn:ujg:pod-resume:preview-t4",
+    "urn:ujg:pod-resume:preview-t5",
+    "urn:ujg:pod-resume:preview-t6",
+    "urn:ujg:pod-resume:preview-t7",
+    "urn:ujg:pod-resume:preview-t8",
+    "urn:ujg:pod-resume:preview-t9"
+   ],
+   "exitRefs": [
+    "urn:ujg:pod-resume:preview-back-exit",
+    "urn:ujg:pod-resume:preview-file-exit"
+   ]
+  },
+  {
+   "@id": "urn:ujg:pod-resume:resumes-open-entry",
+   "@type": "JourneyEntry",
+   "label": "“My Resumes”",
+   "stateRef": "urn:ujg:pod-resume:resumes-list"
+  },
+  {
+   "@id": "urn:ujg:pod-resume:resumes-list",
+   "@type": "State",
+   "label": "Resumes with title, beginning of the job description and date; search from four resumes on"
+  },
+  {
+   "@id": "urn:ujg:pod-resume:resumes-empty",
+   "@type": "State",
+   "label": "“No resumes yet. Build your first one!” (also shown if the list can’t be read)"
+  },
+  {
+   "@id": "urn:ujg:pod-resume:resumes-confirm",
+   "@type": "State",
+   "label": "“Delete Resume”: “This action removes the resume from your pod and cannot be undone.”"
+  },
+  {
+   "@id": "urn:ujg:pod-resume:resumes-error",
+   "@type": "State",
+   "label": "Toast “Delete failed: …”",
+   "tags": [
+    "error"
+   ]
+  },
+  {
+   "@id": "urn:ujg:pod-resume:resumes-preview-flow",
+   "@type": "CompositeState",
+   "label": "Look at the finished resume, export it",
+   "subjourneyRefs": [
+    "urn:ujg:pod-resume:preview-journey"
+   ]
+  },
+  {
+   "@id": "urn:ujg:pod-resume:resumes-back-exit",
+   "@type": "JourneyExit",
+   "label": "Another page of the app"
+  },
+  {
+   "@id": "urn:ujg:pod-resume:resumes-t1",
+   "@type": "Transition",
+   "label": "“View & Export”",
+   "from": "urn:ujg:pod-resume:resumes-list",
+   "to": "urn:ujg:pod-resume:resumes-preview-flow",
+   "tags": [
+    "primary"
+   ]
+  },
+  {
+   "@id": "urn:ujg:pod-resume:resumes-t2",
+   "@type": "Transition",
+   "label": "“Back”",
+   "from": "urn:ujg:pod-resume:resumes-preview-flow",
+   "to": "urn:ujg:pod-resume:resumes-list",
+   "tags": [
+    "back"
+   ]
+  },
+  {
+   "@id": "urn:ujg:pod-resume:resumes-t3",
+   "@type": "Transition",
+   "label": "“Save to Pod” writes it again; “Search resumes…”",
+   "from": "urn:ujg:pod-resume:resumes-list",
+   "to": "urn:ujg:pod-resume:resumes-list"
+  },
+  {
+   "@id": "urn:ujg:pod-resume:resumes-t4",
+   "@type": "Transition",
+   "label": "“Delete”",
+   "from": "urn:ujg:pod-resume:resumes-list",
+   "to": "urn:ujg:pod-resume:resumes-confirm"
+  },
+  {
+   "@id": "urn:ujg:pod-resume:resumes-t5",
+   "@type": "Transition",
+   "label": "“Cancel”",
+   "from": "urn:ujg:pod-resume:resumes-confirm",
+   "to": "urn:ujg:pod-resume:resumes-list",
+   "tags": [
+    "cancel"
+   ]
+  },
+  {
+   "@id": "urn:ujg:pod-resume:resumes-t6",
+   "@type": "Transition",
+   "label": "“Delete”: toast “Resume deleted”",
+   "from": "urn:ujg:pod-resume:resumes-confirm",
+   "to": "urn:ujg:pod-resume:resumes-list",
+   "tags": [
+    "delete",
+    "pod-write"
+   ]
+  },
+  {
+   "@id": "urn:ujg:pod-resume:resumes-t7",
+   "@type": "Transition",
+   "label": "“Delete” for the last one",
+   "from": "urn:ujg:pod-resume:resumes-confirm",
+   "to": "urn:ujg:pod-resume:resumes-empty",
+   "tags": [
+    "delete",
+    "pod-write"
+   ]
+  },
+  {
+   "@id": "urn:ujg:pod-resume:resumes-t8",
+   "@type": "Transition",
+   "label": "Server refuses",
+   "from": "urn:ujg:pod-resume:resumes-confirm",
+   "to": "urn:ujg:pod-resume:resumes-error",
+   "tags": [
+    "error"
+   ]
+  },
+  {
+   "@id": "urn:ujg:pod-resume:resumes-t9",
+   "@type": "Transition",
+   "label": "Toast fades",
+   "from": "urn:ujg:pod-resume:resumes-error",
+   "to": "urn:ujg:pod-resume:resumes-list"
+  },
+  {
+   "@id": "urn:ujg:pod-resume:resumes-t10",
+   "@type": "Transition",
+   "label": "No resumes",
+   "from": "urn:ujg:pod-resume:resumes-list",
+   "to": "urn:ujg:pod-resume:resumes-empty"
+  },
+  {
+   "@id": "urn:ujg:pod-resume:resumes-t11",
+   "@type": "Transition",
+   "label": "“Build a Resume”",
+   "from": "urn:ujg:pod-resume:resumes-empty",
+   "to": "urn:ujg:pod-resume:resumes-back-exit"
+  },
+  {
+   "@id": "urn:ujg:pod-resume:resumes-t12",
+   "@type": "Transition",
+   "label": "Choose another page in the menu",
+   "from": "urn:ujg:pod-resume:resumes-list",
+   "to": "urn:ujg:pod-resume:resumes-back-exit",
+   "tags": [
+    "outcome"
+   ]
+  },
+  {
+   "@id": "urn:ujg:pod-resume:resumes-journey",
+   "@type": "Journey",
+   "label": "Look through the resumes",
+   "defaultEntryRef": "urn:ujg:pod-resume:resumes-open-entry",
+   "entryRefs": [
+    "urn:ujg:pod-resume:resumes-open-entry"
+   ],
+   "stateRefs": [
+    "urn:ujg:pod-resume:resumes-list",
+    "urn:ujg:pod-resume:resumes-empty",
+    "urn:ujg:pod-resume:resumes-confirm",
+    "urn:ujg:pod-resume:resumes-error",
+    "urn:ujg:pod-resume:resumes-preview-flow"
+   ],
+   "transitionRefs": [
+    "urn:ujg:pod-resume:resumes-t1",
+    "urn:ujg:pod-resume:resumes-t2",
+    "urn:ujg:pod-resume:resumes-t3",
+    "urn:ujg:pod-resume:resumes-t4",
+    "urn:ujg:pod-resume:resumes-t5",
+    "urn:ujg:pod-resume:resumes-t6",
+    "urn:ujg:pod-resume:resumes-t7",
+    "urn:ujg:pod-resume:resumes-t8",
+    "urn:ujg:pod-resume:resumes-t9",
+    "urn:ujg:pod-resume:resumes-t10",
+    "urn:ujg:pod-resume:resumes-t11",
+    "urn:ujg:pod-resume:resumes-t12"
+   ],
+   "exitRefs": [
+    "urn:ujg:pod-resume:resumes-back-exit"
+   ]
+  },
+  {
+   "@id": "urn:ujg:pod-resume:applications-open-entry",
+   "@type": "JourneyEntry",
+   "label": "“Applications”",
+   "stateRef": "urn:ujg:pod-resume:applications-list"
+  },
+  {
+   "@id": "urn:ujg:pod-resume:applications-list",
+   "@type": "State",
+   "label": "“Job Applications”: company, title, status, date, resume used, notes; search from five on"
+  },
+  {
+   "@id": "urn:ujg:pod-resume:applications-empty",
+   "@type": "State",
+   "label": "“No applications yet. Start tracking your job search!” (also shown if the list can’t be read)"
+  },
+  {
+   "@id": "urn:ujg:pod-resume:applications-form",
+   "@type": "State",
+   "label": "“Log Application” or “Edit Application”: company and title are required; eight statuses from “Applied” to “Withdrawn”; “Resume Used”"
+  },
+  {
+   "@id": "urn:ujg:pod-resume:applications-save-error",
+   "@type": "State",
+   "label": "Toast “Could not save application: …”; the form closes all the same and what was typed is gone",
+   "tags": [
+    "error"
+   ]
+  },
+  {
+   "@id": "urn:ujg:pod-resume:applications-confirm",
+   "@type": "State",
+   "label": "“Delete Application” – “This cannot be undone.”"
+  },
+  {
+   "@id": "urn:ujg:pod-resume:applications-back-exit",
+   "@type": "JourneyExit",
+   "label": "Another page of the app"
+  },
+  {
+   "@id": "urn:ujg:pod-resume:applications-t1",
+   "@type": "Transition",
+   "label": "Nothing there yet",
+   "from": "urn:ujg:pod-resume:applications-list",
+   "to": "urn:ujg:pod-resume:applications-empty"
+  },
+  {
+   "@id": "urn:ujg:pod-resume:applications-t2",
+   "@type": "Transition",
+   "label": "“Log Your First Application”",
+   "from": "urn:ujg:pod-resume:applications-empty",
+   "to": "urn:ujg:pod-resume:applications-form",
+   "tags": [
+    "primary"
+   ]
+  },
+  {
+   "@id": "urn:ujg:pod-resume:applications-t3",
+   "@type": "Transition",
+   "label": "“Log Application” or “Edit”",
+   "from": "urn:ujg:pod-resume:applications-list",
+   "to": "urn:ujg:pod-resume:applications-form",
+   "tags": [
+    "primary"
+   ]
+  },
+  {
+   "@id": "urn:ujg:pod-resume:applications-t4",
+   "@type": "Transition",
+   "label": "“Save Application”: toast “Application saved to your pod”",
+   "from": "urn:ujg:pod-resume:applications-form",
+   "to": "urn:ujg:pod-resume:applications-list",
+   "tags": [
+    "primary",
+    "outcome",
+    "pod-write"
+   ]
+  },
+  {
+   "@id": "urn:ujg:pod-resume:applications-t5",
+   "@type": "Transition",
+   "label": "“Cancel”, × or Esc",
+   "from": "urn:ujg:pod-resume:applications-form",
+   "to": "urn:ujg:pod-resume:applications-list",
+   "tags": [
+    "cancel"
+   ]
+  },
+  {
+   "@id": "urn:ujg:pod-resume:applications-t6",
+   "@type": "Transition",
+   "label": "Server refuses",
+   "from": "urn:ujg:pod-resume:applications-form",
+   "to": "urn:ujg:pod-resume:applications-save-error",
+   "tags": [
+    "error"
+   ]
+  },
+  {
+   "@id": "urn:ujg:pod-resume:applications-t7",
+   "@type": "Transition",
+   "label": "Type it again",
+   "from": "urn:ujg:pod-resume:applications-save-error",
+   "to": "urn:ujg:pod-resume:applications-list"
+  },
+  {
+   "@id": "urn:ujg:pod-resume:applications-t8",
+   "@type": "Transition",
+   "label": "Click a status to see only those; “View posting ↗” opens the job",
+   "from": "urn:ujg:pod-resume:applications-list",
+   "to": "urn:ujg:pod-resume:applications-list"
+  },
+  {
+   "@id": "urn:ujg:pod-resume:applications-t9",
+   "@type": "Transition",
+   "label": "“Delete”",
+   "from": "urn:ujg:pod-resume:applications-list",
+   "to": "urn:ujg:pod-resume:applications-confirm"
+  },
+  {
+   "@id": "urn:ujg:pod-resume:applications-t10",
+   "@type": "Transition",
+   "label": "“Cancel”",
+   "from": "urn:ujg:pod-resume:applications-confirm",
+   "to": "urn:ujg:pod-resume:applications-list",
+   "tags": [
+    "cancel"
+   ]
+  },
+  {
+   "@id": "urn:ujg:pod-resume:applications-t11",
+   "@type": "Transition",
+   "label": "“Delete”: toast “Application deleted”",
+   "from": "urn:ujg:pod-resume:applications-confirm",
+   "to": "urn:ujg:pod-resume:applications-list",
+   "tags": [
+    "delete",
+    "pod-write"
+   ]
+  },
+  {
+   "@id": "urn:ujg:pod-resume:applications-t12",
+   "@type": "Transition",
+   "label": "Choose another page in the menu",
+   "from": "urn:ujg:pod-resume:applications-list",
+   "to": "urn:ujg:pod-resume:applications-back-exit",
+   "tags": [
+    "outcome"
+   ]
+  },
+  {
+   "@id": "urn:ujg:pod-resume:applications-t13",
+   "@type": "Transition",
+   "label": "Choose another page in the menu",
+   "from": "urn:ujg:pod-resume:applications-empty",
+   "to": "urn:ujg:pod-resume:applications-back-exit"
+  },
+  {
+   "@id": "urn:ujg:pod-resume:applications-journey",
+   "@type": "Journey",
+   "label": "Keep track of job applications",
+   "defaultEntryRef": "urn:ujg:pod-resume:applications-open-entry",
+   "entryRefs": [
+    "urn:ujg:pod-resume:applications-open-entry"
+   ],
+   "stateRefs": [
+    "urn:ujg:pod-resume:applications-list",
+    "urn:ujg:pod-resume:applications-empty",
+    "urn:ujg:pod-resume:applications-form",
+    "urn:ujg:pod-resume:applications-save-error",
+    "urn:ujg:pod-resume:applications-confirm"
+   ],
+   "transitionRefs": [
+    "urn:ujg:pod-resume:applications-t1",
+    "urn:ujg:pod-resume:applications-t2",
+    "urn:ujg:pod-resume:applications-t3",
+    "urn:ujg:pod-resume:applications-t4",
+    "urn:ujg:pod-resume:applications-t5",
+    "urn:ujg:pod-resume:applications-t6",
+    "urn:ujg:pod-resume:applications-t7",
+    "urn:ujg:pod-resume:applications-t8",
+    "urn:ujg:pod-resume:applications-t9",
+    "urn:ujg:pod-resume:applications-t10",
+    "urn:ujg:pod-resume:applications-t11",
+    "urn:ujg:pod-resume:applications-t12",
+    "urn:ujg:pod-resume:applications-t13"
+   ],
+   "exitRefs": [
+    "urn:ujg:pod-resume:applications-back-exit"
+   ]
+  },
+  {
+   "@id": "urn:ujg:pod-resume:support-open-entry",
+   "@type": "JourneyEntry",
+   "label": "“Get support”",
+   "stateRef": "urn:ujg:pod-resume:support-dialog"
+  },
+  {
+   "@id": "urn:ujg:pod-resume:support-dialog",
+   "@type": "State",
+   "label": "“What went wrong?” with the diagnostic information shown below (WebID, browser, address, console errors)"
+  },
+  {
+   "@id": "urn:ujg:pod-resume:support-mail-exit",
+   "@type": "JourneyExit",
+   "label": "Message in your own mail program"
+  },
+  {
+   "@id": "urn:ujg:pod-resume:support-closed-exit",
+   "@type": "JourneyExit",
+   "label": "Dialog closed"
+  },
+  {
+   "@id": "urn:ujg:pod-resume:support-t1",
+   "@type": "Transition",
+   "label": "“Copy to Clipboard”",
+   "from": "urn:ujg:pod-resume:support-dialog",
+   "to": "urn:ujg:pod-resume:support-dialog"
+  },
+  {
+   "@id": "urn:ujg:pod-resume:support-t2",
+   "@type": "Transition",
+   "label": "“Open in Email Client”: a message to support@privatedatapod.com; you send it yourself",
+   "from": "urn:ujg:pod-resume:support-dialog",
+   "to": "urn:ujg:pod-resume:support-mail-exit",
+   "tags": [
+    "primary",
+    "outcome"
+   ]
+  },
+  {
+   "@id": "urn:ujg:pod-resume:support-t3",
+   "@type": "Transition",
+   "label": "“Cancel”, × or Esc",
+   "from": "urn:ujg:pod-resume:support-dialog",
+   "to": "urn:ujg:pod-resume:support-closed-exit",
+   "tags": [
+    "cancel"
+   ]
+  },
+  {
+   "@id": "urn:ujg:pod-resume:support-journey",
+   "@type": "Journey",
+   "label": "Get support",
+   "defaultEntryRef": "urn:ujg:pod-resume:support-open-entry",
+   "entryRefs": [
+    "urn:ujg:pod-resume:support-open-entry"
+   ],
+   "stateRefs": [
+    "urn:ujg:pod-resume:support-dialog"
+   ],
+   "transitionRefs": [
+    "urn:ujg:pod-resume:support-t1",
+    "urn:ujg:pod-resume:support-t2",
+    "urn:ujg:pod-resume:support-t3"
+   ],
+   "exitRefs": [
+    "urn:ujg:pod-resume:support-mail-exit",
+    "urn:ujg:pod-resume:support-closed-exit"
+   ]
+  },
+  {
+   "@id": "urn:ujg:pod-resume:app-restoring-surface",
+   "@type": "Surface",
+   "graphNodeRef": "urn:ujg:pod-resume:app-restoring"
+  },
+  {
+   "@id": "urn:ujg:pod-resume:app-storage-error-surface",
+   "@type": "Surface",
+   "graphNodeRef": "urn:ujg:pod-resume:app-storage-error"
+  },
+  {
+   "@id": "urn:ujg:pod-resume:app-dashboard-surface",
+   "@type": "Surface",
+   "graphNodeRef": "urn:ujg:pod-resume:app-dashboard"
+  },
+  {
+   "@id": "urn:ujg:pod-resume:signin-form-surface",
+   "@type": "Surface",
+   "graphNodeRef": "urn:ujg:pod-resume:signin-form"
+  },
+  {
+   "@id": "urn:ujg:pod-resume:signin-custom-surface",
+   "@type": "Surface",
+   "graphNodeRef": "urn:ujg:pod-resume:signin-custom"
+  },
+  {
+   "@id": "urn:ujg:pod-resume:signin-redirecting-surface",
+   "@type": "Surface",
+   "graphNodeRef": "urn:ujg:pod-resume:signin-redirecting"
+  },
+  {
+   "@id": "urn:ujg:pod-resume:signin-error-surface",
+   "@type": "Surface",
+   "graphNodeRef": "urn:ujg:pod-resume:signin-error"
+  },
+  {
+   "@id": "urn:ujg:pod-resume:signin-provider-surface",
+   "@type": "Surface",
+   "graphNodeRef": "urn:ujg:pod-resume:signin-provider"
+  },
+  {
+   "@id": "urn:ujg:pod-resume:profile-personal-surface",
+   "@type": "Surface",
+   "graphNodeRef": "urn:ujg:pod-resume:profile-personal"
+  },
+  {
+   "@id": "urn:ujg:pod-resume:profile-unread-surface",
+   "@type": "Surface",
+   "graphNodeRef": "urn:ujg:pod-resume:profile-unread"
+  },
+  {
+   "@id": "urn:ujg:pod-resume:profile-experience-surface",
+   "@type": "Surface",
+   "graphNodeRef": "urn:ujg:pod-resume:profile-experience"
+  },
+  {
+   "@id": "urn:ujg:pod-resume:profile-education-surface",
+   "@type": "Surface",
+   "graphNodeRef": "urn:ujg:pod-resume:profile-education"
+  },
+  {
+   "@id": "urn:ujg:pod-resume:profile-skills-surface",
+   "@type": "Surface",
+   "graphNodeRef": "urn:ujg:pod-resume:profile-skills"
+  },
+  {
+   "@id": "urn:ujg:pod-resume:profile-projects-surface",
+   "@type": "Surface",
+   "graphNodeRef": "urn:ujg:pod-resume:profile-projects"
+  },
+  {
+   "@id": "urn:ujg:pod-resume:profile-certifications-surface",
+   "@type": "Surface",
+   "graphNodeRef": "urn:ujg:pod-resume:profile-certifications"
+  },
+  {
+   "@id": "urn:ujg:pod-resume:profile-saving-surface",
+   "@type": "Surface",
+   "graphNodeRef": "urn:ujg:pod-resume:profile-saving"
+  },
+  {
+   "@id": "urn:ujg:pod-resume:profile-error-surface",
+   "@type": "Surface",
+   "graphNodeRef": "urn:ujg:pod-resume:profile-error"
+  },
+  {
+   "@id": "urn:ujg:pod-resume:build-form-surface",
+   "@type": "Surface",
+   "graphNodeRef": "urn:ujg:pod-resume:build-form"
+  },
+  {
+   "@id": "urn:ujg:pod-resume:build-ai-settings-surface",
+   "@type": "Surface",
+   "graphNodeRef": "urn:ujg:pod-resume:build-ai-settings"
+  },
+  {
+   "@id": "urn:ujg:pod-resume:build-template-surface",
+   "@type": "Surface",
+   "graphNodeRef": "urn:ujg:pod-resume:build-template"
+  },
+  {
+   "@id": "urn:ujg:pod-resume:build-ai-surface",
+   "@type": "Surface",
+   "graphNodeRef": "urn:ujg:pod-resume:build-ai"
+  },
+  {
+   "@id": "urn:ujg:pod-resume:build-error-surface",
+   "@type": "Surface",
+   "graphNodeRef": "urn:ujg:pod-resume:build-error"
+  },
+  {
+   "@id": "urn:ujg:pod-resume:preview-shown-surface",
+   "@type": "Surface",
+   "graphNodeRef": "urn:ujg:pod-resume:preview-shown"
+  },
+  {
+   "@id": "urn:ujg:pod-resume:preview-exporting-surface",
+   "@type": "Surface",
+   "graphNodeRef": "urn:ujg:pod-resume:preview-exporting"
+  },
+  {
+   "@id": "urn:ujg:pod-resume:preview-print-surface",
+   "@type": "Surface",
+   "graphNodeRef": "urn:ujg:pod-resume:preview-print"
+  },
+  {
+   "@id": "urn:ujg:pod-resume:preview-save-error-surface",
+   "@type": "Surface",
+   "graphNodeRef": "urn:ujg:pod-resume:preview-save-error"
+  },
+  {
+   "@id": "urn:ujg:pod-resume:resumes-list-surface",
+   "@type": "Surface",
+   "graphNodeRef": "urn:ujg:pod-resume:resumes-list"
+  },
+  {
+   "@id": "urn:ujg:pod-resume:resumes-empty-surface",
+   "@type": "Surface",
+   "graphNodeRef": "urn:ujg:pod-resume:resumes-empty"
+  },
+  {
+   "@id": "urn:ujg:pod-resume:resumes-confirm-surface",
+   "@type": "Surface",
+   "graphNodeRef": "urn:ujg:pod-resume:resumes-confirm"
+  },
+  {
+   "@id": "urn:ujg:pod-resume:resumes-error-surface",
+   "@type": "Surface",
+   "graphNodeRef": "urn:ujg:pod-resume:resumes-error"
+  },
+  {
+   "@id": "urn:ujg:pod-resume:applications-list-surface",
+   "@type": "Surface",
+   "graphNodeRef": "urn:ujg:pod-resume:applications-list"
+  },
+  {
+   "@id": "urn:ujg:pod-resume:applications-empty-surface",
+   "@type": "Surface",
+   "graphNodeRef": "urn:ujg:pod-resume:applications-empty"
+  },
+  {
+   "@id": "urn:ujg:pod-resume:applications-form-surface",
+   "@type": "Surface",
+   "graphNodeRef": "urn:ujg:pod-resume:applications-form"
+  },
+  {
+   "@id": "urn:ujg:pod-resume:applications-save-error-surface",
+   "@type": "Surface",
+   "graphNodeRef": "urn:ujg:pod-resume:applications-save-error"
+  },
+  {
+   "@id": "urn:ujg:pod-resume:applications-confirm-surface",
+   "@type": "Surface",
+   "graphNodeRef": "urn:ujg:pod-resume:applications-confirm"
+  },
+  {
+   "@id": "urn:ujg:pod-resume:support-dialog-surface",
+   "@type": "Surface",
+   "graphNodeRef": "urn:ujg:pod-resume:support-dialog"
+  }
+ ]
+}

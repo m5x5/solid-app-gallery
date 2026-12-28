@@ -1,0 +1,598 @@
+@prefix acl: <http://www.w3.org/ns/auth/acl#>.
+@prefix dcterms: <http://purl.org/dc/terms/>.
+@prefix foaf: <http://xmlns.com/foaf/0.1/>.
+@prefix ldp: <http://www.w3.org/ns/ldp#>.
+@prefix oa: <http://www.w3.org/ns/oa#>.
+@prefix pim: <http://www.w3.org/ns/pim/space#>.
+@prefix rdf: <http://www.w3.org/1999/02/22-rdf-syntax-ns#>.
+@prefix schema: <https://schema.org/>.
+@prefix sdo: <http://schema.org/>.
+@prefix sh: <http://www.w3.org/ns/shacl#>.
+@prefix solid: <http://www.w3.org/ns/solid/terms#>.
+@prefix stat: <http://www.w3.org/ns/posix/stat#>.
+@prefix vcard: <http://www.w3.org/2006/vcard/ns#>.
+@prefix xsd: <http://www.w3.org/2001/XMLSchema#>.
+
+# What Airlock asks the pod for at each step of its journey. A step or transition has actions
+# (sdo:potentialAction); each names method, address and the shape of the data. Web annotations on a step
+# (oa:Annotation) say which terms its screen shows or lets you change.
+<> dcterms:title "Airlock: requests to the pod"@en;
+  dcterms:source <https://github.com/insano10/podbay/tree/5bbf59ef5633db02ff156b5d5db0ac459a6c93b8>;
+  dcterms:requires <podbay-airlock.ujg.jsonld>.
+
+<#app-home-shown> a oa:Annotation; oa:motivatedBy oa:describing; oa:hasTarget <urn:ujg:podbay-airlock:app-home>;
+  oa:hasBody ldp:contains, rdf:type, stat:size, dcterms:modified.
+<#browse-listing-shown> a oa:Annotation; oa:motivatedBy oa:describing; oa:hasTarget <urn:ujg:podbay-airlock:browse-listing>;
+  oa:hasBody ldp:contains, rdf:type, stat:size, dcterms:modified.
+<#browse-attached-shown> a oa:Annotation; oa:motivatedBy oa:describing; oa:hasTarget <urn:ujg:podbay-airlock:browse-attached>;
+  oa:hasBody ldp:contains, rdf:type, stat:size, dcterms:modified.
+<#browse-address-shown> a oa:Annotation; oa:motivatedBy oa:describing; oa:hasTarget <urn:ujg:podbay-airlock:browse-address>;
+  oa:hasBody ldp:contains, rdf:type, stat:size, dcterms:modified.
+<#view-text-shown> a oa:Annotation; oa:motivatedBy oa:describing; oa:hasTarget <urn:ujg:podbay-airlock:view-text>;
+  oa:hasBody ldp:contains, rdf:type, stat:size, dcterms:modified.
+<#view-image-shown> a oa:Annotation; oa:motivatedBy oa:describing; oa:hasTarget <urn:ujg:podbay-airlock:view-image>;
+  oa:hasBody ldp:contains, rdf:type, stat:size, dcterms:modified.
+<#view-no-preview-shown> a oa:Annotation; oa:motivatedBy oa:describing; oa:hasTarget <urn:ujg:podbay-airlock:view-no-preview>;
+  oa:hasBody ldp:contains, rdf:type, stat:size, dcterms:modified.
+<#view-refused-shown> a oa:Annotation; oa:motivatedBy oa:describing; oa:hasTarget <urn:ujg:podbay-airlock:view-refused>;
+  oa:hasBody ldp:contains, rdf:type, stat:size, dcterms:modified.
+<#view-failed-shown> a oa:Annotation; oa:motivatedBy oa:describing; oa:hasTarget <urn:ujg:podbay-airlock:view-failed>;
+  oa:hasBody ldp:contains, rdf:type, stat:size, dcterms:modified.
+<#view-aux-shown> a oa:Annotation; oa:motivatedBy oa:describing; oa:hasTarget <urn:ujg:podbay-airlock:view-aux>;
+  oa:hasBody ldp:contains, rdf:type, stat:size, dcterms:modified.
+<#edit-editor-shown> a oa:Annotation; oa:motivatedBy oa:describing; oa:hasTarget <urn:ujg:podbay-airlock:edit-editor>;
+  oa:hasBody ldp:contains, rdf:type, stat:size, dcterms:modified.
+<#edit-saving-shown> a oa:Annotation; oa:motivatedBy oa:describing; oa:hasTarget <urn:ujg:podbay-airlock:edit-saving>;
+  oa:hasBody ldp:contains, rdf:type, stat:size, dcterms:modified.
+<#edit-conflict-shown> a oa:Annotation; oa:motivatedBy oa:describing; oa:hasTarget <urn:ujg:podbay-airlock:edit-conflict>;
+  oa:hasBody ldp:contains, rdf:type, stat:size, dcterms:modified.
+<#edit-save-error-shown> a oa:Annotation; oa:motivatedBy oa:describing; oa:hasTarget <urn:ujg:podbay-airlock:edit-save-error>;
+  oa:hasBody ldp:contains, rdf:type, stat:size, dcterms:modified.
+<#upload-skipped-shown> a oa:Annotation; oa:motivatedBy oa:describing; oa:hasTarget <urn:ujg:podbay-airlock:upload-skipped>;
+  oa:hasBody ldp:contains, rdf:type, stat:size, dcterms:modified.
+<#upload-uploading-shown> a oa:Annotation; oa:motivatedBy oa:describing; oa:hasTarget <urn:ujg:podbay-airlock:upload-uploading>;
+  oa:hasBody ldp:contains, rdf:type, stat:size, dcterms:modified.
+<#upload-failed-shown> a oa:Annotation; oa:motivatedBy oa:describing; oa:hasTarget <urn:ujg:podbay-airlock:upload-failed>;
+  oa:hasBody ldp:contains, rdf:type, stat:size, dcterms:modified.
+<#create-exists-shown> a oa:Annotation; oa:motivatedBy oa:describing; oa:hasTarget <urn:ujg:podbay-airlock:create-exists>;
+  oa:hasBody ldp:contains, rdf:type, stat:size, dcterms:modified.
+<#create-failed-shown> a oa:Annotation; oa:motivatedBy oa:describing; oa:hasTarget <urn:ujg:podbay-airlock:create-failed>;
+  oa:hasBody ldp:contains, rdf:type, stat:size, dcterms:modified.
+<#menu-open-shown> a oa:Annotation; oa:motivatedBy oa:describing; oa:hasTarget <urn:ujg:podbay-airlock:menu-open>;
+  oa:hasBody ldp:contains, rdf:type, stat:size, dcterms:modified.
+<#move-overwritten-shown> a oa:Annotation; oa:motivatedBy oa:describing; oa:hasTarget <urn:ujg:podbay-airlock:move-overwritten>;
+  oa:hasBody ldp:contains, rdf:type, stat:size, dcterms:modified.
+<#move-inside-shown> a oa:Annotation; oa:motivatedBy oa:describing; oa:hasTarget <urn:ujg:podbay-airlock:move-inside>;
+  oa:hasBody ldp:contains, rdf:type, stat:size, dcterms:modified.
+<#move-failed-shown> a oa:Annotation; oa:motivatedBy oa:describing; oa:hasTarget <urn:ujg:podbay-airlock:move-failed>;
+  oa:hasBody ldp:contains, rdf:type, stat:size, dcterms:modified.
+<#delete-dialog-shown> a oa:Annotation; oa:motivatedBy oa:describing; oa:hasTarget <urn:ujg:podbay-airlock:delete-dialog>;
+  oa:hasBody ldp:contains, rdf:type, stat:size, dcterms:modified.
+<#delete-recursive-shown> a oa:Annotation; oa:motivatedBy oa:describing; oa:hasTarget <urn:ujg:podbay-airlock:delete-recursive>;
+  oa:hasBody ldp:contains, rdf:type, stat:size, dcterms:modified.
+<#delete-failed-shown> a oa:Annotation; oa:motivatedBy oa:describing; oa:hasTarget <urn:ujg:podbay-airlock:delete-failed>;
+  oa:hasBody ldp:contains, rdf:type, stat:size, dcterms:modified.
+<#recipient-address-shown> a oa:Annotation; oa:motivatedBy oa:describing; oa:hasTarget <urn:ujg:podbay-airlock:recipient-address>;
+  oa:hasBody ldp:contains, rdf:type, stat:size, dcterms:modified.
+<#recipient-folder-shown> a oa:Annotation; oa:motivatedBy oa:describing; oa:hasTarget <urn:ujg:podbay-airlock:recipient-folder>;
+  oa:hasBody ldp:contains, rdf:type, stat:size, dcterms:modified.
+<#recipient-file-shown> a oa:Annotation; oa:motivatedBy oa:describing; oa:hasTarget <urn:ujg:podbay-airlock:recipient-file>;
+  oa:hasBody ldp:contains, rdf:type, stat:size, dcterms:modified.
+<#recipient-file-refused-shown> a oa:Annotation; oa:motivatedBy oa:describing; oa:hasTarget <urn:ujg:podbay-airlock:recipient-file-refused>;
+  oa:hasBody ldp:contains, rdf:type, stat:size, dcterms:modified.
+<#recipient-write-shown> a oa:Annotation; oa:motivatedBy oa:describing; oa:hasTarget <urn:ujg:podbay-airlock:recipient-write>;
+  oa:hasBody ldp:contains, rdf:type, stat:size, dcterms:modified.
+<#view-details-shown> a oa:Annotation; oa:motivatedBy oa:describing; oa:hasTarget <urn:ujg:podbay-airlock:view-details>;
+  oa:hasBody ldp:contains, rdf:type, stat:size, dcterms:modified, acl:agent, acl:agentClass, acl:mode.
+<#create-file-dialog-shown> a oa:Annotation; oa:motivatedBy oa:describing; oa:hasTarget <urn:ujg:podbay-airlock:create-file-dialog>;
+  oa:hasBody rdf:type, stat:size, dcterms:modified.
+<#create-file-dialog-edited> a oa:Annotation; oa:motivatedBy oa:editing; oa:hasTarget <urn:ujg:podbay-airlock:create-file-dialog>;
+  oa:hasBody ldp:contains.
+<#create-container-dialog-shown> a oa:Annotation; oa:motivatedBy oa:describing; oa:hasTarget <urn:ujg:podbay-airlock:create-container-dialog>;
+  oa:hasBody rdf:type, stat:size, dcterms:modified.
+<#create-container-dialog-edited> a oa:Annotation; oa:motivatedBy oa:editing; oa:hasTarget <urn:ujg:podbay-airlock:create-container-dialog>;
+  oa:hasBody ldp:contains.
+<#move-dialog-shown> a oa:Annotation; oa:motivatedBy oa:describing; oa:hasTarget <urn:ujg:podbay-airlock:move-dialog>;
+  oa:hasBody rdf:type, stat:size, dcterms:modified.
+<#move-dialog-edited> a oa:Annotation; oa:motivatedBy oa:editing; oa:hasTarget <urn:ujg:podbay-airlock:move-dialog>;
+  oa:hasBody ldp:contains.
+<#sharing-checking-shown> a oa:Annotation; oa:motivatedBy oa:describing; oa:hasTarget <urn:ujg:podbay-airlock:sharing-checking>;
+  oa:hasBody ldp:contains, rdf:type, stat:size, dcterms:modified.
+<#sharing-pane-shown> a oa:Annotation; oa:motivatedBy oa:describing; oa:hasTarget <urn:ujg:podbay-airlock:sharing-pane>;
+  oa:hasBody ldp:contains, rdf:type, stat:size, dcterms:modified.
+<#sharing-pane-edited> a oa:Annotation; oa:motivatedBy oa:editing; oa:hasTarget <urn:ujg:podbay-airlock:sharing-pane>;
+  oa:hasBody acl:agent, acl:agentClass, acl:mode.
+<#sharing-inherited-shown> a oa:Annotation; oa:motivatedBy oa:describing; oa:hasTarget <urn:ujg:podbay-airlock:sharing-inherited>;
+  oa:hasBody ldp:contains, rdf:type, stat:size, dcterms:modified, acl:default.
+<#sharing-inherited-edited> a oa:Annotation; oa:motivatedBy oa:editing; oa:hasTarget <urn:ujg:podbay-airlock:sharing-inherited>;
+  oa:hasBody acl:agent, acl:agentClass, acl:mode.
+<#sharing-denied-shown> a oa:Annotation; oa:motivatedBy oa:describing; oa:hasTarget <urn:ujg:podbay-airlock:sharing-denied>;
+  oa:hasBody ldp:contains, rdf:type, stat:size, dcterms:modified.
+<#sharing-wac-nonrdf-shown> a oa:Annotation; oa:motivatedBy oa:describing; oa:hasTarget <urn:ujg:podbay-airlock:sharing-wac-nonrdf>;
+  oa:hasBody ldp:contains, rdf:type, stat:size, dcterms:modified.
+<#sharing-looks-unshared-shown> a oa:Annotation; oa:motivatedBy oa:describing; oa:hasTarget <urn:ujg:podbay-airlock:sharing-looks-unshared>;
+  oa:hasBody ldp:contains, rdf:type, stat:size, dcterms:modified.
+<#sharing-looks-unshared-edited> a oa:Annotation; oa:motivatedBy oa:editing; oa:hasTarget <urn:ujg:podbay-airlock:sharing-looks-unshared>;
+  oa:hasBody acl:agent, acl:agentClass, acl:mode.
+<#sharing-acl-text-shown> a oa:Annotation; oa:motivatedBy oa:describing; oa:hasTarget <urn:ujg:podbay-airlock:sharing-acl-text>;
+  oa:hasBody ldp:contains, rdf:type, stat:size, dcterms:modified, acl:accessTo, acl:default.
+<#sharing-acl-text-edited> a oa:Annotation; oa:motivatedBy oa:editing; oa:hasTarget <urn:ujg:podbay-airlock:sharing-acl-text>;
+  oa:hasBody acl:agent, acl:agentClass, acl:mode.
+<#person-form-shown> a oa:Annotation; oa:motivatedBy oa:describing; oa:hasTarget <urn:ujg:podbay-airlock:person-form>;
+  oa:hasBody acl:agentClass.
+<#person-form-edited> a oa:Annotation; oa:motivatedBy oa:editing; oa:hasTarget <urn:ujg:podbay-airlock:person-form>;
+  oa:hasBody acl:agent, acl:mode, acl:default.
+<#person-only-container-shown> a oa:Annotation; oa:motivatedBy oa:describing; oa:hasTarget <urn:ujg:podbay-airlock:person-only-container>;
+  oa:hasBody acl:agentClass.
+<#person-only-container-edited> a oa:Annotation; oa:motivatedBy oa:editing; oa:hasTarget <urn:ujg:podbay-airlock:person-only-container>;
+  oa:hasBody acl:agent, acl:mode, acl:default.
+<#person-container-wac-shown> a oa:Annotation; oa:motivatedBy oa:describing; oa:hasTarget <urn:ujg:podbay-airlock:person-container-wac>;
+  oa:hasBody acl:agentClass.
+<#person-container-wac-edited> a oa:Annotation; oa:motivatedBy oa:editing; oa:hasTarget <urn:ujg:podbay-airlock:person-container-wac>;
+  oa:hasBody acl:agent, acl:mode, acl:default.
+<#person-reached-shown> a oa:Annotation; oa:motivatedBy oa:describing; oa:hasTarget <urn:ujg:podbay-airlock:person-reached>;
+  oa:hasBody acl:agentClass.
+<#person-reached-edited> a oa:Annotation; oa:motivatedBy oa:editing; oa:hasTarget <urn:ujg:podbay-airlock:person-reached>;
+  oa:hasBody acl:agent, acl:mode, acl:default.
+<#person-not-reached-shown> a oa:Annotation; oa:motivatedBy oa:describing; oa:hasTarget <urn:ujg:podbay-airlock:person-not-reached>;
+  oa:hasBody acl:agentClass.
+<#person-not-reached-edited> a oa:Annotation; oa:motivatedBy oa:editing; oa:hasTarget <urn:ujg:podbay-airlock:person-not-reached>;
+  oa:hasBody acl:agent, acl:mode, acl:default.
+<#person-half-shown> a oa:Annotation; oa:motivatedBy oa:describing; oa:hasTarget <urn:ujg:podbay-airlock:person-half>;
+  oa:hasBody acl:agentClass.
+<#person-half-edited> a oa:Annotation; oa:motivatedBy oa:editing; oa:hasTarget <urn:ujg:podbay-airlock:person-half>;
+  oa:hasBody acl:agent, acl:mode, acl:default.
+<#person-applying-shown> a oa:Annotation; oa:motivatedBy oa:describing; oa:hasTarget <urn:ujg:podbay-airlock:person-applying>;
+  oa:hasBody acl:agentClass.
+<#person-applying-edited> a oa:Annotation; oa:motivatedBy oa:editing; oa:hasTarget <urn:ujg:podbay-airlock:person-applying>;
+  oa:hasBody acl:agent, acl:mode.
+<#person-silent-shown> a oa:Annotation; oa:motivatedBy oa:describing; oa:hasTarget <urn:ujg:podbay-airlock:person-silent>;
+  oa:hasBody acl:agentClass.
+<#person-silent-edited> a oa:Annotation; oa:motivatedBy oa:editing; oa:hasTarget <urn:ujg:podbay-airlock:person-silent>;
+  oa:hasBody acl:agent, acl:mode.
+<#person-error-shown> a oa:Annotation; oa:motivatedBy oa:describing; oa:hasTarget <urn:ujg:podbay-airlock:person-error>;
+  oa:hasBody ldp:contains, rdf:type, stat:size, dcterms:modified.
+<#person-error-edited> a oa:Annotation; oa:motivatedBy oa:editing; oa:hasTarget <urn:ujg:podbay-airlock:person-error>;
+  oa:hasBody acl:agent, acl:mode.
+<#public-applying-shown> a oa:Annotation; oa:motivatedBy oa:describing; oa:hasTarget <urn:ujg:podbay-airlock:public-applying>;
+  oa:hasBody acl:agent, acl:mode.
+<#public-applying-edited> a oa:Annotation; oa:motivatedBy oa:editing; oa:hasTarget <urn:ujg:podbay-airlock:public-applying>;
+  oa:hasBody acl:agentClass.
+<#public-is-public-shown> a oa:Annotation; oa:motivatedBy oa:describing; oa:hasTarget <urn:ujg:podbay-airlock:public-is-public>;
+  oa:hasBody acl:agent, acl:mode.
+<#public-is-public-edited> a oa:Annotation; oa:motivatedBy oa:editing; oa:hasTarget <urn:ujg:podbay-airlock:public-is-public>;
+  oa:hasBody acl:agentClass.
+<#public-removing-shown> a oa:Annotation; oa:motivatedBy oa:describing; oa:hasTarget <urn:ujg:podbay-airlock:public-removing>;
+  oa:hasBody acl:agent, acl:mode.
+<#public-removing-edited> a oa:Annotation; oa:motivatedBy oa:editing; oa:hasTarget <urn:ujg:podbay-airlock:public-removing>;
+  oa:hasBody acl:agentClass.
+<#signed-in-applying-shown> a oa:Annotation; oa:motivatedBy oa:describing; oa:hasTarget <urn:ujg:podbay-airlock:signed-in-applying>;
+  oa:hasBody acl:agent, acl:mode.
+<#signed-in-applying-edited> a oa:Annotation; oa:motivatedBy oa:editing; oa:hasTarget <urn:ujg:podbay-airlock:signed-in-applying>;
+  oa:hasBody acl:agentClass.
+<#signed-in-wac-undone-shown> a oa:Annotation; oa:motivatedBy oa:describing; oa:hasTarget <urn:ujg:podbay-airlock:signed-in-wac-undone>;
+  oa:hasBody acl:agent, acl:mode.
+<#signed-in-wac-undone-edited> a oa:Annotation; oa:motivatedBy oa:editing; oa:hasTarget <urn:ujg:podbay-airlock:signed-in-wac-undone>;
+  oa:hasBody acl:agentClass.
+<#public-half-shown> a oa:Annotation; oa:motivatedBy oa:describing; oa:hasTarget <urn:ujg:podbay-airlock:public-half>;
+  oa:hasBody acl:agent, acl:mode, acl:default.
+<#public-half-edited> a oa:Annotation; oa:motivatedBy oa:editing; oa:hasTarget <urn:ujg:podbay-airlock:public-half>;
+  oa:hasBody acl:agentClass.
+<#public-error-shown> a oa:Annotation; oa:motivatedBy oa:describing; oa:hasTarget <urn:ujg:podbay-airlock:public-error>;
+  oa:hasBody ldp:contains, rdf:type, stat:size, dcterms:modified.
+<#signed-in-error-shown> a oa:Annotation; oa:motivatedBy oa:describing; oa:hasTarget <urn:ujg:podbay-airlock:signed-in-error>;
+  oa:hasBody ldp:contains, rdf:type, stat:size, dcterms:modified.
+<#revoke-other-shown> a oa:Annotation; oa:motivatedBy oa:describing; oa:hasTarget <urn:ujg:podbay-airlock:revoke-other>;
+  oa:hasBody acl:agent.
+<#revoke-self-shown> a oa:Annotation; oa:motivatedBy oa:describing; oa:hasTarget <urn:ujg:podbay-airlock:revoke-self>;
+  oa:hasBody acl:agent.
+<#revoke-applying-shown> a oa:Annotation; oa:motivatedBy oa:describing; oa:hasTarget <urn:ujg:podbay-airlock:revoke-applying>;
+  oa:hasBody acl:agentClass.
+<#revoke-applying-edited> a oa:Annotation; oa:motivatedBy oa:editing; oa:hasTarget <urn:ujg:podbay-airlock:revoke-applying>;
+  oa:hasBody acl:agent, acl:mode.
+<#revoke-wrong-warning-shown> a oa:Annotation; oa:motivatedBy oa:describing; oa:hasTarget <urn:ujg:podbay-airlock:revoke-wrong-warning>;
+  oa:hasBody acl:agentClass, acl:default.
+<#revoke-wrong-warning-edited> a oa:Annotation; oa:motivatedBy oa:editing; oa:hasTarget <urn:ujg:podbay-airlock:revoke-wrong-warning>;
+  oa:hasBody acl:agent, acl:mode.
+<#revoke-half-shown> a oa:Annotation; oa:motivatedBy oa:describing; oa:hasTarget <urn:ujg:podbay-airlock:revoke-half>;
+  oa:hasBody acl:agentClass, acl:default.
+<#revoke-half-edited> a oa:Annotation; oa:motivatedBy oa:editing; oa:hasTarget <urn:ujg:podbay-airlock:revoke-half>;
+  oa:hasBody acl:agent, acl:mode.
+<#revoke-error-shown> a oa:Annotation; oa:motivatedBy oa:describing; oa:hasTarget <urn:ujg:podbay-airlock:revoke-error>;
+  oa:hasBody ldp:contains, rdf:type, stat:size, dcterms:modified.
+
+<urn:ujg:podbay-airlock:app-loading-pod> sdo:potentialAction <#app-loading-pod-1>, <#app-loading-pod-2>.
+<#app-loading-pod-1> a sdo:ReadAction; sdo:position 1; sdo:description "Where the pod is. If the profile doesn’t say, the app takes the domain of the WebID."@en;
+  sdo:target [ a sdo:EntryPoint; sdo:httpMethod "GET"; sdo:urlTemplate "{webid}" ];
+  dcterms:conformsTo <#ProfileShape>;
+  dcterms:source <https://github.com/insano10/podbay/blob/5bbf59ef5633db02ff156b5d5db0ac459a6c93b8/apps/airlock/src/podbay/airlock/pod.cljs#L26>.
+<#app-loading-pod-2> a sdo:ReadAction; sdo:position 2; sdo:description "What is at the top of the pod."@en;
+  sdo:target [ a sdo:EntryPoint; sdo:httpMethod "GET"; sdo:urlTemplate "{pod}" ];
+  dcterms:conformsTo <#ContainerShape>;
+  dcterms:source <https://github.com/insano10/podbay/blob/5bbf59ef5633db02ff156b5d5db0ac459a6c93b8/apps/airlock/src/podbay/airlock/pod.cljs#L80>.
+
+<urn:ujg:podbay-airlock:app-t7> sdo:potentialAction <#app-t7-1>.
+<#app-t7-1> a sdo:ReadAction; sdo:position 1; sdo:description "Fails. The app doesn’t guess an address then, so nothing opens."@en;
+  sdo:target [ a sdo:EntryPoint; sdo:httpMethod "GET"; sdo:urlTemplate "{webid}" ];
+  dcterms:conformsTo <#ProfileShape>;
+  dcterms:source <https://github.com/insano10/podbay/blob/5bbf59ef5633db02ff156b5d5db0ac459a6c93b8/apps/airlock/src/podbay/airlock/pod.cljs#L26>.
+
+<urn:ujg:podbay-airlock:browse-loading> sdo:potentialAction <#browse-loading-1>.
+<#browse-loading-1> a sdo:ReadAction; sdo:position 1; sdo:description "One request for the whole list, with type, size and date. Tried up to four times if the server has a problem."@en;
+  sdo:target [ a sdo:EntryPoint; sdo:httpMethod "GET"; sdo:urlTemplate "{pod}{container}/" ];
+  dcterms:conformsTo <#ContainerShape>;
+  dcterms:source <https://github.com/insano10/podbay/blob/5bbf59ef5633db02ff156b5d5db0ac459a6c93b8/apps/airlock/src/podbay/airlock/pod.cljs#L80>.
+
+<urn:ujg:podbay-airlock:browse-t3> sdo:potentialAction <#browse-t3-1>.
+<#browse-t3-1> a sdo:ReadAction; sdo:position 1; sdo:description "Refused by the pod, or it fails."@en;
+  sdo:target [ a sdo:EntryPoint; sdo:httpMethod "GET"; sdo:urlTemplate "{pod}{container}/" ];
+  dcterms:conformsTo <#ContainerShape>;
+  dcterms:source <https://github.com/insano10/podbay/blob/5bbf59ef5633db02ff156b5d5db0ac459a6c93b8/apps/airlock/src/podbay/airlock/pod.cljs#L80>.
+
+<urn:ujg:podbay-airlock:browse-attached> sdo:potentialAction <#browse-attached-1>.
+<#browse-attached-1> a sdo:ReadAction; sdo:position 1; sdo:description "One request for each row, to find out what is attached to it."@en;
+  sdo:target [ a sdo:EntryPoint; sdo:httpMethod "HEAD"; sdo:urlTemplate "{pod}{container}/{file}" ];
+  dcterms:source <https://github.com/insano10/podbay/blob/5bbf59ef5633db02ff156b5d5db0ac459a6c93b8/apps/airlock/src/podbay/airlock/pod.cljs#L155>.
+
+<urn:ujg:podbay-airlock:browse-t8> sdo:potentialAction <#browse-t8-1>.
+<#browse-t8-1> a sdo:ReadAction; sdo:position 1; sdo:description "The access rules, opened as text like any other file."@en;
+  sdo:target [ a sdo:EntryPoint; sdo:httpMethod "GET"; sdo:urlTemplate "{pod}{container}/{file}.acl" ];
+  dcterms:conformsTo <#AuthorizationShape>;
+  dcterms:source <https://github.com/insano10/podbay/blob/5bbf59ef5633db02ff156b5d5db0ac459a6c93b8/apps/airlock/src/podbay/airlock/pod.cljs#L122>.
+
+<urn:ujg:podbay-airlock:view-opening> sdo:potentialAction <#view-opening-1>.
+<#view-opening-1> a sdo:ReadAction; sdo:position 1; sdo:description "The whole file, always checked with the pod and never just from the browser’s memory."@en;
+  sdo:target [ a sdo:EntryPoint; sdo:httpMethod "GET"; sdo:urlTemplate "{pod}{container}/{file}" ];
+  dcterms:source <https://github.com/insano10/podbay/blob/5bbf59ef5633db02ff156b5d5db0ac459a6c93b8/apps/airlock/src/podbay/airlock/pod.cljs#L122>.
+
+<urn:ujg:podbay-airlock:view-t4> sdo:potentialAction <#view-t4-1>.
+<#view-t4-1> a sdo:ReadAction; sdo:position 1; sdo:description "Refused by the pod. Its message is shown in place of the file."@en;
+  sdo:target [ a sdo:EntryPoint; sdo:httpMethod "GET"; sdo:urlTemplate "{pod}{container}/{file}" ];
+  dcterms:source <https://github.com/insano10/podbay/blob/5bbf59ef5633db02ff156b5d5db0ac459a6c93b8/apps/airlock/src/podbay/airlock/pod.cljs#L122>.
+
+<urn:ujg:podbay-airlock:view-t15> sdo:potentialAction <#view-t15-1>.
+<#view-t15-1> a sdo:ReadAction; sdo:position 1; sdo:description "The access rules, opened as text. The other attached resource is the file’s description."@en;
+  sdo:target [ a sdo:EntryPoint; sdo:httpMethod "GET"; sdo:urlTemplate "{pod}{container}/{file}.acl" ];
+  dcterms:conformsTo <#AuthorizationShape>;
+  dcterms:source <https://github.com/insano10/podbay/blob/5bbf59ef5633db02ff156b5d5db0ac459a6c93b8/apps/airlock/src/podbay/airlock/pod.cljs#L122>.
+
+<urn:ujg:podbay-airlock:menu-raw> sdo:potentialAction <#menu-raw-1>.
+<#menu-raw-1> a sdo:ReadAction; sdo:position 1; sdo:description "Sent by the browser itself in a new tab, without the sign-in."@en;
+  sdo:target [ a sdo:EntryPoint; sdo:httpMethod "GET"; sdo:urlTemplate "{pod}{container}/{file}" ];
+  dcterms:source <https://github.com/insano10/podbay/blob/5bbf59ef5633db02ff156b5d5db0ac459a6c93b8/apps/airlock/src/podbay/airlock/views.cljs#L556>.
+
+<urn:ujg:podbay-airlock:edit-t1> sdo:potentialAction <#edit-t1-1>.
+<#edit-t1-1> a sdo:UpdateAction; sdo:position 1; sdo:description "The whole text, exactly as typed. Only accepted if nobody changed the file since you opened it."@en;
+  sdo:target [ a sdo:EntryPoint; sdo:httpMethod "PUT"; sdo:urlTemplate "{pod}{container}/{file}" ];
+  dcterms:source <https://github.com/insano10/podbay/blob/5bbf59ef5633db02ff156b5d5db0ac459a6c93b8/apps/airlock/src/podbay/airlock/pod.cljs#L555>.
+
+<urn:ujg:podbay-airlock:edit-t3> sdo:potentialAction <#edit-t3-1>, <#edit-t3-2>.
+<#edit-t3-1> a sdo:ReadAction; sdo:position 1; sdo:description "Only if the pod didn’t name the new version of the file: asks for it, so you can save again."@en;
+  sdo:target [ a sdo:EntryPoint; sdo:httpMethod "HEAD"; sdo:urlTemplate "{pod}{container}/{file}" ];
+  dcterms:source <https://github.com/insano10/podbay/blob/5bbf59ef5633db02ff156b5d5db0ac459a6c93b8/apps/airlock/src/podbay/airlock/pod.cljs#L548>.
+<#edit-t3-2> a sdo:ReadAction; sdo:position 2; sdo:description "Reads the list again, for the new size and date."@en;
+  sdo:target [ a sdo:EntryPoint; sdo:httpMethod "GET"; sdo:urlTemplate "{pod}{container}/" ];
+  dcterms:conformsTo <#ContainerShape>;
+  dcterms:source <https://github.com/insano10/podbay/blob/5bbf59ef5633db02ff156b5d5db0ac459a6c93b8/apps/airlock/src/podbay/airlock/pod.cljs#L80>.
+
+<urn:ujg:podbay-airlock:edit-t4> sdo:potentialAction <#edit-t4-1>, <#edit-t4-2>.
+<#edit-t4-1> a sdo:UpdateAction; sdo:position 1; sdo:description "Refused by the pod: somebody else changed the file."@en;
+  sdo:target [ a sdo:EntryPoint; sdo:httpMethod "PUT"; sdo:urlTemplate "{pod}{container}/{file}" ];
+  dcterms:source <https://github.com/insano10/podbay/blob/5bbf59ef5633db02ff156b5d5db0ac459a6c93b8/apps/airlock/src/podbay/airlock/pod.cljs#L555>.
+<#edit-t4-2> a sdo:ReadAction; sdo:position 2; sdo:description "Checks whether the file really has another version now. If not, the app saves once more without the condition."@en;
+  sdo:target [ a sdo:EntryPoint; sdo:httpMethod "HEAD"; sdo:urlTemplate "{pod}{container}/{file}" ];
+  dcterms:source <https://github.com/insano10/podbay/blob/5bbf59ef5633db02ff156b5d5db0ac459a6c93b8/apps/airlock/src/podbay/airlock/pod.cljs#L548>.
+
+<urn:ujg:podbay-airlock:edit-t5> sdo:potentialAction <#edit-t5-1>.
+<#edit-t5-1> a sdo:UpdateAction; sdo:position 1; sdo:description "Refused by the pod. Your text stays in the editor."@en;
+  sdo:target [ a sdo:EntryPoint; sdo:httpMethod "PUT"; sdo:urlTemplate "{pod}{container}/{file}" ];
+  dcterms:source <https://github.com/insano10/podbay/blob/5bbf59ef5633db02ff156b5d5db0ac459a6c93b8/apps/airlock/src/podbay/airlock/pod.cljs#L555>.
+
+<urn:ujg:podbay-airlock:upload-t3> sdo:potentialAction <#upload-t3-1>.
+<#upload-t3-1> a sdo:UpdateAction; sdo:position 1; sdo:description "One request per file, all at the same time. Files whose name is in the list already are left out."@en;
+  sdo:target [ a sdo:EntryPoint; sdo:httpMethod "PUT"; sdo:urlTemplate "{pod}{container}/{file}" ];
+  dcterms:source <https://github.com/insano10/podbay/blob/5bbf59ef5633db02ff156b5d5db0ac459a6c93b8/apps/airlock/src/podbay/airlock/pod.cljs#L658>.
+
+<urn:ujg:podbay-airlock:upload-t5> sdo:potentialAction <#upload-t5-1>.
+<#upload-t5-1> a sdo:UpdateAction; sdo:position 1; sdo:description "One request per file, all at the same time. Files whose name is in the list already are left out."@en;
+  sdo:target [ a sdo:EntryPoint; sdo:httpMethod "PUT"; sdo:urlTemplate "{pod}{container}/{file}" ];
+  dcterms:source <https://github.com/insano10/podbay/blob/5bbf59ef5633db02ff156b5d5db0ac459a6c93b8/apps/airlock/src/podbay/airlock/pod.cljs#L658>.
+
+<urn:ujg:podbay-airlock:upload-t7> sdo:potentialAction <#upload-t7-1>.
+<#upload-t7-1> a sdo:ReadAction; sdo:position 1; sdo:description "Reads the list again."@en;
+  sdo:target [ a sdo:EntryPoint; sdo:httpMethod "GET"; sdo:urlTemplate "{pod}{container}/" ];
+  dcterms:conformsTo <#ContainerShape>;
+  dcterms:source <https://github.com/insano10/podbay/blob/5bbf59ef5633db02ff156b5d5db0ac459a6c93b8/apps/airlock/src/podbay/airlock/pod.cljs#L80>.
+
+<urn:ujg:podbay-airlock:upload-t8> sdo:potentialAction <#upload-t8-1>, <#upload-t8-2>.
+<#upload-t8-1> a sdo:UpdateAction; sdo:position 1; sdo:description "Refused by the pod. Other files may have arrived."@en;
+  sdo:target [ a sdo:EntryPoint; sdo:httpMethod "PUT"; sdo:urlTemplate "{pod}{container}/{file}" ];
+  dcterms:source <https://github.com/insano10/podbay/blob/5bbf59ef5633db02ff156b5d5db0ac459a6c93b8/apps/airlock/src/podbay/airlock/pod.cljs#L658>.
+<#upload-t8-2> a sdo:ReadAction; sdo:position 2; sdo:description "Reads the list again, to show which files arrived."@en;
+  sdo:target [ a sdo:EntryPoint; sdo:httpMethod "GET"; sdo:urlTemplate "{pod}{container}/" ];
+  dcterms:conformsTo <#ContainerShape>;
+  dcterms:source <https://github.com/insano10/podbay/blob/5bbf59ef5633db02ff156b5d5db0ac459a6c93b8/apps/airlock/src/podbay/airlock/pod.cljs#L80>.
+
+<urn:ujg:podbay-airlock:create-t1> sdo:potentialAction <#create-t1-1>.
+<#create-t1-1> a sdo:UpdateAction; sdo:position 1; sdo:description "An empty file. Its type is guessed from the ending of the name."@en;
+  sdo:target [ a sdo:EntryPoint; sdo:httpMethod "PUT"; sdo:urlTemplate "{pod}{container}/{file}" ];
+  dcterms:source <https://github.com/insano10/podbay/blob/5bbf59ef5633db02ff156b5d5db0ac459a6c93b8/apps/airlock/src/podbay/airlock/pod.cljs#L644>.
+
+<urn:ujg:podbay-airlock:create-t2> sdo:potentialAction <#create-t2-1>.
+<#create-t2-1> a sdo:UpdateAction; sdo:position 1; sdo:description "An empty container. The pod refuses if there is one already."@en;
+  sdo:target [ a sdo:EntryPoint; sdo:httpMethod "PUT"; sdo:urlTemplate "{pod}{container}/{newContainer}/" ];
+  dcterms:source <https://github.com/insano10/podbay/blob/5bbf59ef5633db02ff156b5d5db0ac459a6c93b8/apps/airlock/src/podbay/airlock/pod.cljs#L683>.
+
+<urn:ujg:podbay-airlock:create-t7> sdo:potentialAction <#create-t7-1>, <#create-t7-2>.
+<#create-t7-1> a sdo:ReadAction; sdo:position 1; sdo:description "Reads the list again."@en;
+  sdo:target [ a sdo:EntryPoint; sdo:httpMethod "GET"; sdo:urlTemplate "{pod}{container}/" ];
+  dcterms:conformsTo <#ContainerShape>;
+  dcterms:source <https://github.com/insano10/podbay/blob/5bbf59ef5633db02ff156b5d5db0ac459a6c93b8/apps/airlock/src/podbay/airlock/pod.cljs#L80>.
+<#create-t7-2> a sdo:ReadAction; sdo:position 2; sdo:description "Opens the new, empty file for editing."@en;
+  sdo:target [ a sdo:EntryPoint; sdo:httpMethod "GET"; sdo:urlTemplate "{pod}{container}/{file}" ];
+  dcterms:source <https://github.com/insano10/podbay/blob/5bbf59ef5633db02ff156b5d5db0ac459a6c93b8/apps/airlock/src/podbay/airlock/pod.cljs#L122>.
+
+<urn:ujg:podbay-airlock:create-t8> sdo:potentialAction <#create-t8-1>.
+<#create-t8-1> a sdo:ReadAction; sdo:position 1; sdo:description "Reads the list again."@en;
+  sdo:target [ a sdo:EntryPoint; sdo:httpMethod "GET"; sdo:urlTemplate "{pod}{container}/" ];
+  dcterms:conformsTo <#ContainerShape>;
+  dcterms:source <https://github.com/insano10/podbay/blob/5bbf59ef5633db02ff156b5d5db0ac459a6c93b8/apps/airlock/src/podbay/airlock/pod.cljs#L80>.
+
+<urn:ujg:podbay-airlock:move-t1> sdo:potentialAction <#move-t1-1>, <#move-t1-2>, <#move-t1-3>, <#move-t1-4>, <#move-t1-5>, <#move-t1-6>.
+<#move-t1-1> a sdo:UpdateAction; sdo:position 1; sdo:description "Only for a container: creates it at the new address. If there is one already, the files go into it."@en;
+  sdo:target [ a sdo:EntryPoint; sdo:httpMethod "PUT"; sdo:urlTemplate "{pod}{newContainer}/" ];
+  dcterms:source <https://github.com/insano10/podbay/blob/5bbf59ef5633db02ff156b5d5db0ac459a6c93b8/apps/airlock/src/podbay/airlock/pod.cljs#L717>.
+<#move-t1-2> a sdo:ReadAction; sdo:position 2; sdo:description "Only for a container: which files are in it. The same follows for each container below."@en;
+  sdo:target [ a sdo:EntryPoint; sdo:httpMethod "GET"; sdo:urlTemplate "{pod}{container}/" ];
+  dcterms:conformsTo <#ContainerShape>;
+  dcterms:source <https://github.com/insano10/podbay/blob/5bbf59ef5633db02ff156b5d5db0ac459a6c93b8/apps/airlock/src/podbay/airlock/pod.cljs#L80>.
+<#move-t1-3> a sdo:ReadAction; sdo:position 3; sdo:description "Reads the whole file. There is no request for moving, so the app copies it."@en;
+  sdo:target [ a sdo:EntryPoint; sdo:httpMethod "GET"; sdo:urlTemplate "{pod}{container}/{file}" ];
+  dcterms:source <https://github.com/insano10/podbay/blob/5bbf59ef5633db02ff156b5d5db0ac459a6c93b8/apps/airlock/src/podbay/airlock/pod.cljs#L701>.
+<#move-t1-4> a sdo:UpdateAction; sdo:position 4; sdo:description "Saves the copy at the new address. It gets the access rules of the new place."@en;
+  sdo:target [ a sdo:EntryPoint; sdo:httpMethod "PUT"; sdo:urlTemplate "{pod}{newContainer}/{newName}" ];
+  dcterms:source <https://github.com/insano10/podbay/blob/5bbf59ef5633db02ff156b5d5db0ac459a6c93b8/apps/airlock/src/podbay/airlock/pod.cljs#L701>.
+<#move-t1-5> a sdo:DeleteAction; sdo:position 5; sdo:description "Then deletes the old file. Links to it lead nowhere."@en;
+  sdo:target [ a sdo:EntryPoint; sdo:httpMethod "DELETE"; sdo:urlTemplate "{pod}{container}/{file}" ];
+  dcterms:source <https://github.com/insano10/podbay/blob/5bbf59ef5633db02ff156b5d5db0ac459a6c93b8/apps/airlock/src/podbay/airlock/pod.cljs#L701>.
+<#move-t1-6> a sdo:DeleteAction; sdo:position 6; sdo:description "Only for a container: deletes the old one, empty by now."@en;
+  sdo:target [ a sdo:EntryPoint; sdo:httpMethod "DELETE"; sdo:urlTemplate "{pod}{container}/" ];
+  dcterms:source <https://github.com/insano10/podbay/blob/5bbf59ef5633db02ff156b5d5db0ac459a6c93b8/apps/airlock/src/podbay/airlock/pod.cljs#L717>.
+
+<urn:ujg:podbay-airlock:move-t5> sdo:potentialAction <#move-t5-1>.
+<#move-t5-1> a sdo:ReadAction; sdo:position 1; sdo:description "Reads the list again."@en;
+  sdo:target [ a sdo:EntryPoint; sdo:httpMethod "GET"; sdo:urlTemplate "{pod}{container}/" ];
+  dcterms:conformsTo <#ContainerShape>;
+  dcterms:source <https://github.com/insano10/podbay/blob/5bbf59ef5633db02ff156b5d5db0ac459a6c93b8/apps/airlock/src/podbay/airlock/pod.cljs#L80>.
+
+<urn:ujg:podbay-airlock:move-t6> sdo:potentialAction <#move-t6-1>.
+<#move-t6-1> a sdo:UpdateAction; sdo:position 1; sdo:description "Replaces the file that was there, without a question."@en;
+  sdo:target [ a sdo:EntryPoint; sdo:httpMethod "PUT"; sdo:urlTemplate "{pod}{newContainer}/{newName}" ];
+  dcterms:source <https://github.com/insano10/podbay/blob/5bbf59ef5633db02ff156b5d5db0ac459a6c93b8/apps/airlock/src/podbay/airlock/pod.cljs#L701>.
+
+<urn:ujg:podbay-airlock:move-t8> sdo:potentialAction <#move-t8-1>.
+<#move-t8-1> a sdo:ReadAction; sdo:position 1; sdo:description "Reads the list again. Files that were copied but not deleted are now in both places."@en;
+  sdo:target [ a sdo:EntryPoint; sdo:httpMethod "GET"; sdo:urlTemplate "{pod}{container}/" ];
+  dcterms:conformsTo <#ContainerShape>;
+  dcterms:source <https://github.com/insano10/podbay/blob/5bbf59ef5633db02ff156b5d5db0ac459a6c93b8/apps/airlock/src/podbay/airlock/pod.cljs#L80>.
+
+<urn:ujg:podbay-airlock:delete-t1> sdo:potentialAction <#delete-t1-1>.
+<#delete-t1-1> a sdo:DeleteAction; sdo:position 1; sdo:description "The file is gone for good; there is no bin. For a container the request goes to its own address."@en;
+  sdo:target [ a sdo:EntryPoint; sdo:httpMethod "DELETE"; sdo:urlTemplate "{pod}{container}/{file}" ];
+  dcterms:source <https://github.com/insano10/podbay/blob/5bbf59ef5633db02ff156b5d5db0ac459a6c93b8/apps/airlock/src/podbay/airlock/pod.cljs#L592>.
+
+<urn:ujg:podbay-airlock:delete-t3> sdo:potentialAction <#delete-t3-1>, <#delete-t3-2>, <#delete-t3-3>.
+<#delete-t3-1> a sdo:ReadAction; sdo:position 1; sdo:description "What is in the container, and in each container below it."@en;
+  sdo:target [ a sdo:EntryPoint; sdo:httpMethod "GET"; sdo:urlTemplate "{pod}{container}/" ];
+  dcterms:conformsTo <#ContainerShape>;
+  dcterms:source <https://github.com/insano10/podbay/blob/5bbf59ef5633db02ff156b5d5db0ac459a6c93b8/apps/airlock/src/podbay/airlock/pod.cljs#L80>.
+<#delete-t3-2> a sdo:DeleteAction; sdo:position 2; sdo:description "Every file, one request each."@en;
+  sdo:target [ a sdo:EntryPoint; sdo:httpMethod "DELETE"; sdo:urlTemplate "{pod}{container}/{file}" ];
+  dcterms:source <https://github.com/insano10/podbay/blob/5bbf59ef5633db02ff156b5d5db0ac459a6c93b8/apps/airlock/src/podbay/airlock/pod.cljs#L602>.
+<#delete-t3-3> a sdo:DeleteAction; sdo:position 3; sdo:description "The empty container, last of all."@en;
+  sdo:target [ a sdo:EntryPoint; sdo:httpMethod "DELETE"; sdo:urlTemplate "{pod}{container}/" ];
+  dcterms:source <https://github.com/insano10/podbay/blob/5bbf59ef5633db02ff156b5d5db0ac459a6c93b8/apps/airlock/src/podbay/airlock/pod.cljs#L602>.
+
+<urn:ujg:podbay-airlock:delete-t5> sdo:potentialAction <#delete-t5-1>.
+<#delete-t5-1> a sdo:ReadAction; sdo:position 1; sdo:description "Reads the list again."@en;
+  sdo:target [ a sdo:EntryPoint; sdo:httpMethod "GET"; sdo:urlTemplate "{pod}{container}/" ];
+  dcterms:conformsTo <#ContainerShape>;
+  dcterms:source <https://github.com/insano10/podbay/blob/5bbf59ef5633db02ff156b5d5db0ac459a6c93b8/apps/airlock/src/podbay/airlock/pod.cljs#L80>.
+
+<urn:ujg:podbay-airlock:delete-t6> sdo:potentialAction <#delete-t6-1>, <#delete-t6-2>.
+<#delete-t6-1> a sdo:DeleteAction; sdo:position 1; sdo:description "Refused by the pod, for example because something is still in it."@en;
+  sdo:target [ a sdo:EntryPoint; sdo:httpMethod "DELETE"; sdo:urlTemplate "{pod}{container}/" ];
+  dcterms:source <https://github.com/insano10/podbay/blob/5bbf59ef5633db02ff156b5d5db0ac459a6c93b8/apps/airlock/src/podbay/airlock/pod.cljs#L592>.
+<#delete-t6-2> a sdo:ReadAction; sdo:position 2; sdo:description "Reads the list again, to show what is left."@en;
+  sdo:target [ a sdo:EntryPoint; sdo:httpMethod "GET"; sdo:urlTemplate "{pod}{container}/" ];
+  dcterms:conformsTo <#ContainerShape>;
+  dcterms:source <https://github.com/insano10/podbay/blob/5bbf59ef5633db02ff156b5d5db0ac459a6c93b8/apps/airlock/src/podbay/airlock/pod.cljs#L80>.
+
+<urn:ujg:podbay-airlock:sharing-checking> sdo:potentialAction <#sharing-checking-1>, <#sharing-checking-2>, <#sharing-checking-3>, <#sharing-checking-4>, <#sharing-checking-5>.
+<#sharing-checking-1> a sdo:ReadAction; sdo:position 1; sdo:description "Finds out where the access rules are, and which of the two permission systems the pod uses."@en;
+  sdo:target [ a sdo:EntryPoint; sdo:httpMethod "HEAD"; sdo:urlTemplate "{pod}{container}/{file}" ];
+  dcterms:source <https://github.com/insano10/podbay/blob/5bbf59ef5633db02ff156b5d5db0ac459a6c93b8/apps/airlock/src/podbay/airlock/pod.cljs#L247>.
+<#sharing-checking-2> a sdo:ReadAction; sdo:position 2; sdo:description "Part of the same check: does the address of the rules belong to the other system, ACP?"@en;
+  sdo:target [ a sdo:EntryPoint; sdo:httpMethod "HEAD"; sdo:urlTemplate "{pod}{container}/{file}.acl" ];
+  dcterms:source <https://github.com/insano10/podbay/blob/5bbf59ef5633db02ff156b5d5db0ac459a6c93b8/apps/airlock/src/podbay/airlock/pod.cljs#L247>.
+<#sharing-checking-3> a sdo:ReadAction; sdo:position 3; sdo:description "The same file once more, this time asked for as RDF. The library needs that to get to the rules."@en;
+  sdo:target [ a sdo:EntryPoint; sdo:httpMethod "GET"; sdo:urlTemplate "{pod}{container}/{file}" ];
+  dcterms:source <https://github.com/insano10/podbay/blob/5bbf59ef5633db02ff156b5d5db0ac459a6c93b8/apps/airlock/src/podbay/airlock/pod.cljs#L247>.
+<#sharing-checking-4> a sdo:ReadAction; sdo:position 4; sdo:description "The file’s own rules. Not found means it has none and follows its container."@en;
+  sdo:target [ a sdo:EntryPoint; sdo:httpMethod "GET"; sdo:urlTemplate "{pod}{container}/{file}.acl" ];
+  dcterms:conformsTo <#AuthorizationShape>;
+  dcterms:source <https://github.com/insano10/podbay/blob/5bbf59ef5633db02ff156b5d5db0ac459a6c93b8/apps/airlock/src/podbay/airlock/pod.cljs#L247>.
+<#sharing-checking-5> a sdo:ReadAction; sdo:position 5; sdo:description "Goes up container by container until there are rules: what the file inherits."@en;
+  sdo:target [ a sdo:EntryPoint; sdo:httpMethod "GET"; sdo:urlTemplate "{pod}{container}/.acl" ];
+  dcterms:conformsTo <#AuthorizationShape>;
+  dcterms:source <https://github.com/insano10/podbay/blob/5bbf59ef5633db02ff156b5d5db0ac459a6c93b8/apps/airlock/src/podbay/airlock/pod.cljs#L482>.
+
+<urn:ujg:podbay-airlock:sharing-t3> sdo:potentialAction <#sharing-t3-1>.
+<#sharing-t3-1> a sdo:ReadAction; sdo:position 1; sdo:description "Refused: the pod can’t give a picture, a PDF or plain text as RDF, so the app never gets to the rules."@en;
+  sdo:target [ a sdo:EntryPoint; sdo:httpMethod "GET"; sdo:urlTemplate "{pod}{container}/{file}" ];
+  dcterms:source <https://github.com/insano10/podbay/blob/5bbf59ef5633db02ff156b5d5db0ac459a6c93b8/apps/airlock/src/podbay/airlock/pod.cljs#L247>.
+
+<urn:ujg:podbay-airlock:sharing-t4> sdo:potentialAction <#sharing-t4-1>.
+<#sharing-t4-1> a sdo:ReadAction; sdo:position 1; sdo:description "Refused by the owner’s pod. The app takes that for “no rules”."@en;
+  sdo:target [ a sdo:EntryPoint; sdo:httpMethod "GET"; sdo:urlTemplate "{pod}{container}/{file}.acl" ];
+  dcterms:conformsTo <#AuthorizationShape>;
+  dcterms:source <https://github.com/insano10/podbay/blob/5bbf59ef5633db02ff156b5d5db0ac459a6c93b8/apps/airlock/src/podbay/airlock/pod.cljs#L247>.
+
+<urn:ujg:podbay-airlock:sharing-t16> sdo:potentialAction <#sharing-t16-1>.
+<#sharing-t16-1> a sdo:ReadAction; sdo:position 1; sdo:description "The rules once more, opened as text."@en;
+  sdo:target [ a sdo:EntryPoint; sdo:httpMethod "GET"; sdo:urlTemplate "{pod}{container}/{file}.acl" ];
+  dcterms:conformsTo <#AuthorizationShape>;
+  dcterms:source <https://github.com/insano10/podbay/blob/5bbf59ef5633db02ff156b5d5db0ac459a6c93b8/apps/airlock/src/podbay/airlock/pod.cljs#L122>.
+
+<urn:ujg:podbay-airlock:person-t1> sdo:potentialAction <#person-t1-1>, <#person-t1-2>.
+<#person-t1-1> a sdo:UpdateAction; sdo:position 1; sdo:description "Gives this person exactly the rights you ticked. A file without rules of its own gets a copy of its container’s rules first, and no longer follows the container."@en;
+  sdo:target [ a sdo:EntryPoint; sdo:httpMethod "PATCH"; sdo:urlTemplate "{pod}{container}/{file}.acl" ];
+  dcterms:conformsTo <#AuthorizationShape>;
+  dcterms:source <https://github.com/insano10/podbay/blob/5bbf59ef5633db02ff156b5d5db0ac459a6c93b8/shared/src/podbay/shared/access.cljs#L56>.
+<#person-t1-2> a sdo:UpdateAction; sdo:position 2; sdo:description "Only for a container: a second rule, so that the person also gets what is inside."@en;
+  sdo:target [ a sdo:EntryPoint; sdo:httpMethod "PATCH"; sdo:urlTemplate "{pod}{container}/.acl" ];
+  dcterms:conformsTo <#AuthorizationShape>;
+  dcterms:source <https://github.com/insano10/podbay/blob/5bbf59ef5633db02ff156b5d5db0ac459a6c93b8/shared/src/podbay/shared/access.cljs#L190>.
+
+<urn:ujg:podbay-airlock:person-t3> sdo:potentialAction <#person-t3-1>.
+<#person-t3-1> a sdo:UpdateAction; sdo:position 1; sdo:description "Shares only the container itself. There is no second request for what is inside."@en;
+  sdo:target [ a sdo:EntryPoint; sdo:httpMethod "PATCH"; sdo:urlTemplate "{pod}{container}/.acl" ];
+  dcterms:conformsTo <#AuthorizationShape>;
+  dcterms:source <https://github.com/insano10/podbay/blob/5bbf59ef5633db02ff156b5d5db0ac459a6c93b8/shared/src/podbay/shared/access.cljs#L56>.
+
+<urn:ujg:podbay-airlock:person-container-wac> sdo:potentialAction <#person-container-wac-1>.
+<#person-container-wac-1> a sdo:ReadAction; sdo:position 1; sdo:description "Checks one file in the container: can the person read it now?"@en;
+  sdo:target [ a sdo:EntryPoint; sdo:httpMethod "GET"; sdo:urlTemplate "{pod}{container}/{file}.acl" ];
+  dcterms:conformsTo <#AuthorizationShape>;
+  dcterms:source <https://github.com/insano10/podbay/blob/5bbf59ef5633db02ff156b5d5db0ac459a6c93b8/apps/airlock/src/podbay/airlock/pod.cljs#L298>.
+
+<urn:ujg:podbay-airlock:person-t8> sdo:potentialAction <#person-t8-1>.
+<#person-t8-1> a sdo:UpdateAction; sdo:position 1; sdo:description "The second rule, refused by the pod. The person can open the container, but not what is inside."@en;
+  sdo:target [ a sdo:EntryPoint; sdo:httpMethod "PATCH"; sdo:urlTemplate "{pod}{container}/.acl" ];
+  dcterms:conformsTo <#AuthorizationShape>;
+  dcterms:source <https://github.com/insano10/podbay/blob/5bbf59ef5633db02ff156b5d5db0ac459a6c93b8/shared/src/podbay/shared/access.cljs#L190>.
+
+<urn:ujg:podbay-airlock:person-t10> sdo:potentialAction <#person-t10-1>.
+<#person-t10-1> a sdo:UpdateAction; sdo:position 1; sdo:description "Refused by the pod. The app doesn’t tell you."@en;
+  sdo:target [ a sdo:EntryPoint; sdo:httpMethod "PATCH"; sdo:urlTemplate "{pod}{container}/{file}.acl" ];
+  dcterms:conformsTo <#AuthorizationShape>;
+  dcterms:source <https://github.com/insano10/podbay/blob/5bbf59ef5633db02ff156b5d5db0ac459a6c93b8/shared/src/podbay/shared/access.cljs#L56>.
+
+<urn:ujg:podbay-airlock:public-t1> sdo:potentialAction <#public-t1-1>, <#public-t1-2>.
+<#public-t1-1> a sdo:UpdateAction; sdo:position 1; sdo:description "Lets everyone read, with or without an account. A file without rules of its own gets a copy of its container’s rules first, and no longer follows the container."@en;
+  sdo:target [ a sdo:EntryPoint; sdo:httpMethod "PATCH"; sdo:urlTemplate "{pod}{container}/{file}.acl" ];
+  dcterms:conformsTo <#AuthorizationShape>;
+  dcterms:source <https://github.com/insano10/podbay/blob/5bbf59ef5633db02ff156b5d5db0ac459a6c93b8/shared/src/podbay/shared/access.cljs#L64>.
+<#public-t1-2> a sdo:UpdateAction; sdo:position 2; sdo:description "Only for a container: a second rule, so that everyone can also read what is inside."@en;
+  sdo:target [ a sdo:EntryPoint; sdo:httpMethod "PATCH"; sdo:urlTemplate "{pod}{container}/.acl" ];
+  dcterms:conformsTo <#AuthorizationShape>;
+  dcterms:source <https://github.com/insano10/podbay/blob/5bbf59ef5633db02ff156b5d5db0ac459a6c93b8/shared/src/podbay/shared/access.cljs#L190>.
+
+<urn:ujg:podbay-airlock:public-t5> sdo:potentialAction <#public-t5-1>.
+<#public-t5-1> a sdo:UpdateAction; sdo:position 1; sdo:description "The second rule, refused by the pod."@en;
+  sdo:target [ a sdo:EntryPoint; sdo:httpMethod "PATCH"; sdo:urlTemplate "{pod}{container}/.acl" ];
+  dcterms:conformsTo <#AuthorizationShape>;
+  dcterms:source <https://github.com/insano10/podbay/blob/5bbf59ef5633db02ff156b5d5db0ac459a6c93b8/shared/src/podbay/shared/access.cljs#L190>.
+
+<urn:ujg:podbay-airlock:public-removing> sdo:potentialAction <#public-removing-1>, <#public-removing-2>.
+<#public-removing-1> a sdo:UpdateAction; sdo:position 1; sdo:description "Takes reading away from everyone again."@en;
+  sdo:target [ a sdo:EntryPoint; sdo:httpMethod "PATCH"; sdo:urlTemplate "{pod}{container}/{file}.acl" ];
+  dcterms:conformsTo <#AuthorizationShape>;
+  dcterms:source <https://github.com/insano10/podbay/blob/5bbf59ef5633db02ff156b5d5db0ac459a6c93b8/shared/src/podbay/shared/access.cljs#L64>.
+<#public-removing-2> a sdo:UpdateAction; sdo:position 2; sdo:description "Only for a container: the same for what is inside."@en;
+  sdo:target [ a sdo:EntryPoint; sdo:httpMethod "PATCH"; sdo:urlTemplate "{pod}{container}/.acl" ];
+  dcterms:conformsTo <#AuthorizationShape>;
+  dcterms:source <https://github.com/insano10/podbay/blob/5bbf59ef5633db02ff156b5d5db0ac459a6c93b8/shared/src/podbay/shared/access.cljs#L190>.
+
+<urn:ujg:podbay-airlock:signed-in-applying> sdo:potentialAction <#signed-in-applying-1>.
+<#signed-in-applying-1> a sdo:UpdateAction; sdo:position 1; sdo:description "Lets everyone who is signed in add something, but not read. A file without rules of its own gets a copy of its container’s rules first, and no longer follows the container."@en;
+  sdo:target [ a sdo:EntryPoint; sdo:httpMethod "PATCH"; sdo:urlTemplate "{pod}{container}/{file}.acl" ];
+  dcterms:conformsTo <#AuthorizationShape>;
+  dcterms:source <https://github.com/insano10/podbay/blob/5bbf59ef5633db02ff156b5d5db0ac459a6c93b8/shared/src/podbay/shared/access.cljs#L151>.
+
+<urn:ujg:podbay-airlock:signed-in-t3> sdo:potentialAction <#signed-in-t3-1>.
+<#signed-in-t3-1> a sdo:UpdateAction; sdo:position 1; sdo:description "Meant to clear an older rule for what is inside, but it removes the rule that was just written."@en;
+  sdo:target [ a sdo:EntryPoint; sdo:httpMethod "PATCH"; sdo:urlTemplate "{pod}{container}/.acl" ];
+  dcterms:conformsTo <#AuthorizationShape>;
+  dcterms:source <https://github.com/insano10/podbay/blob/5bbf59ef5633db02ff156b5d5db0ac459a6c93b8/shared/src/podbay/shared/access.cljs#L190>.
+
+<urn:ujg:podbay-airlock:revoke-t3> sdo:potentialAction <#revoke-t3-1>, <#revoke-t3-2>.
+<#revoke-t3-1> a sdo:UpdateAction; sdo:position 1; sdo:description "Takes read, write and control away from this person."@en;
+  sdo:target [ a sdo:EntryPoint; sdo:httpMethod "PATCH"; sdo:urlTemplate "{pod}{container}/{file}.acl" ];
+  dcterms:conformsTo <#AuthorizationShape>;
+  dcterms:source <https://github.com/insano10/podbay/blob/5bbf59ef5633db02ff156b5d5db0ac459a6c93b8/shared/src/podbay/shared/access.cljs#L56>.
+<#revoke-t3-2> a sdo:UpdateAction; sdo:position 2; sdo:description "Only for a container: the same for what is inside."@en;
+  sdo:target [ a sdo:EntryPoint; sdo:httpMethod "PATCH"; sdo:urlTemplate "{pod}{container}/.acl" ];
+  dcterms:conformsTo <#AuthorizationShape>;
+  dcterms:source <https://github.com/insano10/podbay/blob/5bbf59ef5633db02ff156b5d5db0ac459a6c93b8/shared/src/podbay/shared/access.cljs#L190>.
+
+<urn:ujg:podbay-airlock:revoke-t4> sdo:potentialAction <#revoke-t4-1>, <#revoke-t4-2>.
+<#revoke-t4-1> a sdo:UpdateAction; sdo:position 1; sdo:description "Takes read and write away from you. You keep control, so you can give yourself access again."@en;
+  sdo:target [ a sdo:EntryPoint; sdo:httpMethod "PATCH"; sdo:urlTemplate "{pod}{container}/{file}.acl" ];
+  dcterms:conformsTo <#AuthorizationShape>;
+  dcterms:source <https://github.com/insano10/podbay/blob/5bbf59ef5633db02ff156b5d5db0ac459a6c93b8/shared/src/podbay/shared/access.cljs#L56>.
+<#revoke-t4-2> a sdo:UpdateAction; sdo:position 2; sdo:description "Only for a container: the same for what is inside."@en;
+  sdo:target [ a sdo:EntryPoint; sdo:httpMethod "PATCH"; sdo:urlTemplate "{pod}{container}/.acl" ];
+  dcterms:conformsTo <#AuthorizationShape>;
+  dcterms:source <https://github.com/insano10/podbay/blob/5bbf59ef5633db02ff156b5d5db0ac459a6c93b8/shared/src/podbay/shared/access.cljs#L190>.
+
+<urn:ujg:podbay-airlock:revoke-t10> sdo:potentialAction <#revoke-t10-1>.
+<#revoke-t10-1> a sdo:UpdateAction; sdo:position 1; sdo:description "The second change, refused by the pod."@en;
+  sdo:target [ a sdo:EntryPoint; sdo:httpMethod "PATCH"; sdo:urlTemplate "{pod}{container}/.acl" ];
+  dcterms:conformsTo <#AuthorizationShape>;
+  dcterms:source <https://github.com/insano10/podbay/blob/5bbf59ef5633db02ff156b5d5db0ac459a6c93b8/shared/src/podbay/shared/access.cljs#L190>.
+
+<urn:ujg:podbay-airlock:recipient-folder> sdo:potentialAction <#recipient-folder-1>.
+<#recipient-folder-1> a sdo:ReadAction; sdo:position 1; sdo:description "What is in the shared container, from the owner’s pod."@en;
+  sdo:target [ a sdo:EntryPoint; sdo:httpMethod "GET"; sdo:urlTemplate "{ownerPod}{container}/" ];
+  dcterms:conformsTo <#ContainerShape>;
+  dcterms:source <https://github.com/insano10/podbay/blob/5bbf59ef5633db02ff156b5d5db0ac459a6c93b8/apps/airlock/src/podbay/airlock/pod.cljs#L80>.
+
+<urn:ujg:podbay-airlock:recipient-file> sdo:potentialAction <#recipient-file-1>, <#recipient-file-2>.
+<#recipient-file-1> a sdo:ReadAction; sdo:position 1; sdo:description "The whole file, from the owner’s pod. If that pod doesn’t accept the sign-in, the app asks once more without it, so public files still open."@en;
+  sdo:target [ a sdo:EntryPoint; sdo:httpMethod "GET"; sdo:urlTemplate "{ownerPod}{container}/{file}" ];
+  dcterms:source <https://github.com/insano10/podbay/blob/5bbf59ef5633db02ff156b5d5db0ac459a6c93b8/apps/airlock/src/podbay/airlock/pod.cljs#L122>.
+<#recipient-file-2> a sdo:ReadAction; sdo:position 2; sdo:description "Refused by the owner’s pod: only somebody with control may see the rules."@en;
+  sdo:target [ a sdo:EntryPoint; sdo:httpMethod "GET"; sdo:urlTemplate "{ownerPod}{container}/{file}.acl" ];
+  dcterms:conformsTo <#AuthorizationShape>;
+  dcterms:source <https://github.com/insano10/podbay/blob/5bbf59ef5633db02ff156b5d5db0ac459a6c93b8/apps/airlock/src/podbay/airlock/pod.cljs#L247>.
+
+<urn:ujg:podbay-airlock:recipient-write> sdo:potentialAction <#recipient-write-1>.
+<#recipient-write-1> a sdo:UpdateAction; sdo:position 1; sdo:description "A changed or uploaded file, written into the owner’s pod."@en;
+  sdo:target [ a sdo:EntryPoint; sdo:httpMethod "PUT"; sdo:urlTemplate "{ownerPod}{container}/{file}" ];
+  dcterms:source <https://github.com/insano10/podbay/blob/5bbf59ef5633db02ff156b5d5db0ac459a6c93b8/apps/airlock/src/podbay/airlock/pod.cljs#L555>.
+
+<urn:ujg:podbay-airlock:recipient-t6> sdo:potentialAction <#recipient-t6-1>.
+<#recipient-t6-1> a sdo:ReadAction; sdo:position 1; sdo:description "Refused by the owner’s pod."@en;
+  sdo:target [ a sdo:EntryPoint; sdo:httpMethod "GET"; sdo:urlTemplate "{ownerPod}{container}/" ];
+  dcterms:conformsTo <#ContainerShape>;
+  dcterms:source <https://github.com/insano10/podbay/blob/5bbf59ef5633db02ff156b5d5db0ac459a6c93b8/apps/airlock/src/podbay/airlock/pod.cljs#L80>.
+
+<urn:ujg:podbay-airlock:recipient-t7> sdo:potentialAction <#recipient-t7-1>.
+<#recipient-t7-1> a sdo:ReadAction; sdo:position 1; sdo:description "Refused by the owner’s pod."@en;
+  sdo:target [ a sdo:EntryPoint; sdo:httpMethod "GET"; sdo:urlTemplate "{ownerPod}{container}/{file}" ];
+  dcterms:source <https://github.com/insano10/podbay/blob/5bbf59ef5633db02ff156b5d5db0ac459a6c93b8/apps/airlock/src/podbay/airlock/pod.cljs#L122>.
+
+<urn:ujg:podbay-airlock:recipient-raw> sdo:potentialAction <#recipient-raw-1>.
+<#recipient-raw-1> a sdo:ReadAction; sdo:position 1; sdo:description "Sent by the browser itself, without Airlock and without signing in."@en;
+  sdo:target [ a sdo:EntryPoint; sdo:httpMethod "GET"; sdo:urlTemplate "{ownerPod}{container}/{file}" ].
+
+<#ProfileShape> a sh:NodeShape; sh:name "Profile";
+  sh:property [ sh:path pim:storage; sh:order 0; sh:nodeKind sh:IRI; sh:description "The app opens the first one."@en ].
+
+<#ContainerShape> a sh:NodeShape; sh:name "Container";
+  sh:targetClass ldp:Container;
+  sh:property [ sh:path ldp:contains; sh:order 0; sh:node <#EntryShape> ].
+
+<#EntryShape> a sh:NodeShape; sh:name "Entry";
+  sh:property [ sh:path rdf:type; sh:order 0; sh:nodeKind sh:IRI; sh:description "The file type is part of it, if the server says so."@en ];
+  sh:property [ sh:path stat:size; sh:order 1; sh:datatype xsd:integer; sh:maxCount 1; sh:description "In bytes."@en ];
+  sh:property [ sh:path dcterms:modified; sh:order 2; sh:datatype xsd:dateTime; sh:maxCount 1 ].
+
+<#AuthorizationShape> a sh:NodeShape; sh:name "Authorization";
+  sh:targetClass acl:Authorization;
+  sh:property [ sh:path acl:accessTo; sh:order 0; sh:nodeKind sh:IRI ];
+  sh:property [ sh:path acl:default; sh:order 1; sh:nodeKind sh:IRI; sh:description "Set on a container: the rule also counts for what is inside."@en ];
+  sh:property [ sh:path acl:agent; sh:order 2; sh:nodeKind sh:IRI ];
+  sh:property [ sh:path acl:agentClass; sh:order 3; sh:nodeKind sh:IRI; sh:description "Everyone, or everyone who is signed in."@en ];
+  sh:property [ sh:path acl:mode; sh:order 4; sh:nodeKind sh:IRI; sh:minCount 1 ].

@@ -1,0 +1,554 @@
+@prefix acl: <http://www.w3.org/ns/auth/acl#>.
+@prefix as: <https://www.w3.org/ns/activitystreams#>.
+@prefix dcterms: <http://purl.org/dc/terms/>.
+@prefix foaf: <http://xmlns.com/foaf/0.1/>.
+@prefix ldp: <http://www.w3.org/ns/ldp#>.
+@prefix oa: <http://www.w3.org/ns/oa#>.
+@prefix pim: <http://www.w3.org/ns/pim/space#>.
+@prefix schema: <https://schema.org/>.
+@prefix sdo: <http://schema.org/>.
+@prefix sh: <http://www.w3.org/ns/shacl#>.
+@prefix solid: <http://www.w3.org/ns/solid/terms#>.
+@prefix stat: <http://www.w3.org/ns/posix/stat#>.
+@prefix vcard: <http://www.w3.org/2006/vcard/ns#>.
+@prefix xsd: <http://www.w3.org/2001/XMLSchema#>.
+
+# What Pod Drive asks the pod for at each step of its journey. A step or transition has actions
+# (sdo:potentialAction); each names method, address and the shape of the data. Web annotations on a step
+# (oa:Annotation) say which terms its screen shows or lets you change.
+<> dcterms:title "Pod Drive: requests to the pod"@en;
+  dcterms:requires <pod-drive.ujg.jsonld>.
+
+<#app-drive-shown> a oa:Annotation; oa:motivatedBy oa:describing; oa:hasTarget <urn:ujg:pod-drive:app-drive>;
+  oa:hasBody ldp:contains, foaf:name, as:name.
+<#app-menu-shown> a oa:Annotation; oa:motivatedBy oa:describing; oa:hasTarget <urn:ujg:pod-drive:app-menu>;
+  oa:hasBody ldp:contains, foaf:name, as:name.
+<#app-setup-error-shown> a oa:Annotation; oa:motivatedBy oa:describing; oa:hasTarget <urn:ujg:pod-drive:app-setup-error>;
+  oa:hasBody ldp:contains.
+<#browse-list-shown> a oa:Annotation; oa:motivatedBy oa:describing; oa:hasTarget <urn:ujg:pod-drive:browse-list>;
+  oa:hasBody ldp:contains, foaf:name, dcterms:modified, stat:size.
+<#browse-search-shown> a oa:Annotation; oa:motivatedBy oa:describing; oa:hasTarget <urn:ujg:pod-drive:browse-search>;
+  oa:hasBody ldp:contains, foaf:name, dcterms:modified, stat:size.
+<#browse-selected-shown> a oa:Annotation; oa:motivatedBy oa:describing; oa:hasTarget <urn:ujg:pod-drive:browse-selected>;
+  oa:hasBody ldp:contains, foaf:name, dcterms:modified, stat:size.
+<#browse-welcome-shown> a oa:Annotation; oa:motivatedBy oa:describing; oa:hasTarget <urn:ujg:pod-drive:browse-welcome>;
+  oa:hasBody foaf:name.
+<#browse-empty-shown> a oa:Annotation; oa:motivatedBy oa:describing; oa:hasTarget <urn:ujg:pod-drive:browse-empty>;
+  oa:hasBody foaf:name.
+<#folder-dialog-edited> a oa:Annotation; oa:motivatedBy oa:editing; oa:hasTarget <urn:ujg:pod-drive:folder-dialog>;
+  oa:hasBody ldp:contains.
+<#rename-dialog-edited> a oa:Annotation; oa:motivatedBy oa:editing; oa:hasTarget <urn:ujg:pod-drive:rename-dialog>;
+  oa:hasBody ldp:contains.
+<#move-picker-edited> a oa:Annotation; oa:motivatedBy oa:editing; oa:hasTarget <urn:ujg:pod-drive:move-picker>;
+  oa:hasBody ldp:contains.
+<#folder-error-shown> a oa:Annotation; oa:motivatedBy oa:describing; oa:hasTarget <urn:ujg:pod-drive:folder-error>;
+  oa:hasBody ldp:contains, foaf:name.
+<#upload-drop-shown> a oa:Annotation; oa:motivatedBy oa:describing; oa:hasTarget <urn:ujg:pod-drive:upload-drop>;
+  oa:hasBody ldp:contains, foaf:name.
+<#upload-folder-up-shown> a oa:Annotation; oa:motivatedBy oa:describing; oa:hasTarget <urn:ujg:pod-drive:upload-folder-up>;
+  oa:hasBody ldp:contains, foaf:name.
+<#upload-file-error-shown> a oa:Annotation; oa:motivatedBy oa:describing; oa:hasTarget <urn:ujg:pod-drive:upload-file-error>;
+  oa:hasBody ldp:contains, foaf:name.
+<#rename-folder-fail-shown> a oa:Annotation; oa:motivatedBy oa:describing; oa:hasTarget <urn:ujg:pod-drive:rename-folder-fail>;
+  oa:hasBody ldp:contains, foaf:name.
+<#rename-error-shown> a oa:Annotation; oa:motivatedBy oa:describing; oa:hasTarget <urn:ujg:pod-drive:rename-error>;
+  oa:hasBody ldp:contains, foaf:name.
+<#move-folder-skip-shown> a oa:Annotation; oa:motivatedBy oa:describing; oa:hasTarget <urn:ujg:pod-drive:move-folder-skip>;
+  oa:hasBody ldp:contains, foaf:name.
+<#move-error-shown> a oa:Annotation; oa:motivatedBy oa:describing; oa:hasTarget <urn:ujg:pod-drive:move-error>;
+  oa:hasBody ldp:contains, foaf:name.
+<#delete-confirm-shown> a oa:Annotation; oa:motivatedBy oa:describing; oa:hasTarget <urn:ujg:pod-drive:delete-confirm>;
+  oa:hasBody ldp:contains, foaf:name.
+<#delete-error-shown> a oa:Annotation; oa:motivatedBy oa:describing; oa:hasTarget <urn:ujg:pod-drive:delete-error>;
+  oa:hasBody ldp:contains, foaf:name.
+<#person-form-edited> a oa:Annotation; oa:motivatedBy oa:editing; oa:hasTarget <urn:ujg:pod-drive:person-form>;
+  oa:hasBody acl:agent, acl:mode.
+<#access-retype-edited> a oa:Annotation; oa:motivatedBy oa:editing; oa:hasTarget <urn:ujg:pod-drive:access-retype>;
+  oa:hasBody acl:agent, acl:mode.
+<#share-dialog-edited> a oa:Annotation; oa:motivatedBy oa:editing; oa:hasTarget <urn:ujg:pod-drive:share-dialog>;
+  oa:hasBody acl:agent, acl:mode, acl:agentClass.
+<#person-granting-edited> a oa:Annotation; oa:motivatedBy oa:editing; oa:hasTarget <urn:ujg:pod-drive:person-granting>;
+  oa:hasBody acl:agent, acl:mode, acl:agentClass.
+<#person-grant-error-edited> a oa:Annotation; oa:motivatedBy oa:editing; oa:hasTarget <urn:ujg:pod-drive:person-grant-error>;
+  oa:hasBody acl:agent, acl:mode, acl:agentClass.
+<#person-notify-error-edited> a oa:Annotation; oa:motivatedBy oa:editing; oa:hasTarget <urn:ujg:pod-drive:person-notify-error>;
+  oa:hasBody acl:agent, acl:mode, acl:agentClass.
+<#access-own-edited> a oa:Annotation; oa:motivatedBy oa:editing; oa:hasTarget <urn:ujg:pod-drive:access-own>;
+  oa:hasBody acl:agent, acl:mode, acl:agentClass.
+<#public-box-edited> a oa:Annotation; oa:motivatedBy oa:editing; oa:hasTarget <urn:ujg:pod-drive:public-box>;
+  oa:hasBody acl:agentClass.
+<#public-saving-edited> a oa:Annotation; oa:motivatedBy oa:editing; oa:hasTarget <urn:ujg:pod-drive:public-saving>;
+  oa:hasBody acl:agentClass.
+<#public-error-edited> a oa:Annotation; oa:motivatedBy oa:editing; oa:hasTarget <urn:ujg:pod-drive:public-error>;
+  oa:hasBody acl:agentClass.
+<#public-public-edited> a oa:Annotation; oa:motivatedBy oa:editing; oa:hasTarget <urn:ujg:pod-drive:public-public>;
+  oa:hasBody acl:agentClass.
+<#access-untick-edited> a oa:Annotation; oa:motivatedBy oa:editing; oa:hasTarget <urn:ujg:pod-drive:access-untick>;
+  oa:hasBody acl:agentClass.
+<#received-list-shown> a oa:Annotation; oa:motivatedBy oa:describing; oa:hasTarget <urn:ujg:pod-drive:received-list>;
+  oa:hasBody as:name, as:object, as:actor.
+<#received-folder-shown> a oa:Annotation; oa:motivatedBy oa:describing; oa:hasTarget <urn:ujg:pod-drive:received-folder>;
+  oa:hasBody ldp:contains, foaf:name, as:name.
+<#received-folder-error-shown> a oa:Annotation; oa:motivatedBy oa:describing; oa:hasTarget <urn:ujg:pod-drive:received-folder-error>;
+  oa:hasBody as:name.
+
+<urn:ujg:pod-drive:app-setup> sdo:potentialAction <#app-setup-1>.
+<#app-setup-1> a sdo:ReadAction; sdo:position 1; sdo:description "Name, photo and where the pod is."@en;
+  sdo:target [ a sdo:EntryPoint; sdo:httpMethod "GET"; sdo:urlTemplate "{webid}" ];
+  dcterms:conformsTo <#ProfileShape>.
+
+<urn:ujg:pod-drive:app-t5> sdo:potentialAction <#app-t5-1>, <#app-t5-2>, <#app-t5-3>, <#app-t5-4>, <#app-t5-5>, <#app-t5-6>, <#app-t5-7>, <#app-t5-8>, <#app-t5-9>, <#app-t5-10>, <#app-t5-11>, <#app-t5-12>, <#app-t5-13>.
+<#app-t5-1> a sdo:ReadAction; sdo:position 1; sdo:description "Is there a folder for Pod Drive already?"@en;
+  sdo:target [ a sdo:EntryPoint; sdo:httpMethod "HEAD"; sdo:urlTemplate "{pod}drive/" ].
+<#app-t5-2> a sdo:CreateAction; sdo:position 2; sdo:description "Only the first time: creates the folder drive/."@en;
+  sdo:target [ a sdo:EntryPoint; sdo:httpMethod "POST"; sdo:urlTemplate "{pod}" ].
+<#app-t5-3> a sdo:ReadAction; sdo:position 3; sdo:description "The files and folders of My Drive."@en;
+  sdo:target [ a sdo:EntryPoint; sdo:httpMethod "GET"; sdo:urlTemplate "{pod}drive/" ];
+  dcterms:conformsTo <#FolderShape>.
+<#app-t5-4> a sdo:ReadAction; sdo:position 4; sdo:description "Read again, to find the inbox. Without one in the profile the app uses inbox/ in the pod."@en;
+  sdo:target [ a sdo:EntryPoint; sdo:httpMethod "GET"; sdo:urlTemplate "{webid}" ];
+  dcterms:conformsTo <#ProfileShape>.
+<#app-t5-5> a sdo:ReadAction; sdo:position 5; sdo:description "Is there an inbox? If not, the app creates one."@en;
+  sdo:target [ a sdo:EntryPoint; sdo:httpMethod "HEAD"; sdo:urlTemplate "{pod}inbox/" ].
+<#app-t5-6> a sdo:UpdateAction; sdo:position 6; sdo:description "Sets who may use the inbox: you may do everything, everyone else may add messages. Sent at every sign-in."@en;
+  sdo:target [ a sdo:EntryPoint; sdo:httpMethod "PUT"; sdo:urlTemplate "{pod}inbox/.acl" ];
+  dcterms:conformsTo <#AuthorizationShape>.
+<#app-t5-7> a sdo:ReadAction; sdo:position 7; sdo:description "Looks for the used and free space in the answer."@en;
+  sdo:target [ a sdo:EntryPoint; sdo:httpMethod "HEAD"; sdo:urlTemplate "{pod}" ].
+<#app-t5-8> a sdo:ReadAction; sdo:position 8; sdo:description "Only if the pod doesn’t tell its used space: reads drive/ and three levels of folders below it, and adds up the file sizes."@en;
+  sdo:target [ a sdo:EntryPoint; sdo:httpMethod "GET"; sdo:urlTemplate "{pod}drive/{folder}/" ];
+  dcterms:conformsTo <#FolderShape>.
+<#app-t5-9> a sdo:ReadAction; sdo:position 9; sdo:description "Is there a folder for vault keys?"@en;
+  sdo:target [ a sdo:EntryPoint; sdo:httpMethod "HEAD"; sdo:urlTemplate "{pod}vault/.delegation-keys/" ].
+<#app-t5-10> a sdo:UpdateAction; sdo:position 10; sdo:description "Only the first time: creates it, even if you never use the vault."@en;
+  sdo:target [ a sdo:EntryPoint; sdo:httpMethod "PUT"; sdo:urlTemplate "{pod}vault/.delegation-keys/" ].
+<#app-t5-11> a sdo:ReadAction; sdo:position 11; sdo:description "Is there one for Pod Drive in it?"@en;
+  sdo:target [ a sdo:EntryPoint; sdo:httpMethod "HEAD"; sdo:urlTemplate "{pod}vault/.delegation-keys/com.privatedatapod.poddrive/" ].
+<#app-t5-12> a sdo:UpdateAction; sdo:position 12; sdo:description "Only the first time: creates it."@en;
+  sdo:target [ a sdo:EntryPoint; sdo:httpMethod "PUT"; sdo:urlTemplate "{pod}vault/.delegation-keys/com.privatedatapod.poddrive/" ].
+<#app-t5-13> a sdo:UpdateAction; sdo:position 13; sdo:description "This browser’s public key, so that the vault can be opened here later. JSON, not RDF."@en;
+  sdo:target [ a sdo:EntryPoint; sdo:httpMethod "PUT"; sdo:urlTemplate "{pod}vault/.delegation-keys/com.privatedatapod.poddrive/{browser}.json" ].
+
+<urn:ujg:pod-drive:app-t6> sdo:potentialAction <#app-t6-1>.
+<#app-t6-1> a sdo:ReadAction; sdo:position 1; sdo:description "Fails. The app then guesses the pod’s address from the WebID."@en;
+  sdo:target [ a sdo:EntryPoint; sdo:httpMethod "GET"; sdo:urlTemplate "{webid}" ];
+  dcterms:conformsTo <#ProfileShape>.
+
+<urn:ujg:pod-drive:app-t7> sdo:potentialAction <#app-t7-1>.
+<#app-t7-1> a sdo:ReadAction; sdo:position 1; sdo:description "The files and folders at the guessed address."@en;
+  sdo:target [ a sdo:EntryPoint; sdo:httpMethod "GET"; sdo:urlTemplate "{pod}drive/" ];
+  dcterms:conformsTo <#FolderShape>.
+
+<urn:ujg:pod-drive:browse-loading> sdo:potentialAction <#browse-loading-1>.
+<#browse-loading-1> a sdo:ReadAction; sdo:position 1; sdo:description "The files and folders in it, with date and size."@en;
+  sdo:target [ a sdo:EntryPoint; sdo:httpMethod "GET"; sdo:urlTemplate "{pod}drive/{folder}/" ];
+  dcterms:conformsTo <#FolderShape>.
+
+<urn:ujg:pod-drive:browse-t4> sdo:potentialAction <#browse-t4-1>.
+<#browse-t4-1> a sdo:CreateAction; sdo:position 1; sdo:description "Only for My Drive itself: tries to create the folder, then reads it again."@en;
+  sdo:target [ a sdo:EntryPoint; sdo:httpMethod "POST"; sdo:urlTemplate "{pod}" ].
+
+<urn:ujg:pod-drive:folder-t1> sdo:potentialAction <#folder-t1-1>.
+<#folder-t1-1> a sdo:CreateAction; sdo:position 1; sdo:description "A new folder in the open one. The pod decides on its address, so if the name is taken a second folder can appear under a random name."@en;
+  sdo:target [ a sdo:EntryPoint; sdo:httpMethod "POST"; sdo:urlTemplate "{pod}drive/{folder}/" ].
+
+<urn:ujg:pod-drive:folder-t3> sdo:potentialAction <#folder-t3-1>.
+<#folder-t3-1> a sdo:ReadAction; sdo:position 1; sdo:description "Reads the folder again, to show the change."@en;
+  sdo:target [ a sdo:EntryPoint; sdo:httpMethod "GET"; sdo:urlTemplate "{pod}drive/{folder}/" ];
+  dcterms:conformsTo <#FolderShape>.
+
+<urn:ujg:pod-drive:upload-t1> sdo:potentialAction <#upload-t1-1>.
+<#upload-t1-1> a sdo:UpdateAction; sdo:position 1; sdo:description "One request per file, one after the other. A file with the same name is overwritten without a question."@en;
+  sdo:target [ a sdo:EntryPoint; sdo:httpMethod "PUT"; sdo:urlTemplate "{pod}drive/{folder}/{file}" ].
+
+<urn:ujg:pod-drive:upload-t4> sdo:potentialAction <#upload-t4-1>.
+<#upload-t4-1> a sdo:UpdateAction; sdo:position 1; sdo:description "One request per file, one after the other. A file with the same name is overwritten without a question."@en;
+  sdo:target [ a sdo:EntryPoint; sdo:httpMethod "PUT"; sdo:urlTemplate "{pod}drive/{folder}/{file}" ].
+
+<urn:ujg:pod-drive:upload-t2> sdo:potentialAction <#upload-t2-1>, <#upload-t2-2>.
+<#upload-t2-1> a sdo:CreateAction; sdo:position 1; sdo:description "Creates the subfolders first. If that fails, the app goes on without a message."@en;
+  sdo:target [ a sdo:EntryPoint; sdo:httpMethod "POST"; sdo:urlTemplate "{pod}drive/{folder}/" ].
+<#upload-t2-2> a sdo:UpdateAction; sdo:position 2; sdo:description "Then each file, one after the other."@en;
+  sdo:target [ a sdo:EntryPoint; sdo:httpMethod "PUT"; sdo:urlTemplate "{pod}drive/{folder}/{file}" ].
+
+<urn:ujg:pod-drive:upload-t5> sdo:potentialAction <#upload-t5-1>, <#upload-t5-2>.
+<#upload-t5-1> a sdo:CreateAction; sdo:position 1; sdo:description "Creates the subfolders first. If that fails, the app goes on without a message."@en;
+  sdo:target [ a sdo:EntryPoint; sdo:httpMethod "POST"; sdo:urlTemplate "{pod}drive/{folder}/" ].
+<#upload-t5-2> a sdo:UpdateAction; sdo:position 2; sdo:description "Then each file, one after the other."@en;
+  sdo:target [ a sdo:EntryPoint; sdo:httpMethod "PUT"; sdo:urlTemplate "{pod}drive/{folder}/{file}" ].
+
+<urn:ujg:pod-drive:upload-t8> sdo:potentialAction <#upload-t8-1>.
+<#upload-t8-1> a sdo:UpdateAction; sdo:position 1; sdo:description "Refused by the pod. The other files go on."@en;
+  sdo:target [ a sdo:EntryPoint; sdo:httpMethod "PUT"; sdo:urlTemplate "{pod}drive/{folder}/{file}" ].
+
+<urn:ujg:pod-drive:upload-t10> sdo:potentialAction <#upload-t10-1>.
+<#upload-t10-1> a sdo:ReadAction; sdo:position 1; sdo:description "Reads the folder again, to show the new files."@en;
+  sdo:target [ a sdo:EntryPoint; sdo:httpMethod "GET"; sdo:urlTemplate "{pod}drive/{folder}/" ];
+  dcterms:conformsTo <#FolderShape>.
+
+<urn:ujg:pod-drive:upload-t12> sdo:potentialAction <#upload-t12-1>.
+<#upload-t12-1> a sdo:ReadAction; sdo:position 1; sdo:description "Reads the folder again, to show the new files."@en;
+  sdo:target [ a sdo:EntryPoint; sdo:httpMethod "GET"; sdo:urlTemplate "{pod}drive/{folder}/" ];
+  dcterms:conformsTo <#FolderShape>.
+
+<urn:ujg:pod-drive:upload-t13> sdo:potentialAction <#upload-t13-1>.
+<#upload-t13-1> a sdo:ReadAction; sdo:position 1; sdo:description "Reads the folder again, to show the new files."@en;
+  sdo:target [ a sdo:EntryPoint; sdo:httpMethod "GET"; sdo:urlTemplate "{pod}drive/{folder}/" ];
+  dcterms:conformsTo <#FolderShape>.
+
+<urn:ujg:pod-drive:preview-loading> sdo:potentialAction <#preview-loading-1>.
+<#preview-loading-1> a sdo:ReadAction; sdo:position 1; sdo:description "The whole file."@en;
+  sdo:target [ a sdo:EntryPoint; sdo:httpMethod "GET"; sdo:urlTemplate "{pod}drive/{folder}/{file}" ].
+
+<urn:ujg:pod-drive:preview-downloading> sdo:potentialAction <#preview-downloading-1>.
+<#preview-downloading-1> a sdo:ReadAction; sdo:position 1; sdo:description "The whole file."@en;
+  sdo:target [ a sdo:EntryPoint; sdo:httpMethod "GET"; sdo:urlTemplate "{pod}drive/{folder}/{file}" ].
+
+<urn:ujg:pod-drive:preview-t5> sdo:potentialAction <#preview-t5-1>.
+<#preview-t5-1> a sdo:ReadAction; sdo:position 1; sdo:description "Refused by the pod."@en;
+  sdo:target [ a sdo:EntryPoint; sdo:httpMethod "GET"; sdo:urlTemplate "{pod}drive/{folder}/{file}" ].
+
+<urn:ujg:pod-drive:preview-t12> sdo:potentialAction <#preview-t12-1>, <#preview-t12-2>.
+<#preview-t12-1> a sdo:UpdateAction; sdo:position 1; sdo:description "The whole text. It is saved as plain text, whatever type the file had before."@en;
+  sdo:target [ a sdo:EntryPoint; sdo:httpMethod "PUT"; sdo:urlTemplate "{pod}drive/{folder}/{file}" ].
+<#preview-t12-2> a sdo:ReadAction; sdo:position 2; sdo:description "Reads the folder again, to show the change."@en;
+  sdo:target [ a sdo:EntryPoint; sdo:httpMethod "GET"; sdo:urlTemplate "{pod}drive/{folder}/" ];
+  dcterms:conformsTo <#FolderShape>.
+
+<urn:ujg:pod-drive:preview-t15> sdo:potentialAction <#preview-t15-1>.
+<#preview-t15-1> a sdo:UpdateAction; sdo:position 1; sdo:description "Refused by the pod. The text stays in the editor."@en;
+  sdo:target [ a sdo:EntryPoint; sdo:httpMethod "PUT"; sdo:urlTemplate "{pod}drive/{folder}/{file}" ].
+
+<urn:ujg:pod-drive:preview-t17> sdo:potentialAction <#preview-t17-1>.
+<#preview-t17-1> a sdo:UpdateAction; sdo:position 1; sdo:description "The new file, under the old name and address."@en;
+  sdo:target [ a sdo:EntryPoint; sdo:httpMethod "PUT"; sdo:urlTemplate "{pod}drive/{folder}/{file}" ].
+
+<urn:ujg:pod-drive:preview-t18> sdo:potentialAction <#preview-t18-1>.
+<#preview-t18-1> a sdo:ReadAction; sdo:position 1; sdo:description "Reads the folder again, to show the change."@en;
+  sdo:target [ a sdo:EntryPoint; sdo:httpMethod "GET"; sdo:urlTemplate "{pod}drive/{folder}/" ];
+  dcterms:conformsTo <#FolderShape>.
+
+<urn:ujg:pod-drive:rename-t2> sdo:potentialAction <#rename-t2-1>, <#rename-t2-2>, <#rename-t2-3>.
+<#rename-t2-1> a sdo:ReadAction; sdo:position 1; sdo:description "Reads the whole file. There is no request for renaming or moving, so the app copies it."@en;
+  sdo:target [ a sdo:EntryPoint; sdo:httpMethod "GET"; sdo:urlTemplate "{pod}drive/{folder}/{file}" ].
+<#rename-t2-2> a sdo:UpdateAction; sdo:position 2; sdo:description "Saves it under the new name. A file that already has this name is overwritten without a question."@en;
+  sdo:target [ a sdo:EntryPoint; sdo:httpMethod "PUT"; sdo:urlTemplate "{pod}drive/{folder}/{newName}" ].
+<#rename-t2-3> a sdo:DeleteAction; sdo:position 3; sdo:description "Then deletes the old one. Its sharing settings are lost, and old links lead nowhere."@en;
+  sdo:target [ a sdo:EntryPoint; sdo:httpMethod "DELETE"; sdo:urlTemplate "{pod}drive/{folder}/{file}" ].
+
+<urn:ujg:pod-drive:rename-t5> sdo:potentialAction <#rename-t5-1>.
+<#rename-t5-1> a sdo:ReadAction; sdo:position 1; sdo:description "Reads the folder again, to show the change."@en;
+  sdo:target [ a sdo:EntryPoint; sdo:httpMethod "GET"; sdo:urlTemplate "{pod}drive/{folder}/" ];
+  dcterms:conformsTo <#FolderShape>.
+
+<urn:ujg:pod-drive:rename-t6> sdo:potentialAction <#rename-t6-1>.
+<#rename-t6-1> a sdo:UpdateAction; sdo:position 1; sdo:description "Refused by the pod. The old file stays."@en;
+  sdo:target [ a sdo:EntryPoint; sdo:httpMethod "PUT"; sdo:urlTemplate "{pod}drive/{folder}/{newName}" ].
+
+<urn:ujg:pod-drive:move-picker> sdo:potentialAction <#move-picker-1>.
+<#move-picker-1> a sdo:ReadAction; sdo:position 1; sdo:description "The folders you can choose. Read again each time you open one."@en;
+  sdo:target [ a sdo:EntryPoint; sdo:httpMethod "GET"; sdo:urlTemplate "{pod}drive/{folder}/" ];
+  dcterms:conformsTo <#FolderShape>.
+
+<urn:ujg:pod-drive:move-t2> sdo:potentialAction <#move-t2-1>, <#move-t2-2>, <#move-t2-3>.
+<#move-t2-1> a sdo:ReadAction; sdo:position 1; sdo:description "Reads the whole file. There is no request for renaming or moving, so the app copies it."@en;
+  sdo:target [ a sdo:EntryPoint; sdo:httpMethod "GET"; sdo:urlTemplate "{pod}drive/{folder}/{file}" ].
+<#move-t2-2> a sdo:UpdateAction; sdo:position 2; sdo:description "Saves it in the chosen folder. A file of that name there is overwritten without a question."@en;
+  sdo:target [ a sdo:EntryPoint; sdo:httpMethod "PUT"; sdo:urlTemplate "{pod}drive/{newFolder}/{file}" ].
+<#move-t2-3> a sdo:DeleteAction; sdo:position 3; sdo:description "Then deletes the old one. Its sharing settings are lost, and old links lead nowhere."@en;
+  sdo:target [ a sdo:EntryPoint; sdo:httpMethod "DELETE"; sdo:urlTemplate "{pod}drive/{folder}/{file}" ].
+
+<urn:ujg:pod-drive:move-t9> sdo:potentialAction <#move-t9-1>.
+<#move-t9-1> a sdo:ReadAction; sdo:position 1; sdo:description "Reads the folder again, to show the change."@en;
+  sdo:target [ a sdo:EntryPoint; sdo:httpMethod "GET"; sdo:urlTemplate "{pod}drive/{folder}/" ];
+  dcterms:conformsTo <#FolderShape>.
+
+<urn:ujg:pod-drive:move-t10> sdo:potentialAction <#move-t10-1>.
+<#move-t10-1> a sdo:UpdateAction; sdo:position 1; sdo:description "Refused by the pod. The old file stays, and the other files go on."@en;
+  sdo:target [ a sdo:EntryPoint; sdo:httpMethod "PUT"; sdo:urlTemplate "{pod}drive/{newFolder}/{file}" ].
+
+<urn:ujg:pod-drive:delete-t1> sdo:potentialAction <#delete-t1-1>, <#delete-t1-2>, <#delete-t1-3>, <#delete-t1-4>, <#delete-t1-5>, <#delete-t1-6>.
+<#delete-t1-1> a sdo:ReadAction; sdo:position 1; sdo:description "Is there a Trash already?"@en;
+  sdo:target [ a sdo:EntryPoint; sdo:httpMethod "HEAD"; sdo:urlTemplate "{pod}.trash/" ].
+<#delete-t1-2> a sdo:UpdateAction; sdo:position 2; sdo:description "Only the first time: creates the folder."@en;
+  sdo:target [ a sdo:EntryPoint; sdo:httpMethod "PUT"; sdo:urlTemplate "{pod}.trash/" ].
+<#delete-t1-3> a sdo:ReadAction; sdo:position 3; sdo:description "Reads the whole file, to copy it."@en;
+  sdo:target [ a sdo:EntryPoint; sdo:httpMethod "GET"; sdo:urlTemplate "{pod}drive/{folder}/{file}" ].
+<#delete-t1-4> a sdo:UpdateAction; sdo:position 4; sdo:description "The copy in the Trash, under a random id and its name."@en;
+  sdo:target [ a sdo:EntryPoint; sdo:httpMethod "PUT"; sdo:urlTemplate "{pod}.trash/{id}-{file}" ].
+<#delete-t1-5> a sdo:DeleteAction; sdo:position 5; sdo:description "Deletes the file at its old place. Its sharing settings are lost."@en;
+  sdo:target [ a sdo:EntryPoint; sdo:httpMethod "DELETE"; sdo:urlTemplate "{pod}drive/{folder}/{file}" ].
+<#delete-t1-6> a sdo:UpdateAction; sdo:position 6; sdo:description "The list of what is in the Trash: name, old address and time. JSON, not RDF."@en;
+  sdo:target [ a sdo:EntryPoint; sdo:httpMethod "PUT"; sdo:urlTemplate "{pod}.trash/.manifest.json" ].
+
+<urn:ujg:pod-drive:delete-t4> sdo:potentialAction <#delete-t4-1>.
+<#delete-t4-1> a sdo:UpdateAction; sdo:position 1; sdo:description "Holds only the files deleted now, because the app never read the older list. The older files stay in .trash/, but the Trash no longer shows them."@en;
+  sdo:target [ a sdo:EntryPoint; sdo:httpMethod "PUT"; sdo:urlTemplate "{pod}.trash/.manifest.json" ].
+
+<urn:ujg:pod-drive:delete-t6> sdo:potentialAction <#delete-t6-1>, <#delete-t6-2>, <#delete-t6-3>.
+<#delete-t6-1> a sdo:ReadAction; sdo:position 1; sdo:description "Lists what is in the folder, and in each folder below it."@en;
+  sdo:target [ a sdo:EntryPoint; sdo:httpMethod "GET"; sdo:urlTemplate "{pod}drive/{folder}/" ];
+  dcterms:conformsTo <#FolderShape>.
+<#delete-t6-2> a sdo:DeleteAction; sdo:position 2; sdo:description "Every file, one by one. Nothing goes to the Trash."@en;
+  sdo:target [ a sdo:EntryPoint; sdo:httpMethod "DELETE"; sdo:urlTemplate "{pod}drive/{folder}/{file}" ].
+<#delete-t6-3> a sdo:DeleteAction; sdo:position 3; sdo:description "The empty folder, last of all."@en;
+  sdo:target [ a sdo:EntryPoint; sdo:httpMethod "DELETE"; sdo:urlTemplate "{pod}drive/{folder}/" ].
+
+<urn:ujg:pod-drive:delete-t9> sdo:potentialAction <#delete-t9-1>.
+<#delete-t9-1> a sdo:DeleteAction; sdo:position 1; sdo:description "Refused by the pod. Files in it may be gone already."@en;
+  sdo:target [ a sdo:EntryPoint; sdo:httpMethod "DELETE"; sdo:urlTemplate "{pod}drive/{folder}/" ].
+
+<urn:ujg:pod-drive:trash-loading> sdo:potentialAction <#trash-loading-1>.
+<#trash-loading-1> a sdo:ReadAction; sdo:position 1; sdo:description "The list of deleted files. JSON, not RDF. The files themselves aren’t looked at."@en;
+  sdo:target [ a sdo:EntryPoint; sdo:httpMethod "GET"; sdo:urlTemplate "{pod}.trash/.manifest.json" ].
+
+<urn:ujg:pod-drive:trash-t3> sdo:potentialAction <#trash-t3-1>, <#trash-t3-2>, <#trash-t3-3>, <#trash-t3-4>.
+<#trash-t3-1> a sdo:ReadAction; sdo:position 1; sdo:description "The copy in the Trash."@en;
+  sdo:target [ a sdo:EntryPoint; sdo:httpMethod "GET"; sdo:urlTemplate "{pod}.trash/{id}-{file}" ].
+<#trash-t3-2> a sdo:UpdateAction; sdo:position 2; sdo:description "Back to its old address. A newer file there is overwritten without a question."@en;
+  sdo:target [ a sdo:EntryPoint; sdo:httpMethod "PUT"; sdo:urlTemplate "{pod}drive/{folder}/{file}" ].
+<#trash-t3-3> a sdo:DeleteAction; sdo:position 3; sdo:description "Deletes the copy."@en;
+  sdo:target [ a sdo:EntryPoint; sdo:httpMethod "DELETE"; sdo:urlTemplate "{pod}.trash/{id}-{file}" ].
+<#trash-t3-4> a sdo:UpdateAction; sdo:position 4; sdo:description "The list without this file."@en;
+  sdo:target [ a sdo:EntryPoint; sdo:httpMethod "PUT"; sdo:urlTemplate "{pod}.trash/.manifest.json" ].
+
+<urn:ujg:pod-drive:trash-t4> sdo:potentialAction <#trash-t4-1>, <#trash-t4-2>.
+<#trash-t4-1> a sdo:DeleteAction; sdo:position 1; sdo:description "Gone for good. The app doesn’t check whether it worked."@en;
+  sdo:target [ a sdo:EntryPoint; sdo:httpMethod "DELETE"; sdo:urlTemplate "{pod}.trash/{id}-{file}" ].
+<#trash-t4-2> a sdo:UpdateAction; sdo:position 2; sdo:description "The list without this file."@en;
+  sdo:target [ a sdo:EntryPoint; sdo:httpMethod "PUT"; sdo:urlTemplate "{pod}.trash/.manifest.json" ].
+
+<urn:ujg:pod-drive:trash-t5> sdo:potentialAction <#trash-t5-1>.
+<#trash-t5-1> a sdo:UpdateAction; sdo:position 1; sdo:description "Refused by the pod. The copy stays in the Trash."@en;
+  sdo:target [ a sdo:EntryPoint; sdo:httpMethod "PUT"; sdo:urlTemplate "{pod}drive/{folder}/{file}" ].
+
+<urn:ujg:pod-drive:trash-t8> sdo:potentialAction <#trash-t8-1>, <#trash-t8-2>.
+<#trash-t8-1> a sdo:DeleteAction; sdo:position 1; sdo:description "Every file on the list."@en;
+  sdo:target [ a sdo:EntryPoint; sdo:httpMethod "DELETE"; sdo:urlTemplate "{pod}.trash/{id}-{file}" ].
+<#trash-t8-2> a sdo:UpdateAction; sdo:position 2; sdo:description "An empty list, even if the pod refused to delete a file."@en;
+  sdo:target [ a sdo:EntryPoint; sdo:httpMethod "PUT"; sdo:urlTemplate "{pod}.trash/.manifest.json" ].
+
+<urn:ujg:pod-drive:person-t1> sdo:potentialAction <#person-t1-1>, <#person-t1-2>, <#person-t1-3>.
+<#person-t1-1> a sdo:ReadAction; sdo:position 1; sdo:description "Finds out where the access rules of this file are."@en;
+  sdo:target [ a sdo:EntryPoint; sdo:httpMethod "HEAD"; sdo:urlTemplate "{pod}drive/{folder}/{file}" ].
+<#person-t1-2> a sdo:ReadAction; sdo:position 2; sdo:description "The rules that apply now. If the file has none of its own, the app goes up folder by folder until it finds some."@en;
+  sdo:target [ a sdo:EntryPoint; sdo:httpMethod "GET"; sdo:urlTemplate "{pod}drive/{folder}/{file}.acl" ];
+  dcterms:conformsTo <#AuthorizationShape>.
+<#person-t1-3> a sdo:UpdateAction; sdo:position 3; sdo:description "Adds this person. If the file had no rules of its own, the rules of the folder are copied in as well."@en;
+  sdo:target [ a sdo:EntryPoint; sdo:httpMethod "PATCH"; sdo:urlTemplate "{pod}drive/{folder}/{file}.acl" ];
+  dcterms:conformsTo <#AuthorizationShape>.
+
+<urn:ujg:pod-drive:person-t3> sdo:potentialAction <#person-t3-1>, <#person-t3-2>.
+<#person-t3-1> a sdo:ReadAction; sdo:position 1; sdo:description "Where their inbox is."@en;
+  sdo:target [ a sdo:EntryPoint; sdo:httpMethod "GET"; sdo:urlTemplate "{theirWebid}" ];
+  dcterms:conformsTo <#ProfileShape>.
+<#person-t3-2> a sdo:CreateAction; sdo:position 2; sdo:description "A message with your WebID, the name and the address, in the other person’s pod."@en;
+  sdo:target [ a sdo:EntryPoint; sdo:httpMethod "POST"; sdo:urlTemplate "{ownerPod}inbox/" ];
+  dcterms:conformsTo <#OfferShape>.
+
+<urn:ujg:pod-drive:person-t9> sdo:potentialAction <#person-t9-1>.
+<#person-t9-1> a sdo:CreateAction; sdo:position 1; sdo:description "Refused by the other pod. The person has access, but isn’t told."@en;
+  sdo:target [ a sdo:EntryPoint; sdo:httpMethod "POST"; sdo:urlTemplate "{ownerPod}inbox/" ];
+  dcterms:conformsTo <#OfferShape>.
+
+<urn:ujg:pod-drive:public-t1> sdo:potentialAction <#public-t1-1>, <#public-t1-2>, <#public-t1-3>.
+<#public-t1-1> a sdo:ReadAction; sdo:position 1; sdo:description "Finds out where the access rules of this file are."@en;
+  sdo:target [ a sdo:EntryPoint; sdo:httpMethod "HEAD"; sdo:urlTemplate "{pod}drive/{folder}/{file}" ].
+<#public-t1-2> a sdo:ReadAction; sdo:position 2; sdo:description "The rules that apply now. If the file has none of its own, the app goes up folder by folder until it finds some."@en;
+  sdo:target [ a sdo:EntryPoint; sdo:httpMethod "GET"; sdo:urlTemplate "{pod}drive/{folder}/{file}.acl" ];
+  dcterms:conformsTo <#AuthorizationShape>.
+<#public-t1-3> a sdo:UpdateAction; sdo:position 3; sdo:description "Adds a rule that everyone may read, with or without an account. If the file had no rules of its own, the rules of the folder are copied in as well."@en;
+  sdo:target [ a sdo:EntryPoint; sdo:httpMethod "PATCH"; sdo:urlTemplate "{pod}drive/{folder}/{file}.acl" ];
+  dcterms:conformsTo <#AuthorizationShape>.
+
+<urn:ujg:pod-drive:linkopen-t1> sdo:potentialAction <#linkopen-t1-1>.
+<#linkopen-t1-1> a sdo:ReadAction; sdo:position 1; sdo:description "Sent by the browser itself, without Pod Drive and without signing in."@en;
+  sdo:target [ a sdo:EntryPoint; sdo:httpMethod "GET"; sdo:urlTemplate "{ownerPod}drive/{folder}/{file}" ].
+
+<urn:ujg:pod-drive:linkopen-t2> sdo:potentialAction <#linkopen-t2-1>.
+<#linkopen-t2-1> a sdo:ReadAction; sdo:position 1; sdo:description "Refused by the pod: the link alone gives no access."@en;
+  sdo:target [ a sdo:EntryPoint; sdo:httpMethod "GET"; sdo:urlTemplate "{ownerPod}drive/{folder}/{file}" ].
+
+<urn:ujg:pod-drive:access-t2> sdo:potentialAction <#access-t2-1>, <#access-t2-2>, <#access-t2-3>, <#access-t2-4>, <#access-t2-5>.
+<#access-t2-1> a sdo:ReadAction; sdo:position 1; sdo:description "Finds out where the access rules of this file are."@en;
+  sdo:target [ a sdo:EntryPoint; sdo:httpMethod "HEAD"; sdo:urlTemplate "{pod}drive/{folder}/{file}" ].
+<#access-t2-2> a sdo:ReadAction; sdo:position 2; sdo:description "The rules that apply now. If the file has none of its own, the app goes up folder by folder until it finds some."@en;
+  sdo:target [ a sdo:EntryPoint; sdo:httpMethod "GET"; sdo:urlTemplate "{pod}drive/{folder}/{file}.acl" ];
+  dcterms:conformsTo <#AuthorizationShape>.
+<#access-t2-3> a sdo:UpdateAction; sdo:position 3; sdo:description "Replaces the rights of this person."@en;
+  sdo:target [ a sdo:EntryPoint; sdo:httpMethod "PATCH"; sdo:urlTemplate "{pod}drive/{folder}/{file}.acl" ];
+  dcterms:conformsTo <#AuthorizationShape>.
+<#access-t2-4> a sdo:ReadAction; sdo:position 4; sdo:description "Where their inbox is."@en;
+  sdo:target [ a sdo:EntryPoint; sdo:httpMethod "GET"; sdo:urlTemplate "{theirWebid}" ];
+  dcterms:conformsTo <#ProfileShape>.
+<#access-t2-5> a sdo:CreateAction; sdo:position 5; sdo:description "A message with your WebID, the name and the address, in the other person’s pod."@en;
+  sdo:target [ a sdo:EntryPoint; sdo:httpMethod "POST"; sdo:urlTemplate "{ownerPod}inbox/" ];
+  dcterms:conformsTo <#OfferShape>.
+
+<urn:ujg:pod-drive:access-t4> sdo:potentialAction <#access-t4-1>, <#access-t4-2>, <#access-t4-3>.
+<#access-t4-1> a sdo:ReadAction; sdo:position 1; sdo:description "Finds out where the access rules of this file are."@en;
+  sdo:target [ a sdo:EntryPoint; sdo:httpMethod "HEAD"; sdo:urlTemplate "{pod}drive/{folder}/{file}" ].
+<#access-t4-2> a sdo:ReadAction; sdo:position 2; sdo:description "The rules that apply now. If the file has none of its own, the app goes up folder by folder until it finds some."@en;
+  sdo:target [ a sdo:EntryPoint; sdo:httpMethod "GET"; sdo:urlTemplate "{pod}drive/{folder}/{file}.acl" ];
+  dcterms:conformsTo <#AuthorizationShape>.
+<#access-t4-3> a sdo:UpdateAction; sdo:position 3; sdo:description "Replaces your own rights to this file."@en;
+  sdo:target [ a sdo:EntryPoint; sdo:httpMethod "PATCH"; sdo:urlTemplate "{pod}drive/{folder}/{file}.acl" ];
+  dcterms:conformsTo <#AuthorizationShape>.
+
+<urn:ujg:pod-drive:access-t8> sdo:potentialAction <#access-t8-1>, <#access-t8-2>, <#access-t8-3>.
+<#access-t8-1> a sdo:ReadAction; sdo:position 1; sdo:description "Finds out where the access rules of this file are."@en;
+  sdo:target [ a sdo:EntryPoint; sdo:httpMethod "HEAD"; sdo:urlTemplate "{pod}drive/{folder}/{file}" ].
+<#access-t8-2> a sdo:ReadAction; sdo:position 2; sdo:description "The rules that apply now. If the file has none of its own, the app goes up folder by folder until it finds some."@en;
+  sdo:target [ a sdo:EntryPoint; sdo:httpMethod "GET"; sdo:urlTemplate "{pod}drive/{folder}/{file}.acl" ];
+  dcterms:conformsTo <#AuthorizationShape>.
+<#access-t8-3> a sdo:UpdateAction; sdo:position 3; sdo:description "Takes the rule for everyone out again. Rules for single people stay."@en;
+  sdo:target [ a sdo:EntryPoint; sdo:httpMethod "PATCH"; sdo:urlTemplate "{pod}drive/{folder}/{file}.acl" ];
+  dcterms:conformsTo <#AuthorizationShape>.
+
+<urn:ujg:pod-drive:received-loading> sdo:potentialAction <#received-loading-1>, <#received-loading-2>.
+<#received-loading-1> a sdo:ReadAction; sdo:position 1; sdo:description "Where your inbox is."@en;
+  sdo:target [ a sdo:EntryPoint; sdo:httpMethod "GET"; sdo:urlTemplate "{webid}" ];
+  dcterms:conformsTo <#ProfileShape>.
+<#received-loading-2> a sdo:ReadAction; sdo:position 2; sdo:description "Which messages there are. Only once after the page has loaded."@en;
+  sdo:target [ a sdo:EntryPoint; sdo:httpMethod "GET"; sdo:urlTemplate "{pod}inbox/" ];
+  dcterms:conformsTo <#FolderShape>.
+
+<urn:ujg:pod-drive:received-checking> sdo:potentialAction <#received-checking-1>, <#received-checking-2>.
+<#received-checking-1> a sdo:ReadAction; sdo:position 1; sdo:description "Every message. Any message that names an object counts as something shared."@en;
+  sdo:target [ a sdo:EntryPoint; sdo:httpMethod "GET"; sdo:urlTemplate "{pod}inbox/{message}" ];
+  dcterms:conformsTo <#OfferShape>.
+<#received-checking-2> a sdo:ReadAction; sdo:position 2; sdo:description "Asks the owner’s pod whether you still have access."@en;
+  sdo:target [ a sdo:EntryPoint; sdo:httpMethod "HEAD"; sdo:urlTemplate "{ownerPod}drive/{folder}/{file}" ].
+
+<urn:ujg:pod-drive:received-t5> sdo:potentialAction <#received-t5-1>, <#received-t5-2>.
+<#received-t5-1> a sdo:ReadAction; sdo:position 1; sdo:description "Refused by the owner’s pod, or the file is gone."@en;
+  sdo:target [ a sdo:EntryPoint; sdo:httpMethod "HEAD"; sdo:urlTemplate "{ownerPod}drive/{folder}/{file}" ].
+<#received-t5-2> a sdo:DeleteAction; sdo:position 2; sdo:description "Deletes the message from your inbox without telling you, also if another app’s message led here."@en;
+  sdo:target [ a sdo:EntryPoint; sdo:httpMethod "DELETE"; sdo:urlTemplate "{pod}inbox/{message}" ];
+  dcterms:conformsTo <#OfferShape>.
+
+<urn:ujg:pod-drive:received-t8> sdo:potentialAction <#received-t8-1>.
+<#received-t8-1> a sdo:ReadAction; sdo:position 1; sdo:description "The whole file, from the owner’s pod."@en;
+  sdo:target [ a sdo:EntryPoint; sdo:httpMethod "GET"; sdo:urlTemplate "{ownerPod}drive/{folder}/{file}" ].
+
+<urn:ujg:pod-drive:received-folder> sdo:potentialAction <#received-folder-1>.
+<#received-folder-1> a sdo:ReadAction; sdo:position 1; sdo:description "The files and folders in it, from the owner’s pod."@en;
+  sdo:target [ a sdo:EntryPoint; sdo:httpMethod "GET"; sdo:urlTemplate "{ownerPod}drive/{folder}/" ];
+  dcterms:conformsTo <#FolderShape>.
+
+<urn:ujg:pod-drive:received-t11> sdo:potentialAction <#received-t11-1>.
+<#received-t11-1> a sdo:ReadAction; sdo:position 1; sdo:description "Refused by the owner’s pod."@en;
+  sdo:target [ a sdo:EntryPoint; sdo:httpMethod "GET"; sdo:urlTemplate "{ownerPod}drive/{folder}/" ];
+  dcterms:conformsTo <#FolderShape>.
+
+<urn:ujg:pod-drive:received-t12> sdo:potentialAction <#received-t12-1>.
+<#received-t12-1> a sdo:ReadAction; sdo:position 1; sdo:description "The whole file, from the owner’s pod. Refused if only the folder itself was shared."@en;
+  sdo:target [ a sdo:EntryPoint; sdo:httpMethod "GET"; sdo:urlTemplate "{ownerPod}drive/{folder}/{file}" ].
+
+<urn:ujg:pod-drive:received-t13> sdo:potentialAction <#received-t13-1>, <#received-t13-2>, <#received-t13-3>, <#received-t13-4>.
+<#received-t13-1> a sdo:CreateAction; sdo:position 1; sdo:description "A new folder in the owner’s pod."@en;
+  sdo:target [ a sdo:EntryPoint; sdo:httpMethod "POST"; sdo:urlTemplate "{ownerPod}drive/{folder}/" ].
+<#received-t13-2> a sdo:UpdateAction; sdo:position 2; sdo:description "A file you upload or change, written into the owner’s pod."@en;
+  sdo:target [ a sdo:EntryPoint; sdo:httpMethod "PUT"; sdo:urlTemplate "{ownerPod}drive/{folder}/{file}" ].
+<#received-t13-3> a sdo:UpdateAction; sdo:position 3; sdo:description "A file you delete: its copy goes to the Trash in your own pod, not the owner’s."@en;
+  sdo:target [ a sdo:EntryPoint; sdo:httpMethod "PUT"; sdo:urlTemplate "{pod}.trash/{id}-{file}" ].
+<#received-t13-4> a sdo:DeleteAction; sdo:position 4; sdo:description "Then the file is deleted in the owner’s pod."@en;
+  sdo:target [ a sdo:EntryPoint; sdo:httpMethod "DELETE"; sdo:urlTemplate "{ownerPod}drive/{folder}/{file}" ].
+
+<urn:ujg:pod-drive:vault-checking> sdo:potentialAction <#vault-checking-1>, <#vault-checking-2>, <#vault-checking-3>.
+<#vault-checking-1> a sdo:ReadAction; sdo:position 1; sdo:description "Is there a vault? JSON, not RDF."@en;
+  sdo:target [ a sdo:EntryPoint; sdo:httpMethod "GET"; sdo:urlTemplate "{pod}vault/.keystore" ].
+<#vault-checking-2> a sdo:ReadAction; sdo:position 2; sdo:description "Is this browser approved? If so, it holds the vault’s key, locked for this browser. JSON, not RDF."@en;
+  sdo:target [ a sdo:EntryPoint; sdo:httpMethod "GET"; sdo:urlTemplate "{pod}vault/.grants/com.privatedatapod.poddrive/{browser}.json" ].
+<#vault-checking-3> a sdo:UpdateAction; sdo:position 3; sdo:description "This browser’s public key once more, now with the name of the device. JSON, not RDF."@en;
+  sdo:target [ a sdo:EntryPoint; sdo:httpMethod "PUT"; sdo:urlTemplate "{pod}vault/.delegation-keys/com.privatedatapod.poddrive/{browser}.json" ].
+
+<urn:ujg:pod-drive:vault-t7> sdo:potentialAction <#vault-t7-1>.
+<#vault-t7-1> a sdo:ReadAction; sdo:position 1; sdo:description "Fails, so the vault can’t be opened."@en;
+  sdo:target [ a sdo:EntryPoint; sdo:httpMethod "GET"; sdo:urlTemplate "{pod}vault/.keystore" ].
+
+<urn:ujg:pod-drive:vault-list> sdo:potentialAction <#vault-list-1>.
+<#vault-list-1> a sdo:ReadAction; sdo:position 1; sdo:description "The list of files in the vault. Encrypted."@en;
+  sdo:target [ a sdo:EntryPoint; sdo:httpMethod "GET"; sdo:urlTemplate "{pod}vault/com.privatedatapod.poddrive/.manifest" ].
+
+<urn:ujg:pod-drive:vault-t13> sdo:potentialAction <#vault-t13-1>, <#vault-t13-2>.
+<#vault-t13-1> a sdo:ReadAction; sdo:position 1; sdo:description "The list, to find the file. Encrypted."@en;
+  sdo:target [ a sdo:EntryPoint; sdo:httpMethod "GET"; sdo:urlTemplate "{pod}vault/com.privatedatapod.poddrive/.manifest" ].
+<#vault-t13-2> a sdo:ReadAction; sdo:position 2; sdo:description "The file. It is encrypted and only opened in the browser."@en;
+  sdo:target [ a sdo:EntryPoint; sdo:httpMethod "GET"; sdo:urlTemplate "{pod}vault/com.privatedatapod.poddrive/{id}" ].
+
+<urn:ujg:pod-drive:vault-t15> sdo:potentialAction <#vault-t15-1>, <#vault-t15-2>, <#vault-t15-3>, <#vault-t15-4>.
+<#vault-t15-1> a sdo:ReadAction; sdo:position 1; sdo:description "The list, to see whether the name is taken. Encrypted."@en;
+  sdo:target [ a sdo:EntryPoint; sdo:httpMethod "GET"; sdo:urlTemplate "{pod}vault/com.privatedatapod.poddrive/.manifest" ].
+<#vault-t15-2> a sdo:ReadAction; sdo:position 2; sdo:description "Is there a folder for Pod Drive in the vault? If not, the app creates it."@en;
+  sdo:target [ a sdo:EntryPoint; sdo:httpMethod "HEAD"; sdo:urlTemplate "{pod}vault/com.privatedatapod.poddrive/" ].
+<#vault-t15-3> a sdo:UpdateAction; sdo:position 3; sdo:description "The file, encrypted before it leaves the browser, under a random id. A file with the same name is replaced."@en;
+  sdo:target [ a sdo:EntryPoint; sdo:httpMethod "PUT"; sdo:urlTemplate "{pod}vault/com.privatedatapod.poddrive/{id}" ].
+<#vault-t15-4> a sdo:UpdateAction; sdo:position 4; sdo:description "The list with the new file. Encrypted."@en;
+  sdo:target [ a sdo:EntryPoint; sdo:httpMethod "PUT"; sdo:urlTemplate "{pod}vault/com.privatedatapod.poddrive/.manifest" ].
+
+<urn:ujg:pod-drive:vault-t19> sdo:potentialAction <#vault-t19-1>, <#vault-t19-2>, <#vault-t19-3>, <#vault-t19-4>.
+<#vault-t19-1> a sdo:ReadAction; sdo:position 1; sdo:description "The encrypted file, opened in the browser."@en;
+  sdo:target [ a sdo:EntryPoint; sdo:httpMethod "GET"; sdo:urlTemplate "{pod}vault/com.privatedatapod.poddrive/{id}" ].
+<#vault-t19-2> a sdo:UpdateAction; sdo:position 2; sdo:description "Saved in My Drive, no longer encrypted. Always at the top, not in a folder."@en;
+  sdo:target [ a sdo:EntryPoint; sdo:httpMethod "PUT"; sdo:urlTemplate "{pod}drive/{file}" ].
+<#vault-t19-3> a sdo:DeleteAction; sdo:position 3; sdo:description "Takes it out of the vault."@en;
+  sdo:target [ a sdo:EntryPoint; sdo:httpMethod "DELETE"; sdo:urlTemplate "{pod}vault/com.privatedatapod.poddrive/{id}" ].
+<#vault-t19-4> a sdo:UpdateAction; sdo:position 4; sdo:description "The list without this file. Encrypted."@en;
+  sdo:target [ a sdo:EntryPoint; sdo:httpMethod "PUT"; sdo:urlTemplate "{pod}vault/com.privatedatapod.poddrive/.manifest" ].
+
+<urn:ujg:pod-drive:vault-t22> sdo:potentialAction <#vault-t22-1>, <#vault-t22-2>.
+<#vault-t22-1> a sdo:DeleteAction; sdo:position 1; sdo:description "Gone for good: the vault has no Trash."@en;
+  sdo:target [ a sdo:EntryPoint; sdo:httpMethod "DELETE"; sdo:urlTemplate "{pod}vault/com.privatedatapod.poddrive/{id}" ].
+<#vault-t22-2> a sdo:UpdateAction; sdo:position 2; sdo:description "The list without this file. Encrypted."@en;
+  sdo:target [ a sdo:EntryPoint; sdo:httpMethod "PUT"; sdo:urlTemplate "{pod}vault/com.privatedatapod.poddrive/.manifest" ].
+
+<urn:ujg:pod-drive:tovault-t1> sdo:potentialAction <#tovault-t1-1>, <#tovault-t1-2>, <#tovault-t1-3>, <#tovault-t1-4>, <#tovault-t1-5>, <#tovault-t1-6>.
+<#tovault-t1-1> a sdo:ReadAction; sdo:position 1; sdo:description "Reads the whole file."@en;
+  sdo:target [ a sdo:EntryPoint; sdo:httpMethod "GET"; sdo:urlTemplate "{pod}drive/{folder}/{file}" ].
+<#tovault-t1-2> a sdo:ReadAction; sdo:position 2; sdo:description "The list, to see whether the name is taken. Encrypted."@en;
+  sdo:target [ a sdo:EntryPoint; sdo:httpMethod "GET"; sdo:urlTemplate "{pod}vault/com.privatedatapod.poddrive/.manifest" ].
+<#tovault-t1-3> a sdo:ReadAction; sdo:position 3; sdo:description "Is there a folder for Pod Drive in the vault? If not, the app creates it."@en;
+  sdo:target [ a sdo:EntryPoint; sdo:httpMethod "HEAD"; sdo:urlTemplate "{pod}vault/com.privatedatapod.poddrive/" ].
+<#tovault-t1-4> a sdo:UpdateAction; sdo:position 4; sdo:description "The file, encrypted before it leaves the browser, under a random id. A file with the same name is replaced."@en;
+  sdo:target [ a sdo:EntryPoint; sdo:httpMethod "PUT"; sdo:urlTemplate "{pod}vault/com.privatedatapod.poddrive/{id}" ].
+<#tovault-t1-5> a sdo:UpdateAction; sdo:position 5; sdo:description "The list with the new file. Encrypted."@en;
+  sdo:target [ a sdo:EntryPoint; sdo:httpMethod "PUT"; sdo:urlTemplate "{pod}vault/com.privatedatapod.poddrive/.manifest" ].
+<#tovault-t1-6> a sdo:DeleteAction; sdo:position 6; sdo:description "Only if “Delete originals” is ticked. It doesn’t go to the Trash."@en;
+  sdo:target [ a sdo:EntryPoint; sdo:httpMethod "DELETE"; sdo:urlTemplate "{pod}drive/{folder}/{file}" ].
+
+<urn:ujg:pod-drive:tovault-t3> sdo:potentialAction <#tovault-t3-1>.
+<#tovault-t3-1> a sdo:ReadAction; sdo:position 1; sdo:description "Reads the folder again, to show the change."@en;
+  sdo:target [ a sdo:EntryPoint; sdo:httpMethod "GET"; sdo:urlTemplate "{pod}drive/{folder}/" ];
+  dcterms:conformsTo <#FolderShape>.
+
+<#FolderShape> a sh:NodeShape; sh:name "Folder";
+  sh:targetClass ldp:Container;
+  sh:property [ sh:path ldp:contains; sh:order 0; sh:node <#EntryShape> ].
+
+<#EntryShape> a sh:NodeShape; sh:name "Entry";
+  sh:property [ sh:path dcterms:modified; sh:order 0; sh:datatype xsd:dateTime; sh:maxCount 1 ];
+  sh:property [ sh:path stat:size; sh:order 1; sh:datatype xsd:integer; sh:maxCount 1; sh:description "In bytes. Read for files, not for folders."@en ].
+
+<#ProfileShape> a sh:NodeShape; sh:name "Profile";
+  sh:property [ sh:path pim:storage; sh:order 0; sh:nodeKind sh:IRI ];
+  sh:property [ sh:path foaf:name; sh:order 1; sh:datatype xsd:string; sh:maxCount 1 ];
+  sh:property [ sh:path vcard:fn; sh:order 2; sh:datatype xsd:string; sh:maxCount 1; sh:description "Used if there is no foaf:name."@en ];
+  sh:property [ sh:path foaf:img; sh:order 3; sh:nodeKind sh:IRI; sh:maxCount 1 ];
+  sh:property [ sh:path vcard:hasPhoto; sh:order 4; sh:nodeKind sh:IRI; sh:maxCount 1; sh:description "Used if there is no foaf:img."@en ];
+  sh:property [ sh:path ldp:inbox; sh:order 5; sh:nodeKind sh:IRI; sh:maxCount 1 ].
+
+<#OfferShape> a sh:NodeShape; sh:name "Offer";
+  sh:targetClass as:Offer;
+  sh:property [ sh:path as:actor; sh:order 0; sh:nodeKind sh:IRI; sh:minCount 1; sh:maxCount 1; sh:description "Who shares."@en ];
+  sh:property [ sh:path as:object; sh:order 1; sh:nodeKind sh:IRI; sh:minCount 1; sh:maxCount 1; sh:description "The shared file or folder."@en ];
+  sh:property [ sh:path as:name; sh:order 2; sh:datatype xsd:string; sh:minCount 1; sh:maxCount 1; sh:description "Its name."@en ];
+  sh:property [ sh:path as:target; sh:order 3; sh:nodeKind sh:IRI; sh:minCount 1; sh:maxCount 1; sh:description "Who gets access."@en ].
+
+<#AuthorizationShape> a sh:NodeShape; sh:name "Authorization";
+  sh:targetClass acl:Authorization;
+  sh:property [ sh:path acl:accessTo; sh:order 0; sh:nodeKind sh:IRI ];
+  sh:property [ sh:path acl:default; sh:order 1; sh:nodeKind sh:IRI ];
+  sh:property [ sh:path acl:agent; sh:order 2; sh:nodeKind sh:IRI ];
+  sh:property [ sh:path acl:agentClass; sh:order 3; sh:nodeKind sh:IRI ];
+  sh:property [ sh:path acl:mode; sh:order 4; sh:nodeKind sh:IRI; sh:minCount 1 ].

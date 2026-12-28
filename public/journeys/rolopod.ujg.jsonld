@@ -1,0 +1,2903 @@
+{
+ "@context": [
+  "https://ujg.specs.openuji.org/ed/ns/core.context.jsonld",
+  "https://ujg.specs.openuji.org/ed/ns/graph.context.jsonld",
+  "https://ujg.specs.openuji.org/ed/ns/surface.context.jsonld",
+  "https://solid-app-gallery.mpeters.dev/journeys/ujg-ref-keys.context.jsonld"
+ ],
+ "@id": "urn:ujg:rolopod",
+ "@type": "UJGDocument",
+ "nodes": [
+  {
+   "@id": "urn:ujg:rolopod:web",
+   "@type": "Touchpoint",
+   "label": "RoloPod (web)",
+   "journeyRefs": [
+    "urn:ujg:rolopod:app-journey",
+    "urn:ujg:rolopod:contacts-journey",
+    "urn:ujg:rolopod:contact-journey",
+    "urn:ujg:rolopod:birthdays-journey",
+    "urn:ujg:rolopod:tags-journey",
+    "urn:ujg:rolopod:duplicates-journey",
+    "urn:ujg:rolopod:books-journey",
+    "urn:ujg:rolopod:files-journey",
+    "urn:ujg:rolopod:share-journey",
+    "urn:ujg:rolopod:signin-journey",
+    "urn:ujg:rolopod:setup-journey",
+    "urn:ujg:rolopod:keyprompt-journey",
+    "urn:ujg:rolopod:account-journey"
+   ]
+  },
+  {
+   "@id": "urn:ujg:rolopod:browser",
+   "@type": "Touchpoint",
+   "label": "Browser window of the pod provider",
+   "journeyRefs": [
+    "urn:ujg:rolopod:provider-journey"
+   ]
+  },
+  {
+   "@id": "urn:ujg:rolopod:app-open-entry",
+   "@type": "JourneyEntry",
+   "label": "Open RoloPod (web, Android, iOS, Linux, macOS, Windows)",
+   "stateRef": "urn:ujg:rolopod:app-starting"
+  },
+  {
+   "@id": "urn:ujg:rolopod:app-starting",
+   "@type": "State",
+   "label": "Start: a saved login is restored, “Loading address books…”"
+  },
+  {
+   "@id": "urn:ujg:rolopod:app-signin-flow",
+   "@type": "CompositeState",
+   "label": "Log in to a pod",
+   "subjourneyRefs": [
+    "urn:ujg:rolopod:signin-journey"
+   ]
+  },
+  {
+   "@id": "urn:ujg:rolopod:app-contacts-flow",
+   "@type": "CompositeState",
+   "label": "“Contacts”: the list",
+   "subjourneyRefs": [
+    "urn:ujg:rolopod:contacts-journey"
+   ]
+  },
+  {
+   "@id": "urn:ujg:rolopod:app-birthdays-flow",
+   "@type": "CompositeState",
+   "label": "“Birthdays”: calendar",
+   "subjourneyRefs": [
+    "urn:ujg:rolopod:birthdays-journey"
+   ]
+  },
+  {
+   "@id": "urn:ujg:rolopod:app-tags-flow",
+   "@type": "CompositeState",
+   "label": "“Tags”: contacts by tag",
+   "subjourneyRefs": [
+    "urn:ujg:rolopod:tags-journey"
+   ]
+  },
+  {
+   "@id": "urn:ujg:rolopod:app-duplicates-flow",
+   "@type": "CompositeState",
+   "label": "“Duplicates”",
+   "subjourneyRefs": [
+    "urn:ujg:rolopod:duplicates-journey"
+   ]
+  },
+  {
+   "@id": "urn:ujg:rolopod:app-books-flow",
+   "@type": "CompositeState",
+   "label": "“Books”: address books and sharing",
+   "subjourneyRefs": [
+    "urn:ujg:rolopod:books-journey"
+   ]
+  },
+  {
+   "@id": "urn:ujg:rolopod:app-files-flow",
+   "@type": "CompositeState",
+   "label": "“Export/Import”",
+   "subjourneyRefs": [
+    "urn:ujg:rolopod:files-journey"
+   ]
+  },
+  {
+   "@id": "urn:ujg:rolopod:app-account-flow",
+   "@type": "CompositeState",
+   "label": "Security key, profile, backup, logout",
+   "subjourneyRefs": [
+    "urn:ujg:rolopod:account-journey"
+   ]
+  },
+  {
+   "@id": "urn:ujg:rolopod:app-t1",
+   "@type": "Transition",
+   "label": "No login needed: contacts can be written at once, they stay in this browser",
+   "from": "urn:ujg:rolopod:app-starting",
+   "to": "urn:ujg:rolopod:app-contacts-flow",
+   "tags": [
+    "primary"
+   ]
+  },
+  {
+   "@id": "urn:ujg:rolopod:app-t2",
+   "@type": "Transition",
+   "label": "A pod was used here before, but the login can't be restored",
+   "from": "urn:ujg:rolopod:app-starting",
+   "to": "urn:ujg:rolopod:app-signin-flow"
+  },
+  {
+   "@id": "urn:ujg:rolopod:app-t3",
+   "@type": "Transition",
+   "label": "Tap “Not Logged In” or profile picture → “Login”",
+   "from": "urn:ujg:rolopod:app-contacts-flow",
+   "to": "urn:ujg:rolopod:app-signin-flow",
+   "tags": [
+    "primary"
+   ]
+  },
+  {
+   "@id": "urn:ujg:rolopod:app-t4",
+   "@type": "Transition",
+   "label": "Logged in: the address books of this browser are moved to the pod",
+   "from": "urn:ujg:rolopod:app-signin-flow",
+   "to": "urn:ujg:rolopod:app-contacts-flow",
+   "tags": [
+    "outcome",
+    "pod-write"
+   ]
+  },
+  {
+   "@id": "urn:ujg:rolopod:app-t5",
+   "@type": "Transition",
+   "label": "“Birthdays”",
+   "from": "urn:ujg:rolopod:app-contacts-flow",
+   "to": "urn:ujg:rolopod:app-birthdays-flow"
+  },
+  {
+   "@id": "urn:ujg:rolopod:app-t6",
+   "@type": "Transition",
+   "label": "“Contacts”",
+   "from": "urn:ujg:rolopod:app-birthdays-flow",
+   "to": "urn:ujg:rolopod:app-contacts-flow",
+   "tags": [
+    "back"
+   ]
+  },
+  {
+   "@id": "urn:ujg:rolopod:app-t7",
+   "@type": "Transition",
+   "label": "“Tags”",
+   "from": "urn:ujg:rolopod:app-contacts-flow",
+   "to": "urn:ujg:rolopod:app-tags-flow"
+  },
+  {
+   "@id": "urn:ujg:rolopod:app-t8",
+   "@type": "Transition",
+   "label": "“Contacts”",
+   "from": "urn:ujg:rolopod:app-tags-flow",
+   "to": "urn:ujg:rolopod:app-contacts-flow",
+   "tags": [
+    "back"
+   ]
+  },
+  {
+   "@id": "urn:ujg:rolopod:app-t9",
+   "@type": "Transition",
+   "label": "“Duplicates”",
+   "from": "urn:ujg:rolopod:app-contacts-flow",
+   "to": "urn:ujg:rolopod:app-duplicates-flow"
+  },
+  {
+   "@id": "urn:ujg:rolopod:app-t10",
+   "@type": "Transition",
+   "label": "“Contacts”",
+   "from": "urn:ujg:rolopod:app-duplicates-flow",
+   "to": "urn:ujg:rolopod:app-contacts-flow",
+   "tags": [
+    "back"
+   ]
+  },
+  {
+   "@id": "urn:ujg:rolopod:app-t11",
+   "@type": "Transition",
+   "label": "“Books”",
+   "from": "urn:ujg:rolopod:app-contacts-flow",
+   "to": "urn:ujg:rolopod:app-books-flow"
+  },
+  {
+   "@id": "urn:ujg:rolopod:app-t12",
+   "@type": "Transition",
+   "label": "“Contacts”",
+   "from": "urn:ujg:rolopod:app-books-flow",
+   "to": "urn:ujg:rolopod:app-contacts-flow",
+   "tags": [
+    "back"
+   ]
+  },
+  {
+   "@id": "urn:ujg:rolopod:app-t13",
+   "@type": "Transition",
+   "label": "“Export/Import”",
+   "from": "urn:ujg:rolopod:app-contacts-flow",
+   "to": "urn:ujg:rolopod:app-files-flow"
+  },
+  {
+   "@id": "urn:ujg:rolopod:app-t14",
+   "@type": "Transition",
+   "label": "“Contacts”",
+   "from": "urn:ujg:rolopod:app-files-flow",
+   "to": "urn:ujg:rolopod:app-contacts-flow",
+   "tags": [
+    "back"
+   ]
+  },
+  {
+   "@id": "urn:ujg:rolopod:app-t15",
+   "@type": "Transition",
+   "label": "Profile picture or security key status",
+   "from": "urn:ujg:rolopod:app-contacts-flow",
+   "to": "urn:ujg:rolopod:app-account-flow"
+  },
+  {
+   "@id": "urn:ujg:rolopod:app-t16",
+   "@type": "Transition",
+   "label": "Closed",
+   "from": "urn:ujg:rolopod:app-account-flow",
+   "to": "urn:ujg:rolopod:app-contacts-flow",
+   "tags": [
+    "back"
+   ]
+  },
+  {
+   "@id": "urn:ujg:rolopod:app-t17",
+   "@type": "Transition",
+   "label": "Logged out",
+   "from": "urn:ujg:rolopod:app-account-flow",
+   "to": "urn:ujg:rolopod:app-signin-flow"
+  },
+  {
+   "@id": "urn:ujg:rolopod:app-journey",
+   "@type": "Journey",
+   "label": "RoloPod (start and main menu)",
+   "defaultEntryRef": "urn:ujg:rolopod:app-open-entry",
+   "entryRefs": [
+    "urn:ujg:rolopod:app-open-entry"
+   ],
+   "stateRefs": [
+    "urn:ujg:rolopod:app-starting",
+    "urn:ujg:rolopod:app-signin-flow",
+    "urn:ujg:rolopod:app-contacts-flow",
+    "urn:ujg:rolopod:app-birthdays-flow",
+    "urn:ujg:rolopod:app-tags-flow",
+    "urn:ujg:rolopod:app-duplicates-flow",
+    "urn:ujg:rolopod:app-books-flow",
+    "urn:ujg:rolopod:app-files-flow",
+    "urn:ujg:rolopod:app-account-flow"
+   ],
+   "transitionRefs": [
+    "urn:ujg:rolopod:app-t1",
+    "urn:ujg:rolopod:app-t2",
+    "urn:ujg:rolopod:app-t3",
+    "urn:ujg:rolopod:app-t4",
+    "urn:ujg:rolopod:app-t5",
+    "urn:ujg:rolopod:app-t6",
+    "urn:ujg:rolopod:app-t7",
+    "urn:ujg:rolopod:app-t8",
+    "urn:ujg:rolopod:app-t9",
+    "urn:ujg:rolopod:app-t10",
+    "urn:ujg:rolopod:app-t11",
+    "urn:ujg:rolopod:app-t12",
+    "urn:ujg:rolopod:app-t13",
+    "urn:ujg:rolopod:app-t14",
+    "urn:ujg:rolopod:app-t15",
+    "urn:ujg:rolopod:app-t16",
+    "urn:ujg:rolopod:app-t17"
+   ]
+  },
+  {
+   "@id": "urn:ujg:rolopod:contacts-start-entry",
+   "@type": "JourneyEntry",
+   "label": "Start without any contacts",
+   "stateRef": "urn:ujg:rolopod:contacts-empty"
+  },
+  {
+   "@id": "urn:ujg:rolopod:contacts-empty",
+   "@type": "State",
+   "label": "“No contacts yet”, “Add contact”"
+  },
+  {
+   "@id": "urn:ujg:rolopod:contacts-local",
+   "@type": "State",
+   "label": "Contacts without a login: kept unencrypted in this browser"
+  },
+  {
+   "@id": "urn:ujg:rolopod:contacts-list",
+   "@type": "State",
+   "label": "All contacts by name with picture or initials, first address and the book they belong to; a chip per book switches it on or off"
+  },
+  {
+   "@id": "urn:ujg:rolopod:contacts-nomatch",
+   "@type": "State",
+   "label": "“No matches”"
+  },
+  {
+   "@id": "urn:ujg:rolopod:contacts-badregex",
+   "@type": "State",
+   "label": "“Invalid regular expression” below the field: the search text is a pattern, so “(” alone is an error"
+  },
+  {
+   "@id": "urn:ujg:rolopod:contacts-pdf",
+   "@type": "State",
+   "label": "“View PDF”: the shown contacts as a PDF with a preview"
+  },
+  {
+   "@id": "urn:ujg:rolopod:contacts-card-flow",
+   "@type": "CompositeState",
+   "label": "One contact",
+   "subjourneyRefs": [
+    "urn:ujg:rolopod:contact-journey"
+   ]
+  },
+  {
+   "@id": "urn:ujg:rolopod:contacts-unread",
+   "@type": "State",
+   "label": "The address books could not be read, but the page says “No contacts yet” without a message"
+  },
+  {
+   "@id": "urn:ujg:rolopod:contacts-away-exit",
+   "@type": "JourneyExit",
+   "label": "Another page of the app"
+  },
+  {
+   "@id": "urn:ujg:rolopod:contacts-t1",
+   "@type": "Transition",
+   "label": "“Add contact” or “New contact”",
+   "from": "urn:ujg:rolopod:contacts-empty",
+   "to": "urn:ujg:rolopod:contacts-card-flow",
+   "tags": [
+    "primary"
+   ]
+  },
+  {
+   "@id": "urn:ujg:rolopod:contacts-t2",
+   "@type": "Transition",
+   "label": "Another menu item",
+   "from": "urn:ujg:rolopod:contacts-empty",
+   "to": "urn:ujg:rolopod:contacts-away-exit"
+  },
+  {
+   "@id": "urn:ujg:rolopod:contacts-t3",
+   "@type": "Transition",
+   "label": "Saved without a login",
+   "from": "urn:ujg:rolopod:contacts-card-flow",
+   "to": "urn:ujg:rolopod:contacts-local"
+  },
+  {
+   "@id": "urn:ujg:rolopod:contacts-t4",
+   "@type": "Transition",
+   "label": "Log in: contacts move to the pod",
+   "from": "urn:ujg:rolopod:contacts-local",
+   "to": "urn:ujg:rolopod:contacts-list",
+   "tags": [
+    "primary",
+    "outcome",
+    "pod-write"
+   ]
+  },
+  {
+   "@id": "urn:ujg:rolopod:contacts-t5",
+   "@type": "Transition",
+   "label": "Another menu item",
+   "from": "urn:ujg:rolopod:contacts-local",
+   "to": "urn:ujg:rolopod:contacts-away-exit"
+  },
+  {
+   "@id": "urn:ujg:rolopod:contacts-t6",
+   "@type": "Transition",
+   "label": "Type a name, an address or any other text, or tap the chip of a book",
+   "from": "urn:ujg:rolopod:contacts-list",
+   "to": "urn:ujg:rolopod:contacts-list"
+  },
+  {
+   "@id": "urn:ujg:rolopod:contacts-t7",
+   "@type": "Transition",
+   "label": "Type something that no contact has",
+   "from": "urn:ujg:rolopod:contacts-list",
+   "to": "urn:ujg:rolopod:contacts-nomatch"
+  },
+  {
+   "@id": "urn:ujg:rolopod:contacts-t8",
+   "@type": "Transition",
+   "label": "× in the field",
+   "from": "urn:ujg:rolopod:contacts-nomatch",
+   "to": "urn:ujg:rolopod:contacts-list",
+   "tags": [
+    "back"
+   ]
+  },
+  {
+   "@id": "urn:ujg:rolopod:contacts-t9",
+   "@type": "Transition",
+   "label": "Type an incomplete pattern",
+   "from": "urn:ujg:rolopod:contacts-list",
+   "to": "urn:ujg:rolopod:contacts-badregex",
+   "tags": [
+    "error"
+   ]
+  },
+  {
+   "@id": "urn:ujg:rolopod:contacts-t10",
+   "@type": "Transition",
+   "label": "× in the field or complete it",
+   "from": "urn:ujg:rolopod:contacts-badregex",
+   "to": "urn:ujg:rolopod:contacts-list",
+   "tags": [
+    "back"
+   ]
+  },
+  {
+   "@id": "urn:ujg:rolopod:contacts-t11",
+   "@type": "Transition",
+   "label": "Tap a contact, or “New contact”",
+   "from": "urn:ujg:rolopod:contacts-list",
+   "to": "urn:ujg:rolopod:contacts-card-flow",
+   "tags": [
+    "primary"
+   ]
+  },
+  {
+   "@id": "urn:ujg:rolopod:contacts-t12",
+   "@type": "Transition",
+   "label": "Saved, deleted or closed",
+   "from": "urn:ujg:rolopod:contacts-card-flow",
+   "to": "urn:ujg:rolopod:contacts-list",
+   "tags": [
+    "outcome"
+   ]
+  },
+  {
+   "@id": "urn:ujg:rolopod:contacts-t13",
+   "@type": "Transition",
+   "label": "“View PDF”",
+   "from": "urn:ujg:rolopod:contacts-list",
+   "to": "urn:ujg:rolopod:contacts-pdf"
+  },
+  {
+   "@id": "urn:ujg:rolopod:contacts-t14",
+   "@type": "Transition",
+   "label": "Back arrow",
+   "from": "urn:ujg:rolopod:contacts-pdf",
+   "to": "urn:ujg:rolopod:contacts-list",
+   "tags": [
+    "back"
+   ]
+  },
+  {
+   "@id": "urn:ujg:rolopod:contacts-t15",
+   "@type": "Transition",
+   "label": "Reading fails after the login",
+   "from": "urn:ujg:rolopod:contacts-list",
+   "to": "urn:ujg:rolopod:contacts-unread",
+   "tags": [
+    "error"
+   ]
+  },
+  {
+   "@id": "urn:ujg:rolopod:contacts-t16",
+   "@type": "Transition",
+   "label": "“Add contact”: the next save replaces the whole book in the pod by the new contact alone (tested)",
+   "from": "urn:ujg:rolopod:contacts-unread",
+   "to": "urn:ujg:rolopod:contacts-card-flow",
+   "tags": [
+    "error",
+    "pod-write"
+   ]
+  },
+  {
+   "@id": "urn:ujg:rolopod:contacts-t17",
+   "@type": "Transition",
+   "label": "“Refresh from Pod” in the profile menu when the pod can be read again",
+   "from": "urn:ujg:rolopod:contacts-unread",
+   "to": "urn:ujg:rolopod:contacts-list"
+  },
+  {
+   "@id": "urn:ujg:rolopod:contacts-t18",
+   "@type": "Transition",
+   "label": "Profile picture → “Refresh from Pod”: reads all books again",
+   "from": "urn:ujg:rolopod:contacts-list",
+   "to": "urn:ujg:rolopod:contacts-list"
+  },
+  {
+   "@id": "urn:ujg:rolopod:contacts-t19",
+   "@type": "Transition",
+   "label": "Another menu item",
+   "from": "urn:ujg:rolopod:contacts-list",
+   "to": "urn:ujg:rolopod:contacts-away-exit"
+  },
+  {
+   "@id": "urn:ujg:rolopod:contacts-journey",
+   "@type": "Journey",
+   "label": "Contacts",
+   "defaultEntryRef": "urn:ujg:rolopod:contacts-start-entry",
+   "entryRefs": [
+    "urn:ujg:rolopod:contacts-start-entry"
+   ],
+   "stateRefs": [
+    "urn:ujg:rolopod:contacts-empty",
+    "urn:ujg:rolopod:contacts-local",
+    "urn:ujg:rolopod:contacts-list",
+    "urn:ujg:rolopod:contacts-nomatch",
+    "urn:ujg:rolopod:contacts-badregex",
+    "urn:ujg:rolopod:contacts-pdf",
+    "urn:ujg:rolopod:contacts-card-flow",
+    "urn:ujg:rolopod:contacts-unread"
+   ],
+   "transitionRefs": [
+    "urn:ujg:rolopod:contacts-t1",
+    "urn:ujg:rolopod:contacts-t2",
+    "urn:ujg:rolopod:contacts-t3",
+    "urn:ujg:rolopod:contacts-t4",
+    "urn:ujg:rolopod:contacts-t5",
+    "urn:ujg:rolopod:contacts-t6",
+    "urn:ujg:rolopod:contacts-t7",
+    "urn:ujg:rolopod:contacts-t8",
+    "urn:ujg:rolopod:contacts-t9",
+    "urn:ujg:rolopod:contacts-t10",
+    "urn:ujg:rolopod:contacts-t11",
+    "urn:ujg:rolopod:contacts-t12",
+    "urn:ujg:rolopod:contacts-t13",
+    "urn:ujg:rolopod:contacts-t14",
+    "urn:ujg:rolopod:contacts-t15",
+    "urn:ujg:rolopod:contacts-t16",
+    "urn:ujg:rolopod:contacts-t17",
+    "urn:ujg:rolopod:contacts-t18",
+    "urn:ujg:rolopod:contacts-t19"
+   ],
+   "exitRefs": [
+    "urn:ujg:rolopod:contacts-away-exit"
+   ]
+  },
+  {
+   "@id": "urn:ujg:rolopod:contact-tap-entry",
+   "@type": "JourneyEntry",
+   "label": "Tap a contact",
+   "stateRef": "urn:ujg:rolopod:contact-card"
+  },
+  {
+   "@id": "urn:ujg:rolopod:contact-add-entry",
+   "@type": "JourneyEntry",
+   "label": "New contact",
+   "stateRef": "urn:ujg:rolopod:contact-new"
+  },
+  {
+   "@id": "urn:ujg:rolopod:contact-card",
+   "@type": "State",
+   "label": "Contact card: name, book, e-mail, phone, address, birthday, tags, “Last updated”; “Delete”, “View PDF”, “Close”, “Edit”"
+  },
+  {
+   "@id": "urn:ujg:rolopod:contact-copied",
+   "@type": "State",
+   "label": "“Copied … to the clipboard.”"
+  },
+  {
+   "@id": "urn:ujg:rolopod:contact-readonly",
+   "@type": "State",
+   "label": "Card of a book from another person: “… is shared with you and is read-only.”"
+  },
+  {
+   "@id": "urn:ujg:rolopod:contact-new",
+   "@type": "State",
+   "label": "“New Contact”: names, organisation, e-mails and phones with label and period, addresses, web, birthday, family, tags, notes; with several books a choice of the book"
+  },
+  {
+   "@id": "urn:ujg:rolopod:contact-edit",
+   "@type": "State",
+   "label": "“Edit Contact” with the same fields"
+  },
+  {
+   "@id": "urn:ujg:rolopod:contact-unsaved",
+   "@type": "State",
+   "label": "“Unsaved changes”: “Keep editing”, “Discard”, “Save”"
+  },
+  {
+   "@id": "urn:ujg:rolopod:contact-notsaved",
+   "@type": "State",
+   "label": "“Save failed”: “Failed saving the contact. …” with the technical message"
+  },
+  {
+   "@id": "urn:ujg:rolopod:contact-delete",
+   "@type": "State",
+   "label": "“Delete contact?”: “Remove … from …?”"
+  },
+  {
+   "@id": "urn:ujg:rolopod:contact-closed-exit",
+   "@type": "JourneyExit",
+   "label": "Back in the list"
+  },
+  {
+   "@id": "urn:ujg:rolopod:contact-map-exit",
+   "@type": "JourneyExit",
+   "label": "Map page in a new tab (OpenStreetMap or Google Maps)"
+  },
+  {
+   "@id": "urn:ujg:rolopod:contact-t1",
+   "@type": "Transition",
+   "label": "Copy button of the card or of a line",
+   "from": "urn:ujg:rolopod:contact-card",
+   "to": "urn:ujg:rolopod:contact-copied"
+  },
+  {
+   "@id": "urn:ujg:rolopod:contact-t2",
+   "@type": "Transition",
+   "label": "Message disappears",
+   "from": "urn:ujg:rolopod:contact-copied",
+   "to": "urn:ujg:rolopod:contact-card"
+  },
+  {
+   "@id": "urn:ujg:rolopod:contact-t3",
+   "@type": "Transition",
+   "label": "Tap an address: the address is sent to the map service in the link",
+   "from": "urn:ujg:rolopod:contact-card",
+   "to": "urn:ujg:rolopod:contact-map-exit"
+  },
+  {
+   "@id": "urn:ujg:rolopod:contact-t4",
+   "@type": "Transition",
+   "label": "“Edit”",
+   "from": "urn:ujg:rolopod:contact-card",
+   "to": "urn:ujg:rolopod:contact-edit",
+   "tags": [
+    "primary"
+   ]
+  },
+  {
+   "@id": "urn:ujg:rolopod:contact-t5",
+   "@type": "Transition",
+   "label": "“Edit” or “Delete” on a contact shared by somebody else (not tested)",
+   "from": "urn:ujg:rolopod:contact-card",
+   "to": "urn:ujg:rolopod:contact-readonly",
+   "tags": [
+    "error"
+   ]
+  },
+  {
+   "@id": "urn:ujg:rolopod:contact-t6",
+   "@type": "Transition",
+   "label": "“Close”",
+   "from": "urn:ujg:rolopod:contact-readonly",
+   "to": "urn:ujg:rolopod:contact-closed-exit",
+   "tags": [
+    "back"
+   ]
+  },
+  {
+   "@id": "urn:ujg:rolopod:contact-t7",
+   "@type": "Transition",
+   "label": "“Delete”",
+   "from": "urn:ujg:rolopod:contact-card",
+   "to": "urn:ujg:rolopod:contact-delete",
+   "tags": [
+    "delete"
+   ]
+  },
+  {
+   "@id": "urn:ujg:rolopod:contact-t8",
+   "@type": "Transition",
+   "label": "“Delete”: the book is written again without the contact",
+   "from": "urn:ujg:rolopod:contact-delete",
+   "to": "urn:ujg:rolopod:contact-closed-exit",
+   "tags": [
+    "delete",
+    "pod-write"
+   ]
+  },
+  {
+   "@id": "urn:ujg:rolopod:contact-t9",
+   "@type": "Transition",
+   "label": "“Cancel”",
+   "from": "urn:ujg:rolopod:contact-delete",
+   "to": "urn:ujg:rolopod:contact-card",
+   "tags": [
+    "cancel"
+   ]
+  },
+  {
+   "@id": "urn:ujg:rolopod:contact-t10",
+   "@type": "Transition",
+   "label": "“Close”",
+   "from": "urn:ujg:rolopod:contact-card",
+   "to": "urn:ujg:rolopod:contact-closed-exit",
+   "tags": [
+    "back"
+   ]
+  },
+  {
+   "@id": "urn:ujg:rolopod:contact-t11",
+   "@type": "Transition",
+   "label": "“Save”: the whole book is encrypted and written to rolopod/data/<book>.ttl. A contact saved from another window since the last refresh is lost (tested)",
+   "from": "urn:ujg:rolopod:contact-new",
+   "to": "urn:ujg:rolopod:contact-closed-exit",
+   "tags": [
+    "primary",
+    "outcome",
+    "pod-write"
+   ]
+  },
+  {
+   "@id": "urn:ujg:rolopod:contact-t12",
+   "@type": "Transition",
+   "label": "“Cancel” with nothing typed",
+   "from": "urn:ujg:rolopod:contact-new",
+   "to": "urn:ujg:rolopod:contact-closed-exit",
+   "tags": [
+    "cancel"
+   ]
+  },
+  {
+   "@id": "urn:ujg:rolopod:contact-t13",
+   "@type": "Transition",
+   "label": "“Cancel” or × with something typed",
+   "from": "urn:ujg:rolopod:contact-new",
+   "to": "urn:ujg:rolopod:contact-unsaved"
+  },
+  {
+   "@id": "urn:ujg:rolopod:contact-t14",
+   "@type": "Transition",
+   "label": "Pod refuses the file",
+   "from": "urn:ujg:rolopod:contact-new",
+   "to": "urn:ujg:rolopod:contact-notsaved",
+   "tags": [
+    "error"
+   ]
+  },
+  {
+   "@id": "urn:ujg:rolopod:contact-t15",
+   "@type": "Transition",
+   "label": "“Save”",
+   "from": "urn:ujg:rolopod:contact-edit",
+   "to": "urn:ujg:rolopod:contact-closed-exit",
+   "tags": [
+    "primary",
+    "outcome",
+    "pod-write"
+   ]
+  },
+  {
+   "@id": "urn:ujg:rolopod:contact-t16",
+   "@type": "Transition",
+   "label": "“Cancel” without a change",
+   "from": "urn:ujg:rolopod:contact-edit",
+   "to": "urn:ujg:rolopod:contact-closed-exit",
+   "tags": [
+    "cancel"
+   ]
+  },
+  {
+   "@id": "urn:ujg:rolopod:contact-t17",
+   "@type": "Transition",
+   "label": "“Cancel” or × after a change",
+   "from": "urn:ujg:rolopod:contact-edit",
+   "to": "urn:ujg:rolopod:contact-unsaved"
+  },
+  {
+   "@id": "urn:ujg:rolopod:contact-t18",
+   "@type": "Transition",
+   "label": "Pod refuses the file",
+   "from": "urn:ujg:rolopod:contact-edit",
+   "to": "urn:ujg:rolopod:contact-notsaved",
+   "tags": [
+    "error"
+   ]
+  },
+  {
+   "@id": "urn:ujg:rolopod:contact-t19",
+   "@type": "Transition",
+   "label": "“Keep editing”",
+   "from": "urn:ujg:rolopod:contact-unsaved",
+   "to": "urn:ujg:rolopod:contact-edit",
+   "tags": [
+    "back"
+   ]
+  },
+  {
+   "@id": "urn:ujg:rolopod:contact-t20",
+   "@type": "Transition",
+   "label": "“Discard”",
+   "from": "urn:ujg:rolopod:contact-unsaved",
+   "to": "urn:ujg:rolopod:contact-closed-exit",
+   "tags": [
+    "cancel"
+   ]
+  },
+  {
+   "@id": "urn:ujg:rolopod:contact-t21",
+   "@type": "Transition",
+   "label": "“Save”",
+   "from": "urn:ujg:rolopod:contact-unsaved",
+   "to": "urn:ujg:rolopod:contact-closed-exit",
+   "tags": [
+    "pod-write"
+   ]
+  },
+  {
+   "@id": "urn:ujg:rolopod:contact-t22",
+   "@type": "Transition",
+   "label": "“OK”: the form is still there",
+   "from": "urn:ujg:rolopod:contact-notsaved",
+   "to": "urn:ujg:rolopod:contact-edit",
+   "tags": [
+    "back"
+   ]
+  },
+  {
+   "@id": "urn:ujg:rolopod:contact-journey",
+   "@type": "Journey",
+   "label": "One contact",
+   "defaultEntryRef": "urn:ujg:rolopod:contact-tap-entry",
+   "entryRefs": [
+    "urn:ujg:rolopod:contact-tap-entry",
+    "urn:ujg:rolopod:contact-add-entry"
+   ],
+   "stateRefs": [
+    "urn:ujg:rolopod:contact-card",
+    "urn:ujg:rolopod:contact-copied",
+    "urn:ujg:rolopod:contact-readonly",
+    "urn:ujg:rolopod:contact-new",
+    "urn:ujg:rolopod:contact-edit",
+    "urn:ujg:rolopod:contact-unsaved",
+    "urn:ujg:rolopod:contact-notsaved",
+    "urn:ujg:rolopod:contact-delete"
+   ],
+   "transitionRefs": [
+    "urn:ujg:rolopod:contact-t1",
+    "urn:ujg:rolopod:contact-t2",
+    "urn:ujg:rolopod:contact-t3",
+    "urn:ujg:rolopod:contact-t4",
+    "urn:ujg:rolopod:contact-t5",
+    "urn:ujg:rolopod:contact-t6",
+    "urn:ujg:rolopod:contact-t7",
+    "urn:ujg:rolopod:contact-t8",
+    "urn:ujg:rolopod:contact-t9",
+    "urn:ujg:rolopod:contact-t10",
+    "urn:ujg:rolopod:contact-t11",
+    "urn:ujg:rolopod:contact-t12",
+    "urn:ujg:rolopod:contact-t13",
+    "urn:ujg:rolopod:contact-t14",
+    "urn:ujg:rolopod:contact-t15",
+    "urn:ujg:rolopod:contact-t16",
+    "urn:ujg:rolopod:contact-t17",
+    "urn:ujg:rolopod:contact-t18",
+    "urn:ujg:rolopod:contact-t19",
+    "urn:ujg:rolopod:contact-t20",
+    "urn:ujg:rolopod:contact-t21",
+    "urn:ujg:rolopod:contact-t22"
+   ],
+   "exitRefs": [
+    "urn:ujg:rolopod:contact-closed-exit",
+    "urn:ujg:rolopod:contact-map-exit"
+   ]
+  },
+  {
+   "@id": "urn:ujg:rolopod:birthdays-tab-entry",
+   "@type": "JourneyEntry",
+   "label": "“Birthdays”",
+   "stateRef": "urn:ujg:rolopod:birthdays-month"
+  },
+  {
+   "@id": "urn:ujg:rolopod:birthdays-month",
+   "@type": "State",
+   "label": "Calendar with a dot on each birthday and the list “Birthdays in Dec” with the age, such as “Turning 34”"
+  },
+  {
+   "@id": "urn:ujg:rolopod:birthdays-day",
+   "@type": "State",
+   "label": "“Birthdays on 29 Dec”"
+  },
+  {
+   "@id": "urn:ujg:rolopod:birthdays-card-flow",
+   "@type": "CompositeState",
+   "label": "One contact",
+   "subjourneyRefs": [
+    "urn:ujg:rolopod:contact-journey"
+   ]
+  },
+  {
+   "@id": "urn:ujg:rolopod:birthdays-away-exit",
+   "@type": "JourneyExit",
+   "label": "Another page of the app"
+  },
+  {
+   "@id": "urn:ujg:rolopod:birthdays-t1",
+   "@type": "Transition",
+   "label": "Arrows or “Today”: another month",
+   "from": "urn:ujg:rolopod:birthdays-month",
+   "to": "urn:ujg:rolopod:birthdays-month"
+  },
+  {
+   "@id": "urn:ujg:rolopod:birthdays-t2",
+   "@type": "Transition",
+   "label": "Tap a day",
+   "from": "urn:ujg:rolopod:birthdays-month",
+   "to": "urn:ujg:rolopod:birthdays-day",
+   "tags": [
+    "primary"
+   ]
+  },
+  {
+   "@id": "urn:ujg:rolopod:birthdays-t3",
+   "@type": "Transition",
+   "label": "“Show month”",
+   "from": "urn:ujg:rolopod:birthdays-day",
+   "to": "urn:ujg:rolopod:birthdays-month",
+   "tags": [
+    "back"
+   ]
+  },
+  {
+   "@id": "urn:ujg:rolopod:birthdays-t4",
+   "@type": "Transition",
+   "label": "Tap a birthday",
+   "from": "urn:ujg:rolopod:birthdays-month",
+   "to": "urn:ujg:rolopod:birthdays-card-flow"
+  },
+  {
+   "@id": "urn:ujg:rolopod:birthdays-t5",
+   "@type": "Transition",
+   "label": "Closed",
+   "from": "urn:ujg:rolopod:birthdays-card-flow",
+   "to": "urn:ujg:rolopod:birthdays-month",
+   "tags": [
+    "back"
+   ]
+  },
+  {
+   "@id": "urn:ujg:rolopod:birthdays-t6",
+   "@type": "Transition",
+   "label": "Another menu item",
+   "from": "urn:ujg:rolopod:birthdays-month",
+   "to": "urn:ujg:rolopod:birthdays-away-exit"
+  },
+  {
+   "@id": "urn:ujg:rolopod:birthdays-journey",
+   "@type": "Journey",
+   "label": "Birthdays",
+   "defaultEntryRef": "urn:ujg:rolopod:birthdays-tab-entry",
+   "entryRefs": [
+    "urn:ujg:rolopod:birthdays-tab-entry"
+   ],
+   "stateRefs": [
+    "urn:ujg:rolopod:birthdays-month",
+    "urn:ujg:rolopod:birthdays-day",
+    "urn:ujg:rolopod:birthdays-card-flow"
+   ],
+   "transitionRefs": [
+    "urn:ujg:rolopod:birthdays-t1",
+    "urn:ujg:rolopod:birthdays-t2",
+    "urn:ujg:rolopod:birthdays-t3",
+    "urn:ujg:rolopod:birthdays-t4",
+    "urn:ujg:rolopod:birthdays-t5",
+    "urn:ujg:rolopod:birthdays-t6"
+   ],
+   "exitRefs": [
+    "urn:ujg:rolopod:birthdays-away-exit"
+   ]
+  },
+  {
+   "@id": "urn:ujg:rolopod:tags-tab-entry",
+   "@type": "JourneyEntry",
+   "label": "“Tags”",
+   "stateRef": "urn:ujg:rolopod:tags-list"
+  },
+  {
+   "@id": "urn:ujg:rolopod:tags-list",
+   "@type": "State",
+   "label": "Contacts below each of their tags, with pencil and bin per tag"
+  },
+  {
+   "@id": "urn:ujg:rolopod:tags-rename",
+   "@type": "State",
+   "label": "“Rename \"choir\"”: new name; the name of another tag merges the two"
+  },
+  {
+   "@id": "urn:ujg:rolopod:tags-renamed",
+   "@type": "State",
+   "label": "“Renamed \"choir\" to \"singers\" on 2 contacts.”"
+  },
+  {
+   "@id": "urn:ujg:rolopod:tags-delete",
+   "@type": "State",
+   "label": "“Delete \"friends\"?”: the tag is removed from every contact, “The contacts themselves are kept.”"
+  },
+  {
+   "@id": "urn:ujg:rolopod:tags-card-flow",
+   "@type": "CompositeState",
+   "label": "One contact",
+   "subjourneyRefs": [
+    "urn:ujg:rolopod:contact-journey"
+   ]
+  },
+  {
+   "@id": "urn:ujg:rolopod:tags-away-exit",
+   "@type": "JourneyExit",
+   "label": "Another page of the app"
+  },
+  {
+   "@id": "urn:ujg:rolopod:tags-t1",
+   "@type": "Transition",
+   "label": "Tap a contact",
+   "from": "urn:ujg:rolopod:tags-list",
+   "to": "urn:ujg:rolopod:tags-card-flow"
+  },
+  {
+   "@id": "urn:ujg:rolopod:tags-t2",
+   "@type": "Transition",
+   "label": "Closed",
+   "from": "urn:ujg:rolopod:tags-card-flow",
+   "to": "urn:ujg:rolopod:tags-list",
+   "tags": [
+    "back"
+   ]
+  },
+  {
+   "@id": "urn:ujg:rolopod:tags-t3",
+   "@type": "Transition",
+   "label": "Pencil",
+   "from": "urn:ujg:rolopod:tags-list",
+   "to": "urn:ujg:rolopod:tags-rename",
+   "tags": [
+    "primary"
+   ]
+  },
+  {
+   "@id": "urn:ujg:rolopod:tags-t4",
+   "@type": "Transition",
+   "label": "“Rename”",
+   "from": "urn:ujg:rolopod:tags-rename",
+   "to": "urn:ujg:rolopod:tags-renamed",
+   "tags": [
+    "outcome",
+    "pod-write"
+   ]
+  },
+  {
+   "@id": "urn:ujg:rolopod:tags-t5",
+   "@type": "Transition",
+   "label": "“Cancel”",
+   "from": "urn:ujg:rolopod:tags-rename",
+   "to": "urn:ujg:rolopod:tags-list",
+   "tags": [
+    "cancel"
+   ]
+  },
+  {
+   "@id": "urn:ujg:rolopod:tags-t6",
+   "@type": "Transition",
+   "label": "Message disappears",
+   "from": "urn:ujg:rolopod:tags-renamed",
+   "to": "urn:ujg:rolopod:tags-list"
+  },
+  {
+   "@id": "urn:ujg:rolopod:tags-t7",
+   "@type": "Transition",
+   "label": "Bin",
+   "from": "urn:ujg:rolopod:tags-list",
+   "to": "urn:ujg:rolopod:tags-delete",
+   "tags": [
+    "delete"
+   ]
+  },
+  {
+   "@id": "urn:ujg:rolopod:tags-t8",
+   "@type": "Transition",
+   "label": "“Delete”",
+   "from": "urn:ujg:rolopod:tags-delete",
+   "to": "urn:ujg:rolopod:tags-list",
+   "tags": [
+    "delete",
+    "pod-write"
+   ]
+  },
+  {
+   "@id": "urn:ujg:rolopod:tags-t9",
+   "@type": "Transition",
+   "label": "“Cancel”",
+   "from": "urn:ujg:rolopod:tags-delete",
+   "to": "urn:ujg:rolopod:tags-list",
+   "tags": [
+    "cancel"
+   ]
+  },
+  {
+   "@id": "urn:ujg:rolopod:tags-t10",
+   "@type": "Transition",
+   "label": "Another menu item",
+   "from": "urn:ujg:rolopod:tags-list",
+   "to": "urn:ujg:rolopod:tags-away-exit"
+  },
+  {
+   "@id": "urn:ujg:rolopod:tags-journey",
+   "@type": "Journey",
+   "label": "Tags",
+   "defaultEntryRef": "urn:ujg:rolopod:tags-tab-entry",
+   "entryRefs": [
+    "urn:ujg:rolopod:tags-tab-entry"
+   ],
+   "stateRefs": [
+    "urn:ujg:rolopod:tags-list",
+    "urn:ujg:rolopod:tags-rename",
+    "urn:ujg:rolopod:tags-renamed",
+    "urn:ujg:rolopod:tags-delete",
+    "urn:ujg:rolopod:tags-card-flow"
+   ],
+   "transitionRefs": [
+    "urn:ujg:rolopod:tags-t1",
+    "urn:ujg:rolopod:tags-t2",
+    "urn:ujg:rolopod:tags-t3",
+    "urn:ujg:rolopod:tags-t4",
+    "urn:ujg:rolopod:tags-t5",
+    "urn:ujg:rolopod:tags-t6",
+    "urn:ujg:rolopod:tags-t7",
+    "urn:ujg:rolopod:tags-t8",
+    "urn:ujg:rolopod:tags-t9",
+    "urn:ujg:rolopod:tags-t10"
+   ],
+   "exitRefs": [
+    "urn:ujg:rolopod:tags-away-exit"
+   ]
+  },
+  {
+   "@id": "urn:ujg:rolopod:duplicates-tab-entry",
+   "@type": "JourneyEntry",
+   "label": "“Duplicates”",
+   "stateRef": "urn:ujg:rolopod:duplicates-start"
+  },
+  {
+   "@id": "urn:ujg:rolopod:duplicates-start",
+   "@type": "State",
+   "label": "“Find duplicate contacts”, “Scan for duplicates”"
+  },
+  {
+   "@id": "urn:ujg:rolopod:duplicates-pairs",
+   "@type": "State",
+   "label": "“1 potential duplicate — tap a pair to compare”: pairs with the degree of match, “Not a duplicate”, “Merge”"
+  },
+  {
+   "@id": "urn:ujg:rolopod:duplicates-compare",
+   "@type": "State",
+   "label": "“Compare contacts”: both side by side; the left one counts if they differ"
+  },
+  {
+   "@id": "urn:ujg:rolopod:duplicates-none",
+   "@type": "State",
+   "label": "“No duplicates found”"
+  },
+  {
+   "@id": "urn:ujg:rolopod:duplicates-away-exit",
+   "@type": "JourneyExit",
+   "label": "Another page of the app"
+  },
+  {
+   "@id": "urn:ujg:rolopod:duplicates-t1",
+   "@type": "Transition",
+   "label": "“Scan for duplicates”",
+   "from": "urn:ujg:rolopod:duplicates-start",
+   "to": "urn:ujg:rolopod:duplicates-pairs",
+   "tags": [
+    "primary"
+   ]
+  },
+  {
+   "@id": "urn:ujg:rolopod:duplicates-t2",
+   "@type": "Transition",
+   "label": "“Scan for duplicates” without a match",
+   "from": "urn:ujg:rolopod:duplicates-start",
+   "to": "urn:ujg:rolopod:duplicates-none"
+  },
+  {
+   "@id": "urn:ujg:rolopod:duplicates-t3",
+   "@type": "Transition",
+   "label": "Another menu item",
+   "from": "urn:ujg:rolopod:duplicates-start",
+   "to": "urn:ujg:rolopod:duplicates-away-exit"
+  },
+  {
+   "@id": "urn:ujg:rolopod:duplicates-t4",
+   "@type": "Transition",
+   "label": "Tap the pair",
+   "from": "urn:ujg:rolopod:duplicates-pairs",
+   "to": "urn:ujg:rolopod:duplicates-compare",
+   "tags": [
+    "primary"
+   ]
+  },
+  {
+   "@id": "urn:ujg:rolopod:duplicates-t5",
+   "@type": "Transition",
+   "label": "“Merge” or “Not a duplicate” on the last pair",
+   "from": "urn:ujg:rolopod:duplicates-pairs",
+   "to": "urn:ujg:rolopod:duplicates-none",
+   "tags": [
+    "pod-write"
+   ]
+  },
+  {
+   "@id": "urn:ujg:rolopod:duplicates-t6",
+   "@type": "Transition",
+   "label": "“Merge”: one contact with the data of both replaces them at once, without another question",
+   "from": "urn:ujg:rolopod:duplicates-compare",
+   "to": "urn:ujg:rolopod:duplicates-none",
+   "tags": [
+    "outcome",
+    "pod-write"
+   ]
+  },
+  {
+   "@id": "urn:ujg:rolopod:duplicates-t7",
+   "@type": "Transition",
+   "label": "“Not a duplicate”",
+   "from": "urn:ujg:rolopod:duplicates-compare",
+   "to": "urn:ujg:rolopod:duplicates-none"
+  },
+  {
+   "@id": "urn:ujg:rolopod:duplicates-t8",
+   "@type": "Transition",
+   "label": "“Close”",
+   "from": "urn:ujg:rolopod:duplicates-compare",
+   "to": "urn:ujg:rolopod:duplicates-pairs",
+   "tags": [
+    "back"
+   ]
+  },
+  {
+   "@id": "urn:ujg:rolopod:duplicates-t9",
+   "@type": "Transition",
+   "label": "“Scan again” finds a new pair",
+   "from": "urn:ujg:rolopod:duplicates-none",
+   "to": "urn:ujg:rolopod:duplicates-pairs"
+  },
+  {
+   "@id": "urn:ujg:rolopod:duplicates-t10",
+   "@type": "Transition",
+   "label": "Another menu item",
+   "from": "urn:ujg:rolopod:duplicates-pairs",
+   "to": "urn:ujg:rolopod:duplicates-away-exit"
+  },
+  {
+   "@id": "urn:ujg:rolopod:duplicates-t11",
+   "@type": "Transition",
+   "label": "Another menu item",
+   "from": "urn:ujg:rolopod:duplicates-none",
+   "to": "urn:ujg:rolopod:duplicates-away-exit"
+  },
+  {
+   "@id": "urn:ujg:rolopod:duplicates-journey",
+   "@type": "Journey",
+   "label": "Find and merge duplicates",
+   "defaultEntryRef": "urn:ujg:rolopod:duplicates-tab-entry",
+   "entryRefs": [
+    "urn:ujg:rolopod:duplicates-tab-entry"
+   ],
+   "stateRefs": [
+    "urn:ujg:rolopod:duplicates-start",
+    "urn:ujg:rolopod:duplicates-pairs",
+    "urn:ujg:rolopod:duplicates-compare",
+    "urn:ujg:rolopod:duplicates-none"
+   ],
+   "transitionRefs": [
+    "urn:ujg:rolopod:duplicates-t1",
+    "urn:ujg:rolopod:duplicates-t2",
+    "urn:ujg:rolopod:duplicates-t3",
+    "urn:ujg:rolopod:duplicates-t4",
+    "urn:ujg:rolopod:duplicates-t5",
+    "urn:ujg:rolopod:duplicates-t6",
+    "urn:ujg:rolopod:duplicates-t7",
+    "urn:ujg:rolopod:duplicates-t8",
+    "urn:ujg:rolopod:duplicates-t9",
+    "urn:ujg:rolopod:duplicates-t10",
+    "urn:ujg:rolopod:duplicates-t11"
+   ],
+   "exitRefs": [
+    "urn:ujg:rolopod:duplicates-away-exit"
+   ]
+  },
+  {
+   "@id": "urn:ujg:rolopod:books-tab-entry",
+   "@type": "JourneyEntry",
+   "label": "“Books”",
+   "stateRef": "urn:ujg:rolopod:books-page"
+  },
+  {
+   "@id": "urn:ujg:rolopod:books-page",
+   "@type": "State",
+   "label": "Address books with “Private” or “Shared with 1 person”; “Address Lookup”: OpenStreetMap or Google Maps; “Shared With Me”. A book can't be deleted or renamed here"
+  },
+  {
+   "@id": "urn:ujg:rolopod:books-new",
+   "@type": "State",
+   "label": "“New address book”: name"
+  },
+  {
+   "@id": "urn:ujg:rolopod:books-shared",
+   "@type": "State",
+   "label": "Book shared with everyone: listed as “Shared with 1 person”"
+  },
+  {
+   "@id": "urn:ujg:rolopod:books-received",
+   "@type": "State",
+   "label": "“Shared With Me”: table of resources that others have shared, with owner and rights"
+  },
+  {
+   "@id": "urn:ujg:rolopod:books-share-flow",
+   "@type": "CompositeState",
+   "label": "Share an address book",
+   "subjourneyRefs": [
+    "urn:ujg:rolopod:share-journey"
+   ]
+  },
+  {
+   "@id": "urn:ujg:rolopod:books-away-exit",
+   "@type": "JourneyExit",
+   "label": "Another page of the app"
+  },
+  {
+   "@id": "urn:ujg:rolopod:books-t1",
+   "@type": "Transition",
+   "label": "“New address book”",
+   "from": "urn:ujg:rolopod:books-page",
+   "to": "urn:ujg:rolopod:books-new",
+   "tags": [
+    "primary"
+   ]
+  },
+  {
+   "@id": "urn:ujg:rolopod:books-t2",
+   "@type": "Transition",
+   "label": "“Create”; the file is written with the first contact",
+   "from": "urn:ujg:rolopod:books-new",
+   "to": "urn:ujg:rolopod:books-page",
+   "tags": [
+    "outcome"
+   ]
+  },
+  {
+   "@id": "urn:ujg:rolopod:books-t3",
+   "@type": "Transition",
+   "label": "“Cancel”",
+   "from": "urn:ujg:rolopod:books-new",
+   "to": "urn:ujg:rolopod:books-page",
+   "tags": [
+    "cancel"
+   ]
+  },
+  {
+   "@id": "urn:ujg:rolopod:books-t4",
+   "@type": "Transition",
+   "label": "Choose OpenStreetMap or Google Maps; kept in this browser",
+   "from": "urn:ujg:rolopod:books-page",
+   "to": "urn:ujg:rolopod:books-page"
+  },
+  {
+   "@id": "urn:ujg:rolopod:books-t5",
+   "@type": "Transition",
+   "label": "Share button of a book",
+   "from": "urn:ujg:rolopod:books-page",
+   "to": "urn:ujg:rolopod:books-share-flow",
+   "tags": [
+    "primary"
+   ]
+  },
+  {
+   "@id": "urn:ujg:rolopod:books-t6",
+   "@type": "Transition",
+   "label": "Access given",
+   "from": "urn:ujg:rolopod:books-share-flow",
+   "to": "urn:ujg:rolopod:books-shared",
+   "tags": [
+    "outcome"
+   ]
+  },
+  {
+   "@id": "urn:ujg:rolopod:books-t7",
+   "@type": "Transition",
+   "label": "Closed",
+   "from": "urn:ujg:rolopod:books-share-flow",
+   "to": "urn:ujg:rolopod:books-page",
+   "tags": [
+    "back"
+   ]
+  },
+  {
+   "@id": "urn:ujg:rolopod:books-t8",
+   "@type": "Transition",
+   "label": "Share button: see or remove the access",
+   "from": "urn:ujg:rolopod:books-shared",
+   "to": "urn:ujg:rolopod:books-share-flow"
+  },
+  {
+   "@id": "urn:ujg:rolopod:books-t9",
+   "@type": "Transition",
+   "label": "Another menu item",
+   "from": "urn:ujg:rolopod:books-shared",
+   "to": "urn:ujg:rolopod:books-away-exit"
+  },
+  {
+   "@id": "urn:ujg:rolopod:books-t10",
+   "@type": "Transition",
+   "label": "“View shared resources”",
+   "from": "urn:ujg:rolopod:books-page",
+   "to": "urn:ujg:rolopod:books-received"
+  },
+  {
+   "@id": "urn:ujg:rolopod:books-t11",
+   "@type": "Transition",
+   "label": "Back arrow. Books of others appear among the contacts, read-only (not tested)",
+   "from": "urn:ujg:rolopod:books-received",
+   "to": "urn:ujg:rolopod:books-page",
+   "tags": [
+    "back"
+   ]
+  },
+  {
+   "@id": "urn:ujg:rolopod:books-t12",
+   "@type": "Transition",
+   "label": "Another menu item",
+   "from": "urn:ujg:rolopod:books-page",
+   "to": "urn:ujg:rolopod:books-away-exit"
+  },
+  {
+   "@id": "urn:ujg:rolopod:books-journey",
+   "@type": "Journey",
+   "label": "Address books and sharing",
+   "defaultEntryRef": "urn:ujg:rolopod:books-tab-entry",
+   "entryRefs": [
+    "urn:ujg:rolopod:books-tab-entry"
+   ],
+   "stateRefs": [
+    "urn:ujg:rolopod:books-page",
+    "urn:ujg:rolopod:books-new",
+    "urn:ujg:rolopod:books-shared",
+    "urn:ujg:rolopod:books-received",
+    "urn:ujg:rolopod:books-share-flow"
+   ],
+   "transitionRefs": [
+    "urn:ujg:rolopod:books-t1",
+    "urn:ujg:rolopod:books-t2",
+    "urn:ujg:rolopod:books-t3",
+    "urn:ujg:rolopod:books-t4",
+    "urn:ujg:rolopod:books-t5",
+    "urn:ujg:rolopod:books-t6",
+    "urn:ujg:rolopod:books-t7",
+    "urn:ujg:rolopod:books-t8",
+    "urn:ujg:rolopod:books-t9",
+    "urn:ujg:rolopod:books-t10",
+    "urn:ujg:rolopod:books-t11",
+    "urn:ujg:rolopod:books-t12"
+   ],
+   "exitRefs": [
+    "urn:ujg:rolopod:books-away-exit"
+   ]
+  },
+  {
+   "@id": "urn:ujg:rolopod:files-tab-entry",
+   "@type": "JourneyEntry",
+   "label": "“Export/Import”",
+   "stateRef": "urn:ujg:rolopod:files-page"
+  },
+  {
+   "@id": "urn:ujg:rolopod:files-page",
+   "@type": "State",
+   "label": "Address book to use; “Export JSON”, “Import JSON”; export and import as Emacs BBDB and vCard"
+  },
+  {
+   "@id": "urn:ujg:rolopod:files-saved",
+   "@type": "State",
+   "label": "File saved by the browser, unencrypted"
+  },
+  {
+   "@id": "urn:ujg:rolopod:files-confirm",
+   "@type": "State",
+   "label": "“Confirm import”: number of contacts found, preview, “Import into:” a book"
+  },
+  {
+   "@id": "urn:ujg:rolopod:files-imported",
+   "@type": "State",
+   "label": "“Imported 4 contacts into \"Choir\".”"
+  },
+  {
+   "@id": "urn:ujg:rolopod:files-nothing",
+   "@type": "State",
+   "label": "“No contacts found in \"empty.vcf\".”"
+  },
+  {
+   "@id": "urn:ujg:rolopod:files-notsaved",
+   "@type": "State",
+   "label": "“Imported but failed to save to pod: …”"
+  },
+  {
+   "@id": "urn:ujg:rolopod:files-away-exit",
+   "@type": "JourneyExit",
+   "label": "Another page of the app"
+  },
+  {
+   "@id": "urn:ujg:rolopod:files-t1",
+   "@type": "Transition",
+   "label": "“Export JSON”, “Export to BBDB” or “Export to vCard”",
+   "from": "urn:ujg:rolopod:files-page",
+   "to": "urn:ujg:rolopod:files-saved",
+   "tags": [
+    "outcome"
+   ]
+  },
+  {
+   "@id": "urn:ujg:rolopod:files-t2",
+   "@type": "Transition",
+   "label": "Go on",
+   "from": "urn:ujg:rolopod:files-saved",
+   "to": "urn:ujg:rolopod:files-page"
+  },
+  {
+   "@id": "urn:ujg:rolopod:files-t3",
+   "@type": "Transition",
+   "label": "Choose a JSON, BBDB or vCard file",
+   "from": "urn:ujg:rolopod:files-page",
+   "to": "urn:ujg:rolopod:files-confirm",
+   "tags": [
+    "primary"
+   ]
+  },
+  {
+   "@id": "urn:ujg:rolopod:files-t4",
+   "@type": "Transition",
+   "label": "File without contacts",
+   "from": "urn:ujg:rolopod:files-page",
+   "to": "urn:ujg:rolopod:files-nothing",
+   "tags": [
+    "error"
+   ]
+  },
+  {
+   "@id": "urn:ujg:rolopod:files-t5",
+   "@type": "Transition",
+   "label": "Choose another file",
+   "from": "urn:ujg:rolopod:files-nothing",
+   "to": "urn:ujg:rolopod:files-page"
+  },
+  {
+   "@id": "urn:ujg:rolopod:files-t6",
+   "@type": "Transition",
+   "label": "“Import”",
+   "from": "urn:ujg:rolopod:files-confirm",
+   "to": "urn:ujg:rolopod:files-imported",
+   "tags": [
+    "primary",
+    "outcome",
+    "pod-write"
+   ]
+  },
+  {
+   "@id": "urn:ujg:rolopod:files-t7",
+   "@type": "Transition",
+   "label": "“Cancel”",
+   "from": "urn:ujg:rolopod:files-confirm",
+   "to": "urn:ujg:rolopod:files-page",
+   "tags": [
+    "cancel"
+   ]
+  },
+  {
+   "@id": "urn:ujg:rolopod:files-t8",
+   "@type": "Transition",
+   "label": "Pod refuses the file",
+   "from": "urn:ujg:rolopod:files-confirm",
+   "to": "urn:ujg:rolopod:files-notsaved",
+   "tags": [
+    "error"
+   ]
+  },
+  {
+   "@id": "urn:ujg:rolopod:files-t9",
+   "@type": "Transition",
+   "label": "Message disappears",
+   "from": "urn:ujg:rolopod:files-notsaved",
+   "to": "urn:ujg:rolopod:files-page",
+   "tags": [
+    "back"
+   ]
+  },
+  {
+   "@id": "urn:ujg:rolopod:files-t10",
+   "@type": "Transition",
+   "label": "Message disappears",
+   "from": "urn:ujg:rolopod:files-imported",
+   "to": "urn:ujg:rolopod:files-page"
+  },
+  {
+   "@id": "urn:ujg:rolopod:files-t11",
+   "@type": "Transition",
+   "label": "Another menu item",
+   "from": "urn:ujg:rolopod:files-page",
+   "to": "urn:ujg:rolopod:files-away-exit"
+  },
+  {
+   "@id": "urn:ujg:rolopod:files-journey",
+   "@type": "Journey",
+   "label": "Export and import",
+   "defaultEntryRef": "urn:ujg:rolopod:files-tab-entry",
+   "entryRefs": [
+    "urn:ujg:rolopod:files-tab-entry"
+   ],
+   "stateRefs": [
+    "urn:ujg:rolopod:files-page",
+    "urn:ujg:rolopod:files-saved",
+    "urn:ujg:rolopod:files-confirm",
+    "urn:ujg:rolopod:files-imported",
+    "urn:ujg:rolopod:files-nothing",
+    "urn:ujg:rolopod:files-notsaved"
+   ],
+   "transitionRefs": [
+    "urn:ujg:rolopod:files-t1",
+    "urn:ujg:rolopod:files-t2",
+    "urn:ujg:rolopod:files-t3",
+    "urn:ujg:rolopod:files-t4",
+    "urn:ujg:rolopod:files-t5",
+    "urn:ujg:rolopod:files-t6",
+    "urn:ujg:rolopod:files-t7",
+    "urn:ujg:rolopod:files-t8",
+    "urn:ujg:rolopod:files-t9",
+    "urn:ujg:rolopod:files-t10",
+    "urn:ujg:rolopod:files-t11"
+   ],
+   "exitRefs": [
+    "urn:ujg:rolopod:files-away-exit"
+   ]
+  },
+  {
+   "@id": "urn:ujg:rolopod:share-open-entry",
+   "@type": "JourneyEntry",
+   "label": "Share button of a book",
+   "stateRef": "urn:ujg:rolopod:share-page"
+  },
+  {
+   "@id": "urn:ujg:rolopod:share-page",
+   "@type": "State",
+   "label": "“Share”: “Sharing file” with the name of the book's file, “View Permissions”, “Share Resource”"
+  },
+  {
+   "@id": "urn:ujg:rolopod:share-dialog",
+   "@type": "State",
+   "label": "Dialog “Sharing file”: “Public”, “Authenticated Users”, “Individual” (WebID) or “Group” (name and WebIDs), and the rights “Read”, “Write”, “Control”, “Append”"
+  },
+  {
+   "@id": "urn:ujg:rolopod:share-refused",
+   "@type": "State",
+   "label": "“Alert”: “Must start with https://” or “Must end with '/[their username]/profile/card#me'”. WebIDs of any other form can't be given access"
+  },
+  {
+   "@id": "urn:ujg:rolopod:share-public",
+   "@type": "State",
+   "label": "“Make this file publicly readable?”: the file will be decrypted in the pod, and encrypted again when the access is revoked"
+  },
+  {
+   "@id": "urn:ujg:rolopod:share-noset",
+   "@type": "State",
+   "label": "“Recipient has not set up a Pod”: the other person must have logged in to this app once"
+  },
+  {
+   "@id": "urn:ujg:rolopod:share-granted",
+   "@type": "State",
+   "label": "“File access permissions granted successfully!”"
+  },
+  {
+   "@id": "urn:ujg:rolopod:share-access",
+   "@type": "State",
+   "label": "Page “Permissions”: people with current access and, with a switch, the history"
+  },
+  {
+   "@id": "urn:ujg:rolopod:share-revoke",
+   "@type": "State",
+   "label": "“Please Confirm”: remove these rights?"
+  },
+  {
+   "@id": "urn:ujg:rolopod:share-back-exit",
+   "@type": "JourneyExit",
+   "label": "Back in the app"
+  },
+  {
+   "@id": "urn:ujg:rolopod:share-t1",
+   "@type": "Transition",
+   "label": "“Share Resource”",
+   "from": "urn:ujg:rolopod:share-page",
+   "to": "urn:ujg:rolopod:share-dialog",
+   "tags": [
+    "primary"
+   ]
+  },
+  {
+   "@id": "urn:ujg:rolopod:share-t2",
+   "@type": "Transition",
+   "label": "“Cancel”",
+   "from": "urn:ujg:rolopod:share-dialog",
+   "to": "urn:ujg:rolopod:share-page",
+   "tags": [
+    "cancel"
+   ]
+  },
+  {
+   "@id": "urn:ujg:rolopod:share-t3",
+   "@type": "Transition",
+   "label": "“Grant Permission” with a WebID of another form, such as http:// (tested)",
+   "from": "urn:ujg:rolopod:share-dialog",
+   "to": "urn:ujg:rolopod:share-refused",
+   "tags": [
+    "error"
+   ]
+  },
+  {
+   "@id": "urn:ujg:rolopod:share-t4",
+   "@type": "Transition",
+   "label": "“OK”",
+   "from": "urn:ujg:rolopod:share-refused",
+   "to": "urn:ujg:rolopod:share-dialog",
+   "tags": [
+    "back"
+   ]
+  },
+  {
+   "@id": "urn:ujg:rolopod:share-t5",
+   "@type": "Transition",
+   "label": "“Grant Permission” to somebody whose pod lacks this app's folders (not tested)",
+   "from": "urn:ujg:rolopod:share-dialog",
+   "to": "urn:ujg:rolopod:share-noset",
+   "tags": [
+    "error"
+   ]
+  },
+  {
+   "@id": "urn:ujg:rolopod:share-t6",
+   "@type": "Transition",
+   "label": "“Not now” or “Invite”",
+   "from": "urn:ujg:rolopod:share-noset",
+   "to": "urn:ujg:rolopod:share-dialog",
+   "tags": [
+    "back"
+   ]
+  },
+  {
+   "@id": "urn:ujg:rolopod:share-t7",
+   "@type": "Transition",
+   "label": "“Grant Permission” to a person or group: right set in the .acl, key passed on encrypted for the recipient, notification sent (not tested: test WebIDs are http://)",
+   "from": "urn:ujg:rolopod:share-dialog",
+   "to": "urn:ujg:rolopod:share-granted",
+   "tags": [
+    "primary",
+    "outcome",
+    "pod-write"
+   ]
+  },
+  {
+   "@id": "urn:ujg:rolopod:share-t8",
+   "@type": "Transition",
+   "label": "“Grant Permission” for the public or all signed-in users",
+   "from": "urn:ujg:rolopod:share-dialog",
+   "to": "urn:ujg:rolopod:share-public"
+  },
+  {
+   "@id": "urn:ujg:rolopod:share-t9",
+   "@type": "Transition",
+   "label": "“Share Publicly”: right set and the file stored unencrypted",
+   "from": "urn:ujg:rolopod:share-public",
+   "to": "urn:ujg:rolopod:share-granted",
+   "tags": [
+    "outcome",
+    "pod-write"
+   ]
+  },
+  {
+   "@id": "urn:ujg:rolopod:share-t10",
+   "@type": "Transition",
+   "label": "“Cancel”",
+   "from": "urn:ujg:rolopod:share-public",
+   "to": "urn:ujg:rolopod:share-dialog",
+   "tags": [
+    "cancel"
+   ]
+  },
+  {
+   "@id": "urn:ujg:rolopod:share-t11",
+   "@type": "Transition",
+   "label": "Message disappears",
+   "from": "urn:ujg:rolopod:share-granted",
+   "to": "urn:ujg:rolopod:share-page"
+  },
+  {
+   "@id": "urn:ujg:rolopod:share-t12",
+   "@type": "Transition",
+   "label": "Save a contact in a public book: the file is encrypted again while the public right stays, so nobody else can read it (tested)",
+   "from": "urn:ujg:rolopod:share-granted",
+   "to": "urn:ujg:rolopod:share-back-exit",
+   "tags": [
+    "error"
+   ]
+  },
+  {
+   "@id": "urn:ujg:rolopod:share-t13",
+   "@type": "Transition",
+   "label": "“View Permissions”",
+   "from": "urn:ujg:rolopod:share-page",
+   "to": "urn:ujg:rolopod:share-access"
+  },
+  {
+   "@id": "urn:ujg:rolopod:share-t14",
+   "@type": "Transition",
+   "label": "Bin at a recipient",
+   "from": "urn:ujg:rolopod:share-access",
+   "to": "urn:ujg:rolopod:share-revoke"
+  },
+  {
+   "@id": "urn:ujg:rolopod:share-t15",
+   "@type": "Transition",
+   "label": "“Yes”: “Permission revoked successfully!”; a public file is encrypted again",
+   "from": "urn:ujg:rolopod:share-revoke",
+   "to": "urn:ujg:rolopod:share-access",
+   "tags": [
+    "outcome",
+    "pod-write",
+    "delete"
+   ]
+  },
+  {
+   "@id": "urn:ujg:rolopod:share-t16",
+   "@type": "Transition",
+   "label": "“No”",
+   "from": "urn:ujg:rolopod:share-revoke",
+   "to": "urn:ujg:rolopod:share-access",
+   "tags": [
+    "cancel"
+   ]
+  },
+  {
+   "@id": "urn:ujg:rolopod:share-t17",
+   "@type": "Transition",
+   "label": "Back arrow",
+   "from": "urn:ujg:rolopod:share-access",
+   "to": "urn:ujg:rolopod:share-page",
+   "tags": [
+    "back"
+   ]
+  },
+  {
+   "@id": "urn:ujg:rolopod:share-t18",
+   "@type": "Transition",
+   "label": "Back arrow",
+   "from": "urn:ujg:rolopod:share-page",
+   "to": "urn:ujg:rolopod:share-back-exit",
+   "tags": [
+    "back"
+   ]
+  },
+  {
+   "@id": "urn:ujg:rolopod:share-journey",
+   "@type": "Journey",
+   "label": "Share an address book",
+   "defaultEntryRef": "urn:ujg:rolopod:share-open-entry",
+   "entryRefs": [
+    "urn:ujg:rolopod:share-open-entry"
+   ],
+   "stateRefs": [
+    "urn:ujg:rolopod:share-page",
+    "urn:ujg:rolopod:share-dialog",
+    "urn:ujg:rolopod:share-refused",
+    "urn:ujg:rolopod:share-public",
+    "urn:ujg:rolopod:share-noset",
+    "urn:ujg:rolopod:share-granted",
+    "urn:ujg:rolopod:share-access",
+    "urn:ujg:rolopod:share-revoke"
+   ],
+   "transitionRefs": [
+    "urn:ujg:rolopod:share-t1",
+    "urn:ujg:rolopod:share-t2",
+    "urn:ujg:rolopod:share-t3",
+    "urn:ujg:rolopod:share-t4",
+    "urn:ujg:rolopod:share-t5",
+    "urn:ujg:rolopod:share-t6",
+    "urn:ujg:rolopod:share-t7",
+    "urn:ujg:rolopod:share-t8",
+    "urn:ujg:rolopod:share-t9",
+    "urn:ujg:rolopod:share-t10",
+    "urn:ujg:rolopod:share-t11",
+    "urn:ujg:rolopod:share-t12",
+    "urn:ujg:rolopod:share-t13",
+    "urn:ujg:rolopod:share-t14",
+    "urn:ujg:rolopod:share-t15",
+    "urn:ujg:rolopod:share-t16",
+    "urn:ujg:rolopod:share-t17",
+    "urn:ujg:rolopod:share-t18"
+   ],
+   "exitRefs": [
+    "urn:ujg:rolopod:share-back-exit"
+   ]
+  },
+  {
+   "@id": "urn:ujg:rolopod:signin-page-entry",
+   "@type": "JourneyEntry",
+   "label": "Login page",
+   "stateRef": "urn:ujg:rolopod:signin-page"
+  },
+  {
+   "@id": "urn:ujg:rolopod:signin-page",
+   "@type": "State",
+   "label": "Login page: “Solid Server” field for any address or WebID (at first https://pods.solidcommunity.au, later the last one used) with a list of known servers, “Login”, “Register”, “Stay signed in”, “Try another WebID”"
+  },
+  {
+   "@id": "urn:ujg:rolopod:signin-provider",
+   "@type": "CompositeState",
+   "label": "Login and consent at the pod provider",
+   "subjourneyRefs": [
+    "urn:ujg:rolopod:provider-journey"
+   ]
+  },
+  {
+   "@id": "urn:ujg:rolopod:signin-checking",
+   "@type": "State",
+   "label": "RoloPod checks whether its folders and key files exist in the pod"
+  },
+  {
+   "@id": "urn:ujg:rolopod:signin-setup-flow",
+   "@type": "CompositeState",
+   "label": "Set up the pod for RoloPod",
+   "subjourneyRefs": [
+    "urn:ujg:rolopod:setup-journey"
+   ]
+  },
+  {
+   "@id": "urn:ujg:rolopod:signin-prompt",
+   "@type": "CompositeState",
+   "label": "Enter the security key",
+   "subjourneyRefs": [
+    "urn:ujg:rolopod:keyprompt-journey"
+   ]
+  },
+  {
+   "@id": "urn:ujg:rolopod:signin-failed",
+   "@type": "State",
+   "label": "Login page with a message: “Unable to authenticate with …” plus the likely cause"
+  },
+  {
+   "@id": "urn:ujg:rolopod:signin-done-exit",
+   "@type": "JourneyExit",
+   "label": "Logged in, in the app"
+  },
+  {
+   "@id": "urn:ujg:rolopod:signin-closed-exit",
+   "@type": "JourneyExit",
+   "label": "In the app without a login"
+  },
+  {
+   "@id": "urn:ujg:rolopod:signin-t1",
+   "@type": "Transition",
+   "label": "“Login”: the provider opens in a window of its own",
+   "from": "urn:ujg:rolopod:signin-page",
+   "to": "urn:ujg:rolopod:signin-provider",
+   "tags": [
+    "primary"
+   ]
+  },
+  {
+   "@id": "urn:ujg:rolopod:signin-t2",
+   "@type": "Transition",
+   "label": "“Register”: create an account and pod on a Community Solid Server from within the app",
+   "from": "urn:ujg:rolopod:signin-page",
+   "to": "urn:ujg:rolopod:signin-page"
+  },
+  {
+   "@id": "urn:ujg:rolopod:signin-t3",
+   "@type": "Transition",
+   "label": "Tap ×: use the app without a pod",
+   "from": "urn:ujg:rolopod:signin-page",
+   "to": "urn:ujg:rolopod:signin-closed-exit",
+   "tags": [
+    "cancel"
+   ]
+  },
+  {
+   "@id": "urn:ujg:rolopod:signin-t4",
+   "@type": "Transition",
+   "label": "Provider sends the user back",
+   "from": "urn:ujg:rolopod:signin-provider",
+   "to": "urn:ujg:rolopod:signin-checking",
+   "tags": [
+    "primary"
+   ]
+  },
+  {
+   "@id": "urn:ujg:rolopod:signin-t5",
+   "@type": "Transition",
+   "label": "Login refused, window closed or server not found",
+   "from": "urn:ujg:rolopod:signin-provider",
+   "to": "urn:ujg:rolopod:signin-failed",
+   "tags": [
+    "error"
+   ]
+  },
+  {
+   "@id": "urn:ujg:rolopod:signin-t6",
+   "@type": "Transition",
+   "label": "“Login” again",
+   "from": "urn:ujg:rolopod:signin-failed",
+   "to": "urn:ujg:rolopod:signin-provider"
+  },
+  {
+   "@id": "urn:ujg:rolopod:signin-t7",
+   "@type": "Transition",
+   "label": "Tap ×",
+   "from": "urn:ujg:rolopod:signin-failed",
+   "to": "urn:ujg:rolopod:signin-closed-exit",
+   "tags": [
+    "cancel"
+   ]
+  },
+  {
+   "@id": "urn:ujg:rolopod:signin-t8",
+   "@type": "Transition",
+   "label": "Pod can't be checked",
+   "from": "urn:ujg:rolopod:signin-checking",
+   "to": "urn:ujg:rolopod:signin-failed",
+   "tags": [
+    "error"
+   ]
+  },
+  {
+   "@id": "urn:ujg:rolopod:signin-t9",
+   "@type": "Transition",
+   "label": "First time, or folders missing",
+   "from": "urn:ujg:rolopod:signin-checking",
+   "to": "urn:ujg:rolopod:signin-setup-flow"
+  },
+  {
+   "@id": "urn:ujg:rolopod:signin-t10",
+   "@type": "Transition",
+   "label": "Pod is set up",
+   "from": "urn:ujg:rolopod:signin-setup-flow",
+   "to": "urn:ujg:rolopod:signin-done-exit",
+   "tags": [
+    "outcome"
+   ]
+  },
+  {
+   "@id": "urn:ujg:rolopod:signin-t11",
+   "@type": "Transition",
+   "label": "Back arrow or “LOGOUT”",
+   "from": "urn:ujg:rolopod:signin-setup-flow",
+   "to": "urn:ujg:rolopod:signin-page",
+   "tags": [
+    "cancel"
+   ]
+  },
+  {
+   "@id": "urn:ujg:rolopod:signin-t12",
+   "@type": "Transition",
+   "label": "Set up already, but the key isn't cached here",
+   "from": "urn:ujg:rolopod:signin-checking",
+   "to": "urn:ujg:rolopod:signin-prompt"
+  },
+  {
+   "@id": "urn:ujg:rolopod:signin-t13",
+   "@type": "Transition",
+   "label": "Set up already and the key is cached",
+   "from": "urn:ujg:rolopod:signin-checking",
+   "to": "urn:ujg:rolopod:signin-done-exit",
+   "tags": [
+    "outcome"
+   ]
+  },
+  {
+   "@id": "urn:ujg:rolopod:signin-t14",
+   "@type": "Transition",
+   "label": "Key accepted, or “Cancel”: the app opens either way",
+   "from": "urn:ujg:rolopod:signin-prompt",
+   "to": "urn:ujg:rolopod:signin-done-exit",
+   "tags": [
+    "outcome"
+   ]
+  },
+  {
+   "@id": "urn:ujg:rolopod:signin-journey",
+   "@type": "Journey",
+   "label": "Log in to a pod",
+   "defaultEntryRef": "urn:ujg:rolopod:signin-page-entry",
+   "entryRefs": [
+    "urn:ujg:rolopod:signin-page-entry"
+   ],
+   "stateRefs": [
+    "urn:ujg:rolopod:signin-page",
+    "urn:ujg:rolopod:signin-provider",
+    "urn:ujg:rolopod:signin-checking",
+    "urn:ujg:rolopod:signin-setup-flow",
+    "urn:ujg:rolopod:signin-prompt",
+    "urn:ujg:rolopod:signin-failed"
+   ],
+   "transitionRefs": [
+    "urn:ujg:rolopod:signin-t1",
+    "urn:ujg:rolopod:signin-t2",
+    "urn:ujg:rolopod:signin-t3",
+    "urn:ujg:rolopod:signin-t4",
+    "urn:ujg:rolopod:signin-t5",
+    "urn:ujg:rolopod:signin-t6",
+    "urn:ujg:rolopod:signin-t7",
+    "urn:ujg:rolopod:signin-t8",
+    "urn:ujg:rolopod:signin-t9",
+    "urn:ujg:rolopod:signin-t10",
+    "urn:ujg:rolopod:signin-t11",
+    "urn:ujg:rolopod:signin-t12",
+    "urn:ujg:rolopod:signin-t13",
+    "urn:ujg:rolopod:signin-t14"
+   ],
+   "exitRefs": [
+    "urn:ujg:rolopod:signin-done-exit",
+    "urn:ujg:rolopod:signin-closed-exit"
+   ]
+  },
+  {
+   "@id": "urn:ujg:rolopod:provider-arrive-entry",
+   "@type": "JourneyEntry",
+   "label": "Arrive from RoloPod",
+   "stateRef": "urn:ujg:rolopod:provider-login"
+  },
+  {
+   "@id": "urn:ujg:rolopod:provider-login",
+   "@type": "State",
+   "label": "The provider's own login page"
+  },
+  {
+   "@id": "urn:ujg:rolopod:provider-consent",
+   "@type": "State",
+   "label": "The provider asks whether RoloPod may use the WebID (openid, profile, offline_access, webid)"
+  },
+  {
+   "@id": "urn:ujg:rolopod:provider-ok-exit",
+   "@type": "JourneyExit",
+   "label": "Allowed: back to RoloPod"
+  },
+  {
+   "@id": "urn:ujg:rolopod:provider-no-exit",
+   "@type": "JourneyExit",
+   "label": "Not allowed or window closed"
+  },
+  {
+   "@id": "urn:ujg:rolopod:provider-t1",
+   "@type": "Transition",
+   "label": "Log in",
+   "from": "urn:ujg:rolopod:provider-login",
+   "to": "urn:ujg:rolopod:provider-consent",
+   "tags": [
+    "primary"
+   ]
+  },
+  {
+   "@id": "urn:ujg:rolopod:provider-t2",
+   "@type": "Transition",
+   "label": "Allow",
+   "from": "urn:ujg:rolopod:provider-consent",
+   "to": "urn:ujg:rolopod:provider-ok-exit",
+   "tags": [
+    "primary",
+    "outcome"
+   ]
+  },
+  {
+   "@id": "urn:ujg:rolopod:provider-t3",
+   "@type": "Transition",
+   "label": "Close the window",
+   "from": "urn:ujg:rolopod:provider-login",
+   "to": "urn:ujg:rolopod:provider-no-exit",
+   "tags": [
+    "cancel"
+   ]
+  },
+  {
+   "@id": "urn:ujg:rolopod:provider-t4",
+   "@type": "Transition",
+   "label": "Refuse",
+   "from": "urn:ujg:rolopod:provider-consent",
+   "to": "urn:ujg:rolopod:provider-no-exit",
+   "tags": [
+    "cancel"
+   ]
+  },
+  {
+   "@id": "urn:ujg:rolopod:provider-journey",
+   "@type": "Journey",
+   "label": "Login at the pod provider (browser)",
+   "defaultEntryRef": "urn:ujg:rolopod:provider-arrive-entry",
+   "entryRefs": [
+    "urn:ujg:rolopod:provider-arrive-entry"
+   ],
+   "stateRefs": [
+    "urn:ujg:rolopod:provider-login",
+    "urn:ujg:rolopod:provider-consent"
+   ],
+   "transitionRefs": [
+    "urn:ujg:rolopod:provider-t1",
+    "urn:ujg:rolopod:provider-t2",
+    "urn:ujg:rolopod:provider-t3",
+    "urn:ujg:rolopod:provider-t4"
+   ],
+   "exitRefs": [
+    "urn:ujg:rolopod:provider-ok-exit",
+    "urn:ujg:rolopod:provider-no-exit"
+   ]
+  },
+  {
+   "@id": "urn:ujg:rolopod:setup-wizard-entry",
+   "@type": "JourneyEntry",
+   "label": "First login",
+   "stateRef": "urn:ujg:rolopod:setup-new"
+  },
+  {
+   "@id": "urn:ujg:rolopod:setup-new",
+   "@type": "State",
+   "label": "“Welcome to the Solid Personal Online Datastore Setup Wizard”: choose a “SECURITY KEY” and type it again. Without it the data can't be read; there is no way to reset it"
+  },
+  {
+   "@id": "urn:ujg:rolopod:setup-resources",
+   "@type": "State",
+   "label": "“RESOURCES”: list of the folders and files to be created"
+  },
+  {
+   "@id": "urn:ujg:rolopod:setup-creating",
+   "@type": "State",
+   "label": "Creating rolopod/ with data, encryption, sharing, shared, logs, notifications and profile. Permissions are written with WAC (.acl files) only: each folder gets its own rules"
+  },
+  {
+   "@id": "urn:ujg:rolopod:setup-done-exit",
+   "@type": "JourneyExit",
+   "label": "Pod ready, security key cached"
+  },
+  {
+   "@id": "urn:ujg:rolopod:setup-back-exit",
+   "@type": "JourneyExit",
+   "label": "Back to the login page"
+  },
+  {
+   "@id": "urn:ujg:rolopod:setup-t1",
+   "@type": "Transition",
+   "label": "“RESOURCES”",
+   "from": "urn:ujg:rolopod:setup-new",
+   "to": "urn:ujg:rolopod:setup-resources"
+  },
+  {
+   "@id": "urn:ujg:rolopod:setup-t2",
+   "@type": "Transition",
+   "label": "Close the list",
+   "from": "urn:ujg:rolopod:setup-resources",
+   "to": "urn:ujg:rolopod:setup-new",
+   "tags": [
+    "back"
+   ]
+  },
+  {
+   "@id": "urn:ujg:rolopod:setup-t3",
+   "@type": "Transition",
+   "label": "“SUBMIT”",
+   "from": "urn:ujg:rolopod:setup-new",
+   "to": "urn:ujg:rolopod:setup-creating",
+   "tags": [
+    "primary",
+    "pod-write"
+   ]
+  },
+  {
+   "@id": "urn:ujg:rolopod:setup-t4",
+   "@type": "Transition",
+   "label": "Keys differ: “Security keys do not match”",
+   "from": "urn:ujg:rolopod:setup-new",
+   "to": "urn:ujg:rolopod:setup-new",
+   "tags": [
+    "error"
+   ]
+  },
+  {
+   "@id": "urn:ujg:rolopod:setup-t5",
+   "@type": "Transition",
+   "label": "Created",
+   "from": "urn:ujg:rolopod:setup-creating",
+   "to": "urn:ujg:rolopod:setup-done-exit",
+   "tags": [
+    "primary",
+    "outcome"
+   ]
+  },
+  {
+   "@id": "urn:ujg:rolopod:setup-t6",
+   "@type": "Transition",
+   "label": "“Setup failed: …”, as on a server without WAC (not tested there)",
+   "from": "urn:ujg:rolopod:setup-creating",
+   "to": "urn:ujg:rolopod:setup-new",
+   "tags": [
+    "error"
+   ]
+  },
+  {
+   "@id": "urn:ujg:rolopod:setup-t7",
+   "@type": "Transition",
+   "label": "Back arrow or “LOGOUT”",
+   "from": "urn:ujg:rolopod:setup-new",
+   "to": "urn:ujg:rolopod:setup-back-exit",
+   "tags": [
+    "cancel"
+   ]
+  },
+  {
+   "@id": "urn:ujg:rolopod:setup-journey",
+   "@type": "Journey",
+   "label": "Set up the pod for RoloPod",
+   "defaultEntryRef": "urn:ujg:rolopod:setup-wizard-entry",
+   "entryRefs": [
+    "urn:ujg:rolopod:setup-wizard-entry"
+   ],
+   "stateRefs": [
+    "urn:ujg:rolopod:setup-new",
+    "urn:ujg:rolopod:setup-resources",
+    "urn:ujg:rolopod:setup-creating"
+   ],
+   "transitionRefs": [
+    "urn:ujg:rolopod:setup-t1",
+    "urn:ujg:rolopod:setup-t2",
+    "urn:ujg:rolopod:setup-t3",
+    "urn:ujg:rolopod:setup-t4",
+    "urn:ujg:rolopod:setup-t5",
+    "urn:ujg:rolopod:setup-t6",
+    "urn:ujg:rolopod:setup-t7"
+   ],
+   "exitRefs": [
+    "urn:ujg:rolopod:setup-done-exit",
+    "urn:ujg:rolopod:setup-back-exit"
+   ]
+  },
+  {
+   "@id": "urn:ujg:rolopod:keyprompt-ask-entry",
+   "@type": "JourneyEntry",
+   "label": "Logged in, but the key isn't cached",
+   "stateRef": "urn:ujg:rolopod:keyprompt-page"
+  },
+  {
+   "@id": "urn:ujg:rolopod:keyprompt-page",
+   "@type": "State",
+   "label": "Page “Security Key”: WebID, one field, “Submit”, “Cancel”"
+  },
+  {
+   "@id": "urn:ujg:rolopod:keyprompt-wrong",
+   "@type": "State",
+   "label": "“Incorrect Security Key” at the field"
+  },
+  {
+   "@id": "urn:ujg:rolopod:keyprompt-ok-exit",
+   "@type": "JourneyExit",
+   "label": "Key cached"
+  },
+  {
+   "@id": "urn:ujg:rolopod:keyprompt-none-exit",
+   "@type": "JourneyExit",
+   "label": "Continue without the key"
+  },
+  {
+   "@id": "urn:ujg:rolopod:keyprompt-t1",
+   "@type": "Transition",
+   "label": "“Submit” with the right key",
+   "from": "urn:ujg:rolopod:keyprompt-page",
+   "to": "urn:ujg:rolopod:keyprompt-ok-exit",
+   "tags": [
+    "primary",
+    "outcome"
+   ]
+  },
+  {
+   "@id": "urn:ujg:rolopod:keyprompt-t2",
+   "@type": "Transition",
+   "label": "“Submit” with a wrong key",
+   "from": "urn:ujg:rolopod:keyprompt-page",
+   "to": "urn:ujg:rolopod:keyprompt-wrong",
+   "tags": [
+    "error"
+   ]
+  },
+  {
+   "@id": "urn:ujg:rolopod:keyprompt-t3",
+   "@type": "Transition",
+   "label": "Type it again",
+   "from": "urn:ujg:rolopod:keyprompt-wrong",
+   "to": "urn:ujg:rolopod:keyprompt-page"
+  },
+  {
+   "@id": "urn:ujg:rolopod:keyprompt-t4",
+   "@type": "Transition",
+   "label": "“Cancel”",
+   "from": "urn:ujg:rolopod:keyprompt-page",
+   "to": "urn:ujg:rolopod:keyprompt-none-exit",
+   "tags": [
+    "cancel"
+   ]
+  },
+  {
+   "@id": "urn:ujg:rolopod:keyprompt-journey",
+   "@type": "Journey",
+   "label": "Enter the security key",
+   "defaultEntryRef": "urn:ujg:rolopod:keyprompt-ask-entry",
+   "entryRefs": [
+    "urn:ujg:rolopod:keyprompt-ask-entry"
+   ],
+   "stateRefs": [
+    "urn:ujg:rolopod:keyprompt-page",
+    "urn:ujg:rolopod:keyprompt-wrong"
+   ],
+   "transitionRefs": [
+    "urn:ujg:rolopod:keyprompt-t1",
+    "urn:ujg:rolopod:keyprompt-t2",
+    "urn:ujg:rolopod:keyprompt-t3",
+    "urn:ujg:rolopod:keyprompt-t4"
+   ],
+   "exitRefs": [
+    "urn:ujg:rolopod:keyprompt-ok-exit",
+    "urn:ujg:rolopod:keyprompt-none-exit"
+   ]
+  },
+  {
+   "@id": "urn:ujg:rolopod:account-menu-entry",
+   "@type": "JourneyEntry",
+   "label": "Tap the profile picture",
+   "stateRef": "urn:ujg:rolopod:account-menu"
+  },
+  {
+   "@id": "urn:ujg:rolopod:account-key-entry",
+   "@type": "JourneyEntry",
+   "label": "Tap the security key status",
+   "stateRef": "urn:ujg:rolopod:account-key"
+  },
+  {
+   "@id": "urn:ujg:rolopod:account-menu",
+   "@type": "State",
+   "label": "Profile menu: “Profile”, “Change Pod Password”, “Backup Pod”, “Logout” and other entries"
+  },
+  {
+   "@id": "urn:ujg:rolopod:account-key",
+   "@type": "State",
+   "label": "Security key dialog: “Show Security Key”, “Change Security Key”, “Clear Cached Security Key”, or “Cache Security Key” if none is cached"
+  },
+  {
+   "@id": "urn:ujg:rolopod:account-profile",
+   "@type": "State",
+   "label": "“Edit Profile”: photo, name, private (encrypted) or public; app settings"
+  },
+  {
+   "@id": "urn:ujg:rolopod:account-backup",
+   "@type": "State",
+   "label": "“Backup”: “Export Backup” saves the address books in one encrypted file, “Import Backup” replaces them with such a file"
+  },
+  {
+   "@id": "urn:ujg:rolopod:account-logout",
+   "@type": "State",
+   "label": "“Confirm”: log out?"
+  },
+  {
+   "@id": "urn:ujg:rolopod:account-back-exit",
+   "@type": "JourneyExit",
+   "label": "Back in the app"
+  },
+  {
+   "@id": "urn:ujg:rolopod:account-out-exit",
+   "@type": "JourneyExit",
+   "label": "Logged out: login page"
+  },
+  {
+   "@id": "urn:ujg:rolopod:account-t1",
+   "@type": "Transition",
+   "label": "“Profile”",
+   "from": "urn:ujg:rolopod:account-menu",
+   "to": "urn:ujg:rolopod:account-profile"
+  },
+  {
+   "@id": "urn:ujg:rolopod:account-t2",
+   "@type": "Transition",
+   "label": "“Save” or “Cancel”",
+   "from": "urn:ujg:rolopod:account-profile",
+   "to": "urn:ujg:rolopod:account-back-exit",
+   "tags": [
+    "pod-write"
+   ]
+  },
+  {
+   "@id": "urn:ujg:rolopod:account-t3",
+   "@type": "Transition",
+   "label": "“Backup Pod”",
+   "from": "urn:ujg:rolopod:account-menu",
+   "to": "urn:ujg:rolopod:account-backup"
+  },
+  {
+   "@id": "urn:ujg:rolopod:account-t4",
+   "@type": "Transition",
+   "label": "“Close”",
+   "from": "urn:ujg:rolopod:account-backup",
+   "to": "urn:ujg:rolopod:account-back-exit",
+   "tags": [
+    "back"
+   ]
+  },
+  {
+   "@id": "urn:ujg:rolopod:account-t5",
+   "@type": "Transition",
+   "label": "Close the menu",
+   "from": "urn:ujg:rolopod:account-menu",
+   "to": "urn:ujg:rolopod:account-back-exit",
+   "tags": [
+    "back"
+   ]
+  },
+  {
+   "@id": "urn:ujg:rolopod:account-t6",
+   "@type": "Transition",
+   "label": "“Close”, or key changed, cached or cleared",
+   "from": "urn:ujg:rolopod:account-key",
+   "to": "urn:ujg:rolopod:account-back-exit",
+   "tags": [
+    "back"
+   ]
+  },
+  {
+   "@id": "urn:ujg:rolopod:account-t7",
+   "@type": "Transition",
+   "label": "“Logout”",
+   "from": "urn:ujg:rolopod:account-menu",
+   "to": "urn:ujg:rolopod:account-logout"
+  },
+  {
+   "@id": "urn:ujg:rolopod:account-t8",
+   "@type": "Transition",
+   "label": "“OK”: login and cached key are removed",
+   "from": "urn:ujg:rolopod:account-logout",
+   "to": "urn:ujg:rolopod:account-out-exit",
+   "tags": [
+    "outcome"
+   ]
+  },
+  {
+   "@id": "urn:ujg:rolopod:account-t9",
+   "@type": "Transition",
+   "label": "“Cancel”",
+   "from": "urn:ujg:rolopod:account-logout",
+   "to": "urn:ujg:rolopod:account-back-exit",
+   "tags": [
+    "cancel"
+   ]
+  },
+  {
+   "@id": "urn:ujg:rolopod:account-journey",
+   "@type": "Journey",
+   "label": "Security key, profile, backup and logout",
+   "defaultEntryRef": "urn:ujg:rolopod:account-menu-entry",
+   "entryRefs": [
+    "urn:ujg:rolopod:account-menu-entry",
+    "urn:ujg:rolopod:account-key-entry"
+   ],
+   "stateRefs": [
+    "urn:ujg:rolopod:account-menu",
+    "urn:ujg:rolopod:account-key",
+    "urn:ujg:rolopod:account-profile",
+    "urn:ujg:rolopod:account-backup",
+    "urn:ujg:rolopod:account-logout"
+   ],
+   "transitionRefs": [
+    "urn:ujg:rolopod:account-t1",
+    "urn:ujg:rolopod:account-t2",
+    "urn:ujg:rolopod:account-t3",
+    "urn:ujg:rolopod:account-t4",
+    "urn:ujg:rolopod:account-t5",
+    "urn:ujg:rolopod:account-t6",
+    "urn:ujg:rolopod:account-t7",
+    "urn:ujg:rolopod:account-t8",
+    "urn:ujg:rolopod:account-t9"
+   ],
+   "exitRefs": [
+    "urn:ujg:rolopod:account-back-exit",
+    "urn:ujg:rolopod:account-out-exit"
+   ]
+  },
+  {
+   "@id": "urn:ujg:rolopod:app-starting-surface",
+   "@type": "Surface",
+   "graphNodeRef": "urn:ujg:rolopod:app-starting"
+  },
+  {
+   "@id": "urn:ujg:rolopod:contacts-empty-surface",
+   "@type": "Surface",
+   "graphNodeRef": "urn:ujg:rolopod:contacts-empty"
+  },
+  {
+   "@id": "urn:ujg:rolopod:contacts-local-surface",
+   "@type": "Surface",
+   "graphNodeRef": "urn:ujg:rolopod:contacts-local"
+  },
+  {
+   "@id": "urn:ujg:rolopod:contacts-list-surface",
+   "@type": "Surface",
+   "graphNodeRef": "urn:ujg:rolopod:contacts-list"
+  },
+  {
+   "@id": "urn:ujg:rolopod:contacts-nomatch-surface",
+   "@type": "Surface",
+   "graphNodeRef": "urn:ujg:rolopod:contacts-nomatch"
+  },
+  {
+   "@id": "urn:ujg:rolopod:contacts-badregex-surface",
+   "@type": "Surface",
+   "graphNodeRef": "urn:ujg:rolopod:contacts-badregex"
+  },
+  {
+   "@id": "urn:ujg:rolopod:contacts-pdf-surface",
+   "@type": "Surface",
+   "graphNodeRef": "urn:ujg:rolopod:contacts-pdf"
+  },
+  {
+   "@id": "urn:ujg:rolopod:contacts-unread-surface",
+   "@type": "Surface",
+   "graphNodeRef": "urn:ujg:rolopod:contacts-unread"
+  },
+  {
+   "@id": "urn:ujg:rolopod:contact-card-surface",
+   "@type": "Surface",
+   "graphNodeRef": "urn:ujg:rolopod:contact-card"
+  },
+  {
+   "@id": "urn:ujg:rolopod:contact-copied-surface",
+   "@type": "Surface",
+   "graphNodeRef": "urn:ujg:rolopod:contact-copied"
+  },
+  {
+   "@id": "urn:ujg:rolopod:contact-readonly-surface",
+   "@type": "Surface",
+   "graphNodeRef": "urn:ujg:rolopod:contact-readonly"
+  },
+  {
+   "@id": "urn:ujg:rolopod:contact-new-surface",
+   "@type": "Surface",
+   "graphNodeRef": "urn:ujg:rolopod:contact-new"
+  },
+  {
+   "@id": "urn:ujg:rolopod:contact-edit-surface",
+   "@type": "Surface",
+   "graphNodeRef": "urn:ujg:rolopod:contact-edit"
+  },
+  {
+   "@id": "urn:ujg:rolopod:contact-unsaved-surface",
+   "@type": "Surface",
+   "graphNodeRef": "urn:ujg:rolopod:contact-unsaved"
+  },
+  {
+   "@id": "urn:ujg:rolopod:contact-notsaved-surface",
+   "@type": "Surface",
+   "graphNodeRef": "urn:ujg:rolopod:contact-notsaved"
+  },
+  {
+   "@id": "urn:ujg:rolopod:contact-delete-surface",
+   "@type": "Surface",
+   "graphNodeRef": "urn:ujg:rolopod:contact-delete"
+  },
+  {
+   "@id": "urn:ujg:rolopod:birthdays-month-surface",
+   "@type": "Surface",
+   "graphNodeRef": "urn:ujg:rolopod:birthdays-month"
+  },
+  {
+   "@id": "urn:ujg:rolopod:birthdays-day-surface",
+   "@type": "Surface",
+   "graphNodeRef": "urn:ujg:rolopod:birthdays-day"
+  },
+  {
+   "@id": "urn:ujg:rolopod:tags-list-surface",
+   "@type": "Surface",
+   "graphNodeRef": "urn:ujg:rolopod:tags-list"
+  },
+  {
+   "@id": "urn:ujg:rolopod:tags-rename-surface",
+   "@type": "Surface",
+   "graphNodeRef": "urn:ujg:rolopod:tags-rename"
+  },
+  {
+   "@id": "urn:ujg:rolopod:tags-renamed-surface",
+   "@type": "Surface",
+   "graphNodeRef": "urn:ujg:rolopod:tags-renamed"
+  },
+  {
+   "@id": "urn:ujg:rolopod:tags-delete-surface",
+   "@type": "Surface",
+   "graphNodeRef": "urn:ujg:rolopod:tags-delete"
+  },
+  {
+   "@id": "urn:ujg:rolopod:duplicates-start-surface",
+   "@type": "Surface",
+   "graphNodeRef": "urn:ujg:rolopod:duplicates-start"
+  },
+  {
+   "@id": "urn:ujg:rolopod:duplicates-pairs-surface",
+   "@type": "Surface",
+   "graphNodeRef": "urn:ujg:rolopod:duplicates-pairs"
+  },
+  {
+   "@id": "urn:ujg:rolopod:duplicates-compare-surface",
+   "@type": "Surface",
+   "graphNodeRef": "urn:ujg:rolopod:duplicates-compare"
+  },
+  {
+   "@id": "urn:ujg:rolopod:duplicates-none-surface",
+   "@type": "Surface",
+   "graphNodeRef": "urn:ujg:rolopod:duplicates-none"
+  },
+  {
+   "@id": "urn:ujg:rolopod:books-page-surface",
+   "@type": "Surface",
+   "graphNodeRef": "urn:ujg:rolopod:books-page"
+  },
+  {
+   "@id": "urn:ujg:rolopod:books-new-surface",
+   "@type": "Surface",
+   "graphNodeRef": "urn:ujg:rolopod:books-new"
+  },
+  {
+   "@id": "urn:ujg:rolopod:books-shared-surface",
+   "@type": "Surface",
+   "graphNodeRef": "urn:ujg:rolopod:books-shared"
+  },
+  {
+   "@id": "urn:ujg:rolopod:books-received-surface",
+   "@type": "Surface",
+   "graphNodeRef": "urn:ujg:rolopod:books-received"
+  },
+  {
+   "@id": "urn:ujg:rolopod:files-page-surface",
+   "@type": "Surface",
+   "graphNodeRef": "urn:ujg:rolopod:files-page"
+  },
+  {
+   "@id": "urn:ujg:rolopod:files-saved-surface",
+   "@type": "Surface",
+   "graphNodeRef": "urn:ujg:rolopod:files-saved"
+  },
+  {
+   "@id": "urn:ujg:rolopod:files-confirm-surface",
+   "@type": "Surface",
+   "graphNodeRef": "urn:ujg:rolopod:files-confirm"
+  },
+  {
+   "@id": "urn:ujg:rolopod:files-imported-surface",
+   "@type": "Surface",
+   "graphNodeRef": "urn:ujg:rolopod:files-imported"
+  },
+  {
+   "@id": "urn:ujg:rolopod:files-nothing-surface",
+   "@type": "Surface",
+   "graphNodeRef": "urn:ujg:rolopod:files-nothing"
+  },
+  {
+   "@id": "urn:ujg:rolopod:files-notsaved-surface",
+   "@type": "Surface",
+   "graphNodeRef": "urn:ujg:rolopod:files-notsaved"
+  },
+  {
+   "@id": "urn:ujg:rolopod:share-page-surface",
+   "@type": "Surface",
+   "graphNodeRef": "urn:ujg:rolopod:share-page"
+  },
+  {
+   "@id": "urn:ujg:rolopod:share-dialog-surface",
+   "@type": "Surface",
+   "graphNodeRef": "urn:ujg:rolopod:share-dialog"
+  },
+  {
+   "@id": "urn:ujg:rolopod:share-refused-surface",
+   "@type": "Surface",
+   "graphNodeRef": "urn:ujg:rolopod:share-refused"
+  },
+  {
+   "@id": "urn:ujg:rolopod:share-public-surface",
+   "@type": "Surface",
+   "graphNodeRef": "urn:ujg:rolopod:share-public"
+  },
+  {
+   "@id": "urn:ujg:rolopod:share-noset-surface",
+   "@type": "Surface",
+   "graphNodeRef": "urn:ujg:rolopod:share-noset"
+  },
+  {
+   "@id": "urn:ujg:rolopod:share-granted-surface",
+   "@type": "Surface",
+   "graphNodeRef": "urn:ujg:rolopod:share-granted"
+  },
+  {
+   "@id": "urn:ujg:rolopod:share-access-surface",
+   "@type": "Surface",
+   "graphNodeRef": "urn:ujg:rolopod:share-access"
+  },
+  {
+   "@id": "urn:ujg:rolopod:share-revoke-surface",
+   "@type": "Surface",
+   "graphNodeRef": "urn:ujg:rolopod:share-revoke"
+  },
+  {
+   "@id": "urn:ujg:rolopod:signin-page-surface",
+   "@type": "Surface",
+   "graphNodeRef": "urn:ujg:rolopod:signin-page"
+  },
+  {
+   "@id": "urn:ujg:rolopod:signin-checking-surface",
+   "@type": "Surface",
+   "graphNodeRef": "urn:ujg:rolopod:signin-checking"
+  },
+  {
+   "@id": "urn:ujg:rolopod:signin-failed-surface",
+   "@type": "Surface",
+   "graphNodeRef": "urn:ujg:rolopod:signin-failed"
+  },
+  {
+   "@id": "urn:ujg:rolopod:provider-login-surface",
+   "@type": "Surface",
+   "graphNodeRef": "urn:ujg:rolopod:provider-login"
+  },
+  {
+   "@id": "urn:ujg:rolopod:provider-consent-surface",
+   "@type": "Surface",
+   "graphNodeRef": "urn:ujg:rolopod:provider-consent"
+  },
+  {
+   "@id": "urn:ujg:rolopod:setup-new-surface",
+   "@type": "Surface",
+   "graphNodeRef": "urn:ujg:rolopod:setup-new"
+  },
+  {
+   "@id": "urn:ujg:rolopod:setup-resources-surface",
+   "@type": "Surface",
+   "graphNodeRef": "urn:ujg:rolopod:setup-resources"
+  },
+  {
+   "@id": "urn:ujg:rolopod:setup-creating-surface",
+   "@type": "Surface",
+   "graphNodeRef": "urn:ujg:rolopod:setup-creating"
+  },
+  {
+   "@id": "urn:ujg:rolopod:keyprompt-page-surface",
+   "@type": "Surface",
+   "graphNodeRef": "urn:ujg:rolopod:keyprompt-page"
+  },
+  {
+   "@id": "urn:ujg:rolopod:keyprompt-wrong-surface",
+   "@type": "Surface",
+   "graphNodeRef": "urn:ujg:rolopod:keyprompt-wrong"
+  },
+  {
+   "@id": "urn:ujg:rolopod:account-menu-surface",
+   "@type": "Surface",
+   "graphNodeRef": "urn:ujg:rolopod:account-menu"
+  },
+  {
+   "@id": "urn:ujg:rolopod:account-key-surface",
+   "@type": "Surface",
+   "graphNodeRef": "urn:ujg:rolopod:account-key"
+  },
+  {
+   "@id": "urn:ujg:rolopod:account-profile-surface",
+   "@type": "Surface",
+   "graphNodeRef": "urn:ujg:rolopod:account-profile"
+  },
+  {
+   "@id": "urn:ujg:rolopod:account-backup-surface",
+   "@type": "Surface",
+   "graphNodeRef": "urn:ujg:rolopod:account-backup"
+  },
+  {
+   "@id": "urn:ujg:rolopod:account-logout-surface",
+   "@type": "Surface",
+   "graphNodeRef": "urn:ujg:rolopod:account-logout"
+  }
+ ]
+}

@@ -1,0 +1,2708 @@
+{
+ "@context": [
+  "https://ujg.specs.openuji.org/ed/ns/core.context.jsonld",
+  "https://ujg.specs.openuji.org/ed/ns/graph.context.jsonld",
+  "https://ujg.specs.openuji.org/ed/ns/surface.context.jsonld",
+  "https://solid-app-gallery.mpeters.dev/journeys/ujg-ref-keys.context.jsonld"
+ ],
+ "@id": "urn:ujg:billipod",
+ "@type": "UJGDocument",
+ "nodes": [
+  {
+   "@id": "urn:ujg:billipod:web",
+   "@type": "Touchpoint",
+   "label": "BilliPod (web)",
+   "journeyRefs": [
+    "urn:ujg:billipod:app-journey",
+    "urn:ujg:billipod:bills-journey",
+    "urn:ujg:billipod:edit-journey",
+    "urn:ujg:billipod:actions-journey",
+    "urn:ujg:billipod:files-journey",
+    "urn:ujg:billipod:sharing-journey",
+    "urn:ujg:billipod:share-journey",
+    "urn:ujg:billipod:signin-journey",
+    "urn:ujg:billipod:setup-journey",
+    "urn:ujg:billipod:keyprompt-journey",
+    "urn:ujg:billipod:account-journey"
+   ]
+  },
+  {
+   "@id": "urn:ujg:billipod:browser",
+   "@type": "Touchpoint",
+   "label": "Browser window of the pod provider",
+   "journeyRefs": [
+    "urn:ujg:billipod:provider-journey"
+   ]
+  },
+  {
+   "@id": "urn:ujg:billipod:app-open-entry",
+   "@type": "JourneyEntry",
+   "label": "Open BilliPod (web, Android, iOS, Linux, macOS, Windows)",
+   "stateRef": "urn:ujg:billipod:app-starting"
+  },
+  {
+   "@id": "urn:ujg:billipod:app-starting",
+   "@type": "State",
+   "label": "Start: a saved login is restored and the bills are read"
+  },
+  {
+   "@id": "urn:ujg:billipod:app-signin-flow",
+   "@type": "CompositeState",
+   "label": "Log in to a pod",
+   "subjourneyRefs": [
+    "urn:ujg:billipod:signin-journey"
+   ]
+  },
+  {
+   "@id": "urn:ujg:billipod:app-bills-flow",
+   "@type": "CompositeState",
+   "label": "“Bills”: all bills",
+   "subjourneyRefs": [
+    "urn:ujg:billipod:bills-journey"
+   ]
+  },
+  {
+   "@id": "urn:ujg:billipod:app-actions-flow",
+   "@type": "CompositeState",
+   "label": "“Scheduled”, “Expected” and “Past”",
+   "subjourneyRefs": [
+    "urn:ujg:billipod:actions-journey"
+   ]
+  },
+  {
+   "@id": "urn:ujg:billipod:app-sharing-flow",
+   "@type": "CompositeState",
+   "label": "“Share”",
+   "subjourneyRefs": [
+    "urn:ujg:billipod:sharing-journey"
+   ]
+  },
+  {
+   "@id": "urn:ujg:billipod:app-files-flow",
+   "@type": "CompositeState",
+   "label": "“Export/Import”",
+   "subjourneyRefs": [
+    "urn:ujg:billipod:files-journey"
+   ]
+  },
+  {
+   "@id": "urn:ujg:billipod:app-account-flow",
+   "@type": "CompositeState",
+   "label": "Security key, profile, logout",
+   "subjourneyRefs": [
+    "urn:ujg:billipod:account-journey"
+   ]
+  },
+  {
+   "@id": "urn:ujg:billipod:app-t1",
+   "@type": "Transition",
+   "label": "No login needed: bills can be written at once, they stay in this browser",
+   "from": "urn:ujg:billipod:app-starting",
+   "to": "urn:ujg:billipod:app-bills-flow",
+   "tags": [
+    "primary"
+   ]
+  },
+  {
+   "@id": "urn:ujg:billipod:app-t2",
+   "@type": "Transition",
+   "label": "A pod was used here before, but the login can't be restored",
+   "from": "urn:ujg:billipod:app-starting",
+   "to": "urn:ujg:billipod:app-signin-flow"
+  },
+  {
+   "@id": "urn:ujg:billipod:app-t3",
+   "@type": "Transition",
+   "label": "Tap “Not Logged In”",
+   "from": "urn:ujg:billipod:app-bills-flow",
+   "to": "urn:ujg:billipod:app-signin-flow",
+   "tags": [
+    "primary"
+   ]
+  },
+  {
+   "@id": "urn:ujg:billipod:app-t4",
+   "@type": "Transition",
+   "label": "Logged in: the bills of this browser are moved to the pod",
+   "from": "urn:ujg:billipod:app-signin-flow",
+   "to": "urn:ujg:billipod:app-bills-flow",
+   "tags": [
+    "outcome",
+    "pod-write"
+   ]
+  },
+  {
+   "@id": "urn:ujg:billipod:app-t5",
+   "@type": "Transition",
+   "label": "“Scheduled”, “Expected” or “Past”",
+   "from": "urn:ujg:billipod:app-bills-flow",
+   "to": "urn:ujg:billipod:app-actions-flow"
+  },
+  {
+   "@id": "urn:ujg:billipod:app-t6",
+   "@type": "Transition",
+   "label": "“Bills”",
+   "from": "urn:ujg:billipod:app-actions-flow",
+   "to": "urn:ujg:billipod:app-bills-flow",
+   "tags": [
+    "back"
+   ]
+  },
+  {
+   "@id": "urn:ujg:billipod:app-t7",
+   "@type": "Transition",
+   "label": "“Share”",
+   "from": "urn:ujg:billipod:app-bills-flow",
+   "to": "urn:ujg:billipod:app-sharing-flow"
+  },
+  {
+   "@id": "urn:ujg:billipod:app-t8",
+   "@type": "Transition",
+   "label": "“Bills”",
+   "from": "urn:ujg:billipod:app-sharing-flow",
+   "to": "urn:ujg:billipod:app-bills-flow",
+   "tags": [
+    "back"
+   ]
+  },
+  {
+   "@id": "urn:ujg:billipod:app-t9",
+   "@type": "Transition",
+   "label": "“Export/Import”",
+   "from": "urn:ujg:billipod:app-bills-flow",
+   "to": "urn:ujg:billipod:app-files-flow"
+  },
+  {
+   "@id": "urn:ujg:billipod:app-t10",
+   "@type": "Transition",
+   "label": "“Bills”",
+   "from": "urn:ujg:billipod:app-files-flow",
+   "to": "urn:ujg:billipod:app-bills-flow",
+   "tags": [
+    "back"
+   ]
+  },
+  {
+   "@id": "urn:ujg:billipod:app-t11",
+   "@type": "Transition",
+   "label": "Profile picture, “Logged In” or security key status",
+   "from": "urn:ujg:billipod:app-bills-flow",
+   "to": "urn:ujg:billipod:app-account-flow"
+  },
+  {
+   "@id": "urn:ujg:billipod:app-t12",
+   "@type": "Transition",
+   "label": "Closed",
+   "from": "urn:ujg:billipod:app-account-flow",
+   "to": "urn:ujg:billipod:app-bills-flow",
+   "tags": [
+    "back"
+   ]
+  },
+  {
+   "@id": "urn:ujg:billipod:app-t13",
+   "@type": "Transition",
+   "label": "Logged out",
+   "from": "urn:ujg:billipod:app-account-flow",
+   "to": "urn:ujg:billipod:app-signin-flow"
+  },
+  {
+   "@id": "urn:ujg:billipod:app-journey",
+   "@type": "Journey",
+   "label": "BilliPod (start and main menu)",
+   "defaultEntryRef": "urn:ujg:billipod:app-open-entry",
+   "entryRefs": [
+    "urn:ujg:billipod:app-open-entry"
+   ],
+   "stateRefs": [
+    "urn:ujg:billipod:app-starting",
+    "urn:ujg:billipod:app-signin-flow",
+    "urn:ujg:billipod:app-bills-flow",
+    "urn:ujg:billipod:app-actions-flow",
+    "urn:ujg:billipod:app-sharing-flow",
+    "urn:ujg:billipod:app-files-flow",
+    "urn:ujg:billipod:app-account-flow"
+   ],
+   "transitionRefs": [
+    "urn:ujg:billipod:app-t1",
+    "urn:ujg:billipod:app-t2",
+    "urn:ujg:billipod:app-t3",
+    "urn:ujg:billipod:app-t4",
+    "urn:ujg:billipod:app-t5",
+    "urn:ujg:billipod:app-t6",
+    "urn:ujg:billipod:app-t7",
+    "urn:ujg:billipod:app-t8",
+    "urn:ujg:billipod:app-t9",
+    "urn:ujg:billipod:app-t10",
+    "urn:ujg:billipod:app-t11",
+    "urn:ujg:billipod:app-t12",
+    "urn:ujg:billipod:app-t13"
+   ]
+  },
+  {
+   "@id": "urn:ujg:billipod:bills-start-entry",
+   "@type": "JourneyEntry",
+   "label": "Start without any bills",
+   "stateRef": "urn:ujg:billipod:bills-empty"
+  },
+  {
+   "@id": "urn:ujg:billipod:bills-empty",
+   "@type": "State",
+   "label": "“No bills yet.”"
+  },
+  {
+   "@id": "urn:ujg:billipod:bills-local",
+   "@type": "State",
+   "label": "Bills without a login: kept unencrypted in this browser"
+  },
+  {
+   "@id": "urn:ujg:billipod:bills-list",
+   "@type": "State",
+   "label": "Bills below “SCHEDULED”, “EXPECTED” and “PAST”, with amount, dates and total, and small buttons on each"
+  },
+  {
+   "@id": "urn:ujg:billipod:bills-search",
+   "@type": "State",
+   "label": "List while typing in “Search bills…”"
+  },
+  {
+   "@id": "urn:ujg:billipod:bills-nomatch",
+   "@type": "State",
+   "label": "“No bills match \"nothing like this\".”"
+  },
+  {
+   "@id": "urn:ujg:billipod:bills-edit-flow",
+   "@type": "CompositeState",
+   "label": "Write or edit a bill",
+   "subjourneyRefs": [
+    "urn:ujg:billipod:edit-journey"
+   ]
+  },
+  {
+   "@id": "urn:ujg:billipod:bills-actions-flow",
+   "@type": "CompositeState",
+   "label": "Star, copy, pay, move or delete",
+   "subjourneyRefs": [
+    "urn:ujg:billipod:actions-journey"
+   ]
+  },
+  {
+   "@id": "urn:ujg:billipod:bills-uptodate",
+   "@type": "State",
+   "label": "“Already up to date”: “Your data is already up to date with your Pod. No changes were found.”"
+  },
+  {
+   "@id": "urn:ujg:billipod:bills-updated",
+   "@type": "State",
+   "label": "“Data updated”"
+  },
+  {
+   "@id": "urn:ujg:billipod:bills-norefresh",
+   "@type": "State",
+   "label": "“Already up to date”, although the pod could not be read"
+  },
+  {
+   "@id": "urn:ujg:billipod:bills-unread",
+   "@type": "State",
+   "label": "The bills could not be read at the start, but the page says “No bills yet.” without a message"
+  },
+  {
+   "@id": "urn:ujg:billipod:bills-away-exit",
+   "@type": "JourneyExit",
+   "label": "Another page of the app"
+  },
+  {
+   "@id": "urn:ujg:billipod:bills-t1",
+   "@type": "Transition",
+   "label": "+ next to the search field",
+   "from": "urn:ujg:billipod:bills-empty",
+   "to": "urn:ujg:billipod:bills-edit-flow",
+   "tags": [
+    "primary"
+   ]
+  },
+  {
+   "@id": "urn:ujg:billipod:bills-t2",
+   "@type": "Transition",
+   "label": "Another menu item",
+   "from": "urn:ujg:billipod:bills-empty",
+   "to": "urn:ujg:billipod:bills-away-exit"
+  },
+  {
+   "@id": "urn:ujg:billipod:bills-t3",
+   "@type": "Transition",
+   "label": "Added without a login",
+   "from": "urn:ujg:billipod:bills-edit-flow",
+   "to": "urn:ujg:billipod:bills-local"
+  },
+  {
+   "@id": "urn:ujg:billipod:bills-t4",
+   "@type": "Transition",
+   "label": "Log in: bills move to the pod",
+   "from": "urn:ujg:billipod:bills-local",
+   "to": "urn:ujg:billipod:bills-list",
+   "tags": [
+    "primary",
+    "outcome",
+    "pod-write"
+   ]
+  },
+  {
+   "@id": "urn:ujg:billipod:bills-t5",
+   "@type": "Transition",
+   "label": "Another menu item",
+   "from": "urn:ujg:billipod:bills-local",
+   "to": "urn:ujg:billipod:bills-away-exit"
+  },
+  {
+   "@id": "urn:ujg:billipod:bills-t6",
+   "@type": "Transition",
+   "label": "Type a title, note, way of payment or amount",
+   "from": "urn:ujg:billipod:bills-list",
+   "to": "urn:ujg:billipod:bills-search"
+  },
+  {
+   "@id": "urn:ujg:billipod:bills-t7",
+   "@type": "Transition",
+   "label": "× in the field",
+   "from": "urn:ujg:billipod:bills-search",
+   "to": "urn:ujg:billipod:bills-list",
+   "tags": [
+    "back"
+   ]
+  },
+  {
+   "@id": "urn:ujg:billipod:bills-t8",
+   "@type": "Transition",
+   "label": "Nothing fits",
+   "from": "urn:ujg:billipod:bills-search",
+   "to": "urn:ujg:billipod:bills-nomatch"
+  },
+  {
+   "@id": "urn:ujg:billipod:bills-t9",
+   "@type": "Transition",
+   "label": "× in the field",
+   "from": "urn:ujg:billipod:bills-nomatch",
+   "to": "urn:ujg:billipod:bills-list",
+   "tags": [
+    "back"
+   ]
+  },
+  {
+   "@id": "urn:ujg:billipod:bills-t10",
+   "@type": "Transition",
+   "label": "Tap a bill, or + for a new one",
+   "from": "urn:ujg:billipod:bills-list",
+   "to": "urn:ujg:billipod:bills-edit-flow",
+   "tags": [
+    "primary"
+   ]
+  },
+  {
+   "@id": "urn:ujg:billipod:bills-t11",
+   "@type": "Transition",
+   "label": "Saved or closed",
+   "from": "urn:ujg:billipod:bills-edit-flow",
+   "to": "urn:ujg:billipod:bills-list",
+   "tags": [
+    "outcome"
+   ]
+  },
+  {
+   "@id": "urn:ujg:billipod:bills-t12",
+   "@type": "Transition",
+   "label": "Small button on a bill",
+   "from": "urn:ujg:billipod:bills-list",
+   "to": "urn:ujg:billipod:bills-actions-flow"
+  },
+  {
+   "@id": "urn:ujg:billipod:bills-t13",
+   "@type": "Transition",
+   "label": "Done",
+   "from": "urn:ujg:billipod:bills-actions-flow",
+   "to": "urn:ujg:billipod:bills-list",
+   "tags": [
+    "back"
+   ]
+  },
+  {
+   "@id": "urn:ujg:billipod:bills-t14",
+   "@type": "Transition",
+   "label": "Refresh button",
+   "from": "urn:ujg:billipod:bills-list",
+   "to": "urn:ujg:billipod:bills-uptodate"
+  },
+  {
+   "@id": "urn:ujg:billipod:bills-t15",
+   "@type": "Transition",
+   "label": "“OK”",
+   "from": "urn:ujg:billipod:bills-uptodate",
+   "to": "urn:ujg:billipod:bills-list",
+   "tags": [
+    "back"
+   ]
+  },
+  {
+   "@id": "urn:ujg:billipod:bills-t16",
+   "@type": "Transition",
+   "label": "Refresh button, bills changed elsewhere",
+   "from": "urn:ujg:billipod:bills-list",
+   "to": "urn:ujg:billipod:bills-updated"
+  },
+  {
+   "@id": "urn:ujg:billipod:bills-t17",
+   "@type": "Transition",
+   "label": "“OK”",
+   "from": "urn:ujg:billipod:bills-updated",
+   "to": "urn:ujg:billipod:bills-list",
+   "tags": [
+    "back"
+   ]
+  },
+  {
+   "@id": "urn:ujg:billipod:bills-t18",
+   "@type": "Transition",
+   "label": "Refresh button while the pod answers with an error (tested)",
+   "from": "urn:ujg:billipod:bills-list",
+   "to": "urn:ujg:billipod:bills-norefresh",
+   "tags": [
+    "error"
+   ]
+  },
+  {
+   "@id": "urn:ujg:billipod:bills-t19",
+   "@type": "Transition",
+   "label": "“OK”",
+   "from": "urn:ujg:billipod:bills-norefresh",
+   "to": "urn:ujg:billipod:bills-list",
+   "tags": [
+    "back"
+   ]
+  },
+  {
+   "@id": "urn:ujg:billipod:bills-t20",
+   "@type": "Transition",
+   "label": "Reading fails after the login",
+   "from": "urn:ujg:billipod:bills-list",
+   "to": "urn:ujg:billipod:bills-unread",
+   "tags": [
+    "error"
+   ]
+  },
+  {
+   "@id": "urn:ujg:billipod:bills-t21",
+   "@type": "Transition",
+   "label": "Add a bill: saving is refused, so nothing in the pod is overwritten",
+   "from": "urn:ujg:billipod:bills-unread",
+   "to": "urn:ujg:billipod:bills-edit-flow"
+  },
+  {
+   "@id": "urn:ujg:billipod:bills-t22",
+   "@type": "Transition",
+   "label": "Refresh works again",
+   "from": "urn:ujg:billipod:bills-unread",
+   "to": "urn:ujg:billipod:bills-list"
+  },
+  {
+   "@id": "urn:ujg:billipod:bills-t23",
+   "@type": "Transition",
+   "label": "Another menu item",
+   "from": "urn:ujg:billipod:bills-list",
+   "to": "urn:ujg:billipod:bills-away-exit"
+  },
+  {
+   "@id": "urn:ujg:billipod:bills-journey",
+   "@type": "Journey",
+   "label": "All bills",
+   "defaultEntryRef": "urn:ujg:billipod:bills-start-entry",
+   "entryRefs": [
+    "urn:ujg:billipod:bills-start-entry"
+   ],
+   "stateRefs": [
+    "urn:ujg:billipod:bills-empty",
+    "urn:ujg:billipod:bills-local",
+    "urn:ujg:billipod:bills-list",
+    "urn:ujg:billipod:bills-search",
+    "urn:ujg:billipod:bills-nomatch",
+    "urn:ujg:billipod:bills-edit-flow",
+    "urn:ujg:billipod:bills-actions-flow",
+    "urn:ujg:billipod:bills-uptodate",
+    "urn:ujg:billipod:bills-updated",
+    "urn:ujg:billipod:bills-norefresh",
+    "urn:ujg:billipod:bills-unread"
+   ],
+   "transitionRefs": [
+    "urn:ujg:billipod:bills-t1",
+    "urn:ujg:billipod:bills-t2",
+    "urn:ujg:billipod:bills-t3",
+    "urn:ujg:billipod:bills-t4",
+    "urn:ujg:billipod:bills-t5",
+    "urn:ujg:billipod:bills-t6",
+    "urn:ujg:billipod:bills-t7",
+    "urn:ujg:billipod:bills-t8",
+    "urn:ujg:billipod:bills-t9",
+    "urn:ujg:billipod:bills-t10",
+    "urn:ujg:billipod:bills-t11",
+    "urn:ujg:billipod:bills-t12",
+    "urn:ujg:billipod:bills-t13",
+    "urn:ujg:billipod:bills-t14",
+    "urn:ujg:billipod:bills-t15",
+    "urn:ujg:billipod:bills-t16",
+    "urn:ujg:billipod:bills-t17",
+    "urn:ujg:billipod:bills-t18",
+    "urn:ujg:billipod:bills-t19",
+    "urn:ujg:billipod:bills-t20",
+    "urn:ujg:billipod:bills-t21",
+    "urn:ujg:billipod:bills-t22",
+    "urn:ujg:billipod:bills-t23"
+   ],
+   "exitRefs": [
+    "urn:ujg:billipod:bills-away-exit"
+   ]
+  },
+  {
+   "@id": "urn:ujg:billipod:edit-add-entry",
+   "@type": "JourneyEntry",
+   "label": "New bill",
+   "stateRef": "urn:ujg:billipod:edit-new"
+  },
+  {
+   "@id": "urn:ujg:billipod:edit-tap-entry",
+   "@type": "JourneyEntry",
+   "label": "Tap a bill",
+   "stateRef": "urn:ujg:billipod:edit-bill"
+  },
+  {
+   "@id": "urn:ujg:billipod:edit-new",
+   "@type": "State",
+   "label": "“New Bill”: title, amount, fee, frequency, status, how and when notified, way of payment, “Auto-paid”, dates, note"
+  },
+  {
+   "@id": "urn:ujg:billipod:edit-bill",
+   "@type": "State",
+   "label": "“Edit Bill” with the same fields"
+  },
+  {
+   "@id": "urn:ujg:billipod:edit-unsaved",
+   "@type": "State",
+   "label": "“Unsaved changes”: “Keep editing”, “Discard”, “Save”"
+  },
+  {
+   "@id": "urn:ujg:billipod:edit-notsaved",
+   "@type": "State",
+   "label": "“Save failed”: “Failed saving the bill. …” with the technical message"
+  },
+  {
+   "@id": "urn:ujg:billipod:edit-refused",
+   "@type": "State",
+   "label": "“Save failed”: “The bills have not been read from your Pod yet. Refresh from the Pod, then try again.”"
+  },
+  {
+   "@id": "urn:ujg:billipod:edit-saved-exit",
+   "@type": "JourneyExit",
+   "label": "Saved"
+  },
+  {
+   "@id": "urn:ujg:billipod:edit-closed-exit",
+   "@type": "JourneyExit",
+   "label": "Closed without saving"
+  },
+  {
+   "@id": "urn:ujg:billipod:edit-t1",
+   "@type": "Transition",
+   "label": "“Add Bill”: the whole list is encrypted and written to billipod/data/bills.ttl. A bill saved from another window since the last refresh is lost (tested)",
+   "from": "urn:ujg:billipod:edit-new",
+   "to": "urn:ujg:billipod:edit-saved-exit",
+   "tags": [
+    "primary",
+    "outcome",
+    "pod-write"
+   ]
+  },
+  {
+   "@id": "urn:ujg:billipod:edit-t2",
+   "@type": "Transition",
+   "label": "“Cancel” with nothing typed",
+   "from": "urn:ujg:billipod:edit-new",
+   "to": "urn:ujg:billipod:edit-closed-exit",
+   "tags": [
+    "cancel"
+   ]
+  },
+  {
+   "@id": "urn:ujg:billipod:edit-t3",
+   "@type": "Transition",
+   "label": "“Cancel” or × with something typed",
+   "from": "urn:ujg:billipod:edit-new",
+   "to": "urn:ujg:billipod:edit-unsaved"
+  },
+  {
+   "@id": "urn:ujg:billipod:edit-t4",
+   "@type": "Transition",
+   "label": "Pod refuses the file",
+   "from": "urn:ujg:billipod:edit-new",
+   "to": "urn:ujg:billipod:edit-notsaved",
+   "tags": [
+    "error"
+   ]
+  },
+  {
+   "@id": "urn:ujg:billipod:edit-t5",
+   "@type": "Transition",
+   "label": "The bills were never read",
+   "from": "urn:ujg:billipod:edit-new",
+   "to": "urn:ujg:billipod:edit-refused",
+   "tags": [
+    "error"
+   ]
+  },
+  {
+   "@id": "urn:ujg:billipod:edit-t6",
+   "@type": "Transition",
+   "label": "“Save”",
+   "from": "urn:ujg:billipod:edit-bill",
+   "to": "urn:ujg:billipod:edit-saved-exit",
+   "tags": [
+    "primary",
+    "outcome",
+    "pod-write"
+   ]
+  },
+  {
+   "@id": "urn:ujg:billipod:edit-t7",
+   "@type": "Transition",
+   "label": "“Cancel” without a change",
+   "from": "urn:ujg:billipod:edit-bill",
+   "to": "urn:ujg:billipod:edit-closed-exit",
+   "tags": [
+    "cancel"
+   ]
+  },
+  {
+   "@id": "urn:ujg:billipod:edit-t8",
+   "@type": "Transition",
+   "label": "“Cancel” or × after a change",
+   "from": "urn:ujg:billipod:edit-bill",
+   "to": "urn:ujg:billipod:edit-unsaved"
+  },
+  {
+   "@id": "urn:ujg:billipod:edit-t9",
+   "@type": "Transition",
+   "label": "Pod refuses the file",
+   "from": "urn:ujg:billipod:edit-bill",
+   "to": "urn:ujg:billipod:edit-notsaved",
+   "tags": [
+    "error"
+   ]
+  },
+  {
+   "@id": "urn:ujg:billipod:edit-t10",
+   "@type": "Transition",
+   "label": "“Keep editing”",
+   "from": "urn:ujg:billipod:edit-unsaved",
+   "to": "urn:ujg:billipod:edit-bill",
+   "tags": [
+    "back"
+   ]
+  },
+  {
+   "@id": "urn:ujg:billipod:edit-t11",
+   "@type": "Transition",
+   "label": "“Discard”",
+   "from": "urn:ujg:billipod:edit-unsaved",
+   "to": "urn:ujg:billipod:edit-closed-exit",
+   "tags": [
+    "cancel"
+   ]
+  },
+  {
+   "@id": "urn:ujg:billipod:edit-t12",
+   "@type": "Transition",
+   "label": "“Save”",
+   "from": "urn:ujg:billipod:edit-unsaved",
+   "to": "urn:ujg:billipod:edit-saved-exit",
+   "tags": [
+    "pod-write"
+   ]
+  },
+  {
+   "@id": "urn:ujg:billipod:edit-t13",
+   "@type": "Transition",
+   "label": "“OK”: the form is still there",
+   "from": "urn:ujg:billipod:edit-notsaved",
+   "to": "urn:ujg:billipod:edit-new",
+   "tags": [
+    "back"
+   ]
+  },
+  {
+   "@id": "urn:ujg:billipod:edit-t14",
+   "@type": "Transition",
+   "label": "“OK”: the form is still there",
+   "from": "urn:ujg:billipod:edit-refused",
+   "to": "urn:ujg:billipod:edit-new",
+   "tags": [
+    "back"
+   ]
+  },
+  {
+   "@id": "urn:ujg:billipod:edit-journey",
+   "@type": "Journey",
+   "label": "Write or edit a bill",
+   "defaultEntryRef": "urn:ujg:billipod:edit-add-entry",
+   "entryRefs": [
+    "urn:ujg:billipod:edit-add-entry",
+    "urn:ujg:billipod:edit-tap-entry"
+   ],
+   "stateRefs": [
+    "urn:ujg:billipod:edit-new",
+    "urn:ujg:billipod:edit-bill",
+    "urn:ujg:billipod:edit-unsaved",
+    "urn:ujg:billipod:edit-notsaved",
+    "urn:ujg:billipod:edit-refused"
+   ],
+   "transitionRefs": [
+    "urn:ujg:billipod:edit-t1",
+    "urn:ujg:billipod:edit-t2",
+    "urn:ujg:billipod:edit-t3",
+    "urn:ujg:billipod:edit-t4",
+    "urn:ujg:billipod:edit-t5",
+    "urn:ujg:billipod:edit-t6",
+    "urn:ujg:billipod:edit-t7",
+    "urn:ujg:billipod:edit-t8",
+    "urn:ujg:billipod:edit-t9",
+    "urn:ujg:billipod:edit-t10",
+    "urn:ujg:billipod:edit-t11",
+    "urn:ujg:billipod:edit-t12",
+    "urn:ujg:billipod:edit-t13",
+    "urn:ujg:billipod:edit-t14"
+   ],
+   "exitRefs": [
+    "urn:ujg:billipod:edit-saved-exit",
+    "urn:ujg:billipod:edit-closed-exit"
+   ]
+  },
+  {
+   "@id": "urn:ujg:billipod:actions-expected-tab-entry",
+   "@type": "JourneyEntry",
+   "label": "“Expected”",
+   "stateRef": "urn:ujg:billipod:actions-expected"
+  },
+  {
+   "@id": "urn:ujg:billipod:actions-scheduled-tab-entry",
+   "@type": "JourneyEntry",
+   "label": "“Scheduled”",
+   "stateRef": "urn:ujg:billipod:actions-scheduled"
+  },
+  {
+   "@id": "urn:ujg:billipod:actions-past-tab-entry",
+   "@type": "JourneyEntry",
+   "label": "“Past”",
+   "stateRef": "urn:ujg:billipod:actions-past"
+  },
+  {
+   "@id": "urn:ujg:billipod:actions-expected",
+   "@type": "State",
+   "label": "“Expected”: bills that will come"
+  },
+  {
+   "@id": "urn:ujg:billipod:actions-scheduled",
+   "@type": "State",
+   "label": "“Scheduled”: bills with a planned payment"
+  },
+  {
+   "@id": "urn:ujg:billipod:actions-past",
+   "@type": "State",
+   "label": "“Past”: paid bills with the date of payment"
+  },
+  {
+   "@id": "urn:ujg:billipod:actions-paid",
+   "@type": "State",
+   "label": "“Mark as paid?”"
+  },
+  {
+   "@id": "urn:ujg:billipod:actions-next",
+   "@type": "State",
+   "label": "“Create the next bill?”: for a bill that comes again, with the number of copies"
+  },
+  {
+   "@id": "urn:ujg:billipod:actions-copy",
+   "@type": "State",
+   "label": "“Duplicate bill”: number of copies, each one cycle later"
+  },
+  {
+   "@id": "urn:ujg:billipod:actions-delete",
+   "@type": "State",
+   "label": "“Delete bill?”: “This cannot be undone.”"
+  },
+  {
+   "@id": "urn:ujg:billipod:actions-away-exit",
+   "@type": "JourneyExit",
+   "label": "Another page of the app"
+  },
+  {
+   "@id": "urn:ujg:billipod:actions-t1",
+   "@type": "Transition",
+   "label": "Button “move to scheduled”: moved at once",
+   "from": "urn:ujg:billipod:actions-expected",
+   "to": "urn:ujg:billipod:actions-scheduled",
+   "tags": [
+    "primary",
+    "pod-write"
+   ]
+  },
+  {
+   "@id": "urn:ujg:billipod:actions-t2",
+   "@type": "Transition",
+   "label": "Button “back to expected”: moved at once",
+   "from": "urn:ujg:billipod:actions-scheduled",
+   "to": "urn:ujg:billipod:actions-expected",
+   "tags": [
+    "back",
+    "pod-write"
+   ]
+  },
+  {
+   "@id": "urn:ujg:billipod:actions-t3",
+   "@type": "Transition",
+   "label": "Tick",
+   "from": "urn:ujg:billipod:actions-scheduled",
+   "to": "urn:ujg:billipod:actions-paid",
+   "tags": [
+    "primary"
+   ]
+  },
+  {
+   "@id": "urn:ujg:billipod:actions-t4",
+   "@type": "Transition",
+   "label": "“Cancel”",
+   "from": "urn:ujg:billipod:actions-paid",
+   "to": "urn:ujg:billipod:actions-scheduled",
+   "tags": [
+    "cancel"
+   ]
+  },
+  {
+   "@id": "urn:ujg:billipod:actions-t5",
+   "@type": "Transition",
+   "label": "“Confirm”, bill that comes again",
+   "from": "urn:ujg:billipod:actions-paid",
+   "to": "urn:ujg:billipod:actions-next",
+   "tags": [
+    "outcome",
+    "pod-write"
+   ]
+  },
+  {
+   "@id": "urn:ujg:billipod:actions-t6",
+   "@type": "Transition",
+   "label": "“Confirm”, one-off bill",
+   "from": "urn:ujg:billipod:actions-paid",
+   "to": "urn:ujg:billipod:actions-past",
+   "tags": [
+    "outcome",
+    "pod-write"
+   ]
+  },
+  {
+   "@id": "urn:ujg:billipod:actions-t7",
+   "@type": "Transition",
+   "label": "“Create 1 copy”",
+   "from": "urn:ujg:billipod:actions-next",
+   "to": "urn:ujg:billipod:actions-past",
+   "tags": [
+    "pod-write"
+   ]
+  },
+  {
+   "@id": "urn:ujg:billipod:actions-t8",
+   "@type": "Transition",
+   "label": "“Not now”",
+   "from": "urn:ujg:billipod:actions-next",
+   "to": "urn:ujg:billipod:actions-past"
+  },
+  {
+   "@id": "urn:ujg:billipod:actions-t9",
+   "@type": "Transition",
+   "label": "Star: marked, shown first",
+   "from": "urn:ujg:billipod:actions-expected",
+   "to": "urn:ujg:billipod:actions-expected",
+   "tags": [
+    "pod-write"
+   ]
+  },
+  {
+   "@id": "urn:ujg:billipod:actions-t10",
+   "@type": "Transition",
+   "label": "Copy button",
+   "from": "urn:ujg:billipod:actions-expected",
+   "to": "urn:ujg:billipod:actions-copy"
+  },
+  {
+   "@id": "urn:ujg:billipod:actions-t11",
+   "@type": "Transition",
+   "label": "“Create 1 copy”",
+   "from": "urn:ujg:billipod:actions-copy",
+   "to": "urn:ujg:billipod:actions-expected",
+   "tags": [
+    "outcome",
+    "pod-write"
+   ]
+  },
+  {
+   "@id": "urn:ujg:billipod:actions-t12",
+   "@type": "Transition",
+   "label": "“Cancel”",
+   "from": "urn:ujg:billipod:actions-copy",
+   "to": "urn:ujg:billipod:actions-expected",
+   "tags": [
+    "cancel"
+   ]
+  },
+  {
+   "@id": "urn:ujg:billipod:actions-t13",
+   "@type": "Transition",
+   "label": "Bin",
+   "from": "urn:ujg:billipod:actions-expected",
+   "to": "urn:ujg:billipod:actions-delete",
+   "tags": [
+    "delete"
+   ]
+  },
+  {
+   "@id": "urn:ujg:billipod:actions-t14",
+   "@type": "Transition",
+   "label": "“Delete”",
+   "from": "urn:ujg:billipod:actions-delete",
+   "to": "urn:ujg:billipod:actions-expected",
+   "tags": [
+    "delete",
+    "pod-write"
+   ]
+  },
+  {
+   "@id": "urn:ujg:billipod:actions-t15",
+   "@type": "Transition",
+   "label": "“Cancel”",
+   "from": "urn:ujg:billipod:actions-delete",
+   "to": "urn:ujg:billipod:actions-expected",
+   "tags": [
+    "cancel"
+   ]
+  },
+  {
+   "@id": "urn:ujg:billipod:actions-t16",
+   "@type": "Transition",
+   "label": "Another menu item",
+   "from": "urn:ujg:billipod:actions-expected",
+   "to": "urn:ujg:billipod:actions-away-exit"
+  },
+  {
+   "@id": "urn:ujg:billipod:actions-t17",
+   "@type": "Transition",
+   "label": "Another menu item",
+   "from": "urn:ujg:billipod:actions-scheduled",
+   "to": "urn:ujg:billipod:actions-away-exit"
+  },
+  {
+   "@id": "urn:ujg:billipod:actions-t18",
+   "@type": "Transition",
+   "label": "Another menu item",
+   "from": "urn:ujg:billipod:actions-past",
+   "to": "urn:ujg:billipod:actions-away-exit"
+  },
+  {
+   "@id": "urn:ujg:billipod:actions-journey",
+   "@type": "Journey",
+   "label": "From expected to paid",
+   "defaultEntryRef": "urn:ujg:billipod:actions-expected-tab-entry",
+   "entryRefs": [
+    "urn:ujg:billipod:actions-expected-tab-entry",
+    "urn:ujg:billipod:actions-scheduled-tab-entry",
+    "urn:ujg:billipod:actions-past-tab-entry"
+   ],
+   "stateRefs": [
+    "urn:ujg:billipod:actions-expected",
+    "urn:ujg:billipod:actions-scheduled",
+    "urn:ujg:billipod:actions-past",
+    "urn:ujg:billipod:actions-paid",
+    "urn:ujg:billipod:actions-next",
+    "urn:ujg:billipod:actions-copy",
+    "urn:ujg:billipod:actions-delete"
+   ],
+   "transitionRefs": [
+    "urn:ujg:billipod:actions-t1",
+    "urn:ujg:billipod:actions-t2",
+    "urn:ujg:billipod:actions-t3",
+    "urn:ujg:billipod:actions-t4",
+    "urn:ujg:billipod:actions-t5",
+    "urn:ujg:billipod:actions-t6",
+    "urn:ujg:billipod:actions-t7",
+    "urn:ujg:billipod:actions-t8",
+    "urn:ujg:billipod:actions-t9",
+    "urn:ujg:billipod:actions-t10",
+    "urn:ujg:billipod:actions-t11",
+    "urn:ujg:billipod:actions-t12",
+    "urn:ujg:billipod:actions-t13",
+    "urn:ujg:billipod:actions-t14",
+    "urn:ujg:billipod:actions-t15",
+    "urn:ujg:billipod:actions-t16",
+    "urn:ujg:billipod:actions-t17",
+    "urn:ujg:billipod:actions-t18"
+   ],
+   "exitRefs": [
+    "urn:ujg:billipod:actions-away-exit"
+   ]
+  },
+  {
+   "@id": "urn:ujg:billipod:files-tab-entry",
+   "@type": "JourneyEntry",
+   "label": "“Export/Import”",
+   "stateRef": "urn:ujg:billipod:files-page"
+  },
+  {
+   "@id": "urn:ujg:billipod:files-page",
+   "@type": "State",
+   "label": "“Export JSON”, “Import JSON”; “View as PDF” with a choice of bills and dates"
+  },
+  {
+   "@id": "urn:ujg:billipod:files-noexport",
+   "@type": "State",
+   "label": "“Export to file is not supported on web.”"
+  },
+  {
+   "@id": "urn:ujg:billipod:files-saved",
+   "@type": "State",
+   "label": "File saved, unencrypted (desktop, code)"
+  },
+  {
+   "@id": "urn:ujg:billipod:files-nothing",
+   "@type": "State",
+   "label": "“No bills found in \"empty.json\".”"
+  },
+  {
+   "@id": "urn:ujg:billipod:files-imported",
+   "@type": "State",
+   "label": "“Imported 4 new bills (0 skipped as duplicates).”"
+  },
+  {
+   "@id": "urn:ujg:billipod:files-pdf",
+   "@type": "State",
+   "label": "Preview of the PDF; its program comes from unpkg.com (blocked in the test)"
+  },
+  {
+   "@id": "urn:ujg:billipod:files-away-exit",
+   "@type": "JourneyExit",
+   "label": "Another page of the app"
+  },
+  {
+   "@id": "urn:ujg:billipod:files-t1",
+   "@type": "Transition",
+   "label": "“Export JSON” in the web version",
+   "from": "urn:ujg:billipod:files-page",
+   "to": "urn:ujg:billipod:files-noexport",
+   "tags": [
+    "error"
+   ]
+  },
+  {
+   "@id": "urn:ujg:billipod:files-t2",
+   "@type": "Transition",
+   "label": "Message disappears",
+   "from": "urn:ujg:billipod:files-noexport",
+   "to": "urn:ujg:billipod:files-page",
+   "tags": [
+    "back"
+   ]
+  },
+  {
+   "@id": "urn:ujg:billipod:files-t3",
+   "@type": "Transition",
+   "label": "“Export JSON” on a computer",
+   "from": "urn:ujg:billipod:files-page",
+   "to": "urn:ujg:billipod:files-saved",
+   "tags": [
+    "outcome"
+   ]
+  },
+  {
+   "@id": "urn:ujg:billipod:files-t4",
+   "@type": "Transition",
+   "label": "Go on",
+   "from": "urn:ujg:billipod:files-saved",
+   "to": "urn:ujg:billipod:files-page"
+  },
+  {
+   "@id": "urn:ujg:billipod:files-t5",
+   "@type": "Transition",
+   "label": "“Import JSON”: file without bills",
+   "from": "urn:ujg:billipod:files-page",
+   "to": "urn:ujg:billipod:files-nothing",
+   "tags": [
+    "error"
+   ]
+  },
+  {
+   "@id": "urn:ujg:billipod:files-t6",
+   "@type": "Transition",
+   "label": "Choose another file",
+   "from": "urn:ujg:billipod:files-nothing",
+   "to": "urn:ujg:billipod:files-page"
+  },
+  {
+   "@id": "urn:ujg:billipod:files-t7",
+   "@type": "Transition",
+   "label": "“Import JSON”: bills are added to the list",
+   "from": "urn:ujg:billipod:files-page",
+   "to": "urn:ujg:billipod:files-imported",
+   "tags": [
+    "primary",
+    "outcome",
+    "pod-write"
+   ]
+  },
+  {
+   "@id": "urn:ujg:billipod:files-t8",
+   "@type": "Transition",
+   "label": "Message disappears",
+   "from": "urn:ujg:billipod:files-imported",
+   "to": "urn:ujg:billipod:files-page"
+  },
+  {
+   "@id": "urn:ujg:billipod:files-t9",
+   "@type": "Transition",
+   "label": "“View as PDF”",
+   "from": "urn:ujg:billipod:files-page",
+   "to": "urn:ujg:billipod:files-pdf"
+  },
+  {
+   "@id": "urn:ujg:billipod:files-t10",
+   "@type": "Transition",
+   "label": "Back arrow",
+   "from": "urn:ujg:billipod:files-pdf",
+   "to": "urn:ujg:billipod:files-page",
+   "tags": [
+    "back"
+   ]
+  },
+  {
+   "@id": "urn:ujg:billipod:files-t11",
+   "@type": "Transition",
+   "label": "Another menu item",
+   "from": "urn:ujg:billipod:files-page",
+   "to": "urn:ujg:billipod:files-away-exit"
+  },
+  {
+   "@id": "urn:ujg:billipod:files-journey",
+   "@type": "Journey",
+   "label": "Export, import and PDF",
+   "defaultEntryRef": "urn:ujg:billipod:files-tab-entry",
+   "entryRefs": [
+    "urn:ujg:billipod:files-tab-entry"
+   ],
+   "stateRefs": [
+    "urn:ujg:billipod:files-page",
+    "urn:ujg:billipod:files-noexport",
+    "urn:ujg:billipod:files-saved",
+    "urn:ujg:billipod:files-nothing",
+    "urn:ujg:billipod:files-imported",
+    "urn:ujg:billipod:files-pdf"
+   ],
+   "transitionRefs": [
+    "urn:ujg:billipod:files-t1",
+    "urn:ujg:billipod:files-t2",
+    "urn:ujg:billipod:files-t3",
+    "urn:ujg:billipod:files-t4",
+    "urn:ujg:billipod:files-t5",
+    "urn:ujg:billipod:files-t6",
+    "urn:ujg:billipod:files-t7",
+    "urn:ujg:billipod:files-t8",
+    "urn:ujg:billipod:files-t9",
+    "urn:ujg:billipod:files-t10",
+    "urn:ujg:billipod:files-t11"
+   ],
+   "exitRefs": [
+    "urn:ujg:billipod:files-away-exit"
+   ]
+  },
+  {
+   "@id": "urn:ujg:billipod:sharing-tab-entry",
+   "@type": "JourneyEntry",
+   "label": "“Share”",
+   "stateRef": "urn:ujg:billipod:sharing-page"
+  },
+  {
+   "@id": "urn:ujg:billipod:sharing-nologin-entry",
+   "@type": "JourneyEntry",
+   "label": "“Share” without a login",
+   "stateRef": "urn:ujg:billipod:sharing-nopod"
+  },
+  {
+   "@id": "urn:ujg:billipod:sharing-nopod",
+   "@type": "State",
+   "label": "“Your bills are kept on this device. Log in to your Pod, …”"
+  },
+  {
+   "@id": "urn:ujg:billipod:sharing-page",
+   "@type": "State",
+   "label": "Tab “Manage Access”: rights on the file with all bills; a single bill can't be shared"
+  },
+  {
+   "@id": "urn:ujg:billipod:sharing-share-flow",
+   "@type": "CompositeState",
+   "label": "Share all bills",
+   "subjourneyRefs": [
+    "urn:ujg:billipod:share-journey"
+   ]
+  },
+  {
+   "@id": "urn:ujg:billipod:sharing-received",
+   "@type": "State",
+   "label": "Tab “Shared With Me”: people who share their bills, “Read / Write” or “Read only”; here “No one has shared their bills with you yet.”"
+  },
+  {
+   "@id": "urn:ujg:billipod:sharing-theirs",
+   "@type": "State",
+   "label": "Bills of somebody else, to view or edit (not tested)"
+  },
+  {
+   "@id": "urn:ujg:billipod:sharing-theirdelete",
+   "@type": "State",
+   "label": "“Delete bill?” in somebody else's list (not tested)"
+  },
+  {
+   "@id": "urn:ujg:billipod:sharing-theirfailed",
+   "@type": "State",
+   "label": "“Save failed” (not tested)"
+  },
+  {
+   "@id": "urn:ujg:billipod:sharing-away-exit",
+   "@type": "JourneyExit",
+   "label": "Another page of the app"
+  },
+  {
+   "@id": "urn:ujg:billipod:sharing-t1",
+   "@type": "Transition",
+   "label": "Another menu item",
+   "from": "urn:ujg:billipod:sharing-nopod",
+   "to": "urn:ujg:billipod:sharing-away-exit",
+   "tags": [
+    "back"
+   ]
+  },
+  {
+   "@id": "urn:ujg:billipod:sharing-t2",
+   "@type": "Transition",
+   "label": "“Share Resource” or “View Permissions”",
+   "from": "urn:ujg:billipod:sharing-page",
+   "to": "urn:ujg:billipod:sharing-share-flow",
+   "tags": [
+    "primary"
+   ]
+  },
+  {
+   "@id": "urn:ujg:billipod:sharing-t3",
+   "@type": "Transition",
+   "label": "Closed",
+   "from": "urn:ujg:billipod:sharing-share-flow",
+   "to": "urn:ujg:billipod:sharing-page",
+   "tags": [
+    "back"
+   ]
+  },
+  {
+   "@id": "urn:ujg:billipod:sharing-t4",
+   "@type": "Transition",
+   "label": "“Shared With Me”",
+   "from": "urn:ujg:billipod:sharing-page",
+   "to": "urn:ujg:billipod:sharing-received"
+  },
+  {
+   "@id": "urn:ujg:billipod:sharing-t5",
+   "@type": "Transition",
+   "label": "“Manage Access”",
+   "from": "urn:ujg:billipod:sharing-received",
+   "to": "urn:ujg:billipod:sharing-page",
+   "tags": [
+    "back"
+   ]
+  },
+  {
+   "@id": "urn:ujg:billipod:sharing-t6",
+   "@type": "Transition",
+   "label": "“Refresh”",
+   "from": "urn:ujg:billipod:sharing-received",
+   "to": "urn:ujg:billipod:sharing-received"
+  },
+  {
+   "@id": "urn:ujg:billipod:sharing-t7",
+   "@type": "Transition",
+   "label": "“View” or “Edit”",
+   "from": "urn:ujg:billipod:sharing-received",
+   "to": "urn:ujg:billipod:sharing-theirs",
+   "tags": [
+    "primary"
+   ]
+  },
+  {
+   "@id": "urn:ujg:billipod:sharing-t8",
+   "@type": "Transition",
+   "label": "Change a bill: “Saved to their POD.”; the whole file in their pod is replaced",
+   "from": "urn:ujg:billipod:sharing-theirs",
+   "to": "urn:ujg:billipod:sharing-theirs",
+   "tags": [
+    "outcome",
+    "pod-write"
+   ]
+  },
+  {
+   "@id": "urn:ujg:billipod:sharing-t9",
+   "@type": "Transition",
+   "label": "Bin",
+   "from": "urn:ujg:billipod:sharing-theirs",
+   "to": "urn:ujg:billipod:sharing-theirdelete",
+   "tags": [
+    "delete"
+   ]
+  },
+  {
+   "@id": "urn:ujg:billipod:sharing-t10",
+   "@type": "Transition",
+   "label": "“Delete”",
+   "from": "urn:ujg:billipod:sharing-theirdelete",
+   "to": "urn:ujg:billipod:sharing-theirs",
+   "tags": [
+    "delete",
+    "pod-write"
+   ]
+  },
+  {
+   "@id": "urn:ujg:billipod:sharing-t11",
+   "@type": "Transition",
+   "label": "“Cancel”",
+   "from": "urn:ujg:billipod:sharing-theirdelete",
+   "to": "urn:ujg:billipod:sharing-theirs",
+   "tags": [
+    "cancel"
+   ]
+  },
+  {
+   "@id": "urn:ujg:billipod:sharing-t12",
+   "@type": "Transition",
+   "label": "Pod refuses the file",
+   "from": "urn:ujg:billipod:sharing-theirs",
+   "to": "urn:ujg:billipod:sharing-theirfailed",
+   "tags": [
+    "error"
+   ]
+  },
+  {
+   "@id": "urn:ujg:billipod:sharing-t13",
+   "@type": "Transition",
+   "label": "“OK”",
+   "from": "urn:ujg:billipod:sharing-theirfailed",
+   "to": "urn:ujg:billipod:sharing-theirs",
+   "tags": [
+    "back"
+   ]
+  },
+  {
+   "@id": "urn:ujg:billipod:sharing-t14",
+   "@type": "Transition",
+   "label": "Back arrow",
+   "from": "urn:ujg:billipod:sharing-theirs",
+   "to": "urn:ujg:billipod:sharing-received",
+   "tags": [
+    "back"
+   ]
+  },
+  {
+   "@id": "urn:ujg:billipod:sharing-t15",
+   "@type": "Transition",
+   "label": "Another menu item",
+   "from": "urn:ujg:billipod:sharing-page",
+   "to": "urn:ujg:billipod:sharing-away-exit"
+  },
+  {
+   "@id": "urn:ujg:billipod:sharing-t16",
+   "@type": "Transition",
+   "label": "Another menu item",
+   "from": "urn:ujg:billipod:sharing-received",
+   "to": "urn:ujg:billipod:sharing-away-exit"
+  },
+  {
+   "@id": "urn:ujg:billipod:sharing-journey",
+   "@type": "Journey",
+   "label": "Shared bills",
+   "defaultEntryRef": "urn:ujg:billipod:sharing-tab-entry",
+   "entryRefs": [
+    "urn:ujg:billipod:sharing-tab-entry",
+    "urn:ujg:billipod:sharing-nologin-entry"
+   ],
+   "stateRefs": [
+    "urn:ujg:billipod:sharing-nopod",
+    "urn:ujg:billipod:sharing-page",
+    "urn:ujg:billipod:sharing-share-flow",
+    "urn:ujg:billipod:sharing-received",
+    "urn:ujg:billipod:sharing-theirs",
+    "urn:ujg:billipod:sharing-theirdelete",
+    "urn:ujg:billipod:sharing-theirfailed"
+   ],
+   "transitionRefs": [
+    "urn:ujg:billipod:sharing-t1",
+    "urn:ujg:billipod:sharing-t2",
+    "urn:ujg:billipod:sharing-t3",
+    "urn:ujg:billipod:sharing-t4",
+    "urn:ujg:billipod:sharing-t5",
+    "urn:ujg:billipod:sharing-t6",
+    "urn:ujg:billipod:sharing-t7",
+    "urn:ujg:billipod:sharing-t8",
+    "urn:ujg:billipod:sharing-t9",
+    "urn:ujg:billipod:sharing-t10",
+    "urn:ujg:billipod:sharing-t11",
+    "urn:ujg:billipod:sharing-t12",
+    "urn:ujg:billipod:sharing-t13",
+    "urn:ujg:billipod:sharing-t14",
+    "urn:ujg:billipod:sharing-t15",
+    "urn:ujg:billipod:sharing-t16"
+   ],
+   "exitRefs": [
+    "urn:ujg:billipod:sharing-away-exit"
+   ]
+  },
+  {
+   "@id": "urn:ujg:billipod:share-open-entry",
+   "@type": "JourneyEntry",
+   "label": "“Share Resource” or “View Permissions”",
+   "stateRef": "urn:ujg:billipod:share-page"
+  },
+  {
+   "@id": "urn:ujg:billipod:share-page",
+   "@type": "State",
+   "label": "“Sharing file” with bills.ttl, inside the page “Share”: “View Permissions”, “Share Resource”"
+  },
+  {
+   "@id": "urn:ujg:billipod:share-dialog",
+   "@type": "State",
+   "label": "Dialog “Sharing file”: “Public”, “Authenticated Users”, “Individual” (WebID) or “Group” (name and WebIDs), and the rights “Read”, “Write”, “Control”, “Append”"
+  },
+  {
+   "@id": "urn:ujg:billipod:share-refused",
+   "@type": "State",
+   "label": "“Alert”: “Must start with https://” or “Must end with '/[their username]/profile/card#me'”. WebIDs of any other form can't be given access"
+  },
+  {
+   "@id": "urn:ujg:billipod:share-public",
+   "@type": "State",
+   "label": "“Make this file publicly readable?”: the file will be decrypted in the pod, and encrypted again when the access is revoked"
+  },
+  {
+   "@id": "urn:ujg:billipod:share-noset",
+   "@type": "State",
+   "label": "“Recipient has not set up a Pod”: the other person must have logged in to this app once"
+  },
+  {
+   "@id": "urn:ujg:billipod:share-granted",
+   "@type": "State",
+   "label": "“File access permissions granted successfully!”"
+  },
+  {
+   "@id": "urn:ujg:billipod:share-access",
+   "@type": "State",
+   "label": "Page “Permissions”: people with current access and, with a switch, the history"
+  },
+  {
+   "@id": "urn:ujg:billipod:share-revoke",
+   "@type": "State",
+   "label": "“Please Confirm”: remove these rights?"
+  },
+  {
+   "@id": "urn:ujg:billipod:share-back-exit",
+   "@type": "JourneyExit",
+   "label": "Back in the app"
+  },
+  {
+   "@id": "urn:ujg:billipod:share-t1",
+   "@type": "Transition",
+   "label": "“Share Resource”",
+   "from": "urn:ujg:billipod:share-page",
+   "to": "urn:ujg:billipod:share-dialog",
+   "tags": [
+    "primary"
+   ]
+  },
+  {
+   "@id": "urn:ujg:billipod:share-t2",
+   "@type": "Transition",
+   "label": "“Cancel”",
+   "from": "urn:ujg:billipod:share-dialog",
+   "to": "urn:ujg:billipod:share-page",
+   "tags": [
+    "cancel"
+   ]
+  },
+  {
+   "@id": "urn:ujg:billipod:share-t3",
+   "@type": "Transition",
+   "label": "“Grant Permission” with a WebID of another form, such as http:// (tested)",
+   "from": "urn:ujg:billipod:share-dialog",
+   "to": "urn:ujg:billipod:share-refused",
+   "tags": [
+    "error"
+   ]
+  },
+  {
+   "@id": "urn:ujg:billipod:share-t4",
+   "@type": "Transition",
+   "label": "“OK”",
+   "from": "urn:ujg:billipod:share-refused",
+   "to": "urn:ujg:billipod:share-dialog",
+   "tags": [
+    "back"
+   ]
+  },
+  {
+   "@id": "urn:ujg:billipod:share-t5",
+   "@type": "Transition",
+   "label": "“Grant Permission” to somebody whose pod lacks this app's folders (not tested)",
+   "from": "urn:ujg:billipod:share-dialog",
+   "to": "urn:ujg:billipod:share-noset",
+   "tags": [
+    "error"
+   ]
+  },
+  {
+   "@id": "urn:ujg:billipod:share-t6",
+   "@type": "Transition",
+   "label": "“Not now” or “Invite”",
+   "from": "urn:ujg:billipod:share-noset",
+   "to": "urn:ujg:billipod:share-dialog",
+   "tags": [
+    "back"
+   ]
+  },
+  {
+   "@id": "urn:ujg:billipod:share-t7",
+   "@type": "Transition",
+   "label": "“Grant Permission” to a person or group: right set in the .acl, key passed on encrypted for the recipient, notification sent (not tested: test WebIDs are http://)",
+   "from": "urn:ujg:billipod:share-dialog",
+   "to": "urn:ujg:billipod:share-granted",
+   "tags": [
+    "primary",
+    "outcome",
+    "pod-write"
+   ]
+  },
+  {
+   "@id": "urn:ujg:billipod:share-t8",
+   "@type": "Transition",
+   "label": "“Grant Permission” for the public or all signed-in users",
+   "from": "urn:ujg:billipod:share-dialog",
+   "to": "urn:ujg:billipod:share-public"
+  },
+  {
+   "@id": "urn:ujg:billipod:share-t9",
+   "@type": "Transition",
+   "label": "“Share Publicly”: right set and the file stored unencrypted",
+   "from": "urn:ujg:billipod:share-public",
+   "to": "urn:ujg:billipod:share-granted",
+   "tags": [
+    "outcome",
+    "pod-write"
+   ]
+  },
+  {
+   "@id": "urn:ujg:billipod:share-t10",
+   "@type": "Transition",
+   "label": "“Cancel”",
+   "from": "urn:ujg:billipod:share-public",
+   "to": "urn:ujg:billipod:share-dialog",
+   "tags": [
+    "cancel"
+   ]
+  },
+  {
+   "@id": "urn:ujg:billipod:share-t11",
+   "@type": "Transition",
+   "label": "Message disappears",
+   "from": "urn:ujg:billipod:share-granted",
+   "to": "urn:ujg:billipod:share-page"
+  },
+  {
+   "@id": "urn:ujg:billipod:share-t12",
+   "@type": "Transition",
+   "label": "Save a bill while the list is public: the file is encrypted again while the public right stays, so nobody else can read it (tested)",
+   "from": "urn:ujg:billipod:share-granted",
+   "to": "urn:ujg:billipod:share-back-exit",
+   "tags": [
+    "error"
+   ]
+  },
+  {
+   "@id": "urn:ujg:billipod:share-t13",
+   "@type": "Transition",
+   "label": "“View Permissions”",
+   "from": "urn:ujg:billipod:share-page",
+   "to": "urn:ujg:billipod:share-access"
+  },
+  {
+   "@id": "urn:ujg:billipod:share-t14",
+   "@type": "Transition",
+   "label": "Bin at a recipient",
+   "from": "urn:ujg:billipod:share-access",
+   "to": "urn:ujg:billipod:share-revoke"
+  },
+  {
+   "@id": "urn:ujg:billipod:share-t15",
+   "@type": "Transition",
+   "label": "“Yes”: “Permission revoked successfully!”; a public file is encrypted again",
+   "from": "urn:ujg:billipod:share-revoke",
+   "to": "urn:ujg:billipod:share-access",
+   "tags": [
+    "outcome",
+    "pod-write",
+    "delete"
+   ]
+  },
+  {
+   "@id": "urn:ujg:billipod:share-t16",
+   "@type": "Transition",
+   "label": "“No”",
+   "from": "urn:ujg:billipod:share-revoke",
+   "to": "urn:ujg:billipod:share-access",
+   "tags": [
+    "cancel"
+   ]
+  },
+  {
+   "@id": "urn:ujg:billipod:share-t17",
+   "@type": "Transition",
+   "label": "Back arrow",
+   "from": "urn:ujg:billipod:share-access",
+   "to": "urn:ujg:billipod:share-page",
+   "tags": [
+    "back"
+   ]
+  },
+  {
+   "@id": "urn:ujg:billipod:share-t18",
+   "@type": "Transition",
+   "label": "Back arrow",
+   "from": "urn:ujg:billipod:share-page",
+   "to": "urn:ujg:billipod:share-back-exit",
+   "tags": [
+    "back"
+   ]
+  },
+  {
+   "@id": "urn:ujg:billipod:share-journey",
+   "@type": "Journey",
+   "label": "Share all bills",
+   "defaultEntryRef": "urn:ujg:billipod:share-open-entry",
+   "entryRefs": [
+    "urn:ujg:billipod:share-open-entry"
+   ],
+   "stateRefs": [
+    "urn:ujg:billipod:share-page",
+    "urn:ujg:billipod:share-dialog",
+    "urn:ujg:billipod:share-refused",
+    "urn:ujg:billipod:share-public",
+    "urn:ujg:billipod:share-noset",
+    "urn:ujg:billipod:share-granted",
+    "urn:ujg:billipod:share-access",
+    "urn:ujg:billipod:share-revoke"
+   ],
+   "transitionRefs": [
+    "urn:ujg:billipod:share-t1",
+    "urn:ujg:billipod:share-t2",
+    "urn:ujg:billipod:share-t3",
+    "urn:ujg:billipod:share-t4",
+    "urn:ujg:billipod:share-t5",
+    "urn:ujg:billipod:share-t6",
+    "urn:ujg:billipod:share-t7",
+    "urn:ujg:billipod:share-t8",
+    "urn:ujg:billipod:share-t9",
+    "urn:ujg:billipod:share-t10",
+    "urn:ujg:billipod:share-t11",
+    "urn:ujg:billipod:share-t12",
+    "urn:ujg:billipod:share-t13",
+    "urn:ujg:billipod:share-t14",
+    "urn:ujg:billipod:share-t15",
+    "urn:ujg:billipod:share-t16",
+    "urn:ujg:billipod:share-t17",
+    "urn:ujg:billipod:share-t18"
+   ],
+   "exitRefs": [
+    "urn:ujg:billipod:share-back-exit"
+   ]
+  },
+  {
+   "@id": "urn:ujg:billipod:signin-page-entry",
+   "@type": "JourneyEntry",
+   "label": "Login page",
+   "stateRef": "urn:ujg:billipod:signin-page"
+  },
+  {
+   "@id": "urn:ujg:billipod:signin-page",
+   "@type": "State",
+   "label": "Login page: “Solid Server” field for any address or WebID (at first https://pods.solidcommunity.au, later the last one used) with a list of known servers, “Login”, “Register”, “Stay signed in”, “Try another WebID”"
+  },
+  {
+   "@id": "urn:ujg:billipod:signin-provider",
+   "@type": "CompositeState",
+   "label": "Login and consent at the pod provider",
+   "subjourneyRefs": [
+    "urn:ujg:billipod:provider-journey"
+   ]
+  },
+  {
+   "@id": "urn:ujg:billipod:signin-checking",
+   "@type": "State",
+   "label": "BilliPod checks whether its folders and key files exist in the pod"
+  },
+  {
+   "@id": "urn:ujg:billipod:signin-setup-flow",
+   "@type": "CompositeState",
+   "label": "Set up the pod for BilliPod",
+   "subjourneyRefs": [
+    "urn:ujg:billipod:setup-journey"
+   ]
+  },
+  {
+   "@id": "urn:ujg:billipod:signin-prompt",
+   "@type": "CompositeState",
+   "label": "Enter the security key",
+   "subjourneyRefs": [
+    "urn:ujg:billipod:keyprompt-journey"
+   ]
+  },
+  {
+   "@id": "urn:ujg:billipod:signin-failed",
+   "@type": "State",
+   "label": "Login page with a message: “Unable to authenticate with …” plus the likely cause"
+  },
+  {
+   "@id": "urn:ujg:billipod:signin-done-exit",
+   "@type": "JourneyExit",
+   "label": "Logged in, in the app"
+  },
+  {
+   "@id": "urn:ujg:billipod:signin-closed-exit",
+   "@type": "JourneyExit",
+   "label": "In the app without a login"
+  },
+  {
+   "@id": "urn:ujg:billipod:signin-t1",
+   "@type": "Transition",
+   "label": "“Login”: the provider opens in a window of its own",
+   "from": "urn:ujg:billipod:signin-page",
+   "to": "urn:ujg:billipod:signin-provider",
+   "tags": [
+    "primary"
+   ]
+  },
+  {
+   "@id": "urn:ujg:billipod:signin-t2",
+   "@type": "Transition",
+   "label": "“Register”: create an account and pod on a Community Solid Server from within the app",
+   "from": "urn:ujg:billipod:signin-page",
+   "to": "urn:ujg:billipod:signin-page"
+  },
+  {
+   "@id": "urn:ujg:billipod:signin-t3",
+   "@type": "Transition",
+   "label": "Tap ×: use the app without a pod",
+   "from": "urn:ujg:billipod:signin-page",
+   "to": "urn:ujg:billipod:signin-closed-exit",
+   "tags": [
+    "cancel"
+   ]
+  },
+  {
+   "@id": "urn:ujg:billipod:signin-t4",
+   "@type": "Transition",
+   "label": "Provider sends the user back",
+   "from": "urn:ujg:billipod:signin-provider",
+   "to": "urn:ujg:billipod:signin-checking",
+   "tags": [
+    "primary"
+   ]
+  },
+  {
+   "@id": "urn:ujg:billipod:signin-t5",
+   "@type": "Transition",
+   "label": "Login refused, window closed or server not found",
+   "from": "urn:ujg:billipod:signin-provider",
+   "to": "urn:ujg:billipod:signin-failed",
+   "tags": [
+    "error"
+   ]
+  },
+  {
+   "@id": "urn:ujg:billipod:signin-t6",
+   "@type": "Transition",
+   "label": "“Login” again",
+   "from": "urn:ujg:billipod:signin-failed",
+   "to": "urn:ujg:billipod:signin-provider"
+  },
+  {
+   "@id": "urn:ujg:billipod:signin-t7",
+   "@type": "Transition",
+   "label": "Tap ×",
+   "from": "urn:ujg:billipod:signin-failed",
+   "to": "urn:ujg:billipod:signin-closed-exit",
+   "tags": [
+    "cancel"
+   ]
+  },
+  {
+   "@id": "urn:ujg:billipod:signin-t8",
+   "@type": "Transition",
+   "label": "Pod can't be checked",
+   "from": "urn:ujg:billipod:signin-checking",
+   "to": "urn:ujg:billipod:signin-failed",
+   "tags": [
+    "error"
+   ]
+  },
+  {
+   "@id": "urn:ujg:billipod:signin-t9",
+   "@type": "Transition",
+   "label": "First time, or folders missing",
+   "from": "urn:ujg:billipod:signin-checking",
+   "to": "urn:ujg:billipod:signin-setup-flow"
+  },
+  {
+   "@id": "urn:ujg:billipod:signin-t10",
+   "@type": "Transition",
+   "label": "Pod is set up",
+   "from": "urn:ujg:billipod:signin-setup-flow",
+   "to": "urn:ujg:billipod:signin-done-exit",
+   "tags": [
+    "outcome"
+   ]
+  },
+  {
+   "@id": "urn:ujg:billipod:signin-t11",
+   "@type": "Transition",
+   "label": "Back arrow or “LOGOUT”",
+   "from": "urn:ujg:billipod:signin-setup-flow",
+   "to": "urn:ujg:billipod:signin-page",
+   "tags": [
+    "cancel"
+   ]
+  },
+  {
+   "@id": "urn:ujg:billipod:signin-t12",
+   "@type": "Transition",
+   "label": "Set up already, but the key isn't cached here",
+   "from": "urn:ujg:billipod:signin-checking",
+   "to": "urn:ujg:billipod:signin-prompt"
+  },
+  {
+   "@id": "urn:ujg:billipod:signin-t13",
+   "@type": "Transition",
+   "label": "Set up already and the key is cached",
+   "from": "urn:ujg:billipod:signin-checking",
+   "to": "urn:ujg:billipod:signin-done-exit",
+   "tags": [
+    "outcome"
+   ]
+  },
+  {
+   "@id": "urn:ujg:billipod:signin-t14",
+   "@type": "Transition",
+   "label": "Key accepted, or “Cancel”: the app opens either way",
+   "from": "urn:ujg:billipod:signin-prompt",
+   "to": "urn:ujg:billipod:signin-done-exit",
+   "tags": [
+    "outcome"
+   ]
+  },
+  {
+   "@id": "urn:ujg:billipod:signin-journey",
+   "@type": "Journey",
+   "label": "Log in to a pod",
+   "defaultEntryRef": "urn:ujg:billipod:signin-page-entry",
+   "entryRefs": [
+    "urn:ujg:billipod:signin-page-entry"
+   ],
+   "stateRefs": [
+    "urn:ujg:billipod:signin-page",
+    "urn:ujg:billipod:signin-provider",
+    "urn:ujg:billipod:signin-checking",
+    "urn:ujg:billipod:signin-setup-flow",
+    "urn:ujg:billipod:signin-prompt",
+    "urn:ujg:billipod:signin-failed"
+   ],
+   "transitionRefs": [
+    "urn:ujg:billipod:signin-t1",
+    "urn:ujg:billipod:signin-t2",
+    "urn:ujg:billipod:signin-t3",
+    "urn:ujg:billipod:signin-t4",
+    "urn:ujg:billipod:signin-t5",
+    "urn:ujg:billipod:signin-t6",
+    "urn:ujg:billipod:signin-t7",
+    "urn:ujg:billipod:signin-t8",
+    "urn:ujg:billipod:signin-t9",
+    "urn:ujg:billipod:signin-t10",
+    "urn:ujg:billipod:signin-t11",
+    "urn:ujg:billipod:signin-t12",
+    "urn:ujg:billipod:signin-t13",
+    "urn:ujg:billipod:signin-t14"
+   ],
+   "exitRefs": [
+    "urn:ujg:billipod:signin-done-exit",
+    "urn:ujg:billipod:signin-closed-exit"
+   ]
+  },
+  {
+   "@id": "urn:ujg:billipod:provider-arrive-entry",
+   "@type": "JourneyEntry",
+   "label": "Arrive from BilliPod",
+   "stateRef": "urn:ujg:billipod:provider-login"
+  },
+  {
+   "@id": "urn:ujg:billipod:provider-login",
+   "@type": "State",
+   "label": "The provider's own login page"
+  },
+  {
+   "@id": "urn:ujg:billipod:provider-consent",
+   "@type": "State",
+   "label": "The provider asks whether BilliPod may use the WebID (openid, profile, offline_access, webid)"
+  },
+  {
+   "@id": "urn:ujg:billipod:provider-ok-exit",
+   "@type": "JourneyExit",
+   "label": "Allowed: back to BilliPod"
+  },
+  {
+   "@id": "urn:ujg:billipod:provider-no-exit",
+   "@type": "JourneyExit",
+   "label": "Not allowed or window closed"
+  },
+  {
+   "@id": "urn:ujg:billipod:provider-t1",
+   "@type": "Transition",
+   "label": "Log in",
+   "from": "urn:ujg:billipod:provider-login",
+   "to": "urn:ujg:billipod:provider-consent",
+   "tags": [
+    "primary"
+   ]
+  },
+  {
+   "@id": "urn:ujg:billipod:provider-t2",
+   "@type": "Transition",
+   "label": "Allow",
+   "from": "urn:ujg:billipod:provider-consent",
+   "to": "urn:ujg:billipod:provider-ok-exit",
+   "tags": [
+    "primary",
+    "outcome"
+   ]
+  },
+  {
+   "@id": "urn:ujg:billipod:provider-t3",
+   "@type": "Transition",
+   "label": "Close the window",
+   "from": "urn:ujg:billipod:provider-login",
+   "to": "urn:ujg:billipod:provider-no-exit",
+   "tags": [
+    "cancel"
+   ]
+  },
+  {
+   "@id": "urn:ujg:billipod:provider-t4",
+   "@type": "Transition",
+   "label": "Refuse",
+   "from": "urn:ujg:billipod:provider-consent",
+   "to": "urn:ujg:billipod:provider-no-exit",
+   "tags": [
+    "cancel"
+   ]
+  },
+  {
+   "@id": "urn:ujg:billipod:provider-journey",
+   "@type": "Journey",
+   "label": "Login at the pod provider (browser)",
+   "defaultEntryRef": "urn:ujg:billipod:provider-arrive-entry",
+   "entryRefs": [
+    "urn:ujg:billipod:provider-arrive-entry"
+   ],
+   "stateRefs": [
+    "urn:ujg:billipod:provider-login",
+    "urn:ujg:billipod:provider-consent"
+   ],
+   "transitionRefs": [
+    "urn:ujg:billipod:provider-t1",
+    "urn:ujg:billipod:provider-t2",
+    "urn:ujg:billipod:provider-t3",
+    "urn:ujg:billipod:provider-t4"
+   ],
+   "exitRefs": [
+    "urn:ujg:billipod:provider-ok-exit",
+    "urn:ujg:billipod:provider-no-exit"
+   ]
+  },
+  {
+   "@id": "urn:ujg:billipod:setup-wizard-entry",
+   "@type": "JourneyEntry",
+   "label": "First login",
+   "stateRef": "urn:ujg:billipod:setup-new"
+  },
+  {
+   "@id": "urn:ujg:billipod:setup-new",
+   "@type": "State",
+   "label": "“Welcome to the Solid Personal Online Datastore Setup Wizard”: choose a “SECURITY KEY” and type it again. Without it the data can't be read; there is no way to reset it"
+  },
+  {
+   "@id": "urn:ujg:billipod:setup-resources",
+   "@type": "State",
+   "label": "“RESOURCES”: list of the folders and files to be created"
+  },
+  {
+   "@id": "urn:ujg:billipod:setup-creating",
+   "@type": "State",
+   "label": "Creating billipod/ with data, encryption, sharing, shared, logs, notifications and profile. Permissions are written with WAC (.acl files) only: each folder gets its own rules"
+  },
+  {
+   "@id": "urn:ujg:billipod:setup-done-exit",
+   "@type": "JourneyExit",
+   "label": "Pod ready, security key cached"
+  },
+  {
+   "@id": "urn:ujg:billipod:setup-back-exit",
+   "@type": "JourneyExit",
+   "label": "Back to the login page"
+  },
+  {
+   "@id": "urn:ujg:billipod:setup-t1",
+   "@type": "Transition",
+   "label": "“RESOURCES”",
+   "from": "urn:ujg:billipod:setup-new",
+   "to": "urn:ujg:billipod:setup-resources"
+  },
+  {
+   "@id": "urn:ujg:billipod:setup-t2",
+   "@type": "Transition",
+   "label": "Close the list",
+   "from": "urn:ujg:billipod:setup-resources",
+   "to": "urn:ujg:billipod:setup-new",
+   "tags": [
+    "back"
+   ]
+  },
+  {
+   "@id": "urn:ujg:billipod:setup-t3",
+   "@type": "Transition",
+   "label": "“SUBMIT”",
+   "from": "urn:ujg:billipod:setup-new",
+   "to": "urn:ujg:billipod:setup-creating",
+   "tags": [
+    "primary",
+    "pod-write"
+   ]
+  },
+  {
+   "@id": "urn:ujg:billipod:setup-t4",
+   "@type": "Transition",
+   "label": "Keys differ: “Security keys do not match”",
+   "from": "urn:ujg:billipod:setup-new",
+   "to": "urn:ujg:billipod:setup-new",
+   "tags": [
+    "error"
+   ]
+  },
+  {
+   "@id": "urn:ujg:billipod:setup-t5",
+   "@type": "Transition",
+   "label": "Created",
+   "from": "urn:ujg:billipod:setup-creating",
+   "to": "urn:ujg:billipod:setup-done-exit",
+   "tags": [
+    "primary",
+    "outcome"
+   ]
+  },
+  {
+   "@id": "urn:ujg:billipod:setup-t6",
+   "@type": "Transition",
+   "label": "“Setup failed: …”, as on a server without WAC (not tested there)",
+   "from": "urn:ujg:billipod:setup-creating",
+   "to": "urn:ujg:billipod:setup-new",
+   "tags": [
+    "error"
+   ]
+  },
+  {
+   "@id": "urn:ujg:billipod:setup-t7",
+   "@type": "Transition",
+   "label": "Back arrow or “LOGOUT”",
+   "from": "urn:ujg:billipod:setup-new",
+   "to": "urn:ujg:billipod:setup-back-exit",
+   "tags": [
+    "cancel"
+   ]
+  },
+  {
+   "@id": "urn:ujg:billipod:setup-journey",
+   "@type": "Journey",
+   "label": "Set up the pod for BilliPod",
+   "defaultEntryRef": "urn:ujg:billipod:setup-wizard-entry",
+   "entryRefs": [
+    "urn:ujg:billipod:setup-wizard-entry"
+   ],
+   "stateRefs": [
+    "urn:ujg:billipod:setup-new",
+    "urn:ujg:billipod:setup-resources",
+    "urn:ujg:billipod:setup-creating"
+   ],
+   "transitionRefs": [
+    "urn:ujg:billipod:setup-t1",
+    "urn:ujg:billipod:setup-t2",
+    "urn:ujg:billipod:setup-t3",
+    "urn:ujg:billipod:setup-t4",
+    "urn:ujg:billipod:setup-t5",
+    "urn:ujg:billipod:setup-t6",
+    "urn:ujg:billipod:setup-t7"
+   ],
+   "exitRefs": [
+    "urn:ujg:billipod:setup-done-exit",
+    "urn:ujg:billipod:setup-back-exit"
+   ]
+  },
+  {
+   "@id": "urn:ujg:billipod:keyprompt-ask-entry",
+   "@type": "JourneyEntry",
+   "label": "Logged in, but the key isn't cached",
+   "stateRef": "urn:ujg:billipod:keyprompt-page"
+  },
+  {
+   "@id": "urn:ujg:billipod:keyprompt-page",
+   "@type": "State",
+   "label": "Page “Security Key”: WebID, one field, “Submit”, “Cancel”"
+  },
+  {
+   "@id": "urn:ujg:billipod:keyprompt-wrong",
+   "@type": "State",
+   "label": "“Incorrect Security Key” at the field"
+  },
+  {
+   "@id": "urn:ujg:billipod:keyprompt-ok-exit",
+   "@type": "JourneyExit",
+   "label": "Key cached"
+  },
+  {
+   "@id": "urn:ujg:billipod:keyprompt-none-exit",
+   "@type": "JourneyExit",
+   "label": "Continue without the key"
+  },
+  {
+   "@id": "urn:ujg:billipod:keyprompt-t1",
+   "@type": "Transition",
+   "label": "“Submit” with the right key",
+   "from": "urn:ujg:billipod:keyprompt-page",
+   "to": "urn:ujg:billipod:keyprompt-ok-exit",
+   "tags": [
+    "primary",
+    "outcome"
+   ]
+  },
+  {
+   "@id": "urn:ujg:billipod:keyprompt-t2",
+   "@type": "Transition",
+   "label": "“Submit” with a wrong key",
+   "from": "urn:ujg:billipod:keyprompt-page",
+   "to": "urn:ujg:billipod:keyprompt-wrong",
+   "tags": [
+    "error"
+   ]
+  },
+  {
+   "@id": "urn:ujg:billipod:keyprompt-t3",
+   "@type": "Transition",
+   "label": "Type it again",
+   "from": "urn:ujg:billipod:keyprompt-wrong",
+   "to": "urn:ujg:billipod:keyprompt-page"
+  },
+  {
+   "@id": "urn:ujg:billipod:keyprompt-t4",
+   "@type": "Transition",
+   "label": "“Cancel”",
+   "from": "urn:ujg:billipod:keyprompt-page",
+   "to": "urn:ujg:billipod:keyprompt-none-exit",
+   "tags": [
+    "cancel"
+   ]
+  },
+  {
+   "@id": "urn:ujg:billipod:keyprompt-journey",
+   "@type": "Journey",
+   "label": "Enter the security key",
+   "defaultEntryRef": "urn:ujg:billipod:keyprompt-ask-entry",
+   "entryRefs": [
+    "urn:ujg:billipod:keyprompt-ask-entry"
+   ],
+   "stateRefs": [
+    "urn:ujg:billipod:keyprompt-page",
+    "urn:ujg:billipod:keyprompt-wrong"
+   ],
+   "transitionRefs": [
+    "urn:ujg:billipod:keyprompt-t1",
+    "urn:ujg:billipod:keyprompt-t2",
+    "urn:ujg:billipod:keyprompt-t3",
+    "urn:ujg:billipod:keyprompt-t4"
+   ],
+   "exitRefs": [
+    "urn:ujg:billipod:keyprompt-ok-exit",
+    "urn:ujg:billipod:keyprompt-none-exit"
+   ]
+  },
+  {
+   "@id": "urn:ujg:billipod:account-menu-entry",
+   "@type": "JourneyEntry",
+   "label": "Tap the profile picture",
+   "stateRef": "urn:ujg:billipod:account-menu"
+  },
+  {
+   "@id": "urn:ujg:billipod:account-key-entry",
+   "@type": "JourneyEntry",
+   "label": "Tap the security key status",
+   "stateRef": "urn:ujg:billipod:account-key"
+  },
+  {
+   "@id": "urn:ujg:billipod:account-menu",
+   "@type": "State",
+   "label": "Profile menu: “Profile”, “Change Pod Password”, “Backup Pod”"
+  },
+  {
+   "@id": "urn:ujg:billipod:account-status-entry",
+   "@type": "JourneyEntry",
+   "label": "Tap “Logged In”",
+   "stateRef": "urn:ujg:billipod:account-logout"
+  },
+  {
+   "@id": "urn:ujg:billipod:account-key",
+   "@type": "State",
+   "label": "Security key dialog: “Show Security Key”, “Change Security Key”, “Clear Cached Security Key”, or “Cache Security Key” if none is cached"
+  },
+  {
+   "@id": "urn:ujg:billipod:account-profile",
+   "@type": "State",
+   "label": "“Edit Profile”: photo, name, private (encrypted) or public; app settings"
+  },
+  {
+   "@id": "urn:ujg:billipod:account-backup",
+   "@type": "State",
+   "label": "“Backup”: “Export Backup” saves the bills in one encrypted file, “Import Backup” replaces them with such a file"
+  },
+  {
+   "@id": "urn:ujg:billipod:account-logout",
+   "@type": "State",
+   "label": "“Confirm”: log out?"
+  },
+  {
+   "@id": "urn:ujg:billipod:account-back-exit",
+   "@type": "JourneyExit",
+   "label": "Back in the app"
+  },
+  {
+   "@id": "urn:ujg:billipod:account-out-exit",
+   "@type": "JourneyExit",
+   "label": "Logged out: login page"
+  },
+  {
+   "@id": "urn:ujg:billipod:account-t1",
+   "@type": "Transition",
+   "label": "“Profile”",
+   "from": "urn:ujg:billipod:account-menu",
+   "to": "urn:ujg:billipod:account-profile"
+  },
+  {
+   "@id": "urn:ujg:billipod:account-t2",
+   "@type": "Transition",
+   "label": "“Save” or “Cancel”",
+   "from": "urn:ujg:billipod:account-profile",
+   "to": "urn:ujg:billipod:account-back-exit",
+   "tags": [
+    "pod-write"
+   ]
+  },
+  {
+   "@id": "urn:ujg:billipod:account-t3",
+   "@type": "Transition",
+   "label": "“Backup Pod”",
+   "from": "urn:ujg:billipod:account-menu",
+   "to": "urn:ujg:billipod:account-backup"
+  },
+  {
+   "@id": "urn:ujg:billipod:account-t4",
+   "@type": "Transition",
+   "label": "“Close”",
+   "from": "urn:ujg:billipod:account-backup",
+   "to": "urn:ujg:billipod:account-back-exit",
+   "tags": [
+    "back"
+   ]
+  },
+  {
+   "@id": "urn:ujg:billipod:account-t5",
+   "@type": "Transition",
+   "label": "Close the menu",
+   "from": "urn:ujg:billipod:account-menu",
+   "to": "urn:ujg:billipod:account-back-exit",
+   "tags": [
+    "back"
+   ]
+  },
+  {
+   "@id": "urn:ujg:billipod:account-t6",
+   "@type": "Transition",
+   "label": "“Close”, or key changed, cached or cleared",
+   "from": "urn:ujg:billipod:account-key",
+   "to": "urn:ujg:billipod:account-back-exit",
+   "tags": [
+    "back"
+   ]
+  },
+  {
+   "@id": "urn:ujg:billipod:account-t7",
+   "@type": "Transition",
+   "label": "“OK”: login and cached key are removed",
+   "from": "urn:ujg:billipod:account-logout",
+   "to": "urn:ujg:billipod:account-out-exit",
+   "tags": [
+    "outcome"
+   ]
+  },
+  {
+   "@id": "urn:ujg:billipod:account-t8",
+   "@type": "Transition",
+   "label": "“Cancel”",
+   "from": "urn:ujg:billipod:account-logout",
+   "to": "urn:ujg:billipod:account-back-exit",
+   "tags": [
+    "cancel"
+   ]
+  },
+  {
+   "@id": "urn:ujg:billipod:account-journey",
+   "@type": "Journey",
+   "label": "Security key, profile, backup and logout",
+   "defaultEntryRef": "urn:ujg:billipod:account-menu-entry",
+   "entryRefs": [
+    "urn:ujg:billipod:account-menu-entry",
+    "urn:ujg:billipod:account-key-entry",
+    "urn:ujg:billipod:account-status-entry"
+   ],
+   "stateRefs": [
+    "urn:ujg:billipod:account-menu",
+    "urn:ujg:billipod:account-key",
+    "urn:ujg:billipod:account-profile",
+    "urn:ujg:billipod:account-backup",
+    "urn:ujg:billipod:account-logout"
+   ],
+   "transitionRefs": [
+    "urn:ujg:billipod:account-t1",
+    "urn:ujg:billipod:account-t2",
+    "urn:ujg:billipod:account-t3",
+    "urn:ujg:billipod:account-t4",
+    "urn:ujg:billipod:account-t5",
+    "urn:ujg:billipod:account-t6",
+    "urn:ujg:billipod:account-t7",
+    "urn:ujg:billipod:account-t8"
+   ],
+   "exitRefs": [
+    "urn:ujg:billipod:account-back-exit",
+    "urn:ujg:billipod:account-out-exit"
+   ]
+  },
+  {
+   "@id": "urn:ujg:billipod:app-starting-surface",
+   "@type": "Surface",
+   "graphNodeRef": "urn:ujg:billipod:app-starting"
+  },
+  {
+   "@id": "urn:ujg:billipod:bills-empty-surface",
+   "@type": "Surface",
+   "graphNodeRef": "urn:ujg:billipod:bills-empty"
+  },
+  {
+   "@id": "urn:ujg:billipod:bills-local-surface",
+   "@type": "Surface",
+   "graphNodeRef": "urn:ujg:billipod:bills-local"
+  },
+  {
+   "@id": "urn:ujg:billipod:bills-list-surface",
+   "@type": "Surface",
+   "graphNodeRef": "urn:ujg:billipod:bills-list"
+  },
+  {
+   "@id": "urn:ujg:billipod:bills-search-surface",
+   "@type": "Surface",
+   "graphNodeRef": "urn:ujg:billipod:bills-search"
+  },
+  {
+   "@id": "urn:ujg:billipod:bills-nomatch-surface",
+   "@type": "Surface",
+   "graphNodeRef": "urn:ujg:billipod:bills-nomatch"
+  },
+  {
+   "@id": "urn:ujg:billipod:bills-uptodate-surface",
+   "@type": "Surface",
+   "graphNodeRef": "urn:ujg:billipod:bills-uptodate"
+  },
+  {
+   "@id": "urn:ujg:billipod:bills-updated-surface",
+   "@type": "Surface",
+   "graphNodeRef": "urn:ujg:billipod:bills-updated"
+  },
+  {
+   "@id": "urn:ujg:billipod:bills-norefresh-surface",
+   "@type": "Surface",
+   "graphNodeRef": "urn:ujg:billipod:bills-norefresh"
+  },
+  {
+   "@id": "urn:ujg:billipod:bills-unread-surface",
+   "@type": "Surface",
+   "graphNodeRef": "urn:ujg:billipod:bills-unread"
+  },
+  {
+   "@id": "urn:ujg:billipod:edit-new-surface",
+   "@type": "Surface",
+   "graphNodeRef": "urn:ujg:billipod:edit-new"
+  },
+  {
+   "@id": "urn:ujg:billipod:edit-bill-surface",
+   "@type": "Surface",
+   "graphNodeRef": "urn:ujg:billipod:edit-bill"
+  },
+  {
+   "@id": "urn:ujg:billipod:edit-unsaved-surface",
+   "@type": "Surface",
+   "graphNodeRef": "urn:ujg:billipod:edit-unsaved"
+  },
+  {
+   "@id": "urn:ujg:billipod:edit-notsaved-surface",
+   "@type": "Surface",
+   "graphNodeRef": "urn:ujg:billipod:edit-notsaved"
+  },
+  {
+   "@id": "urn:ujg:billipod:edit-refused-surface",
+   "@type": "Surface",
+   "graphNodeRef": "urn:ujg:billipod:edit-refused"
+  },
+  {
+   "@id": "urn:ujg:billipod:actions-expected-surface",
+   "@type": "Surface",
+   "graphNodeRef": "urn:ujg:billipod:actions-expected"
+  },
+  {
+   "@id": "urn:ujg:billipod:actions-scheduled-surface",
+   "@type": "Surface",
+   "graphNodeRef": "urn:ujg:billipod:actions-scheduled"
+  },
+  {
+   "@id": "urn:ujg:billipod:actions-past-surface",
+   "@type": "Surface",
+   "graphNodeRef": "urn:ujg:billipod:actions-past"
+  },
+  {
+   "@id": "urn:ujg:billipod:actions-paid-surface",
+   "@type": "Surface",
+   "graphNodeRef": "urn:ujg:billipod:actions-paid"
+  },
+  {
+   "@id": "urn:ujg:billipod:actions-next-surface",
+   "@type": "Surface",
+   "graphNodeRef": "urn:ujg:billipod:actions-next"
+  },
+  {
+   "@id": "urn:ujg:billipod:actions-copy-surface",
+   "@type": "Surface",
+   "graphNodeRef": "urn:ujg:billipod:actions-copy"
+  },
+  {
+   "@id": "urn:ujg:billipod:actions-delete-surface",
+   "@type": "Surface",
+   "graphNodeRef": "urn:ujg:billipod:actions-delete"
+  },
+  {
+   "@id": "urn:ujg:billipod:files-page-surface",
+   "@type": "Surface",
+   "graphNodeRef": "urn:ujg:billipod:files-page"
+  },
+  {
+   "@id": "urn:ujg:billipod:files-noexport-surface",
+   "@type": "Surface",
+   "graphNodeRef": "urn:ujg:billipod:files-noexport"
+  },
+  {
+   "@id": "urn:ujg:billipod:files-saved-surface",
+   "@type": "Surface",
+   "graphNodeRef": "urn:ujg:billipod:files-saved"
+  },
+  {
+   "@id": "urn:ujg:billipod:files-nothing-surface",
+   "@type": "Surface",
+   "graphNodeRef": "urn:ujg:billipod:files-nothing"
+  },
+  {
+   "@id": "urn:ujg:billipod:files-imported-surface",
+   "@type": "Surface",
+   "graphNodeRef": "urn:ujg:billipod:files-imported"
+  },
+  {
+   "@id": "urn:ujg:billipod:files-pdf-surface",
+   "@type": "Surface",
+   "graphNodeRef": "urn:ujg:billipod:files-pdf"
+  },
+  {
+   "@id": "urn:ujg:billipod:sharing-nopod-surface",
+   "@type": "Surface",
+   "graphNodeRef": "urn:ujg:billipod:sharing-nopod"
+  },
+  {
+   "@id": "urn:ujg:billipod:sharing-page-surface",
+   "@type": "Surface",
+   "graphNodeRef": "urn:ujg:billipod:sharing-page"
+  },
+  {
+   "@id": "urn:ujg:billipod:sharing-received-surface",
+   "@type": "Surface",
+   "graphNodeRef": "urn:ujg:billipod:sharing-received"
+  },
+  {
+   "@id": "urn:ujg:billipod:sharing-theirs-surface",
+   "@type": "Surface",
+   "graphNodeRef": "urn:ujg:billipod:sharing-theirs"
+  },
+  {
+   "@id": "urn:ujg:billipod:sharing-theirdelete-surface",
+   "@type": "Surface",
+   "graphNodeRef": "urn:ujg:billipod:sharing-theirdelete"
+  },
+  {
+   "@id": "urn:ujg:billipod:sharing-theirfailed-surface",
+   "@type": "Surface",
+   "graphNodeRef": "urn:ujg:billipod:sharing-theirfailed"
+  },
+  {
+   "@id": "urn:ujg:billipod:share-page-surface",
+   "@type": "Surface",
+   "graphNodeRef": "urn:ujg:billipod:share-page"
+  },
+  {
+   "@id": "urn:ujg:billipod:share-dialog-surface",
+   "@type": "Surface",
+   "graphNodeRef": "urn:ujg:billipod:share-dialog"
+  },
+  {
+   "@id": "urn:ujg:billipod:share-refused-surface",
+   "@type": "Surface",
+   "graphNodeRef": "urn:ujg:billipod:share-refused"
+  },
+  {
+   "@id": "urn:ujg:billipod:share-public-surface",
+   "@type": "Surface",
+   "graphNodeRef": "urn:ujg:billipod:share-public"
+  },
+  {
+   "@id": "urn:ujg:billipod:share-noset-surface",
+   "@type": "Surface",
+   "graphNodeRef": "urn:ujg:billipod:share-noset"
+  },
+  {
+   "@id": "urn:ujg:billipod:share-granted-surface",
+   "@type": "Surface",
+   "graphNodeRef": "urn:ujg:billipod:share-granted"
+  },
+  {
+   "@id": "urn:ujg:billipod:share-access-surface",
+   "@type": "Surface",
+   "graphNodeRef": "urn:ujg:billipod:share-access"
+  },
+  {
+   "@id": "urn:ujg:billipod:share-revoke-surface",
+   "@type": "Surface",
+   "graphNodeRef": "urn:ujg:billipod:share-revoke"
+  },
+  {
+   "@id": "urn:ujg:billipod:signin-page-surface",
+   "@type": "Surface",
+   "graphNodeRef": "urn:ujg:billipod:signin-page"
+  },
+  {
+   "@id": "urn:ujg:billipod:signin-checking-surface",
+   "@type": "Surface",
+   "graphNodeRef": "urn:ujg:billipod:signin-checking"
+  },
+  {
+   "@id": "urn:ujg:billipod:signin-failed-surface",
+   "@type": "Surface",
+   "graphNodeRef": "urn:ujg:billipod:signin-failed"
+  },
+  {
+   "@id": "urn:ujg:billipod:provider-login-surface",
+   "@type": "Surface",
+   "graphNodeRef": "urn:ujg:billipod:provider-login"
+  },
+  {
+   "@id": "urn:ujg:billipod:provider-consent-surface",
+   "@type": "Surface",
+   "graphNodeRef": "urn:ujg:billipod:provider-consent"
+  },
+  {
+   "@id": "urn:ujg:billipod:setup-new-surface",
+   "@type": "Surface",
+   "graphNodeRef": "urn:ujg:billipod:setup-new"
+  },
+  {
+   "@id": "urn:ujg:billipod:setup-resources-surface",
+   "@type": "Surface",
+   "graphNodeRef": "urn:ujg:billipod:setup-resources"
+  },
+  {
+   "@id": "urn:ujg:billipod:setup-creating-surface",
+   "@type": "Surface",
+   "graphNodeRef": "urn:ujg:billipod:setup-creating"
+  },
+  {
+   "@id": "urn:ujg:billipod:keyprompt-page-surface",
+   "@type": "Surface",
+   "graphNodeRef": "urn:ujg:billipod:keyprompt-page"
+  },
+  {
+   "@id": "urn:ujg:billipod:keyprompt-wrong-surface",
+   "@type": "Surface",
+   "graphNodeRef": "urn:ujg:billipod:keyprompt-wrong"
+  },
+  {
+   "@id": "urn:ujg:billipod:account-menu-surface",
+   "@type": "Surface",
+   "graphNodeRef": "urn:ujg:billipod:account-menu"
+  },
+  {
+   "@id": "urn:ujg:billipod:account-key-surface",
+   "@type": "Surface",
+   "graphNodeRef": "urn:ujg:billipod:account-key"
+  },
+  {
+   "@id": "urn:ujg:billipod:account-profile-surface",
+   "@type": "Surface",
+   "graphNodeRef": "urn:ujg:billipod:account-profile"
+  },
+  {
+   "@id": "urn:ujg:billipod:account-backup-surface",
+   "@type": "Surface",
+   "graphNodeRef": "urn:ujg:billipod:account-backup"
+  },
+  {
+   "@id": "urn:ujg:billipod:account-logout-surface",
+   "@type": "Surface",
+   "graphNodeRef": "urn:ujg:billipod:account-logout"
+  }
+ ]
+}

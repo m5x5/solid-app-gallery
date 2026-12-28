@@ -1,0 +1,4667 @@
+{
+ "@context": [
+  "https://ujg.specs.openuji.org/ed/ns/core.context.jsonld",
+  "https://ujg.specs.openuji.org/ed/ns/graph.context.jsonld",
+  "https://ujg.specs.openuji.org/ed/ns/surface.context.jsonld",
+  "https://solid-app-gallery.mpeters.dev/journeys/ujg-ref-keys.context.jsonld"
+ ],
+ "@id": "urn:ujg:pod-drive",
+ "@type": "UJGDocument",
+ "nodes": [
+  {
+   "@id": "urn:ujg:pod-drive:web",
+   "@type": "Touchpoint",
+   "label": "Pod Drive (web app, drive.privatedatapod.com)",
+   "journeyRefs": [
+    "urn:ujg:pod-drive:app-journey",
+    "urn:ujg:pod-drive:signin-journey",
+    "urn:ujg:pod-drive:browse-journey",
+    "urn:ujg:pod-drive:folder-journey",
+    "urn:ujg:pod-drive:upload-journey",
+    "urn:ujg:pod-drive:preview-journey",
+    "urn:ujg:pod-drive:rename-journey",
+    "urn:ujg:pod-drive:move-journey",
+    "urn:ujg:pod-drive:delete-journey",
+    "urn:ujg:pod-drive:trash-journey",
+    "urn:ujg:pod-drive:share-journey",
+    "urn:ujg:pod-drive:person-journey",
+    "urn:ujg:pod-drive:public-journey",
+    "urn:ujg:pod-drive:access-journey",
+    "urn:ujg:pod-drive:received-journey",
+    "urn:ujg:pod-drive:vault-journey",
+    "urn:ujg:pod-drive:tovault-journey",
+    "urn:ujg:pod-drive:support-journey"
+   ]
+  },
+  {
+   "@id": "urn:ujg:pod-drive:provider",
+   "@type": "Touchpoint",
+   "label": "Solid provider (sign-in and consent)",
+   "journeyRefs": [
+    "urn:ujg:pod-drive:signin-journey"
+   ]
+  },
+  {
+   "@id": "urn:ujg:pod-drive:pod",
+   "@type": "Touchpoint",
+   "label": "The user’s Solid pod (drive/, .trash/, vault/, inbox)",
+   "journeyRefs": [
+    "urn:ujg:pod-drive:app-journey",
+    "urn:ujg:pod-drive:browse-journey",
+    "urn:ujg:pod-drive:folder-journey",
+    "urn:ujg:pod-drive:upload-journey",
+    "urn:ujg:pod-drive:preview-journey",
+    "urn:ujg:pod-drive:rename-journey",
+    "urn:ujg:pod-drive:move-journey",
+    "urn:ujg:pod-drive:delete-journey",
+    "urn:ujg:pod-drive:trash-journey",
+    "urn:ujg:pod-drive:share-journey",
+    "urn:ujg:pod-drive:person-journey",
+    "urn:ujg:pod-drive:public-journey",
+    "urn:ujg:pod-drive:access-journey",
+    "urn:ujg:pod-drive:received-journey",
+    "urn:ujg:pod-drive:vault-journey",
+    "urn:ujg:pod-drive:tovault-journey"
+   ]
+  },
+  {
+   "@id": "urn:ujg:pod-drive:recipient",
+   "@type": "Touchpoint",
+   "label": "The other person: their inbox and Pod Drive, or just a browser",
+   "journeyRefs": [
+    "urn:ujg:pod-drive:received-journey",
+    "urn:ujg:pod-drive:linkopen-journey"
+   ]
+  },
+  {
+   "@id": "urn:ujg:pod-drive:app-open-entry",
+   "@type": "JourneyEntry",
+   "label": "Open Pod Drive",
+   "stateRef": "urn:ujg:pod-drive:app-restoring"
+  },
+  {
+   "@id": "urn:ujg:pod-drive:app-restoring",
+   "@type": "State",
+   "label": "Spinner while an earlier session is restored or the return from the provider is handled"
+  },
+  {
+   "@id": "urn:ujg:pod-drive:app-signin-flow",
+   "@type": "CompositeState",
+   "label": "Sign in",
+   "subjourneyRefs": [
+    "urn:ujg:pod-drive:signin-journey"
+   ]
+  },
+  {
+   "@id": "urn:ujg:pod-drive:app-setup",
+   "@type": "State",
+   "label": "Signed in, setting up: reads the WebID profile (name, photo, storage), then opens <storage>/drive/ as “My Drive”"
+  },
+  {
+   "@id": "urn:ujg:pod-drive:app-setup-error",
+   "@type": "State",
+   "label": "Toast “Could not load profile: …”; the storage address is guessed from the WebID",
+   "tags": [
+    "error"
+   ]
+  },
+  {
+   "@id": "urn:ujg:pod-drive:app-drive",
+   "@type": "State",
+   "label": "Main screen: “New” and the sidebar (My Drive, My Vault, Trash, Shared with me, Storage, About), search, grid or list, toolbar"
+  },
+  {
+   "@id": "urn:ujg:pod-drive:app-browse-flow",
+   "@type": "CompositeState",
+   "label": "Browse folders, search, select",
+   "subjourneyRefs": [
+    "urn:ujg:pod-drive:browse-journey"
+   ]
+  },
+  {
+   "@id": "urn:ujg:pod-drive:app-folder-flow",
+   "@type": "CompositeState",
+   "label": "Create a folder",
+   "subjourneyRefs": [
+    "urn:ujg:pod-drive:folder-journey"
+   ]
+  },
+  {
+   "@id": "urn:ujg:pod-drive:app-upload-flow",
+   "@type": "CompositeState",
+   "label": "Upload files or a folder",
+   "subjourneyRefs": [
+    "urn:ujg:pod-drive:upload-journey"
+   ]
+  },
+  {
+   "@id": "urn:ujg:pod-drive:app-menu",
+   "@type": "State",
+   "label": "Menu of a file or folder (right-click or “More options”); what it offers depends on type and number of selected items"
+  },
+  {
+   "@id": "urn:ujg:pod-drive:app-preview-flow",
+   "@type": "CompositeState",
+   "label": "Preview, edit, replace, download",
+   "subjourneyRefs": [
+    "urn:ujg:pod-drive:preview-journey"
+   ]
+  },
+  {
+   "@id": "urn:ujg:pod-drive:app-rename-flow",
+   "@type": "CompositeState",
+   "label": "Rename",
+   "subjourneyRefs": [
+    "urn:ujg:pod-drive:rename-journey"
+   ]
+  },
+  {
+   "@id": "urn:ujg:pod-drive:app-move-flow",
+   "@type": "CompositeState",
+   "label": "Move to another folder",
+   "subjourneyRefs": [
+    "urn:ujg:pod-drive:move-journey"
+   ]
+  },
+  {
+   "@id": "urn:ujg:pod-drive:app-delete-flow",
+   "@type": "CompositeState",
+   "label": "Delete",
+   "subjourneyRefs": [
+    "urn:ujg:pod-drive:delete-journey"
+   ]
+  },
+  {
+   "@id": "urn:ujg:pod-drive:app-share-flow",
+   "@type": "CompositeState",
+   "label": "Share a file or folder",
+   "subjourneyRefs": [
+    "urn:ujg:pod-drive:share-journey"
+   ]
+  },
+  {
+   "@id": "urn:ujg:pod-drive:app-tovault-flow",
+   "@type": "CompositeState",
+   "label": "Move files to the vault",
+   "subjourneyRefs": [
+    "urn:ujg:pod-drive:tovault-journey"
+   ]
+  },
+  {
+   "@id": "urn:ujg:pod-drive:app-received-flow",
+   "@type": "CompositeState",
+   "label": "Shared with me: open what others shared",
+   "subjourneyRefs": [
+    "urn:ujg:pod-drive:received-journey"
+   ]
+  },
+  {
+   "@id": "urn:ujg:pod-drive:app-trash-flow",
+   "@type": "CompositeState",
+   "label": "Trash",
+   "subjourneyRefs": [
+    "urn:ujg:pod-drive:trash-journey"
+   ]
+  },
+  {
+   "@id": "urn:ujg:pod-drive:app-vault-flow",
+   "@type": "CompositeState",
+   "label": "My Vault",
+   "subjourneyRefs": [
+    "urn:ujg:pod-drive:vault-journey"
+   ]
+  },
+  {
+   "@id": "urn:ujg:pod-drive:app-support-flow",
+   "@type": "CompositeState",
+   "label": "Get support",
+   "subjourneyRefs": [
+    "urn:ujg:pod-drive:support-journey"
+   ]
+  },
+  {
+   "@id": "urn:ujg:pod-drive:app-session-lost",
+   "@type": "State",
+   "label": "Session expired: the app shows no message and stays on the main screen; requests now go out without the sign-in",
+   "tags": [
+    "error"
+   ]
+  },
+  {
+   "@id": "urn:ujg:pod-drive:app-closed-exit",
+   "@type": "JourneyExit",
+   "label": "Pod Drive closed"
+  },
+  {
+   "@id": "urn:ujg:pod-drive:app-t1",
+   "@type": "Transition",
+   "label": "No session, or restoring failed (only logged to the console, no message)",
+   "from": "urn:ujg:pod-drive:app-restoring",
+   "to": "urn:ujg:pod-drive:app-signin-flow"
+  },
+  {
+   "@id": "urn:ujg:pod-drive:app-t2",
+   "@type": "Transition",
+   "label": "Session restored",
+   "from": "urn:ujg:pod-drive:app-restoring",
+   "to": "urn:ujg:pod-drive:app-setup",
+   "tags": [
+    "primary"
+   ]
+  },
+  {
+   "@id": "urn:ujg:pod-drive:app-t3",
+   "@type": "Transition",
+   "label": "Back from the provider, signed in",
+   "from": "urn:ujg:pod-drive:app-signin-flow",
+   "to": "urn:ujg:pod-drive:app-setup",
+   "tags": [
+    "primary"
+   ]
+  },
+  {
+   "@id": "urn:ujg:pod-drive:app-t4",
+   "@type": "Transition",
+   "label": "Leave without signing in",
+   "from": "urn:ujg:pod-drive:app-signin-flow",
+   "to": "urn:ujg:pod-drive:app-closed-exit",
+   "tags": [
+    "cancel"
+   ]
+  },
+  {
+   "@id": "urn:ujg:pod-drive:app-t5",
+   "@type": "Transition",
+   "label": "Profile read. Without asking, the app creates drive/ and an inbox if missing, sets the inbox’s WAC rules (you: full, everyone: append) and registers this browser for the vault",
+   "from": "urn:ujg:pod-drive:app-setup",
+   "to": "urn:ujg:pod-drive:app-drive",
+   "tags": [
+    "primary",
+    "pod-write"
+   ]
+  },
+  {
+   "@id": "urn:ujg:pod-drive:app-t6",
+   "@type": "Transition",
+   "label": "Profile can’t be read",
+   "from": "urn:ujg:pod-drive:app-setup",
+   "to": "urn:ujg:pod-drive:app-setup-error",
+   "tags": [
+    "error"
+   ]
+  },
+  {
+   "@id": "urn:ujg:pod-drive:app-t7",
+   "@type": "Transition",
+   "label": "Go on with the first path segment of the WebID’s address as storage, or the server root",
+   "from": "urn:ujg:pod-drive:app-setup-error",
+   "to": "urn:ujg:pod-drive:app-drive"
+  },
+  {
+   "@id": "urn:ujg:pod-drive:app-t8",
+   "@type": "Transition",
+   "label": "Open a folder, search or select",
+   "from": "urn:ujg:pod-drive:app-drive",
+   "to": "urn:ujg:pod-drive:app-browse-flow",
+   "tags": [
+    "primary"
+   ]
+  },
+  {
+   "@id": "urn:ujg:pod-drive:app-t9",
+   "@type": "Transition",
+   "label": "Continue with the files shown",
+   "from": "urn:ujg:pod-drive:app-browse-flow",
+   "to": "urn:ujg:pod-drive:app-drive",
+   "tags": [
+    "back"
+   ]
+  },
+  {
+   "@id": "urn:ujg:pod-drive:app-t10",
+   "@type": "Transition",
+   "label": "“New” → “New folder”, or the toolbar button",
+   "from": "urn:ujg:pod-drive:app-drive",
+   "to": "urn:ujg:pod-drive:app-folder-flow"
+  },
+  {
+   "@id": "urn:ujg:pod-drive:app-t11",
+   "@type": "Transition",
+   "label": "Dialog closed",
+   "from": "urn:ujg:pod-drive:app-folder-flow",
+   "to": "urn:ujg:pod-drive:app-drive"
+  },
+  {
+   "@id": "urn:ujg:pod-drive:app-t12",
+   "@type": "Transition",
+   "label": "“New” → “Upload files”, the toolbar buttons, or drop files on the page",
+   "from": "urn:ujg:pod-drive:app-drive",
+   "to": "urn:ujg:pod-drive:app-upload-flow",
+   "tags": [
+    "primary"
+   ]
+  },
+  {
+   "@id": "urn:ujg:pod-drive:app-t13",
+   "@type": "Transition",
+   "label": "Upload over, list reloaded",
+   "from": "urn:ujg:pod-drive:app-upload-flow",
+   "to": "urn:ujg:pod-drive:app-drive"
+  },
+  {
+   "@id": "urn:ujg:pod-drive:app-t14",
+   "@type": "Transition",
+   "label": "Right-click an item or click “More options”",
+   "from": "urn:ujg:pod-drive:app-drive",
+   "to": "urn:ujg:pod-drive:app-menu"
+  },
+  {
+   "@id": "urn:ujg:pod-drive:app-t15",
+   "@type": "Transition",
+   "label": "Esc or click outside",
+   "from": "urn:ujg:pod-drive:app-menu",
+   "to": "urn:ujg:pod-drive:app-drive",
+   "tags": [
+    "cancel"
+   ]
+  },
+  {
+   "@id": "urn:ujg:pod-drive:app-t16",
+   "@type": "Transition",
+   "label": "Open a file (grid: click; list: double-click; Enter)",
+   "from": "urn:ujg:pod-drive:app-drive",
+   "to": "urn:ujg:pod-drive:app-preview-flow",
+   "tags": [
+    "primary"
+   ]
+  },
+  {
+   "@id": "urn:ujg:pod-drive:app-t17",
+   "@type": "Transition",
+   "label": "“Open / Preview” or “Download” (one file)",
+   "from": "urn:ujg:pod-drive:app-menu",
+   "to": "urn:ujg:pod-drive:app-preview-flow"
+  },
+  {
+   "@id": "urn:ujg:pod-drive:app-t18",
+   "@type": "Transition",
+   "label": "Preview closed or file downloaded",
+   "from": "urn:ujg:pod-drive:app-preview-flow",
+   "to": "urn:ujg:pod-drive:app-drive",
+   "tags": [
+    "back"
+   ]
+  },
+  {
+   "@id": "urn:ujg:pod-drive:app-t19",
+   "@type": "Transition",
+   "label": "“Rename” (one item)",
+   "from": "urn:ujg:pod-drive:app-menu",
+   "to": "urn:ujg:pod-drive:app-rename-flow"
+  },
+  {
+   "@id": "urn:ujg:pod-drive:app-t20",
+   "@type": "Transition",
+   "label": "F2 with one item selected",
+   "from": "urn:ujg:pod-drive:app-drive",
+   "to": "urn:ujg:pod-drive:app-rename-flow"
+  },
+  {
+   "@id": "urn:ujg:pod-drive:app-t21",
+   "@type": "Transition",
+   "label": "Dialog closed",
+   "from": "urn:ujg:pod-drive:app-rename-flow",
+   "to": "urn:ujg:pod-drive:app-drive"
+  },
+  {
+   "@id": "urn:ujg:pod-drive:app-t22",
+   "@type": "Transition",
+   "label": "“Move to…”",
+   "from": "urn:ujg:pod-drive:app-menu",
+   "to": "urn:ujg:pod-drive:app-move-flow"
+  },
+  {
+   "@id": "urn:ujg:pod-drive:app-t23",
+   "@type": "Transition",
+   "label": "“Move selected” in the toolbar",
+   "from": "urn:ujg:pod-drive:app-drive",
+   "to": "urn:ujg:pod-drive:app-move-flow"
+  },
+  {
+   "@id": "urn:ujg:pod-drive:app-t24",
+   "@type": "Transition",
+   "label": "Move over",
+   "from": "urn:ujg:pod-drive:app-move-flow",
+   "to": "urn:ujg:pod-drive:app-drive"
+  },
+  {
+   "@id": "urn:ujg:pod-drive:app-t25",
+   "@type": "Transition",
+   "label": "“Move to Trash” (only files) or “Delete” (a folder is among them)",
+   "from": "urn:ujg:pod-drive:app-menu",
+   "to": "urn:ujg:pod-drive:app-delete-flow",
+   "tags": [
+    "delete"
+   ]
+  },
+  {
+   "@id": "urn:ujg:pod-drive:app-t26",
+   "@type": "Transition",
+   "label": "“Delete selected” in the toolbar, or the Delete or Backspace key",
+   "from": "urn:ujg:pod-drive:app-drive",
+   "to": "urn:ujg:pod-drive:app-delete-flow",
+   "tags": [
+    "delete"
+   ]
+  },
+  {
+   "@id": "urn:ujg:pod-drive:app-t27",
+   "@type": "Transition",
+   "label": "Deleted or cancelled",
+   "from": "urn:ujg:pod-drive:app-delete-flow",
+   "to": "urn:ujg:pod-drive:app-drive"
+  },
+  {
+   "@id": "urn:ujg:pod-drive:app-t28",
+   "@type": "Transition",
+   "label": "“Share” (one file or folder, not in the vault)",
+   "from": "urn:ujg:pod-drive:app-menu",
+   "to": "urn:ujg:pod-drive:app-share-flow",
+   "tags": [
+    "primary"
+   ]
+  },
+  {
+   "@id": "urn:ujg:pod-drive:app-t29",
+   "@type": "Transition",
+   "label": "“Done”",
+   "from": "urn:ujg:pod-drive:app-share-flow",
+   "to": "urn:ujg:pod-drive:app-drive"
+  },
+  {
+   "@id": "urn:ujg:pod-drive:app-t30",
+   "@type": "Transition",
+   "label": "“Move to Vault” (files only)",
+   "from": "urn:ujg:pod-drive:app-menu",
+   "to": "urn:ujg:pod-drive:app-tovault-flow"
+  },
+  {
+   "@id": "urn:ujg:pod-drive:app-t31",
+   "@type": "Transition",
+   "label": "“Move to Vault” for the selection, or “Migrate all files to vault” with nothing selected",
+   "from": "urn:ujg:pod-drive:app-drive",
+   "to": "urn:ujg:pod-drive:app-tovault-flow"
+  },
+  {
+   "@id": "urn:ujg:pod-drive:app-t32",
+   "@type": "Transition",
+   "label": "Dialog closed",
+   "from": "urn:ujg:pod-drive:app-tovault-flow",
+   "to": "urn:ujg:pod-drive:app-drive"
+  },
+  {
+   "@id": "urn:ujg:pod-drive:app-t33",
+   "@type": "Transition",
+   "label": "Look at “Shared with me” in the sidebar",
+   "from": "urn:ujg:pod-drive:app-drive",
+   "to": "urn:ujg:pod-drive:app-received-flow"
+  },
+  {
+   "@id": "urn:ujg:pod-drive:app-t34",
+   "@type": "Transition",
+   "label": "Back to “My Drive”",
+   "from": "urn:ujg:pod-drive:app-received-flow",
+   "to": "urn:ujg:pod-drive:app-drive",
+   "tags": [
+    "back"
+   ]
+  },
+  {
+   "@id": "urn:ujg:pod-drive:app-t35",
+   "@type": "Transition",
+   "label": "“Trash”",
+   "from": "urn:ujg:pod-drive:app-drive",
+   "to": "urn:ujg:pod-drive:app-trash-flow"
+  },
+  {
+   "@id": "urn:ujg:pod-drive:app-t36",
+   "@type": "Transition",
+   "label": "“My Drive”",
+   "from": "urn:ujg:pod-drive:app-trash-flow",
+   "to": "urn:ujg:pod-drive:app-drive",
+   "tags": [
+    "back"
+   ]
+  },
+  {
+   "@id": "urn:ujg:pod-drive:app-t37",
+   "@type": "Transition",
+   "label": "“My Vault” (marked “Pro” when the account’s plan doesn’t include it)",
+   "from": "urn:ujg:pod-drive:app-drive",
+   "to": "urn:ujg:pod-drive:app-vault-flow"
+  },
+  {
+   "@id": "urn:ujg:pod-drive:app-t38",
+   "@type": "Transition",
+   "label": "“My Drive”, or the vault didn’t open",
+   "from": "urn:ujg:pod-drive:app-vault-flow",
+   "to": "urn:ujg:pod-drive:app-drive",
+   "tags": [
+    "back"
+   ]
+  },
+  {
+   "@id": "urn:ujg:pod-drive:app-t39",
+   "@type": "Transition",
+   "label": "“Get Support”",
+   "from": "urn:ujg:pod-drive:app-drive",
+   "to": "urn:ujg:pod-drive:app-support-flow"
+  },
+  {
+   "@id": "urn:ujg:pod-drive:app-t40",
+   "@type": "Transition",
+   "label": "Dialog closed",
+   "from": "urn:ujg:pod-drive:app-support-flow",
+   "to": "urn:ujg:pod-drive:app-drive"
+  },
+  {
+   "@id": "urn:ujg:pod-drive:app-t41",
+   "@type": "Transition",
+   "label": "The access token expires and isn’t renewed",
+   "from": "urn:ujg:pod-drive:app-drive",
+   "to": "urn:ujg:pod-drive:app-session-lost",
+   "tags": [
+    "error"
+   ]
+  },
+  {
+   "@id": "urn:ujg:pod-drive:app-t42",
+   "@type": "Transition",
+   "label": "Reload the page",
+   "from": "urn:ujg:pod-drive:app-session-lost",
+   "to": "urn:ujg:pod-drive:app-restoring"
+  },
+  {
+   "@id": "urn:ujg:pod-drive:app-t43",
+   "@type": "Transition",
+   "label": "User menu → “Sign out” (signs out of Pod Drive only, not of the provider)",
+   "from": "urn:ujg:pod-drive:app-drive",
+   "to": "urn:ujg:pod-drive:app-signin-flow"
+  },
+  {
+   "@id": "urn:ujg:pod-drive:app-t44",
+   "@type": "Transition",
+   "label": "Close the tab",
+   "from": "urn:ujg:pod-drive:app-drive",
+   "to": "urn:ujg:pod-drive:app-closed-exit"
+  },
+  {
+   "@id": "urn:ujg:pod-drive:app-journey",
+   "@type": "Journey",
+   "label": "Pod Drive (start and main screen)",
+   "defaultEntryRef": "urn:ujg:pod-drive:app-open-entry",
+   "entryRefs": [
+    "urn:ujg:pod-drive:app-open-entry"
+   ],
+   "stateRefs": [
+    "urn:ujg:pod-drive:app-restoring",
+    "urn:ujg:pod-drive:app-signin-flow",
+    "urn:ujg:pod-drive:app-setup",
+    "urn:ujg:pod-drive:app-setup-error",
+    "urn:ujg:pod-drive:app-drive",
+    "urn:ujg:pod-drive:app-browse-flow",
+    "urn:ujg:pod-drive:app-folder-flow",
+    "urn:ujg:pod-drive:app-upload-flow",
+    "urn:ujg:pod-drive:app-menu",
+    "urn:ujg:pod-drive:app-preview-flow",
+    "urn:ujg:pod-drive:app-rename-flow",
+    "urn:ujg:pod-drive:app-move-flow",
+    "urn:ujg:pod-drive:app-delete-flow",
+    "urn:ujg:pod-drive:app-share-flow",
+    "urn:ujg:pod-drive:app-tovault-flow",
+    "urn:ujg:pod-drive:app-received-flow",
+    "urn:ujg:pod-drive:app-trash-flow",
+    "urn:ujg:pod-drive:app-vault-flow",
+    "urn:ujg:pod-drive:app-support-flow",
+    "urn:ujg:pod-drive:app-session-lost"
+   ],
+   "transitionRefs": [
+    "urn:ujg:pod-drive:app-t1",
+    "urn:ujg:pod-drive:app-t2",
+    "urn:ujg:pod-drive:app-t3",
+    "urn:ujg:pod-drive:app-t4",
+    "urn:ujg:pod-drive:app-t5",
+    "urn:ujg:pod-drive:app-t6",
+    "urn:ujg:pod-drive:app-t7",
+    "urn:ujg:pod-drive:app-t8",
+    "urn:ujg:pod-drive:app-t9",
+    "urn:ujg:pod-drive:app-t10",
+    "urn:ujg:pod-drive:app-t11",
+    "urn:ujg:pod-drive:app-t12",
+    "urn:ujg:pod-drive:app-t13",
+    "urn:ujg:pod-drive:app-t14",
+    "urn:ujg:pod-drive:app-t15",
+    "urn:ujg:pod-drive:app-t16",
+    "urn:ujg:pod-drive:app-t17",
+    "urn:ujg:pod-drive:app-t18",
+    "urn:ujg:pod-drive:app-t19",
+    "urn:ujg:pod-drive:app-t20",
+    "urn:ujg:pod-drive:app-t21",
+    "urn:ujg:pod-drive:app-t22",
+    "urn:ujg:pod-drive:app-t23",
+    "urn:ujg:pod-drive:app-t24",
+    "urn:ujg:pod-drive:app-t25",
+    "urn:ujg:pod-drive:app-t26",
+    "urn:ujg:pod-drive:app-t27",
+    "urn:ujg:pod-drive:app-t28",
+    "urn:ujg:pod-drive:app-t29",
+    "urn:ujg:pod-drive:app-t30",
+    "urn:ujg:pod-drive:app-t31",
+    "urn:ujg:pod-drive:app-t32",
+    "urn:ujg:pod-drive:app-t33",
+    "urn:ujg:pod-drive:app-t34",
+    "urn:ujg:pod-drive:app-t35",
+    "urn:ujg:pod-drive:app-t36",
+    "urn:ujg:pod-drive:app-t37",
+    "urn:ujg:pod-drive:app-t38",
+    "urn:ujg:pod-drive:app-t39",
+    "urn:ujg:pod-drive:app-t40",
+    "urn:ujg:pod-drive:app-t41",
+    "urn:ujg:pod-drive:app-t42",
+    "urn:ujg:pod-drive:app-t43",
+    "urn:ujg:pod-drive:app-t44"
+   ],
+   "exitRefs": [
+    "urn:ujg:pod-drive:app-closed-exit"
+   ]
+  },
+  {
+   "@id": "urn:ujg:pod-drive:signin-start-entry",
+   "@type": "JourneyEntry",
+   "label": "Not signed in",
+   "stateRef": "urn:ujg:pod-drive:signin-form"
+  },
+  {
+   "@id": "urn:ujg:pod-drive:signin-form",
+   "@type": "State",
+   "label": "Sign-in page “Pod Drive”: privatedatapod.com (“Recommended”, preselected) or “Other”: solidcommunity.net, inrupt.net, solidweb.org, “Custom…”"
+  },
+  {
+   "@id": "urn:ujg:pod-drive:signin-custom",
+   "@type": "State",
+   "label": "Address field for another provider (“https://your-pod-provider.example”); a WebID isn’t looked up"
+  },
+  {
+   "@id": "urn:ujg:pod-drive:signin-redirecting",
+   "@type": "State",
+   "label": "Button shows “Redirecting…” while the provider’s configuration is read"
+  },
+  {
+   "@id": "urn:ujg:pod-drive:signin-error",
+   "@type": "State",
+   "label": "“Cannot reach \"…\" — the server may be blocking requests. Try a different provider.” or the error’s own text",
+   "tags": [
+    "error"
+   ]
+  },
+  {
+   "@id": "urn:ujg:pod-drive:signin-provider",
+   "@type": "State",
+   "label": "The provider’s own sign-in and consent pages"
+  },
+  {
+   "@id": "urn:ujg:pod-drive:signin-support-flow",
+   "@type": "CompositeState",
+   "label": "Get support",
+   "subjourneyRefs": [
+    "urn:ujg:pod-drive:support-journey"
+   ]
+  },
+  {
+   "@id": "urn:ujg:pod-drive:signin-success-exit",
+   "@type": "JourneyExit",
+   "label": "Signed in"
+  },
+  {
+   "@id": "urn:ujg:pod-drive:signin-cancel-exit",
+   "@type": "JourneyExit",
+   "label": "Not signed in"
+  },
+  {
+   "@id": "urn:ujg:pod-drive:signin-t1",
+   "@type": "Transition",
+   "label": "“Custom…”",
+   "from": "urn:ujg:pod-drive:signin-form",
+   "to": "urn:ujg:pod-drive:signin-custom"
+  },
+  {
+   "@id": "urn:ujg:pod-drive:signin-t2",
+   "@type": "Transition",
+   "label": "Pick one of the listed providers",
+   "from": "urn:ujg:pod-drive:signin-custom",
+   "to": "urn:ujg:pod-drive:signin-form",
+   "tags": [
+    "back"
+   ]
+  },
+  {
+   "@id": "urn:ujg:pod-drive:signin-t3",
+   "@type": "Transition",
+   "label": "“Continue”",
+   "from": "urn:ujg:pod-drive:signin-form",
+   "to": "urn:ujg:pod-drive:signin-redirecting",
+   "tags": [
+    "primary"
+   ]
+  },
+  {
+   "@id": "urn:ujg:pod-drive:signin-t4",
+   "@type": "Transition",
+   "label": "Type the address, “Continue”",
+   "from": "urn:ujg:pod-drive:signin-custom",
+   "to": "urn:ujg:pod-drive:signin-redirecting"
+  },
+  {
+   "@id": "urn:ujg:pod-drive:signin-t5",
+   "@type": "Transition",
+   "label": "Provider found: the browser goes there",
+   "from": "urn:ujg:pod-drive:signin-redirecting",
+   "to": "urn:ujg:pod-drive:signin-provider",
+   "tags": [
+    "primary"
+   ]
+  },
+  {
+   "@id": "urn:ujg:pod-drive:signin-t6",
+   "@type": "Transition",
+   "label": "Provider can’t be reached or its configuration is invalid",
+   "from": "urn:ujg:pod-drive:signin-redirecting",
+   "to": "urn:ujg:pod-drive:signin-error",
+   "tags": [
+    "error"
+   ]
+  },
+  {
+   "@id": "urn:ujg:pod-drive:signin-t7",
+   "@type": "Transition",
+   "label": "“Continue” again",
+   "from": "urn:ujg:pod-drive:signin-error",
+   "to": "urn:ujg:pod-drive:signin-redirecting"
+  },
+  {
+   "@id": "urn:ujg:pod-drive:signin-t8",
+   "@type": "Transition",
+   "label": "“Custom…”",
+   "from": "urn:ujg:pod-drive:signin-error",
+   "to": "urn:ujg:pod-drive:signin-custom"
+  },
+  {
+   "@id": "urn:ujg:pod-drive:signin-t9",
+   "@type": "Transition",
+   "label": "Signed in and access allowed: back to Pod Drive",
+   "from": "urn:ujg:pod-drive:signin-provider",
+   "to": "urn:ujg:pod-drive:signin-success-exit",
+   "tags": [
+    "primary",
+    "outcome"
+   ]
+  },
+  {
+   "@id": "urn:ujg:pod-drive:signin-t10",
+   "@type": "Transition",
+   "label": "Refused, or the return fails: the sign-in page again, without a message",
+   "from": "urn:ujg:pod-drive:signin-provider",
+   "to": "urn:ujg:pod-drive:signin-form",
+   "tags": [
+    "error"
+   ]
+  },
+  {
+   "@id": "urn:ujg:pod-drive:signin-t11",
+   "@type": "Transition",
+   "label": "“Get support”",
+   "from": "urn:ujg:pod-drive:signin-form",
+   "to": "urn:ujg:pod-drive:signin-support-flow"
+  },
+  {
+   "@id": "urn:ujg:pod-drive:signin-t12",
+   "@type": "Transition",
+   "label": "Dialog closed",
+   "from": "urn:ujg:pod-drive:signin-support-flow",
+   "to": "urn:ujg:pod-drive:signin-form"
+  },
+  {
+   "@id": "urn:ujg:pod-drive:signin-t13",
+   "@type": "Transition",
+   "label": "Leave, for example to “Get a free Pod” (opens privatedatapod.com)",
+   "from": "urn:ujg:pod-drive:signin-form",
+   "to": "urn:ujg:pod-drive:signin-cancel-exit",
+   "tags": [
+    "cancel"
+   ]
+  },
+  {
+   "@id": "urn:ujg:pod-drive:signin-journey",
+   "@type": "Journey",
+   "label": "Sign in with a Solid provider",
+   "defaultEntryRef": "urn:ujg:pod-drive:signin-start-entry",
+   "entryRefs": [
+    "urn:ujg:pod-drive:signin-start-entry"
+   ],
+   "stateRefs": [
+    "urn:ujg:pod-drive:signin-form",
+    "urn:ujg:pod-drive:signin-custom",
+    "urn:ujg:pod-drive:signin-redirecting",
+    "urn:ujg:pod-drive:signin-error",
+    "urn:ujg:pod-drive:signin-provider",
+    "urn:ujg:pod-drive:signin-support-flow"
+   ],
+   "transitionRefs": [
+    "urn:ujg:pod-drive:signin-t1",
+    "urn:ujg:pod-drive:signin-t2",
+    "urn:ujg:pod-drive:signin-t3",
+    "urn:ujg:pod-drive:signin-t4",
+    "urn:ujg:pod-drive:signin-t5",
+    "urn:ujg:pod-drive:signin-t6",
+    "urn:ujg:pod-drive:signin-t7",
+    "urn:ujg:pod-drive:signin-t8",
+    "urn:ujg:pod-drive:signin-t9",
+    "urn:ujg:pod-drive:signin-t10",
+    "urn:ujg:pod-drive:signin-t11",
+    "urn:ujg:pod-drive:signin-t12",
+    "urn:ujg:pod-drive:signin-t13"
+   ],
+   "exitRefs": [
+    "urn:ujg:pod-drive:signin-success-exit",
+    "urn:ujg:pod-drive:signin-cancel-exit"
+   ]
+  },
+  {
+   "@id": "urn:ujg:pod-drive:browse-folder-entry",
+   "@type": "JourneyEntry",
+   "label": "A folder is opened",
+   "stateRef": "urn:ujg:pod-drive:browse-loading"
+  },
+  {
+   "@id": "urn:ujg:pod-drive:browse-loading",
+   "@type": "State",
+   "label": "Spinner while the folder is read"
+  },
+  {
+   "@id": "urn:ujg:pod-drive:browse-list",
+   "@type": "State",
+   "label": "Folders first, then files, by name. Not shown: names starting with a dot, *.acl, *.meta, and anything called profile, inbox or tmp; pod folders outside drive/ can’t be reached from here"
+  },
+  {
+   "@id": "urn:ujg:pod-drive:browse-welcome",
+   "@type": "State",
+   "label": "“Welcome to Drive” (empty My Drive): “New folder”, “Upload files”, “Upload folder”"
+  },
+  {
+   "@id": "urn:ujg:pod-drive:browse-empty",
+   "@type": "State",
+   "label": "“This folder is empty” – “Upload files or create a folder to get started.”"
+  },
+  {
+   "@id": "urn:ujg:pod-drive:browse-error",
+   "@type": "State",
+   "label": "Error text with “Retry”",
+   "tags": [
+    "error"
+   ]
+  },
+  {
+   "@id": "urn:ujg:pod-drive:browse-search",
+   "@type": "State",
+   "label": "“Results for \"…\" — n items”: filters the names in the open folder only, not its subfolders"
+  },
+  {
+   "@id": "urn:ujg:pod-drive:browse-selected",
+   "@type": "State",
+   "label": "“n selected”: move, move to vault and delete buttons in the toolbar"
+  },
+  {
+   "@id": "urn:ujg:pod-drive:browse-done-exit",
+   "@type": "JourneyExit",
+   "label": "Files found"
+  },
+  {
+   "@id": "urn:ujg:pod-drive:browse-t1",
+   "@type": "Transition",
+   "label": "Folder read",
+   "from": "urn:ujg:pod-drive:browse-loading",
+   "to": "urn:ujg:pod-drive:browse-list",
+   "tags": [
+    "primary"
+   ]
+  },
+  {
+   "@id": "urn:ujg:pod-drive:browse-t2",
+   "@type": "Transition",
+   "label": "My Drive has nothing to show",
+   "from": "urn:ujg:pod-drive:browse-loading",
+   "to": "urn:ujg:pod-drive:browse-welcome"
+  },
+  {
+   "@id": "urn:ujg:pod-drive:browse-t3",
+   "@type": "Transition",
+   "label": "Another folder has nothing to show",
+   "from": "urn:ujg:pod-drive:browse-loading",
+   "to": "urn:ujg:pod-drive:browse-empty"
+  },
+  {
+   "@id": "urn:ujg:pod-drive:browse-t4",
+   "@type": "Transition",
+   "label": "Reading failed (for My Drive itself, the app first tries to create the folder)",
+   "from": "urn:ujg:pod-drive:browse-loading",
+   "to": "urn:ujg:pod-drive:browse-error",
+   "tags": [
+    "error"
+   ]
+  },
+  {
+   "@id": "urn:ujg:pod-drive:browse-t5",
+   "@type": "Transition",
+   "label": "“Retry”",
+   "from": "urn:ujg:pod-drive:browse-error",
+   "to": "urn:ujg:pod-drive:browse-loading"
+  },
+  {
+   "@id": "urn:ujg:pod-drive:browse-t6",
+   "@type": "Transition",
+   "label": "Go elsewhere, for example “My Drive”",
+   "from": "urn:ujg:pod-drive:browse-error",
+   "to": "urn:ujg:pod-drive:browse-done-exit",
+   "tags": [
+    "back"
+   ]
+  },
+  {
+   "@id": "urn:ujg:pod-drive:browse-t7",
+   "@type": "Transition",
+   "label": "Open a folder (double-click or Enter), go up with the path at the top, or “Refresh”",
+   "from": "urn:ujg:pod-drive:browse-list",
+   "to": "urn:ujg:pod-drive:browse-loading",
+   "tags": [
+    "primary"
+   ]
+  },
+  {
+   "@id": "urn:ujg:pod-drive:browse-t8",
+   "@type": "Transition",
+   "label": "Go up with the path at the top",
+   "from": "urn:ujg:pod-drive:browse-empty",
+   "to": "urn:ujg:pod-drive:browse-loading",
+   "tags": [
+    "back"
+   ]
+  },
+  {
+   "@id": "urn:ujg:pod-drive:browse-t9",
+   "@type": "Transition",
+   "label": "Switch “Grid view” / “List view” (remembered in this browser); the list shows type, date and size",
+   "from": "urn:ujg:pod-drive:browse-list",
+   "to": "urn:ujg:pod-drive:browse-list"
+  },
+  {
+   "@id": "urn:ujg:pod-drive:browse-t10",
+   "@type": "Transition",
+   "label": "Type in “Search files…”",
+   "from": "urn:ujg:pod-drive:browse-list",
+   "to": "urn:ujg:pod-drive:browse-search"
+  },
+  {
+   "@id": "urn:ujg:pod-drive:browse-t11",
+   "@type": "Transition",
+   "label": "No match: “This folder is empty” (in My Drive even “Welcome to Drive”) although files exist",
+   "from": "urn:ujg:pod-drive:browse-search",
+   "to": "urn:ujg:pod-drive:browse-search",
+   "tags": [
+    "error"
+   ]
+  },
+  {
+   "@id": "urn:ujg:pod-drive:browse-t12",
+   "@type": "Transition",
+   "label": "“Clear search”, or open a folder",
+   "from": "urn:ujg:pod-drive:browse-search",
+   "to": "urn:ujg:pod-drive:browse-list",
+   "tags": [
+    "back"
+   ]
+  },
+  {
+   "@id": "urn:ujg:pod-drive:browse-t13",
+   "@type": "Transition",
+   "label": "File found",
+   "from": "urn:ujg:pod-drive:browse-search",
+   "to": "urn:ujg:pod-drive:browse-done-exit",
+   "tags": [
+    "outcome"
+   ]
+  },
+  {
+   "@id": "urn:ujg:pod-drive:browse-t14",
+   "@type": "Transition",
+   "label": "Tick items, press Space, or Ctrl/⌘+A; clicking an item doesn’t keep it selected, the click also clears the selection",
+   "from": "urn:ujg:pod-drive:browse-list",
+   "to": "urn:ujg:pod-drive:browse-selected"
+  },
+  {
+   "@id": "urn:ujg:pod-drive:browse-t15",
+   "@type": "Transition",
+   "label": "Click beside the items, or Esc (not while a tick box has the focus)",
+   "from": "urn:ujg:pod-drive:browse-selected",
+   "to": "urn:ujg:pod-drive:browse-list",
+   "tags": [
+    "cancel"
+   ]
+  },
+  {
+   "@id": "urn:ujg:pod-drive:browse-t16",
+   "@type": "Transition",
+   "label": "Use the selection",
+   "from": "urn:ujg:pod-drive:browse-selected",
+   "to": "urn:ujg:pod-drive:browse-done-exit",
+   "tags": [
+    "outcome"
+   ]
+  },
+  {
+   "@id": "urn:ujg:pod-drive:browse-t17",
+   "@type": "Transition",
+   "label": "Use a file",
+   "from": "urn:ujg:pod-drive:browse-list",
+   "to": "urn:ujg:pod-drive:browse-done-exit",
+   "tags": [
+    "primary",
+    "outcome"
+   ]
+  },
+  {
+   "@id": "urn:ujg:pod-drive:browse-t18",
+   "@type": "Transition",
+   "label": "Use one of the buttons",
+   "from": "urn:ujg:pod-drive:browse-welcome",
+   "to": "urn:ujg:pod-drive:browse-done-exit"
+  },
+  {
+   "@id": "urn:ujg:pod-drive:browse-t19",
+   "@type": "Transition",
+   "label": "Upload or create something",
+   "from": "urn:ujg:pod-drive:browse-empty",
+   "to": "urn:ujg:pod-drive:browse-done-exit"
+  },
+  {
+   "@id": "urn:ujg:pod-drive:browse-journey",
+   "@type": "Journey",
+   "label": "Browse folders, search, select",
+   "defaultEntryRef": "urn:ujg:pod-drive:browse-folder-entry",
+   "entryRefs": [
+    "urn:ujg:pod-drive:browse-folder-entry"
+   ],
+   "stateRefs": [
+    "urn:ujg:pod-drive:browse-loading",
+    "urn:ujg:pod-drive:browse-list",
+    "urn:ujg:pod-drive:browse-welcome",
+    "urn:ujg:pod-drive:browse-empty",
+    "urn:ujg:pod-drive:browse-error",
+    "urn:ujg:pod-drive:browse-search",
+    "urn:ujg:pod-drive:browse-selected"
+   ],
+   "transitionRefs": [
+    "urn:ujg:pod-drive:browse-t1",
+    "urn:ujg:pod-drive:browse-t2",
+    "urn:ujg:pod-drive:browse-t3",
+    "urn:ujg:pod-drive:browse-t4",
+    "urn:ujg:pod-drive:browse-t5",
+    "urn:ujg:pod-drive:browse-t6",
+    "urn:ujg:pod-drive:browse-t7",
+    "urn:ujg:pod-drive:browse-t8",
+    "urn:ujg:pod-drive:browse-t9",
+    "urn:ujg:pod-drive:browse-t10",
+    "urn:ujg:pod-drive:browse-t11",
+    "urn:ujg:pod-drive:browse-t12",
+    "urn:ujg:pod-drive:browse-t13",
+    "urn:ujg:pod-drive:browse-t14",
+    "urn:ujg:pod-drive:browse-t15",
+    "urn:ujg:pod-drive:browse-t16",
+    "urn:ujg:pod-drive:browse-t17",
+    "urn:ujg:pod-drive:browse-t18",
+    "urn:ujg:pod-drive:browse-t19"
+   ],
+   "exitRefs": [
+    "urn:ujg:pod-drive:browse-done-exit"
+   ]
+  },
+  {
+   "@id": "urn:ujg:pod-drive:folder-start-entry",
+   "@type": "JourneyEntry",
+   "label": "“New folder”",
+   "stateRef": "urn:ujg:pod-drive:folder-dialog"
+  },
+  {
+   "@id": "urn:ujg:pod-drive:folder-dialog",
+   "@type": "State",
+   "label": "“New folder” dialog with “Untitled folder” filled in"
+  },
+  {
+   "@id": "urn:ujg:pod-drive:folder-creating",
+   "@type": "State",
+   "label": "Folder is created in the open folder; / \\ ? % * : | \" < > in the name become _. It doesn’t check whether the name is taken"
+  },
+  {
+   "@id": "urn:ujg:pod-drive:folder-error",
+   "@type": "State",
+   "label": "Toast “Could not create folder: …”",
+   "tags": [
+    "error"
+   ]
+  },
+  {
+   "@id": "urn:ujg:pod-drive:folder-created-exit",
+   "@type": "JourneyExit",
+   "label": "Folder in the list"
+  },
+  {
+   "@id": "urn:ujg:pod-drive:folder-cancel-exit",
+   "@type": "JourneyExit",
+   "label": "Nothing created"
+  },
+  {
+   "@id": "urn:ujg:pod-drive:folder-t1",
+   "@type": "Transition",
+   "label": "“Create”",
+   "from": "urn:ujg:pod-drive:folder-dialog",
+   "to": "urn:ujg:pod-drive:folder-creating",
+   "tags": [
+    "primary",
+    "pod-write"
+   ]
+  },
+  {
+   "@id": "urn:ujg:pod-drive:folder-t2",
+   "@type": "Transition",
+   "label": "“Cancel”, × or Esc",
+   "from": "urn:ujg:pod-drive:folder-dialog",
+   "to": "urn:ujg:pod-drive:folder-cancel-exit",
+   "tags": [
+    "cancel"
+   ]
+  },
+  {
+   "@id": "urn:ujg:pod-drive:folder-t3",
+   "@type": "Transition",
+   "label": "Toast “Folder \"…\" created.”",
+   "from": "urn:ujg:pod-drive:folder-creating",
+   "to": "urn:ujg:pod-drive:folder-created-exit",
+   "tags": [
+    "primary",
+    "outcome"
+   ]
+  },
+  {
+   "@id": "urn:ujg:pod-drive:folder-t4",
+   "@type": "Transition",
+   "label": "Server refuses",
+   "from": "urn:ujg:pod-drive:folder-creating",
+   "to": "urn:ujg:pod-drive:folder-error",
+   "tags": [
+    "error"
+   ]
+  },
+  {
+   "@id": "urn:ujg:pod-drive:folder-t5",
+   "@type": "Transition",
+   "label": "Toast fades; the dialog is already closed",
+   "from": "urn:ujg:pod-drive:folder-error",
+   "to": "urn:ujg:pod-drive:folder-cancel-exit"
+  },
+  {
+   "@id": "urn:ujg:pod-drive:folder-t6",
+   "@type": "Transition",
+   "label": "A folder of that name exists: the same toast, but a Community Solid Server makes a second folder with a random name (64fbaf0d-…)",
+   "from": "urn:ujg:pod-drive:folder-creating",
+   "to": "urn:ujg:pod-drive:folder-created-exit",
+   "tags": [
+    "error"
+   ]
+  },
+  {
+   "@id": "urn:ujg:pod-drive:folder-journey",
+   "@type": "Journey",
+   "label": "Create a folder",
+   "defaultEntryRef": "urn:ujg:pod-drive:folder-start-entry",
+   "entryRefs": [
+    "urn:ujg:pod-drive:folder-start-entry"
+   ],
+   "stateRefs": [
+    "urn:ujg:pod-drive:folder-dialog",
+    "urn:ujg:pod-drive:folder-creating",
+    "urn:ujg:pod-drive:folder-error"
+   ],
+   "transitionRefs": [
+    "urn:ujg:pod-drive:folder-t1",
+    "urn:ujg:pod-drive:folder-t2",
+    "urn:ujg:pod-drive:folder-t3",
+    "urn:ujg:pod-drive:folder-t4",
+    "urn:ujg:pod-drive:folder-t5",
+    "urn:ujg:pod-drive:folder-t6"
+   ],
+   "exitRefs": [
+    "urn:ujg:pod-drive:folder-created-exit",
+    "urn:ujg:pod-drive:folder-cancel-exit"
+   ]
+  },
+  {
+   "@id": "urn:ujg:pod-drive:upload-start-entry",
+   "@type": "JourneyEntry",
+   "label": "Upload from the menu, the toolbar or the welcome page",
+   "stateRef": "urn:ujg:pod-drive:upload-picker"
+  },
+  {
+   "@id": "urn:ujg:pod-drive:upload-drop-entry",
+   "@type": "JourneyEntry",
+   "label": "Drag files from the computer onto the page",
+   "stateRef": "urn:ujg:pod-drive:upload-drop"
+  },
+  {
+   "@id": "urn:ujg:pod-drive:upload-picker",
+   "@type": "State",
+   "label": "The browser’s file picker (several files, or a whole folder with “Upload folder”)"
+  },
+  {
+   "@id": "urn:ujg:pod-drive:upload-drop",
+   "@type": "State",
+   "label": "“Drop files here to upload”"
+  },
+  {
+   "@id": "urn:ujg:pod-drive:upload-uploading",
+   "@type": "State",
+   "label": "Bar “Uploading …… (1/n)”, one file after the other into the open folder; no cancel, no percentage per file"
+  },
+  {
+   "@id": "urn:ujg:pod-drive:upload-folder-up",
+   "@type": "State",
+   "label": "Uploading a folder: its subfolders are created first (failures there are ignored), then file by file"
+  },
+  {
+   "@id": "urn:ujg:pod-drive:upload-file-error",
+   "@type": "State",
+   "label": "Toast “Failed to upload \"…\": …” per file; the others go on",
+   "tags": [
+    "error"
+   ]
+  },
+  {
+   "@id": "urn:ujg:pod-drive:upload-done-exit",
+   "@type": "JourneyExit",
+   "label": "Files in the open folder"
+  },
+  {
+   "@id": "urn:ujg:pod-drive:upload-cancel-exit",
+   "@type": "JourneyExit",
+   "label": "Nothing uploaded"
+  },
+  {
+   "@id": "urn:ujg:pod-drive:upload-t1",
+   "@type": "Transition",
+   "label": "Choose files",
+   "from": "urn:ujg:pod-drive:upload-picker",
+   "to": "urn:ujg:pod-drive:upload-uploading",
+   "tags": [
+    "primary",
+    "pod-write"
+   ]
+  },
+  {
+   "@id": "urn:ujg:pod-drive:upload-t2",
+   "@type": "Transition",
+   "label": "Choose a folder",
+   "from": "urn:ujg:pod-drive:upload-picker",
+   "to": "urn:ujg:pod-drive:upload-folder-up",
+   "tags": [
+    "pod-write"
+   ]
+  },
+  {
+   "@id": "urn:ujg:pod-drive:upload-t3",
+   "@type": "Transition",
+   "label": "Close the picker",
+   "from": "urn:ujg:pod-drive:upload-picker",
+   "to": "urn:ujg:pod-drive:upload-cancel-exit",
+   "tags": [
+    "cancel"
+   ]
+  },
+  {
+   "@id": "urn:ujg:pod-drive:upload-t4",
+   "@type": "Transition",
+   "label": "Drop files",
+   "from": "urn:ujg:pod-drive:upload-drop",
+   "to": "urn:ujg:pod-drive:upload-uploading",
+   "tags": [
+    "pod-write"
+   ]
+  },
+  {
+   "@id": "urn:ujg:pod-drive:upload-t5",
+   "@type": "Transition",
+   "label": "Drop something with a folder in it",
+   "from": "urn:ujg:pod-drive:upload-drop",
+   "to": "urn:ujg:pod-drive:upload-folder-up",
+   "tags": [
+    "pod-write"
+   ]
+  },
+  {
+   "@id": "urn:ujg:pod-drive:upload-t6",
+   "@type": "Transition",
+   "label": "Drag away again",
+   "from": "urn:ujg:pod-drive:upload-drop",
+   "to": "urn:ujg:pod-drive:upload-cancel-exit",
+   "tags": [
+    "cancel"
+   ]
+  },
+  {
+   "@id": "urn:ujg:pod-drive:upload-t7",
+   "@type": "Transition",
+   "label": "A file of that name exists: it is overwritten without asking",
+   "from": "urn:ujg:pod-drive:upload-uploading",
+   "to": "urn:ujg:pod-drive:upload-uploading"
+  },
+  {
+   "@id": "urn:ujg:pod-drive:upload-t8",
+   "@type": "Transition",
+   "label": "Server refuses a file",
+   "from": "urn:ujg:pod-drive:upload-uploading",
+   "to": "urn:ujg:pod-drive:upload-file-error",
+   "tags": [
+    "error"
+   ]
+  },
+  {
+   "@id": "urn:ujg:pod-drive:upload-t9",
+   "@type": "Transition",
+   "label": "Server refuses a file",
+   "from": "urn:ujg:pod-drive:upload-folder-up",
+   "to": "urn:ujg:pod-drive:upload-file-error",
+   "tags": [
+    "error"
+   ]
+  },
+  {
+   "@id": "urn:ujg:pod-drive:upload-t10",
+   "@type": "Transition",
+   "label": "Remaining files uploaded, list reloaded; if just one got through, the toast can name the wrong file",
+   "from": "urn:ujg:pod-drive:upload-file-error",
+   "to": "urn:ujg:pod-drive:upload-done-exit"
+  },
+  {
+   "@id": "urn:ujg:pod-drive:upload-t11",
+   "@type": "Transition",
+   "label": "No file got through",
+   "from": "urn:ujg:pod-drive:upload-file-error",
+   "to": "urn:ujg:pod-drive:upload-cancel-exit"
+  },
+  {
+   "@id": "urn:ujg:pod-drive:upload-t12",
+   "@type": "Transition",
+   "label": "Toast “Uploaded \"…\".” or “Uploaded n files.”",
+   "from": "urn:ujg:pod-drive:upload-uploading",
+   "to": "urn:ujg:pod-drive:upload-done-exit",
+   "tags": [
+    "primary",
+    "outcome"
+   ]
+  },
+  {
+   "@id": "urn:ujg:pod-drive:upload-t13",
+   "@type": "Transition",
+   "label": "Toast “Uploaded n files.”",
+   "from": "urn:ujg:pod-drive:upload-folder-up",
+   "to": "urn:ujg:pod-drive:upload-done-exit",
+   "tags": [
+    "outcome"
+   ]
+  },
+  {
+   "@id": "urn:ujg:pod-drive:upload-t14",
+   "@type": "Transition",
+   "label": "The folder exists already: the files go into it, and on a Community Solid Server an empty extra folder with a random name appears",
+   "from": "urn:ujg:pod-drive:upload-folder-up",
+   "to": "urn:ujg:pod-drive:upload-done-exit",
+   "tags": [
+    "error"
+   ]
+  },
+  {
+   "@id": "urn:ujg:pod-drive:upload-journey",
+   "@type": "Journey",
+   "label": "Upload files or a folder",
+   "defaultEntryRef": "urn:ujg:pod-drive:upload-start-entry",
+   "entryRefs": [
+    "urn:ujg:pod-drive:upload-start-entry",
+    "urn:ujg:pod-drive:upload-drop-entry"
+   ],
+   "stateRefs": [
+    "urn:ujg:pod-drive:upload-picker",
+    "urn:ujg:pod-drive:upload-drop",
+    "urn:ujg:pod-drive:upload-uploading",
+    "urn:ujg:pod-drive:upload-folder-up",
+    "urn:ujg:pod-drive:upload-file-error"
+   ],
+   "transitionRefs": [
+    "urn:ujg:pod-drive:upload-t1",
+    "urn:ujg:pod-drive:upload-t2",
+    "urn:ujg:pod-drive:upload-t3",
+    "urn:ujg:pod-drive:upload-t4",
+    "urn:ujg:pod-drive:upload-t5",
+    "urn:ujg:pod-drive:upload-t6",
+    "urn:ujg:pod-drive:upload-t7",
+    "urn:ujg:pod-drive:upload-t8",
+    "urn:ujg:pod-drive:upload-t9",
+    "urn:ujg:pod-drive:upload-t10",
+    "urn:ujg:pod-drive:upload-t11",
+    "urn:ujg:pod-drive:upload-t12",
+    "urn:ujg:pod-drive:upload-t13",
+    "urn:ujg:pod-drive:upload-t14"
+   ],
+   "exitRefs": [
+    "urn:ujg:pod-drive:upload-done-exit",
+    "urn:ujg:pod-drive:upload-cancel-exit"
+   ]
+  },
+  {
+   "@id": "urn:ujg:pod-drive:preview-open-entry",
+   "@type": "JourneyEntry",
+   "label": "Open a file",
+   "stateRef": "urn:ujg:pod-drive:preview-kind"
+  },
+  {
+   "@id": "urn:ujg:pod-drive:preview-download-entry",
+   "@type": "JourneyEntry",
+   "label": "“Download” in the menu",
+   "stateRef": "urn:ujg:pod-drive:preview-downloading"
+  },
+  {
+   "@id": "urn:ujg:pod-drive:preview-kind",
+   "@type": "State",
+   "label": "Pod Drive picks by the file extension: image, video, audio, PDF, text and code open; other types are downloaded"
+  },
+  {
+   "@id": "urn:ujg:pod-drive:preview-loading",
+   "@type": "State",
+   "label": "“Loading preview…” (the whole file is fetched)"
+  },
+  {
+   "@id": "urn:ujg:pod-drive:preview-shown",
+   "@type": "State",
+   "label": "Preview: picture, player, PDF or text, with “Download” for everything but text"
+  },
+  {
+   "@id": "urn:ujg:pod-drive:preview-unsupported",
+   "@type": "State",
+   "label": "“Preview not available for this file type.” with “Download” (such files reach the preview only from “Shared with me”)"
+  },
+  {
+   "@id": "urn:ujg:pod-drive:preview-error",
+   "@type": "State",
+   "label": "“Could not load preview: …”",
+   "tags": [
+    "error"
+   ]
+  },
+  {
+   "@id": "urn:ujg:pod-drive:preview-editing",
+   "@type": "State",
+   "label": "Text in an editor: “Save”, “Cancel”"
+  },
+  {
+   "@id": "urn:ujg:pod-drive:preview-save-error",
+   "@type": "State",
+   "label": "Toast “Could not save \"…\": …”; the text stays in the editor",
+   "tags": [
+    "error"
+   ]
+  },
+  {
+   "@id": "urn:ujg:pod-drive:preview-replacing",
+   "@type": "State",
+   "label": "“Replacing…”: the chosen file is stored under the old name and address"
+  },
+  {
+   "@id": "urn:ujg:pod-drive:preview-downloading",
+   "@type": "State",
+   "label": "File is fetched, then saved by the browser"
+  },
+  {
+   "@id": "urn:ujg:pod-drive:preview-download-error",
+   "@type": "State",
+   "label": "Toast “Download failed: …”",
+   "tags": [
+    "error"
+   ]
+  },
+  {
+   "@id": "urn:ujg:pod-drive:preview-done-exit",
+   "@type": "JourneyExit",
+   "label": "Preview closed"
+  },
+  {
+   "@id": "urn:ujg:pod-drive:preview-saved-exit",
+   "@type": "JourneyExit",
+   "label": "File on the computer"
+  },
+  {
+   "@id": "urn:ujg:pod-drive:preview-t1",
+   "@type": "Transition",
+   "label": "Type with a preview",
+   "from": "urn:ujg:pod-drive:preview-kind",
+   "to": "urn:ujg:pod-drive:preview-loading",
+   "tags": [
+    "primary"
+   ]
+  },
+  {
+   "@id": "urn:ujg:pod-drive:preview-t2",
+   "@type": "Transition",
+   "label": "Any other type",
+   "from": "urn:ujg:pod-drive:preview-kind",
+   "to": "urn:ujg:pod-drive:preview-downloading"
+  },
+  {
+   "@id": "urn:ujg:pod-drive:preview-t3",
+   "@type": "Transition",
+   "label": "Loaded",
+   "from": "urn:ujg:pod-drive:preview-loading",
+   "to": "urn:ujg:pod-drive:preview-shown",
+   "tags": [
+    "primary"
+   ]
+  },
+  {
+   "@id": "urn:ujg:pod-drive:preview-t4",
+   "@type": "Transition",
+   "label": "No viewer for this type",
+   "from": "urn:ujg:pod-drive:preview-loading",
+   "to": "urn:ujg:pod-drive:preview-unsupported"
+  },
+  {
+   "@id": "urn:ujg:pod-drive:preview-t5",
+   "@type": "Transition",
+   "label": "File can’t be read, for example no access",
+   "from": "urn:ujg:pod-drive:preview-loading",
+   "to": "urn:ujg:pod-drive:preview-error",
+   "tags": [
+    "error"
+   ]
+  },
+  {
+   "@id": "urn:ujg:pod-drive:preview-t6",
+   "@type": "Transition",
+   "label": "“Close”",
+   "from": "urn:ujg:pod-drive:preview-error",
+   "to": "urn:ujg:pod-drive:preview-done-exit",
+   "tags": [
+    "back"
+   ]
+  },
+  {
+   "@id": "urn:ujg:pod-drive:preview-t7",
+   "@type": "Transition",
+   "label": "“Download”",
+   "from": "urn:ujg:pod-drive:preview-unsupported",
+   "to": "urn:ujg:pod-drive:preview-saved-exit",
+   "tags": [
+    "outcome"
+   ]
+  },
+  {
+   "@id": "urn:ujg:pod-drive:preview-t8",
+   "@type": "Transition",
+   "label": "“Close”",
+   "from": "urn:ujg:pod-drive:preview-unsupported",
+   "to": "urn:ujg:pod-drive:preview-done-exit",
+   "tags": [
+    "back"
+   ]
+  },
+  {
+   "@id": "urn:ujg:pod-drive:preview-t9",
+   "@type": "Transition",
+   "label": "“Close”, × or Esc",
+   "from": "urn:ujg:pod-drive:preview-shown",
+   "to": "urn:ujg:pod-drive:preview-done-exit",
+   "tags": [
+    "primary",
+    "outcome"
+   ]
+  },
+  {
+   "@id": "urn:ujg:pod-drive:preview-t10",
+   "@type": "Transition",
+   "label": "“Download” (a text file has to be downloaded from its menu)",
+   "from": "urn:ujg:pod-drive:preview-shown",
+   "to": "urn:ujg:pod-drive:preview-saved-exit",
+   "tags": [
+    "outcome"
+   ]
+  },
+  {
+   "@id": "urn:ujg:pod-drive:preview-t11",
+   "@type": "Transition",
+   "label": "“Edit” (text and code; shown without checking whether you may write)",
+   "from": "urn:ujg:pod-drive:preview-shown",
+   "to": "urn:ujg:pod-drive:preview-editing"
+  },
+  {
+   "@id": "urn:ujg:pod-drive:preview-t12",
+   "@type": "Transition",
+   "label": "“Save”: toast “\"…\" saved.” The file is stored as text/plain, whatever type it had (Turtle, HTML, JSON…)",
+   "from": "urn:ujg:pod-drive:preview-editing",
+   "to": "urn:ujg:pod-drive:preview-shown",
+   "tags": [
+    "pod-write",
+    "outcome"
+   ]
+  },
+  {
+   "@id": "urn:ujg:pod-drive:preview-t13",
+   "@type": "Transition",
+   "label": "“Cancel”",
+   "from": "urn:ujg:pod-drive:preview-editing",
+   "to": "urn:ujg:pod-drive:preview-shown",
+   "tags": [
+    "cancel"
+   ]
+  },
+  {
+   "@id": "urn:ujg:pod-drive:preview-t14",
+   "@type": "Transition",
+   "label": "× or Esc: the changes are dropped without a question",
+   "from": "urn:ujg:pod-drive:preview-editing",
+   "to": "urn:ujg:pod-drive:preview-done-exit",
+   "tags": [
+    "cancel"
+   ]
+  },
+  {
+   "@id": "urn:ujg:pod-drive:preview-t15",
+   "@type": "Transition",
+   "label": "Server refuses",
+   "from": "urn:ujg:pod-drive:preview-editing",
+   "to": "urn:ujg:pod-drive:preview-save-error",
+   "tags": [
+    "error"
+   ]
+  },
+  {
+   "@id": "urn:ujg:pod-drive:preview-t16",
+   "@type": "Transition",
+   "label": "Try again",
+   "from": "urn:ujg:pod-drive:preview-save-error",
+   "to": "urn:ujg:pod-drive:preview-editing"
+  },
+  {
+   "@id": "urn:ujg:pod-drive:preview-t17",
+   "@type": "Transition",
+   "label": "“Replace file” (not for text)",
+   "from": "urn:ujg:pod-drive:preview-shown",
+   "to": "urn:ujg:pod-drive:preview-replacing",
+   "tags": [
+    "pod-write"
+   ]
+  },
+  {
+   "@id": "urn:ujg:pod-drive:preview-t18",
+   "@type": "Transition",
+   "label": "Toast “\"…\" saved.”; the preview still shows the old content until it is opened again",
+   "from": "urn:ujg:pod-drive:preview-replacing",
+   "to": "urn:ujg:pod-drive:preview-shown"
+  },
+  {
+   "@id": "urn:ujg:pod-drive:preview-t19",
+   "@type": "Transition",
+   "label": "Server refuses (a picture or PDF has no editor: the old preview stays)",
+   "from": "urn:ujg:pod-drive:preview-replacing",
+   "to": "urn:ujg:pod-drive:preview-save-error",
+   "tags": [
+    "error"
+   ]
+  },
+  {
+   "@id": "urn:ujg:pod-drive:preview-t20",
+   "@type": "Transition",
+   "label": "Close",
+   "from": "urn:ujg:pod-drive:preview-save-error",
+   "to": "urn:ujg:pod-drive:preview-done-exit",
+   "tags": [
+    "cancel"
+   ]
+  },
+  {
+   "@id": "urn:ujg:pod-drive:preview-t21",
+   "@type": "Transition",
+   "label": "Saved",
+   "from": "urn:ujg:pod-drive:preview-downloading",
+   "to": "urn:ujg:pod-drive:preview-saved-exit",
+   "tags": [
+    "outcome"
+   ]
+  },
+  {
+   "@id": "urn:ujg:pod-drive:preview-t22",
+   "@type": "Transition",
+   "label": "File can’t be read",
+   "from": "urn:ujg:pod-drive:preview-downloading",
+   "to": "urn:ujg:pod-drive:preview-download-error",
+   "tags": [
+    "error"
+   ]
+  },
+  {
+   "@id": "urn:ujg:pod-drive:preview-t23",
+   "@type": "Transition",
+   "label": "Toast fades",
+   "from": "urn:ujg:pod-drive:preview-download-error",
+   "to": "urn:ujg:pod-drive:preview-done-exit"
+  },
+  {
+   "@id": "urn:ujg:pod-drive:preview-journey",
+   "@type": "Journey",
+   "label": "Preview, edit, replace, download",
+   "defaultEntryRef": "urn:ujg:pod-drive:preview-open-entry",
+   "entryRefs": [
+    "urn:ujg:pod-drive:preview-open-entry",
+    "urn:ujg:pod-drive:preview-download-entry"
+   ],
+   "stateRefs": [
+    "urn:ujg:pod-drive:preview-kind",
+    "urn:ujg:pod-drive:preview-loading",
+    "urn:ujg:pod-drive:preview-shown",
+    "urn:ujg:pod-drive:preview-unsupported",
+    "urn:ujg:pod-drive:preview-error",
+    "urn:ujg:pod-drive:preview-editing",
+    "urn:ujg:pod-drive:preview-save-error",
+    "urn:ujg:pod-drive:preview-replacing",
+    "urn:ujg:pod-drive:preview-downloading",
+    "urn:ujg:pod-drive:preview-download-error"
+   ],
+   "transitionRefs": [
+    "urn:ujg:pod-drive:preview-t1",
+    "urn:ujg:pod-drive:preview-t2",
+    "urn:ujg:pod-drive:preview-t3",
+    "urn:ujg:pod-drive:preview-t4",
+    "urn:ujg:pod-drive:preview-t5",
+    "urn:ujg:pod-drive:preview-t6",
+    "urn:ujg:pod-drive:preview-t7",
+    "urn:ujg:pod-drive:preview-t8",
+    "urn:ujg:pod-drive:preview-t9",
+    "urn:ujg:pod-drive:preview-t10",
+    "urn:ujg:pod-drive:preview-t11",
+    "urn:ujg:pod-drive:preview-t12",
+    "urn:ujg:pod-drive:preview-t13",
+    "urn:ujg:pod-drive:preview-t14",
+    "urn:ujg:pod-drive:preview-t15",
+    "urn:ujg:pod-drive:preview-t16",
+    "urn:ujg:pod-drive:preview-t17",
+    "urn:ujg:pod-drive:preview-t18",
+    "urn:ujg:pod-drive:preview-t19",
+    "urn:ujg:pod-drive:preview-t20",
+    "urn:ujg:pod-drive:preview-t21",
+    "urn:ujg:pod-drive:preview-t22",
+    "urn:ujg:pod-drive:preview-t23"
+   ],
+   "exitRefs": [
+    "urn:ujg:pod-drive:preview-done-exit",
+    "urn:ujg:pod-drive:preview-saved-exit"
+   ]
+  },
+  {
+   "@id": "urn:ujg:pod-drive:rename-start-entry",
+   "@type": "JourneyEntry",
+   "label": "“Rename” or F2",
+   "stateRef": "urn:ujg:pod-drive:rename-dialog"
+  },
+  {
+   "@id": "urn:ujg:pod-drive:rename-dialog",
+   "@type": "State",
+   "label": "“Rename” dialog, the name without its extension selected"
+  },
+  {
+   "@id": "urn:ujg:pod-drive:rename-renaming",
+   "@type": "State",
+   "label": "The file is copied to the new address and the old one deleted. Only its content goes along: it isn’t shared or public any more, copied links lead nowhere, and it drops out of the other person’s “Shared with me”"
+  },
+  {
+   "@id": "urn:ujg:pod-drive:rename-folder-fail",
+   "@type": "State",
+   "label": "Toast “Rename failed: Copying folders is not supported.” – every folder ends here",
+   "tags": [
+    "error"
+   ]
+  },
+  {
+   "@id": "urn:ujg:pod-drive:rename-error",
+   "@type": "State",
+   "label": "Toast “Rename failed: …”; if only deleting the old file failed, both now exist",
+   "tags": [
+    "error"
+   ]
+  },
+  {
+   "@id": "urn:ujg:pod-drive:rename-done-exit",
+   "@type": "JourneyExit",
+   "label": "Renamed"
+  },
+  {
+   "@id": "urn:ujg:pod-drive:rename-cancel-exit",
+   "@type": "JourneyExit",
+   "label": "Old name kept"
+  },
+  {
+   "@id": "urn:ujg:pod-drive:rename-t1",
+   "@type": "Transition",
+   "label": "“Cancel”, × or Esc",
+   "from": "urn:ujg:pod-drive:rename-dialog",
+   "to": "urn:ujg:pod-drive:rename-cancel-exit",
+   "tags": [
+    "cancel"
+   ]
+  },
+  {
+   "@id": "urn:ujg:pod-drive:rename-t2",
+   "@type": "Transition",
+   "label": "“Rename” for a file",
+   "from": "urn:ujg:pod-drive:rename-dialog",
+   "to": "urn:ujg:pod-drive:rename-renaming",
+   "tags": [
+    "primary",
+    "pod-write"
+   ]
+  },
+  {
+   "@id": "urn:ujg:pod-drive:rename-t3",
+   "@type": "Transition",
+   "label": "“Rename” for a folder",
+   "from": "urn:ujg:pod-drive:rename-dialog",
+   "to": "urn:ujg:pod-drive:rename-folder-fail",
+   "tags": [
+    "error"
+   ]
+  },
+  {
+   "@id": "urn:ujg:pod-drive:rename-t4",
+   "@type": "Transition",
+   "label": "Toast fades",
+   "from": "urn:ujg:pod-drive:rename-folder-fail",
+   "to": "urn:ujg:pod-drive:rename-cancel-exit"
+  },
+  {
+   "@id": "urn:ujg:pod-drive:rename-t5",
+   "@type": "Transition",
+   "label": "Toast “Renamed to \"…\".”; a file that already had this name is overwritten without asking",
+   "from": "urn:ujg:pod-drive:rename-renaming",
+   "to": "urn:ujg:pod-drive:rename-done-exit",
+   "tags": [
+    "primary",
+    "outcome"
+   ]
+  },
+  {
+   "@id": "urn:ujg:pod-drive:rename-t6",
+   "@type": "Transition",
+   "label": "Server refuses",
+   "from": "urn:ujg:pod-drive:rename-renaming",
+   "to": "urn:ujg:pod-drive:rename-error",
+   "tags": [
+    "error"
+   ]
+  },
+  {
+   "@id": "urn:ujg:pod-drive:rename-t7",
+   "@type": "Transition",
+   "label": "Toast fades",
+   "from": "urn:ujg:pod-drive:rename-error",
+   "to": "urn:ujg:pod-drive:rename-cancel-exit"
+  },
+  {
+   "@id": "urn:ujg:pod-drive:rename-journey",
+   "@type": "Journey",
+   "label": "Rename",
+   "defaultEntryRef": "urn:ujg:pod-drive:rename-start-entry",
+   "entryRefs": [
+    "urn:ujg:pod-drive:rename-start-entry"
+   ],
+   "stateRefs": [
+    "urn:ujg:pod-drive:rename-dialog",
+    "urn:ujg:pod-drive:rename-renaming",
+    "urn:ujg:pod-drive:rename-folder-fail",
+    "urn:ujg:pod-drive:rename-error"
+   ],
+   "transitionRefs": [
+    "urn:ujg:pod-drive:rename-t1",
+    "urn:ujg:pod-drive:rename-t2",
+    "urn:ujg:pod-drive:rename-t3",
+    "urn:ujg:pod-drive:rename-t4",
+    "urn:ujg:pod-drive:rename-t5",
+    "urn:ujg:pod-drive:rename-t6",
+    "urn:ujg:pod-drive:rename-t7"
+   ],
+   "exitRefs": [
+    "urn:ujg:pod-drive:rename-done-exit",
+    "urn:ujg:pod-drive:rename-cancel-exit"
+   ]
+  },
+  {
+   "@id": "urn:ujg:pod-drive:move-dialog-entry",
+   "@type": "JourneyEntry",
+   "label": "“Move to…” or “Move selected”",
+   "stateRef": "urn:ujg:pod-drive:move-picker"
+  },
+  {
+   "@id": "urn:ujg:pod-drive:move-drag-entry",
+   "@type": "JourneyEntry",
+   "label": "Drag an item onto a folder",
+   "stateRef": "urn:ujg:pod-drive:move-dropped"
+  },
+  {
+   "@id": "urn:ujg:pod-drive:move-picker",
+   "@type": "State",
+   "label": "“Move to…”: folders below My Drive to click through; “Already here” is disabled while the files’ own folder is open"
+  },
+  {
+   "@id": "urn:ujg:pod-drive:move-dropped",
+   "@type": "State",
+   "label": "Dropping on a folder does nothing: in grid view folders take no drops, in list view the browser refuses the drop (the page asks for “copy”, the item only allows “move”)",
+   "tags": [
+    "error"
+   ]
+  },
+  {
+   "@id": "urn:ujg:pod-drive:move-moving",
+   "@type": "State",
+   "label": "Each file is copied to the new folder and the old one deleted; sharing rules don’t go along. A file of that name there is overwritten without asking"
+  },
+  {
+   "@id": "urn:ujg:pod-drive:move-folder-skip",
+   "@type": "State",
+   "label": "Toast “Folder \"…\" — folder moves not yet supported.”",
+   "tags": [
+    "error"
+   ]
+  },
+  {
+   "@id": "urn:ujg:pod-drive:move-error",
+   "@type": "State",
+   "label": "Toast “Could not move \"…\": …” or “Move failed: …”; the other files go on",
+   "tags": [
+    "error"
+   ]
+  },
+  {
+   "@id": "urn:ujg:pod-drive:move-done-exit",
+   "@type": "JourneyExit",
+   "label": "Files in the new folder"
+  },
+  {
+   "@id": "urn:ujg:pod-drive:move-cancel-exit",
+   "@type": "JourneyExit",
+   "label": "Nothing moved"
+  },
+  {
+   "@id": "urn:ujg:pod-drive:move-t1",
+   "@type": "Transition",
+   "label": "Open a folder or go back up; “No sub-folders here.” also appears if a folder can’t be read",
+   "from": "urn:ujg:pod-drive:move-picker",
+   "to": "urn:ujg:pod-drive:move-picker"
+  },
+  {
+   "@id": "urn:ujg:pod-drive:move-t2",
+   "@type": "Transition",
+   "label": "“Move here”",
+   "from": "urn:ujg:pod-drive:move-picker",
+   "to": "urn:ujg:pod-drive:move-moving",
+   "tags": [
+    "primary",
+    "pod-write"
+   ]
+  },
+  {
+   "@id": "urn:ujg:pod-drive:move-t3",
+   "@type": "Transition",
+   "label": "“Move here” with a folder among the items",
+   "from": "urn:ujg:pod-drive:move-picker",
+   "to": "urn:ujg:pod-drive:move-folder-skip",
+   "tags": [
+    "error"
+   ]
+  },
+  {
+   "@id": "urn:ujg:pod-drive:move-t4",
+   "@type": "Transition",
+   "label": "“Cancel”, × or Esc",
+   "from": "urn:ujg:pod-drive:move-picker",
+   "to": "urn:ujg:pod-drive:move-cancel-exit",
+   "tags": [
+    "cancel"
+   ]
+  },
+  {
+   "@id": "urn:ujg:pod-drive:move-t5",
+   "@type": "Transition",
+   "label": "Let go: no message, nothing moved",
+   "from": "urn:ujg:pod-drive:move-dropped",
+   "to": "urn:ujg:pod-drive:move-cancel-exit",
+   "tags": [
+    "error"
+   ]
+  },
+  {
+   "@id": "urn:ujg:pod-drive:move-t6",
+   "@type": "Transition",
+   "label": "Use “Move to…” instead",
+   "from": "urn:ujg:pod-drive:move-dropped",
+   "to": "urn:ujg:pod-drive:move-picker"
+  },
+  {
+   "@id": "urn:ujg:pod-drive:move-t7",
+   "@type": "Transition",
+   "label": "The files among the items are moved",
+   "from": "urn:ujg:pod-drive:move-folder-skip",
+   "to": "urn:ujg:pod-drive:move-moving"
+  },
+  {
+   "@id": "urn:ujg:pod-drive:move-t8",
+   "@type": "Transition",
+   "label": "Only folders were chosen",
+   "from": "urn:ujg:pod-drive:move-folder-skip",
+   "to": "urn:ujg:pod-drive:move-cancel-exit"
+  },
+  {
+   "@id": "urn:ujg:pod-drive:move-t9",
+   "@type": "Transition",
+   "label": "Toast “Moved \"…\".” or “Moved n items.”",
+   "from": "urn:ujg:pod-drive:move-moving",
+   "to": "urn:ujg:pod-drive:move-done-exit",
+   "tags": [
+    "primary",
+    "outcome"
+   ]
+  },
+  {
+   "@id": "urn:ujg:pod-drive:move-t10",
+   "@type": "Transition",
+   "label": "Server refuses",
+   "from": "urn:ujg:pod-drive:move-moving",
+   "to": "urn:ujg:pod-drive:move-error",
+   "tags": [
+    "error"
+   ]
+  },
+  {
+   "@id": "urn:ujg:pod-drive:move-t11",
+   "@type": "Transition",
+   "label": "Toast fades",
+   "from": "urn:ujg:pod-drive:move-error",
+   "to": "urn:ujg:pod-drive:move-cancel-exit"
+  },
+  {
+   "@id": "urn:ujg:pod-drive:move-journey",
+   "@type": "Journey",
+   "label": "Move to another folder",
+   "defaultEntryRef": "urn:ujg:pod-drive:move-dialog-entry",
+   "entryRefs": [
+    "urn:ujg:pod-drive:move-dialog-entry",
+    "urn:ujg:pod-drive:move-drag-entry"
+   ],
+   "stateRefs": [
+    "urn:ujg:pod-drive:move-picker",
+    "urn:ujg:pod-drive:move-dropped",
+    "urn:ujg:pod-drive:move-moving",
+    "urn:ujg:pod-drive:move-folder-skip",
+    "urn:ujg:pod-drive:move-error"
+   ],
+   "transitionRefs": [
+    "urn:ujg:pod-drive:move-t1",
+    "urn:ujg:pod-drive:move-t2",
+    "urn:ujg:pod-drive:move-t3",
+    "urn:ujg:pod-drive:move-t4",
+    "urn:ujg:pod-drive:move-t5",
+    "urn:ujg:pod-drive:move-t6",
+    "urn:ujg:pod-drive:move-t7",
+    "urn:ujg:pod-drive:move-t8",
+    "urn:ujg:pod-drive:move-t9",
+    "urn:ujg:pod-drive:move-t10",
+    "urn:ujg:pod-drive:move-t11"
+   ],
+   "exitRefs": [
+    "urn:ujg:pod-drive:move-done-exit",
+    "urn:ujg:pod-drive:move-cancel-exit"
+   ]
+  },
+  {
+   "@id": "urn:ujg:pod-drive:delete-start-entry",
+   "@type": "JourneyEntry",
+   "label": "“Move to Trash” or “Delete”",
+   "stateRef": "urn:ujg:pod-drive:delete-sorting"
+  },
+  {
+   "@id": "urn:ujg:pod-drive:delete-sorting",
+   "@type": "State",
+   "label": "Files and folders are handled differently"
+  },
+  {
+   "@id": "urn:ujg:pod-drive:delete-trashing",
+   "@type": "State",
+   "label": "Files are copied to .trash/ in your own storage and deleted at the old place, without a question"
+  },
+  {
+   "@id": "urn:ujg:pod-drive:delete-confirm",
+   "@type": "State",
+   "label": "“Delete permanently?” – “Delete folder \"…\" and all its contents? This cannot be undone.”"
+  },
+  {
+   "@id": "urn:ujg:pod-drive:delete-deleting",
+   "@type": "State",
+   "label": "The folder is deleted with everything in it, item by item; it doesn’t go to the Trash"
+  },
+  {
+   "@id": "urn:ujg:pod-drive:delete-error",
+   "@type": "State",
+   "label": "Toast “Could not move \"…\" to Trash: …” or “Could not delete \"…\": …”; part of a folder may be gone already",
+   "tags": [
+    "error"
+   ]
+  },
+  {
+   "@id": "urn:ujg:pod-drive:delete-trashed-exit",
+   "@type": "JourneyExit",
+   "label": "In the Trash"
+  },
+  {
+   "@id": "urn:ujg:pod-drive:delete-deleted-exit",
+   "@type": "JourneyExit",
+   "label": "Gone for good"
+  },
+  {
+   "@id": "urn:ujg:pod-drive:delete-kept-exit",
+   "@type": "JourneyExit",
+   "label": "Not deleted"
+  },
+  {
+   "@id": "urn:ujg:pod-drive:delete-t1",
+   "@type": "Transition",
+   "label": "Files",
+   "from": "urn:ujg:pod-drive:delete-sorting",
+   "to": "urn:ujg:pod-drive:delete-trashing",
+   "tags": [
+    "primary",
+    "delete",
+    "pod-write"
+   ]
+  },
+  {
+   "@id": "urn:ujg:pod-drive:delete-t2",
+   "@type": "Transition",
+   "label": "Folders (files chosen along with them go to the Trash at once)",
+   "from": "urn:ujg:pod-drive:delete-sorting",
+   "to": "urn:ujg:pod-drive:delete-confirm"
+  },
+  {
+   "@id": "urn:ujg:pod-drive:delete-t3",
+   "@type": "Transition",
+   "label": "Toast “\"…\" moved to Trash.” or “n files moved to Trash.”",
+   "from": "urn:ujg:pod-drive:delete-trashing",
+   "to": "urn:ujg:pod-drive:delete-trashed-exit",
+   "tags": [
+    "primary",
+    "outcome"
+   ]
+  },
+  {
+   "@id": "urn:ujg:pod-drive:delete-t4",
+   "@type": "Transition",
+   "label": "Trash not opened since the page was loaded: its list is rewritten with only these files. Older ones disappear from the Trash but stay in .trash/",
+   "from": "urn:ujg:pod-drive:delete-trashing",
+   "to": "urn:ujg:pod-drive:delete-trashed-exit",
+   "tags": [
+    "error"
+   ]
+  },
+  {
+   "@id": "urn:ujg:pod-drive:delete-t5",
+   "@type": "Transition",
+   "label": "Copying or deleting refused",
+   "from": "urn:ujg:pod-drive:delete-trashing",
+   "to": "urn:ujg:pod-drive:delete-error",
+   "tags": [
+    "error"
+   ]
+  },
+  {
+   "@id": "urn:ujg:pod-drive:delete-t6",
+   "@type": "Transition",
+   "label": "“Delete”",
+   "from": "urn:ujg:pod-drive:delete-confirm",
+   "to": "urn:ujg:pod-drive:delete-deleting",
+   "tags": [
+    "delete",
+    "pod-write"
+   ]
+  },
+  {
+   "@id": "urn:ujg:pod-drive:delete-t7",
+   "@type": "Transition",
+   "label": "“Cancel”, × or Esc",
+   "from": "urn:ujg:pod-drive:delete-confirm",
+   "to": "urn:ujg:pod-drive:delete-kept-exit",
+   "tags": [
+    "cancel"
+   ]
+  },
+  {
+   "@id": "urn:ujg:pod-drive:delete-t8",
+   "@type": "Transition",
+   "label": "Toast “Deleted \"…\".” or “Deleted n items.”",
+   "from": "urn:ujg:pod-drive:delete-deleting",
+   "to": "urn:ujg:pod-drive:delete-deleted-exit",
+   "tags": [
+    "outcome"
+   ]
+  },
+  {
+   "@id": "urn:ujg:pod-drive:delete-t9",
+   "@type": "Transition",
+   "label": "Server refuses",
+   "from": "urn:ujg:pod-drive:delete-deleting",
+   "to": "urn:ujg:pod-drive:delete-error",
+   "tags": [
+    "error"
+   ]
+  },
+  {
+   "@id": "urn:ujg:pod-drive:delete-t10",
+   "@type": "Transition",
+   "label": "Toast fades",
+   "from": "urn:ujg:pod-drive:delete-error",
+   "to": "urn:ujg:pod-drive:delete-kept-exit"
+  },
+  {
+   "@id": "urn:ujg:pod-drive:delete-journey",
+   "@type": "Journey",
+   "label": "Delete files and folders",
+   "defaultEntryRef": "urn:ujg:pod-drive:delete-start-entry",
+   "entryRefs": [
+    "urn:ujg:pod-drive:delete-start-entry"
+   ],
+   "stateRefs": [
+    "urn:ujg:pod-drive:delete-sorting",
+    "urn:ujg:pod-drive:delete-trashing",
+    "urn:ujg:pod-drive:delete-confirm",
+    "urn:ujg:pod-drive:delete-deleting",
+    "urn:ujg:pod-drive:delete-error"
+   ],
+   "transitionRefs": [
+    "urn:ujg:pod-drive:delete-t1",
+    "urn:ujg:pod-drive:delete-t2",
+    "urn:ujg:pod-drive:delete-t3",
+    "urn:ujg:pod-drive:delete-t4",
+    "urn:ujg:pod-drive:delete-t5",
+    "urn:ujg:pod-drive:delete-t6",
+    "urn:ujg:pod-drive:delete-t7",
+    "urn:ujg:pod-drive:delete-t8",
+    "urn:ujg:pod-drive:delete-t9",
+    "urn:ujg:pod-drive:delete-t10"
+   ],
+   "exitRefs": [
+    "urn:ujg:pod-drive:delete-trashed-exit",
+    "urn:ujg:pod-drive:delete-deleted-exit",
+    "urn:ujg:pod-drive:delete-kept-exit"
+   ]
+  },
+  {
+   "@id": "urn:ujg:pod-drive:trash-open-entry",
+   "@type": "JourneyEntry",
+   "label": "“Trash” in the sidebar",
+   "stateRef": "urn:ujg:pod-drive:trash-loading"
+  },
+  {
+   "@id": "urn:ujg:pod-drive:trash-loading",
+   "@type": "State",
+   "label": "Spinner while the list .trash/.manifest.json is read"
+  },
+  {
+   "@id": "urn:ujg:pod-drive:trash-list",
+   "@type": "State",
+   "label": "Deleted files with “Original location”, “Trashed” date, “Restore” and “Delete forever”; no automatic clean-up"
+  },
+  {
+   "@id": "urn:ujg:pod-drive:trash-empty",
+   "@type": "State",
+   "label": "“Trash is empty” (also shown if the list can’t be read)"
+  },
+  {
+   "@id": "urn:ujg:pod-drive:trash-confirm",
+   "@type": "State",
+   "label": "“Delete n items forever?”"
+  },
+  {
+   "@id": "urn:ujg:pod-drive:trash-error",
+   "@type": "State",
+   "label": "Toast “Restore failed: …” or “Delete failed: …”",
+   "tags": [
+    "error"
+   ]
+  },
+  {
+   "@id": "urn:ujg:pod-drive:trash-back-exit",
+   "@type": "JourneyExit",
+   "label": "Back to the files"
+  },
+  {
+   "@id": "urn:ujg:pod-drive:trash-t1",
+   "@type": "Transition",
+   "label": "List read",
+   "from": "urn:ujg:pod-drive:trash-loading",
+   "to": "urn:ujg:pod-drive:trash-list",
+   "tags": [
+    "primary"
+   ]
+  },
+  {
+   "@id": "urn:ujg:pod-drive:trash-t2",
+   "@type": "Transition",
+   "label": "Nothing in it, or not readable",
+   "from": "urn:ujg:pod-drive:trash-loading",
+   "to": "urn:ujg:pod-drive:trash-empty"
+  },
+  {
+   "@id": "urn:ujg:pod-drive:trash-t3",
+   "@type": "Transition",
+   "label": "“Restore”: back to its old address, toast “\"…\" restored.”; a newer file there is overwritten without asking",
+   "from": "urn:ujg:pod-drive:trash-list",
+   "to": "urn:ujg:pod-drive:trash-list",
+   "tags": [
+    "primary",
+    "outcome",
+    "pod-write"
+   ]
+  },
+  {
+   "@id": "urn:ujg:pod-drive:trash-t4",
+   "@type": "Transition",
+   "label": "“Delete forever” for one file: no question; toast “\"…\" permanently deleted.” even if the server refused",
+   "from": "urn:ujg:pod-drive:trash-list",
+   "to": "urn:ujg:pod-drive:trash-list",
+   "tags": [
+    "delete",
+    "pod-write"
+   ]
+  },
+  {
+   "@id": "urn:ujg:pod-drive:trash-t5",
+   "@type": "Transition",
+   "label": "Restoring or saving the list fails",
+   "from": "urn:ujg:pod-drive:trash-list",
+   "to": "urn:ujg:pod-drive:trash-error",
+   "tags": [
+    "error"
+   ]
+  },
+  {
+   "@id": "urn:ujg:pod-drive:trash-t6",
+   "@type": "Transition",
+   "label": "Try again",
+   "from": "urn:ujg:pod-drive:trash-error",
+   "to": "urn:ujg:pod-drive:trash-list"
+  },
+  {
+   "@id": "urn:ujg:pod-drive:trash-t7",
+   "@type": "Transition",
+   "label": "“Empty Trash”",
+   "from": "urn:ujg:pod-drive:trash-list",
+   "to": "urn:ujg:pod-drive:trash-confirm"
+  },
+  {
+   "@id": "urn:ujg:pod-drive:trash-t8",
+   "@type": "Transition",
+   "label": "“Delete forever”: toast “Trash emptied (n items deleted).”; files the server refused to delete leave the list too",
+   "from": "urn:ujg:pod-drive:trash-confirm",
+   "to": "urn:ujg:pod-drive:trash-empty",
+   "tags": [
+    "delete",
+    "pod-write"
+   ]
+  },
+  {
+   "@id": "urn:ujg:pod-drive:trash-t9",
+   "@type": "Transition",
+   "label": "“Cancel”",
+   "from": "urn:ujg:pod-drive:trash-confirm",
+   "to": "urn:ujg:pod-drive:trash-list",
+   "tags": [
+    "cancel"
+   ]
+  },
+  {
+   "@id": "urn:ujg:pod-drive:trash-t10",
+   "@type": "Transition",
+   "label": "“My Drive” (“My Vault” and shared folders stay hidden behind the Trash until then)",
+   "from": "urn:ujg:pod-drive:trash-list",
+   "to": "urn:ujg:pod-drive:trash-back-exit",
+   "tags": [
+    "back"
+   ]
+  },
+  {
+   "@id": "urn:ujg:pod-drive:trash-t11",
+   "@type": "Transition",
+   "label": "“My Drive”",
+   "from": "urn:ujg:pod-drive:trash-empty",
+   "to": "urn:ujg:pod-drive:trash-back-exit",
+   "tags": [
+    "back"
+   ]
+  },
+  {
+   "@id": "urn:ujg:pod-drive:trash-journey",
+   "@type": "Journey",
+   "label": "Trash: restore or delete for good",
+   "defaultEntryRef": "urn:ujg:pod-drive:trash-open-entry",
+   "entryRefs": [
+    "urn:ujg:pod-drive:trash-open-entry"
+   ],
+   "stateRefs": [
+    "urn:ujg:pod-drive:trash-loading",
+    "urn:ujg:pod-drive:trash-list",
+    "urn:ujg:pod-drive:trash-empty",
+    "urn:ujg:pod-drive:trash-confirm",
+    "urn:ujg:pod-drive:trash-error"
+   ],
+   "transitionRefs": [
+    "urn:ujg:pod-drive:trash-t1",
+    "urn:ujg:pod-drive:trash-t2",
+    "urn:ujg:pod-drive:trash-t3",
+    "urn:ujg:pod-drive:trash-t4",
+    "urn:ujg:pod-drive:trash-t5",
+    "urn:ujg:pod-drive:trash-t6",
+    "urn:ujg:pod-drive:trash-t7",
+    "urn:ujg:pod-drive:trash-t8",
+    "urn:ujg:pod-drive:trash-t9",
+    "urn:ujg:pod-drive:trash-t10",
+    "urn:ujg:pod-drive:trash-t11"
+   ],
+   "exitRefs": [
+    "urn:ujg:pod-drive:trash-back-exit"
+   ]
+  },
+  {
+   "@id": "urn:ujg:pod-drive:share-start-entry",
+   "@type": "JourneyEntry",
+   "label": "“Share” in the menu",
+   "stateRef": "urn:ujg:pod-drive:share-dialog"
+  },
+  {
+   "@id": "urn:ujg:pod-drive:share-dialog",
+   "@type": "State",
+   "label": "“Share \"…\"”: “Share with a person”, “Public access”, “Link”. It doesn’t show who has access already"
+  },
+  {
+   "@id": "urn:ujg:pod-drive:share-person-flow",
+   "@type": "CompositeState",
+   "label": "Share with one person by WebID",
+   "subjourneyRefs": [
+    "urn:ujg:pod-drive:person-journey"
+   ]
+  },
+  {
+   "@id": "urn:ujg:pod-drive:share-public-flow",
+   "@type": "CompositeState",
+   "label": "Share with everyone by link",
+   "subjourneyRefs": [
+    "urn:ujg:pod-drive:public-journey"
+   ]
+  },
+  {
+   "@id": "urn:ujg:pod-drive:share-access-flow",
+   "@type": "CompositeState",
+   "label": "Change or take back access",
+   "subjourneyRefs": [
+    "urn:ujg:pod-drive:access-journey"
+   ]
+  },
+  {
+   "@id": "urn:ujg:pod-drive:share-done-exit",
+   "@type": "JourneyExit",
+   "label": "Dialog closed"
+  },
+  {
+   "@id": "urn:ujg:pod-drive:share-t1",
+   "@type": "Transition",
+   "label": "Fill in “Share with a person”",
+   "from": "urn:ujg:pod-drive:share-dialog",
+   "to": "urn:ujg:pod-drive:share-person-flow",
+   "tags": [
+    "primary"
+   ]
+  },
+  {
+   "@id": "urn:ujg:pod-drive:share-t2",
+   "@type": "Transition",
+   "label": "Back in the open dialog",
+   "from": "urn:ujg:pod-drive:share-person-flow",
+   "to": "urn:ujg:pod-drive:share-dialog",
+   "tags": [
+    "back"
+   ]
+  },
+  {
+   "@id": "urn:ujg:pod-drive:share-t3",
+   "@type": "Transition",
+   "label": "Use “Public access” or “Link”",
+   "from": "urn:ujg:pod-drive:share-dialog",
+   "to": "urn:ujg:pod-drive:share-public-flow"
+  },
+  {
+   "@id": "urn:ujg:pod-drive:share-t4",
+   "@type": "Transition",
+   "label": "Back in the open dialog",
+   "from": "urn:ujg:pod-drive:share-public-flow",
+   "to": "urn:ujg:pod-drive:share-dialog",
+   "tags": [
+    "back"
+   ]
+  },
+  {
+   "@id": "urn:ujg:pod-drive:share-t5",
+   "@type": "Transition",
+   "label": "Someone should get less access or none",
+   "from": "urn:ujg:pod-drive:share-dialog",
+   "to": "urn:ujg:pod-drive:share-access-flow"
+  },
+  {
+   "@id": "urn:ujg:pod-drive:share-t6",
+   "@type": "Transition",
+   "label": "Back in the open dialog",
+   "from": "urn:ujg:pod-drive:share-access-flow",
+   "to": "urn:ujg:pod-drive:share-dialog",
+   "tags": [
+    "back"
+   ]
+  },
+  {
+   "@id": "urn:ujg:pod-drive:share-t7",
+   "@type": "Transition",
+   "label": "“Done”, × or Esc",
+   "from": "urn:ujg:pod-drive:share-dialog",
+   "to": "urn:ujg:pod-drive:share-done-exit",
+   "tags": [
+    "primary"
+   ]
+  },
+  {
+   "@id": "urn:ujg:pod-drive:share-journey",
+   "@type": "Journey",
+   "label": "Share a file or folder",
+   "defaultEntryRef": "urn:ujg:pod-drive:share-start-entry",
+   "entryRefs": [
+    "urn:ujg:pod-drive:share-start-entry"
+   ],
+   "stateRefs": [
+    "urn:ujg:pod-drive:share-dialog",
+    "urn:ujg:pod-drive:share-person-flow",
+    "urn:ujg:pod-drive:share-public-flow",
+    "urn:ujg:pod-drive:share-access-flow"
+   ],
+   "transitionRefs": [
+    "urn:ujg:pod-drive:share-t1",
+    "urn:ujg:pod-drive:share-t2",
+    "urn:ujg:pod-drive:share-t3",
+    "urn:ujg:pod-drive:share-t4",
+    "urn:ujg:pod-drive:share-t5",
+    "urn:ujg:pod-drive:share-t6",
+    "urn:ujg:pod-drive:share-t7"
+   ],
+   "exitRefs": [
+    "urn:ujg:pod-drive:share-done-exit"
+   ]
+  },
+  {
+   "@id": "urn:ujg:pod-drive:person-start-entry",
+   "@type": "JourneyEntry",
+   "label": "“Share with a person”",
+   "stateRef": "urn:ujg:pod-drive:person-form"
+  },
+  {
+   "@id": "urn:ujg:pod-drive:person-form",
+   "@type": "State",
+   "label": "“WebID URL (https://…)” and “Can view”, “Can edit” or “Full control”; no contacts, no search, no groups"
+  },
+  {
+   "@id": "urn:ujg:pod-drive:person-granting",
+   "@type": "State",
+   "label": "The access rules (WAC) are read; if the item has none of its own, the inherited ones are copied, then this person’s rule is added"
+  },
+  {
+   "@id": "urn:ujg:pod-drive:person-grant-error",
+   "@type": "State",
+   "label": "Toast “Could not grant access: …”",
+   "tags": [
+    "error"
+   ]
+  },
+  {
+   "@id": "urn:ujg:pod-drive:person-notifying",
+   "@type": "State",
+   "label": "Access granted; an ActivityStreams “Offer” with name and address goes to the person’s inbox (from their profile, otherwise <their pod>/inbox/)"
+  },
+  {
+   "@id": "urn:ujg:pod-drive:person-notify-error",
+   "@type": "State",
+   "label": "Toast “Access granted but could not notify recipient: …”: they have access but won’t see it under “Shared with me”",
+   "tags": [
+    "error"
+   ]
+  },
+  {
+   "@id": "urn:ujg:pod-drive:person-done-exit",
+   "@type": "JourneyExit",
+   "label": "Person has access"
+  },
+  {
+   "@id": "urn:ujg:pod-drive:person-cancel-exit",
+   "@type": "JourneyExit",
+   "label": "Nothing shared"
+  },
+  {
+   "@id": "urn:ujg:pod-drive:person-t1",
+   "@type": "Transition",
+   "label": "“Share”",
+   "from": "urn:ujg:pod-drive:person-form",
+   "to": "urn:ujg:pod-drive:person-granting",
+   "tags": [
+    "primary",
+    "pod-write"
+   ]
+  },
+  {
+   "@id": "urn:ujg:pod-drive:person-t2",
+   "@type": "Transition",
+   "label": "Leave the field empty",
+   "from": "urn:ujg:pod-drive:person-form",
+   "to": "urn:ujg:pod-drive:person-cancel-exit",
+   "tags": [
+    "cancel"
+   ]
+  },
+  {
+   "@id": "urn:ujg:pod-drive:person-t3",
+   "@type": "Transition",
+   "label": "Rule saved: view = read; edit = read, append, write; full control = also change access",
+   "from": "urn:ujg:pod-drive:person-granting",
+   "to": "urn:ujg:pod-drive:person-notifying",
+   "tags": [
+    "primary"
+   ]
+  },
+  {
+   "@id": "urn:ujg:pod-drive:person-t4",
+   "@type": "Transition",
+   "label": "A folder: the rule covers only the folder itself, not what is inside, so files in it stay closed to the person (“403”) unless other rules allow them",
+   "from": "urn:ujg:pod-drive:person-granting",
+   "to": "urn:ujg:pod-drive:person-notifying",
+   "tags": [
+    "error"
+   ]
+  },
+  {
+   "@id": "urn:ujg:pod-drive:person-t5",
+   "@type": "Transition",
+   "label": "Pod uses ACP: only WAC is supported, “No ACL found” or “ACL not accessible for this resource”",
+   "from": "urn:ujg:pod-drive:person-granting",
+   "to": "urn:ujg:pod-drive:person-grant-error",
+   "tags": [
+    "error"
+   ]
+  },
+  {
+   "@id": "urn:ujg:pod-drive:person-t6",
+   "@type": "Transition",
+   "label": "You have no control over the item, or saving is refused",
+   "from": "urn:ujg:pod-drive:person-granting",
+   "to": "urn:ujg:pod-drive:person-grant-error",
+   "tags": [
+    "error"
+   ]
+  },
+  {
+   "@id": "urn:ujg:pod-drive:person-t7",
+   "@type": "Transition",
+   "label": "Correct and try again (the WebID stays in the field)",
+   "from": "urn:ujg:pod-drive:person-grant-error",
+   "to": "urn:ujg:pod-drive:person-form"
+  },
+  {
+   "@id": "urn:ujg:pod-drive:person-t8",
+   "@type": "Transition",
+   "label": "Toast “Access granted to …”",
+   "from": "urn:ujg:pod-drive:person-notifying",
+   "to": "urn:ujg:pod-drive:person-done-exit",
+   "tags": [
+    "primary",
+    "outcome"
+   ]
+  },
+  {
+   "@id": "urn:ujg:pod-drive:person-t9",
+   "@type": "Transition",
+   "label": "No inbox found, or it refuses the message",
+   "from": "urn:ujg:pod-drive:person-notifying",
+   "to": "urn:ujg:pod-drive:person-notify-error",
+   "tags": [
+    "error"
+   ]
+  },
+  {
+   "@id": "urn:ujg:pod-drive:person-t10",
+   "@type": "Transition",
+   "label": "“Access granted to …” follows; send the address yourself (“Link” → “Copy”)",
+   "from": "urn:ujg:pod-drive:person-notify-error",
+   "to": "urn:ujg:pod-drive:person-done-exit"
+  },
+  {
+   "@id": "urn:ujg:pod-drive:person-journey",
+   "@type": "Journey",
+   "label": "Share with one person",
+   "defaultEntryRef": "urn:ujg:pod-drive:person-start-entry",
+   "entryRefs": [
+    "urn:ujg:pod-drive:person-start-entry"
+   ],
+   "stateRefs": [
+    "urn:ujg:pod-drive:person-form",
+    "urn:ujg:pod-drive:person-granting",
+    "urn:ujg:pod-drive:person-grant-error",
+    "urn:ujg:pod-drive:person-notifying",
+    "urn:ujg:pod-drive:person-notify-error"
+   ],
+   "transitionRefs": [
+    "urn:ujg:pod-drive:person-t1",
+    "urn:ujg:pod-drive:person-t2",
+    "urn:ujg:pod-drive:person-t3",
+    "urn:ujg:pod-drive:person-t4",
+    "urn:ujg:pod-drive:person-t5",
+    "urn:ujg:pod-drive:person-t6",
+    "urn:ujg:pod-drive:person-t7",
+    "urn:ujg:pod-drive:person-t8",
+    "urn:ujg:pod-drive:person-t9",
+    "urn:ujg:pod-drive:person-t10"
+   ],
+   "exitRefs": [
+    "urn:ujg:pod-drive:person-done-exit",
+    "urn:ujg:pod-drive:person-cancel-exit"
+   ]
+  },
+  {
+   "@id": "urn:ujg:pod-drive:public-toggle-entry",
+   "@type": "JourneyEntry",
+   "label": "“Public access”",
+   "stateRef": "urn:ujg:pod-drive:public-box"
+  },
+  {
+   "@id": "urn:ujg:pod-drive:public-link-entry",
+   "@type": "JourneyEntry",
+   "label": "“Link”",
+   "stateRef": "urn:ujg:pod-drive:public-link"
+  },
+  {
+   "@id": "urn:ujg:pod-drive:public-box",
+   "@type": "State",
+   "label": "“Anyone with the link can view”. The box isn’t read from the pod: unticked after loading the page, later it keeps the state of the last item shared"
+  },
+  {
+   "@id": "urn:ujg:pod-drive:public-saving",
+   "@type": "State",
+   "label": "A WAC rule for everyone (read) is saved, with the inherited rules copied if the item has none of its own"
+  },
+  {
+   "@id": "urn:ujg:pod-drive:public-error",
+   "@type": "State",
+   "label": "Toast “Could not update public access: …”; hint in the dialog: “Note: This uses WAC. If your pod doesn't support WAC this may not work.”",
+   "tags": [
+    "error"
+   ]
+  },
+  {
+   "@id": "urn:ujg:pod-drive:public-public",
+   "@type": "State",
+   "label": "Everyone can read it, with or without a Solid account"
+  },
+  {
+   "@id": "urn:ujg:pod-drive:public-link",
+   "@type": "State",
+   "label": "The item’s plain address on the pod, with “Copy”; copying changes no access"
+  },
+  {
+   "@id": "urn:ujg:pod-drive:public-copy-error",
+   "@type": "State",
+   "label": "Toast “Could not copy link.”",
+   "tags": [
+    "error"
+   ]
+  },
+  {
+   "@id": "urn:ujg:pod-drive:public-copied",
+   "@type": "State",
+   "label": "Toast “Link copied to clipboard!”; Pod Drive sends nothing, you pass the link on"
+  },
+  {
+   "@id": "urn:ujg:pod-drive:public-open-flow",
+   "@type": "CompositeState",
+   "label": "The other person opens the link",
+   "subjourneyRefs": [
+    "urn:ujg:pod-drive:linkopen-journey"
+   ]
+  },
+  {
+   "@id": "urn:ujg:pod-drive:public-done-exit",
+   "@type": "JourneyExit",
+   "label": "Link shared"
+  },
+  {
+   "@id": "urn:ujg:pod-drive:public-cancel-exit",
+   "@type": "JourneyExit",
+   "label": "Nothing changed"
+  },
+  {
+   "@id": "urn:ujg:pod-drive:public-t1",
+   "@type": "Transition",
+   "label": "Tick the box",
+   "from": "urn:ujg:pod-drive:public-box",
+   "to": "urn:ujg:pod-drive:public-saving",
+   "tags": [
+    "primary",
+    "pod-write"
+   ]
+  },
+  {
+   "@id": "urn:ujg:pod-drive:public-t2",
+   "@type": "Transition",
+   "label": "Leave it as it is",
+   "from": "urn:ujg:pod-drive:public-box",
+   "to": "urn:ujg:pod-drive:public-cancel-exit",
+   "tags": [
+    "cancel"
+   ]
+  },
+  {
+   "@id": "urn:ujg:pod-drive:public-t3",
+   "@type": "Transition",
+   "label": "Toast “Anyone with the link can now read this file.” (for a folder: only its listing, not the files in it)",
+   "from": "urn:ujg:pod-drive:public-saving",
+   "to": "urn:ujg:pod-drive:public-public",
+   "tags": [
+    "primary"
+   ]
+  },
+  {
+   "@id": "urn:ujg:pod-drive:public-t4",
+   "@type": "Transition",
+   "label": "Pod uses ACP (“No ACL found” or “ACL not accessible for this resource”), no control, or saving refused",
+   "from": "urn:ujg:pod-drive:public-saving",
+   "to": "urn:ujg:pod-drive:public-error",
+   "tags": [
+    "error"
+   ]
+  },
+  {
+   "@id": "urn:ujg:pod-drive:public-t5",
+   "@type": "Transition",
+   "label": "Box stays as it was",
+   "from": "urn:ujg:pod-drive:public-error",
+   "to": "urn:ujg:pod-drive:public-box"
+  },
+  {
+   "@id": "urn:ujg:pod-drive:public-t6",
+   "@type": "Transition",
+   "label": "Go on to “Link”",
+   "from": "urn:ujg:pod-drive:public-public",
+   "to": "urn:ujg:pod-drive:public-link",
+   "tags": [
+    "primary"
+   ]
+  },
+  {
+   "@id": "urn:ujg:pod-drive:public-t7",
+   "@type": "Transition",
+   "label": "“Copy”",
+   "from": "urn:ujg:pod-drive:public-link",
+   "to": "urn:ujg:pod-drive:public-copied",
+   "tags": [
+    "primary"
+   ]
+  },
+  {
+   "@id": "urn:ujg:pod-drive:public-t8",
+   "@type": "Transition",
+   "label": "Browser blocks the clipboard",
+   "from": "urn:ujg:pod-drive:public-link",
+   "to": "urn:ujg:pod-drive:public-copy-error",
+   "tags": [
+    "error"
+   ]
+  },
+  {
+   "@id": "urn:ujg:pod-drive:public-t9",
+   "@type": "Transition",
+   "label": "Select the address in the field and copy it by hand",
+   "from": "urn:ujg:pod-drive:public-copy-error",
+   "to": "urn:ujg:pod-drive:public-link"
+  },
+  {
+   "@id": "urn:ujg:pod-drive:public-t10",
+   "@type": "Transition",
+   "label": "Leave without copying",
+   "from": "urn:ujg:pod-drive:public-link",
+   "to": "urn:ujg:pod-drive:public-cancel-exit",
+   "tags": [
+    "cancel"
+   ]
+  },
+  {
+   "@id": "urn:ujg:pod-drive:public-t11",
+   "@type": "Transition",
+   "label": "Send the link to someone",
+   "from": "urn:ujg:pod-drive:public-copied",
+   "to": "urn:ujg:pod-drive:public-open-flow",
+   "tags": [
+    "primary"
+   ]
+  },
+  {
+   "@id": "urn:ujg:pod-drive:public-t12",
+   "@type": "Transition",
+   "label": "Later",
+   "from": "urn:ujg:pod-drive:public-copied",
+   "to": "urn:ujg:pod-drive:public-done-exit",
+   "tags": [
+    "outcome"
+   ]
+  },
+  {
+   "@id": "urn:ujg:pod-drive:public-t13",
+   "@type": "Transition",
+   "label": "Opened",
+   "from": "urn:ujg:pod-drive:public-open-flow",
+   "to": "urn:ujg:pod-drive:public-done-exit",
+   "tags": [
+    "outcome"
+   ]
+  },
+  {
+   "@id": "urn:ujg:pod-drive:public-journey",
+   "@type": "Journey",
+   "label": "Share with everyone by link",
+   "defaultEntryRef": "urn:ujg:pod-drive:public-toggle-entry",
+   "entryRefs": [
+    "urn:ujg:pod-drive:public-toggle-entry",
+    "urn:ujg:pod-drive:public-link-entry"
+   ],
+   "stateRefs": [
+    "urn:ujg:pod-drive:public-box",
+    "urn:ujg:pod-drive:public-saving",
+    "urn:ujg:pod-drive:public-error",
+    "urn:ujg:pod-drive:public-public",
+    "urn:ujg:pod-drive:public-link",
+    "urn:ujg:pod-drive:public-copy-error",
+    "urn:ujg:pod-drive:public-copied",
+    "urn:ujg:pod-drive:public-open-flow"
+   ],
+   "transitionRefs": [
+    "urn:ujg:pod-drive:public-t1",
+    "urn:ujg:pod-drive:public-t2",
+    "urn:ujg:pod-drive:public-t3",
+    "urn:ujg:pod-drive:public-t4",
+    "urn:ujg:pod-drive:public-t5",
+    "urn:ujg:pod-drive:public-t6",
+    "urn:ujg:pod-drive:public-t7",
+    "urn:ujg:pod-drive:public-t8",
+    "urn:ujg:pod-drive:public-t9",
+    "urn:ujg:pod-drive:public-t10",
+    "urn:ujg:pod-drive:public-t11",
+    "urn:ujg:pod-drive:public-t12",
+    "urn:ujg:pod-drive:public-t13"
+   ],
+   "exitRefs": [
+    "urn:ujg:pod-drive:public-done-exit",
+    "urn:ujg:pod-drive:public-cancel-exit"
+   ]
+  },
+  {
+   "@id": "urn:ujg:pod-drive:linkopen-link-entry",
+   "@type": "JourneyEntry",
+   "label": "Link received from someone",
+   "stateRef": "urn:ujg:pod-drive:linkopen-address"
+  },
+  {
+   "@id": "urn:ujg:pod-drive:linkopen-address",
+   "@type": "State",
+   "label": "The link leads to the pod itself, not to Pod Drive; what appears is up to the pod server and the browser. Pod Drive has no page for links and no field to open one"
+  },
+  {
+   "@id": "urn:ujg:pod-drive:linkopen-opened-exit",
+   "@type": "JourneyExit",
+   "label": "File open"
+  },
+  {
+   "@id": "urn:ujg:pod-drive:linkopen-denied-exit",
+   "@type": "JourneyExit",
+   "label": "No access"
+  },
+  {
+   "@id": "urn:ujg:pod-drive:linkopen-t1",
+   "@type": "Transition",
+   "label": "Public access is on: readable without signing in",
+   "from": "urn:ujg:pod-drive:linkopen-address",
+   "to": "urn:ujg:pod-drive:linkopen-opened-exit",
+   "tags": [
+    "primary",
+    "outcome"
+   ]
+  },
+  {
+   "@id": "urn:ujg:pod-drive:linkopen-t2",
+   "@type": "Transition",
+   "label": "Public access is off (only copied, or taken back)",
+   "from": "urn:ujg:pod-drive:linkopen-address",
+   "to": "urn:ujg:pod-drive:linkopen-denied-exit",
+   "tags": [
+    "error"
+   ]
+  },
+  {
+   "@id": "urn:ujg:pod-drive:linkopen-journey",
+   "@type": "Journey",
+   "label": "Open a shared link (the other person)",
+   "defaultEntryRef": "urn:ujg:pod-drive:linkopen-link-entry",
+   "entryRefs": [
+    "urn:ujg:pod-drive:linkopen-link-entry"
+   ],
+   "stateRefs": [
+    "urn:ujg:pod-drive:linkopen-address"
+   ],
+   "transitionRefs": [
+    "urn:ujg:pod-drive:linkopen-t1",
+    "urn:ujg:pod-drive:linkopen-t2"
+   ],
+   "exitRefs": [
+    "urn:ujg:pod-drive:linkopen-opened-exit",
+    "urn:ujg:pod-drive:linkopen-denied-exit"
+   ]
+  },
+  {
+   "@id": "urn:ujg:pod-drive:access-start-entry",
+   "@type": "JourneyEntry",
+   "label": "The share dialog of an item that is already shared",
+   "stateRef": "urn:ujg:pod-drive:access-who"
+  },
+  {
+   "@id": "urn:ujg:pod-drive:access-who",
+   "@type": "State",
+   "label": "No list of people and no “remove” anywhere in Pod Drive; you have to know who has access"
+  },
+  {
+   "@id": "urn:ujg:pod-drive:access-retype",
+   "@type": "State",
+   "label": "Enter the same WebID again with another level: it replaces the old rule for this person"
+  },
+  {
+   "@id": "urn:ujg:pod-drive:access-own",
+   "@type": "State",
+   "label": "Your own WebID isn’t refused: “Can view” replaces your own full access to this item",
+   "tags": [
+    "error"
+   ]
+  },
+  {
+   "@id": "urn:ujg:pod-drive:access-untick",
+   "@type": "State",
+   "label": "“Anyone with the link can view” to be cleared; after a reload it is unticked although the item may be public, so tick and untick it"
+  },
+  {
+   "@id": "urn:ujg:pod-drive:access-error",
+   "@type": "State",
+   "label": "Toast “Could not grant access: …” or “Could not update public access: …”",
+   "tags": [
+    "error"
+   ]
+  },
+  {
+   "@id": "urn:ujg:pod-drive:access-person-stays",
+   "@type": "State",
+   "label": "The person can’t be removed here, only lowered to “Can view”; another app has to change the access rules",
+   "tags": [
+    "error"
+   ]
+  },
+  {
+   "@id": "urn:ujg:pod-drive:access-changed-exit",
+   "@type": "JourneyExit",
+   "label": "Access changed"
+  },
+  {
+   "@id": "urn:ujg:pod-drive:access-revoked-exit",
+   "@type": "JourneyExit",
+   "label": "Public access removed"
+  },
+  {
+   "@id": "urn:ujg:pod-drive:access-unchanged-exit",
+   "@type": "JourneyExit",
+   "label": "Access as before"
+  },
+  {
+   "@id": "urn:ujg:pod-drive:access-t1",
+   "@type": "Transition",
+   "label": "Give a person a different level",
+   "from": "urn:ujg:pod-drive:access-who",
+   "to": "urn:ujg:pod-drive:access-retype"
+  },
+  {
+   "@id": "urn:ujg:pod-drive:access-t2",
+   "@type": "Transition",
+   "label": "“Share”: toast “Access granted to …”; the person gets a second notification",
+   "from": "urn:ujg:pod-drive:access-retype",
+   "to": "urn:ujg:pod-drive:access-changed-exit",
+   "tags": [
+    "outcome",
+    "pod-write"
+   ]
+  },
+  {
+   "@id": "urn:ujg:pod-drive:access-t3",
+   "@type": "Transition",
+   "label": "Enter your own WebID",
+   "from": "urn:ujg:pod-drive:access-retype",
+   "to": "urn:ujg:pod-drive:access-own",
+   "tags": [
+    "error"
+   ]
+  },
+  {
+   "@id": "urn:ujg:pod-drive:access-t4",
+   "@type": "Transition",
+   "label": "“Share”: you can no longer save the file (“Could not save …”, 403). On a Community Solid Server the pod’s owner can still use “Share” and enter a higher level",
+   "from": "urn:ujg:pod-drive:access-own",
+   "to": "urn:ujg:pod-drive:access-changed-exit",
+   "tags": [
+    "error",
+    "pod-write"
+   ]
+  },
+  {
+   "@id": "urn:ujg:pod-drive:access-t5",
+   "@type": "Transition",
+   "label": "Correct the WebID",
+   "from": "urn:ujg:pod-drive:access-own",
+   "to": "urn:ujg:pod-drive:access-retype",
+   "tags": [
+    "back"
+   ]
+  },
+  {
+   "@id": "urn:ujg:pod-drive:access-t6",
+   "@type": "Transition",
+   "label": "Saving refused",
+   "from": "urn:ujg:pod-drive:access-retype",
+   "to": "urn:ujg:pod-drive:access-error",
+   "tags": [
+    "error"
+   ]
+  },
+  {
+   "@id": "urn:ujg:pod-drive:access-t7",
+   "@type": "Transition",
+   "label": "Stop sharing with everyone",
+   "from": "urn:ujg:pod-drive:access-who",
+   "to": "urn:ujg:pod-drive:access-untick",
+   "tags": [
+    "primary"
+   ]
+  },
+  {
+   "@id": "urn:ujg:pod-drive:access-t8",
+   "@type": "Transition",
+   "label": "Untick: toast “Public access removed.”; rules for single people stay",
+   "from": "urn:ujg:pod-drive:access-untick",
+   "to": "urn:ujg:pod-drive:access-revoked-exit",
+   "tags": [
+    "primary",
+    "outcome",
+    "pod-write"
+   ]
+  },
+  {
+   "@id": "urn:ujg:pod-drive:access-t9",
+   "@type": "Transition",
+   "label": "Saving refused",
+   "from": "urn:ujg:pod-drive:access-untick",
+   "to": "urn:ujg:pod-drive:access-error",
+   "tags": [
+    "error"
+   ]
+  },
+  {
+   "@id": "urn:ujg:pod-drive:access-t10",
+   "@type": "Transition",
+   "label": "Try again",
+   "from": "urn:ujg:pod-drive:access-error",
+   "to": "urn:ujg:pod-drive:access-who"
+  },
+  {
+   "@id": "urn:ujg:pod-drive:access-t11",
+   "@type": "Transition",
+   "label": "Take access away from one person",
+   "from": "urn:ujg:pod-drive:access-who",
+   "to": "urn:ujg:pod-drive:access-person-stays",
+   "tags": [
+    "error"
+   ]
+  },
+  {
+   "@id": "urn:ujg:pod-drive:access-t12",
+   "@type": "Transition",
+   "label": "At least lower it to “Can view”",
+   "from": "urn:ujg:pod-drive:access-person-stays",
+   "to": "urn:ujg:pod-drive:access-retype"
+  },
+  {
+   "@id": "urn:ujg:pod-drive:access-t13",
+   "@type": "Transition",
+   "label": "Leave it",
+   "from": "urn:ujg:pod-drive:access-person-stays",
+   "to": "urn:ujg:pod-drive:access-unchanged-exit"
+  },
+  {
+   "@id": "urn:ujg:pod-drive:access-t14",
+   "@type": "Transition",
+   "label": "Change nothing",
+   "from": "urn:ujg:pod-drive:access-who",
+   "to": "urn:ujg:pod-drive:access-unchanged-exit",
+   "tags": [
+    "cancel"
+   ]
+  },
+  {
+   "@id": "urn:ujg:pod-drive:access-journey",
+   "@type": "Journey",
+   "label": "Change or take back access",
+   "defaultEntryRef": "urn:ujg:pod-drive:access-start-entry",
+   "entryRefs": [
+    "urn:ujg:pod-drive:access-start-entry"
+   ],
+   "stateRefs": [
+    "urn:ujg:pod-drive:access-who",
+    "urn:ujg:pod-drive:access-retype",
+    "urn:ujg:pod-drive:access-own",
+    "urn:ujg:pod-drive:access-untick",
+    "urn:ujg:pod-drive:access-error",
+    "urn:ujg:pod-drive:access-person-stays"
+   ],
+   "transitionRefs": [
+    "urn:ujg:pod-drive:access-t1",
+    "urn:ujg:pod-drive:access-t2",
+    "urn:ujg:pod-drive:access-t3",
+    "urn:ujg:pod-drive:access-t4",
+    "urn:ujg:pod-drive:access-t5",
+    "urn:ujg:pod-drive:access-t6",
+    "urn:ujg:pod-drive:access-t7",
+    "urn:ujg:pod-drive:access-t8",
+    "urn:ujg:pod-drive:access-t9",
+    "urn:ujg:pod-drive:access-t10",
+    "urn:ujg:pod-drive:access-t11",
+    "urn:ujg:pod-drive:access-t12",
+    "urn:ujg:pod-drive:access-t13",
+    "urn:ujg:pod-drive:access-t14"
+   ],
+   "exitRefs": [
+    "urn:ujg:pod-drive:access-changed-exit",
+    "urn:ujg:pod-drive:access-revoked-exit",
+    "urn:ujg:pod-drive:access-unchanged-exit"
+   ]
+  },
+  {
+   "@id": "urn:ujg:pod-drive:received-signin-entry",
+   "@type": "JourneyEntry",
+   "label": "Signed in to Pod Drive with the WebID something was shared with",
+   "stateRef": "urn:ujg:pod-drive:received-loading"
+  },
+  {
+   "@id": "urn:ujg:pod-drive:received-loading",
+   "@type": "State",
+   "label": "“Shared with me”: “Loading…” while the own inbox is read, once per page load"
+  },
+  {
+   "@id": "urn:ujg:pod-drive:received-checking",
+   "@type": "State",
+   "label": "Every inbox message with an ActivityStreams object counts as a share; each address is tried"
+  },
+  {
+   "@id": "urn:ujg:pod-drive:received-none",
+   "@type": "State",
+   "label": "“Nothing shared yet”, also if the inbox can’t be read or the sender couldn’t notify you"
+  },
+  {
+   "@id": "urn:ujg:pod-drive:received-list",
+   "@type": "State",
+   "label": "Names of shared files and folders; the tooltip says “Shared by <WebID>”. No way to remove one; something shared twice appears twice, and messages from other apps appear too"
+  },
+  {
+   "@id": "urn:ujg:pod-drive:received-folder",
+   "@type": "State",
+   "label": "Shared folder open in the main area under “Welcome to Drive”; all buttons are offered whatever your access"
+  },
+  {
+   "@id": "urn:ujg:pod-drive:received-folder-error",
+   "@type": "State",
+   "label": "Error text with “Retry”: folder can’t be read any more",
+   "tags": [
+    "error"
+   ]
+  },
+  {
+   "@id": "urn:ujg:pod-drive:received-hidden",
+   "@type": "State",
+   "label": "Opened from My Vault or the Trash: a folder stays hidden behind it; in the vault a file ends in “Could not load preview: …”",
+   "tags": [
+    "error"
+   ]
+  },
+  {
+   "@id": "urn:ujg:pod-drive:received-preview-flow",
+   "@type": "CompositeState",
+   "label": "Preview, edit, replace, download",
+   "subjourneyRefs": [
+    "urn:ujg:pod-drive:preview-journey"
+   ]
+  },
+  {
+   "@id": "urn:ujg:pod-drive:received-back-exit",
+   "@type": "JourneyExit",
+   "label": "Back to the own files"
+  },
+  {
+   "@id": "urn:ujg:pod-drive:received-t1",
+   "@type": "Transition",
+   "label": "Inbox read",
+   "from": "urn:ujg:pod-drive:received-loading",
+   "to": "urn:ujg:pod-drive:received-checking",
+   "tags": [
+    "primary"
+   ]
+  },
+  {
+   "@id": "urn:ujg:pod-drive:received-t2",
+   "@type": "Transition",
+   "label": "No inbox or not readable",
+   "from": "urn:ujg:pod-drive:received-loading",
+   "to": "urn:ujg:pod-drive:received-none"
+  },
+  {
+   "@id": "urn:ujg:pod-drive:received-t3",
+   "@type": "Transition",
+   "label": "Address answers: listed",
+   "from": "urn:ujg:pod-drive:received-checking",
+   "to": "urn:ujg:pod-drive:received-list",
+   "tags": [
+    "primary"
+   ]
+  },
+  {
+   "@id": "urn:ujg:pod-drive:received-t4",
+   "@type": "Transition",
+   "label": "Nothing left to show",
+   "from": "urn:ujg:pod-drive:received-checking",
+   "to": "urn:ujg:pod-drive:received-none"
+  },
+  {
+   "@id": "urn:ujg:pod-drive:received-t5",
+   "@type": "Transition",
+   "label": "Address refuses (access taken back, file gone): the message is deleted from the inbox without a word, even if it came from another app",
+   "from": "urn:ujg:pod-drive:received-checking",
+   "to": "urn:ujg:pod-drive:received-checking",
+   "tags": [
+    "error",
+    "pod-write"
+   ]
+  },
+  {
+   "@id": "urn:ujg:pod-drive:received-t6",
+   "@type": "Transition",
+   "label": "Reload the page to look again",
+   "from": "urn:ujg:pod-drive:received-none",
+   "to": "urn:ujg:pod-drive:received-loading"
+  },
+  {
+   "@id": "urn:ujg:pod-drive:received-t7",
+   "@type": "Transition",
+   "label": "Go on with the own files",
+   "from": "urn:ujg:pod-drive:received-none",
+   "to": "urn:ujg:pod-drive:received-back-exit",
+   "tags": [
+    "back"
+   ]
+  },
+  {
+   "@id": "urn:ujg:pod-drive:received-t8",
+   "@type": "Transition",
+   "label": "Click a file",
+   "from": "urn:ujg:pod-drive:received-list",
+   "to": "urn:ujg:pod-drive:received-preview-flow",
+   "tags": [
+    "primary",
+    "outcome"
+   ]
+  },
+  {
+   "@id": "urn:ujg:pod-drive:received-t9",
+   "@type": "Transition",
+   "label": "Preview closed",
+   "from": "urn:ujg:pod-drive:received-preview-flow",
+   "to": "urn:ujg:pod-drive:received-list",
+   "tags": [
+    "back"
+   ]
+  },
+  {
+   "@id": "urn:ujg:pod-drive:received-t10",
+   "@type": "Transition",
+   "label": "Click a folder",
+   "from": "urn:ujg:pod-drive:received-list",
+   "to": "urn:ujg:pod-drive:received-folder",
+   "tags": [
+    "outcome"
+   ]
+  },
+  {
+   "@id": "urn:ujg:pod-drive:received-t11",
+   "@type": "Transition",
+   "label": "Click a folder that can’t be read",
+   "from": "urn:ujg:pod-drive:received-list",
+   "to": "urn:ujg:pod-drive:received-folder-error",
+   "tags": [
+    "error"
+   ]
+  },
+  {
+   "@id": "urn:ujg:pod-drive:received-t12",
+   "@type": "Transition",
+   "label": "Open a file in it (fails if only the folder itself was shared)",
+   "from": "urn:ujg:pod-drive:received-folder",
+   "to": "urn:ujg:pod-drive:received-preview-flow"
+  },
+  {
+   "@id": "urn:ujg:pod-drive:received-t13",
+   "@type": "Transition",
+   "label": "With edit access: upload, create, rename; a file you delete here goes to your own Trash",
+   "from": "urn:ujg:pod-drive:received-folder",
+   "to": "urn:ujg:pod-drive:received-folder",
+   "tags": [
+    "pod-write"
+   ]
+  },
+  {
+   "@id": "urn:ujg:pod-drive:received-t14",
+   "@type": "Transition",
+   "label": "“Retry” works",
+   "from": "urn:ujg:pod-drive:received-folder-error",
+   "to": "urn:ujg:pod-drive:received-folder"
+  },
+  {
+   "@id": "urn:ujg:pod-drive:received-t15",
+   "@type": "Transition",
+   "label": "“My Drive”",
+   "from": "urn:ujg:pod-drive:received-folder-error",
+   "to": "urn:ujg:pod-drive:received-back-exit",
+   "tags": [
+    "back"
+   ]
+  },
+  {
+   "@id": "urn:ujg:pod-drive:received-t16",
+   "@type": "Transition",
+   "label": "Click an item while My Vault or the Trash is open",
+   "from": "urn:ujg:pod-drive:received-list",
+   "to": "urn:ujg:pod-drive:received-hidden",
+   "tags": [
+    "error"
+   ]
+  },
+  {
+   "@id": "urn:ujg:pod-drive:received-t17",
+   "@type": "Transition",
+   "label": "“My Drive”, then click the item again",
+   "from": "urn:ujg:pod-drive:received-hidden",
+   "to": "urn:ujg:pod-drive:received-back-exit"
+  },
+  {
+   "@id": "urn:ujg:pod-drive:received-t18",
+   "@type": "Transition",
+   "label": "“My Drive”",
+   "from": "urn:ujg:pod-drive:received-folder",
+   "to": "urn:ujg:pod-drive:received-back-exit",
+   "tags": [
+    "back"
+   ]
+  },
+  {
+   "@id": "urn:ujg:pod-drive:received-t19",
+   "@type": "Transition",
+   "label": "Go on with the own files",
+   "from": "urn:ujg:pod-drive:received-list",
+   "to": "urn:ujg:pod-drive:received-back-exit",
+   "tags": [
+    "back"
+   ]
+  },
+  {
+   "@id": "urn:ujg:pod-drive:received-journey",
+   "@type": "Journey",
+   "label": "Shared with me (the other person’s side)",
+   "defaultEntryRef": "urn:ujg:pod-drive:received-signin-entry",
+   "entryRefs": [
+    "urn:ujg:pod-drive:received-signin-entry"
+   ],
+   "stateRefs": [
+    "urn:ujg:pod-drive:received-loading",
+    "urn:ujg:pod-drive:received-checking",
+    "urn:ujg:pod-drive:received-none",
+    "urn:ujg:pod-drive:received-list",
+    "urn:ujg:pod-drive:received-folder",
+    "urn:ujg:pod-drive:received-folder-error",
+    "urn:ujg:pod-drive:received-hidden",
+    "urn:ujg:pod-drive:received-preview-flow"
+   ],
+   "transitionRefs": [
+    "urn:ujg:pod-drive:received-t1",
+    "urn:ujg:pod-drive:received-t2",
+    "urn:ujg:pod-drive:received-t3",
+    "urn:ujg:pod-drive:received-t4",
+    "urn:ujg:pod-drive:received-t5",
+    "urn:ujg:pod-drive:received-t6",
+    "urn:ujg:pod-drive:received-t7",
+    "urn:ujg:pod-drive:received-t8",
+    "urn:ujg:pod-drive:received-t9",
+    "urn:ujg:pod-drive:received-t10",
+    "urn:ujg:pod-drive:received-t11",
+    "urn:ujg:pod-drive:received-t12",
+    "urn:ujg:pod-drive:received-t13",
+    "urn:ujg:pod-drive:received-t14",
+    "urn:ujg:pod-drive:received-t15",
+    "urn:ujg:pod-drive:received-t16",
+    "urn:ujg:pod-drive:received-t17",
+    "urn:ujg:pod-drive:received-t18",
+    "urn:ujg:pod-drive:received-t19"
+   ],
+   "exitRefs": [
+    "urn:ujg:pod-drive:received-back-exit"
+   ]
+  },
+  {
+   "@id": "urn:ujg:pod-drive:vault-open-entry",
+   "@type": "JourneyEntry",
+   "label": "“My Vault” in the sidebar",
+   "stateRef": "urn:ujg:pod-drive:vault-checking"
+  },
+  {
+   "@id": "urn:ujg:pod-drive:vault-checking",
+   "@type": "State",
+   "label": "Pod Drive looks at the account’s vault status (asked at start from the pod’s server) and at vault/.keystore"
+  },
+  {
+   "@id": "urn:ujg:pod-drive:vault-upgrade",
+   "@type": "State",
+   "label": "“Encrypted Vault”: available on the “Pro” plan at Private Data Pod"
+  },
+  {
+   "@id": "urn:ujg:pod-drive:vault-not-set-up",
+   "@type": "State",
+   "label": "Toast “Set up your vault on the Account page at privatedatapod.com first.”"
+  },
+  {
+   "@id": "urn:ujg:pod-drive:vault-approve",
+   "@type": "State",
+   "label": "“Vault Access Required”: approve this app once on the Account page at Private Data Pod"
+  },
+  {
+   "@id": "urn:ujg:pod-drive:vault-open-error",
+   "@type": "State",
+   "label": "Toast “Could not open vault: …” and the error with “Retry”, which does nothing",
+   "tags": [
+    "error"
+   ]
+  },
+  {
+   "@id": "urn:ujg:pod-drive:vault-list",
+   "@type": "State",
+   "label": "Vault open, “AES-256 encrypted”: a flat list of files, decrypted in the browser; no folders, renaming or sharing"
+  },
+  {
+   "@id": "urn:ujg:pod-drive:vault-plain",
+   "@type": "State",
+   "label": "Pod without a vault keystore (as on other providers): “Your vault is empty”",
+   "tags": [
+    "error"
+   ]
+  },
+  {
+   "@id": "urn:ujg:pod-drive:vault-preview",
+   "@type": "State",
+   "label": "Preview without editing, or download"
+  },
+  {
+   "@id": "urn:ujg:pod-drive:vault-uploading",
+   "@type": "State",
+   "label": "“Uploading …”: files are encrypted in the browser first"
+  },
+  {
+   "@id": "urn:ujg:pod-drive:vault-confirm",
+   "@type": "State",
+   "label": "“Delete permanently?” – the vault has no Trash"
+  },
+  {
+   "@id": "urn:ujg:pod-drive:vault-item-error",
+   "@type": "State",
+   "label": "Toast such as “Failed to upload \"…\" to vault: …” or “Could not delete \"…\" from vault: …”",
+   "tags": [
+    "error"
+   ]
+  },
+  {
+   "@id": "urn:ujg:pod-drive:vault-left-exit",
+   "@type": "JourneyExit",
+   "label": "Vault left"
+  },
+  {
+   "@id": "urn:ujg:pod-drive:vault-t1",
+   "@type": "Transition",
+   "label": "Plan without a vault",
+   "from": "urn:ujg:pod-drive:vault-checking",
+   "to": "urn:ujg:pod-drive:vault-upgrade"
+  },
+  {
+   "@id": "urn:ujg:pod-drive:vault-t2",
+   "@type": "Transition",
+   "label": "“Upgrade to Pro” (opens the website) or “Maybe later”",
+   "from": "urn:ujg:pod-drive:vault-upgrade",
+   "to": "urn:ujg:pod-drive:vault-left-exit",
+   "tags": [
+    "cancel"
+   ]
+  },
+  {
+   "@id": "urn:ujg:pod-drive:vault-t3",
+   "@type": "Transition",
+   "label": "Vault not set up yet",
+   "from": "urn:ujg:pod-drive:vault-checking",
+   "to": "urn:ujg:pod-drive:vault-not-set-up"
+  },
+  {
+   "@id": "urn:ujg:pod-drive:vault-t4",
+   "@type": "Transition",
+   "label": "Set it up on the website first",
+   "from": "urn:ujg:pod-drive:vault-not-set-up",
+   "to": "urn:ujg:pod-drive:vault-left-exit"
+  },
+  {
+   "@id": "urn:ujg:pod-drive:vault-t5",
+   "@type": "Transition",
+   "label": "This browser isn’t approved yet",
+   "from": "urn:ujg:pod-drive:vault-checking",
+   "to": "urn:ujg:pod-drive:vault-approve"
+  },
+  {
+   "@id": "urn:ujg:pod-drive:vault-t6",
+   "@type": "Transition",
+   "label": "“Open Account Page” (new tab) or “Close”; then open “My Vault” again",
+   "from": "urn:ujg:pod-drive:vault-approve",
+   "to": "urn:ujg:pod-drive:vault-left-exit"
+  },
+  {
+   "@id": "urn:ujg:pod-drive:vault-t7",
+   "@type": "Transition",
+   "label": "Keystore can’t be read",
+   "from": "urn:ujg:pod-drive:vault-checking",
+   "to": "urn:ujg:pod-drive:vault-open-error",
+   "tags": [
+    "error"
+   ]
+  },
+  {
+   "@id": "urn:ujg:pod-drive:vault-t8",
+   "@type": "Transition",
+   "label": "“My Drive”",
+   "from": "urn:ujg:pod-drive:vault-open-error",
+   "to": "urn:ujg:pod-drive:vault-left-exit",
+   "tags": [
+    "back"
+   ]
+  },
+  {
+   "@id": "urn:ujg:pod-drive:vault-t9",
+   "@type": "Transition",
+   "label": "Approved",
+   "from": "urn:ujg:pod-drive:vault-checking",
+   "to": "urn:ujg:pod-drive:vault-list",
+   "tags": [
+    "primary"
+   ]
+  },
+  {
+   "@id": "urn:ujg:pod-drive:vault-t10",
+   "@type": "Transition",
+   "label": "No keystore (404) and no approval found",
+   "from": "urn:ujg:pod-drive:vault-checking",
+   "to": "urn:ujg:pod-drive:vault-plain"
+  },
+  {
+   "@id": "urn:ujg:pod-drive:vault-t11",
+   "@type": "Transition",
+   "label": "“Upload files”: toast “Uploaded \"…\" to vault.”, but the file doesn’t appear in the list",
+   "from": "urn:ujg:pod-drive:vault-plain",
+   "to": "urn:ujg:pod-drive:vault-plain",
+   "tags": [
+    "error",
+    "pod-write"
+   ]
+  },
+  {
+   "@id": "urn:ujg:pod-drive:vault-t12",
+   "@type": "Transition",
+   "label": "“My Drive”",
+   "from": "urn:ujg:pod-drive:vault-plain",
+   "to": "urn:ujg:pod-drive:vault-left-exit",
+   "tags": [
+    "back"
+   ]
+  },
+  {
+   "@id": "urn:ujg:pod-drive:vault-t13",
+   "@type": "Transition",
+   "label": "Open or download a file",
+   "from": "urn:ujg:pod-drive:vault-list",
+   "to": "urn:ujg:pod-drive:vault-preview"
+  },
+  {
+   "@id": "urn:ujg:pod-drive:vault-t14",
+   "@type": "Transition",
+   "label": "Close",
+   "from": "urn:ujg:pod-drive:vault-preview",
+   "to": "urn:ujg:pod-drive:vault-list",
+   "tags": [
+    "back"
+   ]
+  },
+  {
+   "@id": "urn:ujg:pod-drive:vault-t15",
+   "@type": "Transition",
+   "label": "“Upload files”",
+   "from": "urn:ujg:pod-drive:vault-list",
+   "to": "urn:ujg:pod-drive:vault-uploading",
+   "tags": [
+    "primary",
+    "pod-write"
+   ]
+  },
+  {
+   "@id": "urn:ujg:pod-drive:vault-t16",
+   "@type": "Transition",
+   "label": "Toast “Uploaded \"…\" to vault.”",
+   "from": "urn:ujg:pod-drive:vault-uploading",
+   "to": "urn:ujg:pod-drive:vault-list",
+   "tags": [
+    "outcome"
+   ]
+  },
+  {
+   "@id": "urn:ujg:pod-drive:vault-t17",
+   "@type": "Transition",
+   "label": "Encrypting or saving fails",
+   "from": "urn:ujg:pod-drive:vault-uploading",
+   "to": "urn:ujg:pod-drive:vault-item-error",
+   "tags": [
+    "error"
+   ]
+  },
+  {
+   "@id": "urn:ujg:pod-drive:vault-t18",
+   "@type": "Transition",
+   "label": "Drop a folder on the vault: its files go to the My Drive folder behind it (“Uploaded n files.”)",
+   "from": "urn:ujg:pod-drive:vault-list",
+   "to": "urn:ujg:pod-drive:vault-list",
+   "tags": [
+    "error",
+    "pod-write"
+   ]
+  },
+  {
+   "@id": "urn:ujg:pod-drive:vault-t19",
+   "@type": "Transition",
+   "label": "“Move to Drive”: decrypted into My Drive, toast “Moved n files back to My Drive.”",
+   "from": "urn:ujg:pod-drive:vault-list",
+   "to": "urn:ujg:pod-drive:vault-list",
+   "tags": [
+    "pod-write"
+   ]
+  },
+  {
+   "@id": "urn:ujg:pod-drive:vault-t20",
+   "@type": "Transition",
+   "label": "“Delete”",
+   "from": "urn:ujg:pod-drive:vault-list",
+   "to": "urn:ujg:pod-drive:vault-confirm"
+  },
+  {
+   "@id": "urn:ujg:pod-drive:vault-t21",
+   "@type": "Transition",
+   "label": "Menu of a file that was already ticked: it acts on nothing (“Delete 0 items? This cannot be undone.”)",
+   "from": "urn:ujg:pod-drive:vault-list",
+   "to": "urn:ujg:pod-drive:vault-list",
+   "tags": [
+    "error"
+   ]
+  },
+  {
+   "@id": "urn:ujg:pod-drive:vault-t22",
+   "@type": "Transition",
+   "label": "“Delete”: toast “Deleted \"…\" from vault.”",
+   "from": "urn:ujg:pod-drive:vault-confirm",
+   "to": "urn:ujg:pod-drive:vault-list",
+   "tags": [
+    "delete",
+    "pod-write"
+   ]
+  },
+  {
+   "@id": "urn:ujg:pod-drive:vault-t23",
+   "@type": "Transition",
+   "label": "“Cancel”",
+   "from": "urn:ujg:pod-drive:vault-confirm",
+   "to": "urn:ujg:pod-drive:vault-list",
+   "tags": [
+    "cancel"
+   ]
+  },
+  {
+   "@id": "urn:ujg:pod-drive:vault-t24",
+   "@type": "Transition",
+   "label": "Server refuses",
+   "from": "urn:ujg:pod-drive:vault-confirm",
+   "to": "urn:ujg:pod-drive:vault-item-error",
+   "tags": [
+    "error"
+   ]
+  },
+  {
+   "@id": "urn:ujg:pod-drive:vault-t25",
+   "@type": "Transition",
+   "label": "Try again",
+   "from": "urn:ujg:pod-drive:vault-item-error",
+   "to": "urn:ujg:pod-drive:vault-list"
+  },
+  {
+   "@id": "urn:ujg:pod-drive:vault-t26",
+   "@type": "Transition",
+   "label": "“My Drive”",
+   "from": "urn:ujg:pod-drive:vault-list",
+   "to": "urn:ujg:pod-drive:vault-left-exit",
+   "tags": [
+    "back"
+   ]
+  },
+  {
+   "@id": "urn:ujg:pod-drive:vault-journey",
+   "@type": "Journey",
+   "label": "My Vault",
+   "defaultEntryRef": "urn:ujg:pod-drive:vault-open-entry",
+   "entryRefs": [
+    "urn:ujg:pod-drive:vault-open-entry"
+   ],
+   "stateRefs": [
+    "urn:ujg:pod-drive:vault-checking",
+    "urn:ujg:pod-drive:vault-upgrade",
+    "urn:ujg:pod-drive:vault-not-set-up",
+    "urn:ujg:pod-drive:vault-approve",
+    "urn:ujg:pod-drive:vault-open-error",
+    "urn:ujg:pod-drive:vault-list",
+    "urn:ujg:pod-drive:vault-plain",
+    "urn:ujg:pod-drive:vault-preview",
+    "urn:ujg:pod-drive:vault-uploading",
+    "urn:ujg:pod-drive:vault-confirm",
+    "urn:ujg:pod-drive:vault-item-error"
+   ],
+   "transitionRefs": [
+    "urn:ujg:pod-drive:vault-t1",
+    "urn:ujg:pod-drive:vault-t2",
+    "urn:ujg:pod-drive:vault-t3",
+    "urn:ujg:pod-drive:vault-t4",
+    "urn:ujg:pod-drive:vault-t5",
+    "urn:ujg:pod-drive:vault-t6",
+    "urn:ujg:pod-drive:vault-t7",
+    "urn:ujg:pod-drive:vault-t8",
+    "urn:ujg:pod-drive:vault-t9",
+    "urn:ujg:pod-drive:vault-t10",
+    "urn:ujg:pod-drive:vault-t11",
+    "urn:ujg:pod-drive:vault-t12",
+    "urn:ujg:pod-drive:vault-t13",
+    "urn:ujg:pod-drive:vault-t14",
+    "urn:ujg:pod-drive:vault-t15",
+    "urn:ujg:pod-drive:vault-t16",
+    "urn:ujg:pod-drive:vault-t17",
+    "urn:ujg:pod-drive:vault-t18",
+    "urn:ujg:pod-drive:vault-t19",
+    "urn:ujg:pod-drive:vault-t20",
+    "urn:ujg:pod-drive:vault-t21",
+    "urn:ujg:pod-drive:vault-t22",
+    "urn:ujg:pod-drive:vault-t23",
+    "urn:ujg:pod-drive:vault-t24",
+    "urn:ujg:pod-drive:vault-t25",
+    "urn:ujg:pod-drive:vault-t26"
+   ],
+   "exitRefs": [
+    "urn:ujg:pod-drive:vault-left-exit"
+   ]
+  },
+  {
+   "@id": "urn:ujg:pod-drive:tovault-start-entry",
+   "@type": "JourneyEntry",
+   "label": "“Move to Vault” or “Migrate all files to vault”",
+   "stateRef": "urn:ujg:pod-drive:tovault-dialog"
+  },
+  {
+   "@id": "urn:ujg:pod-drive:tovault-dialog",
+   "@type": "State",
+   "label": "“Move to Vault”: “Delete originals from My Drive after migrating” is ticked"
+  },
+  {
+   "@id": "urn:ujg:pod-drive:tovault-running",
+   "@type": "State",
+   "label": "“Migrating …”, file by file; can’t be closed"
+  },
+  {
+   "@id": "urn:ujg:pod-drive:tovault-result",
+   "@type": "State",
+   "label": "“n files moved to vault successfully.”"
+  },
+  {
+   "@id": "urn:ujg:pod-drive:tovault-failed",
+   "@type": "State",
+   "label": "“n files failed:” with the reason per file, or “Migration: …” when the vault isn’t available",
+   "tags": [
+    "error"
+   ]
+  },
+  {
+   "@id": "urn:ujg:pod-drive:tovault-done-exit",
+   "@type": "JourneyExit",
+   "label": "Dialog closed"
+  },
+  {
+   "@id": "urn:ujg:pod-drive:tovault-cancel-exit",
+   "@type": "JourneyExit",
+   "label": "Nothing moved"
+  },
+  {
+   "@id": "urn:ujg:pod-drive:tovault-t1",
+   "@type": "Transition",
+   "label": "“Move to Vault”",
+   "from": "urn:ujg:pod-drive:tovault-dialog",
+   "to": "urn:ujg:pod-drive:tovault-running",
+   "tags": [
+    "primary",
+    "pod-write"
+   ]
+  },
+  {
+   "@id": "urn:ujg:pod-drive:tovault-t2",
+   "@type": "Transition",
+   "label": "“Cancel”, × or Esc",
+   "from": "urn:ujg:pod-drive:tovault-dialog",
+   "to": "urn:ujg:pod-drive:tovault-cancel-exit",
+   "tags": [
+    "cancel"
+   ]
+  },
+  {
+   "@id": "urn:ujg:pod-drive:tovault-t3",
+   "@type": "Transition",
+   "label": "Files stored, originals deleted if ticked (not via the Trash)",
+   "from": "urn:ujg:pod-drive:tovault-running",
+   "to": "urn:ujg:pod-drive:tovault-result",
+   "tags": [
+    "primary",
+    "outcome"
+   ]
+  },
+  {
+   "@id": "urn:ujg:pod-drive:tovault-t4",
+   "@type": "Transition",
+   "label": "Pod without a vault keystore: stored, but Pod Drive doesn’t list them",
+   "from": "urn:ujg:pod-drive:tovault-running",
+   "to": "urn:ujg:pod-drive:tovault-result",
+   "tags": [
+    "error"
+   ]
+  },
+  {
+   "@id": "urn:ujg:pod-drive:tovault-t5",
+   "@type": "Transition",
+   "label": "No Pro plan, vault not set up or not approved, or single files fail",
+   "from": "urn:ujg:pod-drive:tovault-running",
+   "to": "urn:ujg:pod-drive:tovault-failed",
+   "tags": [
+    "error"
+   ]
+  },
+  {
+   "@id": "urn:ujg:pod-drive:tovault-t6",
+   "@type": "Transition",
+   "label": "“Done”",
+   "from": "urn:ujg:pod-drive:tovault-result",
+   "to": "urn:ujg:pod-drive:tovault-done-exit",
+   "tags": [
+    "primary"
+   ]
+  },
+  {
+   "@id": "urn:ujg:pod-drive:tovault-t7",
+   "@type": "Transition",
+   "label": "“Done”",
+   "from": "urn:ujg:pod-drive:tovault-failed",
+   "to": "urn:ujg:pod-drive:tovault-done-exit"
+  },
+  {
+   "@id": "urn:ujg:pod-drive:tovault-journey",
+   "@type": "Journey",
+   "label": "Move files to the vault",
+   "defaultEntryRef": "urn:ujg:pod-drive:tovault-start-entry",
+   "entryRefs": [
+    "urn:ujg:pod-drive:tovault-start-entry"
+   ],
+   "stateRefs": [
+    "urn:ujg:pod-drive:tovault-dialog",
+    "urn:ujg:pod-drive:tovault-running",
+    "urn:ujg:pod-drive:tovault-result",
+    "urn:ujg:pod-drive:tovault-failed"
+   ],
+   "transitionRefs": [
+    "urn:ujg:pod-drive:tovault-t1",
+    "urn:ujg:pod-drive:tovault-t2",
+    "urn:ujg:pod-drive:tovault-t3",
+    "urn:ujg:pod-drive:tovault-t4",
+    "urn:ujg:pod-drive:tovault-t5",
+    "urn:ujg:pod-drive:tovault-t6",
+    "urn:ujg:pod-drive:tovault-t7"
+   ],
+   "exitRefs": [
+    "urn:ujg:pod-drive:tovault-done-exit",
+    "urn:ujg:pod-drive:tovault-cancel-exit"
+   ]
+  },
+  {
+   "@id": "urn:ujg:pod-drive:support-start-entry",
+   "@type": "JourneyEntry",
+   "label": "“Get support”",
+   "stateRef": "urn:ujg:pod-drive:support-dialog"
+  },
+  {
+   "@id": "urn:ujg:pod-drive:support-dialog",
+   "@type": "State",
+   "label": "“Get Support”: “What went wrong?” and the attached details (WebID, open folder, browser, address, console errors)"
+  },
+  {
+   "@id": "urn:ujg:pod-drive:support-done-exit",
+   "@type": "JourneyExit",
+   "label": "Dialog closed"
+  },
+  {
+   "@id": "urn:ujg:pod-drive:support-t1",
+   "@type": "Transition",
+   "label": "“Open in Email Client”: a prepared message to support@privatedatapod.com",
+   "from": "urn:ujg:pod-drive:support-dialog",
+   "to": "urn:ujg:pod-drive:support-done-exit",
+   "tags": [
+    "primary",
+    "outcome"
+   ]
+  },
+  {
+   "@id": "urn:ujg:pod-drive:support-t2",
+   "@type": "Transition",
+   "label": "“Copy to Clipboard”: “✓ Copied!”",
+   "from": "urn:ujg:pod-drive:support-dialog",
+   "to": "urn:ujg:pod-drive:support-dialog"
+  },
+  {
+   "@id": "urn:ujg:pod-drive:support-t3",
+   "@type": "Transition",
+   "label": "“Cancel”, × or Esc",
+   "from": "urn:ujg:pod-drive:support-dialog",
+   "to": "urn:ujg:pod-drive:support-done-exit",
+   "tags": [
+    "cancel"
+   ]
+  },
+  {
+   "@id": "urn:ujg:pod-drive:support-journey",
+   "@type": "Journey",
+   "label": "Get support",
+   "defaultEntryRef": "urn:ujg:pod-drive:support-start-entry",
+   "entryRefs": [
+    "urn:ujg:pod-drive:support-start-entry"
+   ],
+   "stateRefs": [
+    "urn:ujg:pod-drive:support-dialog"
+   ],
+   "transitionRefs": [
+    "urn:ujg:pod-drive:support-t1",
+    "urn:ujg:pod-drive:support-t2",
+    "urn:ujg:pod-drive:support-t3"
+   ],
+   "exitRefs": [
+    "urn:ujg:pod-drive:support-done-exit"
+   ]
+  },
+  {
+   "@id": "urn:ujg:pod-drive:app-restoring-surface",
+   "@type": "Surface",
+   "graphNodeRef": "urn:ujg:pod-drive:app-restoring"
+  },
+  {
+   "@id": "urn:ujg:pod-drive:app-setup-surface",
+   "@type": "Surface",
+   "graphNodeRef": "urn:ujg:pod-drive:app-setup"
+  },
+  {
+   "@id": "urn:ujg:pod-drive:app-setup-error-surface",
+   "@type": "Surface",
+   "graphNodeRef": "urn:ujg:pod-drive:app-setup-error"
+  },
+  {
+   "@id": "urn:ujg:pod-drive:app-drive-surface",
+   "@type": "Surface",
+   "graphNodeRef": "urn:ujg:pod-drive:app-drive"
+  },
+  {
+   "@id": "urn:ujg:pod-drive:app-menu-surface",
+   "@type": "Surface",
+   "graphNodeRef": "urn:ujg:pod-drive:app-menu"
+  },
+  {
+   "@id": "urn:ujg:pod-drive:app-session-lost-surface",
+   "@type": "Surface",
+   "graphNodeRef": "urn:ujg:pod-drive:app-session-lost"
+  },
+  {
+   "@id": "urn:ujg:pod-drive:signin-form-surface",
+   "@type": "Surface",
+   "graphNodeRef": "urn:ujg:pod-drive:signin-form"
+  },
+  {
+   "@id": "urn:ujg:pod-drive:signin-custom-surface",
+   "@type": "Surface",
+   "graphNodeRef": "urn:ujg:pod-drive:signin-custom"
+  },
+  {
+   "@id": "urn:ujg:pod-drive:signin-redirecting-surface",
+   "@type": "Surface",
+   "graphNodeRef": "urn:ujg:pod-drive:signin-redirecting"
+  },
+  {
+   "@id": "urn:ujg:pod-drive:signin-error-surface",
+   "@type": "Surface",
+   "graphNodeRef": "urn:ujg:pod-drive:signin-error"
+  },
+  {
+   "@id": "urn:ujg:pod-drive:signin-provider-surface",
+   "@type": "Surface",
+   "graphNodeRef": "urn:ujg:pod-drive:signin-provider"
+  },
+  {
+   "@id": "urn:ujg:pod-drive:browse-loading-surface",
+   "@type": "Surface",
+   "graphNodeRef": "urn:ujg:pod-drive:browse-loading"
+  },
+  {
+   "@id": "urn:ujg:pod-drive:browse-list-surface",
+   "@type": "Surface",
+   "graphNodeRef": "urn:ujg:pod-drive:browse-list"
+  },
+  {
+   "@id": "urn:ujg:pod-drive:browse-welcome-surface",
+   "@type": "Surface",
+   "graphNodeRef": "urn:ujg:pod-drive:browse-welcome"
+  },
+  {
+   "@id": "urn:ujg:pod-drive:browse-empty-surface",
+   "@type": "Surface",
+   "graphNodeRef": "urn:ujg:pod-drive:browse-empty"
+  },
+  {
+   "@id": "urn:ujg:pod-drive:browse-error-surface",
+   "@type": "Surface",
+   "graphNodeRef": "urn:ujg:pod-drive:browse-error"
+  },
+  {
+   "@id": "urn:ujg:pod-drive:browse-search-surface",
+   "@type": "Surface",
+   "graphNodeRef": "urn:ujg:pod-drive:browse-search"
+  },
+  {
+   "@id": "urn:ujg:pod-drive:browse-selected-surface",
+   "@type": "Surface",
+   "graphNodeRef": "urn:ujg:pod-drive:browse-selected"
+  },
+  {
+   "@id": "urn:ujg:pod-drive:folder-dialog-surface",
+   "@type": "Surface",
+   "graphNodeRef": "urn:ujg:pod-drive:folder-dialog"
+  },
+  {
+   "@id": "urn:ujg:pod-drive:folder-creating-surface",
+   "@type": "Surface",
+   "graphNodeRef": "urn:ujg:pod-drive:folder-creating"
+  },
+  {
+   "@id": "urn:ujg:pod-drive:folder-error-surface",
+   "@type": "Surface",
+   "graphNodeRef": "urn:ujg:pod-drive:folder-error"
+  },
+  {
+   "@id": "urn:ujg:pod-drive:upload-picker-surface",
+   "@type": "Surface",
+   "graphNodeRef": "urn:ujg:pod-drive:upload-picker"
+  },
+  {
+   "@id": "urn:ujg:pod-drive:upload-drop-surface",
+   "@type": "Surface",
+   "graphNodeRef": "urn:ujg:pod-drive:upload-drop"
+  },
+  {
+   "@id": "urn:ujg:pod-drive:upload-uploading-surface",
+   "@type": "Surface",
+   "graphNodeRef": "urn:ujg:pod-drive:upload-uploading"
+  },
+  {
+   "@id": "urn:ujg:pod-drive:upload-folder-up-surface",
+   "@type": "Surface",
+   "graphNodeRef": "urn:ujg:pod-drive:upload-folder-up"
+  },
+  {
+   "@id": "urn:ujg:pod-drive:upload-file-error-surface",
+   "@type": "Surface",
+   "graphNodeRef": "urn:ujg:pod-drive:upload-file-error"
+  },
+  {
+   "@id": "urn:ujg:pod-drive:preview-kind-surface",
+   "@type": "Surface",
+   "graphNodeRef": "urn:ujg:pod-drive:preview-kind"
+  },
+  {
+   "@id": "urn:ujg:pod-drive:preview-loading-surface",
+   "@type": "Surface",
+   "graphNodeRef": "urn:ujg:pod-drive:preview-loading"
+  },
+  {
+   "@id": "urn:ujg:pod-drive:preview-shown-surface",
+   "@type": "Surface",
+   "graphNodeRef": "urn:ujg:pod-drive:preview-shown"
+  },
+  {
+   "@id": "urn:ujg:pod-drive:preview-unsupported-surface",
+   "@type": "Surface",
+   "graphNodeRef": "urn:ujg:pod-drive:preview-unsupported"
+  },
+  {
+   "@id": "urn:ujg:pod-drive:preview-error-surface",
+   "@type": "Surface",
+   "graphNodeRef": "urn:ujg:pod-drive:preview-error"
+  },
+  {
+   "@id": "urn:ujg:pod-drive:preview-editing-surface",
+   "@type": "Surface",
+   "graphNodeRef": "urn:ujg:pod-drive:preview-editing"
+  },
+  {
+   "@id": "urn:ujg:pod-drive:preview-save-error-surface",
+   "@type": "Surface",
+   "graphNodeRef": "urn:ujg:pod-drive:preview-save-error"
+  },
+  {
+   "@id": "urn:ujg:pod-drive:preview-replacing-surface",
+   "@type": "Surface",
+   "graphNodeRef": "urn:ujg:pod-drive:preview-replacing"
+  },
+  {
+   "@id": "urn:ujg:pod-drive:preview-downloading-surface",
+   "@type": "Surface",
+   "graphNodeRef": "urn:ujg:pod-drive:preview-downloading"
+  },
+  {
+   "@id": "urn:ujg:pod-drive:preview-download-error-surface",
+   "@type": "Surface",
+   "graphNodeRef": "urn:ujg:pod-drive:preview-download-error"
+  },
+  {
+   "@id": "urn:ujg:pod-drive:rename-dialog-surface",
+   "@type": "Surface",
+   "graphNodeRef": "urn:ujg:pod-drive:rename-dialog"
+  },
+  {
+   "@id": "urn:ujg:pod-drive:rename-renaming-surface",
+   "@type": "Surface",
+   "graphNodeRef": "urn:ujg:pod-drive:rename-renaming"
+  },
+  {
+   "@id": "urn:ujg:pod-drive:rename-folder-fail-surface",
+   "@type": "Surface",
+   "graphNodeRef": "urn:ujg:pod-drive:rename-folder-fail"
+  },
+  {
+   "@id": "urn:ujg:pod-drive:rename-error-surface",
+   "@type": "Surface",
+   "graphNodeRef": "urn:ujg:pod-drive:rename-error"
+  },
+  {
+   "@id": "urn:ujg:pod-drive:move-picker-surface",
+   "@type": "Surface",
+   "graphNodeRef": "urn:ujg:pod-drive:move-picker"
+  },
+  {
+   "@id": "urn:ujg:pod-drive:move-dropped-surface",
+   "@type": "Surface",
+   "graphNodeRef": "urn:ujg:pod-drive:move-dropped"
+  },
+  {
+   "@id": "urn:ujg:pod-drive:move-moving-surface",
+   "@type": "Surface",
+   "graphNodeRef": "urn:ujg:pod-drive:move-moving"
+  },
+  {
+   "@id": "urn:ujg:pod-drive:move-folder-skip-surface",
+   "@type": "Surface",
+   "graphNodeRef": "urn:ujg:pod-drive:move-folder-skip"
+  },
+  {
+   "@id": "urn:ujg:pod-drive:move-error-surface",
+   "@type": "Surface",
+   "graphNodeRef": "urn:ujg:pod-drive:move-error"
+  },
+  {
+   "@id": "urn:ujg:pod-drive:delete-sorting-surface",
+   "@type": "Surface",
+   "graphNodeRef": "urn:ujg:pod-drive:delete-sorting"
+  },
+  {
+   "@id": "urn:ujg:pod-drive:delete-trashing-surface",
+   "@type": "Surface",
+   "graphNodeRef": "urn:ujg:pod-drive:delete-trashing"
+  },
+  {
+   "@id": "urn:ujg:pod-drive:delete-confirm-surface",
+   "@type": "Surface",
+   "graphNodeRef": "urn:ujg:pod-drive:delete-confirm"
+  },
+  {
+   "@id": "urn:ujg:pod-drive:delete-deleting-surface",
+   "@type": "Surface",
+   "graphNodeRef": "urn:ujg:pod-drive:delete-deleting"
+  },
+  {
+   "@id": "urn:ujg:pod-drive:delete-error-surface",
+   "@type": "Surface",
+   "graphNodeRef": "urn:ujg:pod-drive:delete-error"
+  },
+  {
+   "@id": "urn:ujg:pod-drive:trash-loading-surface",
+   "@type": "Surface",
+   "graphNodeRef": "urn:ujg:pod-drive:trash-loading"
+  },
+  {
+   "@id": "urn:ujg:pod-drive:trash-list-surface",
+   "@type": "Surface",
+   "graphNodeRef": "urn:ujg:pod-drive:trash-list"
+  },
+  {
+   "@id": "urn:ujg:pod-drive:trash-empty-surface",
+   "@type": "Surface",
+   "graphNodeRef": "urn:ujg:pod-drive:trash-empty"
+  },
+  {
+   "@id": "urn:ujg:pod-drive:trash-confirm-surface",
+   "@type": "Surface",
+   "graphNodeRef": "urn:ujg:pod-drive:trash-confirm"
+  },
+  {
+   "@id": "urn:ujg:pod-drive:trash-error-surface",
+   "@type": "Surface",
+   "graphNodeRef": "urn:ujg:pod-drive:trash-error"
+  },
+  {
+   "@id": "urn:ujg:pod-drive:share-dialog-surface",
+   "@type": "Surface",
+   "graphNodeRef": "urn:ujg:pod-drive:share-dialog"
+  },
+  {
+   "@id": "urn:ujg:pod-drive:person-form-surface",
+   "@type": "Surface",
+   "graphNodeRef": "urn:ujg:pod-drive:person-form"
+  },
+  {
+   "@id": "urn:ujg:pod-drive:person-granting-surface",
+   "@type": "Surface",
+   "graphNodeRef": "urn:ujg:pod-drive:person-granting"
+  },
+  {
+   "@id": "urn:ujg:pod-drive:person-grant-error-surface",
+   "@type": "Surface",
+   "graphNodeRef": "urn:ujg:pod-drive:person-grant-error"
+  },
+  {
+   "@id": "urn:ujg:pod-drive:person-notifying-surface",
+   "@type": "Surface",
+   "graphNodeRef": "urn:ujg:pod-drive:person-notifying"
+  },
+  {
+   "@id": "urn:ujg:pod-drive:person-notify-error-surface",
+   "@type": "Surface",
+   "graphNodeRef": "urn:ujg:pod-drive:person-notify-error"
+  },
+  {
+   "@id": "urn:ujg:pod-drive:public-box-surface",
+   "@type": "Surface",
+   "graphNodeRef": "urn:ujg:pod-drive:public-box"
+  },
+  {
+   "@id": "urn:ujg:pod-drive:public-saving-surface",
+   "@type": "Surface",
+   "graphNodeRef": "urn:ujg:pod-drive:public-saving"
+  },
+  {
+   "@id": "urn:ujg:pod-drive:public-error-surface",
+   "@type": "Surface",
+   "graphNodeRef": "urn:ujg:pod-drive:public-error"
+  },
+  {
+   "@id": "urn:ujg:pod-drive:public-public-surface",
+   "@type": "Surface",
+   "graphNodeRef": "urn:ujg:pod-drive:public-public"
+  },
+  {
+   "@id": "urn:ujg:pod-drive:public-link-surface",
+   "@type": "Surface",
+   "graphNodeRef": "urn:ujg:pod-drive:public-link"
+  },
+  {
+   "@id": "urn:ujg:pod-drive:public-copy-error-surface",
+   "@type": "Surface",
+   "graphNodeRef": "urn:ujg:pod-drive:public-copy-error"
+  },
+  {
+   "@id": "urn:ujg:pod-drive:public-copied-surface",
+   "@type": "Surface",
+   "graphNodeRef": "urn:ujg:pod-drive:public-copied"
+  },
+  {
+   "@id": "urn:ujg:pod-drive:linkopen-address-surface",
+   "@type": "Surface",
+   "graphNodeRef": "urn:ujg:pod-drive:linkopen-address"
+  },
+  {
+   "@id": "urn:ujg:pod-drive:access-who-surface",
+   "@type": "Surface",
+   "graphNodeRef": "urn:ujg:pod-drive:access-who"
+  },
+  {
+   "@id": "urn:ujg:pod-drive:access-retype-surface",
+   "@type": "Surface",
+   "graphNodeRef": "urn:ujg:pod-drive:access-retype"
+  },
+  {
+   "@id": "urn:ujg:pod-drive:access-own-surface",
+   "@type": "Surface",
+   "graphNodeRef": "urn:ujg:pod-drive:access-own"
+  },
+  {
+   "@id": "urn:ujg:pod-drive:access-untick-surface",
+   "@type": "Surface",
+   "graphNodeRef": "urn:ujg:pod-drive:access-untick"
+  },
+  {
+   "@id": "urn:ujg:pod-drive:access-error-surface",
+   "@type": "Surface",
+   "graphNodeRef": "urn:ujg:pod-drive:access-error"
+  },
+  {
+   "@id": "urn:ujg:pod-drive:access-person-stays-surface",
+   "@type": "Surface",
+   "graphNodeRef": "urn:ujg:pod-drive:access-person-stays"
+  },
+  {
+   "@id": "urn:ujg:pod-drive:received-loading-surface",
+   "@type": "Surface",
+   "graphNodeRef": "urn:ujg:pod-drive:received-loading"
+  },
+  {
+   "@id": "urn:ujg:pod-drive:received-checking-surface",
+   "@type": "Surface",
+   "graphNodeRef": "urn:ujg:pod-drive:received-checking"
+  },
+  {
+   "@id": "urn:ujg:pod-drive:received-none-surface",
+   "@type": "Surface",
+   "graphNodeRef": "urn:ujg:pod-drive:received-none"
+  },
+  {
+   "@id": "urn:ujg:pod-drive:received-list-surface",
+   "@type": "Surface",
+   "graphNodeRef": "urn:ujg:pod-drive:received-list"
+  },
+  {
+   "@id": "urn:ujg:pod-drive:received-folder-surface",
+   "@type": "Surface",
+   "graphNodeRef": "urn:ujg:pod-drive:received-folder"
+  },
+  {
+   "@id": "urn:ujg:pod-drive:received-folder-error-surface",
+   "@type": "Surface",
+   "graphNodeRef": "urn:ujg:pod-drive:received-folder-error"
+  },
+  {
+   "@id": "urn:ujg:pod-drive:received-hidden-surface",
+   "@type": "Surface",
+   "graphNodeRef": "urn:ujg:pod-drive:received-hidden"
+  },
+  {
+   "@id": "urn:ujg:pod-drive:vault-checking-surface",
+   "@type": "Surface",
+   "graphNodeRef": "urn:ujg:pod-drive:vault-checking"
+  },
+  {
+   "@id": "urn:ujg:pod-drive:vault-upgrade-surface",
+   "@type": "Surface",
+   "graphNodeRef": "urn:ujg:pod-drive:vault-upgrade"
+  },
+  {
+   "@id": "urn:ujg:pod-drive:vault-not-set-up-surface",
+   "@type": "Surface",
+   "graphNodeRef": "urn:ujg:pod-drive:vault-not-set-up"
+  },
+  {
+   "@id": "urn:ujg:pod-drive:vault-approve-surface",
+   "@type": "Surface",
+   "graphNodeRef": "urn:ujg:pod-drive:vault-approve"
+  },
+  {
+   "@id": "urn:ujg:pod-drive:vault-open-error-surface",
+   "@type": "Surface",
+   "graphNodeRef": "urn:ujg:pod-drive:vault-open-error"
+  },
+  {
+   "@id": "urn:ujg:pod-drive:vault-list-surface",
+   "@type": "Surface",
+   "graphNodeRef": "urn:ujg:pod-drive:vault-list"
+  },
+  {
+   "@id": "urn:ujg:pod-drive:vault-plain-surface",
+   "@type": "Surface",
+   "graphNodeRef": "urn:ujg:pod-drive:vault-plain"
+  },
+  {
+   "@id": "urn:ujg:pod-drive:vault-preview-surface",
+   "@type": "Surface",
+   "graphNodeRef": "urn:ujg:pod-drive:vault-preview"
+  },
+  {
+   "@id": "urn:ujg:pod-drive:vault-uploading-surface",
+   "@type": "Surface",
+   "graphNodeRef": "urn:ujg:pod-drive:vault-uploading"
+  },
+  {
+   "@id": "urn:ujg:pod-drive:vault-confirm-surface",
+   "@type": "Surface",
+   "graphNodeRef": "urn:ujg:pod-drive:vault-confirm"
+  },
+  {
+   "@id": "urn:ujg:pod-drive:vault-item-error-surface",
+   "@type": "Surface",
+   "graphNodeRef": "urn:ujg:pod-drive:vault-item-error"
+  },
+  {
+   "@id": "urn:ujg:pod-drive:tovault-dialog-surface",
+   "@type": "Surface",
+   "graphNodeRef": "urn:ujg:pod-drive:tovault-dialog"
+  },
+  {
+   "@id": "urn:ujg:pod-drive:tovault-running-surface",
+   "@type": "Surface",
+   "graphNodeRef": "urn:ujg:pod-drive:tovault-running"
+  },
+  {
+   "@id": "urn:ujg:pod-drive:tovault-result-surface",
+   "@type": "Surface",
+   "graphNodeRef": "urn:ujg:pod-drive:tovault-result"
+  },
+  {
+   "@id": "urn:ujg:pod-drive:tovault-failed-surface",
+   "@type": "Surface",
+   "graphNodeRef": "urn:ujg:pod-drive:tovault-failed"
+  },
+  {
+   "@id": "urn:ujg:pod-drive:support-dialog-surface",
+   "@type": "Surface",
+   "graphNodeRef": "urn:ujg:pod-drive:support-dialog"
+  }
+ ]
+}

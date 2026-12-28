@@ -1,0 +1,1379 @@
+{
+ "@context": [
+  "https://ujg.specs.openuji.org/ed/ns/core.context.jsonld",
+  "https://ujg.specs.openuji.org/ed/ns/graph.context.jsonld",
+  "https://ujg.specs.openuji.org/ed/ns/surface.context.jsonld",
+  "https://solid-app-gallery.mpeters.dev/journeys/ujg-ref-keys.context.jsonld"
+ ],
+ "@id": "urn:ujg:securedialog",
+ "@type": "UJGDocument",
+ "nodes": [
+  {
+   "@id": "urn:ujg:securedialog:web",
+   "@type": "Touchpoint",
+   "label": "SecureDiaLog (web)",
+   "journeyRefs": [
+    "urn:ujg:securedialog:app-journey",
+    "urn:ujg:securedialog:signin-journey",
+    "urn:ujg:securedialog:key-journey",
+    "urn:ujg:securedialog:survey-journey",
+    "urn:ujg:securedialog:charts-journey",
+    "urn:ujg:securedialog:data-journey",
+    "urn:ujg:securedialog:map-journey",
+    "urn:ujg:securedialog:settings-journey"
+   ]
+  },
+  {
+   "@id": "urn:ujg:securedialog:browser",
+   "@type": "Touchpoint",
+   "label": "Browser window of the pod provider",
+   "journeyRefs": [
+    "urn:ujg:securedialog:provider-journey"
+   ]
+  },
+  {
+   "@id": "urn:ujg:securedialog:app-open-entry",
+   "@type": "JourneyEntry",
+   "label": "Open SecureDiaLog (web)",
+   "stateRef": "urn:ujg:securedialog:app-start"
+  },
+  {
+   "@id": "urn:ujg:securedialog:app-start",
+   "@type": "State",
+   "label": "Start on the login page; nothing can be used without a pod"
+  },
+  {
+   "@id": "urn:ujg:securedialog:app-signin-flow",
+   "@type": "CompositeState",
+   "label": "Log in to a pod",
+   "subjourneyRefs": [
+    "urn:ujg:securedialog:signin-journey"
+   ]
+  },
+  {
+   "@id": "urn:ujg:securedialog:app-home",
+   "@type": "State",
+   "label": "“Start with SecureDialog”: cards for the pages; bar at the bottom with “HOME”, “SURVEY”, “CHARTS”, “DATA”, “MAP”, “SETTINGS”"
+  },
+  {
+   "@id": "urn:ujg:securedialog:app-survey-flow",
+   "@type": "CompositeState",
+   "label": "Health survey",
+   "subjourneyRefs": [
+    "urn:ujg:securedialog:survey-journey"
+   ]
+  },
+  {
+   "@id": "urn:ujg:securedialog:app-charts-flow",
+   "@type": "CompositeState",
+   "label": "“CHARTS”",
+   "subjourneyRefs": [
+    "urn:ujg:securedialog:charts-journey"
+   ]
+  },
+  {
+   "@id": "urn:ujg:securedialog:app-data-flow",
+   "@type": "CompositeState",
+   "label": "“DATA”",
+   "subjourneyRefs": [
+    "urn:ujg:securedialog:data-journey"
+   ]
+  },
+  {
+   "@id": "urn:ujg:securedialog:app-map-flow",
+   "@type": "CompositeState",
+   "label": "“MAP”",
+   "subjourneyRefs": [
+    "urn:ujg:securedialog:map-journey"
+   ]
+  },
+  {
+   "@id": "urn:ujg:securedialog:app-settings-flow",
+   "@type": "CompositeState",
+   "label": "“SETTINGS”",
+   "subjourneyRefs": [
+    "urn:ujg:securedialog:settings-journey"
+   ]
+  },
+  {
+   "@id": "urn:ujg:securedialog:app-t1",
+   "@type": "Transition",
+   "label": "“Login”",
+   "from": "urn:ujg:securedialog:app-start",
+   "to": "urn:ujg:securedialog:app-signin-flow",
+   "tags": [
+    "primary"
+   ]
+  },
+  {
+   "@id": "urn:ujg:securedialog:app-t2",
+   "@type": "Transition",
+   "label": "Logged in and key accepted",
+   "from": "urn:ujg:securedialog:app-signin-flow",
+   "to": "urn:ujg:securedialog:app-home",
+   "tags": [
+    "outcome"
+   ]
+  },
+  {
+   "@id": "urn:ujg:securedialog:app-t3",
+   "@type": "Transition",
+   "label": "Card “Survey Page” or “SURVEY”",
+   "from": "urn:ujg:securedialog:app-home",
+   "to": "urn:ujg:securedialog:app-survey-flow",
+   "tags": [
+    "primary"
+   ]
+  },
+  {
+   "@id": "urn:ujg:securedialog:app-t4",
+   "@type": "Transition",
+   "label": "“SURVEY” in the bar before the first survey: nothing happens (tested); the card works",
+   "from": "urn:ujg:securedialog:app-home",
+   "to": "urn:ujg:securedialog:app-home",
+   "tags": [
+    "error"
+   ]
+  },
+  {
+   "@id": "urn:ujg:securedialog:app-t5",
+   "@type": "Transition",
+   "label": "“CHARTS”",
+   "from": "urn:ujg:securedialog:app-home",
+   "to": "urn:ujg:securedialog:app-charts-flow"
+  },
+  {
+   "@id": "urn:ujg:securedialog:app-t6",
+   "@type": "Transition",
+   "label": "“DATA”",
+   "from": "urn:ujg:securedialog:app-home",
+   "to": "urn:ujg:securedialog:app-data-flow"
+  },
+  {
+   "@id": "urn:ujg:securedialog:app-t7",
+   "@type": "Transition",
+   "label": "“MAP”",
+   "from": "urn:ujg:securedialog:app-home",
+   "to": "urn:ujg:securedialog:app-map-flow"
+  },
+  {
+   "@id": "urn:ujg:securedialog:app-t8",
+   "@type": "Transition",
+   "label": "“SETTINGS”",
+   "from": "urn:ujg:securedialog:app-home",
+   "to": "urn:ujg:securedialog:app-settings-flow"
+  },
+  {
+   "@id": "urn:ujg:securedialog:app-t9",
+   "@type": "Transition",
+   "label": "“HOME”",
+   "from": "urn:ujg:securedialog:app-survey-flow",
+   "to": "urn:ujg:securedialog:app-home",
+   "tags": [
+    "back"
+   ]
+  },
+  {
+   "@id": "urn:ujg:securedialog:app-t10",
+   "@type": "Transition",
+   "label": "“HOME”",
+   "from": "urn:ujg:securedialog:app-charts-flow",
+   "to": "urn:ujg:securedialog:app-home",
+   "tags": [
+    "back"
+   ]
+  },
+  {
+   "@id": "urn:ujg:securedialog:app-t11",
+   "@type": "Transition",
+   "label": "“HOME”",
+   "from": "urn:ujg:securedialog:app-data-flow",
+   "to": "urn:ujg:securedialog:app-home",
+   "tags": [
+    "back"
+   ]
+  },
+  {
+   "@id": "urn:ujg:securedialog:app-t12",
+   "@type": "Transition",
+   "label": "“HOME”",
+   "from": "urn:ujg:securedialog:app-map-flow",
+   "to": "urn:ujg:securedialog:app-home",
+   "tags": [
+    "back"
+   ]
+  },
+  {
+   "@id": "urn:ujg:securedialog:app-t13",
+   "@type": "Transition",
+   "label": "“HOME”",
+   "from": "urn:ujg:securedialog:app-settings-flow",
+   "to": "urn:ujg:securedialog:app-home",
+   "tags": [
+    "back"
+   ]
+  },
+  {
+   "@id": "urn:ujg:securedialog:app-t14",
+   "@type": "Transition",
+   "label": "Logged out",
+   "from": "urn:ujg:securedialog:app-settings-flow",
+   "to": "urn:ujg:securedialog:app-start"
+  },
+  {
+   "@id": "urn:ujg:securedialog:app-journey",
+   "@type": "Journey",
+   "label": "SecureDiaLog (start and main menu)",
+   "defaultEntryRef": "urn:ujg:securedialog:app-open-entry",
+   "entryRefs": [
+    "urn:ujg:securedialog:app-open-entry"
+   ],
+   "stateRefs": [
+    "urn:ujg:securedialog:app-start",
+    "urn:ujg:securedialog:app-signin-flow",
+    "urn:ujg:securedialog:app-home",
+    "urn:ujg:securedialog:app-survey-flow",
+    "urn:ujg:securedialog:app-charts-flow",
+    "urn:ujg:securedialog:app-data-flow",
+    "urn:ujg:securedialog:app-map-flow",
+    "urn:ujg:securedialog:app-settings-flow"
+   ],
+   "transitionRefs": [
+    "urn:ujg:securedialog:app-t1",
+    "urn:ujg:securedialog:app-t2",
+    "urn:ujg:securedialog:app-t3",
+    "urn:ujg:securedialog:app-t4",
+    "urn:ujg:securedialog:app-t5",
+    "urn:ujg:securedialog:app-t6",
+    "urn:ujg:securedialog:app-t7",
+    "urn:ujg:securedialog:app-t8",
+    "urn:ujg:securedialog:app-t9",
+    "urn:ujg:securedialog:app-t10",
+    "urn:ujg:securedialog:app-t11",
+    "urn:ujg:securedialog:app-t12",
+    "urn:ujg:securedialog:app-t13",
+    "urn:ujg:securedialog:app-t14"
+   ]
+  },
+  {
+   "@id": "urn:ujg:securedialog:signin-page-entry",
+   "@type": "JourneyEntry",
+   "label": "Login page",
+   "stateRef": "urn:ujg:securedialog:signin-page"
+  },
+  {
+   "@id": "urn:ujg:securedialog:signin-page",
+   "@type": "State",
+   "label": "Login page: one field for the WebID, such as “https://pods.solidcommunity.au/pat-smith”, and “Login”"
+  },
+  {
+   "@id": "urn:ujg:securedialog:signin-invalid",
+   "@type": "State",
+   "label": "“Warning”: “Invalid webId”"
+  },
+  {
+   "@id": "urn:ujg:securedialog:signin-down",
+   "@type": "State",
+   "label": "“Oops!”: “The server may be down. Please try again later.”"
+  },
+  {
+   "@id": "urn:ujg:securedialog:signin-provider",
+   "@type": "CompositeState",
+   "label": "Login and consent at the pod provider",
+   "subjourneyRefs": [
+    "urn:ujg:securedialog:provider-journey"
+   ]
+  },
+  {
+   "@id": "urn:ujg:securedialog:signin-stuck",
+   "@type": "State",
+   "label": "Still the login page: after the consent the provider's window ends on a missing page (/callback.html, 404) if the app was opened at the listed address https://securedialog.solidcommunity.au/. At …/securedialog/ it works"
+  },
+  {
+   "@id": "urn:ujg:securedialog:signin-key-flow",
+   "@type": "CompositeState",
+   "label": "Encryption key",
+   "subjourneyRefs": [
+    "urn:ujg:securedialog:key-journey"
+   ]
+  },
+  {
+   "@id": "urn:ujg:securedialog:signin-done-exit",
+   "@type": "JourneyExit",
+   "label": "Logged in, in the app"
+  },
+  {
+   "@id": "urn:ujg:securedialog:signin-t1",
+   "@type": "Transition",
+   "label": "Something that is no address",
+   "from": "urn:ujg:securedialog:signin-page",
+   "to": "urn:ujg:securedialog:signin-invalid",
+   "tags": [
+    "error"
+   ]
+  },
+  {
+   "@id": "urn:ujg:securedialog:signin-t2",
+   "@type": "Transition",
+   "label": "“Try again”",
+   "from": "urn:ujg:securedialog:signin-invalid",
+   "to": "urn:ujg:securedialog:signin-page",
+   "tags": [
+    "back"
+   ]
+  },
+  {
+   "@id": "urn:ujg:securedialog:signin-t3",
+   "@type": "Transition",
+   "label": "Server not found",
+   "from": "urn:ujg:securedialog:signin-page",
+   "to": "urn:ujg:securedialog:signin-down",
+   "tags": [
+    "error"
+   ]
+  },
+  {
+   "@id": "urn:ujg:securedialog:signin-t4",
+   "@type": "Transition",
+   "label": "“OK”",
+   "from": "urn:ujg:securedialog:signin-down",
+   "to": "urn:ujg:securedialog:signin-page",
+   "tags": [
+    "back"
+   ]
+  },
+  {
+   "@id": "urn:ujg:securedialog:signin-t5",
+   "@type": "Transition",
+   "label": "“Login”: the provider opens in a window of its own",
+   "from": "urn:ujg:securedialog:signin-page",
+   "to": "urn:ujg:securedialog:signin-provider",
+   "tags": [
+    "primary"
+   ]
+  },
+  {
+   "@id": "urn:ujg:securedialog:signin-t6",
+   "@type": "Transition",
+   "label": "Allowed, app opened at the listed address (tested)",
+   "from": "urn:ujg:securedialog:signin-provider",
+   "to": "urn:ujg:securedialog:signin-stuck",
+   "tags": [
+    "error"
+   ]
+  },
+  {
+   "@id": "urn:ujg:securedialog:signin-t7",
+   "@type": "Transition",
+   "label": "Close the window and open the app at …/securedialog/",
+   "from": "urn:ujg:securedialog:signin-stuck",
+   "to": "urn:ujg:securedialog:signin-page"
+  },
+  {
+   "@id": "urn:ujg:securedialog:signin-t8",
+   "@type": "Transition",
+   "label": "Allowed, app opened at …/securedialog/",
+   "from": "urn:ujg:securedialog:signin-provider",
+   "to": "urn:ujg:securedialog:signin-key-flow",
+   "tags": [
+    "primary"
+   ]
+  },
+  {
+   "@id": "urn:ujg:securedialog:signin-t9",
+   "@type": "Transition",
+   "label": "Refused or window closed",
+   "from": "urn:ujg:securedialog:signin-provider",
+   "to": "urn:ujg:securedialog:signin-page",
+   "tags": [
+    "cancel"
+   ]
+  },
+  {
+   "@id": "urn:ujg:securedialog:signin-t10",
+   "@type": "Transition",
+   "label": "Key accepted",
+   "from": "urn:ujg:securedialog:signin-key-flow",
+   "to": "urn:ujg:securedialog:signin-done-exit",
+   "tags": [
+    "outcome"
+   ]
+  },
+  {
+   "@id": "urn:ujg:securedialog:signin-t11",
+   "@type": "Transition",
+   "label": "“Logout”",
+   "from": "urn:ujg:securedialog:signin-key-flow",
+   "to": "urn:ujg:securedialog:signin-page",
+   "tags": [
+    "cancel"
+   ]
+  },
+  {
+   "@id": "urn:ujg:securedialog:signin-journey",
+   "@type": "Journey",
+   "label": "Log in to a pod",
+   "defaultEntryRef": "urn:ujg:securedialog:signin-page-entry",
+   "entryRefs": [
+    "urn:ujg:securedialog:signin-page-entry"
+   ],
+   "stateRefs": [
+    "urn:ujg:securedialog:signin-page",
+    "urn:ujg:securedialog:signin-invalid",
+    "urn:ujg:securedialog:signin-down",
+    "urn:ujg:securedialog:signin-provider",
+    "urn:ujg:securedialog:signin-stuck",
+    "urn:ujg:securedialog:signin-key-flow"
+   ],
+   "transitionRefs": [
+    "urn:ujg:securedialog:signin-t1",
+    "urn:ujg:securedialog:signin-t2",
+    "urn:ujg:securedialog:signin-t3",
+    "urn:ujg:securedialog:signin-t4",
+    "urn:ujg:securedialog:signin-t5",
+    "urn:ujg:securedialog:signin-t6",
+    "urn:ujg:securedialog:signin-t7",
+    "urn:ujg:securedialog:signin-t8",
+    "urn:ujg:securedialog:signin-t9",
+    "urn:ujg:securedialog:signin-t10",
+    "urn:ujg:securedialog:signin-t11"
+   ],
+   "exitRefs": [
+    "urn:ujg:securedialog:signin-done-exit"
+   ]
+  },
+  {
+   "@id": "urn:ujg:securedialog:provider-arrive-entry",
+   "@type": "JourneyEntry",
+   "label": "Arrive from SecureDiaLog",
+   "stateRef": "urn:ujg:securedialog:provider-login"
+  },
+  {
+   "@id": "urn:ujg:securedialog:provider-login",
+   "@type": "State",
+   "label": "The provider's own login page"
+  },
+  {
+   "@id": "urn:ujg:securedialog:provider-consent",
+   "@type": "State",
+   "label": "The provider asks for consent. It shows only a random ID, no name of the app, because the app registers itself anew at each login"
+  },
+  {
+   "@id": "urn:ujg:securedialog:provider-ok-exit",
+   "@type": "JourneyExit",
+   "label": "Allowed: back to SecureDiaLog"
+  },
+  {
+   "@id": "urn:ujg:securedialog:provider-no-exit",
+   "@type": "JourneyExit",
+   "label": "Not allowed or window closed"
+  },
+  {
+   "@id": "urn:ujg:securedialog:provider-t1",
+   "@type": "Transition",
+   "label": "Log in",
+   "from": "urn:ujg:securedialog:provider-login",
+   "to": "urn:ujg:securedialog:provider-consent",
+   "tags": [
+    "primary"
+   ]
+  },
+  {
+   "@id": "urn:ujg:securedialog:provider-t2",
+   "@type": "Transition",
+   "label": "Allow",
+   "from": "urn:ujg:securedialog:provider-consent",
+   "to": "urn:ujg:securedialog:provider-ok-exit",
+   "tags": [
+    "primary",
+    "outcome"
+   ]
+  },
+  {
+   "@id": "urn:ujg:securedialog:provider-t3",
+   "@type": "Transition",
+   "label": "Close the window",
+   "from": "urn:ujg:securedialog:provider-login",
+   "to": "urn:ujg:securedialog:provider-no-exit",
+   "tags": [
+    "cancel"
+   ]
+  },
+  {
+   "@id": "urn:ujg:securedialog:provider-t4",
+   "@type": "Transition",
+   "label": "Refuse",
+   "from": "urn:ujg:securedialog:provider-consent",
+   "to": "urn:ujg:securedialog:provider-no-exit",
+   "tags": [
+    "cancel"
+   ]
+  },
+  {
+   "@id": "urn:ujg:securedialog:provider-journey",
+   "@type": "Journey",
+   "label": "Login at the pod provider (browser)",
+   "defaultEntryRef": "urn:ujg:securedialog:provider-arrive-entry",
+   "entryRefs": [
+    "urn:ujg:securedialog:provider-arrive-entry"
+   ],
+   "stateRefs": [
+    "urn:ujg:securedialog:provider-login",
+    "urn:ujg:securedialog:provider-consent"
+   ],
+   "transitionRefs": [
+    "urn:ujg:securedialog:provider-t1",
+    "urn:ujg:securedialog:provider-t2",
+    "urn:ujg:securedialog:provider-t3",
+    "urn:ujg:securedialog:provider-t4"
+   ],
+   "exitRefs": [
+    "urn:ujg:securedialog:provider-ok-exit",
+    "urn:ujg:securedialog:provider-no-exit"
+   ]
+  },
+  {
+   "@id": "urn:ujg:securedialog:key-ask-entry",
+   "@type": "JourneyEntry",
+   "label": "Logged in",
+   "stateRef": "urn:ujg:securedialog:key-page"
+  },
+  {
+   "@id": "urn:ujg:securedialog:key-page",
+   "@type": "State",
+   "label": "“For your privacy please provide an encryption key that SecureDiaLog will use to encrypt your data …”: one field, “Start Now”, “Logout”. It doesn't say whether a key exists already"
+  },
+  {
+   "@id": "urn:ujg:securedialog:key-wrong",
+   "@type": "State",
+   "label": "“Warning”: “You didn't enter your enc-key or the key is not correct”"
+  },
+  {
+   "@id": "urn:ujg:securedialog:key-ok-exit",
+   "@type": "JourneyExit",
+   "label": "Key accepted"
+  },
+  {
+   "@id": "urn:ujg:securedialog:key-out-exit",
+   "@type": "JourneyExit",
+   "label": "Back to the login page"
+  },
+  {
+   "@id": "urn:ujg:securedialog:key-t1",
+   "@type": "Transition",
+   "label": "“Start Now” for the first time, or after a logout: this becomes the key; a check value for it is written to encryption/enc-keys.ttl at the top of the pod",
+   "from": "urn:ujg:securedialog:key-page",
+   "to": "urn:ujg:securedialog:key-ok-exit",
+   "tags": [
+    "primary",
+    "outcome",
+    "pod-write"
+   ]
+  },
+  {
+   "@id": "urn:ujg:securedialog:key-t2",
+   "@type": "Transition",
+   "label": "“Start Now” with the key in use",
+   "from": "urn:ujg:securedialog:key-page",
+   "to": "urn:ujg:securedialog:key-ok-exit",
+   "tags": [
+    "outcome"
+   ]
+  },
+  {
+   "@id": "urn:ujg:securedialog:key-t3",
+   "@type": "Transition",
+   "label": "“Start Now” with another key while one is in use",
+   "from": "urn:ujg:securedialog:key-page",
+   "to": "urn:ujg:securedialog:key-wrong",
+   "tags": [
+    "error"
+   ]
+  },
+  {
+   "@id": "urn:ujg:securedialog:key-t4",
+   "@type": "Transition",
+   "label": "“Try again”",
+   "from": "urn:ujg:securedialog:key-wrong",
+   "to": "urn:ujg:securedialog:key-page",
+   "tags": [
+    "back"
+   ]
+  },
+  {
+   "@id": "urn:ujg:securedialog:key-t5",
+   "@type": "Transition",
+   "label": "“Logout”",
+   "from": "urn:ujg:securedialog:key-page",
+   "to": "urn:ujg:securedialog:key-out-exit",
+   "tags": [
+    "cancel"
+   ]
+  },
+  {
+   "@id": "urn:ujg:securedialog:key-journey",
+   "@type": "Journey",
+   "label": "Encryption key",
+   "defaultEntryRef": "urn:ujg:securedialog:key-ask-entry",
+   "entryRefs": [
+    "urn:ujg:securedialog:key-ask-entry"
+   ],
+   "stateRefs": [
+    "urn:ujg:securedialog:key-page",
+    "urn:ujg:securedialog:key-wrong"
+   ],
+   "transitionRefs": [
+    "urn:ujg:securedialog:key-t1",
+    "urn:ujg:securedialog:key-t2",
+    "urn:ujg:securedialog:key-t3",
+    "urn:ujg:securedialog:key-t4",
+    "urn:ujg:securedialog:key-t5"
+   ],
+   "exitRefs": [
+    "urn:ujg:securedialog:key-ok-exit",
+    "urn:ujg:securedialog:key-out-exit"
+   ]
+  },
+  {
+   "@id": "urn:ujg:securedialog:survey-card-entry",
+   "@type": "JourneyEntry",
+   "label": "First survey",
+   "stateRef": "urn:ujg:securedialog:survey-form"
+  },
+  {
+   "@id": "urn:ujg:securedialog:survey-again-entry",
+   "@type": "JourneyEntry",
+   "label": "Another survey on the same day",
+   "stateRef": "urn:ujg:securedialog:survey-again"
+  },
+  {
+   "@id": "urn:ujg:securedialog:survey-form",
+   "@type": "State",
+   "label": "Questions: blood pressure, heart rate, weight, strength from 0 to 3, blood glucose before and after a meal; “Pick a date and time” for an earlier day"
+  },
+  {
+   "@id": "urn:ujg:securedialog:survey-invalid",
+   "@type": "State",
+   "label": "“Invalid systolic value” below the field"
+  },
+  {
+   "@id": "urn:ujg:securedialog:survey-empty",
+   "@type": "State",
+   "label": "“An empty report can not be submitted, pls answer at least one question”"
+  },
+  {
+   "@id": "urn:ujg:securedialog:survey-thanks",
+   "@type": "State",
+   "label": "“Thank you for reporting your condition today”"
+  },
+  {
+   "@id": "urn:ujg:securedialog:survey-again",
+   "@type": "State",
+   "label": "“Would you like to submit a new report?” with the time of the last one: “New report”, “Come back tmr”"
+  },
+  {
+   "@id": "urn:ujg:securedialog:survey-done-exit",
+   "@type": "JourneyExit",
+   "label": "Back in the app"
+  },
+  {
+   "@id": "urn:ujg:securedialog:survey-t1",
+   "@type": "Transition",
+   "label": "“Pick a date and time”",
+   "from": "urn:ujg:securedialog:survey-form",
+   "to": "urn:ujg:securedialog:survey-form"
+  },
+  {
+   "@id": "urn:ujg:securedialog:survey-t2",
+   "@type": "Transition",
+   "label": "Value out of range, such as 999",
+   "from": "urn:ujg:securedialog:survey-form",
+   "to": "urn:ujg:securedialog:survey-invalid",
+   "tags": [
+    "error"
+   ]
+  },
+  {
+   "@id": "urn:ujg:securedialog:survey-t3",
+   "@type": "Transition",
+   "label": "Correct it",
+   "from": "urn:ujg:securedialog:survey-invalid",
+   "to": "urn:ujg:securedialog:survey-form"
+  },
+  {
+   "@id": "urn:ujg:securedialog:survey-t4",
+   "@type": "Transition",
+   "label": "“Submit” without a valid answer",
+   "from": "urn:ujg:securedialog:survey-form",
+   "to": "urn:ujg:securedialog:survey-empty",
+   "tags": [
+    "error"
+   ]
+  },
+  {
+   "@id": "urn:ujg:securedialog:survey-t5",
+   "@type": "Transition",
+   "label": "“Continue”",
+   "from": "urn:ujg:securedialog:survey-empty",
+   "to": "urn:ujg:securedialog:survey-form",
+   "tags": [
+    "back"
+   ]
+  },
+  {
+   "@id": "urn:ujg:securedialog:survey-t6",
+   "@type": "Transition",
+   "label": "“Submit”: one file per survey in secureDiaLog/survey/, answers encrypted. File name and secureDiaLog/common.ttl show date and time unencrypted",
+   "from": "urn:ujg:securedialog:survey-form",
+   "to": "urn:ujg:securedialog:survey-thanks",
+   "tags": [
+    "primary",
+    "outcome",
+    "pod-write"
+   ]
+  },
+  {
+   "@id": "urn:ujg:securedialog:survey-t7",
+   "@type": "Transition",
+   "label": "“Continue”",
+   "from": "urn:ujg:securedialog:survey-thanks",
+   "to": "urn:ujg:securedialog:survey-done-exit",
+   "tags": [
+    "outcome"
+   ]
+  },
+  {
+   "@id": "urn:ujg:securedialog:survey-t8",
+   "@type": "Transition",
+   "label": "“New report”",
+   "from": "urn:ujg:securedialog:survey-again",
+   "to": "urn:ujg:securedialog:survey-form",
+   "tags": [
+    "primary"
+   ]
+  },
+  {
+   "@id": "urn:ujg:securedialog:survey-t9",
+   "@type": "Transition",
+   "label": "“Come back tmr”",
+   "from": "urn:ujg:securedialog:survey-again",
+   "to": "urn:ujg:securedialog:survey-done-exit",
+   "tags": [
+    "cancel"
+   ]
+  },
+  {
+   "@id": "urn:ujg:securedialog:survey-t10",
+   "@type": "Transition",
+   "label": "Another page in the bar",
+   "from": "urn:ujg:securedialog:survey-form",
+   "to": "urn:ujg:securedialog:survey-done-exit",
+   "tags": [
+    "back"
+   ]
+  },
+  {
+   "@id": "urn:ujg:securedialog:survey-journey",
+   "@type": "Journey",
+   "label": "Health survey",
+   "defaultEntryRef": "urn:ujg:securedialog:survey-card-entry",
+   "entryRefs": [
+    "urn:ujg:securedialog:survey-card-entry",
+    "urn:ujg:securedialog:survey-again-entry"
+   ],
+   "stateRefs": [
+    "urn:ujg:securedialog:survey-form",
+    "urn:ujg:securedialog:survey-invalid",
+    "urn:ujg:securedialog:survey-empty",
+    "urn:ujg:securedialog:survey-thanks",
+    "urn:ujg:securedialog:survey-again"
+   ],
+   "transitionRefs": [
+    "urn:ujg:securedialog:survey-t1",
+    "urn:ujg:securedialog:survey-t2",
+    "urn:ujg:securedialog:survey-t3",
+    "urn:ujg:securedialog:survey-t4",
+    "urn:ujg:securedialog:survey-t5",
+    "urn:ujg:securedialog:survey-t6",
+    "urn:ujg:securedialog:survey-t7",
+    "urn:ujg:securedialog:survey-t8",
+    "urn:ujg:securedialog:survey-t9",
+    "urn:ujg:securedialog:survey-t10"
+   ],
+   "exitRefs": [
+    "urn:ujg:securedialog:survey-done-exit"
+   ]
+  },
+  {
+   "@id": "urn:ujg:securedialog:charts-tab-entry",
+   "@type": "JourneyEntry",
+   "label": "“CHARTS”",
+   "stateRef": "urn:ujg:securedialog:charts-page"
+  },
+  {
+   "@id": "urn:ujg:securedialog:charts-first-entry",
+   "@type": "JourneyEntry",
+   "label": "“CHARTS” before the first survey",
+   "stateRef": "urn:ujg:securedialog:charts-nodata"
+  },
+  {
+   "@id": "urn:ujg:securedialog:charts-page",
+   "@type": "State",
+   "label": "“Welcome to your POD”: a chart per value for the last 15 days"
+  },
+  {
+   "@id": "urn:ujg:securedialog:charts-nodata",
+   "@type": "State",
+   "label": "“Ops, something wrong when fetching your reports' data (::>_<::)”: “The data analysis function will only start working after reporting at least one Q&A survey”, “Logout”"
+  },
+  {
+   "@id": "urn:ujg:securedialog:charts-away-exit",
+   "@type": "JourneyExit",
+   "label": "Another page of the app"
+  },
+  {
+   "@id": "urn:ujg:securedialog:charts-out-exit",
+   "@type": "JourneyExit",
+   "label": "Logged out"
+  },
+  {
+   "@id": "urn:ujg:securedialog:charts-t1",
+   "@type": "Transition",
+   "label": "Refresh button",
+   "from": "urn:ujg:securedialog:charts-page",
+   "to": "urn:ujg:securedialog:charts-page"
+  },
+  {
+   "@id": "urn:ujg:securedialog:charts-t2",
+   "@type": "Transition",
+   "label": "Another page in the bar",
+   "from": "urn:ujg:securedialog:charts-page",
+   "to": "urn:ujg:securedialog:charts-away-exit",
+   "tags": [
+    "outcome"
+   ]
+  },
+  {
+   "@id": "urn:ujg:securedialog:charts-t3",
+   "@type": "Transition",
+   "label": "Another page in the bar",
+   "from": "urn:ujg:securedialog:charts-nodata",
+   "to": "urn:ujg:securedialog:charts-away-exit",
+   "tags": [
+    "back"
+   ]
+  },
+  {
+   "@id": "urn:ujg:securedialog:charts-t4",
+   "@type": "Transition",
+   "label": "“Logout”",
+   "from": "urn:ujg:securedialog:charts-nodata",
+   "to": "urn:ujg:securedialog:charts-out-exit"
+  },
+  {
+   "@id": "urn:ujg:securedialog:charts-journey",
+   "@type": "Journey",
+   "label": "Charts",
+   "defaultEntryRef": "urn:ujg:securedialog:charts-tab-entry",
+   "entryRefs": [
+    "urn:ujg:securedialog:charts-tab-entry",
+    "urn:ujg:securedialog:charts-first-entry"
+   ],
+   "stateRefs": [
+    "urn:ujg:securedialog:charts-page",
+    "urn:ujg:securedialog:charts-nodata"
+   ],
+   "transitionRefs": [
+    "urn:ujg:securedialog:charts-t1",
+    "urn:ujg:securedialog:charts-t2",
+    "urn:ujg:securedialog:charts-t3",
+    "urn:ujg:securedialog:charts-t4"
+   ],
+   "exitRefs": [
+    "urn:ujg:securedialog:charts-away-exit",
+    "urn:ujg:securedialog:charts-out-exit"
+   ]
+  },
+  {
+   "@id": "urn:ujg:securedialog:data-tab-entry",
+   "@type": "JourneyEntry",
+   "label": "“DATA”",
+   "stateRef": "urn:ujg:securedialog:data-table"
+  },
+  {
+   "@id": "urn:ujg:securedialog:data-first-entry",
+   "@type": "JourneyEntry",
+   "label": "“DATA” before the first survey",
+   "stateRef": "urn:ujg:securedialog:data-nodata"
+  },
+  {
+   "@id": "urn:ujg:securedialog:data-return-entry",
+   "@type": "JourneyEntry",
+   "label": "“DATA” after a new login with another key",
+   "stateRef": "urn:ujg:securedialog:data-unreadable"
+  },
+  {
+   "@id": "urn:ujg:securedialog:data-table",
+   "@type": "State",
+   "label": "“Historical data in your Pod”: one row per survey, “Export to CSV”, “Import from CSV”"
+  },
+  {
+   "@id": "urn:ujg:securedialog:data-nodata",
+   "@type": "State",
+   "label": "“Ops, something wrong when fetching your reports' data (::>_<::)”, as if there were no survey"
+  },
+  {
+   "@id": "urn:ujg:securedialog:data-unreadable",
+   "@type": "State",
+   "label": "The same message although surveys are in the pod: they were encrypted with the earlier key"
+  },
+  {
+   "@id": "urn:ujg:securedialog:data-export",
+   "@type": "State",
+   "label": "“Enter Filename”: “Cancel”, “Export”"
+  },
+  {
+   "@id": "urn:ujg:securedialog:data-deleted",
+   "@type": "State",
+   "label": "Table without the row"
+  },
+  {
+   "@id": "urn:ujg:securedialog:data-away-exit",
+   "@type": "JourneyExit",
+   "label": "Another page of the app"
+  },
+  {
+   "@id": "urn:ujg:securedialog:data-t1",
+   "@type": "Transition",
+   "label": "“Export to CSV”",
+   "from": "urn:ujg:securedialog:data-table",
+   "to": "urn:ujg:securedialog:data-export",
+   "tags": [
+    "primary"
+   ]
+  },
+  {
+   "@id": "urn:ujg:securedialog:data-t2",
+   "@type": "Transition",
+   "label": "“Export”: unencrypted file, named “default_export.csv.csv” if the field is empty",
+   "from": "urn:ujg:securedialog:data-export",
+   "to": "urn:ujg:securedialog:data-table",
+   "tags": [
+    "outcome"
+   ]
+  },
+  {
+   "@id": "urn:ujg:securedialog:data-t3",
+   "@type": "Transition",
+   "label": "“Cancel”",
+   "from": "urn:ujg:securedialog:data-export",
+   "to": "urn:ujg:securedialog:data-table",
+   "tags": [
+    "cancel"
+   ]
+  },
+  {
+   "@id": "urn:ujg:securedialog:data-t4",
+   "@type": "Transition",
+   "label": "“Import from CSV”: nothing was imported in the test, and no message appeared",
+   "from": "urn:ujg:securedialog:data-table",
+   "to": "urn:ujg:securedialog:data-table",
+   "tags": [
+    "error"
+   ]
+  },
+  {
+   "@id": "urn:ujg:securedialog:data-t5",
+   "@type": "Transition",
+   "label": "Bin: the survey is deleted at once, without a question",
+   "from": "urn:ujg:securedialog:data-table",
+   "to": "urn:ujg:securedialog:data-deleted",
+   "tags": [
+    "delete",
+    "pod-write"
+   ]
+  },
+  {
+   "@id": "urn:ujg:securedialog:data-t6",
+   "@type": "Transition",
+   "label": "Another page in the bar",
+   "from": "urn:ujg:securedialog:data-deleted",
+   "to": "urn:ujg:securedialog:data-away-exit"
+  },
+  {
+   "@id": "urn:ujg:securedialog:data-t7",
+   "@type": "Transition",
+   "label": "Another page in the bar",
+   "from": "urn:ujg:securedialog:data-table",
+   "to": "urn:ujg:securedialog:data-away-exit"
+  },
+  {
+   "@id": "urn:ujg:securedialog:data-t8",
+   "@type": "Transition",
+   "label": "Another page in the bar",
+   "from": "urn:ujg:securedialog:data-nodata",
+   "to": "urn:ujg:securedialog:data-away-exit",
+   "tags": [
+    "back"
+   ]
+  },
+  {
+   "@id": "urn:ujg:securedialog:data-t9",
+   "@type": "Transition",
+   "label": "Another page in the bar",
+   "from": "urn:ujg:securedialog:data-unreadable",
+   "to": "urn:ujg:securedialog:data-away-exit",
+   "tags": [
+    "back"
+   ]
+  },
+  {
+   "@id": "urn:ujg:securedialog:data-journey",
+   "@type": "Journey",
+   "label": "Table, export and import",
+   "defaultEntryRef": "urn:ujg:securedialog:data-tab-entry",
+   "entryRefs": [
+    "urn:ujg:securedialog:data-tab-entry",
+    "urn:ujg:securedialog:data-first-entry",
+    "urn:ujg:securedialog:data-return-entry"
+   ],
+   "stateRefs": [
+    "urn:ujg:securedialog:data-table",
+    "urn:ujg:securedialog:data-nodata",
+    "urn:ujg:securedialog:data-unreadable",
+    "urn:ujg:securedialog:data-export",
+    "urn:ujg:securedialog:data-deleted"
+   ],
+   "transitionRefs": [
+    "urn:ujg:securedialog:data-t1",
+    "urn:ujg:securedialog:data-t2",
+    "urn:ujg:securedialog:data-t3",
+    "urn:ujg:securedialog:data-t4",
+    "urn:ujg:securedialog:data-t5",
+    "urn:ujg:securedialog:data-t6",
+    "urn:ujg:securedialog:data-t7",
+    "urn:ujg:securedialog:data-t8",
+    "urn:ujg:securedialog:data-t9"
+   ],
+   "exitRefs": [
+    "urn:ujg:securedialog:data-away-exit"
+   ]
+  },
+  {
+   "@id": "urn:ujg:securedialog:map-tab-entry",
+   "@type": "JourneyEntry",
+   "label": "“MAP”",
+   "stateRef": "urn:ujg:securedialog:map-page"
+  },
+  {
+   "@id": "urn:ujg:securedialog:map-page",
+   "@type": "State",
+   "label": "Map from OpenStreetMap (blocked in the test) with a mark; −, locate, +. Without a recorded place it shows a fixed point near Canberra"
+  },
+  {
+   "@id": "urn:ujg:securedialog:map-away-exit",
+   "@type": "JourneyExit",
+   "label": "Another page of the app"
+  },
+  {
+   "@id": "urn:ujg:securedialog:map-t1",
+   "@type": "Transition",
+   "label": "−, + or locate",
+   "from": "urn:ujg:securedialog:map-page",
+   "to": "urn:ujg:securedialog:map-page",
+   "tags": [
+    "primary"
+   ]
+  },
+  {
+   "@id": "urn:ujg:securedialog:map-t2",
+   "@type": "Transition",
+   "label": "Another page in the bar",
+   "from": "urn:ujg:securedialog:map-page",
+   "to": "urn:ujg:securedialog:map-away-exit",
+   "tags": [
+    "back"
+   ]
+  },
+  {
+   "@id": "urn:ujg:securedialog:map-journey",
+   "@type": "Journey",
+   "label": "Map",
+   "defaultEntryRef": "urn:ujg:securedialog:map-tab-entry",
+   "entryRefs": [
+    "urn:ujg:securedialog:map-tab-entry"
+   ],
+   "stateRefs": [
+    "urn:ujg:securedialog:map-page"
+   ],
+   "transitionRefs": [
+    "urn:ujg:securedialog:map-t1",
+    "urn:ujg:securedialog:map-t2"
+   ],
+   "exitRefs": [
+    "urn:ujg:securedialog:map-away-exit"
+   ]
+  },
+  {
+   "@id": "urn:ujg:securedialog:settings-tab-entry",
+   "@type": "JourneyEntry",
+   "label": "“SETTINGS”",
+   "stateRef": "urn:ujg:securedialog:settings-page"
+  },
+  {
+   "@id": "urn:ujg:securedialog:settings-page",
+   "@type": "State",
+   "label": "“Your Information”: encryption key (hidden, eye button), WebID, each with “SAVE”; “Capture Location” (off at first) and how often; “Last Survey Time”; “Logout”"
+  },
+  {
+   "@id": "urn:ujg:securedialog:settings-location",
+   "@type": "State",
+   "label": "“Capture Location” is on"
+  },
+  {
+   "@id": "urn:ujg:securedialog:settings-logout",
+   "@type": "State",
+   "label": "“Are you sure to logout?”: “Emm, not yet”, “Goodbye”. It doesn't say that the key's check value is deleted in the pod"
+  },
+  {
+   "@id": "urn:ujg:securedialog:settings-away-exit",
+   "@type": "JourneyExit",
+   "label": "Another page of the app"
+  },
+  {
+   "@id": "urn:ujg:securedialog:settings-out-exit",
+   "@type": "JourneyExit",
+   "label": "Logged out: login page"
+  },
+  {
+   "@id": "urn:ujg:securedialog:settings-t1",
+   "@type": "Transition",
+   "label": "“SAVE” at the key or WebID (not tested)",
+   "from": "urn:ujg:securedialog:settings-page",
+   "to": "urn:ujg:securedialog:settings-page"
+  },
+  {
+   "@id": "urn:ujg:securedialog:settings-t2",
+   "@type": "Transition",
+   "label": "Switch on: the browser asks for the location. Places are to be saved in the pod, encrypted (code); none was seen within 75 seconds",
+   "from": "urn:ujg:securedialog:settings-page",
+   "to": "urn:ujg:securedialog:settings-location"
+  },
+  {
+   "@id": "urn:ujg:securedialog:settings-t3",
+   "@type": "Transition",
+   "label": "Switch off",
+   "from": "urn:ujg:securedialog:settings-location",
+   "to": "urn:ujg:securedialog:settings-page",
+   "tags": [
+    "back"
+   ]
+  },
+  {
+   "@id": "urn:ujg:securedialog:settings-t4",
+   "@type": "Transition",
+   "label": "“Logout”",
+   "from": "urn:ujg:securedialog:settings-page",
+   "to": "urn:ujg:securedialog:settings-logout",
+   "tags": [
+    "primary"
+   ]
+  },
+  {
+   "@id": "urn:ujg:securedialog:settings-t5",
+   "@type": "Transition",
+   "label": "“Logout”",
+   "from": "urn:ujg:securedialog:settings-location",
+   "to": "urn:ujg:securedialog:settings-logout"
+  },
+  {
+   "@id": "urn:ujg:securedialog:settings-t6",
+   "@type": "Transition",
+   "label": "“Emm, not yet”",
+   "from": "urn:ujg:securedialog:settings-logout",
+   "to": "urn:ujg:securedialog:settings-page",
+   "tags": [
+    "cancel"
+   ]
+  },
+  {
+   "@id": "urn:ujg:securedialog:settings-t7",
+   "@type": "Transition",
+   "label": "“Goodbye”: the folder encryption/ is deleted from the pod, the surveys stay encrypted (tested)",
+   "from": "urn:ujg:securedialog:settings-logout",
+   "to": "urn:ujg:securedialog:settings-out-exit",
+   "tags": [
+    "outcome",
+    "pod-write"
+   ]
+  },
+  {
+   "@id": "urn:ujg:securedialog:settings-t8",
+   "@type": "Transition",
+   "label": "Another page in the bar",
+   "from": "urn:ujg:securedialog:settings-page",
+   "to": "urn:ujg:securedialog:settings-away-exit",
+   "tags": [
+    "back"
+   ]
+  },
+  {
+   "@id": "urn:ujg:securedialog:settings-journey",
+   "@type": "Journey",
+   "label": "Settings and logout",
+   "defaultEntryRef": "urn:ujg:securedialog:settings-tab-entry",
+   "entryRefs": [
+    "urn:ujg:securedialog:settings-tab-entry"
+   ],
+   "stateRefs": [
+    "urn:ujg:securedialog:settings-page",
+    "urn:ujg:securedialog:settings-location",
+    "urn:ujg:securedialog:settings-logout"
+   ],
+   "transitionRefs": [
+    "urn:ujg:securedialog:settings-t1",
+    "urn:ujg:securedialog:settings-t2",
+    "urn:ujg:securedialog:settings-t3",
+    "urn:ujg:securedialog:settings-t4",
+    "urn:ujg:securedialog:settings-t5",
+    "urn:ujg:securedialog:settings-t6",
+    "urn:ujg:securedialog:settings-t7",
+    "urn:ujg:securedialog:settings-t8"
+   ],
+   "exitRefs": [
+    "urn:ujg:securedialog:settings-away-exit",
+    "urn:ujg:securedialog:settings-out-exit"
+   ]
+  },
+  {
+   "@id": "urn:ujg:securedialog:app-start-surface",
+   "@type": "Surface",
+   "graphNodeRef": "urn:ujg:securedialog:app-start"
+  },
+  {
+   "@id": "urn:ujg:securedialog:app-home-surface",
+   "@type": "Surface",
+   "graphNodeRef": "urn:ujg:securedialog:app-home"
+  },
+  {
+   "@id": "urn:ujg:securedialog:signin-page-surface",
+   "@type": "Surface",
+   "graphNodeRef": "urn:ujg:securedialog:signin-page"
+  },
+  {
+   "@id": "urn:ujg:securedialog:signin-invalid-surface",
+   "@type": "Surface",
+   "graphNodeRef": "urn:ujg:securedialog:signin-invalid"
+  },
+  {
+   "@id": "urn:ujg:securedialog:signin-down-surface",
+   "@type": "Surface",
+   "graphNodeRef": "urn:ujg:securedialog:signin-down"
+  },
+  {
+   "@id": "urn:ujg:securedialog:signin-stuck-surface",
+   "@type": "Surface",
+   "graphNodeRef": "urn:ujg:securedialog:signin-stuck"
+  },
+  {
+   "@id": "urn:ujg:securedialog:provider-login-surface",
+   "@type": "Surface",
+   "graphNodeRef": "urn:ujg:securedialog:provider-login"
+  },
+  {
+   "@id": "urn:ujg:securedialog:provider-consent-surface",
+   "@type": "Surface",
+   "graphNodeRef": "urn:ujg:securedialog:provider-consent"
+  },
+  {
+   "@id": "urn:ujg:securedialog:key-page-surface",
+   "@type": "Surface",
+   "graphNodeRef": "urn:ujg:securedialog:key-page"
+  },
+  {
+   "@id": "urn:ujg:securedialog:key-wrong-surface",
+   "@type": "Surface",
+   "graphNodeRef": "urn:ujg:securedialog:key-wrong"
+  },
+  {
+   "@id": "urn:ujg:securedialog:survey-form-surface",
+   "@type": "Surface",
+   "graphNodeRef": "urn:ujg:securedialog:survey-form"
+  },
+  {
+   "@id": "urn:ujg:securedialog:survey-invalid-surface",
+   "@type": "Surface",
+   "graphNodeRef": "urn:ujg:securedialog:survey-invalid"
+  },
+  {
+   "@id": "urn:ujg:securedialog:survey-empty-surface",
+   "@type": "Surface",
+   "graphNodeRef": "urn:ujg:securedialog:survey-empty"
+  },
+  {
+   "@id": "urn:ujg:securedialog:survey-thanks-surface",
+   "@type": "Surface",
+   "graphNodeRef": "urn:ujg:securedialog:survey-thanks"
+  },
+  {
+   "@id": "urn:ujg:securedialog:survey-again-surface",
+   "@type": "Surface",
+   "graphNodeRef": "urn:ujg:securedialog:survey-again"
+  },
+  {
+   "@id": "urn:ujg:securedialog:charts-page-surface",
+   "@type": "Surface",
+   "graphNodeRef": "urn:ujg:securedialog:charts-page"
+  },
+  {
+   "@id": "urn:ujg:securedialog:charts-nodata-surface",
+   "@type": "Surface",
+   "graphNodeRef": "urn:ujg:securedialog:charts-nodata"
+  },
+  {
+   "@id": "urn:ujg:securedialog:data-table-surface",
+   "@type": "Surface",
+   "graphNodeRef": "urn:ujg:securedialog:data-table"
+  },
+  {
+   "@id": "urn:ujg:securedialog:data-nodata-surface",
+   "@type": "Surface",
+   "graphNodeRef": "urn:ujg:securedialog:data-nodata"
+  },
+  {
+   "@id": "urn:ujg:securedialog:data-unreadable-surface",
+   "@type": "Surface",
+   "graphNodeRef": "urn:ujg:securedialog:data-unreadable"
+  },
+  {
+   "@id": "urn:ujg:securedialog:data-export-surface",
+   "@type": "Surface",
+   "graphNodeRef": "urn:ujg:securedialog:data-export"
+  },
+  {
+   "@id": "urn:ujg:securedialog:data-deleted-surface",
+   "@type": "Surface",
+   "graphNodeRef": "urn:ujg:securedialog:data-deleted"
+  },
+  {
+   "@id": "urn:ujg:securedialog:map-page-surface",
+   "@type": "Surface",
+   "graphNodeRef": "urn:ujg:securedialog:map-page"
+  },
+  {
+   "@id": "urn:ujg:securedialog:settings-page-surface",
+   "@type": "Surface",
+   "graphNodeRef": "urn:ujg:securedialog:settings-page"
+  },
+  {
+   "@id": "urn:ujg:securedialog:settings-location-surface",
+   "@type": "Surface",
+   "graphNodeRef": "urn:ujg:securedialog:settings-location"
+  },
+  {
+   "@id": "urn:ujg:securedialog:settings-logout-surface",
+   "@type": "Surface",
+   "graphNodeRef": "urn:ujg:securedialog:settings-logout"
+  }
+ ]
+}

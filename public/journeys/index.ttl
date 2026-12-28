@@ -3,7 +3,7 @@
 <> a schema:Dataset;
     schema:name "User journeys of the Solid App Gallery's apps"@en;
     schema:description "User Journey Graphs (UJG, JSON-LD), one per app, with the requests to the pod (.requests.ttl) and the pictures of each step (.screenshots.json)."@en;
-    schema:hasPart <booklice.ujg.jsonld>, <happy-track.ujg.jsonld>, <leptum.ujg.jsonld>, <media-kraken.ujg.jsonld>, <pack-me-up.ujg.jsonld>, <penny.ujg.jsonld>, <pod-pro.ujg.jsonld>, <podos-browser.ujg.jsonld>, <proxion.ujg.jsonld>, <solid-filemanager.ujg.jsonld>, <solid-memo.ujg.jsonld>, <solid-share.ujg.jsonld>, <solidfocus.ujg.jsonld>, <umai.ujg.jsonld>.
+    schema:hasPart <booklice.ujg.jsonld>, <happy-track.ujg.jsonld>, <leptum.ujg.jsonld>, <media-kraken.ujg.jsonld>, <pack-me-up.ujg.jsonld>, <penny.ujg.jsonld>, <pod-pro.ujg.jsonld>, <podos-browser.ujg.jsonld>, <proxion.ujg.jsonld>, <solid-filemanager.ujg.jsonld>, <solid-memo.ujg.jsonld>, <solid-share.ujg.jsonld>, <solidfocus.ujg.jsonld>, <umai.ujg.jsonld>, <billipod.ujg.jsonld>, <filepod.ujg.jsonld>, <healthpod.ujg.jsonld>, <innerpod.ujg.jsonld>, <notepod.ujg.jsonld>, <odi-solid-file-manager.ujg.jsonld>, <pod-drive.ujg.jsonld>, <pod-resume.ujg.jsonld>, <podbay-airlock.ujg.jsonld>, <podsta.ujg.jsonld>, <rolopod.ujg.jsonld>, <securedialog.ujg.jsonld>, <synara-ai.ujg.jsonld>, <tired-bike.ujg.jsonld>, <todopod.ujg.jsonld>.
 
 <booklice.ujg.jsonld> a schema:DigitalDocument; schema:name "Booklice"@en; schema:about <urn:uuid:c5632c85-4733-419c-a83a-691c32afd227>; schema:encodingFormat "application/ld+json".
 <happy-track.ujg.jsonld> a schema:DigitalDocument; schema:name "Happy Track"@en; schema:about <https://solidproject.solidcommunity.net/catalog/data#Happy_Track_mu7la5nk>; schema:encodingFormat "application/ld+json".
@@ -19,3 +19,18 @@
 <solid-share.ujg.jsonld> a schema:DigitalDocument; schema:name "Solid Share for Android"@en; schema:about <https://solidproject.solidcommunity.net/catalog/data#Solid_Share_muki1l80>; schema:encodingFormat "application/ld+json".
 <solidfocus.ujg.jsonld> a schema:DigitalDocument; schema:name "SolidFocus"@en; schema:about <urn:uuid:48f199c8-3ee1-4c77-9f8d-98215178c39e>; schema:encodingFormat "application/ld+json".
 <umai.ujg.jsonld> a schema:DigitalDocument; schema:name "Umai"@en; schema:about <urn:uuid:387508ca-7b30-4e1a-8aa3-32621b50096a>; schema:encodingFormat "application/ld+json".
+<billipod.ujg.jsonld> a schema:DigitalDocument; schema:name "BilliPod"@en; schema:about <urn:uuid:424437c6-45f4-5d7b-8d43-0ad02d1e2f12>; schema:encodingFormat "application/ld+json".
+<filepod.ujg.jsonld> a schema:DigitalDocument; schema:name "FilePod"@en; schema:about <urn:uuid:4f2b7cbd-946d-5cb0-aa2e-c966a9eabe08>; schema:encodingFormat "application/ld+json".
+<healthpod.ujg.jsonld> a schema:DigitalDocument; schema:name "HealthPod"@en; schema:about <urn:uuid:109d5e8c-2c7b-5534-8708-2ccdd2026f0a>; schema:encodingFormat "application/ld+json".
+<innerpod.ujg.jsonld> a schema:DigitalDocument; schema:name "InnerPod"@en; schema:about <urn:uuid:a852ee47-4a36-5532-90ce-fcd61ad36353>; schema:encodingFormat "application/ld+json".
+<notepod.ujg.jsonld> a schema:DigitalDocument; schema:name "NotePod"@en; schema:about <urn:uuid:2f17b968-a0e6-44d1-969d-5a2bd7b55c22>; schema:encodingFormat "application/ld+json".
+<odi-solid-file-manager.ujg.jsonld> a schema:DigitalDocument; schema:name "ODI Solid File Manager"@en; schema:about <urn:uuid:79580e4f-8cc7-5760-8255-20ceac1c1627>; schema:encodingFormat "application/ld+json".
+<pod-drive.ujg.jsonld> a schema:DigitalDocument; schema:name "Pod Drive"@en; schema:about <urn:uuid:7e9bde7e-0589-5ac0-b8f9-d6f0e4b02e06>; schema:encodingFormat "application/ld+json".
+<pod-resume.ujg.jsonld> a schema:DigitalDocument; schema:name "Pod Resume"@en; schema:about <urn:uuid:e9cc465a-e30b-5e87-981f-e1293dc5a9f1>; schema:encodingFormat "application/ld+json".
+<podbay-airlock.ujg.jsonld> a schema:DigitalDocument; schema:name "Podbay Airlock file browser"@en; schema:about <urn:uuid:24648343-36af-5583-8a3d-257ef21b0115>; schema:encodingFormat "application/ld+json".
+<podsta.ujg.jsonld> a schema:DigitalDocument; schema:name "Podsta"@en; schema:about <urn:uuid:c6853047-a3ca-5e86-88ca-5f0b44df4068>; schema:encodingFormat "application/ld+json".
+<rolopod.ujg.jsonld> a schema:DigitalDocument; schema:name "RoloPod"@en; schema:about <urn:uuid:c7f9bb21-522f-5b05-a7ae-5491ad5850c8>; schema:encodingFormat "application/ld+json".
+<securedialog.ujg.jsonld> a schema:DigitalDocument; schema:name "SecureDialog"@en; schema:about <urn:uuid:fc29a7a4-a59d-5262-a5e3-c0d0d8615cac>; schema:encodingFormat "application/ld+json".
+<synara-ai.ujg.jsonld> a schema:DigitalDocument; schema:name "Synara AI"@en; schema:about <urn:uuid:3e73f32b-78a3-5aad-8f19-1f5e7af7e2f1>; schema:encodingFormat "application/ld+json".
+<tired-bike.ujg.jsonld> a schema:DigitalDocument; schema:name "TiredBike"@en; schema:about <urn:uuid:ce64c3a2-6a49-5a4c-9966-ed63f56704b8>; schema:encodingFormat "application/ld+json".
+<todopod.ujg.jsonld> a schema:DigitalDocument; schema:name "TodoPod"@en; schema:about <urn:uuid:2f612e9d-6ac0-51bc-afa6-8127dd4859bf>; schema:encodingFormat "application/ld+json".

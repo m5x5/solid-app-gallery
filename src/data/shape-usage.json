@@ -4,19 +4,34 @@
   "https://solidproject.solidcommunity.net/catalog/data#Proxion_msyx529p",
   "https://solidproject.solidcommunity.net/catalog/data#Solid_Memo_mxns97su",
   "https://solidproject.solidcommunity.net/catalog/data#Solid_Share_muki1l80",
+  "urn:uuid:24648343-36af-5583-8a3d-257ef21b0115",
+  "urn:uuid:2f17b968-a0e6-44d1-969d-5a2bd7b55c22",
+  "urn:uuid:2f612e9d-6ac0-51bc-afa6-8127dd4859bf",
   "urn:uuid:3023b1b2-ba51-4763-9bcb-a37ba9310d8c",
   "urn:uuid:387508ca-7b30-4e1a-8aa3-32621b50096a",
+  "urn:uuid:424437c6-45f4-5d7b-8d43-0ad02d1e2f12",
+  "urn:uuid:4f2b7cbd-946d-5cb0-aa2e-c966a9eabe08",
   "urn:uuid:51f0c7dc-d7f1-4ae8-ae40-28077c45050b",
-  "urn:uuid:9a6fb407-f587-47f3-b89e-9d5ac488edcf"
+  "urn:uuid:7e9bde7e-0589-5ac0-b8f9-d6f0e4b02e06",
+  "urn:uuid:9a6fb407-f587-47f3-b89e-9d5ac488edcf",
+  "urn:uuid:a852ee47-4a36-5532-90ce-fcd61ad36353",
+  "urn:uuid:c6853047-a3ca-5e86-88ca-5f0b44df4068",
+  "urn:uuid:c7f9bb21-522f-5b05-a7ae-5491ad5850c8",
+  "urn:uuid:ce64c3a2-6a49-5a4c-9966-ed63f56704b8"
  ],
  "http://www.w3.org/ns/ldp#Container": [
   "https://solidproject.solidcommunity.net/catalog/data#Solid_Share_muki1l80",
+  "urn:uuid:24648343-36af-5583-8a3d-257ef21b0115",
   "urn:uuid:3023b1b2-ba51-4763-9bcb-a37ba9310d8c",
   "urn:uuid:387508ca-7b30-4e1a-8aa3-32621b50096a",
+  "urn:uuid:3e73f32b-78a3-5aad-8f19-1f5e7af7e2f1",
   "urn:uuid:48f199c8-3ee1-4c77-9f8d-98215178c39e",
   "urn:uuid:51f0c7dc-d7f1-4ae8-ae40-28077c45050b",
+  "urn:uuid:79580e4f-8cc7-5760-8255-20ceac1c1627",
+  "urn:uuid:7e9bde7e-0589-5ac0-b8f9-d6f0e4b02e06",
   "urn:uuid:865a30b8-b57f-472d-b9cc-99f0a5c591e6",
-  "urn:uuid:9a6fb407-f587-47f3-b89e-9d5ac488edcf"
+  "urn:uuid:9a6fb407-f587-47f3-b89e-9d5ac488edcf",
+  "urn:uuid:ce64c3a2-6a49-5a4c-9966-ed63f56704b8"
  ],
  "http://www.w3.org/ns/solid/terms#TypeRegistration": [
   "https://solidproject.solidcommunity.net/catalog/data#Leptum_mt7hi4hy",
@@ -25,10 +40,25 @@
   "https://solidproject.solidcommunity.net/catalog/data#Solid_Share_muki1l80",
   "urn:uuid:387508ca-7b30-4e1a-8aa3-32621b50096a",
   "urn:uuid:48f199c8-3ee1-4c77-9f8d-98215178c39e",
-  "urn:uuid:865a30b8-b57f-472d-b9cc-99f0a5c591e6"
+  "urn:uuid:865a30b8-b57f-472d-b9cc-99f0a5c591e6",
+  "urn:uuid:ce64c3a2-6a49-5a4c-9966-ed63f56704b8"
  ],
  "http://www.w3.org/2006/vcard/ns#Group": [
-  "https://solidproject.solidcommunity.net/catalog/data#Solid_Share_muki1l80"
+  "https://solidproject.solidcommunity.net/catalog/data#Solid_Share_muki1l80",
+  "urn:uuid:2f17b968-a0e6-44d1-969d-5a2bd7b55c22",
+  "urn:uuid:2f612e9d-6ac0-51bc-afa6-8127dd4859bf",
+  "urn:uuid:424437c6-45f4-5d7b-8d43-0ad02d1e2f12",
+  "urn:uuid:c6853047-a3ca-5e86-88ca-5f0b44df4068",
+  "urn:uuid:c7f9bb21-522f-5b05-a7ae-5491ad5850c8",
+  "urn:uuid:ce64c3a2-6a49-5a4c-9966-ed63f56704b8"
+ ],
+ "http://xmlns.com/foaf/0.1/PersonalProfileDocument": [
+  "urn:uuid:2f17b968-a0e6-44d1-969d-5a2bd7b55c22",
+  "urn:uuid:2f612e9d-6ac0-51bc-afa6-8127dd4859bf",
+  "urn:uuid:424437c6-45f4-5d7b-8d43-0ad02d1e2f12",
+  "urn:uuid:4f2b7cbd-946d-5cb0-aa2e-c966a9eabe08",
+  "urn:uuid:a852ee47-4a36-5532-90ce-fcd61ad36353",
+  "urn:uuid:c7f9bb21-522f-5b05-a7ae-5491ad5850c8"
  ],
  "http://schema.org/Action": [
   "https://solidproject.solidcommunity.net/catalog/data#Leptum_mt7hi4hy",
@@ -55,13 +85,15 @@
   "https://solidproject.solidcommunity.net/catalog/data#Leptum_mt7hi4hy"
  ],
  "http://schema.org/Person": [
-  "https://solidproject.solidcommunity.net/catalog/data#Solid_Share_muki1l80"
+  "https://solidproject.solidcommunity.net/catalog/data#Solid_Share_muki1l80",
+  "urn:uuid:c6853047-a3ca-5e86-88ca-5f0b44df4068"
  ],
  "http://www.w3.org/ns/oa#Annotation": [
   "https://solidproject.solidcommunity.net/catalog/data#Leptum_mt7hi4hy"
  ],
  "http://www.w3.org/ns/pim/meeting#LongChat": [
-  "https://solidproject.solidcommunity.net/catalog/data#Proxion_msyx529p"
+  "https://solidproject.solidcommunity.net/catalog/data#Proxion_msyx529p",
+  "urn:uuid:ce64c3a2-6a49-5a4c-9966-ed63f56704b8"
  ],
  "https://mpeters.dev/ns/leptum#ActivityWatchData": [
   "https://solidproject.solidcommunity.net/catalog/data#Leptum_mt7hi4hy"
@@ -114,6 +146,9 @@
  "http://schema.org/ListItem": [
   "urn:uuid:387508ca-7b30-4e1a-8aa3-32621b50096a"
  ],
+ "http://schema.org/Message": [
+  "urn:uuid:ce64c3a2-6a49-5a4c-9966-ed63f56704b8"
+ ],
  "http://schema.org/Movie": [
   "urn:uuid:865a30b8-b57f-472d-b9cc-99f0a5c591e6"
  ],
@@ -138,6 +173,15 @@
  "http://schema.org/WatchAction": [
   "urn:uuid:865a30b8-b57f-472d-b9cc-99f0a5c591e6"
  ],
+ "http://w3id.org/hospex/ns#Accommodation": [
+  "urn:uuid:ce64c3a2-6a49-5a4c-9966-ed63f56704b8"
+ ],
+ "http://w3id.org/hospex/ns#Community": [
+  "urn:uuid:ce64c3a2-6a49-5a4c-9966-ed63f56704b8"
+ ],
+ "http://www.w3.org/2003/01/geo/wgs84_pos#Point": [
+  "urn:uuid:ce64c3a2-6a49-5a4c-9966-ed63f56704b8"
+ ],
  "http://www.w3.org/2006/vcard/ns#Address": [
   "https://solidproject.solidcommunity.net/catalog/data#Solid_Share_muki1l80"
  ],
@@ -150,8 +194,26 @@
  "http://www.w3.org/ns/dcat#Catalog": [
   "https://solidproject.solidcommunity.net/catalog/data#Solid_Memo_mxns97su"
  ],
+ "http://www.w3.org/ns/pim/space#ConfigurationFile": [
+  "urn:uuid:ce64c3a2-6a49-5a4c-9966-ed63f56704b8"
+ ],
+ "http://www.w3.org/ns/solid/acp#AccessControl": [
+  "urn:uuid:79580e4f-8cc7-5760-8255-20ceac1c1627"
+ ],
+ "http://www.w3.org/ns/solid/acp#AccessControlResource": [
+  "urn:uuid:79580e4f-8cc7-5760-8255-20ceac1c1627"
+ ],
+ "http://www.w3.org/ns/solid/acp#Matcher": [
+  "urn:uuid:79580e4f-8cc7-5760-8255-20ceac1c1627"
+ ],
+ "http://www.w3.org/ns/solid/acp#Policy": [
+  "urn:uuid:79580e4f-8cc7-5760-8255-20ceac1c1627"
+ ],
  "http://www.w3.org/ns/solid/terms#TypeIndex": [
   "https://solidproject.solidcommunity.net/catalog/data#Solid_Memo_mxns97su"
+ ],
+ "https://billipod.solidcommunity.au/ont/BillList": [
+  "urn:uuid:424437c6-45f4-5d7b-8d43-0ad02d1e2f12"
  ],
  "https://happy-track.app/vocab#Happy": [
   "https://solidproject.solidcommunity.net/catalog/data#Happy_Track_mu7la5nk"
@@ -213,6 +275,36 @@
  "https://pack-me-up.app/vocab#SharedWithMeList": [
   "https://solidproject.solidcommunity.net/catalog/data#Pack_Me_Up_mrugwr7f"
  ],
+ "https://pod.example/innerpod/data/sessions.ttl#Session": [
+  "urn:uuid:a852ee47-4a36-5532-90ce-fcd61ad36353"
+ ],
+ "https://podsta.app/vocab#Block": [
+  "urn:uuid:c6853047-a3ca-5e86-88ca-5f0b44df4068"
+ ],
+ "https://podsta.app/vocab#Comment": [
+  "urn:uuid:c6853047-a3ca-5e86-88ca-5f0b44df4068"
+ ],
+ "https://podsta.app/vocab#ContactApproval": [
+  "urn:uuid:c6853047-a3ca-5e86-88ca-5f0b44df4068"
+ ],
+ "https://podsta.app/vocab#ContactRequest": [
+  "urn:uuid:c6853047-a3ca-5e86-88ca-5f0b44df4068"
+ ],
+ "https://podsta.app/vocab#Hide": [
+  "urn:uuid:c6853047-a3ca-5e86-88ca-5f0b44df4068"
+ ],
+ "https://podsta.app/vocab#InviteAccept": [
+  "urn:uuid:c6853047-a3ca-5e86-88ca-5f0b44df4068"
+ ],
+ "https://podsta.app/vocab#Like": [
+  "urn:uuid:c6853047-a3ca-5e86-88ca-5f0b44df4068"
+ ],
+ "https://podsta.app/vocab#Report": [
+  "urn:uuid:c6853047-a3ca-5e86-88ca-5f0b44df4068"
+ ],
+ "https://podsta.app/vocab#Save": [
+  "urn:uuid:c6853047-a3ca-5e86-88ca-5f0b44df4068"
+ ],
  "https://proxion.dev/vocab/v1#Index": [
   "https://solidproject.solidcommunity.net/catalog/data#Proxion_msyx529p"
  ],
@@ -255,6 +347,30 @@
  "https://solid-memo.com/ns/vocab/v1.ttl#ReviewState": [
   "https://solidproject.solidcommunity.net/catalog/data#Solid_Memo_mxns97su"
  ],
+ "https://solid-resume-builder.app/vocab#Certification": [
+  "urn:uuid:e9cc465a-e30b-5e87-981f-e1293dc5a9f1"
+ ],
+ "https://solid-resume-builder.app/vocab#Education": [
+  "urn:uuid:e9cc465a-e30b-5e87-981f-e1293dc5a9f1"
+ ],
+ "https://solid-resume-builder.app/vocab#Experience": [
+  "urn:uuid:e9cc465a-e30b-5e87-981f-e1293dc5a9f1"
+ ],
+ "https://solid-resume-builder.app/vocab#JobApplication": [
+  "urn:uuid:e9cc465a-e30b-5e87-981f-e1293dc5a9f1"
+ ],
+ "https://solid-resume-builder.app/vocab#Profile": [
+  "urn:uuid:e9cc465a-e30b-5e87-981f-e1293dc5a9f1"
+ ],
+ "https://solid-resume-builder.app/vocab#Project": [
+  "urn:uuid:e9cc465a-e30b-5e87-981f-e1293dc5a9f1"
+ ],
+ "https://solid-resume-builder.app/vocab#Resume": [
+  "urn:uuid:e9cc465a-e30b-5e87-981f-e1293dc5a9f1"
+ ],
+ "https://solid-resume-builder.app/vocab#Skill": [
+  "urn:uuid:e9cc465a-e30b-5e87-981f-e1293dc5a9f1"
+ ],
  "https://solidshare.app/ns#Barcode": [
   "https://solidproject.solidcommunity.net/catalog/data#Solid_Share_muki1l80"
  ],
@@ -275,5 +391,23 @@
  ],
  "https://solidshare.app/ns#WifiNetwork": [
   "https://solidproject.solidcommunity.net/catalog/data#Solid_Share_muki1l80"
+ ],
+ "https://todopod.solidcommunity.au/ont/TaskList": [
+  "urn:uuid:2f612e9d-6ac0-51bc-afa6-8127dd4859bf"
+ ],
+ "https://www.w3.org/ns/activitystreams#Create": [
+  "urn:uuid:ce64c3a2-6a49-5a4c-9966-ed63f56704b8"
+ ],
+ "https://www.w3.org/ns/activitystreams#Invite": [
+  "urn:uuid:ce64c3a2-6a49-5a4c-9966-ed63f56704b8"
+ ],
+ "https://www.w3.org/ns/activitystreams#Join": [
+  "urn:uuid:ce64c3a2-6a49-5a4c-9966-ed63f56704b8"
+ ],
+ "https://www.w3.org/ns/activitystreams#Offer": [
+  "urn:uuid:7e9bde7e-0589-5ac0-b8f9-d6f0e4b02e06"
+ ],
+ "https://www.w3.org/ns/activitystreams#Relationship": [
+  "urn:uuid:ce64c3a2-6a49-5a4c-9966-ed63f56704b8"
  ]
 }
