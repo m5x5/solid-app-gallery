@@ -45,7 +45,7 @@ export type Author = {
   name: string;
   type: "Person" | "Organization";
   webId?: string;
-  role: "author" | "maintainer";
+  role: "author" | "maintainer" | "provider";
 };
 
 export type Category = { key: string; label: string; count: number };

@@ -98,7 +98,7 @@ export async function fetchCatalog(): Promise<CatalogData | null> {
   const lit = (s: string, p: string) => store.getObjects(s, EX + p, null)[0]?.value;
   const iri = (s: string, p: string) => store.getObjects(s, EX + p, null)[0]?.value;
 
-  // Resolve an app's authors + maintainers into Author records, reading each
+  // Resolve an app's authors, maintainers + providers into Author records, reading each
   // agent's ex:name / type (Person|Organization) from the same catalog.
   const nameFromWebId = (id: string) => {
     try {
@@ -109,7 +109,7 @@ export async function fetchCatalog(): Promise<CatalogData | null> {
   };
   const authorsFor = (id: string): Author[] => {
     const seen = new Map<string, Author>();
-    for (const role of ["author", "maintainer"] as const) {
+    for (const role of ["author", "maintainer", "provider"] as const) {
       for (const o of store.getObjects(id, EX + role, null)) {
         const aid = o.value;
         if (seen.has(aid)) continue;

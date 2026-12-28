@@ -2,6 +2,7 @@ import { useEffect, useMemo, useState } from "react";
 import { useParams, Link } from "react-router-dom";
 import {
   ExternalLink,
+  Library,
   Building2,
   User,
   FilePlus,
@@ -18,6 +19,7 @@ import { loadPublicCommentsBy, type Comment } from "@/lib/solid-data";
 import { DiscoverCard } from "@/components/cards";
 import { useHead, JsonLd, appUrl, authorUrl, itemListJsonLd, breadcrumbJsonLd } from "@/lib/seo";
 import { isStepId, loadStepApps, stepPath } from "@/lib/journeys";
+import { libraryProfileUrl } from "@/lib/library";
 import { Button } from "@/components/ui/button";
 
 // One entry in the activity timeline.
@@ -143,6 +145,7 @@ export function AuthorDetail() {
   const isOrg = author?.type === "Organization";
   const isCatalogAuthor = apps.length > 0;
   const profileUrl = authorUrl({ id: authorId });
+  const libraryUrl = libraryProfileUrl(authorId);
 
   const stats = [
     isCatalogAuthor && `${apps.length} ${apps.length === 1 ? "app" : "apps"}`,
@@ -209,8 +212,16 @@ export function AuthorDetail() {
             ))}
           </div>
         </div>
-        {webId && (
+        {(webId || libraryUrl) && (
           <div className="flex flex-wrap gap-2 sm:ml-auto">
+            {libraryUrl && (
+              <Button asChild variant="outline">
+                <a href={libraryUrl} target="_blank" rel="noopener schema:subjectOf">
+                  <Library className="h-4 w-4" />
+                  Solid Library
+                </a>
+              </Button>
+            )}
             {webId && (
               <Button asChild variant="outline">
                 <a href={webId} target="_blank" rel="noopener schema:sameAs">

@@ -131,6 +131,7 @@ export function appJsonLd(app: App, opts: { full?: boolean } = {}) {
   const videos = screenVideos(app.id);
   const authors = (app.authors || []).filter((a) => a.role === "author");
   const maintainers = (app.authors || []).filter((a) => a.role === "maintainer");
+  const providers = (app.authors || []).filter((a) => a.role === "provider");
   const base: Record<string, unknown> = {
     "@type": ["SoftwareApplication", "WebApplication"],
     "@id": appUrl(app),
@@ -159,6 +160,7 @@ export function appJsonLd(app: App, opts: { full?: boolean } = {}) {
   if (opts.full) {
     if (authors.length) base.author = authors.map(personJsonLd);
     if (maintainers.length) base.maintainer = maintainers.map(personJsonLd);
+    if (providers.length) base.provider = providers.map(personJsonLd);
     if (videos.length)
       base.video = videos.map((v) => ({ "@type": "VideoObject", name: v.label, contentUrl: v.path }));
     if (app.repository)

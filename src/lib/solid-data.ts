@@ -1739,7 +1739,7 @@ export async function removeAppAuthor(appId: string, agentId: string): Promise<v
   const ttl = await (await solidFetch(CATALOG_URL)).text();
   const store = new Store(new Parser({ baseIRI: CATALOG_URL }).parse(ttl));
   const { namedNode } = DataFactory;
-  for (const role of ["author", "maintainer"])
+  for (const role of ["author", "maintainer", "provider"])
     store.removeQuads(store.getQuads(appId, EX + role, namedNode(agentId), null));
   await writeCatalogStore(store);
 }
