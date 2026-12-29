@@ -47,6 +47,8 @@ function vercelApiDev(): Plugin {
 
 export default defineConfig({
   plugins: [react(), vercelApiDev()],
+  // Which build an error report comes from (src/lib/error-reporting.ts).
+  define: { __RELEASE__: JSON.stringify(process.env.VERCEL_DEPLOYMENT_ID || "local") },
   resolve: {
     alias: {
       "@": path.resolve(__dirname, "./src"),

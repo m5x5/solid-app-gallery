@@ -24,6 +24,11 @@ export const VIDEOS_BASE = `${GALLERY_ROOT}videos/`;
 export const SUBMISSIONS_DIR = `${GALLERY_ROOT}submissions/`;
 export const ADMIN_INBOX = `${ADMIN_POD}inbox/`;
 
+// Where the site reports its own errors: everyone may append, only the owner
+// reads. VITE_ERROR_INBOX points to another folder.
+export const ERROR_INBOX: string =
+  import.meta.env?.VITE_ERROR_INBOX || `${GALLERY_ROOT}errors/`;
+
 // Where people can nudge the admin about moderator requests. Set per
 // deployment (VITE_ADMIN_MATRIX="@you:matrix.org"); the UI hides the line
 // when unset.

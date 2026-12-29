@@ -1,3 +1,4 @@
+import { useEffect } from "react";
 import * as Sentry from "@sentry/react";
 import { Link, useRouteError, isRouteErrorResponse, useLocation } from "react-router-dom";
 import { AlertTriangle, RotateCw, Home, Compass } from "lucide-react";
@@ -70,8 +71,8 @@ function detailFrom(error: unknown): string | undefined {
   }
 }
 
-// Everything below the app chrome. Sentry reports the error (when a DSN is
-// configured) and hands us a reset() that re-renders the subtree; remounting on
+// Everything below the app chrome. Sentry reports the error (to the pod,
+// see lib/error-reporting) and hands us a reset() that re-renders the subtree; remounting on
 // navigation is handled by the caller keying this on the location.
 export function AppErrorBoundary({ children }: { children: React.ReactNode }) {
   const location = useLocation();
@@ -120,8 +121,14 @@ export function RootErrorBoundary({ children }: { children: React.ReactNode }) {
 // router) and anything a route throws outside React rendering.
 export function RouteErrorBoundary() {
   const error = useRouteError();
+  const notFound = isRouteErrorResponse(error) && error.status === 404;
 
-  if (isRouteErrorResponse(error) && error.status === 404) {
+  // The router catches these itself, so Sentry only hears of them from here.
+  useEffect(() => {
+    if (!notFound) Sentry.captureException(error);
+  }, [error, notFound]);
+
+  if (notFound) {
     return (
       <div className="mx-auto flex max-w-[640px] flex-col items-center px-4 py-20 text-center">
         <span className="flex h-12 w-12 items-center justify-center rounded-full bg-secondary">

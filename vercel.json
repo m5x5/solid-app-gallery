@@ -106,7 +106,7 @@
       "destination": "/api/shapes-gallery"
     },
     {
-      "source": "/((?!journeys/).*)",
+      "source": "/((?!journeys/|assets/).*)",
       "destination": "/index.html"
     }
   ],
