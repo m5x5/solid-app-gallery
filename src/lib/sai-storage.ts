@@ -120,6 +120,9 @@ async function discoverSaiRegistration(webId: string): Promise<SaiRegistration> 
   return { isSai: true, root: workspaceRoots.values().next().value };
 }
 
+/** The pod a WebID's profile names as its storage. */
+export { standardStorageRoot as storageRoot };
+
 async function standardStorageRoot(webId: string): Promise<string | undefined> {
   try {
     const dataset = await getSolidDataset(webId, { fetch: solidFetch });

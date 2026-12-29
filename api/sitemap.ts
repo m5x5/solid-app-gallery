@@ -3,6 +3,7 @@
 // go stale). Routed here from /sitemap.xml via vercel.json; cached at the edge
 // for an hour. Self-contained on purpose: Vercel bundles api/* separately, so
 // no "@/…" imports from src.
+import type { IncomingMessage, ServerResponse } from "node:http";
 import { Parser, Store } from "n3";
 
 export const config = { runtime: "nodejs" };
@@ -85,22 +86,22 @@ export function buildSitemap(ttl: string, origin: string): string {
   return `<?xml version="1.0" encoding="UTF-8"?>\n<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">\n${body}\n</urlset>\n`;
 }
 
-export default async function handler(req: Request): Promise<Response> {
-  const origin = new URL(req.url).origin;
+// The Node.js runtime passes Node's own request, whose url has no origin.
+export default async function handler(req: IncomingMessage, res: ServerResponse): Promise<void> {
+  const header = (name: string) => String(req.headers[name] ?? "").split(",")[0].trim();
+  const host = header("x-forwarded-host") || header("host");
+  const origin = `${header("x-forwarded-proto") || "https"}://${/^[a-z0-9.:-]+$/i.test(host) ? host : "solid-app-gallery.mpeters.dev"}`;
   let ttl: string;
   try {
-    const res = await fetch(CATALOG_URL, { headers: { Accept: "text/turtle" } });
-    if (!res.ok) throw new Error(String(res.status));
-    ttl = await res.text();
+    const got = await fetch(CATALOG_URL, { headers: { Accept: "text/turtle" } });
+    if (!got.ok) throw new Error(String(got.status));
+    ttl = await got.text();
   } catch {
     // Catalog unreachable: still return the static routes rather than a 5xx,
     // so crawlers keep the sitemap URL alive.
     ttl = "";
   }
-  return new Response(buildSitemap(ttl, origin), {
-    headers: {
-      "Content-Type": "application/xml; charset=utf-8",
-      "Cache-Control": "public, s-maxage=3600, stale-while-revalidate=86400",
-    },
-  });
+  res.setHeader("Content-Type", "application/xml; charset=utf-8");
+  res.setHeader("Cache-Control", "public, s-maxage=3600, stale-while-revalidate=86400");
+  res.end(buildSitemap(ttl, origin));
 }

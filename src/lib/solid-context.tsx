@@ -13,6 +13,7 @@ import {
   DEFAULT_IDP,
 } from "./solid-auth";
 import { isAdmin as checkIsAdmin, getProfile } from "./solid-data";
+import { forgetEverything } from "./pod-changes-store";
 import { ADMIN_WEBID } from "@/config";
 
 type Ctx = {
@@ -102,6 +103,8 @@ export function SolidProvider({ children }: { children: ReactNode }) {
       }),
     logout: async () => {
       await endLogin();
+      // Remembered pod contents must not stay behind for the next person.
+      await forgetEverything().catch(() => {});
       setLoggedIn(false);
       setWebId(undefined);
     },

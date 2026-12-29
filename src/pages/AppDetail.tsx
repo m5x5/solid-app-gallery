@@ -94,6 +94,7 @@ import { Input } from "@/components/ui/input";
 import { Tabs, TabsContent, TabsList, TabsTrigger } from "@/components/ui/tabs";
 import { useAppShapes } from "@/lib/app-shapes";
 import { useJourneyUrl, usePodRequests } from "@/lib/journeys";
+import { PodChanges } from "@/components/PodChanges";
 import { PodInteractions } from "@/components/PodInteractions";
 import { ShapeLangToggle } from "@/components/ShapeLangToggle";
 
@@ -274,7 +275,7 @@ export function AppDetail() {
     published.capabilities.length > 0 ||
     !!podRequests ||
     (wanted === "data" && regionsLoading);
-  const tab = (wanted === "data" && hasData) || (wanted === "journey" && journeyUrl) ? wanted : "screens";
+  const tab = (wanted === "data" && hasData) || (wanted === "journey" && journeyUrl) || wanted === "changes" ? wanted : "screens";
   function openTab(next: string) {
     setParams(
       (p) => {
@@ -931,12 +932,13 @@ export function AppDetail() {
           </TabsTrigger>
           {hasData && <TabsTrigger value="data">Data</TabsTrigger>}
           {journeyUrl && <TabsTrigger value="journey">User journey</TabsTrigger>}
+          <TabsTrigger value="changes">Changes</TabsTrigger>
         </TabsList>
         {/* At the end of the tab row, where there is room for it. */}
         {(tab === "data" || (tab === "journey" && podRequests)) && (
           <ShapeLangToggle className="ml-auto mt-3 w-fit sm:absolute sm:-top-2 sm:right-0 sm:mt-0" />
         )}
-        {tab !== "screens" && (
+        {(tab === "data" || tab === "journey") && (
           <p role="note" className="mt-4 flex items-start gap-2 text-sm text-muted-foreground">
             <Info className="mt-0.5 size-4 shrink-0" aria-hidden="true" />
             Much of this was generated automatically and may contain errors.
@@ -1273,6 +1275,10 @@ export function AppDetail() {
           <ShapeFrame shape={shape} copyable />
         </div>
       )}
+        </TabsContent>
+
+        <TabsContent value="changes">
+          <PodChanges appId={app.id} appName={app.name} appUrl={app.landingPage} />
         </TabsContent>
 
         <TabsContent value="journey">
