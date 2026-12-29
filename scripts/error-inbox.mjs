@@ -3,6 +3,10 @@
 //
 //   node scripts/error-inbox.mjs setup   # create it, set and check who may do what
 //   node scripts/error-inbox.mjs list    # the errors that arrived, grouped
+//   node scripts/error-inbox.mjs clean   # what can go: documents without a report, local tests
+//
+// clean only shows them; with --yes it deletes them for good. --report <URL> adds
+// one more report (repeatable).
 //
 // setup --reader <WebID> also lets that person read the reports (repeatable; each
 // setup replaces the earlier rules, so name every reader).
@@ -13,10 +17,10 @@ import { parseArgs } from "node:util";
 import { webcrypto as crypto, randomUUID } from "node:crypto";
 import { Parser, Store } from "n3";
 
-const { values, positionals } = parseArgs({ allowPositionals: true, options: { env: { type: "string" }, reader: { type: "string", multiple: true } } });
+const { values, positionals } = parseArgs({ allowPositionals: true, options: { env: { type: "string" }, reader: { type: "string", multiple: true }, report: { type: "string", multiple: true }, yes: { type: "boolean" } } });
 const command = positionals[0];
-if (!["setup", "list"].includes(command)) {
-  console.error("Usage: node scripts/error-inbox.mjs setup|list [--env <file>] [--reader <WebID>]");
+if (!["setup", "list", "clean"].includes(command)) {
+  console.error("Usage: node scripts/error-inbox.mjs setup|list|clean [--env <file>] [--reader <WebID>] [--report <URL>] [--yes]");
   process.exit(1);
 }
 const readers = values.reader ?? [];
@@ -176,9 +180,53 @@ async function list(authFetch) {
   }
 }
 
+async function clean(authFetch) {
+  const get = async (url) => {
+    const res = await authFetch(url, { headers: { accept: "text/turtle" } });
+    if (!res.ok) throw new Error(`${url}: HTTP ${res.status}`);
+    return { text: await res.text(), changed: Date.parse(res.headers.get("last-modified") ?? "") };
+  };
+  const oneLine = (s) => s.replace(/[\u0000-\u001f\u007f-\u009f]+/g, " ").trim().slice(0, 90);
+  const S = "https://schema.org/";
+  const urls = new Store(new Parser({ baseIRI: INBOX }).parse((await get(INBOX)).text))
+    .getObjects(INBOX, "http://www.w3.org/ns/ldp#contains", null)
+    .map((o) => o.value)
+    .filter((u) => u.startsWith(INBOX) && !u.endsWith("/"));
+  const named = new Set(values.report ?? []);
+  for (const u of named) if (!urls.includes(u)) throw new Error(`not in the inbox: ${u}`);
+  const go = [];
+  for (const url of urls) {
+    const { text, changed } = await get(url);
+    let store = new Store();
+    try {
+      store = new Store(new Parser({ baseIRI: url }).parse(text));
+    } catch {
+      /* not Turtle: no report */
+    }
+    const one = (p) => store.getObjects(url, S + p, null)[0]?.value ?? "";
+    const whole = one("headline") && one("dateCreated") && one("about");
+    // One that is just arriving may still be empty.
+    const settled = !(Date.now() - changed < 10 * 60_000);
+    if (named.has(url)) go.push([url, "named", one("headline")]);
+    else if (!whole && settled) go.push([url, "no report", one("headline") || text]);
+    else if (whole && one("keywords") === "local") go.push([url, "local test", one("headline")]);
+  }
+  for (const [url, why, what] of go) console.log(`${why.padEnd(10)} ${url.slice(INBOX.length)}  ${oneLine(what) || "(empty)"}`);
+  console.log(`\n${go.length} of ${urls.length} documents ${values.yes ? "to delete" : "would be deleted. Add --yes to delete them for good."}`);
+  if (!values.yes) return;
+  let gone = 0;
+  for (const [url] of go) {
+    const res = await authFetch(url, { method: "DELETE" });
+    if (res.ok || res.status === 404) gone++;
+    else console.error(`not deleted (HTTP ${res.status}): ${url}`);
+  }
+  console.log(`${gone} deleted, ${urls.length - gone} left.`);
+  if (gone < go.length) throw new Error("some documents could not be deleted; run it again");
+}
+
 const { authFetch, signOut } = await signIn();
 try {
-  await (command === "setup" ? setup : list)(authFetch);
+  await ({ setup, list, clean })[command](authFetch);
 } catch (err) {
   console.error(err.message);
   process.exitCode = 1;

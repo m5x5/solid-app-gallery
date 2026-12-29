@@ -36,7 +36,7 @@ import type { PodRequests } from "@/lib/pod-requests";
 import { podRequestsPanel, shownDataPanel } from "./PodRequestsPanel";
 import { StepComments } from "./StepComments";
 import { StepScreen } from "./StepScreen";
-import { commentKey } from "@/lib/solid-data";
+import { commentKey, loadPublicCommentCounts } from "@/lib/solid-data";
 import type { App } from "@/lib/apps";
 
 // The journey viewer's own pieces (@journey-viewer/viewer) without its app
@@ -166,15 +166,12 @@ export default function JourneyPanel({
   url,
   step,
   openScreen,
-  commentCounts,
 }: {
   app: App;
   url: string;
   step?: string | null;
   /** Show the step's picture right away (a link to a comment). */
   openScreen?: boolean;
-  /** Public comments per thread, by commentKey(). */
-  commentCounts: ReadonlyMap<string, number>;
 }) {
   const [state, setState] = useState<{ journey?: AppJourney; error?: string }>({});
   const dark = useSyncExternalStore(subscribe, isDark);
@@ -191,6 +188,17 @@ export default function JourneyPanel({
   }, [url]);
 
   const { journey, error } = state;
+  // Public comments per step, by commentKey().
+  const [commentCounts, setCommentCounts] = useState<ReadonlyMap<string, number>>(new Map());
+  useEffect(() => {
+    if (!journey) return;
+    let alive = true;
+    const steps = new Set(journey.graph.states.map((s) => commentKey(s.id)));
+    loadPublicCommentCounts((key) => steps.has(key)).then((m) => alive && setCommentCounts(m));
+    return () => {
+      alive = false;
+    };
+  }, [journey]);
   const stepCounts = useMemo(() => {
     const out = new Map<string, number>();
     for (const s of journey?.graph.states ?? []) {

@@ -302,12 +302,14 @@ export async function loadComments(
 
 // Public comment count per screen, keyed by commentKey(screenId). Version
 // markers remain visible in the thread, but are system notes rather than
-// comments and should not inflate the screenshot's comment badge.
-export async function loadPublicCommentCounts(): Promise<Map<string, number>> {
+// comments and should not inflate the screenshot's comment badge. Only reads the
+// threads `wanted` picks: reading everybody's kept the pod busy for seconds.
+export async function loadPublicCommentCounts(wanted: (key: string) => boolean): Promise<Map<string, number>> {
   const counts = new Map<string, number>();
   try {
     const ds = await getSolidDataset(ADMIN_PUBLIC_COMMENTS);
-    const dirs = getContainedResourceUrlAll(ds).filter((u) => u.endsWith("/"));
+    const keyOf = (dir: string) => dir.slice(ADMIN_PUBLIC_COMMENTS.length).replace(/\/$/, "");
+    const dirs = getContainedResourceUrlAll(ds).filter((u) => u.endsWith("/") && wanted(keyOf(u)));
     await Promise.all(
       dirs.map(async (d) => {
         try {
@@ -323,8 +325,7 @@ export async function loadPublicCommentCounts(): Promise<Map<string, number>> {
             })
           );
           const n = annotations.filter((annotation) => annotation && annotation.motivation !== "editing").length;
-          const key = d.slice(ADMIN_PUBLIC_COMMENTS.length).replace(/\/$/, "");
-          if (n) counts.set(key, n);
+          if (n) counts.set(keyOf(d), n);
         } catch {}
       })
     );

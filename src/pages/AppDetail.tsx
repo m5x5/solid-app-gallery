@@ -229,8 +229,11 @@ export function AppDetail() {
   // Public comment counts per screen, for the badge on each screenshot.
   const [commentCounts, setCommentCounts] = useState<Map<string, number>>(new Map());
   useEffect(() => {
+    if (!app) return;
     let alive = true;
-    loadPublicCommentCounts().then((m) => alive && setCommentCounts(m));
+    // Threads are keyed "<app id>::<screen number>".
+    const own = commentKey(app.id);
+    loadPublicCommentCounts((key) => key.startsWith(own)).then((m) => alive && setCommentCounts(m));
     return () => {
       alive = false;
     };
@@ -1275,7 +1278,7 @@ export function AppDetail() {
         <TabsContent value="journey">
           {journeyUrl && (
             <Suspense fallback={<p className="text-sm text-muted-foreground">Loading the user journey…</p>}>
-              <JourneyPanel app={app} url={journeyUrl} step={params.get("step")} openScreen={params.has("c")} commentCounts={commentCounts} />
+              <JourneyPanel app={app} url={journeyUrl} step={params.get("step")} openScreen={params.has("c")} />
             </Suspense>
           )}
         </TabsContent>
