@@ -10,6 +10,7 @@ import {
 } from "@inrupt/solid-client";
 import { Parser, Store, Writer, DataFactory } from "n3";
 import { solidFetch } from "./solid-auth";
+import { dateTime, NotTheirApp, recordId, termName, ttlEscape, webAddress, withAppended } from "./catalog-values";
 import { galleryStorageRoot } from "./sai-storage";
 import { getProfileInfo } from "./avatars";
 import {
@@ -83,6 +84,29 @@ async function ensurePublicRead(containerUrl: string, ownerWebId: string) {
   } catch {
     /* some servers manage ACLs differently — best-effort */
   }
+}
+
+/** Whether someone who is not signed in can open it. */
+async function openToAnyone(url: string): Promise<boolean> {
+  return (await fetch(url, { credentials: "omit", cache: "no-store", headers: { Accept: "*/*" } })).ok;
+}
+
+/**
+ * Makes a folder or file of the signed-in user readable by them alone, and checks
+ * from outside that it worked. The gallery's folder in a pod can be public (others
+ * read the screenshots in it), and what lies in it would be public too.
+ */
+export async function ensurePrivate(url: string, ownerWebId: string): Promise<void> {
+  if (!(await openToAnyone(url))) return;
+  const isFolder = url.endsWith("/");
+  const here = isFolder ? "./" : url;
+  const acl =
+    `@prefix acl: <http://www.w3.org/ns/auth/acl#>.\n` +
+    `<#owner> a acl:Authorization; acl:agent <${ownerWebId}>;\n` +
+    `  acl:accessTo <${here}>;${isFolder ? " acl:default <./>;" : ""} acl:mode acl:Read, acl:Write, acl:Control.\n`;
+  const res = await solidFetch(`${url}.acl`, { method: "PUT", headers: { "Content-Type": "text/turtle" }, body: acl });
+  if (!res.ok || (await openToAnyone(url)))
+    throw new Error("Your pod did not let the gallery make this private, so it was not saved.");
 }
 
 // POST an ActivityStreams notification to the admin inbox. The inbox grants
@@ -195,8 +219,11 @@ export type Comment = {
 export function commentKey(screenId: string): string {
   return screenId.replace(/[^a-zA-Z0-9]+/g, "-").replace(/^-+|-+$/g, "").slice(0, 80);
 }
+async function privateCommentsRoot(webId: string) {
+  return `${await galleryRoot(webId)}private-comments/`;
+}
 async function privateCommentsDir(webId: string, screenId: string) {
-  return `${await galleryRoot(webId)}private-comments/${commentKey(screenId)}/`;
+  return `${await privateCommentsRoot(webId)}${commentKey(screenId)}/`;
 }
 function publicCommentsDir(screenId: string) {
   return `${ADMIN_PUBLIC_COMMENTS}${commentKey(screenId)}/`;
@@ -421,7 +448,15 @@ export async function addComment(
     visibility === "public"
       ? publicCommentsDir(screenId)
       : await privateCommentsDir(webId, screenId);
+  if (visibility === "private") {
+    // Before the note is written, so that it is never public, not even briefly.
+    const own = await privateCommentsRoot(webId);
+    await ensureContainer(own);
+    await ensurePrivate(own, webId);
+  }
   await ensureContainer(dir);
+  // A thread folder with rules of its own would not follow the ones above.
+  if (visibility === "private") await ensurePrivate(dir, webId);
   // POST creates a new contained resource (its URL becomes the comment id).
   const res = await solidFetch(dir, {
     method: "POST",
@@ -432,7 +467,8 @@ export async function addComment(
     throw new Error(`Saving comment failed: ${res.status} ${res.statusText}`);
   const loc = res.headers.get("Location") || res.url;
   comment.id = loc.startsWith("http") ? loc : new URL(loc, dir).href;
-  await notifyAdmin(comment, comment.id);
+  // A private note is nobody else's business, not even that it exists.
+  if (visibility === "public") await notifyAdmin(comment, comment.id);
   return comment;
 }
 
@@ -468,6 +504,7 @@ export async function saveBookmarks(
   });
   if (!res.ok)
     throw new Error(`Saving bookmarks failed: ${res.status} ${res.statusText}`);
+  await ensurePrivate(await bookmarksUrl(webId), webId).catch(() => {});
 }
 
 // Upload a screenshot for an app to the user's pod. Returns the file URL.
@@ -890,6 +927,7 @@ export async function publishScreenshotsToCatalog(
   sources: { url: string; tags?: string[]; by?: string; at?: string }[]
 ): Promise<number> {
   if (!sources.length) return 0;
+  recordId(appId);
 
   // Current catalog — used to number new screenshots after any existing ones.
   const ttl = await (await solidFetch(CATALOG_URL)).text();
@@ -900,6 +938,8 @@ export async function publishScreenshotsToCatalog(
   for (const { url, tags, by, at } of sources) {
     const blob = (await getFile(url, { fetch: solidFetch })) as Blob;
     const ct = blob.type || "image/png";
+    // The type comes from the uploader's pod.
+    if (!/^image\/[a-z0-9.+-]+$/i.test(ct)) throw new Error(`${url} is not an image`);
     const ext = (ct.split("/")[1] || "png").replace("+xml", "");
     n += 1;
     const filename = `${appSlug(appId)}-${n}-${Date.now().toString(36)}.${ext}`;
@@ -920,15 +960,16 @@ export async function publishScreenshotsToCatalog(
         `  schema:contentUrl <${dest}> ;\n` +
         `  schema:encodingFormat "${ct}" ;\n` +
         (dims ? `  schema:width ${dims.width} ;\n  schema:height ${dims.height} ;\n` : "") +
-        (by ? `  schema:creator <${by}> ;\n` : "") +
-        `  schema:dateCreated "${at || new Date().toISOString()}"^^xsd:dateTime ;\n` +
+        (by ? `  schema:creator <${webAddress(by, "The uploader's WebID")}> ;\n` : "") +
+        `  schema:dateCreated "${dateTime(at)}"^^xsd:dateTime ;\n` +
         `  schema:keywords ${keywords} .`
     );
   }
 
   // Append new triples. Turtle merges by triple, and ex:/schema:/con: are already
   // declared at the top of catalog.ttl and remain in scope for the whole document.
-  const next = `${ttl}\n# --- published screenshots ---\n${lines.join("\n")}\n`;
+  const subjects = [appId, ...Array.from({ length: n }, (_, i) => `${appId}#screenshot-${i + 1}`)];
+  const next = withAppended(ttl, `# --- published screenshots ---\n${lines.join("\n")}`, CATALOG_URL, subjects);
   const res = await solidFetch(CATALOG_URL, {
     method: "PUT",
     headers: { "Content-Type": "text/turtle" },
@@ -1270,10 +1311,6 @@ export type AppSubmission = {
   authorWebId?: string;
 };
 
-function ttlEscape(s: string) {
-  return s.replace(/\\/g, "\\\\").replace(/"/g, '\\"').replace(/\n/g, "\\n");
-}
-
 // Build a Turtle record and PUT it into the submission inbox.
 // We write to the authenticated user's OWN pod (<root>solid-gallery/submissions/)
 // because a pod's DPoP token only authorizes writes to that same pod — the
@@ -1294,8 +1331,26 @@ export function newSubmissionId(name: string): string {
     .replace(/[^\w.-]/g, "")}_${Date.now().toString(36)}`;
 }
 
+/** The submission with every value checked; throws with the first problem. */
+export function checkedSubmission(sub: AppSubmission): AppSubmission {
+  if (!sub.name?.trim()) throw new Error("An app needs a name");
+  const address = (v: string | undefined, what: string) => (v?.trim() ? webAddress(v, what) : undefined);
+  return {
+    id: sub.id ? recordId(sub.id) : undefined,
+    name: sub.name,
+    description: sub.description,
+    landingPage: address(sub.landingPage, "The landing page"),
+    repository: address(sub.repository, "The repository"),
+    subType: termName(sub.subType, "The category"),
+    status: sub.status ? termName(sub.status, "The status") : undefined,
+    technicalKeyword: sub.technicalKeyword,
+    authorWebId: address(sub.authorWebId, "The author's WebID"),
+  };
+}
+
 function submissionTurtle(sub: AppSubmission): string {
-  const subj = sub.id ? `<${sub.id}>` : `cdata:${sub.name.replace(/\s+/g, "_")}`;
+  sub = checkedSubmission(sub);
+  const subj = `<${sub.id || newSubmissionId(sub.name)}>`;
   let ttl =
     `@prefix cdata: <https://solidproject.solidcommunity.net/catalog/data#> .\n` +
     `@prefix ex: <${EX}> .\n` +
@@ -1685,7 +1740,7 @@ export async function updateAppRecord(
     const v = value.trim();
     if (!v) continue; // cleared
     if (LITERALS.includes(key)) store.addQuad(S, namedNode(pred), literal(v));
-    else if (IRIS.includes(key)) store.addQuad(S, namedNode(pred), namedNode(v));
+    else if (IRIS.includes(key)) store.addQuad(S, namedNode(pred), namedNode(webAddress(v, key === "repository" ? "The repository" : "The landing page")));
     else if (CONCEPTS.includes(key)) store.addQuad(S, namedNode(pred), namedNode(CON + v));
   }
   // A record without a name would vanish from the catalog on the next load.
@@ -1707,6 +1762,7 @@ export async function addAppAuthor(
   webId: string,
   role: "author" | "maintainer" = "author"
 ): Promise<void> {
+  webId = webAddress(webId, "The WebID");
   const ttl = await (await solidFetch(CATALOG_URL)).text();
   const store = new Store(new Parser({ baseIRI: CATALOG_URL }).parse(ttl));
   const { namedNode } = DataFactory;
@@ -1731,7 +1787,7 @@ export async function setAppLinks(
   ] as const) {
     if (val === undefined) continue;
     store.removeQuads(store.getQuads(appId, EX + pred, null, null));
-    if (val) store.addQuad(namedNode(appId), namedNode(EX + pred), namedNode(val));
+    if (val) store.addQuad(namedNode(appId), namedNode(EX + pred), namedNode(webAddress(val, pred === "repository" ? "The repository" : "The landing page")));
   }
   await writeCatalogStore(store);
 }
@@ -1748,8 +1804,16 @@ export async function removeAppAuthor(appId: string, agentId: string): Promise<v
 export async function publishSubmissionToCatalog(
   sub: AppSubmission,
   submissionUrl?: string,
-  provenance?: { by?: string; at?: string }
+  provenance?: { by?: string; at?: string },
+  // The moderator has seen that the submitter has no part in the published app.
+  confirmed = false
 ): Promise<string> {
+  sub = checkedSubmission(sub);
+  if (submissionUrl) submissionUrl = webAddress(submissionUrl, "The submission's address");
+  provenance = {
+    by: provenance?.by ? webAddress(provenance.by, "The submitter's WebID") : undefined,
+    at: dateTime(provenance?.at),
+  };
   const ttl = await (await solidFetch(CATALOG_URL)).text();
   const store = new Store(new Parser({ baseIRI: CATALOG_URL }).parse(ttl));
 
@@ -1769,6 +1833,15 @@ export async function publishSubmissionToCatalog(
   const exists = store.getQuads(id, null, null, null).length > 0;
 
   if (exists) {
+    if (![EX + "Software", EX + "Service"].some((t) => store.getQuads(id, RDF_TYPE, t, null).length))
+      throw new Error("The submission uses the id of something that is not an app");
+    const people = [EX + "author", EX + "maintainer", DCTERMS + "contributor"].flatMap((p) =>
+      store.getObjects(id, p, null).map((o) => o.value)
+    );
+    if (!confirmed && (!provenance.by || !people.includes(provenance.by))) {
+      const name = store.getObjects(id, EX + "name", null)[0]?.value || id;
+      throw new NotTheirApp(`${provenance.by || "Someone unknown"} is neither author, maintainer nor submitter of ${name}.`);
+    }
     // Republish (the submitter edited it): swap the descriptive triples but keep
     // everything hanging off the record that isn't part of the form — published
     // screenshots/videos and their ordering.
@@ -1819,7 +1892,7 @@ export async function publishSubmissionToCatalog(
   lines += `  ex:modified "${new Date().toISOString()}"^^xsd:dateTime .\n`;
 
   if (sub.authorWebId) lines += await agentRecordTurtle(sub.authorWebId, ttl);
-  const next = `${ttl}\n# --- submitted app ---\n${lines}`;
+  const next = withAppended(ttl, `# --- submitted app ---\n${lines}`, CATALOG_URL, [id, ...(sub.authorWebId ? [sub.authorWebId] : [])]);
   const res = await solidFetch(CATALOG_URL, {
     method: "PUT",
     headers: { "Content-Type": "text/turtle" },

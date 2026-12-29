@@ -14,7 +14,6 @@
 // Signs in with the admin login from .env (--env <file> for another one), through
 // a temporary access token that is deleted again at the end.
 import { parseArgs } from "node:util";
-import { webcrypto as crypto, randomUUID } from "node:crypto";
 import { Parser, Store } from "n3";
 
 const { values, positionals } = parseArgs({ allowPositionals: true, options: { env: { type: "string" }, reader: { type: "string", multiple: true }, report: { type: "string", multiple: true }, yes: { type: "boolean" } } });
@@ -30,12 +29,10 @@ for (const id of readers)
     process.exit(1);
   }
 if (values.env) process.loadEnvFile(values.env);
-const { POD } = await import("./lib-env.mjs");
+// After --env, which decides whose login it is.
+const { ADMIN_POD, OWNER, signIn } = await import("./lib-admin.mjs");
 
-const ADMIN_POD = process.env.VITE_ADMIN_POD || "https://pod.mpeters.dev/test/";
 const INBOX = `${ADMIN_POD}solid-gallery/errors/`;
-const OWNER = `${ADMIN_POD}profile/card#me`;
-const SERVER = new URL("/", ADMIN_POD).href;
 
 // Everyone may add to the folder. There is no acl:default for them, so the
 // documents inside are the owner's alone.
@@ -48,61 +45,6 @@ const ACL = `@prefix acl: <http://www.w3.org/ns/auth/acl#>.
 ${readers.length ? `<#readers> a acl:Authorization; acl:agent ${readers.map((id) => `<${id}>`).join(", ")};
   acl:accessTo <./>; acl:default <./>; acl:mode acl:Read.
 ` : ""}`;
-
-async function json(what, url, init = {}) {
-  const res = await fetch(url, { ...init, headers: { accept: "application/json", ...init.headers } });
-  if (!res.ok) throw new Error(`${what}: HTTP ${res.status}`);
-  return res.json();
-}
-// The JSON type only with a body: the server answers 500 to an empty "JSON" request.
-const jsonBody = (data, headers) => ({
-  method: "POST",
-  body: JSON.stringify(data),
-  headers: { ...headers, "content-type": "application/json" },
-});
-
-// Community Solid Server: account login → client credentials → DPoP-bound token.
-async function signIn() {
-  const start = await json("account page", `${SERVER}.account/`);
-  const { authorization } = await json("login", start.controls.password.login, jsonBody({ email: POD.email, password: POD.password }));
-  const account = { authorization: `CSS-Account-Token ${authorization}` };
-  const { controls } = await json("account", `${SERVER}.account/`, { headers: account });
-  const token = await json("access token", controls.account.clientCredentials, jsonBody({ name: `error-inbox-${randomUUID().slice(0, 8)}`, webId: OWNER }, account));
-  const signOut = async () => {
-    const res = await fetch(token.resource, { method: "DELETE", headers: account });
-    if (!res.ok) console.error(`The temporary token could not be deleted (HTTP ${res.status}): ${token.resource}`);
-  };
-  try {
-    const keys = await crypto.subtle.generateKey({ name: "ECDSA", namedCurve: "P-256" }, true, ["sign"]);
-    const { kty, crv, x, y } = await crypto.subtle.exportKey("jwk", keys.publicKey);
-    const b64 = (v) => Buffer.from(typeof v === "string" ? v : JSON.stringify(v)).toString("base64url");
-    const proof = async (htm, htu) => {
-      const data = `${b64({ alg: "ES256", typ: "dpop+jwt", jwk: { kty, crv, x, y } })}.${b64({ htm, htu, jti: randomUUID(), iat: Math.floor(Date.now() / 1000) })}`;
-      const sig = await crypto.subtle.sign({ name: "ECDSA", hash: "SHA-256" }, keys.privateKey, Buffer.from(data));
-      return `${data}.${Buffer.from(sig).toString("base64url")}`;
-    };
-    const oidc = await json("OIDC configuration", `${SERVER}.well-known/openid-configuration`);
-    const basic = Buffer.from(`${encodeURIComponent(token.id)}:${encodeURIComponent(token.secret)}`).toString("base64");
-    const { access_token } = await json("sign-in", oidc.token_endpoint, {
-      method: "POST",
-      headers: {
-        authorization: `Basic ${basic}`,
-        "content-type": "application/x-www-form-urlencoded",
-        dpop: await proof("POST", oidc.token_endpoint),
-      },
-      body: "grant_type=client_credentials&scope=webid",
-    });
-    const authFetch = async (url, init = {}) =>
-      fetch(url, {
-        ...init,
-        headers: { ...init.headers, authorization: `DPoP ${access_token}`, dpop: await proof(init.method ?? "GET", url) },
-      });
-    return { authFetch, signOut };
-  } catch (err) {
-    await signOut();
-    throw err;
-  }
-}
 
 async function setup(authFetch) {
   const there = await authFetch(INBOX, { method: "HEAD" });
@@ -224,7 +166,7 @@ async function clean(authFetch) {
   if (gone < go.length) throw new Error("some documents could not be deleted; run it again");
 }
 
-const { authFetch, signOut } = await signIn();
+const { authFetch, signOut } = await signIn("error-inbox");
 try {
   await ({ setup, list, clean })[command](authFetch);
 } catch (err) {

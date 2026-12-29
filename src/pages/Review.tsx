@@ -42,6 +42,7 @@ import {
 import { AdminManager } from "@/components/AdminManager";
 import { notifyPeople, type ActivityKind } from "@/lib/activity";
 import { Button } from "@/components/ui/button";
+import { NotTheirApp } from "@/lib/catalog-values";
 import { formatDate, formatDateTime, formatDayMonth, formatTime } from "@/lib/dates";
 
 const SCREEN_PATTERNS = ["Login", "Onboarding", "Dashboard", "Profile", "Signup"];
@@ -344,10 +345,16 @@ export function Review() {
     setBusyAction("publish");
     setResult(null);
     try {
-      const id = await publishSubmissionToCatalog(n.sub, n.submissionUrl, {
-        by: n.actor,
-        at: n.published,
-      });
+      const publish = (confirmed: boolean) =>
+        publishSubmissionToCatalog(n.sub, n.submissionUrl, { by: n.actor, at: n.published }, confirmed);
+      let id: string;
+      try {
+        id = await publish(false);
+      } catch (err) {
+        if (!(err instanceof NotTheirApp)) throw err;
+        if (!window.confirm(`${err.message}\n\nPublishing replaces the app's name, links and description. Publish anyway?`)) return;
+        id = await publish(true);
+      }
       await dismissNotice(n.id).catch(() => {});
       setSubmissions((prev) => prev.filter((x) => x.id !== n.id));
       await reloadCatalog();

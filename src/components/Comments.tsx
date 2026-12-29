@@ -310,7 +310,7 @@ export function Comments({
             </p>
             <p className="mt-1 text-sm text-muted-foreground">
               {tab === "private"
-                ? "Only you and the admin can see private notes."
+                ? "Only you can see private notes. They are kept in your own pod."
                 : customPath ? "Is this step right? Is something missing or better solved elsewhere?" : "Let others know what you think about the design."}
             </p>
           </div>

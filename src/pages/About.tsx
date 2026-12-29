@@ -108,12 +108,11 @@ const FAQ: { q: string; text: string; a: React.ReactNode }[] = [
   {
     q: "Who can see my private comments?",
     text:
-      "Only you and the moderators. A private note is written to your own Solid Pod, not to the gallery pod, so it never becomes part of the shared catalog and no other visitor can read it. Switch a comment to public and it goes to the gallery pod instead, where everyone can see it.",
+      "Only you. A private note is written to your own Solid Pod, in a folder that only you can open, so nobody else can read it, not even the moderators. Switch a comment to public and it goes to the gallery pod instead, where everyone can see it.",
     a: (
       <>
-        Only you and the moderators. A private note is written to your own pod,
-        not to the gallery pod, so it never becomes part of the shared catalog
-        and no other visitor can read it. Switch a comment to public and it goes
+        Only you. A private note is written to your own pod, in a folder that
+        only you can open, so nobody else can read it, not even the moderators. Switch a comment to public and it goes
         to the gallery pod instead, where everyone can see it.
       </>
     ),

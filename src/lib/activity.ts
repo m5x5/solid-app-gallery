@@ -10,6 +10,7 @@ import { galleryStorageRoot } from "./sai-storage";
 import {
   podRootFromWebId,
   ensureContainer,
+  ensurePrivate,
   listPublicCommentUrls,
   readComment,
   type Comment,
@@ -262,6 +263,7 @@ export async function saveSeen(webId: string, seen: string[]): Promise<void> {
     body: JSON.stringify({ seen, modified: new Date().toISOString() }),
   });
   if (!res.ok) throw new Error(`Saving read state failed: ${res.status} ${res.statusText}`);
+  await ensurePrivate(url, webId).catch(() => {});
 }
 
 // --- Comments that concern you, read straight from the public threads ---
