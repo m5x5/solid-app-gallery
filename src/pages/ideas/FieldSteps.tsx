@@ -1,8 +1,8 @@
-import { useEffect, useState } from "react";
+import { useEffect, useId, useState } from "react";
 import { ArrowUpRight } from "lucide-react";
 import { AppIcon } from "@/components/AppIcon";
 import { Button } from "@/components/ui/button";
-import { Dialog, DialogContent, DialogDescription, DialogHeader, DialogTitle, DialogTrigger } from "@/components/ui/dialog";
+import { Popover, PopoverContent, PopoverTrigger } from "@/components/ui/popover";
 import type { App } from "@/lib/apps";
 import { loadJourney, stepPath, useJourneyUrl, type AppJourney } from "@/lib/journeys";
 import { cn } from "@/lib/utils";
@@ -30,7 +30,7 @@ export const StepLink = ({ app, step, label, className }: { app: App; step: stri
 export type FieldUse = { a: AppActions; field: Field };
 /** The eye and the pencil of a field: a button when the steps are known, else only the icons. */
 export function FieldSteps({ uses, shapes, word }: { uses: FieldUse[]; shapes: ShapesOf; word: string }) {
-  const { read, write } = uses[0].field;
+  const title = useId(), { read, write } = uses[0].field;
   const found = uses.map((u) => ({ ...u, steps: stepsOfField(u.field, u.a, shapes) })).filter((u) => u.steps.length);
   const marks = (
     <>
@@ -42,8 +42,8 @@ export function FieldSteps({ uses, shapes, word }: { uses: FieldUse[]; shapes: S
   const names = found.map((u) => u.a.app.name).join(", ");
   const total = found.reduce((n, u) => n + u.steps.length, 0);
   return (
-    <Dialog>
-      <DialogTrigger asChild>
+    <Popover>
+      <PopoverTrigger asChild>
         <button
           type="button"
           aria-label={found.length > 1 ? `Steps that use ${word}: ${names}` : `${names} ${verbs(read, write)} ${word} in ${count(total)}`}
@@ -52,15 +52,15 @@ export function FieldSteps({ uses, shapes, word }: { uses: FieldUse[]; shapes: S
         >
           {marks}
         </button>
-      </DialogTrigger>
-      <DialogContent className="flex max-h-[85vh] flex-col gap-4 overflow-hidden pb-0 sm:max-h-[80vh] sm:max-w-xl sm:pb-0">
-        <DialogHeader className="pr-8">
-          <DialogTitle>{found.length > 1 ? word : `${word} in ${names}`}</DialogTitle>
-          <DialogDescription>
+      </PopoverTrigger>
+      <PopoverContent align="start" aria-labelledby={title} className="flex max-h-[min(28rem,var(--radix-popover-content-available-height))] flex-col gap-3 pb-0">
+        <div className="pr-7">
+          <h2 id={title} className="font-semibold">{found.length > 1 ? word : `${word} in ${names}`}</h2>
+          <p className="mt-0.5 text-xs text-muted-foreground">
             {count(total)} {total === 1 ? "reads or writes" : "read or write"} the whole file with this field. Which fields a step uses is not recorded.
-          </DialogDescription>
-        </DialogHeader>
-        <div className="-mx-6 min-h-0 space-y-6 overflow-y-auto px-6 pb-[max(1.5rem,env(safe-area-inset-bottom))]" tabIndex={-1}>
+          </p>
+        </div>
+        <div className="-mx-4 min-h-0 space-y-5 overflow-y-auto px-4 pb-4" tabIndex={-1}>
           {found.map((u) => (
             <section key={u.a.app.id}>
               {found.length > 1 && (
@@ -72,8 +72,8 @@ export function FieldSteps({ uses, shapes, word }: { uses: FieldUse[]; shapes: S
             </section>
           ))}
         </div>
-      </DialogContent>
-    </Dialog>
+      </PopoverContent>
+    </Popover>
   );
 }
 
