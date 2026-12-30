@@ -34,6 +34,7 @@ export function buildSitemap(ttl: string, origin: string): string {
     { loc: `${origin}/screens`, changefreq: "daily", priority: "0.9" },
     { loc: `${origin}/flows`, changefreq: "daily", priority: "0.8" },
     { loc: `${origin}/technology`, changefreq: "weekly", priority: "0.6" },
+    { loc: `${origin}/data-use`, changefreq: "weekly", priority: "0.6" },
     { loc: `${origin}/basics`, changefreq: "weekly", priority: "0.6" },
     { loc: `${origin}/participation`, changefreq: "weekly", priority: "0.5" },
     { loc: `${origin}/submit`, changefreq: "monthly", priority: "0.3" },

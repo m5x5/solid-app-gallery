@@ -8,6 +8,7 @@ import { AppDetail } from "@/pages/AppDetail";
 import { AuthorDetail } from "@/pages/AuthorDetail";
 import { Technology } from "@/pages/Technology";
 import { Basics } from "@/pages/Basics";
+import { DataUse } from "@/pages/DataUse";
 import { Participation } from "@/pages/Participation";
 import { Bookmarks } from "@/pages/Bookmarks";
 import { Inbox } from "@/pages/Inbox";
@@ -28,6 +29,7 @@ const SUBNAV = [
   { to: "/", label: "Discover", end: true },
   { to: "/screens", label: "Screens" },
   { to: "/flows", label: "Flows" },
+  { to: "/data-use", label: "Data use", note: "Experimental" },
   { to: "/technology", label: "Technology" },
   { to: "/participation", label: "Participation" },
 ];
@@ -63,7 +65,10 @@ function SubNav() {
               )
             }
           >
-            <span className="-mx-2 block rounded-md px-2 group-focus-visible:ring-2 group-focus-visible:ring-ring">{s.label}</span>
+            <span className="-mx-2 block rounded-md px-2 group-focus-visible:ring-2 group-focus-visible:ring-ring">
+              {s.label}
+              {"note" in s && <span className="ml-1.5 hidden rounded-full border border-border px-1.5 py-px text-[11px] text-muted-foreground lg:inline">{s.note as string}</span>}
+            </span>
           </NavLink>
         ))}
         {deviceToggleApplies(pathname) && <DeviceToggle />}
@@ -108,6 +113,7 @@ export const routes: RouteObject[] = [
   { path: "/", element: <Discover /> },
   { path: "/screens", element: <Screens /> },
   { path: "/flows", element: <Flows /> },
+  { path: "/data-use", element: <DataUse /> },
   { path: "/technology", element: <Technology /> },
   { path: "/basics", element: <Basics /> },
   { path: "/participation", element: <Participation /> },

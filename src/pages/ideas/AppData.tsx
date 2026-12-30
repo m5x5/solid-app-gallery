@@ -21,7 +21,10 @@ export default function AppData({ appId, className }: { appId: string; className
     <div className={className}>
       {(mine.length > 0 || own.length > 0) && (
         <section className="mb-10">
-          <h2 className="text-lg font-semibold">Same kind of data</h2>
+          <div className="flex flex-wrap items-baseline justify-between gap-2">
+            <h2 className="text-lg font-semibold">Same kind of data</h2>
+            <Link to="/data-use" className="inline-flex min-h-6 items-center text-sm text-muted-foreground underline-offset-4 hover:text-foreground hover:underline">All apps</Link>
+          </div>
           {mine.length > 0 && <p className="mt-1 text-sm text-muted-foreground">Other apps that work with the same things as {a.app.name}. Open one to compare the fields.</p>}
           <ul className="mt-2 divide-y divide-border">
             {mine.map(({ kind, verdict }) => (

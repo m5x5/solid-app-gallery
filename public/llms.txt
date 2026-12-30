@@ -10,6 +10,7 @@ The gallery has no database of its own: the catalog is RDF/Turtle (`catalog.ttl`
 - [Discover](https://solid-app-gallery.mpeters.dev/): the home gallery - quick-links grid, category tabs, masonry app cards.
 - [Screens](https://solid-app-gallery.mpeters.dev/screens): every screenshot across every app, filterable by category, mobile/desktop.
 - [Flows](https://solid-app-gallery.mpeters.dev/flows): horizontal screen carousels per app, showing a full user flow.
+- [Data use](https://solid-app-gallery.mpeters.dev/data-use): what apps read and write in a pod, and which apps work with the same kinds of data (experimental).
 - [Technology](https://solid-app-gallery.mpeters.dev/technology): which libraries and languages Solid apps are built with, and how many apps use each, and how that changed over time.
 - [What Solid apps can really do](https://solid-app-gallery.mpeters.dev/basics): 43 apps tried against basic questions, such as signing in with any provider, sharing, and using data from other apps.
 - [Participation](https://solid-app-gallery.mpeters.dev/participation): pod providers and communication channels for joining the Solid ecosystem.
