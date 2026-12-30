@@ -932,10 +932,12 @@ export function AppDetail() {
         {(tab === "data" || (tab === "journey" && podRequests)) && (
           <ShapeLangToggle className="ml-auto mt-3 w-fit sm:absolute sm:-top-2 sm:right-0 sm:mt-0" />
         )}
-        {(tab === "data" || tab === "journey") && (
+        {(tab === "data" || tab === "journey" || tab === "changes") && (
           <p role="note" className="mt-4 flex items-start gap-2 text-sm text-muted-foreground">
             <Info className="mt-0.5 size-4 shrink-0" aria-hidden="true" />
-            Much of this was generated automatically and may contain errors.
+            {tab === "changes"
+              ? "This is new and may miss changes. Pods don't record which app made a change, so you see everything that changed in the meantime, by any app."
+              : "Much of this was generated automatically and may contain errors."}
           </p>
         )}
 

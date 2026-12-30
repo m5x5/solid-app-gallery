@@ -208,7 +208,7 @@ function Watching({ appId, appName, appUrl, webId }: { appId: string; appName: s
       ))}
 
       <p className="mt-10 max-w-prose text-xs leading-relaxed text-muted-foreground">
-        Pods don't record which app made a change, so this lists everything that changed in the meantime, by any app. The gallery only reads your pod. What it remembers stays in this browser and is deleted when you log out.
+        The gallery only reads your pod. What it remembers stays in this browser and is deleted when you log out.
       </p>
     </>
   );
