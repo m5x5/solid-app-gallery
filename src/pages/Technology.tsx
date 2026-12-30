@@ -3,6 +3,7 @@ import { Link, useSearchParams } from "react-router-dom";
 import { ChevronDown, ExternalLink } from "lucide-react";
 import { AppIcon } from "@/components/AppIcon";
 import { AuthorAvatar } from "@/components/AuthorAvatar";
+import { TechnologyHistory } from "@/components/TechnologyHistory";
 import { Button } from "@/components/ui/button";
 import { Input } from "@/components/ui/input";
 import { Switch } from "@/components/ui/switch";
@@ -22,7 +23,7 @@ interface Row {
   color?: string;
 }
 
-const VIEWS = ["libraries", "languages", "people"] as const;
+const VIEWS = ["libraries", "over-time", "languages", "people"] as const;
 type View = (typeof VIEWS)[number];
 type Counted = "solid" | "all" | "languages";
 const FIRST = 20;
@@ -327,7 +328,7 @@ function Bars({ rows, of, open, onOpen }: { rows: Row[]; of: number; open: strin
 export function Technology() {
   useHead({
     title: "Technology",
-    description: "Which libraries and languages Solid apps are built with, and how many apps use each.",
+    description: "Which libraries and languages Solid apps are built with, how many apps use each, and how that changed over time.",
     path: "/technology",
   });
   const { data, failed } = useTechnology();
@@ -355,7 +356,7 @@ export function Technology() {
   }
 
   const q = find.trim().toLowerCase();
-  const found = view === "people" ? [] : (rows?.[view === "languages" ? "languages" : everything ? "all" : "solid"].filter((r) => r.name.toLowerCase().includes(q)) ?? []);
+  const found = view === "people" || view === "over-time" ? [] : (rows?.[view === "languages" ? "languages" : everything ? "all" : "solid"].filter((r) => r.name.toLowerCase().includes(q)) ?? []);
   // A person is also found by a library or language: "who uses soukai?"
   const persons = view !== "people" ? [] : makers.filter((p) => !q || [p, ...p.solid, ...p.other, ...p.languages].some((x) => x.name.toLowerCase().includes(q)));
   const total = found.length + persons.length;
@@ -376,7 +377,14 @@ export function Technology() {
           ? "Select a language to see who writes mainly in it, and their apps."
           : view === "people"
             ? "Select a person or team to see their apps and what they build with."
+            : view === "over-time"
+              ? "See which libraries they took up and dropped over the years."
             : "Select a library to see who uses it, and in which apps."}
+      </p>
+      <p className="mt-1 text-sm">
+        <Link to="/basics" className="text-muted-foreground underline decoration-border underline-offset-4 hover:text-foreground">
+          What Solid apps can really do
+        </Link>
       </p>
 
       <Tabs
@@ -384,12 +392,13 @@ export function Technology() {
         onValueChange={(v) => {
           setFind("");
           setMore(false);
-          set("view", v === "libraries" ? null : v, ["open", "all"]);
+          set("view", v === "libraries" ? null : v, ["open", "all", "quiet", "share", "lines"]);
         }}
         className="mt-8"
       >
         <TabsList aria-label="What to count">
           <TabsTrigger value="libraries">Libraries</TabsTrigger>
+          <TabsTrigger value="over-time">Over time</TabsTrigger>
           <TabsTrigger value="languages">Languages</TabsTrigger>
           <TabsTrigger value="people">People</TabsTrigger>
         </TabsList>
@@ -398,6 +407,14 @@ export function Technology() {
             <p className="text-sm text-muted-foreground">The list of libraries could not be loaded. Reload the page to try again.</p>
           ) : !rows || !list.length ? (
             <p className="text-sm text-muted-foreground">Loading…</p>
+          ) : view === "over-time" ? (
+            <>
+              <TechnologyHistory list={list} params={params} set={set} />
+              <p className="mt-10 max-w-prose text-sm text-muted-foreground">
+                Read from the history of the apps’ public repositories on {date}. Only apps in the gallery with public code count, so apps that disappeared earlier are missing. An app counts from the day it named a
+                library, whether or not it used it. Still worked on means that somebody changed the code in the 12 months before. The lines on why a library came or went are read from commits, pull requests, issues, the makers’ own notes, the forum, the chat and talks; many changes have none.
+              </p>
+            </>
           ) : (
             <>
               {view !== "languages" && (

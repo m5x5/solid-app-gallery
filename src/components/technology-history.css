@@ -1,0 +1,28 @@
+/* Lines that stay apart for colour-blind readers, in this order, on the page's white and near-black. */
+:root {
+  --line-1: #7c4dff;
+  --line-2: #d9560b;
+  --line-3: #00997b;
+  --line-4: #1f78d1;
+  --line-5: #d6447f;
+  --line-6: #b57f00;
+}
+@media (prefers-color-scheme: dark) {
+  :root:not(.light) {
+    --line-1: #9b7bff;
+    --line-2: #e76624;
+    --line-3: #00a888;
+    --line-4: #338ced;
+    --line-5: #e24d8b;
+    --line-6: #d28e05;
+  }
+}
+:root.dark,
+.dark {
+  --line-1: #9b7bff;
+  --line-2: #e76624;
+  --line-3: #00a888;
+  --line-4: #338ced;
+  --line-5: #e24d8b;
+  --line-6: #d28e05;
+}

@@ -1,0 +1,2747 @@
+[
+ {
+  "repo": "https://github.com/codeforpdx/PASS",
+  "commit": "414a09b45f",
+  "libraries": [
+   "npm:@inrupt/solid-ui-react"
+  ],
+  "kind": "said",
+  "sentence": "the login library underneath was fairly buggy, and workarounds were hard with these React components on top.",
+  "person": "timbot1789",
+  "source": {
+   "type": "pull request",
+   "url": "https://github.com/codeforpdx/PASS/pull/281",
+   "date": "2023-06-27"
+  }
+ },
+ {
+  "repo": "https://github.com/codeforpdx/PASS",
+  "commit": "efe59d1ba1",
+  "libraries": [
+   "npm:@inrupt/solid-ui-react"
+  ],
+  "kind": "said",
+  "sentence": "its ready-made components replaced the ones the team had customised.",
+  "person": "leekahung",
+  "source": {
+   "type": "pull request",
+   "url": "https://github.com/codeforpdx/PASS/pull/24",
+   "date": "2023-02-20"
+  }
+ },
+ {
+  "repo": "https://github.com/codeforpdx/PASS",
+  "commit": "b330c5c1d7",
+  "libraries": [
+   "npm:@inrupt/solid-client",
+   "npm:@inrupt/solid-client-authn-browser",
+   "npm:@inrupt/vocab-common-rdf"
+  ],
+  "kind": "shown",
+  "sentence": "it came in with the first React version of the app.",
+  "source": {
+   "type": "pull request",
+   "url": "https://github.com/codeforpdx/PASS/pull/19",
+   "date": "2023-02-08"
+  }
+ },
+ {
+  "repo": "https://github.com/codeforpdx/PASS",
+  "commit": "a7596dd59a",
+  "libraries": [
+   "npm:@inrupt/solid-client-authn-core"
+  ],
+  "kind": "shown",
+  "sentence": "used when a new account and pod are registered, in the simpler sign-up.",
+  "source": {
+   "type": "pull request",
+   "url": "https://github.com/codeforpdx/PASS/pull/584",
+   "date": "2024-02-25"
+  }
+ },
+ {
+  "repo": "https://github.com/pod-os/PodOS",
+  "commit": "f97aa33352",
+  "libraries": [
+   "npm:@uvdsl/solid-oidc-client-browser",
+   "npm:@inrupt/solid-client-authn-browser"
+  ],
+  "kind": "said",
+  "sentence": "the uvdsl library handles session refresh and apps with several pages better than Inrupt’s.",
+  "person": "angelo-v",
+  "source": {
+   "type": "pull request",
+   "url": "https://github.com/pod-os/PodOS/pull/147",
+   "date": "2025-08-11"
+  }
+ },
+ {
+  "repo": "https://github.com/pod-os/PodOS",
+  "commit": "13d66a68d7",
+  "libraries": [
+   "npm:@inrupt/solid-client-authn-browser"
+  ],
+  "kind": "shown",
+  "sentence": "used for the login element.",
+  "source": {
+   "type": "commit",
+   "url": "https://github.com/pod-os/PodOS/commit/13d66a68d7",
+   "date": "2021-10-20"
+  }
+ },
+ {
+  "repo": "https://github.com/pod-os/PodOS",
+  "commit": "1fcf8fdfb4",
+  "libraries": [
+   "npm:rdflib"
+  ],
+  "kind": "said",
+  "sentence": "rdflib.js keeps everything it fetches in one local store and had proved itself in SolidOS; Inrupt’s solid-client was hard to use for generic browsing.",
+  "person": "Angelo Veltens",
+  "source": {
+   "type": "decision record",
+   "url": "https://github.com/pod-os/PodOS/blob/1fcf8fdfb4/docs/decisions/0003-handle-data-with-rdflibjs.md",
+   "date": "2021-10-26"
+  }
+ },
+ {
+  "repo": "https://github.com/pod-os/PodOS",
+  "commit": "a6e5bb3a1f",
+  "libraries": [
+   "npm:@solid/community-server"
+  ],
+  "kind": "said",
+  "sentence": "it runs a Solid server for local development.",
+  "person": "angelo-v",
+  "source": {
+   "type": "commit",
+   "url": "https://github.com/pod-os/PodOS/commit/a6e5bb3a1f",
+   "date": "2021-10-19"
+  }
+ },
+ {
+  "repo": "https://github.com/pod-os/PodOS",
+  "commit": "189751e811",
+  "libraries": [
+   "npm:@solid-data-modules/rdflib-utils"
+  ],
+  "kind": "shown",
+  "sentence": "used to add things to a label index.",
+  "source": {
+   "type": "commit",
+   "url": "https://github.com/pod-os/PodOS/commit/189751e811",
+   "date": "2025-02-10"
+  }
+ },
+ {
+  "repo": "https://github.com/pod-os/PodOS",
+  "commit": "5fc2580237",
+  "libraries": [
+   "npm:@solid-data-modules/contacts-rdflib"
+  ],
+  "kind": "saw it",
+  "sentence": "the maker of PodOS also wrote this library, to spare developers the details of address books in pods.",
+  "person": "aveltens",
+  "source": {
+   "type": "forum",
+   "url": "https://forum.solidproject.org/t/request-for-developer-feedback-contacts-data-module/7372/1",
+   "date": "2024-03-23"
+  }
+ },
+ {
+  "repo": "https://github.com/pod-os/PodOS",
+  "commit": "5fc2580237",
+  "libraries": [
+   "npm:@pod-os/core",
+   "npm:@pod-os/elements"
+  ],
+  "kind": "shown",
+  "sentence": "the new contacts app in the same repository is built on them.",
+  "source": {
+   "type": "pull request",
+   "url": "https://github.com/pod-os/PodOS/pull/31",
+   "date": "2024-02-09"
+  }
+ },
+ {
+  "repo": "https://github.com/pod-os/PodOS",
+  "commit": "2822ccea41",
+  "libraries": [
+   "npm:lezer-turtle"
+  ],
+  "kind": "said",
+  "sentence": "it adds syntax highlighting for Turtle to the source editor.",
+  "person": "angelo-v",
+  "source": {
+   "type": "commit",
+   "url": "https://github.com/pod-os/PodOS/commit/2822ccea41",
+   "date": "2026-11-11"
+  }
+ },
+ {
+  "repo": "https://github.com/timgent/pack-me-up",
+  "commit": "f377ed49f8",
+  "libraries": [
+   "npm:@uvdsl/solid-oidc-client-browser",
+   "npm:@inrupt/solid-client-authn-browser"
+  ],
+  "kind": "said",
+  "sentence": "Inrupt’s library loses its key when the page reloads, so people had to log in again and again; the uvdsl library keeps it.",
+  "person": "timgent",
+  "source": {
+   "type": "pull request",
+   "url": "https://github.com/timgent/pack-me-up/pull/169",
+   "date": "2026-05-25"
+  }
+ },
+ {
+  "repo": "https://github.com/timgent/pack-me-up",
+  "commit": "75071140d6",
+  "libraries": [
+   "npm:n3"
+  ],
+  "kind": "said",
+  "sentence": "a function of Inrupt’s solid-client froze the app for 4 to 6 seconds after login, so it now reads the data with n3.",
+  "person": "timgent",
+  "source": {
+   "type": "pull request",
+   "url": "https://github.com/timgent/pack-me-up/pull/329",
+   "date": "2026-08-25"
+  }
+ },
+ {
+  "repo": "https://github.com/timgent/pack-me-up",
+  "commit": "d9493a82df",
+  "libraries": [
+   "npm:@inrupt/solid-client",
+   "npm:@inrupt/solid-client-authn-browser",
+   "npm:@inrupt/vocab-common-rdf",
+   "npm:@inrupt/vocab-solid"
+  ],
+  "kind": "shown",
+  "sentence": "it came in with the login and with saving to a pod.",
+  "source": {
+   "type": "pull request",
+   "url": "https://github.com/timgent/pack-me-up/pull/5",
+   "date": "2025-10-19"
+  }
+ },
+ {
+  "repo": "https://github.com/dokieli/dokieli",
+  "commit": "844207e30e",
+  "libraries": [
+   "npm:@uvdsl/solid-oidc-client-browser"
+  ],
+  "kind": "said",
+  "sentence": "dokieli needed a reliable login library that is open source and maintained by the community.",
+  "person": "csarven",
+  "source": {
+   "type": "Matrix chat",
+   "url": "https://matrix.to/#/%23solid_app-development%3Agitter.im/%24BD-lcwh4urMoe0yY8v_GE4uP_qj5Jkwrn3MBes4kmg0",
+   "date": "2025-01-24",
+   "room": "solid-app-development"
+  }
+ },
+ {
+  "repo": "https://github.com/dokieli/dokieli",
+  "commit": "37f3fe42c3",
+  "libraries": [
+   "npm:solid-auth-client"
+  ],
+  "kind": "said",
+  "sentence": "the move to Solid-OIDC replaced it with the uvdsl login library.",
+  "person": "csarven",
+  "source": {
+   "type": "pull request",
+   "url": "https://github.com/dokieli/dokieli/pull/438",
+   "date": "2025-04-23"
+  }
+ },
+ {
+  "repo": "https://github.com/dokieli/dokieli",
+  "commit": "2cfdd334ba",
+  "libraries": [
+   "npm:rdf-ext",
+   "npm:rdfa-streaming-parser"
+  ],
+  "kind": "said",
+  "sentence": "the rdf-ext libraries took over reading and writing RDF from SimpleRDF.",
+  "person": "csarven",
+  "source": {
+   "type": "pull request",
+   "url": "https://github.com/dokieli/dokieli/pull/421",
+   "date": "2025-01-18"
+  }
+ },
+ {
+  "repo": "https://github.com/dokieli/dokieli",
+  "commit": "2cfdd334ba",
+  "libraries": [
+   "npm:rdf-parser-rdfa",
+   "npm:rdf-store-ldp",
+   "npm:simplerdf",
+   "npm:simplerdf-parse"
+  ],
+  "kind": "said",
+  "sentence": "dokieli should no longer depend on deprecated RDF libraries.",
+  "person": "csarven",
+  "source": {
+   "type": "issue",
+   "url": "https://github.com/dokieli/dokieli/issues/405",
+   "date": "2024-04-25"
+  }
+ },
+ {
+  "repo": "https://github.com/dokieli/dokieli",
+  "commit": "612ce13442",
+  "libraries": [
+   "npm:solid-auth-client"
+  ],
+  "kind": "said",
+  "sentence": "the published package took the place of a bundled copy.",
+  "person": "csarven",
+  "source": {
+   "type": "commit",
+   "url": "https://github.com/dokieli/dokieli/commit/612ce13442",
+   "date": "2018-11-03"
+  }
+ },
+ {
+  "repo": "https://github.com/dokieli/dokieli",
+  "commit": "c0aa325c56",
+  "libraries": [
+   "npm:simplerdf"
+  ],
+  "kind": "saw it",
+  "sentence": "in July 2018 somebody proposed using the npm package instead of a minified copy, to get dokieli back among Firefox’s add-ons.",
+  "person": "bencomp",
+  "source": {
+   "type": "issue",
+   "url": "https://github.com/dokieli/dokieli/issues/240",
+   "date": "2018-07-25"
+  }
+ },
+ {
+  "repo": "https://github.com/dokieli/dokieli",
+  "commit": "c0aa325c56",
+  "libraries": [
+   "npm:simplerdf-parse",
+   "npm:rdf-parser-rdfa",
+   "npm:rdf-store-ldp"
+  ],
+  "kind": "shown",
+  "sentence": "it came in when SimpleRDF was switched to published packages.",
+  "source": {
+   "type": "commit",
+   "url": "https://github.com/dokieli/dokieli/commit/c0aa325c56",
+   "date": "2018-11-09"
+  }
+ },
+ {
+  "repo": "https://github.com/renyuneyun/solid-planner",
+  "commit": "7e08b5c7b9",
+  "libraries": [
+   "npm:soukai",
+   "npm:soukai-solid"
+  ],
+  "kind": "said",
+  "sentence": "LDO was tried first but didn’t work well, so the app now uses Soukai.",
+  "person": "renyuneyun",
+  "source": {
+   "type": "design notes",
+   "url": "https://github.com/renyuneyun/solid-planner/blob/7e08b5c7b9/Design.md",
+   "date": "2026-01-30"
+  }
+ },
+ {
+  "repo": "https://github.com/renyuneyun/solid-planner",
+  "commit": "7e08b5c7b9",
+  "libraries": [
+   "npm:@shexjs/parser",
+   "npm:@shexjs/term",
+   "npm:shex"
+  ],
+  "kind": "said",
+  "sentence": "it went when the app moved from LDO to Soukai and dead code was cleaned up.",
+  "person": "renyuneyun",
+  "source": {
+   "type": "commit",
+   "url": "https://github.com/renyuneyun/solid-planner/commit/7e08b5c7b9",
+   "date": "2026-01-30"
+  }
+ },
+ {
+  "repo": "https://github.com/renyuneyun/solid-planner",
+  "commit": "b0a31b0cfc",
+  "libraries": [
+   "npm:ldo"
+  ],
+  "kind": "shown",
+  "sentence": "it went during a trial move to LDO’s 1.0 alpha packages.",
+  "source": {
+   "type": "commit",
+   "url": "https://github.com/renyuneyun/solid-planner/commit/b0a31b0cfc",
+   "date": "2026-01-26"
+  }
+ },
+ {
+  "repo": "https://github.com/renyuneyun/solid-planner",
+  "commit": "09762e3cea",
+  "libraries": [
+   "npm:@renyuneyun/solid-helper"
+  ],
+  "kind": "shown",
+  "sentence": "it came with fetching the tasks from the pod.",
+  "source": {
+   "type": "commit",
+   "url": "https://github.com/renyuneyun/solid-planner/commit/09762e3cea",
+   "date": "2025-07-08"
+  }
+ },
+ {
+  "repo": "https://github.com/renyuneyun/solid-planner",
+  "commit": "50138a8caa",
+  "libraries": [
+   "npm:n3"
+  ],
+  "kind": "shown",
+  "sentence": "used to repair tasks that ended up with two “updated” times in the pod.",
+  "source": {
+   "type": "commit",
+   "url": "https://github.com/renyuneyun/solid-planner/commit/50138a8caa",
+   "date": "2026-10-13"
+  }
+ },
+ {
+  "repo": "https://github.com/renyuneyun/PermiX",
+  "commit": "34c80d4dbd",
+  "libraries": [
+   "npm:comunica"
+  ],
+  "kind": "shown",
+  "sentence": "only an empty placeholder package went; the app still uses Comunica’s query engine.",
+  "source": {
+   "type": "commit",
+   "url": "https://github.com/renyuneyun/PermiX/commit/34c80d4dbd",
+   "date": "2023-07-22"
+  }
+ },
+ {
+  "repo": "https://github.com/renyuneyun/PermiX",
+  "commit": "f808c629ad",
+  "libraries": [
+   "npm:solid-helper-vue"
+  ],
+  "kind": "shown",
+  "sentence": "used for the login session.",
+  "source": {
+   "type": "commit",
+   "url": "https://github.com/renyuneyun/PermiX/commit/f808c629ad",
+   "date": "2023-07-22"
+  }
+ },
+ {
+  "repo": "https://github.com/renyuneyun/PermiX",
+  "commit": "25951bf592",
+  "libraries": [
+   "npm:@renyuneyun/solid-helper"
+  ],
+  "kind": "said",
+  "sentence": "the maker’s own helper library takes over common operations.",
+  "person": "renyuneyun",
+  "source": {
+   "type": "commit",
+   "url": "https://github.com/renyuneyun/PermiX/commit/25951bf592",
+   "date": "2023-11-17"
+  }
+ },
+ {
+  "repo": "https://github.com/renyuneyun/solid-fuse",
+  "commit": "9915742acb",
+  "libraries": [
+   "pypi:solid-oidc-client"
+  ],
+  "kind": "said",
+  "sentence": "the library used before only worked with Node Solid Server, for lack of Solid-OIDC in Python.",
+  "person": "renyuneyun",
+  "source": {
+   "type": "forum",
+   "url": "https://forum.solidproject.org/t/authentication-solid-oidc-implementation-in-python-and-beyond/7004/1",
+   "date": "2023-10-26"
+  }
+ },
+ {
+  "repo": "https://github.com/solid-memo/website",
+  "commit": "25d8f3a0bd",
+  "libraries": [
+   "npm:jsonld-streaming-parser"
+  ],
+  "kind": "said",
+  "sentence": "it belongs to a second Solid client of the app’s own, so that the app doesn’t rest on one vendor’s libraries.",
+  "person": "ixuz",
+  "source": {
+   "type": "issue",
+   "url": "https://github.com/solid-memo/website/issues/331",
+   "date": "2026-10-27"
+  }
+ },
+ {
+  "repo": "https://github.com/solid-memo/website",
+  "commit": "8404441477",
+  "libraries": [
+   "npm:rdf-validate-datatype"
+  ],
+  "kind": "shown",
+  "sentence": "the check of long decimal numbers was made faster, and this package’s list of checks is now used directly.",
+  "source": {
+   "type": "pull request",
+   "url": "https://github.com/solid-memo/website/pull/432",
+   "date": "2026-10-31"
+  }
+ },
+ {
+  "repo": "https://github.com/solid-memo/website",
+  "commit": "c2e5976d50",
+  "libraries": [
+   "npm:rdf-validate-shacl"
+  ],
+  "kind": "shown",
+  "sentence": "used to check the app’s data against its SHACL shapes.",
+  "source": {
+   "type": "commit",
+   "url": "https://github.com/solid-memo/website/commit/c2e5976d50",
+   "date": "2026-09-25"
+  }
+ },
+ {
+  "repo": "https://github.com/solid-memo/website",
+  "commit": "da13174431",
+  "libraries": [
+   "npm:n3"
+  ],
+  "kind": "shown",
+  "sentence": "the code was split into packages, and n3 is now declared by those that read Turtle while building.",
+  "source": {
+   "type": "commit",
+   "url": "https://github.com/solid-memo/website/commit/da13174431",
+   "date": "2026-09-28"
+  }
+ },
+ {
+  "repo": "https://github.com/solidcouch/tiredbike",
+  "commit": "2040489f66",
+  "libraries": [
+   "npm:@comunica/actor-query-result-serialize-tree",
+   "npm:@comunica/query-sparql",
+   "npm:@comunica/query-sparql-link-traversal",
+   "npm:rdflib"
+  ],
+  "kind": "said",
+  "sentence": "it went in a clean-up with Knip, which finds unused code and packages.",
+  "person": "mrkvon",
+  "source": {
+   "type": "pull request",
+   "url": "https://github.com/solidcouch/solidcouch/pull/126",
+   "date": "2024-12-26"
+  }
+ },
+ {
+  "repo": "https://github.com/solidcouch/tiredbike",
+  "commit": "cf935c3084",
+  "libraries": [
+   "npm:@ldo/connected",
+   "npm:@ldo/connected-solid",
+   "npm:@ldo/solid"
+  ],
+  "kind": "shown",
+  "sentence": "used for messages, which now follow the Solid chat specification.",
+  "source": {
+   "type": "pull request",
+   "url": "https://github.com/solidcouch/solidcouch/pull/160",
+   "date": "2025-05-21"
+  }
+ },
+ {
+  "repo": "https://github.com/solidcouch/tiredbike",
+  "commit": "5152530f37",
+  "libraries": [
+   "npm:@ldo/jsonld-dataset-proxy"
+  ],
+  "kind": "shown",
+  "sentence": "used for one TypeScript type only.",
+  "source": {
+   "type": "pull request",
+   "url": "https://github.com/solidcouch/solidcouch/pull/139",
+   "date": "2025-02-20"
+  }
+ },
+ {
+  "repo": "https://github.com/solidcouch/tiredbike",
+  "commit": "8bc6c1d277",
+  "libraries": [
+   "npm:@ldo/ldo"
+  ],
+  "kind": "said",
+  "sentence": "it is the successor of the older ldo package.",
+  "person": "mrkvon",
+  "source": {
+   "type": "commit",
+   "url": "https://github.com/solidcouch/tiredbike/commit/8bc6c1d277",
+   "date": "2024-03-14"
+  }
+ },
+ {
+  "repo": "https://github.com/OpenHospitalityNetwork/sleepy.bike",
+  "commit": "8bc6c1d277",
+  "libraries": [
+   "npm:@ldo/ldo"
+  ],
+  "kind": "said",
+  "sentence": "it is the successor of the older ldo package.",
+  "person": "mrkvon",
+  "source": {
+   "type": "commit",
+   "url": "https://github.com/OpenHospitalityNetwork/sleepy.bike/commit/8bc6c1d277",
+   "date": "2024-03-14"
+  }
+ },
+ {
+  "repo": "https://github.com/solid-contrib/solid-file-manager",
+  "commit": "7884f98243",
+  "libraries": [
+   "npm:n3",
+   "npm:@ldo/ldo",
+   "npm:@ldo/schema-converter-shex"
+  ],
+  "kind": "shown",
+  "sentence": "sharing now reads its access rules with RDF/JS Wrapper and n3 instead of LDO.",
+  "source": {
+   "type": "pull request",
+   "url": "https://github.com/solid-contrib/solid-file-manager/pull/50",
+   "date": "2026-01-26"
+  }
+ },
+ {
+  "repo": "https://github.com/solid-contrib/solid-file-manager",
+  "commit": "4269edfe4a",
+  "libraries": [
+   "npm:@solid/object",
+   "npm:@rdfjs/wrapper"
+  ],
+  "kind": "shown",
+  "sentence": "classes the app had written itself on RDF/JS Wrapper now come from @solid/object.",
+  "source": {
+   "type": "pull request",
+   "url": "https://github.com/solid-contrib/solid-file-manager/pull/86",
+   "date": "2026-08-18"
+  }
+ },
+ {
+  "repo": "https://github.com/solid-contrib/solid-file-manager",
+  "commit": "cd1cc93583",
+  "libraries": [
+   "npm:@rdfjs/wrapper"
+  ],
+  "kind": "shown",
+  "sentence": "the package was renamed from rdfjs-wrapper; the app had used it before.",
+  "source": {
+   "type": "pull request",
+   "url": "https://github.com/solid-contrib/solid-file-manager/pull/60",
+   "date": "2026-03-19"
+  }
+ },
+ {
+  "repo": "https://github.com/solid-contrib/solid-file-manager",
+  "commit": "47d2b41b05",
+  "libraries": [
+   "npm:solid-react-component"
+  ],
+  "kind": "said",
+  "sentence": "they made this package themselves, to put a ready login component in place of the app’s login page.",
+  "person": "PreciousOritsedere",
+  "source": {
+   "type": "comment",
+   "url": "https://github.com/solid-contrib/solid-file-manager/pull/59#issuecomment-4127130661",
+   "date": "2026-03-25"
+  }
+ },
+ {
+  "repo": "https://github.com/solid-contrib/solid-file-manager",
+  "commit": "2c73248fa5",
+  "libraries": [
+   "npm:@ldo/solid-react"
+  ],
+  "kind": "shown",
+  "sentence": "the login was changed to use it.",
+  "source": {
+   "type": "pull request",
+   "url": "https://github.com/solid-contrib/solid-file-manager/pull/36",
+   "date": "2025-12-09"
+  }
+ },
+ {
+  "repo": "https://github.com/solid-contrib/solid-file-manager",
+  "commit": "27532a2441",
+  "libraries": [
+   "npm:@ldo/ldo"
+  ],
+  "kind": "said",
+  "sentence": "reading data with N3 took a lot of code, and LDO made it really easy.",
+  "person": "Precious Oritsedere",
+  "source": {
+   "type": "talk",
+   "url": "https://solid-library.mpeters.dev/v/practitioners-2026-01-15-solid-file-manager-precious-oritsedere#t=1898",
+   "date": "2026-01-15"
+  }
+ },
+ {
+  "repo": "https://github.com/solid-contrib/solid-file-manager",
+  "commit": "27532a2441",
+  "libraries": [
+   "npm:@ldo/schema-converter-shex"
+  ],
+  "kind": "shown",
+  "sentence": "it came in together with LDO.",
+  "source": {
+   "type": "pull request",
+   "url": "https://github.com/solid-contrib/solid-file-manager/pull/24",
+   "date": "2025-12-02"
+  }
+ },
+ {
+  "repo": "https://github.com/solid-contrib/solid-file-manager",
+  "commit": "1e988876ee",
+  "libraries": [
+   "npm:@inrupt/solid-client",
+   "npm:@inrupt/vocab-common-rdf"
+  ],
+  "kind": "shown",
+  "sentence": "it came in with the list of a person’s storages.",
+  "source": {
+   "type": "pull request",
+   "url": "https://github.com/solid-contrib/solid-file-manager/pull/3",
+   "date": "2025-11-11"
+  }
+ },
+ {
+  "repo": "https://github.com/solid-contrib/conformance-test-harness",
+  "commit": "17dc1f286e",
+  "libraries": [
+   "npm:rdfa-streaming-parser",
+   "maven:org.semarglproject:semargl-rdf4j"
+  ],
+  "kind": "said",
+  "sentence": "the Semargl parser was deprecated, and replacing it made room for RDF4J 5.",
+  "person": "edwardsph",
+  "source": {
+   "type": "pull request",
+   "url": "https://github.com/solid-contrib/conformance-test-harness/pull/711",
+   "date": "2025-11-29"
+  }
+ },
+ {
+  "repo": "https://github.com/solid-contrib/conformance-test-harness",
+  "commit": "445b8a5ece",
+  "libraries": [
+   "maven:org.semarglproject:semargl-rdf4j"
+  ],
+  "kind": "said",
+  "sentence": "it lets the harness read RDFa.",
+  "person": "edwardsph",
+  "source": {
+   "type": "commit",
+   "url": "https://github.com/solid-contrib/conformance-test-harness/commit/445b8a5ece",
+   "date": "2021-04-19"
+  }
+ },
+ {
+  "repo": "https://github.com/solid-contrib/conformance-test-harness",
+  "commit": "f67551bb2f",
+  "libraries": [
+   "maven:org.solid.common.vocab:generated-vocab-common"
+  ],
+  "kind": "said",
+  "sentence": "the classes for the vocabularies are now built inside the project.",
+  "person": "edwardsph",
+  "source": {
+   "type": "pull request",
+   "url": "https://github.com/solid-contrib/conformance-test-harness/pull/308",
+   "date": "2022-12-19"
+  }
+ },
+ {
+  "repo": "https://github.com/solid-contrib/conformance-test-harness",
+  "commit": "c624b725ee",
+  "libraries": [
+   "maven:org.eclipse.rdf4j:rdf4j-model",
+   "maven:org.eclipse.rdf4j:rdf4j-repository-sail",
+   "maven:org.eclipse.rdf4j:rdf4j-rio-jsonld",
+   "maven:org.eclipse.rdf4j:rdf4j-rio-n3",
+   "maven:org.eclipse.rdf4j:rdf4j-rio-nquads",
+   "maven:org.eclipse.rdf4j:rdf4j-rio-ntriples",
+   "maven:org.eclipse.rdf4j:rdf4j-rio-rdfjson",
+   "maven:org.eclipse.rdf4j:rdf4j-rio-rdfxml",
+   "maven:org.eclipse.rdf4j:rdf4j-rio-trig",
+   "maven:org.eclipse.rdf4j:rdf4j-rio-trix",
+   "maven:org.eclipse.rdf4j:rdf4j-rio-turtle",
+   "maven:org.eclipse.rdf4j:rdf4j-sail-memory",
+   "maven:org.solid.common.vocab:generated-vocab-common"
+  ],
+  "kind": "shown",
+  "sentence": "only the build tool changed, from Gradle to Maven; the libraries were in use before.",
+  "source": {
+   "type": "commit",
+   "url": "https://github.com/solid-contrib/conformance-test-harness/commit/c624b725ee",
+   "date": "2021-03-25"
+  }
+ },
+ {
+  "repo": "https://github.com/nodeSolidServer/node-solid-server",
+  "commit": "dfba398c06",
+  "libraries": [
+   "npm:solid-auth-client"
+  ],
+  "kind": "said",
+  "sentence": "people had to log in twice, once for the server and once for the data browser; this made it one login.",
+  "person": "RubenVerborgh",
+  "source": {
+   "type": "pull request",
+   "url": "https://github.com/nodeSolidServer/node-solid-server/pull/751",
+   "date": "2018-08-12"
+  }
+ },
+ {
+  "repo": "https://github.com/nodeSolidServer/node-solid-server",
+  "commit": "c1cf81092c",
+  "libraries": [
+   "npm:mashlib"
+  ],
+  "kind": "said",
+  "sentence": "a local copy lets the server decide which version of the data browser it shows.",
+  "person": "RubenVerborgh",
+  "source": {
+   "type": "issue",
+   "url": "https://github.com/nodeSolidServer/node-solid-server/issues/773",
+   "date": "2018-09-02"
+  }
+ },
+ {
+  "repo": "https://github.com/nodeSolidServer/node-solid-server",
+  "commit": "5679b27e02",
+  "libraries": [
+   "npm:webid"
+  ],
+  "kind": "said",
+  "sentence": "it used a version of node-forge with a security problem, so its code was moved into the server.",
+  "person": "bourgeoa",
+  "source": {
+   "type": "pull request",
+   "url": "https://github.com/nodeSolidServer/node-solid-server/pull/1569",
+   "date": "2021-02-09"
+  }
+ },
+ {
+  "repo": "https://github.com/nodeSolidServer/node-solid-server",
+  "commit": "a54031eb1a",
+  "libraries": [
+   "npm:solid-namespace"
+  ],
+  "kind": "said",
+  "sentence": "the shared library took the place of the server’s own list of namespaces.",
+  "person": "dmitrizagidulin",
+  "source": {
+   "type": "pull request",
+   "url": "https://github.com/nodeSolidServer/node-solid-server/pull/424",
+   "date": "2016-08-04"
+  }
+ },
+ {
+  "repo": "https://github.com/nodeSolidServer/node-solid-server",
+  "commit": "410ced88a0",
+  "libraries": [
+   "npm:n3"
+  ],
+  "kind": "said",
+  "sentence": "it was no longer used.",
+  "person": "timbl",
+  "source": {
+   "type": "commit",
+   "url": "https://github.com/nodeSolidServer/node-solid-server/commit/410ced88a0",
+   "date": "2016-11-30"
+  }
+ },
+ {
+  "repo": "https://github.com/nodeSolidServer/node-solid-server",
+  "commit": "054a4377ed",
+  "libraries": [
+   "npm:jsonld"
+  ],
+  "kind": "said",
+  "sentence": "it was no longer used.",
+  "person": "RubenVerborgh",
+  "source": {
+   "type": "commit",
+   "url": "https://github.com/nodeSolidServer/node-solid-server/commit/054a4377ed",
+   "date": "2018-05-19"
+  }
+ },
+ {
+  "repo": "https://github.com/nodeSolidServer/node-solid-server",
+  "commit": "6242faeb37",
+  "libraries": [
+   "npm:solid-ws"
+  ],
+  "kind": "said",
+  "sentence": "it keeps all of the WebSocket support in one library.",
+  "person": "nicola",
+  "source": {
+   "type": "pull request",
+   "url": "https://github.com/nodeSolidServer/node-solid-server/pull/144",
+   "date": "2015-09-28"
+  }
+ },
+ {
+  "repo": "https://github.com/nodeSolidServer/node-solid-server",
+  "commit": "34fd77b17d",
+  "libraries": [
+   "npm:jsonld",
+   "npm:n3"
+  ],
+  "kind": "shown",
+  "sentence": "used to turn N-Quads and JSON-LD into Turtle.",
+  "source": {
+   "type": "commit",
+   "url": "https://github.com/nodeSolidServer/node-solid-server/commit/34fd77b17d",
+   "date": "2015-03-08"
+  }
+ },
+ {
+  "repo": "https://github.com/nodeSolidServer/node-solid-server",
+  "commit": "3d809ec9fa",
+  "libraries": [
+   "npm:solid-acl"
+  ],
+  "kind": "shown",
+  "sentence": "used for the new access checks.",
+  "source": {
+   "type": "commit",
+   "url": "https://github.com/nodeSolidServer/node-solid-server/commit/3d809ec9fa",
+   "date": "2015-12-22"
+  }
+ },
+ {
+  "repo": "https://github.com/nodeSolidServer/node-solid-server",
+  "commit": "e9cd2090c1",
+  "libraries": [
+   "npm:solid-acl"
+  ],
+  "kind": "shown",
+  "sentence": "the access checks stopped using it during a refactoring.",
+  "source": {
+   "type": "commit",
+   "url": "https://github.com/nodeSolidServer/node-solid-server/commit/e9cd2090c1",
+   "date": "2016-01-18"
+  }
+ },
+ {
+  "repo": "https://github.com/nodeSolidServer/node-solid-server",
+  "commit": "64b69a3a23",
+  "libraries": [
+   "npm:solid-permissions"
+  ],
+  "kind": "shown",
+  "sentence": "used for the access checks.",
+  "source": {
+   "type": "commit",
+   "url": "https://github.com/nodeSolidServer/node-solid-server/commit/64b69a3a23",
+   "date": "2016-10-06"
+  }
+ },
+ {
+  "repo": "https://github.com/nodeSolidServer/node-solid-server",
+  "commit": "19d1bf0ff5",
+  "libraries": [
+   "npm:@solid/acl-check",
+   "npm:solid-permissions"
+  ],
+  "kind": "shown",
+  "sentence": "the access checks moved from solid-permissions to @solid/acl-check in release 5.",
+  "source": {
+   "type": "pull request",
+   "url": "https://github.com/nodeSolidServer/node-solid-server/pull/1141",
+   "date": "2019-03-15"
+  }
+ },
+ {
+  "repo": "https://github.com/nodeSolidServer/node-solid-server",
+  "commit": "1dd3473dbe",
+  "libraries": [
+   "npm:@solid/oidc-auth-manager"
+  ],
+  "kind": "shown",
+  "sentence": "it took the place of the package oidc-auth-manager, now under the @solid name.",
+  "source": {
+   "type": "pull request",
+   "url": "https://github.com/nodeSolidServer/node-solid-server/pull/774",
+   "date": "2018-09-04"
+  }
+ },
+ {
+  "repo": "https://github.com/nodeSolidServer/node-solid-server",
+  "commit": "830f8849f3",
+  "libraries": [
+   "npm:solid-auth-client"
+  ],
+  "kind": "shown",
+  "sentence": "used on the front pages of the test accounts.",
+  "source": {
+   "type": "pull request",
+   "url": "https://github.com/nodeSolidServer/node-solid-server/pull/1611",
+   "date": "2021-08-18"
+  }
+ },
+ {
+  "repo": "https://github.com/nodeSolidServer/node-solid-server",
+  "commit": "b3b3de3713",
+  "libraries": [
+   "npm:rdflib"
+  ],
+  "kind": "shown",
+  "sentence": "it came in while the tests were rewritten.",
+  "source": {
+   "type": "pull request",
+   "url": "https://github.com/nodeSolidServer/node-solid-server/pull/1831",
+   "date": "2025-11-06"
+  }
+ },
+ {
+  "repo": "https://github.com/SolidOS/mashlib",
+  "commit": "2714691a4e",
+  "libraries": [
+   "npm:solid-namespace"
+  ],
+  "kind": "said",
+  "sentence": "it was just a bit of cleaning up.",
+  "person": "megoth",
+  "source": {
+   "type": "pull request",
+   "url": "https://github.com/SolidOS/mashlib/pull/84",
+   "date": "2019-11-28"
+  }
+ },
+ {
+  "repo": "https://github.com/SolidOS/mashlib",
+  "commit": "eb08dee98c",
+  "libraries": [
+   "npm:solid-logic",
+   "npm:solid-ui"
+  ],
+  "kind": "said",
+  "sentence": "the login code moved from solid-ui to solid-logic.",
+  "person": "timea-solid",
+  "source": {
+   "type": "pull request",
+   "url": "https://github.com/SolidOS/mashlib/pull/150",
+   "date": "2022-02-16"
+  }
+ },
+ {
+  "repo": "https://github.com/SolidOS/mashlib",
+  "commit": "4c1950a6b1",
+  "libraries": [
+   "npm:solid-auth-client"
+  ],
+  "kind": "said",
+  "sentence": "mashlib did not seem to use it directly.",
+  "person": "RubenVerborgh",
+  "source": {
+   "type": "pull request",
+   "url": "https://github.com/SolidOS/mashlib/pull/16",
+   "date": "2018-08-30"
+  }
+ },
+ {
+  "repo": "https://github.com/SolidOS/mashlib",
+  "commit": "fe4ec59570",
+  "libraries": [
+   "npm:@inrupt/solid-style-guide"
+  ],
+  "kind": "said",
+  "sentence": "it brings in the styles of Inrupt’s Solid style guide.",
+  "person": "Vinnl",
+  "source": {
+   "type": "pull request",
+   "url": "https://github.com/SolidOS/mashlib/pull/27",
+   "date": "2019-06-05"
+  }
+ },
+ {
+  "repo": "https://github.com/SolidOS/mashlib",
+  "commit": "d0863cb429",
+  "libraries": [
+   "npm:solid-namespace"
+  ],
+  "kind": "shown",
+  "sentence": "used in the header of the data browser.",
+  "source": {
+   "type": "pull request",
+   "url": "https://github.com/SolidOS/mashlib/pull/47",
+   "date": "2019-08-12"
+  }
+ },
+ {
+  "repo": "https://github.com/SolidOS/mashlib",
+  "commit": "ef69bfd168",
+  "libraries": [
+   "npm:solid-ui"
+  ],
+  "kind": "said",
+  "sentence": "mashlib uses its function that finds a person’s profile picture.",
+  "person": "megoth",
+  "source": {
+   "type": "pull request",
+   "url": "https://github.com/SolidOS/mashlib/pull/71",
+   "date": "2019-09-16"
+  }
+ },
+ {
+  "repo": "https://github.com/SolidOS/mashlib",
+  "commit": "0a0842de30",
+  "libraries": [
+   "npm:solid-panes",
+   "npm:solid-app-set"
+  ],
+  "kind": "shown",
+  "sentence": "solid-panes took the place of solid-app-set.",
+  "source": {
+   "type": "commit",
+   "url": "https://github.com/SolidOS/mashlib/commit/0a0842de30",
+   "date": "2018-02-26"
+  }
+ },
+ {
+  "repo": "https://github.com/SolidOS/mashlib",
+  "commit": "1cceeaa818",
+  "libraries": [
+   "npm:solid-app-set"
+  ],
+  "kind": "shown",
+  "sentence": "the panes were split off into this package of their own.",
+  "source": {
+   "type": "commit",
+   "url": "https://github.com/SolidOS/mashlib/commit/1cceeaa818",
+   "date": "2016-05-06"
+  }
+ },
+ {
+  "repo": "https://github.com/SolidOS/mashlib",
+  "commit": "54a0385ab8",
+  "libraries": [
+   "npm:solid-ui"
+  ],
+  "kind": "shown",
+  "sentence": "only the direct dependency was removed.",
+  "source": {
+   "type": "commit",
+   "url": "https://github.com/SolidOS/mashlib/commit/54a0385ab8",
+   "date": "2018-10-21"
+  }
+ },
+ {
+  "repo": "https://github.com/SolidOS/mashlib",
+  "commit": "ed0efedbc6",
+  "libraries": [
+   "npm:solid-logic"
+  ],
+  "kind": "said",
+  "sentence": "a function named startStaticOS needs it.",
+  "person": "bourgeoa",
+  "source": {
+   "type": "commit",
+   "url": "https://github.com/SolidOS/mashlib/commit/ed0efedbc6",
+   "date": "2025-02-05"
+  }
+ },
+ {
+  "repo": "https://github.com/SolidOS/data-kitchen",
+  "commit": "cad382c76b",
+  "libraries": [
+   "npm:@solid/pivot"
+  ],
+  "kind": "said",
+  "sentence": "the server got an install of its own, because other packages nearby kept it from starting.",
+  "person": "jeff-zucker",
+  "source": {
+   "type": "commit",
+   "url": "https://github.com/SolidOS/data-kitchen/commit/cad382c76b",
+   "date": "2026-06-10"
+  }
+ },
+ {
+  "repo": "https://github.com/NoelDeMartin/media-kraken",
+  "commit": "5d5f9e2479",
+  "libraries": [
+   "npm:soukai",
+   "npm:soukai-solid"
+  ],
+  "kind": "said",
+  "sentence": "it manages what the app stores.",
+  "person": "NoelDeMartin",
+  "source": {
+   "type": "commit",
+   "url": "https://github.com/NoelDeMartin/media-kraken/commit/5d5f9e2479",
+   "date": "2020-01-25"
+  }
+ },
+ {
+  "repo": "https://github.com/NoelDeMartin/media-kraken",
+  "commit": "cccc875ce7",
+  "libraries": [
+   "npm:rdflib",
+   "npm:solid-auth-client"
+  ],
+  "kind": "shown",
+  "sentence": "it came in with the login.",
+  "source": {
+   "type": "commit",
+   "url": "https://github.com/NoelDeMartin/media-kraken/commit/cccc875ce7",
+   "date": "2020-01-26"
+  }
+ },
+ {
+  "repo": "https://github.com/NoelDeMartin/media-kraken",
+  "commit": "3d1674c250",
+  "libraries": [
+   "npm:@types/n3",
+   "npm:@types/rdf-js",
+   "npm:n3",
+   "npm:rdflib"
+  ],
+  "kind": "said",
+  "sentence": "n3 and a JSON-LD parser should make the app smaller and faster than the RDF library used before.",
+  "person": "Noel De Martin",
+  "source": {
+   "type": "work log",
+   "url": "https://noeldemartin.com/tasks/implementing-a-media-tracker-using-solid#comment-8",
+   "date": "2020-05-05"
+  }
+ },
+ {
+  "repo": "https://github.com/NoelDeMartin/media-kraken",
+  "commit": "a151532e19",
+  "libraries": [
+   "npm:@inrupt/solid-client-authn-browser"
+  ],
+  "kind": "said",
+  "sentence": "new people would soon try the app, and some servers only accept the newer DPoP login.",
+  "person": "Noel De Martin",
+  "source": {
+   "type": "work log",
+   "url": "https://noeldemartin.com/tasks/implementing-a-recipes-manager-using-solid#comment-3",
+   "date": "2021-02-05"
+  }
+ },
+ {
+  "repo": "https://github.com/NoelDeMartin/media-kraken",
+  "commit": "2fb77eae83",
+  "libraries": [
+   "npm:@noeldemartin/solid-utils"
+  ],
+  "kind": "shown",
+  "sentence": "used to read the profile at login and to create a type index.",
+  "source": {
+   "type": "commit",
+   "url": "https://github.com/NoelDeMartin/media-kraken/commit/2fb77eae83",
+   "date": "2021-09-03"
+  }
+ },
+ {
+  "repo": "https://github.com/NoelDeMartin/media-kraken",
+  "commit": "a7a71703cd",
+  "libraries": [
+   "npm:@aerogel/core",
+   "npm:@aerogel/plugin-i18n",
+   "npm:@aerogel/plugin-local-first",
+   "npm:@aerogel/plugin-routing",
+   "npm:@aerogel/plugin-solid",
+   "npm:soukai-bis",
+   "npm:solid-auth-client",
+   "npm:soukai",
+   "npm:soukai-solid",
+   "npm:@types/n3",
+   "npm:@types/rdf-js",
+   "npm:n3",
+   "npm:@inrupt/solid-client-authn-browser"
+  ],
+  "kind": "shown",
+  "sentence": "the app moved to Aerogel, the maker’s own framework.",
+  "source": {
+   "type": "commit",
+   "url": "https://github.com/NoelDeMartin/media-kraken/commit/a7a71703cd",
+   "date": "2026-07-25"
+  }
+ },
+ {
+  "repo": "https://github.com/NoelDeMartin/solid-focus",
+  "commit": "7a5043ba68",
+  "libraries": [
+   "npm:rdflib"
+  ],
+  "kind": "shown",
+  "sentence": "it came in with the profile information in the menu.",
+  "source": {
+   "type": "commit",
+   "url": "https://github.com/NoelDeMartin/solid-focus/commit/7a5043ba68",
+   "date": "2018-10-14"
+  }
+ },
+ {
+  "repo": "https://github.com/NoelDeMartin/solid-focus",
+  "commit": "d812bf4c22",
+  "libraries": [
+   "npm:soukai",
+   "npm:soukai-solid"
+  ],
+  "kind": "said",
+  "sentence": "with the maker’s own library, they can work on the app and keep the details of Solid out of it.",
+  "person": "Noel De Martin",
+  "source": {
+   "type": "work log",
+   "url": "https://noeldemartin.com/tasks/improving-solid-focus-task-manager#comment-5",
+   "date": "2019-04-15"
+  }
+ },
+ {
+  "repo": "https://github.com/NoelDeMartin/solid-focus",
+  "commit": "b81e198858",
+  "libraries": [
+   "npm:@aerogel/core",
+   "npm:@aerogel/plugin-i18n",
+   "npm:@aerogel/plugin-soukai",
+   "npm:rdflib",
+   "npm:solid-auth-client"
+  ],
+  "kind": "said",
+  "sentence": "the app was rebuilt from scratch on Aerogel, to test the maker’s own framework with a real app.",
+  "person": "Noel De Martin",
+  "source": {
+   "type": "work log",
+   "url": "https://noeldemartin.com/tasks/making-a-web-application-framework#comment-6",
+   "date": "2024-01-12"
+  }
+ },
+ {
+  "repo": "https://github.com/NoelDeMartin/solid-focus",
+  "commit": "4cc90c5845",
+  "libraries": [
+   "npm:@aerogel/plugin-routing"
+  ],
+  "kind": "shown",
+  "sentence": "used for moving between the app’s pages.",
+  "source": {
+   "type": "commit",
+   "url": "https://github.com/NoelDeMartin/solid-focus/commit/4cc90c5845",
+   "date": "2024-01-20"
+  }
+ },
+ {
+  "repo": "https://github.com/NoelDeMartin/solid-focus",
+  "commit": "8400705fb4",
+  "libraries": [
+   "npm:@aerogel/plugin-offline-first"
+  ],
+  "kind": "said",
+  "sentence": "the rebuilt app should also work offline first, which was new to Solid Focus.",
+  "person": "Noel De Martin",
+  "source": {
+   "type": "work log",
+   "url": "https://noeldemartin.com/tasks/making-a-web-application-framework#comment-6",
+   "date": "2024-01-12"
+  }
+ },
+ {
+  "repo": "https://github.com/NoelDeMartin/solid-focus",
+  "commit": "8400705fb4",
+  "libraries": [
+   "npm:@aerogel/plugin-solid"
+  ],
+  "kind": "shown",
+  "sentence": "used for the login.",
+  "source": {
+   "type": "commit",
+   "url": "https://github.com/NoelDeMartin/solid-focus/commit/8400705fb4",
+   "date": "2024-02-02"
+  }
+ },
+ {
+  "repo": "https://github.com/NoelDeMartin/solid-focus",
+  "commit": "cbcba50035",
+  "libraries": [
+   "npm:@aerogel/plugin-local-first",
+   "npm:@aerogel/plugin-offline-first"
+  ],
+  "kind": "shown",
+  "sentence": "the plugin for offline use went, and one named local-first took its place.",
+  "source": {
+   "type": "commit",
+   "url": "https://github.com/NoelDeMartin/solid-focus/commit/cbcba50035",
+   "date": "2025-03-26"
+  }
+ },
+ {
+  "repo": "https://github.com/NoelDeMartin/umai",
+  "commit": "4449054ddb",
+  "libraries": [
+   "npm:soukai-solid"
+  ],
+  "kind": "shown",
+  "sentence": "recipes are stored as Soukai models.",
+  "source": {
+   "type": "commit",
+   "url": "https://github.com/NoelDeMartin/umai/commit/4449054ddb",
+   "date": "2021-03-08"
+  }
+ },
+ {
+  "repo": "https://github.com/NoelDeMartin/umai",
+  "commit": "437097adfa",
+  "libraries": [
+   "npm:soukai"
+  ],
+  "kind": "shown",
+  "sentence": "used to describe the fields of a recipe.",
+  "source": {
+   "type": "commit",
+   "url": "https://github.com/NoelDeMartin/umai/commit/437097adfa",
+   "date": "2021-03-12"
+  }
+ },
+ {
+  "repo": "https://github.com/NoelDeMartin/umai",
+  "commit": "95ba064f08",
+  "libraries": [
+   "npm:@inrupt/solid-client-authn-browser"
+  ],
+  "kind": "saw it",
+  "sentence": "the maker had described how this library’s redirect at login gets in the way of apps that work offline.",
+  "person": "NoelDeMartin",
+  "source": {
+   "type": "forum",
+   "url": "https://forum.solidproject.org/t/authenticating-offline-first-solid-apps/4208/1",
+   "date": "2021-04-08"
+  }
+ },
+ {
+  "repo": "https://github.com/NoelDeMartin/umai",
+  "commit": "95ba064f08",
+  "libraries": [
+   "npm:@noeldemartin/solid-utils"
+  ],
+  "kind": "shown",
+  "sentence": "used to read the profile at login.",
+  "source": {
+   "type": "commit",
+   "url": "https://github.com/NoelDeMartin/umai/commit/95ba064f08",
+   "date": "2021-06-05"
+  }
+ },
+ {
+  "repo": "https://github.com/NoelDeMartin/cypress-solid",
+  "commit": "536ef04124",
+  "libraries": [
+   "npm:@inrupt/solid-client-authn-core",
+   "npm:soukai",
+   "npm:soukai-solid"
+  ],
+  "kind": "shown",
+  "sentence": "used by the command that resets a pod.",
+  "source": {
+   "type": "commit",
+   "url": "https://github.com/NoelDeMartin/cypress-solid/commit/536ef04124",
+   "date": "2023-12-17"
+  }
+ },
+ {
+  "repo": "https://github.com/NoelDeMartin/cypress-solid",
+  "commit": "b66dc4fae8",
+  "libraries": [
+   "npm:@noeldemartin/solid-utils"
+  ],
+  "kind": "shown",
+  "sentence": "used to compare what a test writes to the pod.",
+  "source": {
+   "type": "commit",
+   "url": "https://github.com/NoelDeMartin/cypress-solid/commit/b66dc4fae8",
+   "date": "2023-12-17"
+  }
+ },
+ {
+  "repo": "https://github.com/Otto-AA/solid-filemanager",
+  "commit": "5b1937e864",
+  "libraries": [
+   "npm:solid-auth-client"
+  ],
+  "kind": "context",
+  "sentence": "the makers of solid-auth-client have called it deprecated since December 2020.",
+  "source": {
+   "type": "commit",
+   "url": "https://github.com/nodeSolidServer/solid-auth-client/commit/76526b2583",
+   "date": "2020-12-03"
+  }
+ },
+ {
+  "repo": "https://github.com/Otto-AA/solid-filemanager",
+  "commit": "5b1937e864",
+  "libraries": [
+   "npm:@inrupt/solid-client-authn-browser"
+  ],
+  "kind": "shown",
+  "sentence": "it took over the login from solid-auth-client.",
+  "source": {
+   "type": "commit",
+   "url": "https://github.com/Otto-AA/solid-filemanager/commit/5b1937e864",
+   "date": "2022-04-07"
+  }
+ },
+ {
+  "repo": "https://github.com/Otto-AA/solid-filemanager",
+  "commit": "be252a0936",
+  "libraries": [
+   "npm:solid-file-client"
+  ],
+  "kind": "saw it",
+  "sentence": "the maker had planned to take up this library as soon as its next version was out.",
+  "person": "A_A",
+  "source": {
+   "type": "forum",
+   "url": "https://forum.solidproject.org/t/solid-on-safe-network-an-update/2017/6",
+   "date": "2019-08-04"
+  }
+ },
+ {
+  "repo": "https://github.com/Otto-AA/solid-filemanager",
+  "commit": "28fda8dcbb",
+  "libraries": [
+   "npm:@types/rdflib"
+  ],
+  "kind": "shown",
+  "sentence": "the part that talks to the pod got TypeScript.",
+  "source": {
+   "type": "commit",
+   "url": "https://github.com/Otto-AA/solid-filemanager/commit/28fda8dcbb",
+   "date": "2019-04-23"
+  }
+ },
+ {
+  "repo": "https://github.com/Vinnl/notepod",
+  "commit": "4f417fe0ca",
+  "libraries": [
+   "npm:tripledoc"
+  ],
+  "kind": "shown",
+  "sentence": "Plandoc took over setting up the documents that hold the notes.",
+  "source": {
+   "type": "commit",
+   "url": "https://github.com/Vinnl/notepod/commit/4f417fe0ca",
+   "date": "2020-02-06"
+  }
+ },
+ {
+  "repo": "https://github.com/Vinnl/notepod",
+  "commit": "f42f8ae6e5",
+  "libraries": [
+   "npm:@solid/react",
+   "npm:@types/solid__react"
+  ],
+  "kind": "said",
+  "sentence": "its login components are easy to use, although it brings much the app doesn’t need.",
+  "person": "Vinnl",
+  "source": {
+   "type": "commit",
+   "url": "https://github.com/Vinnl/notepod/commit/f42f8ae6e5",
+   "date": "2019-07-17"
+  }
+ },
+ {
+  "repo": "https://github.com/KNowledgeOnWebScale/knoodle",
+  "commit": "26de4733dc",
+  "libraries": [
+   "npm:rdf-parse"
+  ],
+  "kind": "said",
+  "sentence": "N3.js could not read profiles that hold their data as JSON-LD inside a web page.",
+  "person": "pheyvaer",
+  "source": {
+   "type": "issue",
+   "url": "https://github.com/KNowledgeOnWebScale/knoodle/issues/3",
+   "date": "2022-01-04"
+  }
+ },
+ {
+  "repo": "https://github.com/KNowledgeOnWebScale/knoodle",
+  "commit": "26de4733dc",
+  "libraries": [
+   "npm:jsonld"
+  ],
+  "kind": "shown",
+  "sentence": "it came in when the app switched to npm packages.",
+  "source": {
+   "type": "pull request",
+   "url": "https://github.com/KNowledgeOnWebScale/knoodle/pull/7",
+   "date": "2022-02-11"
+  }
+ },
+ {
+  "repo": "https://github.com/uvdsl/solid-app-template-vue",
+  "commit": "c5dc54ac5a",
+  "libraries": [
+   "npm:@uvdsl/solid-requests"
+  ],
+  "kind": "said",
+  "sentence": "code from the template was moved into this package of its own.",
+  "person": "uvdsl",
+  "source": {
+   "type": "commit",
+   "url": "https://github.com/uvdsl/solid-app-template-vue/commit/c5dc54ac5a",
+   "date": "2025-03-31"
+  }
+ },
+ {
+  "repo": "https://github.com/uvdsl/solid-app-template-vue",
+  "commit": "37550f0b6c",
+  "libraries": [
+   "npm:@uvdsl/solid-rdf-store"
+  ],
+  "kind": "said",
+  "sentence": "code from the template was moved into this package of its own.",
+  "person": "uvdsl",
+  "source": {
+   "type": "commit",
+   "url": "https://github.com/uvdsl/solid-app-template-vue/commit/37550f0b6c",
+   "date": "2025-04-01"
+  }
+ },
+ {
+  "repo": "https://github.com/uvdsl/solid-test-app",
+  "commit": "785d0ef975",
+  "libraries": [
+   "npm:@uvdsl/solid-oidc-client-browser",
+   "npm:@uvdsl/solid-rdf-store",
+   "npm:@uvdsl/solid-requests",
+   "npm:@inrupt/solid-client-authn-browser",
+   "npm:canonrdf",
+   "npm:n3",
+   "npm:@types/n3"
+  ],
+  "kind": "shown",
+  "sentence": "the app was rebuilt on the maker’s own template and libraries.",
+  "source": {
+   "type": "commit",
+   "url": "https://github.com/uvdsl/solid-test-app/commit/785d0ef975",
+   "date": "2025-12-04"
+  }
+ },
+ {
+  "repo": "https://github.com/uvdsl/solid-test-app",
+  "commit": "fd13a828cb",
+  "libraries": [
+   "npm:@uvdsl/solid-access-requests"
+  ],
+  "kind": "shown",
+  "sentence": "it came with a first rough version of access requests.",
+  "source": {
+   "type": "commit",
+   "url": "https://github.com/uvdsl/solid-test-app/commit/fd13a828cb",
+   "date": "2025-12-11"
+  }
+ },
+ {
+  "repo": "https://github.com/codecentric/web-clip",
+  "commit": "af5c032c96",
+  "libraries": [
+   "npm:@inrupt/solid-client-authn-core"
+  ],
+  "kind": "said",
+  "sentence": "the package was missing before.",
+  "person": "angelo-v",
+  "source": {
+   "type": "commit",
+   "url": "https://github.com/codecentric/web-clip/commit/af5c032c96",
+   "date": "2022-06-10"
+  }
+ },
+ {
+  "repo": "https://github.com/codecentric/web-clip",
+  "commit": "265ba67255",
+  "libraries": [
+   "npm:rdf-dereference"
+  ],
+  "kind": "shown",
+  "sentence": "used to import the data that a web page holds.",
+  "source": {
+   "type": "commit",
+   "url": "https://github.com/codecentric/web-clip/commit/265ba67255",
+   "date": "2021-03-19"
+  }
+ },
+ {
+  "repo": "https://github.com/pduchesne/solidbench",
+  "commit": "fc9bcea42e",
+  "libraries": [
+   "npm:@ldo/ldo"
+  ],
+  "kind": "shown",
+  "sentence": "the shopping app that used it was moved out of the project.",
+  "source": {
+   "type": "commit",
+   "url": "https://github.com/pduchesne/solidbench/commit/fc9bcea42e",
+   "date": "2025-04-13"
+  }
+ },
+ {
+  "repo": "https://github.com/pduchesne/solidbench",
+  "commit": "facfcb4d37",
+  "libraries": [
+   "npm:@ldo/ldo"
+  ],
+  "kind": "shown",
+  "sentence": "used for the shopping data that people import.",
+  "source": {
+   "type": "commit",
+   "url": "https://github.com/pduchesne/solidbench/commit/facfcb4d37",
+   "date": "2024-04-01"
+  }
+ },
+ {
+  "repo": "https://github.com/pduchesne/solidbench",
+  "commit": "03ec4bf246",
+  "libraries": [
+   "npm:n3",
+   "npm:rdf-js",
+   "npm:shex"
+  ],
+  "kind": "shown",
+  "sentence": "used by the scanner.",
+  "source": {
+   "type": "commit",
+   "url": "https://github.com/pduchesne/solidbench/commit/03ec4bf246",
+   "date": "2024-04-19"
+  }
+ },
+ {
+  "repo": "https://github.com/pduchesne/solidbench",
+  "commit": "50b45ea685",
+  "libraries": [
+   "npm:@hilats/monaco-language-turtle"
+  ],
+  "kind": "shown",
+  "sentence": "it came with the Monaco text editor.",
+  "source": {
+   "type": "commit",
+   "url": "https://github.com/pduchesne/solidbench/commit/50b45ea685",
+   "date": "2024-05-15"
+  }
+ },
+ {
+  "repo": "https://github.com/pduchesne/solidbench",
+  "commit": "9d9ab3e72d",
+  "libraries": [
+   "npm:@hilats/solid-utils"
+  ],
+  "kind": "shown",
+  "sentence": "used to store annotations in the pod.",
+  "source": {
+   "type": "commit",
+   "url": "https://github.com/pduchesne/solidbench/commit/9d9ab3e72d",
+   "date": "2024-06-17"
+  }
+ },
+ {
+  "repo": "https://github.com/anusii/filepod",
+  "commit": "65a61eeff8",
+  "libraries": [
+   "pub:solidpod",
+   "pub:solidui"
+  ],
+  "kind": "said",
+  "sentence": "SolidUI’s example app became this app.",
+  "person": "tonypioneer",
+  "source": {
+   "type": "pull request",
+   "url": "https://github.com/anusii/filepod/pull/1",
+   "date": "2026-03-12"
+  }
+ },
+ {
+  "repo": "https://github.com/anusii/filepod",
+  "commit": "53a18e1630",
+  "libraries": [
+   "pub:solidpod"
+  ],
+  "kind": "shown",
+  "sentence": "only the direct dependency was removed; solidui stays.",
+  "source": {
+   "type": "commit",
+   "url": "https://github.com/anusii/filepod/commit/53a18e1630",
+   "date": "2026-06-13"
+  }
+ },
+ {
+  "repo": "https://github.com/anusii/healthpod",
+  "commit": "0b59b637a3",
+  "libraries": [
+   "pub:solidui"
+  ],
+  "kind": "shown",
+  "sentence": "the app took over SolidScaffold, its ready-made frame for Solid apps.",
+  "source": {
+   "type": "pull request",
+   "url": "https://github.com/anusii/healthpod/pull/449",
+   "date": "2025-09-01"
+  }
+ },
+ {
+  "repo": "https://github.com/anusii/healthpod",
+  "commit": "5a64d5ae02",
+  "libraries": [
+   "pub:rdflib"
+  ],
+  "kind": "said",
+  "sentence": "all unused code was removed.",
+  "person": "tonypioneer",
+  "source": {
+   "type": "pull request",
+   "url": "https://github.com/anusii/healthpod/pull/453",
+   "date": "2025-09-17"
+  }
+ },
+ {
+  "repo": "https://github.com/anusii/healthpod",
+  "commit": "4089a97243",
+  "libraries": [
+   "pypi:rdflib"
+  ],
+  "kind": "shown",
+  "sentence": "used by the new blood pressure analyser to read pod documents.",
+  "source": {
+   "type": "pull request",
+   "url": "https://github.com/anusii/healthpod/pull/542",
+   "date": "2026-08-23"
+  }
+ },
+ {
+  "repo": "https://github.com/anusii/moviestar",
+  "commit": "ed04a96d8d",
+  "libraries": [
+   "pub:solidpod"
+  ],
+  "kind": "shown",
+  "sentence": "used for the login.",
+  "source": {
+   "type": "pull request",
+   "url": "https://github.com/anusii/moviestar/pull/2",
+   "date": "2025-05-16"
+  }
+ },
+ {
+  "repo": "https://github.com/anusii/moviestar",
+  "commit": "fb2fe2c297",
+  "libraries": [
+   "pub:rdflib"
+  ],
+  "kind": "shown",
+  "sentence": "used when people’s film lists moved from the device to their pod.",
+  "source": {
+   "type": "pull request",
+   "url": "https://github.com/anusii/moviestar/pull/44",
+   "date": "2025-06-10"
+  }
+ },
+ {
+  "repo": "https://github.com/anusii/moviestar",
+  "commit": "c9eba1213c",
+  "libraries": [
+   "pub:solidui"
+  ],
+  "kind": "said",
+  "sentence": "people should get the same menu in all of the team’s apps, and developers a familiar one.",
+  "person": "gjwgit",
+  "source": {
+   "type": "issue",
+   "url": "https://github.com/anusii/solidui/issues/4",
+   "date": "2025-07-23"
+  }
+ },
+ {
+  "repo": "https://github.com/anusii/notepod",
+  "commit": "2460c91171",
+  "libraries": [
+   "pub:solid_auth"
+  ],
+  "kind": "shown",
+  "sentence": "it came with the login.",
+  "source": {
+   "type": "commit",
+   "url": "https://github.com/anusii/notepod/commit/2460c91171",
+   "date": "2023-11-18"
+  }
+ },
+ {
+  "repo": "https://github.com/anusii/notepod",
+  "commit": "0acacf2e2f",
+  "libraries": [
+   "pub:rdflib"
+  ],
+  "kind": "shown",
+  "sentence": "used in the app’s functions for RDF.",
+  "source": {
+   "type": "commit",
+   "url": "https://github.com/anusii/notepod/commit/0acacf2e2f",
+   "date": "2023-11-20"
+  }
+ },
+ {
+  "repo": "https://github.com/anusii/notepod",
+  "commit": "d211eb0b48",
+  "libraries": [
+   "pub:solid_encrypt"
+  ],
+  "kind": "shown",
+  "sentence": "used when the app sets up its folders in the pod.",
+  "source": {
+   "type": "commit",
+   "url": "https://github.com/anusii/notepod/commit/d211eb0b48",
+   "date": "2023-11-20"
+  }
+ },
+ {
+  "repo": "https://github.com/anusii/notepod",
+  "commit": "3af700710f",
+  "libraries": [
+   "pub:solidpod",
+   "pub:solid_auth"
+  ],
+  "kind": "said",
+  "sentence": "the app did not use the team’s SolidPod package yet, and its code should move to it.",
+  "person": "anushkavidanage",
+  "source": {
+   "type": "issue",
+   "url": "https://github.com/anusii/notepod/issues/113",
+   "date": "2025-05-06"
+  }
+ },
+ {
+  "repo": "https://github.com/anusii/notepod",
+  "commit": "3988b5c93a",
+  "libraries": [
+   "pub:solid_encrypt",
+   "pub:rdf_core"
+  ],
+  "kind": "said",
+  "sentence": "the dependencies were reviewed with dependency_validator.",
+  "person": "gjwgit",
+  "source": {
+   "type": "commit",
+   "url": "https://github.com/anusii/notepod/commit/3988b5c93a",
+   "date": "2025-07-21"
+  }
+ },
+ {
+  "repo": "https://github.com/anusii/notepod",
+  "commit": "1c98e12873",
+  "libraries": [
+   "pub:solidui"
+  ],
+  "kind": "shown",
+  "sentence": "used for the app’s frame and its menu.",
+  "source": {
+   "type": "commit",
+   "url": "https://github.com/anusii/notepod/commit/1c98e12873",
+   "date": "2025-10-24"
+  }
+ },
+ {
+  "repo": "https://github.com/anusii/solidpod",
+  "commit": "a26f91873d",
+  "libraries": [
+   "pub:rdflib",
+   "pub:solid_encrypt"
+  ],
+  "kind": "shown",
+  "sentence": "used when a new pod is set up.",
+  "source": {
+   "type": "pull request",
+   "url": "https://github.com/anusii/solidpod/pull/56",
+   "date": "2024-02-15"
+  }
+ },
+ {
+  "repo": "https://github.com/anusii/solidpod",
+  "commit": "f94abfc4ab",
+  "libraries": [
+   "pub:solid_encrypt"
+  ],
+  "kind": "said",
+  "sentence": "it was no longer required once setting up a pod was rewritten.",
+  "person": "cdawei",
+  "source": {
+   "type": "commit",
+   "url": "https://github.com/anusii/solidpod/commit/5e583abf24",
+   "date": "2024-05-22"
+  }
+ },
+ {
+  "repo": "https://github.com/anusii/solidpod",
+  "commit": "ea6d3552cf",
+  "libraries": [
+   "pub:rdf",
+   "pub:rdflib"
+  ],
+  "kind": "said",
+  "sentence": "the package rdflib was renamed to rdf.",
+  "person": "gjwgit",
+  "source": {
+   "type": "changelog",
+   "url": "https://github.com/anusii/solidpod/blob/7f5b70a2cec473f6ff28b096835bd6cd052b5764/CHANGELOG.md",
+   "date": "2026-09-03"
+  }
+ },
+ {
+  "repo": "https://github.com/gjwgit/geopod",
+  "commit": "0891418e6e",
+  "libraries": [
+   "pub:solidui"
+  ],
+  "kind": "said",
+  "sentence": "people should be able to connect to their pod, and developers get the basic Solid setup.",
+  "person": "gjwgit",
+  "source": {
+   "type": "issue",
+   "url": "https://github.com/gjwgit/geopod/issues/4",
+   "date": "2025-11-20"
+  }
+ },
+ {
+  "repo": "https://github.com/gjwgit/geopod",
+  "commit": "ebc2d715f6",
+  "libraries": [
+   "pub:solidpod"
+  ],
+  "kind": "shown",
+  "sentence": "used to store places in the pod.",
+  "source": {
+   "type": "pull request",
+   "url": "https://github.com/gjwgit/geopod/pull/20",
+   "date": "2025-12-07"
+  }
+ },
+ {
+  "repo": "https://github.com/gjwgit/geopod",
+  "commit": "01546b0792",
+  "libraries": [
+   "pub:solid_auth"
+  ],
+  "kind": "shown",
+  "sentence": "used to make the tokens for requests to the pod.",
+  "source": {
+   "type": "pull request",
+   "url": "https://github.com/gjwgit/geopod/pull/37",
+   "date": "2026-01-12"
+  }
+ },
+ {
+  "repo": "https://github.com/gjwgit/geopod",
+  "commit": "fc4958df3e",
+  "libraries": [
+   "pub:solid_auth"
+  ],
+  "kind": "said",
+  "sentence": "reading and writing the pod now goes through solidpod.",
+  "person": "gjwgit",
+  "source": {
+   "type": "commit",
+   "url": "https://github.com/gjwgit/geopod/commit/fc4958df3e",
+   "date": "2026-06-15"
+  }
+ },
+ {
+  "repo": "https://github.com/gjwgit/innerpod",
+  "commit": "60763a887a",
+  "libraries": [
+   "pub:solidpod"
+  ],
+  "kind": "said",
+  "sentence": "the app gets its name and version from it.",
+  "person": "gjwgit",
+  "source": {
+   "type": "commit",
+   "url": "https://github.com/gjwgit/innerpod/commit/60763a887a",
+   "date": "2024-03-26"
+  }
+ },
+ {
+  "repo": "https://github.com/gjwgit/konapod",
+  "commit": "3eea0ecdb9",
+  "libraries": [
+   "pub:solidui"
+  ],
+  "kind": "shown",
+  "sentence": "used for the login page and the app’s frame.",
+  "source": {
+   "type": "commit",
+   "url": "https://github.com/gjwgit/konapod/commit/3eea0ecdb9",
+   "date": "2026-03-15"
+  }
+ },
+ {
+  "repo": "https://github.com/gjwgit/konapod",
+  "commit": "3eea0ecdb9",
+  "libraries": [
+   "pub:solidpod"
+  ],
+  "kind": "shown",
+  "sentence": "used to read and write the pod.",
+  "source": {
+   "type": "commit",
+   "url": "https://github.com/gjwgit/konapod/commit/3eea0ecdb9",
+   "date": "2026-03-15"
+  }
+ },
+ {
+  "repo": "https://github.com/erfangholami/SolidShare",
+  "commit": "b52a006afc",
+  "libraries": [
+   "maven:com.erfangholami.androidsolidservices:host"
+  ],
+  "kind": "shown",
+  "sentence": "the app now hosts Solid services for other apps.",
+  "source": {
+   "type": "commit",
+   "url": "https://github.com/erfangholami/SolidShare/commit/b52a006afc",
+   "date": "2026-09-15"
+  }
+ },
+ {
+  "repo": "https://github.com/jeff-zucker/solid-content-manager",
+  "commit": "7e6d31f506",
+  "libraries": [
+   "npm:solid-ui-components"
+  ],
+  "kind": "shown",
+  "sentence": "the npm package took the place of a local copy.",
+  "source": {
+   "type": "commit",
+   "url": "https://github.com/jeff-zucker/solid-content-manager/commit/7e6d31f506",
+   "date": "2022-07-25"
+  }
+ },
+ {
+  "repo": "https://github.com/jeff-zucker/solid-content-manager",
+  "commit": "5e0c3e39d0",
+  "libraries": [
+   "npm:solid-load-profile"
+  ],
+  "kind": "shown",
+  "sentence": "it came in when the structure of profiles changed.",
+  "source": {
+   "type": "commit",
+   "url": "https://github.com/jeff-zucker/solid-content-manager/commit/5e0c3e39d0",
+   "date": "2022-06-27"
+  }
+ },
+ {
+  "repo": "https://github.com/jeff-zucker/solid-shell",
+  "commit": "5fb772ef85",
+  "libraries": [
+   "npm:solid-auth-cli"
+  ],
+  "kind": "said",
+  "sentence": "they wrote it as a login for scripts and the command line that needs no browser.",
+  "person": "jeffz",
+  "source": {
+   "type": "forum",
+   "url": "https://forum.solidproject.org/t/solid-auth-cli-browserless-persistent-login/1016/1",
+   "date": "2019-01-08"
+  }
+ },
+ {
+  "repo": "https://github.com/jeff-zucker/solid-shell",
+  "commit": "a2346b9d93",
+  "libraries": [
+   "npm:solid-auth-cli",
+   "npm:solid-node-client"
+  ],
+  "kind": "shown",
+  "sentence": "solid-node-client took over the login from solid-auth-cli.",
+  "source": {
+   "type": "commit",
+   "url": "https://github.com/jeff-zucker/solid-shell/commit/a2346b9d93",
+   "date": "2021-07-19"
+  }
+ },
+ {
+  "repo": "https://github.com/jasonpaulos/solid-health",
+  "commit": "3d0d129740",
+  "libraries": [
+   "npm:@jasonpaulos/rdflib",
+   "npm:@jasonpaulos/solid-auth-client"
+  ],
+  "kind": "shown",
+  "sentence": "it came in with the profile screens.",
+  "source": {
+   "type": "commit",
+   "url": "https://github.com/jasonpaulos/solid-health/commit/3d0d129740",
+   "date": "2020-03-26"
+  }
+ },
+ {
+  "repo": "https://github.com/kezike/solid-vc",
+  "commit": "5a6067a36a",
+  "libraries": [
+   "npm:jsonld-signatures"
+  ],
+  "kind": "shown",
+  "sentence": "used where credentials are issued.",
+  "source": {
+   "type": "commit",
+   "url": "https://github.com/kezike/solid-vc/commit/5a6067a36a",
+   "date": "2018-11-28"
+  }
+ },
+ {
+  "repo": "https://github.com/kezike/solid-vc",
+  "commit": "7221b4b64b",
+  "libraries": [
+   "npm:jsonld"
+  ],
+  "kind": "shown",
+  "sentence": "it is loaded in the tests.",
+  "source": {
+   "type": "commit",
+   "url": "https://github.com/kezike/solid-vc/commit/7221b4b64b",
+   "date": "2018-12-21"
+  }
+ },
+ {
+  "repo": "https://github.com/kimishidairessha/secureDiaLog",
+  "commit": "ca45057f31",
+  "libraries": [
+   "pub:solid_auth"
+  ],
+  "kind": "shown",
+  "sentence": "it came with the login.",
+  "source": {
+   "type": "commit",
+   "url": "https://github.com/kimishidairessha/secureDiaLog/commit/ca45057f31",
+   "date": "2023-01-12"
+  }
+ },
+ {
+  "repo": "https://github.com/kimishidairessha/secureDiaLog",
+  "commit": "5f9948e153",
+  "libraries": [
+   "pub:rdflib"
+  ],
+  "kind": "shown",
+  "sentence": "it came in with the charts.",
+  "source": {
+   "type": "commit",
+   "url": "https://github.com/kimishidairessha/secureDiaLog/commit/5f9948e153",
+   "date": "2023-03-09"
+  }
+ },
+ {
+  "repo": "https://github.com/linkedpipes/applications",
+  "commit": "ad1070bc22",
+  "libraries": [
+   "npm:ldflex",
+   "npm:rdflib",
+   "npm:solid-auth-client"
+  ],
+  "kind": "shown",
+  "sentence": "the package linkedpipes-storage took over the pod storage and brings the login and rdflib.",
+  "source": {
+   "type": "pull request",
+   "url": "https://github.com/linkedpipes/applications/pull/909",
+   "date": "2020-01-05"
+  }
+ },
+ {
+  "repo": "https://github.com/linkedpipes/applications",
+  "commit": "e4b9f852f1",
+  "libraries": [
+   "npm:@inrupt/solid-react-components"
+  ],
+  "kind": "shown",
+  "sentence": "used to know who is logged in and to protect pages.",
+  "source": {
+   "type": "pull request",
+   "url": "https://github.com/linkedpipes/applications/pull/260",
+   "date": "2019-03-11"
+  }
+ },
+ {
+  "repo": "https://github.com/linkedpipes/applications",
+  "commit": "b261bf1ac7",
+  "libraries": [
+   "npm:rdflib"
+  ],
+  "kind": "shown",
+  "sentence": "used by the part that stores data in the pod.",
+  "source": {
+   "type": "pull request",
+   "url": "https://github.com/linkedpipes/applications/pull/420",
+   "date": "2019-05-07"
+  }
+ },
+ {
+  "repo": "https://github.com/manomayam/solvent",
+  "commit": "3ddedd92b0",
+  "libraries": [
+   "crates:webid"
+  ],
+  "kind": "shown",
+  "sentence": "it came in with a new backend in Rust.",
+  "source": {
+   "type": "commit",
+   "url": "https://github.com/manomayam/solvent/commit/3ddedd92b0",
+   "date": "2023-12-31"
+  }
+ },
+ {
+  "repo": "https://github.com/m5x5/leptum",
+  "commit": "7c2bba1acf",
+  "libraries": [
+   "npm:@uvdsl/solid-oidc-client-browser"
+  ],
+  "kind": "said",
+  "sentence": "storage moved from RemoteStorage to a Solid pod.",
+  "person": "m5x5",
+  "source": {
+   "type": "commit",
+   "url": "https://github.com/m5x5/leptum/commit/7c2bba1acf",
+   "date": "2026-09-02"
+  }
+ },
+ {
+  "repo": "https://github.com/m5x5/solid-app-gallery",
+  "commit": "978dbdd0f4",
+  "libraries": [
+   "npm:n3"
+  ],
+  "kind": "shown",
+  "sentence": "used to build the site map, among other things.",
+  "source": {
+   "type": "commit",
+   "url": "https://github.com/m5x5/solid-app-gallery/commit/978dbdd0f4",
+   "date": "2026-08-19"
+  }
+ },
+ {
+  "repo": "https://github.com/m5x5/solid-app-gallery",
+  "commit": "b3e6c67f99",
+  "libraries": [
+   "npm:@journey-viewer/ujg-jsonld"
+  ],
+  "kind": "shown",
+  "sentence": "it came in with the user journeys.",
+  "source": {
+   "type": "commit",
+   "url": "https://github.com/m5x5/solid-app-gallery/commit/b3e6c67f99",
+   "date": "2026-12-28"
+  }
+ },
+ {
+  "repo": "https://github.com/insano10/podbay",
+  "commit": "a267e6a939",
+  "libraries": [
+   "npm:@inrupt/solid-client",
+   "npm:@inrupt/solid-client-authn-browser"
+  ],
+  "kind": "shown",
+  "sentence": "it came in with the first version, for the login and the pod.",
+  "source": {
+   "type": "commit",
+   "url": "https://github.com/insano10/podbay/commit/a267e6a939",
+   "date": "2026-08-02"
+  }
+ },
+ {
+  "repo": "https://github.com/Jacob-Daniel/solidpod",
+  "commit": "797fc19e0f",
+  "libraries": [
+   "npm:@inrupt/solid-client",
+   "npm:@inrupt/solid-client-authn-browser"
+  ],
+  "kind": "shown",
+  "sentence": "it came in with the first Solid part of the site.",
+  "source": {
+   "type": "commit",
+   "url": "https://github.com/Jacob-Daniel/solidpod/commit/797fc19e0f",
+   "date": "2025-09-08"
+  }
+ },
+ {
+  "repo": "https://github.com/pheyvaer/solid-chess",
+  "commit": "7e9ff2d2b7",
+  "libraries": [
+   "npm:@comunica/actor-init-sparql-rdfjs",
+   "npm:n3",
+   "npm:solid-auth-client"
+  ],
+  "kind": "shown",
+  "sentence": "it came in when new games were connected to a pod.",
+  "source": {
+   "type": "commit",
+   "url": "https://github.com/pheyvaer/solid-chess/commit/7e9ff2d2b7",
+   "date": "2018-10-29"
+  }
+ },
+ {
+  "repo": "https://github.com/pheyvaer/solid-chess",
+  "commit": "b03c2f9b58",
+  "libraries": [
+   "npm:@solid/query-ldflex"
+  ],
+  "kind": "said",
+  "sentence": "it replaces some of the SPARQL queries.",
+  "person": "pheyvaer",
+  "source": {
+   "type": "commit",
+   "url": "https://github.com/pheyvaer/solid-chess/commit/b03c2f9b58",
+   "date": "2018-11-09"
+  }
+ },
+ {
+  "repo": "https://github.com/pheyvaer/solid-chess",
+  "commit": "c289a7ecfc",
+  "libraries": [
+   "npm:@solid/cli"
+  ],
+  "kind": "shown",
+  "sentence": "it came with a command line version.",
+  "source": {
+   "type": "commit",
+   "url": "https://github.com/pheyvaer/solid-chess/commit/c289a7ecfc",
+   "date": "2018-11-25"
+  }
+ },
+ {
+  "repo": "https://github.com/pheyvaer/tadanime",
+  "commit": "71ba6bdef5",
+  "libraries": [
+   "npm:solid-auth-client"
+  ],
+  "kind": "shown",
+  "sentence": "the npm package took the place of a script loaded from a server.",
+  "source": {
+   "type": "commit",
+   "url": "https://github.com/pheyvaer/tadanime/commit/71ba6bdef5",
+   "date": "2018-10-17"
+  }
+ },
+ {
+  "repo": "https://github.com/pondersource/solidBookmarker",
+  "commit": "2e8559d65f",
+  "libraries": [
+   "npm:@inrupt/solid-ui-react"
+  ],
+  "kind": "shown",
+  "sentence": "used for the login session.",
+  "source": {
+   "type": "commit",
+   "url": "https://github.com/pondersource/solidBookmarker/commit/2e8559d65f",
+   "date": "2023-08-02"
+  }
+ },
+ {
+  "repo": "https://github.com/pondersource/solidProfileEditor",
+  "commit": "2e8559d65f",
+  "libraries": [
+   "npm:@inrupt/solid-ui-react"
+  ],
+  "kind": "shown",
+  "sentence": "used for the login session.",
+  "source": {
+   "type": "commit",
+   "url": "https://github.com/pondersource/solidProfileEditor/commit/2e8559d65f",
+   "date": "2023-08-02"
+  }
+ },
+ {
+  "repo": "https://github.com/pondersource/solidBookmarker",
+  "commit": "777b1f2a98",
+  "libraries": [
+   "npm:@inrupt/solid-client",
+   "npm:@inrupt/solid-client-authn-browser"
+  ],
+  "kind": "shown",
+  "sentence": "used for the bookmarks.",
+  "source": {
+   "type": "commit",
+   "url": "https://github.com/pondersource/solidBookmarker/commit/777b1f2a98",
+   "date": "2023-08-04"
+  }
+ },
+ {
+  "repo": "https://github.com/pondersource/solidProfileEditor",
+  "commit": "777b1f2a98",
+  "libraries": [
+   "npm:@inrupt/solid-client",
+   "npm:@inrupt/solid-client-authn-browser"
+  ],
+  "kind": "shown",
+  "sentence": "used for the bookmarks.",
+  "source": {
+   "type": "commit",
+   "url": "https://github.com/pondersource/solidProfileEditor/commit/777b1f2a98",
+   "date": "2023-08-04"
+  }
+ },
+ {
+  "repo": "https://github.com/scenaristeur/holon",
+  "commit": "56000ab94d",
+  "libraries": [
+   "npm:rdf-namespaces",
+   "npm:tripledoc"
+  ],
+  "kind": "shown",
+  "sentence": "one part of the page was rewritten with Tripledoc; the older version with LDflex was kept beside it.",
+  "source": {
+   "type": "commit",
+   "url": "https://github.com/scenaristeur/holon/commit/56000ab94d",
+   "date": "2020-03-23"
+  }
+ },
+ {
+  "repo": "https://github.com/scenaristeur/solid-vue-panes",
+  "commit": "7f28b9b20a",
+  "libraries": [
+   "npm:@inrupt/solid-client"
+  ],
+  "kind": "shown",
+  "sentence": "used for changing who may access a resource.",
+  "source": {
+   "type": "commit",
+   "url": "https://github.com/scenaristeur/solid-vue-panes/commit/7f28b9b20a",
+   "date": "2020-08-13"
+  }
+ },
+ {
+  "repo": "https://github.com/scenaristeur/solid-vue-panes",
+  "commit": "404c226df4",
+  "libraries": [
+   "npm:@rdfjs/data-model"
+  ],
+  "kind": "shown",
+  "sentence": "used for sending chat messages.",
+  "source": {
+   "type": "commit",
+   "url": "https://github.com/scenaristeur/solid-vue-panes/commit/404c226df4",
+   "date": "2020-08-11"
+  }
+ },
+ {
+  "repo": "https://github.com/SharonStrats/SOLIDLBSPrototype",
+  "commit": "cec55c7236",
+  "libraries": [
+   "npm:rdf-namespaces",
+   "npm:tripledoc"
+  ],
+  "kind": "shown",
+  "sentence": "it came with reading from and writing to the pod.",
+  "source": {
+   "type": "commit",
+   "url": "https://github.com/SharonStrats/SOLIDLBSPrototype/commit/cec55c7236",
+   "date": "2019-09-30"
+  }
+ },
+ {
+  "repo": "https://github.com/ozcanseker/Social-linked-beer",
+  "commit": "20cf049f3b",
+  "libraries": [
+   "npm:rdflib"
+  ],
+  "kind": "shown",
+  "sentence": "used in the part that talks to the pod.",
+  "source": {
+   "type": "commit",
+   "url": "https://github.com/ozcanseker/Social-linked-beer/commit/20cf049f3b",
+   "date": "2019-10-03"
+  }
+ },
+ {
+  "repo": "https://github.com/ozcanseker/Solid-Pod-beer-counter",
+  "commit": "161ca255ca",
+  "libraries": [
+   "npm:rdflib",
+   "npm:solid-auth-client",
+   "npm:solid-file-client"
+  ],
+  "kind": "shown",
+  "sentence": "it came in with the first version of the code.",
+  "source": {
+   "type": "commit",
+   "url": "https://github.com/ozcanseker/Solid-Pod-beer-counter/commit/161ca255ca",
+   "date": "2019-09-20"
+  }
+ },
+ {
+  "repo": "https://github.com/twonote/solid-file-python",
+  "commit": "6d7871df61",
+  "libraries": [
+   "pypi:rdflib"
+  ],
+  "kind": "shown",
+  "sentence": "used to read what a folder holds.",
+  "source": {
+   "type": "commit",
+   "url": "https://github.com/twonote/solid-file-python/commit/6d7871df61",
+   "date": "2021-07-07"
+  }
+ },
+ {
+  "repo": "https://gitlab.fet.li/tobi/solid-todo-sveltekit",
+  "commit": "3a1d155538",
+  "libraries": [
+   "npm:@hexagon6/svelte-solid-store"
+  ],
+  "kind": "shown",
+  "sentence": "the app now takes its Solid store from this package.",
+  "source": {
+   "type": "merge request",
+   "url": "https://gitlab.fet.li/tobi/solid-todo-sveltekit/-/merge_requests/27",
+   "date": "2023-05-18"
+  }
+ },
+ {
+  "repo": "https://gitlab.fet.li/tobi/solid-todo-sveltekit",
+  "commit": "bf2e6e33d7",
+  "libraries": [
+   "npm:@hexagon6/svelte-solid-webid-check"
+  ],
+  "kind": "shown",
+  "sentence": "used to check the WebID in the pod settings.",
+  "source": {
+   "type": "commit",
+   "url": "https://gitlab.fet.li/tobi/solid-todo-sveltekit/-/commit/bf2e6e33d7",
+   "date": "2023-06-16"
+  }
+ },
+ {
+  "repo": "https://gitlab.fet.li/tobi/solid-todo-sveltekit",
+  "commit": "b0b6ccfca0",
+  "libraries": [
+   "npm:@frogcat/ttl2jsonld"
+  ],
+  "kind": "said",
+  "sentence": "it reads Turtle and turns it into JSON.",
+  "person": "Tobi",
+  "source": {
+   "type": "commit",
+   "url": "https://gitlab.fet.li/tobi/solid-todo-sveltekit/-/commit/b0b6ccfca0",
+   "date": "2024-03-05"
+  }
+ },
+ {
+  "repo": "https://gitlab.com/angelo-v/solid-groups",
+  "commit": "2b7101d733",
+  "libraries": [
+   "npm:@solid/query-ldflex"
+  ],
+  "kind": "shown",
+  "sentence": "used to set up a new group in the pod.",
+  "source": {
+   "type": "commit",
+   "url": "https://gitlab.com/angelo-v/solid-groups/-/commit/2b7101d733",
+   "date": "2020-04-17"
+  }
+ },
+ {
+  "repo": "https://gitlab.com/angelo-v/solid-groups",
+  "commit": "94a67fb994",
+  "libraries": [
+   "npm:solid-acl-utils"
+  ],
+  "kind": "shown",
+  "sentence": "used to let everybody add messages to a group’s inbox.",
+  "source": {
+   "type": "commit",
+   "url": "https://gitlab.com/angelo-v/solid-groups/-/commit/94a67fb994",
+   "date": "2020-06-30"
+  }
+ },
+ {
+  "repo": "https://gitlab.com/angelo-v/solid-profile-viewer",
+  "commit": "100a9d8a95",
+  "libraries": [
+   "npm:@solid/react"
+  ],
+  "kind": "shown",
+  "sentence": "its ready-made components took over the login and showing the profile.",
+  "source": {
+   "type": "commit",
+   "url": "https://gitlab.com/angelo-v/solid-profile-viewer/-/commit/100a9d8a95",
+   "date": "2018-11-18"
+  }
+ },
+ {
+  "repo": "https://gitlab.com/angelo-v/solid-profile-viewer",
+  "commit": "51da16a95d",
+  "libraries": [
+   "npm:rdflib"
+  ],
+  "kind": "said",
+  "sentence": "it loads the profile behind a WebID.",
+  "person": "Angelo Veltens",
+  "source": {
+   "type": "commit",
+   "url": "https://gitlab.com/angelo-v/solid-profile-viewer/-/commit/51da16a95d",
+   "date": "2018-11-12"
+  }
+ },
+ {
+  "repo": "https://github.com/OpenHospitalityNetwork/sleepy.bike",
+  "commit": "37d173dd61",
+  "libraries": [
+   "npm:@comunica/query-sparql"
+  ],
+  "kind": "said",
+  "sentence": "it runs the app’s SPARQL queries.",
+  "person": "mrkvon",
+  "source": {
+   "type": "commit",
+   "url": "https://github.com/OpenHospitalityNetwork/sleepy.bike/commit/37d173dd61",
+   "date": "2023-03-14"
+  }
+ },
+ {
+  "repo": "https://github.com/solidcouch/tiredbike",
+  "commit": "37d173dd61",
+  "libraries": [
+   "npm:@comunica/query-sparql"
+  ],
+  "kind": "said",
+  "sentence": "it runs the app’s SPARQL queries.",
+  "person": "mrkvon",
+  "source": {
+   "type": "commit",
+   "url": "https://github.com/solidcouch/tiredbike/commit/37d173dd61",
+   "date": "2023-03-14"
+  }
+ },
+ {
+  "repo": "https://github.com/Vinnl/notepod",
+  "commit": "5c534abdd2",
+  "libraries": [
+   "npm:tripledoc"
+  ],
+  "kind": "shown",
+  "sentence": "used to read the first data, the name of the person who logs in.",
+  "source": {
+   "type": "commit",
+   "url": "https://github.com/Vinnl/notepod/commit/5c534abdd2",
+   "date": "2019-07-18"
+  }
+ }
+]

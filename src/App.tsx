@@ -1,5 +1,4 @@
 import { Outlet, NavLink, useLocation, type RouteObject } from "react-router-dom";
-import { Agentation } from "agentation";
 import { TopNav } from "@/components/TopNav";
 import { Discover } from "@/pages/Discover";
 import { Screens } from "@/pages/Screens";
@@ -8,6 +7,7 @@ import { Submit } from "@/pages/Submit";
 import { AppDetail } from "@/pages/AppDetail";
 import { AuthorDetail } from "@/pages/AuthorDetail";
 import { Technology } from "@/pages/Technology";
+import { Basics } from "@/pages/Basics";
 import { Participation } from "@/pages/Participation";
 import { Bookmarks } from "@/pages/Bookmarks";
 import { Inbox } from "@/pages/Inbox";
@@ -109,6 +109,7 @@ export const routes: RouteObject[] = [
   { path: "/screens", element: <Screens /> },
   { path: "/flows", element: <Flows /> },
   { path: "/technology", element: <Technology /> },
+  { path: "/basics", element: <Basics /> },
   { path: "/participation", element: <Participation /> },
   { path: "/submit", element: <Submit /> },
   { path: "/bookmarks", element: <Bookmarks /> },
@@ -138,7 +139,6 @@ export default function App() {
           <Outlet />
         </AppErrorBoundary>
       </main>
-      {import.meta.env.DEV && <Agentation endpoint="http://localhost:4747" />}
     </div>
   );
 }
