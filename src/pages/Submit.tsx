@@ -1,3 +1,4 @@
+import { Select, SelectContent, SelectItem, SelectTrigger, SelectValue } from "@/components/ui/select";
 import { useEffect, useRef, useState } from "react";
 import { Link, useNavigate, useSearchParams } from "react-router-dom";
 import { Input, Textarea } from "@/components/ui/input";
@@ -308,32 +309,37 @@ export function Submit() {
         </div>
         <div className="grid grid-cols-1 gap-5 sm:grid-cols-2">
           <div>
-            <label className={labelCls}>Category</label>
-            <select
+            <label className={labelCls} htmlFor="submit-category">Category</label>
+            <Select
               value={form.subType}
-              onChange={(e) => {
+              onValueChange={(v) => {
                 userTouchedCategory.current = true;
-                set("subType", e.target.value);
+                set("subType", v);
               }}
-              className="h-10 w-full rounded-lg border border-input bg-secondary/50 px-3 text-sm"
             >
-              {categories.map((c) => (
-                <option key={c.key} value={c.key}>
-                  {c.label}
-                </option>
-              ))}
-            </select>
+              <SelectTrigger id="submit-category">
+                <SelectValue placeholder="Choose a category" />
+              </SelectTrigger>
+              <SelectContent>
+                {categories.map((c) => (
+                  <SelectItem key={c.key} value={c.key}>
+                    {c.label}
+                  </SelectItem>
+                ))}
+              </SelectContent>
+            </Select>
           </div>
           <div>
-            <label className={labelCls}>Status</label>
-            <select
-              value={form.status}
-              onChange={(e) => set("status", e.target.value)}
-              className="h-10 w-full rounded-lg border border-input bg-secondary/50 px-3 text-sm"
-            >
-              <option value="Production">Production</option>
-              <option value="Development">Development</option>
-            </select>
+            <label className={labelCls} htmlFor="submit-status">Status</label>
+            <Select value={form.status} onValueChange={(v) => set("status", v)}>
+              <SelectTrigger id="submit-status">
+                <SelectValue />
+              </SelectTrigger>
+              <SelectContent>
+                <SelectItem value="Production">Production</SelectItem>
+                <SelectItem value="Development">Development</SelectItem>
+              </SelectContent>
+            </Select>
           </div>
         </div>
         <div>

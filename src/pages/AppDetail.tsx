@@ -95,10 +95,14 @@ import { Tabs, TabsContent, TabsList, TabsTrigger } from "@/components/ui/tabs";
 import { useAppShapes } from "@/lib/app-shapes";
 import { useJourneyUrl, usePodRequests } from "@/lib/journeys";
 import { PodChanges } from "@/components/PodChanges";
+import appsWithTechnology from "@/data/apps-with-technology.json";
+import appsWithData from "./ideas/apps-with-data.json";
 import { PodInteractions } from "@/components/PodInteractions";
 import { ShapeLangToggle } from "@/components/ShapeLangToggle";
 
 const JourneyPanel = lazy(() => import("@/components/JourneyPanel"));
+const Technology = lazy(() => import("@/components/Technology"));
+const AppData = lazy(() => import("./ideas/AppData"));
 
 const SCREEN_PATTERNS = ["Login", "Onboarding", "Dashboard", "Profile", "Signup"];
 // Assignable alongside the flows: "Highlight" marks the screens a discover card
@@ -274,14 +278,17 @@ export function AppDetail() {
     published.shapes.length > 0 ||
     published.capabilities.length > 0 ||
     !!podRequests ||
+    appsWithData.includes(app.id) ||
     (wanted === "data" && regionsLoading);
-  const tab = (wanted === "data" && hasData) || (wanted === "journey" && journeyUrl) || wanted === "changes" ? wanted : "screens";
+  const hasTechnology = appsWithTechnology.includes(app.id);
+  const tab = (wanted === "data" && hasData) || (wanted === "journey" && journeyUrl) || (wanted === "technology" && hasTechnology) || wanted === "changes" ? wanted : "screens";
   function openTab(next: string) {
     setParams(
       (p) => {
         if (next === "screens") p.delete("tab");
         else p.set("tab", next);
         p.delete("step");
+        p.delete("kind");
         return p;
       },
       { replace: true, preventScrollReset: true }
@@ -670,24 +677,6 @@ export function AppDetail() {
             {app.status && <Badge>{app.status}</Badge>}
             {app.showUpdated && <Badge>Updated</Badge>}
             {app.nonFunctional && <Badge>Not functional</Badge>}
-            {isAdmin && !app.excluded && !app.deleted && (
-              <button
-                type="button"
-                role="switch"
-                aria-checked={!!app.showUpdated}
-                disabled={busy}
-                onClick={() => void toggleAppFlag("showUpdated", !app.showUpdated)}
-                className={cn(
-                  "inline-flex items-center gap-1.5 rounded-full border px-2.5 py-1 text-xs font-medium transition disabled:opacity-50",
-                  app.showUpdated
-                    ? "border-primary/40 bg-primary/10 text-foreground"
-                    : "border-border text-muted-foreground hover:bg-secondary"
-                )}
-              >
-                <Sparkles className="h-3.5 w-3.5" />
-                Updated badge {app.showUpdated ? "On" : "Off"}
-              </button>
-            )}
             {app.programmingLanguage && (
               <Badge>{app.programmingLanguage}</Badge>
             )}
@@ -776,6 +765,10 @@ export function AppDetail() {
                   )}
                   {isAdmin && !app.excluded && !app.deleted && (
                     <>
+                      <DropdownMenuItem disabled={busy} onSelect={() => void toggleAppFlag("showUpdated", !app.showUpdated)}>
+                        <Sparkles className="h-4 w-4" />
+                        {app.showUpdated ? "Remove “Updated” badge" : "Add “Updated” badge"}
+                      </DropdownMenuItem>
                       <DropdownMenuItem
                         disabled={busy}
                         onSelect={() => void toggleAppFlag("nonFunctional", !app.nonFunctional)}
@@ -932,6 +925,7 @@ export function AppDetail() {
           </TabsTrigger>
           {hasData && <TabsTrigger value="data">Data</TabsTrigger>}
           {journeyUrl && <TabsTrigger value="journey">User journey</TabsTrigger>}
+          {hasTechnology && <TabsTrigger value="technology">Technology</TabsTrigger>}
           <TabsTrigger value="changes">Changes</TabsTrigger>
         </TabsList>
         {/* At the end of the tab row, where there is room for it. */}
@@ -1255,6 +1249,7 @@ export function AppDetail() {
 
         <TabsContent value="data">
       {app.landingPage && <PublishedShapes app={app} className="mb-10" />}
+          {appsWithData.includes(app.id) && <Suspense fallback={null}><AppData appId={app.id} className="mb-10" /></Suspense>}
           {podRequests && <PodInteractions data={podRequests} appName={app.name} className="mb-10" />}
           {regionsLoading && !regions.length && <p className="text-sm text-muted-foreground">Loading the marked data…</p>}
 
@@ -1275,6 +1270,14 @@ export function AppDetail() {
           <ShapeFrame shape={shape} copyable />
         </div>
       )}
+        </TabsContent>
+
+        <TabsContent value="technology">
+          {hasTechnology && (
+            <Suspense fallback={<p className="text-sm text-muted-foreground">Loading…</p>}>
+              <Technology appId={app.id} appName={app.name} />
+            </Suspense>
+          )}
         </TabsContent>
 
         <TabsContent value="changes">

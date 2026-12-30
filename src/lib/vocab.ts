@@ -21,6 +21,7 @@ export const NAMESPACES: [string, string][] = [
   ["ldp", "http://www.w3.org/ns/ldp#"],
   ["pim", "http://www.w3.org/ns/pim/space#"],
   ["solid", "http://www.w3.org/ns/solid/terms#"],
+  ["meeting", "http://www.w3.org/ns/pim/meeting#"],
   ["acl", "http://www.w3.org/ns/auth/acl#"],
   ["as", "https://www.w3.org/ns/activitystreams#"],
   ["oa", "http://www.w3.org/ns/oa#"],

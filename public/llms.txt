@@ -10,6 +10,7 @@ The gallery has no database of its own: the catalog is RDF/Turtle (`catalog.ttl`
 - [Discover](https://solid-app-gallery.mpeters.dev/): the home gallery - quick-links grid, category tabs, masonry app cards.
 - [Screens](https://solid-app-gallery.mpeters.dev/screens): every screenshot across every app, filterable by category, mobile/desktop.
 - [Flows](https://solid-app-gallery.mpeters.dev/flows): horizontal screen carousels per app, showing a full user flow.
+- [Technology](https://solid-app-gallery.mpeters.dev/technology): which libraries and languages Solid apps are built with, and how many apps use each.
 - [Participation](https://solid-app-gallery.mpeters.dev/participation): pod providers and communication channels for joining the Solid ecosystem.
 - [Submit an app](https://solid-app-gallery.mpeters.dev/submit): publish a new app as RDF/Turtle to your own pod (requires Solid login). Name, description, category and keywords are prefilled from a pasted link where available.
 - [Your bookmarks](https://solid-app-gallery.mpeters.dev/bookmarks): apps you've bookmarked (requires Solid login).

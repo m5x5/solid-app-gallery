@@ -1,0 +1,642 @@
+@prefix acl: <http://www.w3.org/ns/auth/acl#>.
+@prefix as: <https://www.w3.org/ns/activitystreams#>.
+@prefix dcterms: <http://purl.org/dc/terms/>.
+@prefix foaf: <http://xmlns.com/foaf/0.1/>.
+@prefix ldp: <http://www.w3.org/ns/ldp#>.
+@prefix oa: <http://www.w3.org/ns/oa#>.
+@prefix pim: <http://www.w3.org/ns/pim/space#>.
+@prefix podbay: <https://insano10.github.io/podbay/ns#>.
+@prefix rdf: <http://www.w3.org/1999/02/22-rdf-syntax-ns#>.
+@prefix rdfs: <http://www.w3.org/2000/01/rdf-schema#>.
+@prefix schema: <https://schema.org/>.
+@prefix sdo: <http://schema.org/>.
+@prefix sh: <http://www.w3.org/ns/shacl#>.
+@prefix solid: <http://www.w3.org/ns/solid/terms#>.
+@prefix vcard: <http://www.w3.org/2006/vcard/ns#>.
+@prefix xsd: <http://www.w3.org/2001/XMLSchema#>.
+
+# What Prism asks the pod for at each step of its journey. A step or transition has actions
+# (sdo:potentialAction); each names method, address and the shape of the data. Web annotations on a step
+# (oa:Annotation) say which terms its screen shows or lets you change.
+<> dcterms:title "Prism: requests to the pod"@en;
+  dcterms:source <https://github.com/insano10/podbay/tree/5bbf59ef5633db02ff156b5d5db0ac459a6c93b8>;
+  dcterms:requires <prism.ujg.jsonld>.
+
+<#app-home-shown> a oa:Annotation; oa:motivatedBy oa:describing; oa:hasTarget <urn:ujg:prism:app-home>;
+  oa:hasBody foaf:name, vcard:fn, vcard:hasPhoto, foaf:img, as:published, as:attributedTo, dcterms:title, acl:agent, acl:agentClass.
+<#app-home-edited> a oa:Annotation; oa:motivatedBy oa:editing; oa:hasTarget <urn:ujg:prism:app-home>;
+  oa:hasBody as:content, as:attachment, as:tag, as:name.
+<#app-sharing-tab-shown> a oa:Annotation; oa:motivatedBy oa:describing; oa:hasTarget <urn:ujg:prism:app-sharing-tab>;
+  oa:hasBody foaf:name, vcard:fn, vcard:hasPhoto, foaf:img, dcterms:title, as:following, foaf:primaryTopic, as:actor.
+<#post-composer-shown> a oa:Annotation; oa:motivatedBy oa:describing; oa:hasTarget <urn:ujg:prism:post-composer>;
+  oa:hasBody dcterms:title, acl:agent, acl:agentClass.
+<#post-composer-edited> a oa:Annotation; oa:motivatedBy oa:editing; oa:hasTarget <urn:ujg:prism:post-composer>;
+  oa:hasBody as:content, as:attachment, as:tag, as:name.
+<#post-mention-shown> a oa:Annotation; oa:motivatedBy oa:describing; oa:hasTarget <urn:ujg:prism:post-mention>;
+  oa:hasBody foaf:name, vcard:fn, vcard:hasPhoto, foaf:img, as:following.
+<#post-mention-edited> a oa:Annotation; oa:motivatedBy oa:editing; oa:hasTarget <urn:ujg:prism:post-mention>;
+  oa:hasBody as:content, as:tag, as:name.
+<#post-first-container-edited> a oa:Annotation; oa:motivatedBy oa:editing; oa:hasTarget <urn:ujg:prism:post-first-container>;
+  oa:hasBody as:content, as:attachment.
+<#post-only-you-shown> a oa:Annotation; oa:motivatedBy oa:describing; oa:hasTarget <urn:ujg:prism:post-only-you>;
+  oa:hasBody dcterms:title, acl:agent, acl:agentClass.
+<#post-only-you-edited> a oa:Annotation; oa:motivatedBy oa:editing; oa:hasTarget <urn:ujg:prism:post-only-you>;
+  oa:hasBody as:content.
+<#post-picker-shown> a oa:Annotation; oa:motivatedBy oa:describing; oa:hasTarget <urn:ujg:prism:post-picker>;
+  oa:hasBody dcterms:title, acl:agent, acl:agentClass.
+<#post-public-shown> a oa:Annotation; oa:motivatedBy oa:describing; oa:hasTarget <urn:ujg:prism:post-public>;
+  oa:hasBody dcterms:title, acl:agent, acl:agentClass.
+<#post-public-edited> a oa:Annotation; oa:motivatedBy oa:editing; oa:hasTarget <urn:ujg:prism:post-public>;
+  oa:hasBody as:content.
+<#post-partial-shown> a oa:Annotation; oa:motivatedBy oa:describing; oa:hasTarget <urn:ujg:prism:post-partial>;
+  oa:hasBody dcterms:title.
+<#post-failed-edited> a oa:Annotation; oa:motivatedBy oa:editing; oa:hasTarget <urn:ujg:prism:post-failed>;
+  oa:hasBody as:content.
+<#read-list-shown> a oa:Annotation; oa:motivatedBy oa:describing; oa:hasTarget <urn:ujg:prism:read-list>;
+  oa:hasBody foaf:name, vcard:fn, vcard:hasPhoto, foaf:img, as:content, as:published, as:attributedTo, as:attachment, as:tag, as:name.
+<#read-about-shown> a oa:Annotation; oa:motivatedBy oa:describing; oa:hasTarget <urn:ujg:prism:read-about>;
+  oa:hasBody as:content, as:published, as:attributedTo, as:attachment, as:tag, as:name, as:generator, dcterms:title, solid:instanceContainer.
+<#read-profile-shown> a oa:Annotation; oa:motivatedBy oa:describing; oa:hasTarget <urn:ujg:prism:read-profile>;
+  oa:hasBody foaf:name, vcard:fn, vcard:hasPhoto, foaf:img, pim:storage, ldp:inbox.
+<#read-attachment-lost-shown> a oa:Annotation; oa:motivatedBy oa:describing; oa:hasTarget <urn:ujg:prism:read-attachment-lost>;
+  oa:hasBody foaf:name, vcard:fn, vcard:hasPhoto, foaf:img, as:content, as:published.
+<#read-unreadable-shown> a oa:Annotation; oa:motivatedBy oa:describing; oa:hasTarget <urn:ujg:prism:read-unreadable>;
+  oa:hasBody foaf:name, vcard:fn, vcard:hasPhoto, foaf:img.
+<#audiences-list-shown> a oa:Annotation; oa:motivatedBy oa:describing; oa:hasTarget <urn:ujg:prism:audiences-list>;
+  oa:hasBody solid:instanceContainer.
+<#audiences-list-edited> a oa:Annotation; oa:motivatedBy oa:editing; oa:hasTarget <urn:ujg:prism:audiences-list>;
+  oa:hasBody dcterms:title, podbay:defaultAudience.
+<#audiences-adopt-shown> a oa:Annotation; oa:motivatedBy oa:describing; oa:hasTarget <urn:ujg:prism:audiences-adopt>;
+  oa:hasBody solid:instanceContainer.
+<#audiences-adopt-edited> a oa:Annotation; oa:motivatedBy oa:editing; oa:hasTarget <urn:ujg:prism:audiences-adopt>;
+  oa:hasBody dcterms:title.
+<#audiences-listed-shown> a oa:Annotation; oa:motivatedBy oa:describing; oa:hasTarget <urn:ujg:prism:audiences-listed>;
+  oa:hasBody dcterms:title, solid:instanceContainer, acl:agent, acl:agentClass.
+<#audiences-default-shown> a oa:Annotation; oa:motivatedBy oa:describing; oa:hasTarget <urn:ujg:prism:audiences-default>;
+  oa:hasBody dcterms:title.
+<#audiences-default-edited> a oa:Annotation; oa:motivatedBy oa:editing; oa:hasTarget <urn:ujg:prism:audiences-default>;
+  oa:hasBody podbay:defaultAudience.
+<#audiences-forgotten-shown> a oa:Annotation; oa:motivatedBy oa:describing; oa:hasTarget <urn:ujg:prism:audiences-forgotten>;
+  oa:hasBody dcterms:title, solid:instanceContainer.
+<#follow-form-shown> a oa:Annotation; oa:motivatedBy oa:describing; oa:hasTarget <urn:ujg:prism:follow-form>;
+  oa:hasBody foaf:name, vcard:fn, vcard:hasPhoto, foaf:img.
+<#follow-form-edited> a oa:Annotation; oa:motivatedBy oa:editing; oa:hasTarget <urn:ujg:prism:follow-form>;
+  oa:hasBody as:following.
+<#follow-asked-shown> a oa:Annotation; oa:motivatedBy oa:describing; oa:hasTarget <urn:ujg:prism:follow-asked>;
+  oa:hasBody foaf:name, vcard:fn, vcard:hasPhoto, foaf:img, as:following.
+<#follow-no-inbox-shown> a oa:Annotation; oa:motivatedBy oa:describing; oa:hasTarget <urn:ujg:prism:follow-no-inbox>;
+  oa:hasBody foaf:name, vcard:fn, vcard:hasPhoto, foaf:img, as:following.
+<#follow-refused-shown> a oa:Annotation; oa:motivatedBy oa:describing; oa:hasTarget <urn:ujg:prism:follow-refused>;
+  oa:hasBody foaf:name, vcard:fn, vcard:hasPhoto, foaf:img, as:following.
+<#invite-already-shown> a oa:Annotation; oa:motivatedBy oa:describing; oa:hasTarget <urn:ujg:prism:invite-already>;
+  oa:hasBody foaf:name, vcard:fn, vcard:hasPhoto, foaf:img, as:following.
+<#invite-offer-shown> a oa:Annotation; oa:motivatedBy oa:describing; oa:hasTarget <urn:ujg:prism:invite-offer>;
+  oa:hasBody foaf:name, vcard:fn, vcard:hasPhoto, foaf:img.
+<#invite-offer-edited> a oa:Annotation; oa:motivatedBy oa:editing; oa:hasTarget <urn:ujg:prism:invite-offer>;
+  oa:hasBody as:following.
+<#share-list-shown> a oa:Annotation; oa:motivatedBy oa:describing; oa:hasTarget <urn:ujg:prism:share-list>;
+  oa:hasBody foaf:name, vcard:fn, vcard:hasPhoto, foaf:img, foaf:primaryTopic, dcterms:title.
+<#share-form-shown> a oa:Annotation; oa:motivatedBy oa:describing; oa:hasTarget <urn:ujg:prism:share-form>;
+  oa:hasBody dcterms:title.
+<#share-form-edited> a oa:Annotation; oa:motivatedBy oa:editing; oa:hasTarget <urn:ujg:prism:share-form>;
+  oa:hasBody foaf:primaryTopic, solid:instanceContainer.
+<#share-shared-shown> a oa:Annotation; oa:motivatedBy oa:describing; oa:hasTarget <urn:ujg:prism:share-shared>;
+  oa:hasBody foaf:name, vcard:fn, vcard:hasPhoto, foaf:img, foaf:primaryTopic, dcterms:title.
+<#share-menu-shown> a oa:Annotation; oa:motivatedBy oa:describing; oa:hasTarget <urn:ujg:prism:share-menu>;
+  oa:hasBody foaf:name, vcard:fn, vcard:hasPhoto, foaf:img, dcterms:title.
+<#share-menu-edited> a oa:Annotation; oa:motivatedBy oa:editing; oa:hasTarget <urn:ujg:prism:share-menu>;
+  oa:hasBody solid:instanceContainer.
+<#share-revoked-shown> a oa:Annotation; oa:motivatedBy oa:describing; oa:hasTarget <urn:ujg:prism:share-revoked>;
+  oa:hasBody dcterms:title.
+<#requests-request-shown> a oa:Annotation; oa:motivatedBy oa:describing; oa:hasTarget <urn:ujg:prism:requests-request>;
+  oa:hasBody foaf:name, vcard:fn, vcard:hasPhoto, foaf:img, as:actor, dcterms:title.
+<#requests-request-edited> a oa:Annotation; oa:motivatedBy oa:editing; oa:hasTarget <urn:ujg:prism:requests-request>;
+  oa:hasBody solid:instanceContainer.
+<#requests-no-audience-shown> a oa:Annotation; oa:motivatedBy oa:describing; oa:hasTarget <urn:ujg:prism:requests-no-audience>;
+  oa:hasBody foaf:name, vcard:fn, vcard:hasPhoto, foaf:img, as:actor.
+<#requests-allowed-shown> a oa:Annotation; oa:motivatedBy oa:describing; oa:hasTarget <urn:ujg:prism:requests-allowed>;
+  oa:hasBody foaf:name, vcard:fn, vcard:hasPhoto, foaf:img, foaf:primaryTopic, dcterms:title.
+
+<urn:ujg:prism:app-loading> sdo:potentialAction <#app-loading-1>, <#app-loading-2>, <#app-loading-3>, <#app-loading-4>, <#app-loading-5>, <#app-loading-6>, <#app-loading-7>, <#app-loading-8>, <#app-loading-9>, <#app-loading-10>, <#app-loading-11>, <#app-loading-12>, <#app-loading-13>, <#app-loading-14>, <#app-loading-15>, <#app-loading-16>.
+<#app-loading-1> a sdo:ReadAction; sdo:position 1; sdo:description "Name, picture, and where the pod and the inbox are."@en;
+  sdo:target [ a sdo:EntryPoint; sdo:httpMethod "GET"; sdo:urlTemplate "{webid}" ];
+  dcterms:conformsTo <#ProfileShape>;
+  dcterms:source <https://github.com/insano10/podbay/blob/5bbf59ef5633db02ff156b5d5db0ac459a6c93b8/apps/prism/src/podbay/prism/pod.cljs#L58>.
+<#app-loading-2> a sdo:ReadAction; sdo:position 2; sdo:description "Only if the profile links a type index: which folders have posts, also those of other apps."@en;
+  sdo:target [ a sdo:EntryPoint; sdo:httpMethod "GET"; sdo:urlTemplate "{pod}{typeIndex}" ];
+  dcterms:conformsTo <#TypeRegistrationShape>;
+  dcterms:source <https://github.com/insano10/podbay/blob/5bbf59ef5633db02ff156b5d5db0ac459a6c93b8/apps/prism/src/podbay/prism/pod.cljs#L142>.
+<#app-loading-3> a sdo:ReadAction; sdo:position 3; sdo:description "Whom you follow. Not there until you follow somebody."@en;
+  sdo:target [ a sdo:EntryPoint; sdo:httpMethod "GET"; sdo:urlTemplate "{pod}podbay/prism/contacts.ttl" ];
+  dcterms:conformsTo <#ContactsShape>;
+  dcterms:source <https://github.com/insano10/podbay/blob/5bbf59ef5633db02ff156b5d5db0ac459a6c93b8/apps/prism/src/podbay/prism/pod.cljs#L842>.
+<#app-loading-4> a sdo:ReadAction; sdo:position 4; sdo:description "Your audiences. Not there until you create one."@en;
+  sdo:target [ a sdo:EntryPoint; sdo:httpMethod "GET"; sdo:urlTemplate "{pod}podbay/prism/audiences.ttl" ];
+  dcterms:conformsTo <#AudienceShape>;
+  dcterms:source <https://github.com/insano10/podbay/blob/5bbf59ef5633db02ff156b5d5db0ac459a6c93b8/apps/prism/src/podbay/prism/pod.cljs#L1248>.
+<#app-loading-5> a sdo:ReadAction; sdo:position 5; sdo:description "The same file once more, for the audience new posts start in."@en;
+  sdo:target [ a sdo:EntryPoint; sdo:httpMethod "GET"; sdo:urlTemplate "{pod}podbay/prism/audiences.ttl" ];
+  dcterms:conformsTo <#DefaultAudienceShape>;
+  dcterms:source <https://github.com/insano10/podbay/blob/5bbf59ef5633db02ff156b5d5db0ac459a6c93b8/apps/prism/src/podbay/prism/pod.cljs#L1302>.
+<#app-loading-6> a sdo:ReadAction; sdo:position 6; sdo:description "Which posts are in each of your audiences."@en;
+  sdo:target [ a sdo:EntryPoint; sdo:httpMethod "GET"; sdo:urlTemplate "{pod}podbay/prism/posts/{audience}/" ];
+  dcterms:conformsTo <#ContainerShape>;
+  dcterms:source <https://github.com/insano10/podbay/blob/5bbf59ef5633db02ff156b5d5db0ac459a6c93b8/apps/prism/src/podbay/prism/pod.cljs#L509>.
+<#app-loading-7> a sdo:ReadAction; sdo:position 7; sdo:description "Every post, one request each."@en;
+  sdo:target [ a sdo:EntryPoint; sdo:httpMethod "GET"; sdo:urlTemplate "{pod}podbay/prism/posts/{audience}/{time}.ttl" ];
+  dcterms:conformsTo <#NoteShape>;
+  dcterms:source <https://github.com/insano10/podbay/blob/5bbf59ef5633db02ff156b5d5db0ac459a6c93b8/apps/prism/src/podbay/prism/pod.cljs#L509>.
+<#app-loading-8> a sdo:ReadAction; sdo:position 8; sdo:description "Who can read each audience, for the line under the composer. Without rules of its own, the folders above it are asked in turn."@en;
+  sdo:target [ a sdo:EntryPoint; sdo:httpMethod "GET"; sdo:urlTemplate "{pod}podbay/prism/posts/{audience}/.acl" ];
+  dcterms:conformsTo <#AuthorizationShape>;
+  dcterms:source <https://github.com/insano10/podbay/blob/5bbf59ef5633db02ff156b5d5db0ac459a6c93b8/apps/prism/src/podbay/prism/pod.cljs#L287>.
+<#app-loading-9> a sdo:ReadAction; sdo:position 9; sdo:description "Whom you gave access: one note per person."@en;
+  sdo:target [ a sdo:EntryPoint; sdo:httpMethod "GET"; sdo:urlTemplate "{pod}podbay/prism/shared-with/" ];
+  dcterms:conformsTo <#ContainerShape>;
+  dcterms:source <https://github.com/insano10/podbay/blob/5bbf59ef5633db02ff156b5d5db0ac459a6c93b8/apps/prism/src/podbay/prism/pod.cljs#L1111>.
+<#app-loading-10> a sdo:ReadAction; sdo:position 10; sdo:description "Each note: who it is for and what they can read."@en;
+  sdo:target [ a sdo:EntryPoint; sdo:httpMethod "GET"; sdo:urlTemplate "{pod}podbay/prism/shared-with/{person}.ttl" ];
+  dcterms:conformsTo <#SharedWithShape>;
+  dcterms:source <https://github.com/insano10/podbay/blob/5bbf59ef5633db02ff156b5d5db0ac459a6c93b8/apps/prism/src/podbay/prism/pod.cljs#L1111>.
+<#app-loading-11> a sdo:ReadAction; sdo:position 11; sdo:description "Whether somebody asked to follow you."@en;
+  sdo:target [ a sdo:EntryPoint; sdo:httpMethod "GET"; sdo:urlTemplate "{pod}inbox/" ];
+  dcterms:conformsTo <#ContainerShape>;
+  dcterms:source <https://github.com/insano10/podbay/blob/5bbf59ef5633db02ff156b5d5db0ac459a6c93b8/apps/prism/src/podbay/prism/pod.cljs#L934>.
+<#app-loading-12> a sdo:ReadAction; sdo:position 12; sdo:description "Every message in the inbox. Only follow requests to you are used."@en;
+  sdo:target [ a sdo:EntryPoint; sdo:httpMethod "GET"; sdo:urlTemplate "{pod}inbox/{message}" ];
+  dcterms:conformsTo <#FollowRequestShape>;
+  dcterms:source <https://github.com/insano10/podbay/blob/5bbf59ef5633db02ff156b5d5db0ac459a6c93b8/apps/prism/src/podbay/prism/pod.cljs#L934>.
+<#app-loading-13> a sdo:ReadAction; sdo:position 13; sdo:description "Name and picture of everyone you follow, and where their pod is."@en;
+  sdo:target [ a sdo:EntryPoint; sdo:httpMethod "GET"; sdo:urlTemplate "{theirWebid}" ];
+  dcterms:conformsTo <#ProfileShape>;
+  dcterms:source <https://github.com/insano10/podbay/blob/5bbf59ef5633db02ff156b5d5db0ac459a6c93b8/apps/prism/src/podbay/prism/pod.cljs#L58>.
+<#app-loading-14> a sdo:ReadAction; sdo:position 14; sdo:description "Asks each pod for the note written for you. It says which folders you can read. Refused and not there both mean: nothing for you."@en;
+  sdo:target [ a sdo:EntryPoint; sdo:httpMethod "GET"; sdo:urlTemplate "{ownerPod}podbay/prism/shared-with/{person}.ttl" ];
+  dcterms:conformsTo <#SharedWithShape>;
+  dcterms:source <https://github.com/insano10/podbay/blob/5bbf59ef5633db02ff156b5d5db0ac459a6c93b8/apps/prism/src/podbay/prism/pod.cljs#L1059>.
+<#app-loading-15> a sdo:ReadAction; sdo:position 15; sdo:description "The posts in each folder the note names."@en;
+  sdo:target [ a sdo:EntryPoint; sdo:httpMethod "GET"; sdo:urlTemplate "{ownerPod}podbay/prism/posts/{audience}/" ];
+  dcterms:conformsTo <#ContainerShape>;
+  dcterms:source <https://github.com/insano10/podbay/blob/5bbf59ef5633db02ff156b5d5db0ac459a6c93b8/apps/prism/src/podbay/prism/pod.cljs#L509>.
+<#app-loading-16> a sdo:ReadAction; sdo:position 16; sdo:description "Every post of the people you follow, straight from their pods."@en;
+  sdo:target [ a sdo:EntryPoint; sdo:httpMethod "GET"; sdo:urlTemplate "{ownerPod}podbay/prism/posts/{audience}/{time}.ttl" ];
+  dcterms:conformsTo <#NoteShape>;
+  dcterms:source <https://github.com/insano10/podbay/blob/5bbf59ef5633db02ff156b5d5db0ac459a6c93b8/apps/prism/src/podbay/prism/pod.cljs#L509>.
+
+<urn:ujg:prism:app-new> sdo:potentialAction <#app-new-1>.
+<#app-new-1> a sdo:ReadAction; sdo:position 1; sdo:description "Not found: the folder is only made with the first post."@en;
+  sdo:target [ a sdo:EntryPoint; sdo:httpMethod "GET"; sdo:urlTemplate "{pod}podbay/prism/posts/" ];
+  dcterms:conformsTo <#ContainerShape>;
+  dcterms:source <https://github.com/insano10/podbay/blob/5bbf59ef5633db02ff156b5d5db0ac459a6c93b8/apps/prism/src/podbay/prism/pod.cljs#L509>.
+
+<urn:ujg:prism:app-home> sdo:potentialAction <#app-home-1>.
+<#app-home-1> a sdo:ReadAction; sdo:position 1; sdo:description "Each picture and video in the timeline, with your sign-in."@en;
+  sdo:target [ a sdo:EntryPoint; sdo:httpMethod "GET"; sdo:urlTemplate "{pod}podbay/prism/posts/{audience}/media/{photo}" ];
+  dcterms:source <https://github.com/insano10/podbay/blob/5bbf59ef5633db02ff156b5d5db0ac459a6c93b8/apps/prism/src/podbay/prism/pod.cljs#L642>.
+
+<urn:ujg:prism:post-publishing> sdo:potentialAction <#post-publishing-1>, <#post-publishing-2>, <#post-publishing-3>, <#post-publishing-4>, <#post-publishing-5>.
+<#post-publishing-1> a sdo:UpdateAction; sdo:position 1; sdo:description "Makes the folder if it isn’t there. If it is, the pod says so and nothing changes."@en;
+  sdo:target [ a sdo:EntryPoint; sdo:httpMethod "PUT"; sdo:urlTemplate "{pod}podbay/prism/posts/{audience}/" ];
+  dcterms:source <https://github.com/insano10/podbay/blob/5bbf59ef5633db02ff156b5d5db0ac459a6c93b8/apps/prism/src/podbay/prism/pod.cljs#L303>.
+<#post-publishing-2> a sdo:UpdateAction; sdo:position 2; sdo:description "Only with pictures or videos: a folder for them inside the audience, so the same people can see them."@en;
+  sdo:target [ a sdo:EntryPoint; sdo:httpMethod "PUT"; sdo:urlTemplate "{pod}podbay/prism/posts/{audience}/media/" ];
+  dcterms:source <https://github.com/insano10/podbay/blob/5bbf59ef5633db02ff156b5d5db0ac459a6c93b8/apps/prism/src/podbay/prism/pod.cljs#L303>.
+<#post-publishing-3> a sdo:CreateAction; sdo:position 3; sdo:description "Uploads each file. With several audiences, each one gets its own copy."@en;
+  sdo:target [ a sdo:EntryPoint; sdo:httpMethod "POST"; sdo:urlTemplate "{pod}podbay/prism/posts/{audience}/media/" ];
+  dcterms:source <https://github.com/insano10/podbay/blob/5bbf59ef5633db02ff156b5d5db0ac459a6c93b8/apps/prism/src/podbay/prism/pod.cljs#L655>.
+<#post-publishing-4> a sdo:UpdateAction; sdo:position 4; sdo:description "The post, once per audience. All copies have the same name and the same identifier."@en;
+  sdo:target [ a sdo:EntryPoint; sdo:httpMethod "PUT"; sdo:urlTemplate "{pod}podbay/prism/posts/{audience}/{time}.ttl" ];
+  dcterms:conformsTo <#NoteShape>;
+  dcterms:source <https://github.com/insano10/podbay/blob/5bbf59ef5633db02ff156b5d5db0ac459a6c93b8/apps/prism/src/podbay/prism/pod.cljs#L753>.
+<#post-publishing-5> a sdo:UpdateAction; sdo:position 5; sdo:description "Only with a single audience, if you have a type index that names no folder for posts yet: adds this one, so other apps can find it."@en;
+  sdo:target [ a sdo:EntryPoint; sdo:httpMethod "PATCH"; sdo:urlTemplate "{pod}{typeIndex}" ];
+  dcterms:conformsTo <#TypeRegistrationShape>;
+  dcterms:source <https://github.com/insano10/podbay/blob/5bbf59ef5633db02ff156b5d5db0ac459a6c93b8/apps/prism/src/podbay/prism/pod.cljs#L714>.
+
+<urn:ujg:prism:post-first-container> sdo:potentialAction <#post-first-container-1>.
+<#post-first-container-1> a sdo:ReadAction; sdo:position 1; sdo:description "Not found: posting will create it."@en;
+  sdo:target [ a sdo:EntryPoint; sdo:httpMethod "HEAD"; sdo:urlTemplate "{pod}podbay/prism/posts/" ];
+  dcterms:source <https://github.com/insano10/podbay/blob/5bbf59ef5633db02ff156b5d5db0ac459a6c93b8/apps/prism/src/podbay/prism/pod.cljs#L287>.
+
+<urn:ujg:prism:post-only-you> sdo:potentialAction <#post-only-you-1>.
+<#post-only-you-1> a sdo:ReadAction; sdo:position 1; sdo:description "Counts the people who can read this audience."@en;
+  sdo:target [ a sdo:EntryPoint; sdo:httpMethod "GET"; sdo:urlTemplate "{pod}podbay/prism/posts/{audience}/.acl" ];
+  dcterms:conformsTo <#AuthorizationShape>;
+  dcterms:source <https://github.com/insano10/podbay/blob/5bbf59ef5633db02ff156b5d5db0ac459a6c93b8/apps/prism/src/podbay/prism/pod.cljs#L287>.
+
+<urn:ujg:prism:post-public> sdo:potentialAction <#post-public-1>.
+<#post-public-1> a sdo:ReadAction; sdo:position 1; sdo:description "Finds that everyone can read this audience."@en;
+  sdo:target [ a sdo:EntryPoint; sdo:httpMethod "GET"; sdo:urlTemplate "{pod}podbay/prism/posts/{audience}/.acl" ];
+  dcterms:conformsTo <#AuthorizationShape>;
+  dcterms:source <https://github.com/insano10/podbay/blob/5bbf59ef5633db02ff156b5d5db0ac459a6c93b8/apps/prism/src/podbay/prism/pod.cljs#L287>.
+
+<urn:ujg:prism:post-nowhere> sdo:potentialAction <#post-nowhere-1>.
+<#post-nowhere-1> a sdo:ReadAction; sdo:position 1; sdo:description "Refused by the pod, so the app doesn’t know your audiences."@en;
+  sdo:target [ a sdo:EntryPoint; sdo:httpMethod "GET"; sdo:urlTemplate "{pod}podbay/prism/audiences.ttl" ];
+  dcterms:conformsTo <#AudienceShape>;
+  dcterms:source <https://github.com/insano10/podbay/blob/5bbf59ef5633db02ff156b5d5db0ac459a6c93b8/apps/prism/src/podbay/prism/pod.cljs#L1248>.
+
+<urn:ujg:prism:post-t6> sdo:potentialAction <#post-t6-1>.
+<#post-t6-1> a sdo:ReadAction; sdo:position 1; sdo:description "Asks again."@en;
+  sdo:target [ a sdo:EntryPoint; sdo:httpMethod "GET"; sdo:urlTemplate "{pod}podbay/prism/audiences.ttl" ];
+  dcterms:conformsTo <#AudienceShape>;
+  dcterms:source <https://github.com/insano10/podbay/blob/5bbf59ef5633db02ff156b5d5db0ac459a6c93b8/apps/prism/src/podbay/prism/pod.cljs#L1248>.
+
+<urn:ujg:prism:post-partial> sdo:potentialAction <#post-partial-1>.
+<#post-partial-1> a sdo:UpdateAction; sdo:position 1; sdo:description "Refused by the pod for one audience. The other copies are stored."@en;
+  sdo:target [ a sdo:EntryPoint; sdo:httpMethod "PUT"; sdo:urlTemplate "{pod}podbay/prism/posts/{audience}/{time}.ttl" ];
+  dcterms:conformsTo <#NoteShape>;
+  dcterms:source <https://github.com/insano10/podbay/blob/5bbf59ef5633db02ff156b5d5db0ac459a6c93b8/apps/prism/src/podbay/prism/pod.cljs#L753>.
+
+<urn:ujg:prism:post-failed> sdo:potentialAction <#post-failed-1>.
+<#post-failed-1> a sdo:UpdateAction; sdo:position 1; sdo:description "Refused by the pod for every audience."@en;
+  sdo:target [ a sdo:EntryPoint; sdo:httpMethod "PUT"; sdo:urlTemplate "{pod}podbay/prism/posts/{audience}/{time}.ttl" ];
+  dcterms:conformsTo <#NoteShape>;
+  dcterms:source <https://github.com/insano10/podbay/blob/5bbf59ef5633db02ff156b5d5db0ac459a6c93b8/apps/prism/src/podbay/prism/pod.cljs#L753>.
+
+<urn:ujg:prism:read-list> sdo:potentialAction <#read-list-1>, <#read-list-2>.
+<#read-list-1> a sdo:ReadAction; sdo:position 1; sdo:description "Your own pictures and videos."@en;
+  sdo:target [ a sdo:EntryPoint; sdo:httpMethod "GET"; sdo:urlTemplate "{pod}podbay/prism/posts/{audience}/media/{photo}" ];
+  dcterms:source <https://github.com/insano10/podbay/blob/5bbf59ef5633db02ff156b5d5db0ac459a6c93b8/apps/prism/src/podbay/prism/pod.cljs#L642>.
+<#read-list-2> a sdo:ReadAction; sdo:position 2; sdo:description "Those of the people you follow, from their pods."@en;
+  sdo:target [ a sdo:EntryPoint; sdo:httpMethod "GET"; sdo:urlTemplate "{ownerPod}podbay/prism/posts/{audience}/media/{photo}" ];
+  dcterms:source <https://github.com/insano10/podbay/blob/5bbf59ef5633db02ff156b5d5db0ac459a6c93b8/apps/prism/src/podbay/prism/pod.cljs#L642>.
+
+<urn:ujg:prism:read-profile> sdo:potentialAction <#read-profile-1>.
+<#read-profile-1> a sdo:ReadAction; sdo:position 1; sdo:description "Opened by the browser itself in a new tab, without the sign-in."@en;
+  sdo:target [ a sdo:EntryPoint; sdo:httpMethod "GET"; sdo:urlTemplate "{theirWebid}" ];
+  dcterms:conformsTo <#ProfileShape>.
+
+<urn:ujg:prism:read-attachment-lost> sdo:potentialAction <#read-attachment-lost-1>.
+<#read-attachment-lost-1> a sdo:ReadAction; sdo:position 1; sdo:description "Refused by the owner’s pod, or it fails."@en;
+  sdo:target [ a sdo:EntryPoint; sdo:httpMethod "GET"; sdo:urlTemplate "{ownerPod}podbay/prism/posts/{audience}/media/{photo}" ];
+  dcterms:source <https://github.com/insano10/podbay/blob/5bbf59ef5633db02ff156b5d5db0ac459a6c93b8/apps/prism/src/podbay/prism/pod.cljs#L642>.
+
+<urn:ujg:prism:read-unreadable> sdo:potentialAction <#read-unreadable-1>, <#read-unreadable-2>.
+<#read-unreadable-1> a sdo:ReadAction; sdo:position 1; sdo:description "Refused: there is no note for you yet. So the app tries the usual folder next."@en;
+  sdo:target [ a sdo:EntryPoint; sdo:httpMethod "GET"; sdo:urlTemplate "{ownerPod}podbay/prism/shared-with/{person}.ttl" ];
+  dcterms:conformsTo <#SharedWithShape>;
+  dcterms:source <https://github.com/insano10/podbay/blob/5bbf59ef5633db02ff156b5d5db0ac459a6c93b8/apps/prism/src/podbay/prism/pod.cljs#L1059>.
+<#read-unreadable-2> a sdo:ReadAction; sdo:position 2; sdo:description "Refused by the owner’s pod."@en;
+  sdo:target [ a sdo:EntryPoint; sdo:httpMethod "GET"; sdo:urlTemplate "{ownerPod}podbay/prism/posts/" ];
+  dcterms:conformsTo <#ContainerShape>;
+  dcterms:source <https://github.com/insano10/podbay/blob/5bbf59ef5633db02ff156b5d5db0ac459a6c93b8/apps/prism/src/podbay/prism/pod.cljs#L509>.
+
+<urn:ujg:prism:read-contacts-error> sdo:potentialAction <#read-contacts-error-1>.
+<#read-contacts-error-1> a sdo:ReadAction; sdo:position 1; sdo:description "Refused by the pod. The app keeps the list from before."@en;
+  sdo:target [ a sdo:EntryPoint; sdo:httpMethod "GET"; sdo:urlTemplate "{pod}podbay/prism/contacts.ttl" ];
+  dcterms:conformsTo <#ContactsShape>;
+  dcterms:source <https://github.com/insano10/podbay/blob/5bbf59ef5633db02ff156b5d5db0ac459a6c93b8/apps/prism/src/podbay/prism/pod.cljs#L842>.
+
+<urn:ujg:prism:audiences-working> sdo:potentialAction <#audiences-working-1>, <#audiences-working-2>, <#audiences-working-3>, <#audiences-working-4>, <#audiences-working-5>.
+<#audiences-working-1> a sdo:UpdateAction; sdo:position 1; sdo:description "The folder for all audiences, if it isn’t there yet."@en;
+  sdo:target [ a sdo:EntryPoint; sdo:httpMethod "PUT"; sdo:urlTemplate "{pod}podbay/prism/posts/" ];
+  dcterms:source <https://github.com/insano10/podbay/blob/5bbf59ef5633db02ff156b5d5db0ac459a6c93b8/apps/prism/src/podbay/prism/pod.cljs#L303>.
+<#audiences-working-2> a sdo:UpdateAction; sdo:position 2; sdo:description "The new audience: a folder with a random name, so its address says nothing about the people in it."@en;
+  sdo:target [ a sdo:EntryPoint; sdo:httpMethod "PUT"; sdo:urlTemplate "{pod}podbay/prism/posts/{audience}/" ];
+  dcterms:source <https://github.com/insano10/podbay/blob/5bbf59ef5633db02ff156b5d5db0ac459a6c93b8/apps/prism/src/podbay/prism/pod.cljs#L1343>.
+<#audiences-working-3> a sdo:ReadAction; sdo:position 3; sdo:description "Reads the list, to add to it."@en;
+  sdo:target [ a sdo:EntryPoint; sdo:httpMethod "GET"; sdo:urlTemplate "{pod}podbay/prism/audiences.ttl" ];
+  dcterms:conformsTo <#AudienceShape>;
+  dcterms:source <https://github.com/insano10/podbay/blob/5bbf59ef5633db02ff156b5d5db0ac459a6c93b8/apps/prism/src/podbay/prism/pod.cljs#L1266>.
+<#audiences-working-4> a sdo:UpdateAction; sdo:position 4; sdo:description "Only for the first audience: creates the list."@en;
+  sdo:target [ a sdo:EntryPoint; sdo:httpMethod "PUT"; sdo:urlTemplate "{pod}podbay/prism/audiences.ttl" ];
+  dcterms:conformsTo <#AudienceShape>;
+  dcterms:source <https://github.com/insano10/podbay/blob/5bbf59ef5633db02ff156b5d5db0ac459a6c93b8/apps/prism/src/podbay/prism/pod.cljs#L1266>.
+<#audiences-working-5> a sdo:UpdateAction; sdo:position 5; sdo:description "Later ones are added to the list."@en;
+  sdo:target [ a sdo:EntryPoint; sdo:httpMethod "PATCH"; sdo:urlTemplate "{pod}podbay/prism/audiences.ttl" ];
+  dcterms:conformsTo <#AudienceShape>;
+  dcterms:source <https://github.com/insano10/podbay/blob/5bbf59ef5633db02ff156b5d5db0ac459a6c93b8/apps/prism/src/podbay/prism/pod.cljs#L1266>.
+
+<urn:ujg:prism:audiences-listed> sdo:potentialAction <#audiences-listed-1>, <#audiences-listed-2>.
+<#audiences-listed-1> a sdo:ReadAction; sdo:position 1; sdo:description "Reads the list again."@en;
+  sdo:target [ a sdo:EntryPoint; sdo:httpMethod "GET"; sdo:urlTemplate "{pod}podbay/prism/audiences.ttl" ];
+  dcterms:conformsTo <#AudienceShape>;
+  dcterms:source <https://github.com/insano10/podbay/blob/5bbf59ef5633db02ff156b5d5db0ac459a6c93b8/apps/prism/src/podbay/prism/pod.cljs#L1248>.
+<#audiences-listed-2> a sdo:ReadAction; sdo:position 2; sdo:description "Who can read the new audience. It has no rules of its own yet, so those of the folders above count."@en;
+  sdo:target [ a sdo:EntryPoint; sdo:httpMethod "GET"; sdo:urlTemplate "{pod}podbay/prism/posts/{audience}/.acl" ];
+  dcterms:conformsTo <#AuthorizationShape>;
+  dcterms:source <https://github.com/insano10/podbay/blob/5bbf59ef5633db02ff156b5d5db0ac459a6c93b8/apps/prism/src/podbay/prism/pod.cljs#L287>.
+
+<urn:ujg:prism:audiences-t5> sdo:potentialAction <#audiences-t5-1>, <#audiences-t5-2>.
+<#audiences-t5-1> a sdo:ReadAction; sdo:position 1; sdo:description "Reads the list, to add to it."@en;
+  sdo:target [ a sdo:EntryPoint; sdo:httpMethod "GET"; sdo:urlTemplate "{pod}podbay/prism/audiences.ttl" ];
+  dcterms:conformsTo <#AudienceShape>;
+  dcterms:source <https://github.com/insano10/podbay/blob/5bbf59ef5633db02ff156b5d5db0ac459a6c93b8/apps/prism/src/podbay/prism/pod.cljs#L1369>.
+<#audiences-t5-2> a sdo:UpdateAction; sdo:position 2; sdo:description "Adds the folder under the name you typed. The folder itself stays as it is."@en;
+  sdo:target [ a sdo:EntryPoint; sdo:httpMethod "PATCH"; sdo:urlTemplate "{pod}podbay/prism/audiences.ttl" ];
+  dcterms:conformsTo <#AudienceShape>;
+  dcterms:source <https://github.com/insano10/podbay/blob/5bbf59ef5633db02ff156b5d5db0ac459a6c93b8/apps/prism/src/podbay/prism/pod.cljs#L1369>.
+
+<urn:ujg:prism:audiences-t6> sdo:potentialAction <#audiences-t6-1>, <#audiences-t6-2>.
+<#audiences-t6-1> a sdo:ReadAction; sdo:position 1; sdo:description "Reads the file before changing it."@en;
+  sdo:target [ a sdo:EntryPoint; sdo:httpMethod "GET"; sdo:urlTemplate "{pod}podbay/prism/audiences.ttl" ];
+  dcterms:conformsTo <#DefaultAudienceShape>;
+  dcterms:source <https://github.com/insano10/podbay/blob/5bbf59ef5633db02ff156b5d5db0ac459a6c93b8/apps/prism/src/podbay/prism/pod.cljs#L1317>.
+<#audiences-t6-2> a sdo:UpdateAction; sdo:position 2; sdo:description "Notes the audience new posts start in. It counts in every browser."@en;
+  sdo:target [ a sdo:EntryPoint; sdo:httpMethod "PATCH"; sdo:urlTemplate "{pod}podbay/prism/audiences.ttl" ];
+  dcterms:conformsTo <#DefaultAudienceShape>;
+  dcterms:source <https://github.com/insano10/podbay/blob/5bbf59ef5633db02ff156b5d5db0ac459a6c93b8/apps/prism/src/podbay/prism/pod.cljs#L1317>.
+
+<urn:ujg:prism:audiences-t7> sdo:potentialAction <#audiences-t7-1>, <#audiences-t7-2>.
+<#audiences-t7-1> a sdo:ReadAction; sdo:position 1; sdo:description "Reads the list."@en;
+  sdo:target [ a sdo:EntryPoint; sdo:httpMethod "GET"; sdo:urlTemplate "{pod}podbay/prism/audiences.ttl" ];
+  dcterms:conformsTo <#AudienceShape>;
+  dcterms:source <https://github.com/insano10/podbay/blob/5bbf59ef5633db02ff156b5d5db0ac459a6c93b8/apps/prism/src/podbay/prism/pod.cljs#L1386>.
+<#audiences-t7-2> a sdo:UpdateAction; sdo:position 2; sdo:description "Takes the audience off the list. Nothing is deleted: the folder, its posts and the access people have stay."@en;
+  sdo:target [ a sdo:EntryPoint; sdo:httpMethod "PATCH"; sdo:urlTemplate "{pod}podbay/prism/audiences.ttl" ];
+  dcterms:conformsTo <#AudienceShape>;
+  dcterms:source <https://github.com/insano10/podbay/blob/5bbf59ef5633db02ff156b5d5db0ac459a6c93b8/apps/prism/src/podbay/prism/pod.cljs#L1386>.
+
+<urn:ujg:prism:follow-looking> sdo:potentialAction <#follow-looking-1>.
+<#follow-looking-1> a sdo:ReadAction; sdo:position 1; sdo:description "Reads the address you typed, to find whose it is."@en;
+  sdo:target [ a sdo:EntryPoint; sdo:httpMethod "GET"; sdo:urlTemplate "{theirWebid}" ];
+  dcterms:conformsTo <#ProfileShape>;
+  dcterms:source <https://github.com/insano10/podbay/blob/5bbf59ef5633db02ff156b5d5db0ac459a6c93b8/apps/prism/src/podbay/prism/pod.cljs#L387>.
+
+<urn:ujg:prism:follow-bad-address> sdo:potentialAction <#follow-bad-address-1>.
+<#follow-bad-address-1> a sdo:ReadAction; sdo:position 1; sdo:description "Not found or refused, or the page names nobody."@en;
+  sdo:target [ a sdo:EntryPoint; sdo:httpMethod "GET"; sdo:urlTemplate "{theirWebid}" ];
+  dcterms:conformsTo <#ProfileShape>;
+  dcterms:source <https://github.com/insano10/podbay/blob/5bbf59ef5633db02ff156b5d5db0ac459a6c93b8/apps/prism/src/podbay/prism/pod.cljs#L387>.
+
+<urn:ujg:prism:follow-t6> sdo:potentialAction <#follow-t6-1>, <#follow-t6-2>, <#follow-t6-3>, <#follow-t6-4>.
+<#follow-t6-1> a sdo:CreateAction; sdo:position 1; sdo:description "Leaves a request in their inbox."@en;
+  sdo:target [ a sdo:EntryPoint; sdo:httpMethod "POST"; sdo:urlTemplate "{personPod}inbox/" ];
+  dcterms:conformsTo <#FollowRequestShape>;
+  dcterms:source <https://github.com/insano10/podbay/blob/5bbf59ef5633db02ff156b5d5db0ac459a6c93b8/apps/prism/src/podbay/prism/pod.cljs#L903>.
+<#follow-t6-2> a sdo:ReadAction; sdo:position 2; sdo:description "Reads the list, to add to it."@en;
+  sdo:target [ a sdo:EntryPoint; sdo:httpMethod "GET"; sdo:urlTemplate "{pod}podbay/prism/contacts.ttl" ];
+  dcterms:conformsTo <#ContactsShape>;
+  dcterms:source <https://github.com/insano10/podbay/blob/5bbf59ef5633db02ff156b5d5db0ac459a6c93b8/apps/prism/src/podbay/prism/pod.cljs#L1400>.
+<#follow-t6-3> a sdo:UpdateAction; sdo:position 3; sdo:description "Only for the first person: creates the list."@en;
+  sdo:target [ a sdo:EntryPoint; sdo:httpMethod "PUT"; sdo:urlTemplate "{pod}podbay/prism/contacts.ttl" ];
+  dcterms:conformsTo <#ContactsShape>;
+  dcterms:source <https://github.com/insano10/podbay/blob/5bbf59ef5633db02ff156b5d5db0ac459a6c93b8/apps/prism/src/podbay/prism/pod.cljs#L1400>.
+<#follow-t6-4> a sdo:UpdateAction; sdo:position 4; sdo:description "Later ones are added to it. It doesn’t matter whether the request reached them."@en;
+  sdo:target [ a sdo:EntryPoint; sdo:httpMethod "PATCH"; sdo:urlTemplate "{pod}podbay/prism/contacts.ttl" ];
+  dcterms:conformsTo <#ContactsShape>;
+  dcterms:source <https://github.com/insano10/podbay/blob/5bbf59ef5633db02ff156b5d5db0ac459a6c93b8/apps/prism/src/podbay/prism/pod.cljs#L1400>.
+
+<urn:ujg:prism:follow-t7> sdo:potentialAction <#follow-t7-1>, <#follow-t7-2>, <#follow-t7-3>.
+<#follow-t7-1> a sdo:ReadAction; sdo:position 1; sdo:description "Reads the list, to add to it."@en;
+  sdo:target [ a sdo:EntryPoint; sdo:httpMethod "GET"; sdo:urlTemplate "{pod}podbay/prism/contacts.ttl" ];
+  dcterms:conformsTo <#ContactsShape>;
+  dcterms:source <https://github.com/insano10/podbay/blob/5bbf59ef5633db02ff156b5d5db0ac459a6c93b8/apps/prism/src/podbay/prism/pod.cljs#L1400>.
+<#follow-t7-2> a sdo:UpdateAction; sdo:position 2; sdo:description "Only for the first person: creates the list."@en;
+  sdo:target [ a sdo:EntryPoint; sdo:httpMethod "PUT"; sdo:urlTemplate "{pod}podbay/prism/contacts.ttl" ];
+  dcterms:conformsTo <#ContactsShape>;
+  dcterms:source <https://github.com/insano10/podbay/blob/5bbf59ef5633db02ff156b5d5db0ac459a6c93b8/apps/prism/src/podbay/prism/pod.cljs#L1400>.
+<#follow-t7-3> a sdo:UpdateAction; sdo:position 3; sdo:description "Later ones are added to it. It doesn’t matter whether the request reached them."@en;
+  sdo:target [ a sdo:EntryPoint; sdo:httpMethod "PATCH"; sdo:urlTemplate "{pod}podbay/prism/contacts.ttl" ];
+  dcterms:conformsTo <#ContactsShape>;
+  dcterms:source <https://github.com/insano10/podbay/blob/5bbf59ef5633db02ff156b5d5db0ac459a6c93b8/apps/prism/src/podbay/prism/pod.cljs#L1400>.
+
+<urn:ujg:prism:follow-t8> sdo:potentialAction <#follow-t8-1>, <#follow-t8-2>, <#follow-t8-3>, <#follow-t8-4>.
+<#follow-t8-1> a sdo:CreateAction; sdo:position 1; sdo:description "Refused by their pod."@en;
+  sdo:target [ a sdo:EntryPoint; sdo:httpMethod "POST"; sdo:urlTemplate "{personPod}inbox/" ];
+  dcterms:conformsTo <#FollowRequestShape>;
+  dcterms:source <https://github.com/insano10/podbay/blob/5bbf59ef5633db02ff156b5d5db0ac459a6c93b8/apps/prism/src/podbay/prism/pod.cljs#L903>.
+<#follow-t8-2> a sdo:ReadAction; sdo:position 2; sdo:description "Reads the list, to add to it."@en;
+  sdo:target [ a sdo:EntryPoint; sdo:httpMethod "GET"; sdo:urlTemplate "{pod}podbay/prism/contacts.ttl" ];
+  dcterms:conformsTo <#ContactsShape>;
+  dcterms:source <https://github.com/insano10/podbay/blob/5bbf59ef5633db02ff156b5d5db0ac459a6c93b8/apps/prism/src/podbay/prism/pod.cljs#L1400>.
+<#follow-t8-3> a sdo:UpdateAction; sdo:position 3; sdo:description "Only for the first person: creates the list."@en;
+  sdo:target [ a sdo:EntryPoint; sdo:httpMethod "PUT"; sdo:urlTemplate "{pod}podbay/prism/contacts.ttl" ];
+  dcterms:conformsTo <#ContactsShape>;
+  dcterms:source <https://github.com/insano10/podbay/blob/5bbf59ef5633db02ff156b5d5db0ac459a6c93b8/apps/prism/src/podbay/prism/pod.cljs#L1400>.
+<#follow-t8-4> a sdo:UpdateAction; sdo:position 4; sdo:description "Later ones are added to it. It doesn’t matter whether the request reached them."@en;
+  sdo:target [ a sdo:EntryPoint; sdo:httpMethod "PATCH"; sdo:urlTemplate "{pod}podbay/prism/contacts.ttl" ];
+  dcterms:conformsTo <#ContactsShape>;
+  dcterms:source <https://github.com/insano10/podbay/blob/5bbf59ef5633db02ff156b5d5db0ac459a6c93b8/apps/prism/src/podbay/prism/pod.cljs#L1400>.
+
+<urn:ujg:prism:follow-t12> sdo:potentialAction <#follow-t12-1>, <#follow-t12-2>.
+<#follow-t12-1> a sdo:ReadAction; sdo:position 1; sdo:description "Reads the list."@en;
+  sdo:target [ a sdo:EntryPoint; sdo:httpMethod "GET"; sdo:urlTemplate "{pod}podbay/prism/contacts.ttl" ];
+  dcterms:conformsTo <#ContactsShape>;
+  dcterms:source <https://github.com/insano10/podbay/blob/5bbf59ef5633db02ff156b5d5db0ac459a6c93b8/apps/prism/src/podbay/prism/pod.cljs#L1400>.
+<#follow-t12-2> a sdo:UpdateAction; sdo:position 2; sdo:description "Takes the person off it. A request in their inbox stays there."@en;
+  sdo:target [ a sdo:EntryPoint; sdo:httpMethod "PATCH"; sdo:urlTemplate "{pod}podbay/prism/contacts.ttl" ];
+  dcterms:conformsTo <#ContactsShape>;
+  dcterms:source <https://github.com/insano10/podbay/blob/5bbf59ef5633db02ff156b5d5db0ac459a6c93b8/apps/prism/src/podbay/prism/pod.cljs#L1400>.
+
+<urn:ujg:prism:invite-checking> sdo:potentialAction <#invite-checking-1>.
+<#invite-checking-1> a sdo:ReadAction; sdo:position 1; sdo:description "Reads the address in the link, to find whose it is."@en;
+  sdo:target [ a sdo:EntryPoint; sdo:httpMethod "GET"; sdo:urlTemplate "{theirWebid}" ];
+  dcterms:conformsTo <#ProfileShape>;
+  dcterms:source <https://github.com/insano10/podbay/blob/5bbf59ef5633db02ff156b5d5db0ac459a6c93b8/apps/prism/src/podbay/prism/pod.cljs#L387>.
+
+<urn:ujg:prism:invite-broken> sdo:potentialAction <#invite-broken-1>.
+<#invite-broken-1> a sdo:ReadAction; sdo:position 1; sdo:description "Not found or refused, or the page names nobody."@en;
+  sdo:target [ a sdo:EntryPoint; sdo:httpMethod "GET"; sdo:urlTemplate "{theirWebid}" ];
+  dcterms:conformsTo <#ProfileShape>;
+  dcterms:source <https://github.com/insano10/podbay/blob/5bbf59ef5633db02ff156b5d5db0ac459a6c93b8/apps/prism/src/podbay/prism/pod.cljs#L387>.
+
+<urn:ujg:prism:invite-t4> sdo:potentialAction <#invite-t4-1>, <#invite-t4-2>, <#invite-t4-3>, <#invite-t4-4>.
+<#invite-t4-1> a sdo:CreateAction; sdo:position 1; sdo:description "Leaves a request in their inbox. If their pod refuses, you follow them all the same."@en;
+  sdo:target [ a sdo:EntryPoint; sdo:httpMethod "POST"; sdo:urlTemplate "{personPod}inbox/" ];
+  dcterms:conformsTo <#FollowRequestShape>;
+  dcterms:source <https://github.com/insano10/podbay/blob/5bbf59ef5633db02ff156b5d5db0ac459a6c93b8/apps/prism/src/podbay/prism/pod.cljs#L903>.
+<#invite-t4-2> a sdo:ReadAction; sdo:position 2; sdo:description "Reads the list, to add to it."@en;
+  sdo:target [ a sdo:EntryPoint; sdo:httpMethod "GET"; sdo:urlTemplate "{pod}podbay/prism/contacts.ttl" ];
+  dcterms:conformsTo <#ContactsShape>;
+  dcterms:source <https://github.com/insano10/podbay/blob/5bbf59ef5633db02ff156b5d5db0ac459a6c93b8/apps/prism/src/podbay/prism/pod.cljs#L1400>.
+<#invite-t4-3> a sdo:UpdateAction; sdo:position 3; sdo:description "Only for the first person: creates the list."@en;
+  sdo:target [ a sdo:EntryPoint; sdo:httpMethod "PUT"; sdo:urlTemplate "{pod}podbay/prism/contacts.ttl" ];
+  dcterms:conformsTo <#ContactsShape>;
+  dcterms:source <https://github.com/insano10/podbay/blob/5bbf59ef5633db02ff156b5d5db0ac459a6c93b8/apps/prism/src/podbay/prism/pod.cljs#L1400>.
+<#invite-t4-4> a sdo:UpdateAction; sdo:position 4; sdo:description "Later ones are added to it. It doesn’t matter whether the request reached them."@en;
+  sdo:target [ a sdo:EntryPoint; sdo:httpMethod "PATCH"; sdo:urlTemplate "{pod}podbay/prism/contacts.ttl" ];
+  dcterms:conformsTo <#ContactsShape>;
+  dcterms:source <https://github.com/insano10/podbay/blob/5bbf59ef5633db02ff156b5d5db0ac459a6c93b8/apps/prism/src/podbay/prism/pod.cljs#L1400>.
+
+<urn:ujg:prism:share-t2> sdo:potentialAction <#share-t2-1>, <#share-t2-2>, <#share-t2-3>, <#share-t2-4>, <#share-t2-5>, <#share-t2-6>, <#share-t2-7>.
+<#share-t2-1> a sdo:ReadAction; sdo:position 1; sdo:description "The rules of the audience. Without rules of its own, it first gets a copy of those above it."@en;
+  sdo:target [ a sdo:EntryPoint; sdo:httpMethod "GET"; sdo:urlTemplate "{pod}podbay/prism/posts/{audience}/.acl" ];
+  dcterms:conformsTo <#AuthorizationShape>;
+  dcterms:source <https://github.com/insano10/podbay/blob/5bbf59ef5633db02ff156b5d5db0ac459a6c93b8/apps/prism/src/podbay/prism/pod.cljs#L1154>.
+<#share-t2-2> a sdo:UpdateAction; sdo:position 2; sdo:description "Lets the person read the folder, and in a second request everything in it, older posts included."@en;
+  sdo:target [ a sdo:EntryPoint; sdo:httpMethod "PATCH"; sdo:urlTemplate "{pod}podbay/prism/posts/{audience}/.acl" ];
+  dcterms:conformsTo <#AuthorizationShape>;
+  dcterms:source <https://github.com/insano10/podbay/blob/5bbf59ef5633db02ff156b5d5db0ac459a6c93b8/apps/prism/src/podbay/prism/pod.cljs#L1154>.
+<#share-t2-3> a sdo:ReadAction; sdo:position 3; sdo:description "Is there a note for this person already?"@en;
+  sdo:target [ a sdo:EntryPoint; sdo:httpMethod "GET"; sdo:urlTemplate "{pod}podbay/prism/shared-with/{person}.ttl" ];
+  dcterms:conformsTo <#SharedWithShape>;
+  dcterms:source <https://github.com/insano10/podbay/blob/5bbf59ef5633db02ff156b5d5db0ac459a6c93b8/apps/prism/src/podbay/prism/pod.cljs#L1059>.
+<#share-t2-4> a sdo:UpdateAction; sdo:position 4; sdo:description "The note that tells their Prism which folders they can read. Its name is made from their WebID, so they find it by themselves."@en;
+  sdo:target [ a sdo:EntryPoint; sdo:httpMethod "PUT"; sdo:urlTemplate "{pod}podbay/prism/shared-with/{person}.ttl" ];
+  dcterms:conformsTo <#SharedWithShape>;
+  dcterms:source <https://github.com/insano10/podbay/blob/5bbf59ef5633db02ff156b5d5db0ac459a6c93b8/apps/prism/src/podbay/prism/pod.cljs#L1077>.
+<#share-t2-5> a sdo:UpdateAction; sdo:position 5; sdo:description "If there was a note, the folder is added to it."@en;
+  sdo:target [ a sdo:EntryPoint; sdo:httpMethod "PATCH"; sdo:urlTemplate "{pod}podbay/prism/shared-with/{person}.ttl" ];
+  dcterms:conformsTo <#SharedWithShape>;
+  dcterms:source <https://github.com/insano10/podbay/blob/5bbf59ef5633db02ff156b5d5db0ac459a6c93b8/apps/prism/src/podbay/prism/pod.cljs#L1077>.
+<#share-t2-6> a sdo:UpdateAction; sdo:position 6; sdo:description "Lets the person read their note."@en;
+  sdo:target [ a sdo:EntryPoint; sdo:httpMethod "PATCH"; sdo:urlTemplate "{pod}podbay/prism/shared-with/{person}.ttl.acl" ];
+  dcterms:conformsTo <#AuthorizationShape>;
+  dcterms:source <https://github.com/insano10/podbay/blob/5bbf59ef5633db02ff156b5d5db0ac459a6c93b8/apps/prism/src/podbay/prism/pod.cljs#L1077>.
+<#share-t2-7> a sdo:CreateAction; sdo:position 7; sdo:description "Tells them. If their inbox refuses, they find the posts all the same."@en;
+  sdo:target [ a sdo:EntryPoint; sdo:httpMethod "POST"; sdo:urlTemplate "{personPod}inbox/" ];
+  dcterms:conformsTo <#FollowAnswerShape>;
+  dcterms:source <https://github.com/insano10/podbay/blob/5bbf59ef5633db02ff156b5d5db0ac459a6c93b8/apps/prism/src/podbay/prism/pod.cljs#L978>.
+
+<urn:ujg:prism:share-t8> sdo:potentialAction <#share-t8-1>, <#share-t8-2>, <#share-t8-3>, <#share-t8-4>, <#share-t8-5>, <#share-t8-6>.
+<#share-t8-1> a sdo:ReadAction; sdo:position 1; sdo:description "The rules of the audience. Without rules of its own, it first gets a copy of those above it."@en;
+  sdo:target [ a sdo:EntryPoint; sdo:httpMethod "GET"; sdo:urlTemplate "{pod}podbay/prism/posts/{audience}/.acl" ];
+  dcterms:conformsTo <#AuthorizationShape>;
+  dcterms:source <https://github.com/insano10/podbay/blob/5bbf59ef5633db02ff156b5d5db0ac459a6c93b8/apps/prism/src/podbay/prism/pod.cljs#L1154>.
+<#share-t8-2> a sdo:UpdateAction; sdo:position 2; sdo:description "Lets the person read the folder, and in a second request everything in it, older posts included."@en;
+  sdo:target [ a sdo:EntryPoint; sdo:httpMethod "PATCH"; sdo:urlTemplate "{pod}podbay/prism/posts/{audience}/.acl" ];
+  dcterms:conformsTo <#AuthorizationShape>;
+  dcterms:source <https://github.com/insano10/podbay/blob/5bbf59ef5633db02ff156b5d5db0ac459a6c93b8/apps/prism/src/podbay/prism/pod.cljs#L1154>.
+<#share-t8-3> a sdo:ReadAction; sdo:position 3; sdo:description "Is there a note for this person already?"@en;
+  sdo:target [ a sdo:EntryPoint; sdo:httpMethod "GET"; sdo:urlTemplate "{pod}podbay/prism/shared-with/{person}.ttl" ];
+  dcterms:conformsTo <#SharedWithShape>;
+  dcterms:source <https://github.com/insano10/podbay/blob/5bbf59ef5633db02ff156b5d5db0ac459a6c93b8/apps/prism/src/podbay/prism/pod.cljs#L1059>.
+<#share-t8-4> a sdo:UpdateAction; sdo:position 4; sdo:description "The note that tells their Prism which folders they can read. Its name is made from their WebID, so they find it by themselves."@en;
+  sdo:target [ a sdo:EntryPoint; sdo:httpMethod "PUT"; sdo:urlTemplate "{pod}podbay/prism/shared-with/{person}.ttl" ];
+  dcterms:conformsTo <#SharedWithShape>;
+  dcterms:source <https://github.com/insano10/podbay/blob/5bbf59ef5633db02ff156b5d5db0ac459a6c93b8/apps/prism/src/podbay/prism/pod.cljs#L1077>.
+<#share-t8-5> a sdo:UpdateAction; sdo:position 5; sdo:description "If there was a note, the folder is added to it."@en;
+  sdo:target [ a sdo:EntryPoint; sdo:httpMethod "PATCH"; sdo:urlTemplate "{pod}podbay/prism/shared-with/{person}.ttl" ];
+  dcterms:conformsTo <#SharedWithShape>;
+  dcterms:source <https://github.com/insano10/podbay/blob/5bbf59ef5633db02ff156b5d5db0ac459a6c93b8/apps/prism/src/podbay/prism/pod.cljs#L1077>.
+<#share-t8-6> a sdo:UpdateAction; sdo:position 6; sdo:description "Lets the person read their note."@en;
+  sdo:target [ a sdo:EntryPoint; sdo:httpMethod "PATCH"; sdo:urlTemplate "{pod}podbay/prism/shared-with/{person}.ttl.acl" ];
+  dcterms:conformsTo <#AuthorizationShape>;
+  dcterms:source <https://github.com/insano10/podbay/blob/5bbf59ef5633db02ff156b5d5db0ac459a6c93b8/apps/prism/src/podbay/prism/pod.cljs#L1077>.
+
+<urn:ujg:prism:share-t9> sdo:potentialAction <#share-t9-1>, <#share-t9-2>, <#share-t9-3>, <#share-t9-4>.
+<#share-t9-1> a sdo:UpdateAction; sdo:position 1; sdo:description "Takes reading away from the person, for the folder and for what is in it."@en;
+  sdo:target [ a sdo:EntryPoint; sdo:httpMethod "PATCH"; sdo:urlTemplate "{pod}podbay/prism/posts/{audience}/.acl" ];
+  dcterms:conformsTo <#AuthorizationShape>;
+  dcterms:source <https://github.com/insano10/podbay/blob/5bbf59ef5633db02ff156b5d5db0ac459a6c93b8/apps/prism/src/podbay/prism/pod.cljs#L1181>.
+<#share-t9-2> a sdo:ReadAction; sdo:position 2; sdo:description "Which other audiences do they have?"@en;
+  sdo:target [ a sdo:EntryPoint; sdo:httpMethod "GET"; sdo:urlTemplate "{pod}podbay/prism/shared-with/{person}.ttl" ];
+  dcterms:conformsTo <#SharedWithShape>;
+  dcterms:source <https://github.com/insano10/podbay/blob/5bbf59ef5633db02ff156b5d5db0ac459a6c93b8/apps/prism/src/podbay/prism/pod.cljs#L1059>.
+<#share-t9-3> a sdo:UpdateAction; sdo:position 3; sdo:description "Takes the folder out of their note, if they still have another one."@en;
+  sdo:target [ a sdo:EntryPoint; sdo:httpMethod "PATCH"; sdo:urlTemplate "{pod}podbay/prism/shared-with/{person}.ttl" ];
+  dcterms:conformsTo <#SharedWithShape>;
+  dcterms:source <https://github.com/insano10/podbay/blob/5bbf59ef5633db02ff156b5d5db0ac459a6c93b8/apps/prism/src/podbay/prism/pod.cljs#L1077>.
+<#share-t9-4> a sdo:DeleteAction; sdo:position 4; sdo:description "With the last audience the note itself is deleted."@en;
+  sdo:target [ a sdo:EntryPoint; sdo:httpMethod "DELETE"; sdo:urlTemplate "{pod}podbay/prism/shared-with/{person}.ttl" ];
+  dcterms:source <https://github.com/insano10/podbay/blob/5bbf59ef5633db02ff156b5d5db0ac459a6c93b8/apps/prism/src/podbay/prism/pod.cljs#L1077>.
+
+<urn:ujg:prism:share-failed> sdo:potentialAction <#share-failed-1>.
+<#share-failed-1> a sdo:ReadAction; sdo:position 1; sdo:description "Only reads the rules; then giving access fails."@en;
+  sdo:target [ a sdo:EntryPoint; sdo:httpMethod "GET"; sdo:urlTemplate "{pod}podbay/prism/posts/{audience}/.acl" ];
+  dcterms:conformsTo <#AuthorizationShape>;
+  dcterms:source <https://github.com/insano10/podbay/blob/5bbf59ef5633db02ff156b5d5db0ac459a6c93b8/apps/prism/src/podbay/prism/pod.cljs#L1154>.
+
+<urn:ujg:prism:requests-t5> sdo:potentialAction <#requests-t5-1>, <#requests-t5-2>, <#requests-t5-3>, <#requests-t5-4>, <#requests-t5-5>, <#requests-t5-6>, <#requests-t5-7>, <#requests-t5-8>.
+<#requests-t5-1> a sdo:ReadAction; sdo:position 1; sdo:description "The rules of the audience. Without rules of its own, it first gets a copy of those above it."@en;
+  sdo:target [ a sdo:EntryPoint; sdo:httpMethod "GET"; sdo:urlTemplate "{pod}podbay/prism/posts/{audience}/.acl" ];
+  dcterms:conformsTo <#AuthorizationShape>;
+  dcterms:source <https://github.com/insano10/podbay/blob/5bbf59ef5633db02ff156b5d5db0ac459a6c93b8/apps/prism/src/podbay/prism/pod.cljs#L1154>.
+<#requests-t5-2> a sdo:UpdateAction; sdo:position 2; sdo:description "Lets the person read the folder, and in a second request everything in it, older posts included."@en;
+  sdo:target [ a sdo:EntryPoint; sdo:httpMethod "PATCH"; sdo:urlTemplate "{pod}podbay/prism/posts/{audience}/.acl" ];
+  dcterms:conformsTo <#AuthorizationShape>;
+  dcterms:source <https://github.com/insano10/podbay/blob/5bbf59ef5633db02ff156b5d5db0ac459a6c93b8/apps/prism/src/podbay/prism/pod.cljs#L1154>.
+<#requests-t5-3> a sdo:ReadAction; sdo:position 3; sdo:description "Is there a note for this person already?"@en;
+  sdo:target [ a sdo:EntryPoint; sdo:httpMethod "GET"; sdo:urlTemplate "{pod}podbay/prism/shared-with/{person}.ttl" ];
+  dcterms:conformsTo <#SharedWithShape>;
+  dcterms:source <https://github.com/insano10/podbay/blob/5bbf59ef5633db02ff156b5d5db0ac459a6c93b8/apps/prism/src/podbay/prism/pod.cljs#L1059>.
+<#requests-t5-4> a sdo:UpdateAction; sdo:position 4; sdo:description "The note that tells their Prism which folders they can read. Its name is made from their WebID, so they find it by themselves."@en;
+  sdo:target [ a sdo:EntryPoint; sdo:httpMethod "PUT"; sdo:urlTemplate "{pod}podbay/prism/shared-with/{person}.ttl" ];
+  dcterms:conformsTo <#SharedWithShape>;
+  dcterms:source <https://github.com/insano10/podbay/blob/5bbf59ef5633db02ff156b5d5db0ac459a6c93b8/apps/prism/src/podbay/prism/pod.cljs#L1077>.
+<#requests-t5-5> a sdo:UpdateAction; sdo:position 5; sdo:description "If there was a note, the folder is added to it."@en;
+  sdo:target [ a sdo:EntryPoint; sdo:httpMethod "PATCH"; sdo:urlTemplate "{pod}podbay/prism/shared-with/{person}.ttl" ];
+  dcterms:conformsTo <#SharedWithShape>;
+  dcterms:source <https://github.com/insano10/podbay/blob/5bbf59ef5633db02ff156b5d5db0ac459a6c93b8/apps/prism/src/podbay/prism/pod.cljs#L1077>.
+<#requests-t5-6> a sdo:UpdateAction; sdo:position 6; sdo:description "Lets the person read their note."@en;
+  sdo:target [ a sdo:EntryPoint; sdo:httpMethod "PATCH"; sdo:urlTemplate "{pod}podbay/prism/shared-with/{person}.ttl.acl" ];
+  dcterms:conformsTo <#AuthorizationShape>;
+  dcterms:source <https://github.com/insano10/podbay/blob/5bbf59ef5633db02ff156b5d5db0ac459a6c93b8/apps/prism/src/podbay/prism/pod.cljs#L1077>.
+<#requests-t5-7> a sdo:CreateAction; sdo:position 7; sdo:description "Tells them. If their inbox refuses, they find the posts all the same."@en;
+  sdo:target [ a sdo:EntryPoint; sdo:httpMethod "POST"; sdo:urlTemplate "{personPod}inbox/" ];
+  dcterms:conformsTo <#FollowAnswerShape>;
+  dcterms:source <https://github.com/insano10/podbay/blob/5bbf59ef5633db02ff156b5d5db0ac459a6c93b8/apps/prism/src/podbay/prism/pod.cljs#L978>.
+<#requests-t5-8> a sdo:DeleteAction; sdo:position 8; sdo:description "Deletes the request from your inbox."@en;
+  sdo:target [ a sdo:EntryPoint; sdo:httpMethod "DELETE"; sdo:urlTemplate "{pod}inbox/{message}" ];
+  dcterms:source <https://github.com/insano10/podbay/blob/5bbf59ef5633db02ff156b5d5db0ac459a6c93b8/apps/prism/src/podbay/prism/pod.cljs#L968>.
+
+<urn:ujg:prism:requests-t3> sdo:potentialAction <#requests-t3-1>.
+<#requests-t3-1> a sdo:DeleteAction; sdo:position 1; sdo:description "Deletes the request from your inbox. They aren’t told."@en;
+  sdo:target [ a sdo:EntryPoint; sdo:httpMethod "DELETE"; sdo:urlTemplate "{pod}inbox/{message}" ];
+  dcterms:source <https://github.com/insano10/podbay/blob/5bbf59ef5633db02ff156b5d5db0ac459a6c93b8/apps/prism/src/podbay/prism/pod.cljs#L968>.
+
+<urn:ujg:prism:requests-t8> sdo:potentialAction <#requests-t8-1>.
+<#requests-t8-1> a sdo:DeleteAction; sdo:position 1; sdo:description "Deletes the request from your inbox. They aren’t told."@en;
+  sdo:target [ a sdo:EntryPoint; sdo:httpMethod "DELETE"; sdo:urlTemplate "{pod}inbox/{message}" ];
+  dcterms:source <https://github.com/insano10/podbay/blob/5bbf59ef5633db02ff156b5d5db0ac459a6c93b8/apps/prism/src/podbay/prism/pod.cljs#L968>.
+
+<#ProfileShape> a sh:NodeShape; sh:name "Profile";
+  sh:property [ sh:path foaf:name; sh:order 0; sh:datatype xsd:string; sh:maxCount 1; sh:description "Or vcard:fn. If the profile has no name, the documents it links are tried."@en ];
+  sh:property [ sh:path vcard:fn; sh:order 1; sh:datatype xsd:string; sh:maxCount 1 ];
+  sh:property [ sh:path vcard:hasPhoto; sh:order 2; sh:nodeKind sh:IRI; sh:maxCount 1 ];
+  sh:property [ sh:path foaf:img; sh:order 3; sh:nodeKind sh:IRI; sh:maxCount 1; sh:description "Used if there is no vcard:hasPhoto."@en ];
+  sh:property [ sh:path pim:storage; sh:order 4; sh:nodeKind sh:IRI; sh:description "Where the pod is. If it is missing, the app takes the domain of the WebID."@en ];
+  sh:property [ sh:path ldp:inbox; sh:order 5; sh:nodeKind sh:IRI; sh:maxCount 1; sh:description "Where follow requests go."@en ];
+  sh:property [ sh:path solid:publicTypeIndex; sh:order 6; sh:nodeKind sh:IRI; sh:maxCount 1 ];
+  sh:property [ sh:path rdfs:seeAlso; sh:order 7; sh:nodeKind sh:IRI ].
+
+<#NoteShape> a sh:NodeShape; sh:name "Note";
+  sh:targetClass as:Note;
+  sh:property [ sh:path as:content; sh:order 0; sh:datatype xsd:string; sh:minCount 1; sh:maxCount 1 ];
+  sh:property [ sh:path as:published; sh:order 1; sh:datatype xsd:dateTime; sh:minCount 1; sh:maxCount 1 ];
+  sh:property [ sh:path dcterms:identifier; sh:order 2; sh:datatype xsd:string; sh:minCount 1; sh:maxCount 1; sh:description "The same in every copy of the post, so that the timeline shows it once."@en ];
+  sh:property [ sh:path as:attributedTo; sh:order 3; sh:nodeKind sh:IRI; sh:minCount 1; sh:maxCount 1; sh:description "The WebID of the author."@en ];
+  sh:property [ sh:path as:generator; sh:order 4; sh:nodeKind sh:IRI; sh:maxCount 1; sh:description "The app that wrote it."@en ];
+  sh:property [ sh:path as:attachment; sh:order 5; sh:nodeKind sh:IRI; sh:description "Pictures and videos, in media/ next to the post."@en ];
+  sh:property [ sh:path as:tag; sh:order 6; sh:node <#MentionShape> ].
+
+<#MentionShape> a sh:NodeShape; sh:name "Mention";
+  sh:targetClass as:Mention;
+  sh:property [ sh:path as:href; sh:order 0; sh:nodeKind sh:IRI; sh:minCount 1; sh:maxCount 1; sh:description "The WebID of the person."@en ];
+  sh:property [ sh:path as:name; sh:order 1; sh:datatype xsd:string; sh:minCount 1; sh:maxCount 1; sh:description "The words in the text that mention them."@en ].
+
+<#ContactsShape> a sh:NodeShape; sh:name "Contacts";
+  sh:property [ sh:path as:following; sh:order 0; sh:nodeKind sh:IRI; sh:description "One WebID for each person you follow."@en ].
+
+<#AudienceShape> a sh:NodeShape; sh:name "Audience";
+  sh:property [ sh:path dcterms:title; sh:order 0; sh:datatype xsd:string; sh:minCount 1; sh:maxCount 1; sh:description "The name you gave it. The folder itself has a random name."@en ];
+  sh:property [ sh:path solid:instanceContainer; sh:order 1; sh:nodeKind sh:IRI; sh:minCount 1; sh:maxCount 1; sh:description "The folder with its posts."@en ].
+
+<#DefaultAudienceShape> a sh:NodeShape; sh:name "DefaultAudience";
+  sh:property [ sh:path podbay:defaultAudience; sh:order 0; sh:nodeKind sh:IRI; sh:maxCount 1; sh:description "Where new posts start. In the same file as the audiences."@en ].
+
+<#SharedWithShape> a sh:NodeShape; sh:name "SharedWith";
+  sh:property [ sh:path foaf:primaryTopic; sh:order 0; sh:nodeKind sh:IRI; sh:minCount 1; sh:maxCount 1; sh:description "The person this note is for."@en ];
+  sh:property [ sh:path solid:instanceContainer; sh:order 1; sh:nodeKind sh:IRI; sh:minCount 1; sh:description "The folders they can read."@en ].
+
+<#FollowRequestShape> a sh:NodeShape; sh:name "FollowRequest";
+  sh:targetClass as:Follow;
+  sh:property [ sh:path as:actor; sh:order 0; sh:nodeKind sh:IRI; sh:minCount 1; sh:maxCount 1; sh:description "Who asks."@en ];
+  sh:property [ sh:path as:object; sh:order 1; sh:nodeKind sh:IRI; sh:minCount 1; sh:maxCount 1; sh:description "Whom they want to follow."@en ];
+  sh:property [ sh:path as:published; sh:order 2; sh:datatype xsd:dateTime; sh:minCount 1; sh:maxCount 1 ].
+
+<#FollowAnswerShape> a sh:NodeShape; sh:name "FollowAnswer";
+  sh:targetClass as:Accept;
+  sh:property [ sh:path as:actor; sh:order 0; sh:nodeKind sh:IRI; sh:minCount 1; sh:maxCount 1 ];
+  sh:property [ sh:path as:object; sh:order 1; sh:nodeKind sh:IRI; sh:minCount 1; sh:maxCount 1; sh:description "Who had asked."@en ];
+  sh:property [ sh:path as:published; sh:order 2; sh:datatype xsd:dateTime; sh:minCount 1; sh:maxCount 1 ].
+
+<#ContainerShape> a sh:NodeShape; sh:name "Container";
+  sh:targetClass ldp:Container;
+  sh:property [ sh:path ldp:contains; sh:order 0; sh:nodeKind sh:IRI ].
+
+<#AuthorizationShape> a sh:NodeShape; sh:name "Authorization";
+  sh:targetClass acl:Authorization;
+  sh:property [ sh:path acl:accessTo; sh:order 0; sh:nodeKind sh:IRI ];
+  sh:property [ sh:path acl:default; sh:order 1; sh:nodeKind sh:IRI; sh:description "Set on a folder: the rule also counts for what is inside."@en ];
+  sh:property [ sh:path acl:agent; sh:order 2; sh:nodeKind sh:IRI ];
+  sh:property [ sh:path acl:agentClass; sh:order 3; sh:nodeKind sh:IRI ];
+  sh:property [ sh:path acl:mode; sh:order 4; sh:nodeKind sh:IRI; sh:minCount 1 ].
+
+<#TypeRegistrationShape> a sh:NodeShape; sh:name "TypeRegistration";
+  sh:targetClass solid:TypeRegistration;
+  sh:property [ sh:path solid:forClass; sh:order 0; sh:nodeKind sh:IRI; sh:minCount 1; sh:description "as:Note for posts."@en ];
+  sh:property [ sh:path solid:instanceContainer; sh:order 1; sh:nodeKind sh:IRI ];
+  sh:property [ sh:path solid:instance; sh:order 2; sh:nodeKind sh:IRI ].

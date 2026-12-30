@@ -1,0 +1,2457 @@
+{
+ "@context": [
+  "https://ujg.specs.openuji.org/ed/ns/core.context.jsonld",
+  "https://ujg.specs.openuji.org/ed/ns/graph.context.jsonld",
+  "https://ujg.specs.openuji.org/ed/ns/surface.context.jsonld",
+  "https://solid-app-gallery.mpeters.dev/journeys/ujg-ref-keys.context.jsonld"
+ ],
+ "@id": "urn:ujg:prism",
+ "@type": "UJGDocument",
+ "nodes": [
+  {
+   "@id": "urn:ujg:prism:web",
+   "@type": "Touchpoint",
+   "label": "Prism (web)",
+   "journeyRefs": [
+    "urn:ujg:prism:app-journey",
+    "urn:ujg:prism:signin-journey",
+    "urn:ujg:prism:post-journey",
+    "urn:ujg:prism:read-journey",
+    "urn:ujg:prism:audiences-journey",
+    "urn:ujg:prism:follow-journey",
+    "urn:ujg:prism:invite-journey",
+    "urn:ujg:prism:share-journey",
+    "urn:ujg:prism:requests-journey"
+   ]
+  },
+  {
+   "@id": "urn:ujg:prism:provider",
+   "@type": "Touchpoint",
+   "label": "Solid provider (sign-in and consent)",
+   "journeyRefs": [
+    "urn:ujg:prism:signin-journey"
+   ]
+  },
+  {
+   "@id": "urn:ujg:prism:pod",
+   "@type": "Touchpoint",
+   "label": "Solid pods of everybody involved",
+   "journeyRefs": [
+    "urn:ujg:prism:post-journey",
+    "urn:ujg:prism:read-journey",
+    "urn:ujg:prism:audiences-journey",
+    "urn:ujg:prism:follow-journey",
+    "urn:ujg:prism:share-journey",
+    "urn:ujg:prism:requests-journey"
+   ]
+  },
+  {
+   "@id": "urn:ujg:prism:app-open-entry",
+   "@type": "JourneyEntry",
+   "label": "Open Prism",
+   "stateRef": "urn:ujg:prism:app-connecting"
+  },
+  {
+   "@id": "urn:ujg:prism:app-link-entry",
+   "@type": "JourneyEntry",
+   "label": "Open a follow link someone sent",
+   "stateRef": "urn:ujg:prism:app-connecting"
+  },
+  {
+   "@id": "urn:ujg:prism:app-connecting",
+   "@type": "State",
+   "label": "“Connecting…”: a stored session is restored by sending the whole page to the provider and back"
+  },
+  {
+   "@id": "urn:ujg:prism:app-signin",
+   "@type": "CompositeState",
+   "label": "Sign in with a Solid provider",
+   "subjourneyRefs": [
+    "urn:ujg:prism:signin-journey"
+   ]
+  },
+  {
+   "@id": "urn:ujg:prism:app-loading",
+   "@type": "State",
+   "label": "Signed in: “Loading your timeline…”; profile, people followed, audiences and everybody’s posts are read from the pods"
+  },
+  {
+   "@id": "urn:ujg:prism:app-new",
+   "@type": "State",
+   "label": "First start on a new pod: “Couldn't read a pod” with the server’s raw 404 message, because the container for posts doesn’t exist yet; it goes away with the first post"
+  },
+  {
+   "@id": "urn:ujg:prism:app-home",
+   "@type": "State",
+   "label": "Main screen: name, ⟳ and “Log out” on top, tabs “Timeline” and “Sharing”; the composer with the posts of everybody you follow below it, newest first"
+  },
+  {
+   "@id": "urn:ujg:prism:app-sharing-tab",
+   "@type": "State",
+   "label": "“Sharing”: “Your follow link”, “Audiences”, “Shared with” and “Following”; a number on the tab counts waiting follow requests"
+  },
+  {
+   "@id": "urn:ujg:prism:app-signed-out",
+   "@type": "State",
+   "label": "Sign-in page again; the session is gone, but a few entries naming provider and account stay in the browser’s storage"
+  },
+  {
+   "@id": "urn:ujg:prism:app-invite",
+   "@type": "CompositeState",
+   "label": "Answer the follow link",
+   "subjourneyRefs": [
+    "urn:ujg:prism:invite-journey"
+   ]
+  },
+  {
+   "@id": "urn:ujg:prism:app-post",
+   "@type": "CompositeState",
+   "label": "Write a post",
+   "subjourneyRefs": [
+    "urn:ujg:prism:post-journey"
+   ]
+  },
+  {
+   "@id": "urn:ujg:prism:app-read",
+   "@type": "CompositeState",
+   "label": "Read the timeline",
+   "subjourneyRefs": [
+    "urn:ujg:prism:read-journey"
+   ]
+  },
+  {
+   "@id": "urn:ujg:prism:app-audiences",
+   "@type": "CompositeState",
+   "label": "Set up audiences",
+   "subjourneyRefs": [
+    "urn:ujg:prism:audiences-journey"
+   ]
+  },
+  {
+   "@id": "urn:ujg:prism:app-follow",
+   "@type": "CompositeState",
+   "label": "Follow someone",
+   "subjourneyRefs": [
+    "urn:ujg:prism:follow-journey"
+   ]
+  },
+  {
+   "@id": "urn:ujg:prism:app-share",
+   "@type": "CompositeState",
+   "label": "Decide who can read the posts",
+   "subjourneyRefs": [
+    "urn:ujg:prism:share-journey"
+   ]
+  },
+  {
+   "@id": "urn:ujg:prism:app-requests",
+   "@type": "CompositeState",
+   "label": "Answer follow requests",
+   "subjourneyRefs": [
+    "urn:ujg:prism:requests-journey"
+   ]
+  },
+  {
+   "@id": "urn:ujg:prism:app-left-exit",
+   "@type": "JourneyExit",
+   "label": "Prism closed; the session is restored next time"
+  },
+  {
+   "@id": "urn:ujg:prism:app-t1",
+   "@type": "Transition",
+   "label": "Session restored",
+   "from": "urn:ujg:prism:app-connecting",
+   "to": "urn:ujg:prism:app-loading",
+   "tags": [
+    "primary"
+   ]
+  },
+  {
+   "@id": "urn:ujg:prism:app-t2",
+   "@type": "Transition",
+   "label": "No session to restore",
+   "from": "urn:ujg:prism:app-connecting",
+   "to": "urn:ujg:prism:app-signin"
+  },
+  {
+   "@id": "urn:ujg:prism:app-t3",
+   "@type": "Transition",
+   "label": "Back from the provider",
+   "from": "urn:ujg:prism:app-signin",
+   "to": "urn:ujg:prism:app-loading",
+   "tags": [
+    "primary"
+   ]
+  },
+  {
+   "@id": "urn:ujg:prism:app-t4",
+   "@type": "Transition",
+   "label": "Not signed in: Prism shows nothing without a WebID",
+   "from": "urn:ujg:prism:app-signin",
+   "to": "urn:ujg:prism:app-left-exit",
+   "tags": [
+    "cancel"
+   ]
+  },
+  {
+   "@id": "urn:ujg:prism:app-t5",
+   "@type": "Transition",
+   "label": "Everything read",
+   "from": "urn:ujg:prism:app-loading",
+   "to": "urn:ujg:prism:app-home",
+   "tags": [
+    "primary"
+   ]
+  },
+  {
+   "@id": "urn:ujg:prism:app-t6",
+   "@type": "Transition",
+   "label": "Nothing posted yet",
+   "from": "urn:ujg:prism:app-loading",
+   "to": "urn:ujg:prism:app-new",
+   "tags": [
+    "error"
+   ]
+  },
+  {
+   "@id": "urn:ujg:prism:app-t7",
+   "@type": "Transition",
+   "label": "Opened through a follow link: it is kept during the sign-in",
+   "from": "urn:ujg:prism:app-loading",
+   "to": "urn:ujg:prism:app-invite"
+  },
+  {
+   "@id": "urn:ujg:prism:app-t8",
+   "@type": "Transition",
+   "label": "Answered or put aside",
+   "from": "urn:ujg:prism:app-invite",
+   "to": "urn:ujg:prism:app-home",
+   "tags": [
+    "back"
+   ]
+  },
+  {
+   "@id": "urn:ujg:prism:app-t9",
+   "@type": "Transition",
+   "label": "Write the first post",
+   "from": "urn:ujg:prism:app-new",
+   "to": "urn:ujg:prism:app-post",
+   "tags": [
+    "primary"
+   ]
+  },
+  {
+   "@id": "urn:ujg:prism:app-t10",
+   "@type": "Transition",
+   "label": "Set up audiences first",
+   "from": "urn:ujg:prism:app-new",
+   "to": "urn:ujg:prism:app-sharing-tab"
+  },
+  {
+   "@id": "urn:ujg:prism:app-t11",
+   "@type": "Transition",
+   "label": "Write in “What's happening? Use @ to mention someone.”",
+   "from": "urn:ujg:prism:app-home",
+   "to": "urn:ujg:prism:app-post",
+   "tags": [
+    "primary"
+   ]
+  },
+  {
+   "@id": "urn:ujg:prism:app-t12",
+   "@type": "Transition",
+   "label": "Published or given up",
+   "from": "urn:ujg:prism:app-post",
+   "to": "urn:ujg:prism:app-home",
+   "tags": [
+    "back"
+   ]
+  },
+  {
+   "@id": "urn:ujg:prism:app-t13",
+   "@type": "Transition",
+   "label": "Scroll through the posts",
+   "from": "urn:ujg:prism:app-home",
+   "to": "urn:ujg:prism:app-read",
+   "tags": [
+    "primary"
+   ]
+  },
+  {
+   "@id": "urn:ujg:prism:app-t14",
+   "@type": "Transition",
+   "label": "Back to the top",
+   "from": "urn:ujg:prism:app-read",
+   "to": "urn:ujg:prism:app-home",
+   "tags": [
+    "back"
+   ]
+  },
+  {
+   "@id": "urn:ujg:prism:app-t15",
+   "@type": "Transition",
+   "label": "Click ⟳",
+   "from": "urn:ujg:prism:app-home",
+   "to": "urn:ujg:prism:app-loading"
+  },
+  {
+   "@id": "urn:ujg:prism:app-t16",
+   "@type": "Transition",
+   "label": "Click “Sharing”",
+   "from": "urn:ujg:prism:app-home",
+   "to": "urn:ujg:prism:app-sharing-tab"
+  },
+  {
+   "@id": "urn:ujg:prism:app-t17",
+   "@type": "Transition",
+   "label": "Click “Timeline”",
+   "from": "urn:ujg:prism:app-sharing-tab",
+   "to": "urn:ujg:prism:app-home",
+   "tags": [
+    "back"
+   ]
+  },
+  {
+   "@id": "urn:ujg:prism:app-t18",
+   "@type": "Transition",
+   "label": "Open “Audiences”: “Where your posts go”",
+   "from": "urn:ujg:prism:app-sharing-tab",
+   "to": "urn:ujg:prism:app-audiences",
+   "tags": [
+    "primary"
+   ]
+  },
+  {
+   "@id": "urn:ujg:prism:app-t19",
+   "@type": "Transition",
+   "label": "Open “Shared with”: “Who can read your posts”",
+   "from": "urn:ujg:prism:app-sharing-tab",
+   "to": "urn:ujg:prism:app-share",
+   "tags": [
+    "primary"
+   ]
+  },
+  {
+   "@id": "urn:ujg:prism:app-t20",
+   "@type": "Transition",
+   "label": "Open “Following”: “Whose posts you see”",
+   "from": "urn:ujg:prism:app-sharing-tab",
+   "to": "urn:ujg:prism:app-follow",
+   "tags": [
+    "primary"
+   ]
+  },
+  {
+   "@id": "urn:ujg:prism:app-t21",
+   "@type": "Transition",
+   "label": "Someone is “waiting”",
+   "from": "urn:ujg:prism:app-sharing-tab",
+   "to": "urn:ujg:prism:app-requests"
+  },
+  {
+   "@id": "urn:ujg:prism:app-t22",
+   "@type": "Transition",
+   "label": "Done",
+   "from": "urn:ujg:prism:app-audiences",
+   "to": "urn:ujg:prism:app-sharing-tab",
+   "tags": [
+    "back"
+   ]
+  },
+  {
+   "@id": "urn:ujg:prism:app-t23",
+   "@type": "Transition",
+   "label": "Done",
+   "from": "urn:ujg:prism:app-share",
+   "to": "urn:ujg:prism:app-sharing-tab",
+   "tags": [
+    "back"
+   ]
+  },
+  {
+   "@id": "urn:ujg:prism:app-t24",
+   "@type": "Transition",
+   "label": "Done",
+   "from": "urn:ujg:prism:app-follow",
+   "to": "urn:ujg:prism:app-sharing-tab",
+   "tags": [
+    "back"
+   ]
+  },
+  {
+   "@id": "urn:ujg:prism:app-t25",
+   "@type": "Transition",
+   "label": "Done",
+   "from": "urn:ujg:prism:app-requests",
+   "to": "urn:ujg:prism:app-sharing-tab",
+   "tags": [
+    "back"
+   ]
+  },
+  {
+   "@id": "urn:ujg:prism:app-t26",
+   "@type": "Transition",
+   "label": "Click “Log out”",
+   "from": "urn:ujg:prism:app-home",
+   "to": "urn:ujg:prism:app-signed-out"
+  },
+  {
+   "@id": "urn:ujg:prism:app-t27",
+   "@type": "Transition",
+   "label": "Sign in again",
+   "from": "urn:ujg:prism:app-signed-out",
+   "to": "urn:ujg:prism:app-signin"
+  },
+  {
+   "@id": "urn:ujg:prism:app-t28",
+   "@type": "Transition",
+   "label": "Close the tab",
+   "from": "urn:ujg:prism:app-home",
+   "to": "urn:ujg:prism:app-left-exit"
+  },
+  {
+   "@id": "urn:ujg:prism:app-journey",
+   "@type": "Journey",
+   "label": "Prism (start and main screen)",
+   "defaultEntryRef": "urn:ujg:prism:app-open-entry",
+   "entryRefs": [
+    "urn:ujg:prism:app-open-entry",
+    "urn:ujg:prism:app-link-entry"
+   ],
+   "stateRefs": [
+    "urn:ujg:prism:app-connecting",
+    "urn:ujg:prism:app-signin",
+    "urn:ujg:prism:app-loading",
+    "urn:ujg:prism:app-new",
+    "urn:ujg:prism:app-home",
+    "urn:ujg:prism:app-sharing-tab",
+    "urn:ujg:prism:app-signed-out",
+    "urn:ujg:prism:app-invite",
+    "urn:ujg:prism:app-post",
+    "urn:ujg:prism:app-read",
+    "urn:ujg:prism:app-audiences",
+    "urn:ujg:prism:app-follow",
+    "urn:ujg:prism:app-share",
+    "urn:ujg:prism:app-requests"
+   ],
+   "transitionRefs": [
+    "urn:ujg:prism:app-t1",
+    "urn:ujg:prism:app-t2",
+    "urn:ujg:prism:app-t3",
+    "urn:ujg:prism:app-t4",
+    "urn:ujg:prism:app-t5",
+    "urn:ujg:prism:app-t6",
+    "urn:ujg:prism:app-t7",
+    "urn:ujg:prism:app-t8",
+    "urn:ujg:prism:app-t9",
+    "urn:ujg:prism:app-t10",
+    "urn:ujg:prism:app-t11",
+    "urn:ujg:prism:app-t12",
+    "urn:ujg:prism:app-t13",
+    "urn:ujg:prism:app-t14",
+    "urn:ujg:prism:app-t15",
+    "urn:ujg:prism:app-t16",
+    "urn:ujg:prism:app-t17",
+    "urn:ujg:prism:app-t18",
+    "urn:ujg:prism:app-t19",
+    "urn:ujg:prism:app-t20",
+    "urn:ujg:prism:app-t21",
+    "urn:ujg:prism:app-t22",
+    "urn:ujg:prism:app-t23",
+    "urn:ujg:prism:app-t24",
+    "urn:ujg:prism:app-t25",
+    "urn:ujg:prism:app-t26",
+    "urn:ujg:prism:app-t27",
+    "urn:ujg:prism:app-t28"
+   ],
+   "exitRefs": [
+    "urn:ujg:prism:app-left-exit"
+   ]
+  },
+  {
+   "@id": "urn:ujg:prism:signin-start-entry",
+   "@type": "JourneyEntry",
+   "label": "Not signed in",
+   "stateRef": "urn:ujg:prism:signin-form"
+  },
+  {
+   "@id": "urn:ujg:prism:signin-form",
+   "@type": "State",
+   "label": "Sign-in page: “Your Solid identity provider”, prefilled with https://solidcommunity.net; buttons “solidcommunity.net”, “Inrupt PodSpaces” and “solidweb.org”; “No pod yet? Any provider above lets you register one for free.”"
+  },
+  {
+   "@id": "urn:ujg:prism:signin-starting",
+   "@type": "State",
+   "label": "Prism contacts the provider (there is no progress display)"
+  },
+  {
+   "@id": "urn:ujg:prism:signin-silent-fail",
+   "@type": "State",
+   "label": "Nothing visible happens: the reason is stored as “Login failed: …”, but the sign-in page never shows errors"
+  },
+  {
+   "@id": "urn:ujg:prism:signin-provider",
+   "@type": "State",
+   "label": "The provider’s own sign-in page"
+  },
+  {
+   "@id": "urn:ujg:prism:signin-consent",
+   "@type": "State",
+   "label": "The provider asks whether “Podbay prism” may read and write on your behalf, for the whole pod"
+  },
+  {
+   "@id": "urn:ujg:prism:signin-done-exit",
+   "@type": "JourneyExit",
+   "label": "Signed in: back at Prism’s address"
+  },
+  {
+   "@id": "urn:ujg:prism:signin-quit-exit",
+   "@type": "JourneyExit",
+   "label": "Not signed in"
+  },
+  {
+   "@id": "urn:ujg:prism:signin-t1",
+   "@type": "Transition",
+   "label": "Click a provider button (fills in the address) or type any other",
+   "from": "urn:ujg:prism:signin-form",
+   "to": "urn:ujg:prism:signin-form"
+  },
+  {
+   "@id": "urn:ujg:prism:signin-t2",
+   "@type": "Transition",
+   "label": "Click “Log in” or press Enter",
+   "from": "urn:ujg:prism:signin-form",
+   "to": "urn:ujg:prism:signin-starting",
+   "tags": [
+    "primary"
+   ]
+  },
+  {
+   "@id": "urn:ujg:prism:signin-t3",
+   "@type": "Transition",
+   "label": "Leave the page",
+   "from": "urn:ujg:prism:signin-form",
+   "to": "urn:ujg:prism:signin-quit-exit",
+   "tags": [
+    "cancel"
+   ]
+  },
+  {
+   "@id": "urn:ujg:prism:signin-t4",
+   "@type": "Transition",
+   "label": "Provider found: the browser goes there",
+   "from": "urn:ujg:prism:signin-starting",
+   "to": "urn:ujg:prism:signin-provider",
+   "tags": [
+    "primary"
+   ]
+  },
+  {
+   "@id": "urn:ujg:prism:signin-t5",
+   "@type": "Transition",
+   "label": "Wrong address or provider unreachable",
+   "from": "urn:ujg:prism:signin-starting",
+   "to": "urn:ujg:prism:signin-silent-fail",
+   "tags": [
+    "error"
+   ]
+  },
+  {
+   "@id": "urn:ujg:prism:signin-t6",
+   "@type": "Transition",
+   "label": "Correct the address and try again",
+   "from": "urn:ujg:prism:signin-silent-fail",
+   "to": "urn:ujg:prism:signin-form"
+  },
+  {
+   "@id": "urn:ujg:prism:signin-t7",
+   "@type": "Transition",
+   "label": "Sign in there",
+   "from": "urn:ujg:prism:signin-provider",
+   "to": "urn:ujg:prism:signin-consent",
+   "tags": [
+    "primary"
+   ]
+  },
+  {
+   "@id": "urn:ujg:prism:signin-t8",
+   "@type": "Transition",
+   "label": "Don’t complete the sign-in",
+   "from": "urn:ujg:prism:signin-provider",
+   "to": "urn:ujg:prism:signin-quit-exit",
+   "tags": [
+    "cancel"
+   ]
+  },
+  {
+   "@id": "urn:ujg:prism:signin-t9",
+   "@type": "Transition",
+   "label": "Allow access",
+   "from": "urn:ujg:prism:signin-consent",
+   "to": "urn:ujg:prism:signin-done-exit",
+   "tags": [
+    "primary",
+    "outcome"
+   ]
+  },
+  {
+   "@id": "urn:ujg:prism:signin-t10",
+   "@type": "Transition",
+   "label": "Refuse",
+   "from": "urn:ujg:prism:signin-consent",
+   "to": "urn:ujg:prism:signin-quit-exit",
+   "tags": [
+    "cancel"
+   ]
+  },
+  {
+   "@id": "urn:ujg:prism:signin-journey",
+   "@type": "Journey",
+   "label": "Sign in with a Solid provider",
+   "defaultEntryRef": "urn:ujg:prism:signin-start-entry",
+   "entryRefs": [
+    "urn:ujg:prism:signin-start-entry"
+   ],
+   "stateRefs": [
+    "urn:ujg:prism:signin-form",
+    "urn:ujg:prism:signin-starting",
+    "urn:ujg:prism:signin-silent-fail",
+    "urn:ujg:prism:signin-provider",
+    "urn:ujg:prism:signin-consent"
+   ],
+   "transitionRefs": [
+    "urn:ujg:prism:signin-t1",
+    "urn:ujg:prism:signin-t2",
+    "urn:ujg:prism:signin-t3",
+    "urn:ujg:prism:signin-t4",
+    "urn:ujg:prism:signin-t5",
+    "urn:ujg:prism:signin-t6",
+    "urn:ujg:prism:signin-t7",
+    "urn:ujg:prism:signin-t8",
+    "urn:ujg:prism:signin-t9",
+    "urn:ujg:prism:signin-t10"
+   ],
+   "exitRefs": [
+    "urn:ujg:prism:signin-done-exit",
+    "urn:ujg:prism:signin-quit-exit"
+   ]
+  },
+  {
+   "@id": "urn:ujg:prism:post-compose-entry",
+   "@type": "JourneyEntry",
+   "label": "Click into the composer",
+   "stateRef": "urn:ujg:prism:post-composer"
+  },
+  {
+   "@id": "urn:ujg:prism:post-composer",
+   "@type": "State",
+   "label": "Text field, “📎 Add photos / videos” with the number of files chosen, “Post”; below it where the post goes and who can read that container"
+  },
+  {
+   "@id": "urn:ujg:prism:post-mention",
+   "@type": "State",
+   "label": "After “@”: a list of the people you follow, chosen with the arrow keys and Enter, Tab or a click"
+  },
+  {
+   "@id": "urn:ujg:prism:post-first-container",
+   "@type": "State",
+   "label": "No audience yet: “Posting to prism/posts” with “This container doesn't exist yet — posting will create it.”"
+  },
+  {
+   "@id": "urn:ujg:prism:post-only-you",
+   "@type": "State",
+   "label": "“Only you can read this container.”, or “Shared with 1 person.”; with several audiences one line each"
+  },
+  {
+   "@id": "urn:ujg:prism:post-picker",
+   "@type": "State",
+   "label": "“Posting to”: list of the audiences, each with who can read it; several can be ticked, the last one can’t be taken out"
+  },
+  {
+   "@id": "urn:ujg:prism:post-public",
+   "@type": "State",
+   "label": "“⚠ Anyone on the web can read this.”: the audience was made public in another app, since Prism has no control for that; a public audience can’t be combined with others"
+  },
+  {
+   "@id": "urn:ujg:prism:post-nowhere",
+   "@type": "State",
+   "label": "“Couldn't work out where this will be posted.” with “Try again”: the list of audiences can’t be read"
+  },
+  {
+   "@id": "urn:ujg:prism:post-publishing",
+   "@type": "State",
+   "label": "“Publishing…”: files are uploaded first, then one copy of the post is written into every chosen audience"
+  },
+  {
+   "@id": "urn:ujg:prism:post-partial",
+   "@type": "State",
+   "label": "“Posted to … but not to … — no copy was stored there.”; posting again files a second copy where it worked"
+  },
+  {
+   "@id": "urn:ujg:prism:post-failed",
+   "@type": "State",
+   "label": "“Couldn't publish post: …” with the library’s long technical message; the text stays in the composer"
+  },
+  {
+   "@id": "urn:ujg:prism:post-posted-exit",
+   "@type": "JourneyExit",
+   "label": "The post is in the pod and at the top of the timeline; Prism can’t edit or delete it"
+  },
+  {
+   "@id": "urn:ujg:prism:post-dropped-exit",
+   "@type": "JourneyExit",
+   "label": "Nothing posted"
+  },
+  {
+   "@id": "urn:ujg:prism:post-t1",
+   "@type": "Transition",
+   "label": "Type “@” and a few letters",
+   "from": "urn:ujg:prism:post-composer",
+   "to": "urn:ujg:prism:post-mention"
+  },
+  {
+   "@id": "urn:ujg:prism:post-t2",
+   "@type": "Transition",
+   "label": "Choose someone, or press Escape",
+   "from": "urn:ujg:prism:post-mention",
+   "to": "urn:ujg:prism:post-composer",
+   "tags": [
+    "back"
+   ]
+  },
+  {
+   "@id": "urn:ujg:prism:post-t3",
+   "@type": "Transition",
+   "label": "No audience set up",
+   "from": "urn:ujg:prism:post-composer",
+   "to": "urn:ujg:prism:post-first-container"
+  },
+  {
+   "@id": "urn:ujg:prism:post-t4",
+   "@type": "Transition",
+   "label": "Read the line under the text",
+   "from": "urn:ujg:prism:post-composer",
+   "to": "urn:ujg:prism:post-only-you",
+   "tags": [
+    "primary"
+   ]
+  },
+  {
+   "@id": "urn:ujg:prism:post-t5",
+   "@type": "Transition",
+   "label": "Audiences can’t be read",
+   "from": "urn:ujg:prism:post-composer",
+   "to": "urn:ujg:prism:post-nowhere",
+   "tags": [
+    "error"
+   ]
+  },
+  {
+   "@id": "urn:ujg:prism:post-t6",
+   "@type": "Transition",
+   "label": "Click “Try again”",
+   "from": "urn:ujg:prism:post-nowhere",
+   "to": "urn:ujg:prism:post-composer"
+  },
+  {
+   "@id": "urn:ujg:prism:post-t7",
+   "@type": "Transition",
+   "label": "Open the list of audiences",
+   "from": "urn:ujg:prism:post-only-you",
+   "to": "urn:ujg:prism:post-picker"
+  },
+  {
+   "@id": "urn:ujg:prism:post-t10",
+   "@type": "Transition",
+   "label": "Close the list",
+   "from": "urn:ujg:prism:post-picker",
+   "to": "urn:ujg:prism:post-only-you",
+   "tags": [
+    "back"
+   ]
+  },
+  {
+   "@id": "urn:ujg:prism:post-t11",
+   "@type": "Transition",
+   "label": "Choose an audience “anyone on the web” can read",
+   "from": "urn:ujg:prism:post-picker",
+   "to": "urn:ujg:prism:post-public"
+  },
+  {
+   "@id": "urn:ujg:prism:post-t12",
+   "@type": "Transition",
+   "label": "Choose another one",
+   "from": "urn:ujg:prism:post-public",
+   "to": "urn:ujg:prism:post-picker",
+   "tags": [
+    "back"
+   ]
+  },
+  {
+   "@id": "urn:ujg:prism:post-t13",
+   "@type": "Transition",
+   "label": "Click “Post”",
+   "from": "urn:ujg:prism:post-first-container",
+   "to": "urn:ujg:prism:post-publishing",
+   "tags": [
+    "primary",
+    "pod-write"
+   ]
+  },
+  {
+   "@id": "urn:ujg:prism:post-t14",
+   "@type": "Transition",
+   "label": "Click “Post”",
+   "from": "urn:ujg:prism:post-only-you",
+   "to": "urn:ujg:prism:post-publishing",
+   "tags": [
+    "primary",
+    "pod-write"
+   ]
+  },
+  {
+   "@id": "urn:ujg:prism:post-t15",
+   "@type": "Transition",
+   "label": "Click “Post”: there is no further question",
+   "from": "urn:ujg:prism:post-public",
+   "to": "urn:ujg:prism:post-publishing",
+   "tags": [
+    "pod-write"
+   ]
+  },
+  {
+   "@id": "urn:ujg:prism:post-t16",
+   "@type": "Transition",
+   "label": "Leave the page: the draft is gone",
+   "from": "urn:ujg:prism:post-composer",
+   "to": "urn:ujg:prism:post-dropped-exit",
+   "tags": [
+    "cancel"
+   ]
+  },
+  {
+   "@id": "urn:ujg:prism:post-t17",
+   "@type": "Transition",
+   "label": "Stored everywhere",
+   "from": "urn:ujg:prism:post-publishing",
+   "to": "urn:ujg:prism:post-posted-exit",
+   "tags": [
+    "primary",
+    "outcome"
+   ]
+  },
+  {
+   "@id": "urn:ujg:prism:post-t18",
+   "@type": "Transition",
+   "label": "Some audiences refused",
+   "from": "urn:ujg:prism:post-publishing",
+   "to": "urn:ujg:prism:post-partial",
+   "tags": [
+    "error"
+   ]
+  },
+  {
+   "@id": "urn:ujg:prism:post-t19",
+   "@type": "Transition",
+   "label": "No audience took it",
+   "from": "urn:ujg:prism:post-publishing",
+   "to": "urn:ujg:prism:post-failed",
+   "tags": [
+    "error"
+   ]
+  },
+  {
+   "@id": "urn:ujg:prism:post-t20",
+   "@type": "Transition",
+   "label": "Dismiss the notice",
+   "from": "urn:ujg:prism:post-partial",
+   "to": "urn:ujg:prism:post-posted-exit",
+   "tags": [
+    "outcome"
+   ]
+  },
+  {
+   "@id": "urn:ujg:prism:post-t21",
+   "@type": "Transition",
+   "label": "Click “Post” again",
+   "from": "urn:ujg:prism:post-failed",
+   "to": "urn:ujg:prism:post-publishing",
+   "tags": [
+    "pod-write"
+   ]
+  },
+  {
+   "@id": "urn:ujg:prism:post-t22",
+   "@type": "Transition",
+   "label": "Give up",
+   "from": "urn:ujg:prism:post-failed",
+   "to": "urn:ujg:prism:post-dropped-exit",
+   "tags": [
+    "cancel"
+   ]
+  },
+  {
+   "@id": "urn:ujg:prism:post-journey",
+   "@type": "Journey",
+   "label": "Write a post",
+   "defaultEntryRef": "urn:ujg:prism:post-compose-entry",
+   "entryRefs": [
+    "urn:ujg:prism:post-compose-entry"
+   ],
+   "stateRefs": [
+    "urn:ujg:prism:post-composer",
+    "urn:ujg:prism:post-mention",
+    "urn:ujg:prism:post-first-container",
+    "urn:ujg:prism:post-only-you",
+    "urn:ujg:prism:post-picker",
+    "urn:ujg:prism:post-public",
+    "urn:ujg:prism:post-nowhere",
+    "urn:ujg:prism:post-publishing",
+    "urn:ujg:prism:post-partial",
+    "urn:ujg:prism:post-failed"
+   ],
+   "transitionRefs": [
+    "urn:ujg:prism:post-t1",
+    "urn:ujg:prism:post-t2",
+    "urn:ujg:prism:post-t3",
+    "urn:ujg:prism:post-t4",
+    "urn:ujg:prism:post-t5",
+    "urn:ujg:prism:post-t6",
+    "urn:ujg:prism:post-t7",
+    "urn:ujg:prism:post-t10",
+    "urn:ujg:prism:post-t11",
+    "urn:ujg:prism:post-t12",
+    "urn:ujg:prism:post-t13",
+    "urn:ujg:prism:post-t14",
+    "urn:ujg:prism:post-t15",
+    "urn:ujg:prism:post-t16",
+    "urn:ujg:prism:post-t17",
+    "urn:ujg:prism:post-t18",
+    "urn:ujg:prism:post-t19",
+    "urn:ujg:prism:post-t20",
+    "urn:ujg:prism:post-t21",
+    "urn:ujg:prism:post-t22"
+   ],
+   "exitRefs": [
+    "urn:ujg:prism:post-posted-exit",
+    "urn:ujg:prism:post-dropped-exit"
+   ]
+  },
+  {
+   "@id": "urn:ujg:prism:read-timeline-entry",
+   "@type": "JourneyEntry",
+   "label": "Posts are loaded",
+   "stateRef": "urn:ujg:prism:read-list"
+  },
+  {
+   "@id": "urn:ujg:prism:read-list",
+   "@type": "State",
+   "label": "Posts with name, time, text, mentions as links, and pictures or videos; there are no likes or replies. A post filed in several audiences is shown once"
+  },
+  {
+   "@id": "urn:ujg:prism:read-about",
+   "@type": "State",
+   "label": "ⓘ “About this post”: when, by whom, “Posted with”, “Filed in” which audience, address of the document, attachments and mentions"
+  },
+  {
+   "@id": "urn:ujg:prism:read-profile",
+   "@type": "State",
+   "label": "The author’s profile document opens in a new tab as the pod serves it"
+  },
+  {
+   "@id": "urn:ujg:prism:read-attachment-lost",
+   "@type": "State",
+   "label": "“You don't have access to this attachment.” or “This attachment couldn't be fetched.” in place of the picture"
+  },
+  {
+   "@id": "urn:ujg:prism:read-unreadable",
+   "@type": "State",
+   "label": "“Couldn't read a pod: …” with the person’s name and the server’s raw message; “Their posts are missing from the timeline rather than absent — try refreshing.”"
+  },
+  {
+   "@id": "urn:ujg:prism:read-contacts-error",
+   "@type": "State",
+   "label": "“Couldn't reload who you follow: … — showing the list from before.”"
+  },
+  {
+   "@id": "urn:ujg:prism:read-vanished",
+   "@type": "State",
+   "label": "Posts from before the first audience are gone from your own timeline, although they are still in the pod"
+  },
+  {
+   "@id": "urn:ujg:prism:read-done-exit",
+   "@type": "JourneyExit",
+   "label": "Up to date"
+  },
+  {
+   "@id": "urn:ujg:prism:read-t1",
+   "@type": "Transition",
+   "label": "Click ⓘ",
+   "from": "urn:ujg:prism:read-list",
+   "to": "urn:ujg:prism:read-about"
+  },
+  {
+   "@id": "urn:ujg:prism:read-t2",
+   "@type": "Transition",
+   "label": "Click ⓘ again",
+   "from": "urn:ujg:prism:read-about",
+   "to": "urn:ujg:prism:read-list",
+   "tags": [
+    "back"
+   ]
+  },
+  {
+   "@id": "urn:ujg:prism:read-t3",
+   "@type": "Transition",
+   "label": "Click a name or a mention",
+   "from": "urn:ujg:prism:read-list",
+   "to": "urn:ujg:prism:read-profile"
+  },
+  {
+   "@id": "urn:ujg:prism:read-t4",
+   "@type": "Transition",
+   "label": "Back to the Prism tab",
+   "from": "urn:ujg:prism:read-profile",
+   "to": "urn:ujg:prism:read-list",
+   "tags": [
+    "back"
+   ]
+  },
+  {
+   "@id": "urn:ujg:prism:read-t5",
+   "@type": "Transition",
+   "label": "A picture can’t be loaded",
+   "from": "urn:ujg:prism:read-list",
+   "to": "urn:ujg:prism:read-attachment-lost",
+   "tags": [
+    "error"
+   ]
+  },
+  {
+   "@id": "urn:ujg:prism:read-t6",
+   "@type": "Transition",
+   "label": "Read on",
+   "from": "urn:ujg:prism:read-attachment-lost",
+   "to": "urn:ujg:prism:read-list"
+  },
+  {
+   "@id": "urn:ujg:prism:read-t7",
+   "@type": "Transition",
+   "label": "Someone followed hasn’t given access, or their pod doesn’t answer",
+   "from": "urn:ujg:prism:read-list",
+   "to": "urn:ujg:prism:read-unreadable",
+   "tags": [
+    "error"
+   ]
+  },
+  {
+   "@id": "urn:ujg:prism:read-t8",
+   "@type": "Transition",
+   "label": "Click ⟳ later",
+   "from": "urn:ujg:prism:read-unreadable",
+   "to": "urn:ujg:prism:read-list"
+  },
+  {
+   "@id": "urn:ujg:prism:read-t9",
+   "@type": "Transition",
+   "label": "The list of people followed can’t be read",
+   "from": "urn:ujg:prism:read-list",
+   "to": "urn:ujg:prism:read-contacts-error",
+   "tags": [
+    "error"
+   ]
+  },
+  {
+   "@id": "urn:ujg:prism:read-t10",
+   "@type": "Transition",
+   "label": "Click ⟳",
+   "from": "urn:ujg:prism:read-contacts-error",
+   "to": "urn:ujg:prism:read-list"
+  },
+  {
+   "@id": "urn:ujg:prism:read-t11",
+   "@type": "Transition",
+   "label": "First audience was created meanwhile",
+   "from": "urn:ujg:prism:read-list",
+   "to": "urn:ujg:prism:read-vanished",
+   "tags": [
+    "error"
+   ]
+  },
+  {
+   "@id": "urn:ujg:prism:read-t12",
+   "@type": "Transition",
+   "label": "Look for them with a file browser such as Airlock",
+   "from": "urn:ujg:prism:read-vanished",
+   "to": "urn:ujg:prism:read-done-exit"
+  },
+  {
+   "@id": "urn:ujg:prism:read-t13",
+   "@type": "Transition",
+   "label": "Read to the end",
+   "from": "urn:ujg:prism:read-list",
+   "to": "urn:ujg:prism:read-done-exit",
+   "tags": [
+    "primary",
+    "outcome"
+   ]
+  },
+  {
+   "@id": "urn:ujg:prism:read-journey",
+   "@type": "Journey",
+   "label": "Read the timeline",
+   "defaultEntryRef": "urn:ujg:prism:read-timeline-entry",
+   "entryRefs": [
+    "urn:ujg:prism:read-timeline-entry"
+   ],
+   "stateRefs": [
+    "urn:ujg:prism:read-list",
+    "urn:ujg:prism:read-about",
+    "urn:ujg:prism:read-profile",
+    "urn:ujg:prism:read-attachment-lost",
+    "urn:ujg:prism:read-unreadable",
+    "urn:ujg:prism:read-contacts-error",
+    "urn:ujg:prism:read-vanished"
+   ],
+   "transitionRefs": [
+    "urn:ujg:prism:read-t1",
+    "urn:ujg:prism:read-t2",
+    "urn:ujg:prism:read-t3",
+    "urn:ujg:prism:read-t4",
+    "urn:ujg:prism:read-t5",
+    "urn:ujg:prism:read-t6",
+    "urn:ujg:prism:read-t7",
+    "urn:ujg:prism:read-t8",
+    "urn:ujg:prism:read-t9",
+    "urn:ujg:prism:read-t10",
+    "urn:ujg:prism:read-t11",
+    "urn:ujg:prism:read-t12",
+    "urn:ujg:prism:read-t13"
+   ],
+   "exitRefs": [
+    "urn:ujg:prism:read-done-exit"
+   ]
+  },
+  {
+   "@id": "urn:ujg:prism:audiences-open-entry",
+   "@type": "JourneyEntry",
+   "label": "Open “Audiences”",
+   "stateRef": "urn:ujg:prism:audiences-list"
+  },
+  {
+   "@id": "urn:ujg:prism:audiences-list",
+   "@type": "State",
+   "label": "“None yet. Create one below — that's where posts go.”, or the audiences with a radio button for the one new posts start in and ✕; each is a container of its own"
+  },
+  {
+   "@id": "urn:ujg:prism:audiences-working",
+   "@type": "State",
+   "label": "“Working…”: a container with a random name is made; its label goes into audiences.ttl"
+  },
+  {
+   "@id": "urn:ujg:prism:audiences-adopt",
+   "@type": "State",
+   "label": "“Your pod registers a container prism didn't create.”: a container for posts from before or from another app can be given a name and used as an audience"
+  },
+  {
+   "@id": "urn:ujg:prism:audiences-listed",
+   "@type": "State",
+   "label": "The audience is in the list; nobody but you can read it so far"
+  },
+  {
+   "@id": "urn:ujg:prism:audiences-default",
+   "@type": "State",
+   "label": "Another audience is marked: new posts start there"
+  },
+  {
+   "@id": "urn:ujg:prism:audiences-forgotten",
+   "@type": "State",
+   "label": "The audience is off the list; the container, its posts and the access people have to them stay"
+  },
+  {
+   "@id": "urn:ujg:prism:audiences-failed",
+   "@type": "State",
+   "label": "“Couldn't create that audience: …”, or the same for adopting, choosing or removing"
+  },
+  {
+   "@id": "urn:ujg:prism:audiences-done-exit",
+   "@type": "JourneyExit",
+   "label": "Audiences are set up"
+  },
+  {
+   "@id": "urn:ujg:prism:audiences-t1",
+   "@type": "Transition",
+   "label": "Enter a name, click “Create”",
+   "from": "urn:ujg:prism:audiences-list",
+   "to": "urn:ujg:prism:audiences-working",
+   "tags": [
+    "primary",
+    "pod-write"
+   ]
+  },
+  {
+   "@id": "urn:ujg:prism:audiences-t2",
+   "@type": "Transition",
+   "label": "Stored",
+   "from": "urn:ujg:prism:audiences-working",
+   "to": "urn:ujg:prism:audiences-listed",
+   "tags": [
+    "primary"
+   ]
+  },
+  {
+   "@id": "urn:ujg:prism:audiences-t3",
+   "@type": "Transition",
+   "label": "The pod refuses",
+   "from": "urn:ujg:prism:audiences-working",
+   "to": "urn:ujg:prism:audiences-failed",
+   "tags": [
+    "error"
+   ]
+  },
+  {
+   "@id": "urn:ujg:prism:audiences-t4",
+   "@type": "Transition",
+   "label": "Click “Adopt” next to a container",
+   "from": "urn:ujg:prism:audiences-list",
+   "to": "urn:ujg:prism:audiences-adopt"
+  },
+  {
+   "@id": "urn:ujg:prism:audiences-t5",
+   "@type": "Transition",
+   "label": "Name it, click “Adopt”",
+   "from": "urn:ujg:prism:audiences-adopt",
+   "to": "urn:ujg:prism:audiences-listed",
+   "tags": [
+    "pod-write"
+   ]
+  },
+  {
+   "@id": "urn:ujg:prism:audiences-t6",
+   "@type": "Transition",
+   "label": "Click the radio button",
+   "from": "urn:ujg:prism:audiences-list",
+   "to": "urn:ujg:prism:audiences-default",
+   "tags": [
+    "pod-write"
+   ]
+  },
+  {
+   "@id": "urn:ujg:prism:audiences-t7",
+   "@type": "Transition",
+   "label": "Click ✕: there is no question first",
+   "from": "urn:ujg:prism:audiences-list",
+   "to": "urn:ujg:prism:audiences-forgotten",
+   "tags": [
+    "pod-write"
+   ]
+  },
+  {
+   "@id": "urn:ujg:prism:audiences-t8",
+   "@type": "Transition",
+   "label": "Take it back in under a name",
+   "from": "urn:ujg:prism:audiences-forgotten",
+   "to": "urn:ujg:prism:audiences-adopt",
+   "tags": [
+    "back"
+   ]
+  },
+  {
+   "@id": "urn:ujg:prism:audiences-t9",
+   "@type": "Transition",
+   "label": "Try again",
+   "from": "urn:ujg:prism:audiences-failed",
+   "to": "urn:ujg:prism:audiences-list",
+   "tags": [
+    "back"
+   ]
+  },
+  {
+   "@id": "urn:ujg:prism:audiences-t10",
+   "@type": "Transition",
+   "label": "Create another one",
+   "from": "urn:ujg:prism:audiences-listed",
+   "to": "urn:ujg:prism:audiences-list"
+  },
+  {
+   "@id": "urn:ujg:prism:audiences-t11",
+   "@type": "Transition",
+   "label": "Go on",
+   "from": "urn:ujg:prism:audiences-listed",
+   "to": "urn:ujg:prism:audiences-done-exit",
+   "tags": [
+    "primary",
+    "outcome"
+   ]
+  },
+  {
+   "@id": "urn:ujg:prism:audiences-t12",
+   "@type": "Transition",
+   "label": "Go on",
+   "from": "urn:ujg:prism:audiences-default",
+   "to": "urn:ujg:prism:audiences-done-exit",
+   "tags": [
+    "outcome"
+   ]
+  },
+  {
+   "@id": "urn:ujg:prism:audiences-t13",
+   "@type": "Transition",
+   "label": "Go on",
+   "from": "urn:ujg:prism:audiences-forgotten",
+   "to": "urn:ujg:prism:audiences-done-exit",
+   "tags": [
+    "outcome"
+   ]
+  },
+  {
+   "@id": "urn:ujg:prism:audiences-journey",
+   "@type": "Journey",
+   "label": "Set up audiences",
+   "defaultEntryRef": "urn:ujg:prism:audiences-open-entry",
+   "entryRefs": [
+    "urn:ujg:prism:audiences-open-entry"
+   ],
+   "stateRefs": [
+    "urn:ujg:prism:audiences-list",
+    "urn:ujg:prism:audiences-working",
+    "urn:ujg:prism:audiences-adopt",
+    "urn:ujg:prism:audiences-listed",
+    "urn:ujg:prism:audiences-default",
+    "urn:ujg:prism:audiences-forgotten",
+    "urn:ujg:prism:audiences-failed"
+   ],
+   "transitionRefs": [
+    "urn:ujg:prism:audiences-t1",
+    "urn:ujg:prism:audiences-t2",
+    "urn:ujg:prism:audiences-t3",
+    "urn:ujg:prism:audiences-t4",
+    "urn:ujg:prism:audiences-t5",
+    "urn:ujg:prism:audiences-t6",
+    "urn:ujg:prism:audiences-t7",
+    "urn:ujg:prism:audiences-t8",
+    "urn:ujg:prism:audiences-t9",
+    "urn:ujg:prism:audiences-t10",
+    "urn:ujg:prism:audiences-t11",
+    "urn:ujg:prism:audiences-t12",
+    "urn:ujg:prism:audiences-t13"
+   ],
+   "exitRefs": [
+    "urn:ujg:prism:audiences-done-exit"
+   ]
+  },
+  {
+   "@id": "urn:ujg:prism:follow-open-entry",
+   "@type": "JourneyEntry",
+   "label": "Open “Following”",
+   "stateRef": "urn:ujg:prism:follow-form"
+  },
+  {
+   "@id": "urn:ujg:prism:follow-form",
+   "@type": "State",
+   "label": "“Following”: “Nobody yet. Add someone below, or send them your link.”, or the people with ✕; field “Their WebID, profile page or pod address”"
+  },
+  {
+   "@id": "urn:ujg:prism:follow-looking",
+   "@type": "State",
+   "label": "The address is read to find whose it is"
+  },
+  {
+   "@id": "urn:ujg:prism:follow-bad-address",
+   "@type": "State",
+   "label": "“That doesn't look like a web address.”, “Couldn't read that address.” or “That address isn't public, so there's no way to see whose it is.”"
+  },
+  {
+   "@id": "urn:ujg:prism:follow-self",
+   "@type": "State",
+   "label": "“That's you — your own posts are already here.”, or that you already follow them"
+  },
+  {
+   "@id": "urn:ujg:prism:follow-asked",
+   "@type": "State",
+   "label": "“Asked … for access to their posts.”: a request is in their inbox"
+  },
+  {
+   "@id": "urn:ujg:prism:follow-no-inbox",
+   "@type": "State",
+   "label": "“… has no inbox, so they can't be asked from here — send them your WebID and they can give you access.”"
+  },
+  {
+   "@id": "urn:ujg:prism:follow-refused",
+   "@type": "State",
+   "label": "“Couldn't leave a request for … — their pod wouldn't accept it. You'll still see anything they make public.”"
+  },
+  {
+   "@id": "urn:ujg:prism:follow-unfollowed",
+   "@type": "State",
+   "label": "They are off the list and out of the timeline; a request already sent stays in their inbox, and they aren’t told"
+  },
+  {
+   "@id": "urn:ujg:prism:follow-following-exit",
+   "@type": "JourneyExit",
+   "label": "They are in “Following”; public posts show at once, others after they allow it"
+  },
+  {
+   "@id": "urn:ujg:prism:follow-not-exit",
+   "@type": "JourneyExit",
+   "label": "Not following"
+  },
+  {
+   "@id": "urn:ujg:prism:follow-t1",
+   "@type": "Transition",
+   "label": "Enter the address, click “Follow”",
+   "from": "urn:ujg:prism:follow-form",
+   "to": "urn:ujg:prism:follow-looking",
+   "tags": [
+    "primary"
+   ]
+  },
+  {
+   "@id": "urn:ujg:prism:follow-t2",
+   "@type": "Transition",
+   "label": "Nobody found there",
+   "from": "urn:ujg:prism:follow-looking",
+   "to": "urn:ujg:prism:follow-bad-address",
+   "tags": [
+    "error"
+   ]
+  },
+  {
+   "@id": "urn:ujg:prism:follow-t3",
+   "@type": "Transition",
+   "label": "Correct it",
+   "from": "urn:ujg:prism:follow-bad-address",
+   "to": "urn:ujg:prism:follow-form",
+   "tags": [
+    "back"
+   ]
+  },
+  {
+   "@id": "urn:ujg:prism:follow-t4",
+   "@type": "Transition",
+   "label": "Own address, or followed already",
+   "from": "urn:ujg:prism:follow-looking",
+   "to": "urn:ujg:prism:follow-self"
+  },
+  {
+   "@id": "urn:ujg:prism:follow-t5",
+   "@type": "Transition",
+   "label": "Enter someone else",
+   "from": "urn:ujg:prism:follow-self",
+   "to": "urn:ujg:prism:follow-form",
+   "tags": [
+    "back"
+   ]
+  },
+  {
+   "@id": "urn:ujg:prism:follow-t6",
+   "@type": "Transition",
+   "label": "Person found, inbox takes the request",
+   "from": "urn:ujg:prism:follow-looking",
+   "to": "urn:ujg:prism:follow-asked",
+   "tags": [
+    "primary",
+    "pod-write"
+   ]
+  },
+  {
+   "@id": "urn:ujg:prism:follow-t7",
+   "@type": "Transition",
+   "label": "Their profile names no inbox",
+   "from": "urn:ujg:prism:follow-looking",
+   "to": "urn:ujg:prism:follow-no-inbox",
+   "tags": [
+    "pod-write"
+   ]
+  },
+  {
+   "@id": "urn:ujg:prism:follow-t8",
+   "@type": "Transition",
+   "label": "Their inbox refuses",
+   "from": "urn:ujg:prism:follow-looking",
+   "to": "urn:ujg:prism:follow-refused",
+   "tags": [
+    "error",
+    "pod-write"
+   ]
+  },
+  {
+   "@id": "urn:ujg:prism:follow-t9",
+   "@type": "Transition",
+   "label": "Dismiss the note with ✕",
+   "from": "urn:ujg:prism:follow-asked",
+   "to": "urn:ujg:prism:follow-following-exit",
+   "tags": [
+    "primary",
+    "outcome"
+   ]
+  },
+  {
+   "@id": "urn:ujg:prism:follow-t10",
+   "@type": "Transition",
+   "label": "Dismiss the note with ✕",
+   "from": "urn:ujg:prism:follow-no-inbox",
+   "to": "urn:ujg:prism:follow-following-exit",
+   "tags": [
+    "outcome"
+   ]
+  },
+  {
+   "@id": "urn:ujg:prism:follow-t11",
+   "@type": "Transition",
+   "label": "Dismiss the note with ✕",
+   "from": "urn:ujg:prism:follow-refused",
+   "to": "urn:ujg:prism:follow-following-exit",
+   "tags": [
+    "outcome"
+   ]
+  },
+  {
+   "@id": "urn:ujg:prism:follow-t12",
+   "@type": "Transition",
+   "label": "Click ✕ “Unfollow …”: there is no question first",
+   "from": "urn:ujg:prism:follow-form",
+   "to": "urn:ujg:prism:follow-unfollowed",
+   "tags": [
+    "delete",
+    "pod-write"
+   ]
+  },
+  {
+   "@id": "urn:ujg:prism:follow-t13",
+   "@type": "Transition",
+   "label": "Go on",
+   "from": "urn:ujg:prism:follow-unfollowed",
+   "to": "urn:ujg:prism:follow-not-exit",
+   "tags": [
+    "outcome"
+   ]
+  },
+  {
+   "@id": "urn:ujg:prism:follow-t14",
+   "@type": "Transition",
+   "label": "Close “Following”",
+   "from": "urn:ujg:prism:follow-form",
+   "to": "urn:ujg:prism:follow-not-exit",
+   "tags": [
+    "cancel"
+   ]
+  },
+  {
+   "@id": "urn:ujg:prism:follow-journey",
+   "@type": "Journey",
+   "label": "Follow someone",
+   "defaultEntryRef": "urn:ujg:prism:follow-open-entry",
+   "entryRefs": [
+    "urn:ujg:prism:follow-open-entry"
+   ],
+   "stateRefs": [
+    "urn:ujg:prism:follow-form",
+    "urn:ujg:prism:follow-looking",
+    "urn:ujg:prism:follow-bad-address",
+    "urn:ujg:prism:follow-self",
+    "urn:ujg:prism:follow-asked",
+    "urn:ujg:prism:follow-no-inbox",
+    "urn:ujg:prism:follow-refused",
+    "urn:ujg:prism:follow-unfollowed"
+   ],
+   "transitionRefs": [
+    "urn:ujg:prism:follow-t1",
+    "urn:ujg:prism:follow-t2",
+    "urn:ujg:prism:follow-t3",
+    "urn:ujg:prism:follow-t4",
+    "urn:ujg:prism:follow-t5",
+    "urn:ujg:prism:follow-t6",
+    "urn:ujg:prism:follow-t7",
+    "urn:ujg:prism:follow-t8",
+    "urn:ujg:prism:follow-t9",
+    "urn:ujg:prism:follow-t10",
+    "urn:ujg:prism:follow-t11",
+    "urn:ujg:prism:follow-t12",
+    "urn:ujg:prism:follow-t13",
+    "urn:ujg:prism:follow-t14"
+   ],
+   "exitRefs": [
+    "urn:ujg:prism:follow-following-exit",
+    "urn:ujg:prism:follow-not-exit"
+   ]
+  },
+  {
+   "@id": "urn:ujg:prism:invite-opened-entry",
+   "@type": "JourneyEntry",
+   "label": "Signed in through someone’s follow link",
+   "stateRef": "urn:ujg:prism:invite-checking"
+  },
+  {
+   "@id": "urn:ujg:prism:invite-checking",
+   "@type": "State",
+   "label": "“Checking who that link points to…”"
+  },
+  {
+   "@id": "urn:ujg:prism:invite-offer",
+   "@type": "State",
+   "label": "“Follow …?” with name, picture and WebID, and what following does"
+  },
+  {
+   "@id": "urn:ujg:prism:invite-already",
+   "@type": "State",
+   "label": "“You already follow …”: “Their posts are already in your timeline.”, or “This is your own follow link”"
+  },
+  {
+   "@id": "urn:ujg:prism:invite-broken",
+   "@type": "State",
+   "label": "“That follow link didn't work out.” with the reason"
+  },
+  {
+   "@id": "urn:ujg:prism:invite-result",
+   "@type": "State",
+   "label": "Followed; whether the request for access arrived is said only on the “Sharing” tab"
+  },
+  {
+   "@id": "urn:ujg:prism:invite-followed-exit",
+   "@type": "JourneyExit",
+   "label": "Following them"
+  },
+  {
+   "@id": "urn:ujg:prism:invite-not-exit",
+   "@type": "JourneyExit",
+   "label": "Not following"
+  },
+  {
+   "@id": "urn:ujg:prism:invite-t1",
+   "@type": "Transition",
+   "label": "Someone new",
+   "from": "urn:ujg:prism:invite-checking",
+   "to": "urn:ujg:prism:invite-offer",
+   "tags": [
+    "primary"
+   ]
+  },
+  {
+   "@id": "urn:ujg:prism:invite-t2",
+   "@type": "Transition",
+   "label": "Known already, or yourself",
+   "from": "urn:ujg:prism:invite-checking",
+   "to": "urn:ujg:prism:invite-already"
+  },
+  {
+   "@id": "urn:ujg:prism:invite-t3",
+   "@type": "Transition",
+   "label": "Nobody found at that address",
+   "from": "urn:ujg:prism:invite-checking",
+   "to": "urn:ujg:prism:invite-broken",
+   "tags": [
+    "error"
+   ]
+  },
+  {
+   "@id": "urn:ujg:prism:invite-t4",
+   "@type": "Transition",
+   "label": "Click “Follow”",
+   "from": "urn:ujg:prism:invite-offer",
+   "to": "urn:ujg:prism:invite-result",
+   "tags": [
+    "primary",
+    "pod-write"
+   ]
+  },
+  {
+   "@id": "urn:ujg:prism:invite-t5",
+   "@type": "Transition",
+   "label": "Click “Not now”",
+   "from": "urn:ujg:prism:invite-offer",
+   "to": "urn:ujg:prism:invite-not-exit",
+   "tags": [
+    "cancel"
+   ]
+  },
+  {
+   "@id": "urn:ujg:prism:invite-t6",
+   "@type": "Transition",
+   "label": "Go on",
+   "from": "urn:ujg:prism:invite-result",
+   "to": "urn:ujg:prism:invite-followed-exit",
+   "tags": [
+    "primary",
+    "outcome"
+   ]
+  },
+  {
+   "@id": "urn:ujg:prism:invite-t7",
+   "@type": "Transition",
+   "label": "Click “Dismiss”",
+   "from": "urn:ujg:prism:invite-already",
+   "to": "urn:ujg:prism:invite-followed-exit",
+   "tags": [
+    "back"
+   ]
+  },
+  {
+   "@id": "urn:ujg:prism:invite-t8",
+   "@type": "Transition",
+   "label": "Dismiss it with ✕",
+   "from": "urn:ujg:prism:invite-broken",
+   "to": "urn:ujg:prism:invite-not-exit",
+   "tags": [
+    "back"
+   ]
+  },
+  {
+   "@id": "urn:ujg:prism:invite-journey",
+   "@type": "Journey",
+   "label": "Answer a follow link",
+   "defaultEntryRef": "urn:ujg:prism:invite-opened-entry",
+   "entryRefs": [
+    "urn:ujg:prism:invite-opened-entry"
+   ],
+   "stateRefs": [
+    "urn:ujg:prism:invite-checking",
+    "urn:ujg:prism:invite-offer",
+    "urn:ujg:prism:invite-already",
+    "urn:ujg:prism:invite-broken",
+    "urn:ujg:prism:invite-result"
+   ],
+   "transitionRefs": [
+    "urn:ujg:prism:invite-t1",
+    "urn:ujg:prism:invite-t2",
+    "urn:ujg:prism:invite-t3",
+    "urn:ujg:prism:invite-t4",
+    "urn:ujg:prism:invite-t5",
+    "urn:ujg:prism:invite-t6",
+    "urn:ujg:prism:invite-t7",
+    "urn:ujg:prism:invite-t8"
+   ],
+   "exitRefs": [
+    "urn:ujg:prism:invite-followed-exit",
+    "urn:ujg:prism:invite-not-exit"
+   ]
+  },
+  {
+   "@id": "urn:ujg:prism:share-open-entry",
+   "@type": "JourneyEntry",
+   "label": "Open “Shared with”",
+   "stateRef": "urn:ujg:prism:share-list"
+  },
+  {
+   "@id": "urn:ujg:prism:share-link-entry",
+   "@type": "JourneyEntry",
+   "label": "Bring people in with “Your follow link”",
+   "stateRef": "urn:ujg:prism:share-own-link"
+  },
+  {
+   "@id": "urn:ujg:prism:share-list",
+   "@type": "State",
+   "label": "“Nobody yet. Give someone access below.”, or the people with the audiences they can read; without an audience, “Make an audience first — that's what you'd be giving someone access to.”"
+  },
+  {
+   "@id": "urn:ujg:prism:share-own-link",
+   "@type": "State",
+   "label": "“Your follow link” with “Copy link”: opens Prism with an offer to follow you; it gives no access by itself"
+  },
+  {
+   "@id": "urn:ujg:prism:share-copied",
+   "@type": "State",
+   "label": "“✓ Copied”"
+  },
+  {
+   "@id": "urn:ujg:prism:share-form",
+   "@type": "State",
+   "label": "“Their WebID”, the audiences and “Give access”; there is no list of people to choose from"
+  },
+  {
+   "@id": "urn:ujg:prism:share-shared",
+   "@type": "State",
+   "label": "The person is listed; read access is set on the container and everything in it, old posts included, and a note for them lies in shared-with/ so that their Prism finds it"
+  },
+  {
+   "@id": "urn:ujg:prism:share-menu",
+   "@type": "State",
+   "label": "List of audiences next to a person: each tick or untick takes effect at once"
+  },
+  {
+   "@id": "urn:ujg:prism:share-revoked",
+   "@type": "State",
+   "label": "Access is taken back; the person keeps what they have loaded until they reload the page"
+  },
+  {
+   "@id": "urn:ujg:prism:share-failed",
+   "@type": "State",
+   "label": "“Couldn't give … access: …”"
+  },
+  {
+   "@id": "urn:ujg:prism:share-no-inbox",
+   "@type": "State",
+   "label": "“Nobody can send you a follow request”: your profile names no inbox; Prism explains how to set one up with Airlock and doesn’t do it for you"
+  },
+  {
+   "@id": "urn:ujg:prism:share-done-exit",
+   "@type": "JourneyExit",
+   "label": "Access is as wanted"
+  },
+  {
+   "@id": "urn:ujg:prism:share-t1",
+   "@type": "Transition",
+   "label": "Fill in the form",
+   "from": "urn:ujg:prism:share-list",
+   "to": "urn:ujg:prism:share-form",
+   "tags": [
+    "primary"
+   ]
+  },
+  {
+   "@id": "urn:ujg:prism:share-t2",
+   "@type": "Transition",
+   "label": "Click “Give access”",
+   "from": "urn:ujg:prism:share-form",
+   "to": "urn:ujg:prism:share-shared",
+   "tags": [
+    "primary",
+    "pod-write"
+   ]
+  },
+  {
+   "@id": "urn:ujg:prism:share-t3",
+   "@type": "Transition",
+   "label": "The pod refuses",
+   "from": "urn:ujg:prism:share-form",
+   "to": "urn:ujg:prism:share-failed",
+   "tags": [
+    "error"
+   ]
+  },
+  {
+   "@id": "urn:ujg:prism:share-t4",
+   "@type": "Transition",
+   "label": "Leave it empty",
+   "from": "urn:ujg:prism:share-form",
+   "to": "urn:ujg:prism:share-done-exit",
+   "tags": [
+    "cancel"
+   ]
+  },
+  {
+   "@id": "urn:ujg:prism:share-t5",
+   "@type": "Transition",
+   "label": "Try again",
+   "from": "urn:ujg:prism:share-failed",
+   "to": "urn:ujg:prism:share-form",
+   "tags": [
+    "back"
+   ]
+  },
+  {
+   "@id": "urn:ujg:prism:share-t6",
+   "@type": "Transition",
+   "label": "Tell them",
+   "from": "urn:ujg:prism:share-shared",
+   "to": "urn:ujg:prism:share-done-exit",
+   "tags": [
+    "primary",
+    "outcome"
+   ]
+  },
+  {
+   "@id": "urn:ujg:prism:share-t7",
+   "@type": "Transition",
+   "label": "Open the audiences next to a person",
+   "from": "urn:ujg:prism:share-list",
+   "to": "urn:ujg:prism:share-menu"
+  },
+  {
+   "@id": "urn:ujg:prism:share-t8",
+   "@type": "Transition",
+   "label": "Tick another audience",
+   "from": "urn:ujg:prism:share-menu",
+   "to": "urn:ujg:prism:share-shared",
+   "tags": [
+    "pod-write"
+   ]
+  },
+  {
+   "@id": "urn:ujg:prism:share-t9",
+   "@type": "Transition",
+   "label": "Untick one, or click ✕ on it: there is no question first",
+   "from": "urn:ujg:prism:share-menu",
+   "to": "urn:ujg:prism:share-revoked",
+   "tags": [
+    "delete",
+    "pod-write"
+   ]
+  },
+  {
+   "@id": "urn:ujg:prism:share-t10",
+   "@type": "Transition",
+   "label": "With the last audience gone the person leaves the list",
+   "from": "urn:ujg:prism:share-revoked",
+   "to": "urn:ujg:prism:share-done-exit",
+   "tags": [
+    "outcome"
+   ]
+  },
+  {
+   "@id": "urn:ujg:prism:share-t11",
+   "@type": "Transition",
+   "label": "Profile without an inbox",
+   "from": "urn:ujg:prism:share-list",
+   "to": "urn:ujg:prism:share-no-inbox"
+  },
+  {
+   "@id": "urn:ujg:prism:share-t12",
+   "@type": "Transition",
+   "label": "Set one up elsewhere, or leave it",
+   "from": "urn:ujg:prism:share-no-inbox",
+   "to": "urn:ujg:prism:share-done-exit",
+   "tags": [
+    "back"
+   ]
+  },
+  {
+   "@id": "urn:ujg:prism:share-t13",
+   "@type": "Transition",
+   "label": "Click “Copy link”",
+   "from": "urn:ujg:prism:share-own-link",
+   "to": "urn:ujg:prism:share-copied",
+   "tags": [
+    "primary"
+   ]
+  },
+  {
+   "@id": "urn:ujg:prism:share-t14",
+   "@type": "Transition",
+   "label": "Send it to someone",
+   "from": "urn:ujg:prism:share-copied",
+   "to": "urn:ujg:prism:share-done-exit",
+   "tags": [
+    "outcome"
+   ]
+  },
+  {
+   "@id": "urn:ujg:prism:share-journey",
+   "@type": "Journey",
+   "label": "Decide who can read the posts",
+   "defaultEntryRef": "urn:ujg:prism:share-open-entry",
+   "entryRefs": [
+    "urn:ujg:prism:share-open-entry",
+    "urn:ujg:prism:share-link-entry"
+   ],
+   "stateRefs": [
+    "urn:ujg:prism:share-list",
+    "urn:ujg:prism:share-own-link",
+    "urn:ujg:prism:share-copied",
+    "urn:ujg:prism:share-form",
+    "urn:ujg:prism:share-shared",
+    "urn:ujg:prism:share-menu",
+    "urn:ujg:prism:share-revoked",
+    "urn:ujg:prism:share-failed",
+    "urn:ujg:prism:share-no-inbox"
+   ],
+   "transitionRefs": [
+    "urn:ujg:prism:share-t1",
+    "urn:ujg:prism:share-t2",
+    "urn:ujg:prism:share-t3",
+    "urn:ujg:prism:share-t4",
+    "urn:ujg:prism:share-t5",
+    "urn:ujg:prism:share-t6",
+    "urn:ujg:prism:share-t7",
+    "urn:ujg:prism:share-t8",
+    "urn:ujg:prism:share-t9",
+    "urn:ujg:prism:share-t10",
+    "urn:ujg:prism:share-t11",
+    "urn:ujg:prism:share-t12",
+    "urn:ujg:prism:share-t13",
+    "urn:ujg:prism:share-t14"
+   ],
+   "exitRefs": [
+    "urn:ujg:prism:share-done-exit"
+   ]
+  },
+  {
+   "@id": "urn:ujg:prism:requests-waiting-entry",
+   "@type": "JourneyEntry",
+   "label": "A number shows on “Sharing”",
+   "stateRef": "urn:ujg:prism:requests-request"
+  },
+  {
+   "@id": "urn:ujg:prism:requests-request",
+   "@type": "State",
+   "label": "“… asked for access” in “Shared with”, with the audiences to choose and “Allow”"
+  },
+  {
+   "@id": "urn:ujg:prism:requests-no-audience",
+   "@type": "State",
+   "label": "“make an audience first” in place of “Allow”"
+  },
+  {
+   "@id": "urn:ujg:prism:requests-audiences",
+   "@type": "CompositeState",
+   "label": "Set up an audience",
+   "subjourneyRefs": [
+    "urn:ujg:prism:audiences-journey"
+   ]
+  },
+  {
+   "@id": "urn:ujg:prism:requests-allowed",
+   "@type": "State",
+   "label": "They are listed with their audience; the request is deleted from your inbox and an answer put into theirs, which Prism doesn’t show there"
+  },
+  {
+   "@id": "urn:ujg:prism:requests-failed",
+   "@type": "State",
+   "label": "“Couldn't give … access: …”; the request stays"
+  },
+  {
+   "@id": "urn:ujg:prism:requests-done-exit",
+   "@type": "JourneyExit",
+   "label": "They can read the posts of that audience"
+  },
+  {
+   "@id": "urn:ujg:prism:requests-ignored-exit",
+   "@type": "JourneyExit",
+   "label": "The request is deleted; they aren’t told"
+  },
+  {
+   "@id": "urn:ujg:prism:requests-later-exit",
+   "@type": "JourneyExit",
+   "label": "The request waits in the inbox"
+  },
+  {
+   "@id": "urn:ujg:prism:requests-t1",
+   "@type": "Transition",
+   "label": "No audience yet",
+   "from": "urn:ujg:prism:requests-request",
+   "to": "urn:ujg:prism:requests-no-audience"
+  },
+  {
+   "@id": "urn:ujg:prism:requests-t2",
+   "@type": "Transition",
+   "label": "Create one",
+   "from": "urn:ujg:prism:requests-no-audience",
+   "to": "urn:ujg:prism:requests-audiences",
+   "tags": [
+    "primary"
+   ]
+  },
+  {
+   "@id": "urn:ujg:prism:requests-t3",
+   "@type": "Transition",
+   "label": "Click ✕ “Ignore, and remove the request”",
+   "from": "urn:ujg:prism:requests-no-audience",
+   "to": "urn:ujg:prism:requests-ignored-exit",
+   "tags": [
+    "delete",
+    "pod-write"
+   ]
+  },
+  {
+   "@id": "urn:ujg:prism:requests-t4",
+   "@type": "Transition",
+   "label": "Back to the request",
+   "from": "urn:ujg:prism:requests-audiences",
+   "to": "urn:ujg:prism:requests-request",
+   "tags": [
+    "back"
+   ]
+  },
+  {
+   "@id": "urn:ujg:prism:requests-t5",
+   "@type": "Transition",
+   "label": "Choose audiences, click “Allow”",
+   "from": "urn:ujg:prism:requests-request",
+   "to": "urn:ujg:prism:requests-allowed",
+   "tags": [
+    "primary",
+    "pod-write"
+   ]
+  },
+  {
+   "@id": "urn:ujg:prism:requests-t6",
+   "@type": "Transition",
+   "label": "The pod refuses",
+   "from": "urn:ujg:prism:requests-request",
+   "to": "urn:ujg:prism:requests-failed",
+   "tags": [
+    "error"
+   ]
+  },
+  {
+   "@id": "urn:ujg:prism:requests-t7",
+   "@type": "Transition",
+   "label": "Try again",
+   "from": "urn:ujg:prism:requests-failed",
+   "to": "urn:ujg:prism:requests-request",
+   "tags": [
+    "back"
+   ]
+  },
+  {
+   "@id": "urn:ujg:prism:requests-t8",
+   "@type": "Transition",
+   "label": "Click ✕ “Ignore, and remove the request”",
+   "from": "urn:ujg:prism:requests-request",
+   "to": "urn:ujg:prism:requests-ignored-exit",
+   "tags": [
+    "delete",
+    "pod-write"
+   ]
+  },
+  {
+   "@id": "urn:ujg:prism:requests-t9",
+   "@type": "Transition",
+   "label": "Leave it",
+   "from": "urn:ujg:prism:requests-request",
+   "to": "urn:ujg:prism:requests-later-exit",
+   "tags": [
+    "cancel"
+   ]
+  },
+  {
+   "@id": "urn:ujg:prism:requests-t10",
+   "@type": "Transition",
+   "label": "Their next refresh shows your posts",
+   "from": "urn:ujg:prism:requests-allowed",
+   "to": "urn:ujg:prism:requests-done-exit",
+   "tags": [
+    "primary",
+    "outcome"
+   ]
+  },
+  {
+   "@id": "urn:ujg:prism:requests-journey",
+   "@type": "Journey",
+   "label": "Answer follow requests",
+   "defaultEntryRef": "urn:ujg:prism:requests-waiting-entry",
+   "entryRefs": [
+    "urn:ujg:prism:requests-waiting-entry"
+   ],
+   "stateRefs": [
+    "urn:ujg:prism:requests-request",
+    "urn:ujg:prism:requests-no-audience",
+    "urn:ujg:prism:requests-audiences",
+    "urn:ujg:prism:requests-allowed",
+    "urn:ujg:prism:requests-failed"
+   ],
+   "transitionRefs": [
+    "urn:ujg:prism:requests-t1",
+    "urn:ujg:prism:requests-t2",
+    "urn:ujg:prism:requests-t3",
+    "urn:ujg:prism:requests-t4",
+    "urn:ujg:prism:requests-t5",
+    "urn:ujg:prism:requests-t6",
+    "urn:ujg:prism:requests-t7",
+    "urn:ujg:prism:requests-t8",
+    "urn:ujg:prism:requests-t9",
+    "urn:ujg:prism:requests-t10"
+   ],
+   "exitRefs": [
+    "urn:ujg:prism:requests-done-exit",
+    "urn:ujg:prism:requests-ignored-exit",
+    "urn:ujg:prism:requests-later-exit"
+   ]
+  },
+  {
+   "@id": "urn:ujg:prism:app-connecting-surface",
+   "@type": "Surface",
+   "graphNodeRef": "urn:ujg:prism:app-connecting"
+  },
+  {
+   "@id": "urn:ujg:prism:app-loading-surface",
+   "@type": "Surface",
+   "graphNodeRef": "urn:ujg:prism:app-loading"
+  },
+  {
+   "@id": "urn:ujg:prism:app-new-surface",
+   "@type": "Surface",
+   "graphNodeRef": "urn:ujg:prism:app-new"
+  },
+  {
+   "@id": "urn:ujg:prism:app-home-surface",
+   "@type": "Surface",
+   "graphNodeRef": "urn:ujg:prism:app-home"
+  },
+  {
+   "@id": "urn:ujg:prism:app-sharing-tab-surface",
+   "@type": "Surface",
+   "graphNodeRef": "urn:ujg:prism:app-sharing-tab"
+  },
+  {
+   "@id": "urn:ujg:prism:app-signed-out-surface",
+   "@type": "Surface",
+   "graphNodeRef": "urn:ujg:prism:app-signed-out"
+  },
+  {
+   "@id": "urn:ujg:prism:signin-form-surface",
+   "@type": "Surface",
+   "graphNodeRef": "urn:ujg:prism:signin-form"
+  },
+  {
+   "@id": "urn:ujg:prism:signin-starting-surface",
+   "@type": "Surface",
+   "graphNodeRef": "urn:ujg:prism:signin-starting"
+  },
+  {
+   "@id": "urn:ujg:prism:signin-silent-fail-surface",
+   "@type": "Surface",
+   "graphNodeRef": "urn:ujg:prism:signin-silent-fail"
+  },
+  {
+   "@id": "urn:ujg:prism:signin-provider-surface",
+   "@type": "Surface",
+   "graphNodeRef": "urn:ujg:prism:signin-provider"
+  },
+  {
+   "@id": "urn:ujg:prism:signin-consent-surface",
+   "@type": "Surface",
+   "graphNodeRef": "urn:ujg:prism:signin-consent"
+  },
+  {
+   "@id": "urn:ujg:prism:post-composer-surface",
+   "@type": "Surface",
+   "graphNodeRef": "urn:ujg:prism:post-composer"
+  },
+  {
+   "@id": "urn:ujg:prism:post-mention-surface",
+   "@type": "Surface",
+   "graphNodeRef": "urn:ujg:prism:post-mention"
+  },
+  {
+   "@id": "urn:ujg:prism:post-first-container-surface",
+   "@type": "Surface",
+   "graphNodeRef": "urn:ujg:prism:post-first-container"
+  },
+  {
+   "@id": "urn:ujg:prism:post-only-you-surface",
+   "@type": "Surface",
+   "graphNodeRef": "urn:ujg:prism:post-only-you"
+  },
+  {
+   "@id": "urn:ujg:prism:post-picker-surface",
+   "@type": "Surface",
+   "graphNodeRef": "urn:ujg:prism:post-picker"
+  },
+  {
+   "@id": "urn:ujg:prism:post-public-surface",
+   "@type": "Surface",
+   "graphNodeRef": "urn:ujg:prism:post-public"
+  },
+  {
+   "@id": "urn:ujg:prism:post-nowhere-surface",
+   "@type": "Surface",
+   "graphNodeRef": "urn:ujg:prism:post-nowhere"
+  },
+  {
+   "@id": "urn:ujg:prism:post-publishing-surface",
+   "@type": "Surface",
+   "graphNodeRef": "urn:ujg:prism:post-publishing"
+  },
+  {
+   "@id": "urn:ujg:prism:post-partial-surface",
+   "@type": "Surface",
+   "graphNodeRef": "urn:ujg:prism:post-partial"
+  },
+  {
+   "@id": "urn:ujg:prism:post-failed-surface",
+   "@type": "Surface",
+   "graphNodeRef": "urn:ujg:prism:post-failed"
+  },
+  {
+   "@id": "urn:ujg:prism:read-list-surface",
+   "@type": "Surface",
+   "graphNodeRef": "urn:ujg:prism:read-list"
+  },
+  {
+   "@id": "urn:ujg:prism:read-about-surface",
+   "@type": "Surface",
+   "graphNodeRef": "urn:ujg:prism:read-about"
+  },
+  {
+   "@id": "urn:ujg:prism:read-profile-surface",
+   "@type": "Surface",
+   "graphNodeRef": "urn:ujg:prism:read-profile"
+  },
+  {
+   "@id": "urn:ujg:prism:read-attachment-lost-surface",
+   "@type": "Surface",
+   "graphNodeRef": "urn:ujg:prism:read-attachment-lost"
+  },
+  {
+   "@id": "urn:ujg:prism:read-unreadable-surface",
+   "@type": "Surface",
+   "graphNodeRef": "urn:ujg:prism:read-unreadable"
+  },
+  {
+   "@id": "urn:ujg:prism:read-contacts-error-surface",
+   "@type": "Surface",
+   "graphNodeRef": "urn:ujg:prism:read-contacts-error"
+  },
+  {
+   "@id": "urn:ujg:prism:read-vanished-surface",
+   "@type": "Surface",
+   "graphNodeRef": "urn:ujg:prism:read-vanished"
+  },
+  {
+   "@id": "urn:ujg:prism:audiences-list-surface",
+   "@type": "Surface",
+   "graphNodeRef": "urn:ujg:prism:audiences-list"
+  },
+  {
+   "@id": "urn:ujg:prism:audiences-working-surface",
+   "@type": "Surface",
+   "graphNodeRef": "urn:ujg:prism:audiences-working"
+  },
+  {
+   "@id": "urn:ujg:prism:audiences-adopt-surface",
+   "@type": "Surface",
+   "graphNodeRef": "urn:ujg:prism:audiences-adopt"
+  },
+  {
+   "@id": "urn:ujg:prism:audiences-listed-surface",
+   "@type": "Surface",
+   "graphNodeRef": "urn:ujg:prism:audiences-listed"
+  },
+  {
+   "@id": "urn:ujg:prism:audiences-default-surface",
+   "@type": "Surface",
+   "graphNodeRef": "urn:ujg:prism:audiences-default"
+  },
+  {
+   "@id": "urn:ujg:prism:audiences-forgotten-surface",
+   "@type": "Surface",
+   "graphNodeRef": "urn:ujg:prism:audiences-forgotten"
+  },
+  {
+   "@id": "urn:ujg:prism:audiences-failed-surface",
+   "@type": "Surface",
+   "graphNodeRef": "urn:ujg:prism:audiences-failed"
+  },
+  {
+   "@id": "urn:ujg:prism:follow-form-surface",
+   "@type": "Surface",
+   "graphNodeRef": "urn:ujg:prism:follow-form"
+  },
+  {
+   "@id": "urn:ujg:prism:follow-looking-surface",
+   "@type": "Surface",
+   "graphNodeRef": "urn:ujg:prism:follow-looking"
+  },
+  {
+   "@id": "urn:ujg:prism:follow-bad-address-surface",
+   "@type": "Surface",
+   "graphNodeRef": "urn:ujg:prism:follow-bad-address"
+  },
+  {
+   "@id": "urn:ujg:prism:follow-self-surface",
+   "@type": "Surface",
+   "graphNodeRef": "urn:ujg:prism:follow-self"
+  },
+  {
+   "@id": "urn:ujg:prism:follow-asked-surface",
+   "@type": "Surface",
+   "graphNodeRef": "urn:ujg:prism:follow-asked"
+  },
+  {
+   "@id": "urn:ujg:prism:follow-no-inbox-surface",
+   "@type": "Surface",
+   "graphNodeRef": "urn:ujg:prism:follow-no-inbox"
+  },
+  {
+   "@id": "urn:ujg:prism:follow-refused-surface",
+   "@type": "Surface",
+   "graphNodeRef": "urn:ujg:prism:follow-refused"
+  },
+  {
+   "@id": "urn:ujg:prism:follow-unfollowed-surface",
+   "@type": "Surface",
+   "graphNodeRef": "urn:ujg:prism:follow-unfollowed"
+  },
+  {
+   "@id": "urn:ujg:prism:invite-checking-surface",
+   "@type": "Surface",
+   "graphNodeRef": "urn:ujg:prism:invite-checking"
+  },
+  {
+   "@id": "urn:ujg:prism:invite-offer-surface",
+   "@type": "Surface",
+   "graphNodeRef": "urn:ujg:prism:invite-offer"
+  },
+  {
+   "@id": "urn:ujg:prism:invite-already-surface",
+   "@type": "Surface",
+   "graphNodeRef": "urn:ujg:prism:invite-already"
+  },
+  {
+   "@id": "urn:ujg:prism:invite-broken-surface",
+   "@type": "Surface",
+   "graphNodeRef": "urn:ujg:prism:invite-broken"
+  },
+  {
+   "@id": "urn:ujg:prism:invite-result-surface",
+   "@type": "Surface",
+   "graphNodeRef": "urn:ujg:prism:invite-result"
+  },
+  {
+   "@id": "urn:ujg:prism:share-list-surface",
+   "@type": "Surface",
+   "graphNodeRef": "urn:ujg:prism:share-list"
+  },
+  {
+   "@id": "urn:ujg:prism:share-own-link-surface",
+   "@type": "Surface",
+   "graphNodeRef": "urn:ujg:prism:share-own-link"
+  },
+  {
+   "@id": "urn:ujg:prism:share-copied-surface",
+   "@type": "Surface",
+   "graphNodeRef": "urn:ujg:prism:share-copied"
+  },
+  {
+   "@id": "urn:ujg:prism:share-form-surface",
+   "@type": "Surface",
+   "graphNodeRef": "urn:ujg:prism:share-form"
+  },
+  {
+   "@id": "urn:ujg:prism:share-shared-surface",
+   "@type": "Surface",
+   "graphNodeRef": "urn:ujg:prism:share-shared"
+  },
+  {
+   "@id": "urn:ujg:prism:share-menu-surface",
+   "@type": "Surface",
+   "graphNodeRef": "urn:ujg:prism:share-menu"
+  },
+  {
+   "@id": "urn:ujg:prism:share-revoked-surface",
+   "@type": "Surface",
+   "graphNodeRef": "urn:ujg:prism:share-revoked"
+  },
+  {
+   "@id": "urn:ujg:prism:share-failed-surface",
+   "@type": "Surface",
+   "graphNodeRef": "urn:ujg:prism:share-failed"
+  },
+  {
+   "@id": "urn:ujg:prism:share-no-inbox-surface",
+   "@type": "Surface",
+   "graphNodeRef": "urn:ujg:prism:share-no-inbox"
+  },
+  {
+   "@id": "urn:ujg:prism:requests-request-surface",
+   "@type": "Surface",
+   "graphNodeRef": "urn:ujg:prism:requests-request"
+  },
+  {
+   "@id": "urn:ujg:prism:requests-no-audience-surface",
+   "@type": "Surface",
+   "graphNodeRef": "urn:ujg:prism:requests-no-audience"
+  },
+  {
+   "@id": "urn:ujg:prism:requests-allowed-surface",
+   "@type": "Surface",
+   "graphNodeRef": "urn:ujg:prism:requests-allowed"
+  },
+  {
+   "@id": "urn:ujg:prism:requests-failed-surface",
+   "@type": "Surface",
+   "graphNodeRef": "urn:ujg:prism:requests-failed"
+  }
+ ]
+}
