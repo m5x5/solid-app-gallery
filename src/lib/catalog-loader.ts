@@ -179,8 +179,10 @@ export async function fetchCatalog(): Promise<CatalogData | null> {
       domain,
       // Resolved server-side from the site's own manifest / apple-touch-icon /
       // favicon (api/icon.ts) — no third-party icon services, no 16px favicons.
-      icon:
-        landingPage || repository
+      // The gallery's own entry has its icon right here.
+      icon: id.endsWith("#Solid_App_Gallery_mralthr0")
+        ? "/icons/apple-touch-icon.png"
+        : landingPage || repository
           ? `/api/icon?url=${encodeURIComponent(landingPage || repository || "")}`
           : undefined,
       isSoftware,

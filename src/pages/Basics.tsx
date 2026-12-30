@@ -25,7 +25,7 @@ const count = (n: number, one: string) => `${n} ${n === 1 ? one : `${one}s`}`;
 const address = (url = "") => url.toLowerCase().replace(/^https?:\/\/(www\.)?/, "").replace(/\/+$/, "");
 
 /** The same app in the gallery, if it is there. */
-function inGallery(app: TestedApp): App | undefined {
+export function inGallery(app: Pick<TestedApp, "name" | "url">): App | undefined {
   const all = [...apps, ...participation, ...needsContribution];
   return (app.url && all.find((a) => address(a.landingPage) === address(app.url))) || all.find((a) => a.name.toLowerCase() === app.name.toLowerCase());
 }

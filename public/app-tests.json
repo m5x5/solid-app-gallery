@@ -1,0 +1,3649 @@
+{
+ "apps": [
+  {
+   "slug": "0data-hello",
+   "name": "0data Hello with Solid",
+   "url": "https://hello.0data.app/solid/",
+   "state": "failed",
+   "at": "2026-12-30T14:21:59.866Z",
+   "does": "Creates a task",
+   "insight": "The page opens, but the example stays at “Loading...” and never offers to log in.",
+   "checks": {
+    "open": "passed",
+    "signin": "failed",
+    "main": "none",
+    "pod": "none"
+   },
+   "seconds": 46,
+   "steps": [
+    {
+     "check": "open",
+     "label": "Open the app",
+     "ok": true
+    },
+    {
+     "check": "signin",
+     "label": "Open the example “REST API”",
+     "ok": false
+    }
+   ],
+   "failed": {
+    "label": "Open the example “REST API”",
+    "expected": "The button to log in"
+   }
+  },
+  {
+   "slug": "billipod",
+   "name": "BilliPod",
+   "url": "https://billipod.solidcommunity.au",
+   "state": "passed",
+   "at": "2026-12-30T14:22:22.154Z",
+   "does": "Adds a bill",
+   "insight": "A bill added on one device shows up on another, after typing the same security key there.",
+   "checks": {
+    "open": "passed",
+    "signin": "passed",
+    "main": "passed",
+    "pod": "passed"
+   },
+   "seconds": 68,
+   "steps": [
+    {
+     "check": "open",
+     "label": "Open the app",
+     "ok": true
+    },
+    {
+     "check": "signin",
+     "label": "Open the sign-in page",
+     "ok": true
+    },
+    {
+     "check": "signin",
+     "label": "Enter the server",
+     "ok": true
+    },
+    {
+     "check": "signin",
+     "label": "Log in",
+     "ok": true
+    },
+    {
+     "check": "signin",
+     "label": "Wait for the sign-in",
+     "ok": true
+    },
+    {
+     "check": "signin",
+     "label": "Enter the security key",
+     "ok": true
+    },
+    {
+     "check": "signin",
+     "label": "Enter the security key again",
+     "ok": true
+    },
+    {
+     "check": "signin",
+     "label": "Submit",
+     "ok": true
+    },
+    {
+     "check": "main",
+     "label": "Start a new bill",
+     "ok": true
+    },
+    {
+     "check": "main",
+     "label": "Enter the title",
+     "ok": true
+    },
+    {
+     "check": "main",
+     "label": "Enter the amount",
+     "ok": true
+    },
+    {
+     "check": "main",
+     "label": "Add it",
+     "ok": true
+    },
+    {
+     "check": "pod",
+     "label": "Open the app on a second device",
+     "ok": true
+    },
+    {
+     "check": "pod",
+     "label": "Open the sign-in page",
+     "ok": true
+    },
+    {
+     "check": "pod",
+     "label": "Enter the server",
+     "ok": true
+    },
+    {
+     "check": "pod",
+     "label": "Log in",
+     "ok": true
+    },
+    {
+     "check": "pod",
+     "label": "Wait for the sign-in",
+     "ok": true
+    },
+    {
+     "check": "pod",
+     "label": "Enter the security key",
+     "ok": true
+    },
+    {
+     "check": "pod",
+     "label": "Submit",
+     "ok": true
+    },
+    {
+     "check": "pod",
+     "label": "Open the bills",
+     "ok": true
+    }
+   ]
+  },
+  {
+   "slug": "booklice",
+   "name": "Booklice",
+   "url": "https://scenaristeur.github.io/booklice/",
+   "state": "passed",
+   "at": "2026-12-30T14:21:28.703Z",
+   "does": "Adds a bookmark",
+   "insight": "A bookmark saved on one device shows up on another. Any provider can be typed in.",
+   "checks": {
+    "open": "passed",
+    "signin": "passed",
+    "main": "passed",
+    "pod": "passed"
+   },
+   "seconds": 15,
+   "steps": [
+    {
+     "check": "open",
+     "label": "Open the app",
+     "ok": true
+    },
+    {
+     "check": "signin",
+     "label": "Choose another provider",
+     "ok": true
+    },
+    {
+     "check": "signin",
+     "label": "Enter the provider",
+     "ok": true
+    },
+    {
+     "check": "main",
+     "label": "Enter the title",
+     "ok": true
+    },
+    {
+     "check": "main",
+     "label": "Enter the address",
+     "ok": true
+    },
+    {
+     "check": "main",
+     "label": "Tab to the tags",
+     "ok": true
+    },
+    {
+     "check": "main",
+     "label": "Tab to the save button",
+     "ok": true
+    },
+    {
+     "check": "main",
+     "label": "Tab to the cancel button",
+     "ok": true
+    },
+    {
+     "check": "main",
+     "label": "Tab to the option below",
+     "ok": true
+    },
+    {
+     "check": "main",
+     "label": "Switch it off",
+     "ok": true
+    },
+    {
+     "check": "main",
+     "label": "Save",
+     "ok": true
+    },
+    {
+     "check": "pod",
+     "label": "Open the app on a second device",
+     "ok": true
+    },
+    {
+     "check": "pod",
+     "label": "Choose another provider",
+     "ok": true
+    },
+    {
+     "check": "pod",
+     "label": "Enter the provider",
+     "ok": true
+    }
+   ]
+  },
+  {
+   "slug": "dokieli",
+   "name": "dokieli",
+   "url": "https://dokie.li/",
+   "state": "passed",
+   "at": "2026-12-30T14:22:02.009Z",
+   "does": "Writes a document",
+   "insight": "A document written on one device can be opened on another. dokieli asks where in the pod to save it.",
+   "checks": {
+    "open": "passed",
+    "signin": "passed",
+    "main": "passed",
+    "pod": "passed"
+   },
+   "seconds": 33,
+   "steps": [
+    {
+     "check": "open",
+     "label": "Open the app",
+     "ok": true
+    },
+    {
+     "check": "signin",
+     "label": "Open the menu",
+     "ok": true
+    },
+    {
+     "check": "signin",
+     "label": "Sign in",
+     "ok": true
+    },
+    {
+     "check": "signin",
+     "label": "With a Solid provider",
+     "ok": true
+    },
+    {
+     "check": "signin",
+     "label": "Enter the provider",
+     "ok": true
+    },
+    {
+     "check": "signin",
+     "label": "Go",
+     "ok": true
+    },
+    {
+     "check": "signin",
+     "label": "Open the menu",
+     "ok": true
+    },
+    {
+     "check": "main",
+     "label": "New document",
+     "ok": true
+    },
+    {
+     "check": "main",
+     "label": "Create it",
+     "ok": true
+    },
+    {
+     "check": "main",
+     "label": "Write the title",
+     "ok": true
+    },
+    {
+     "check": "main",
+     "label": "Open the menu",
+     "ok": true
+    },
+    {
+     "check": "main",
+     "label": "Save",
+     "ok": true
+    },
+    {
+     "check": "main",
+     "label": "Save it in the pod",
+     "ok": true
+    },
+    {
+     "check": "pod",
+     "label": "Open the app on a second device",
+     "ok": true
+    },
+    {
+     "check": "pod",
+     "label": "Open the menu",
+     "ok": true
+    },
+    {
+     "check": "pod",
+     "label": "Sign in",
+     "ok": true
+    },
+    {
+     "check": "pod",
+     "label": "With a Solid provider",
+     "ok": true
+    },
+    {
+     "check": "pod",
+     "label": "Enter the provider",
+     "ok": true
+    },
+    {
+     "check": "pod",
+     "label": "Go",
+     "ok": true
+    },
+    {
+     "check": "pod",
+     "label": "Open the menu",
+     "ok": true
+    },
+    {
+     "check": "pod",
+     "label": "Open a document",
+     "ok": true
+    },
+    {
+     "check": "pod",
+     "label": "Browse",
+     "ok": true
+    },
+    {
+     "check": "pod",
+     "label": "Choose it",
+     "ok": true
+    },
+    {
+     "check": "pod",
+     "label": "Open it",
+     "ok": true
+    }
+   ]
+  },
+  {
+   "slug": "filepod",
+   "name": "FilePod",
+   "url": "https://filepod.solidcommunity.au",
+   "state": "passed",
+   "at": "2026-12-30T14:23:16.239Z",
+   "does": "Creates a folder",
+   "insight": "A folder made on one device shows up on another. We only made a folder and didn't upload a file.",
+   "checks": {
+    "open": "passed",
+    "signin": "passed",
+    "main": "passed",
+    "pod": "passed"
+   },
+   "seconds": 75,
+   "steps": [
+    {
+     "check": "open",
+     "label": "Open the app",
+     "ok": true
+    },
+    {
+     "check": "signin",
+     "label": "Open the sign-in page",
+     "ok": true
+    },
+    {
+     "check": "signin",
+     "label": "Enter the server",
+     "ok": true
+    },
+    {
+     "check": "signin",
+     "label": "Log in",
+     "ok": true
+    },
+    {
+     "check": "signin",
+     "label": "Wait for the sign-in",
+     "ok": true
+    },
+    {
+     "check": "signin",
+     "label": "Enter the security key",
+     "ok": true
+    },
+    {
+     "check": "signin",
+     "label": "Enter the security key again",
+     "ok": true
+    },
+    {
+     "check": "signin",
+     "label": "Submit",
+     "ok": true
+    },
+    {
+     "check": "main",
+     "label": "Open the files",
+     "ok": true
+    },
+    {
+     "check": "main",
+     "label": "Make a new folder",
+     "ok": true
+    },
+    {
+     "check": "main",
+     "label": "Enter the name",
+     "ok": true
+    },
+    {
+     "check": "main",
+     "label": "Create it",
+     "ok": true
+    },
+    {
+     "check": "pod",
+     "label": "Open the app on a second device",
+     "ok": true
+    },
+    {
+     "check": "pod",
+     "label": "Open the sign-in page",
+     "ok": true
+    },
+    {
+     "check": "pod",
+     "label": "Enter the server",
+     "ok": true
+    },
+    {
+     "check": "pod",
+     "label": "Log in",
+     "ok": true
+    },
+    {
+     "check": "pod",
+     "label": "Wait for the sign-in",
+     "ok": true
+    },
+    {
+     "check": "pod",
+     "label": "Enter the security key",
+     "ok": true
+    },
+    {
+     "check": "pod",
+     "label": "Submit",
+     "ok": true
+    },
+    {
+     "check": "pod",
+     "label": "Open the files",
+     "ok": true
+    }
+   ]
+  },
+  {
+   "slug": "geopod",
+   "name": "GeoPod",
+   "url": "https://geopod.solidcommunity.au",
+   "state": "passed",
+   "at": "2026-12-30T14:23:27.651Z",
+   "does": "Adds a place to the map",
+   "insight": "A place added on one device shows up in the list on another, after typing the same security key there. We typed in its position by hand.",
+   "checks": {
+    "open": "passed",
+    "signin": "passed",
+    "main": "passed",
+    "pod": "passed"
+   },
+   "seconds": 85,
+   "steps": [
+    {
+     "check": "open",
+     "label": "Open the app",
+     "ok": true
+    },
+    {
+     "check": "signin",
+     "label": "Open the sign-in page",
+     "ok": true
+    },
+    {
+     "check": "signin",
+     "label": "Enter the server",
+     "ok": true
+    },
+    {
+     "check": "signin",
+     "label": "Log in",
+     "ok": true
+    },
+    {
+     "check": "signin",
+     "label": "Wait for the sign-in",
+     "ok": true
+    },
+    {
+     "check": "signin",
+     "label": "Enter the security key",
+     "ok": true
+    },
+    {
+     "check": "signin",
+     "label": "Enter the security key again",
+     "ok": true
+    },
+    {
+     "check": "signin",
+     "label": "Submit",
+     "ok": true
+    },
+    {
+     "check": "main",
+     "label": "Add a place",
+     "ok": true
+    },
+    {
+     "check": "main",
+     "label": "Enter the name",
+     "ok": true
+    },
+    {
+     "check": "main",
+     "label": "Enter the latitude",
+     "ok": true
+    },
+    {
+     "check": "main",
+     "label": "Enter the longitude",
+     "ok": true
+    },
+    {
+     "check": "main",
+     "label": "Add it",
+     "ok": true
+    },
+    {
+     "check": "main",
+     "label": "Open the list",
+     "ok": true
+    },
+    {
+     "check": "pod",
+     "label": "Open the app on a second device",
+     "ok": true
+    },
+    {
+     "check": "pod",
+     "label": "Open the sign-in page",
+     "ok": true
+    },
+    {
+     "check": "pod",
+     "label": "Enter the server",
+     "ok": true
+    },
+    {
+     "check": "pod",
+     "label": "Log in",
+     "ok": true
+    },
+    {
+     "check": "pod",
+     "label": "Wait for the sign-in",
+     "ok": true
+    },
+    {
+     "check": "pod",
+     "label": "Enter the security key",
+     "ok": true
+    },
+    {
+     "check": "pod",
+     "label": "Submit",
+     "ok": true
+    },
+    {
+     "check": "pod",
+     "label": "Open the list",
+     "ok": true
+    }
+   ]
+  },
+  {
+   "slug": "happy-track",
+   "name": "Happy Track",
+   "url": "https://happytrack.tim-gent.com/",
+   "state": "passed",
+   "at": "2026-12-30T14:22:37.589Z",
+   "does": "Writes down a happy moment",
+   "insight": "A moment written down on one device shows up on another right after signing in. Any provider can be typed in.",
+   "checks": {
+    "open": "passed",
+    "signin": "passed",
+    "main": "passed",
+    "pod": "passed"
+   },
+   "seconds": 15,
+   "steps": [
+    {
+     "check": "open",
+     "label": "Open the app",
+     "ok": true
+    },
+    {
+     "check": "signin",
+     "label": "Sync my happies",
+     "ok": true
+    },
+    {
+     "check": "signin",
+     "label": "Enter the provider",
+     "ok": true
+    },
+    {
+     "check": "signin",
+     "label": "Connect",
+     "ok": true
+    },
+    {
+     "check": "main",
+     "label": "Enter the moment",
+     "ok": true
+    },
+    {
+     "check": "main",
+     "label": "Save it",
+     "ok": true
+    },
+    {
+     "check": "pod",
+     "label": "Open the app on a second device",
+     "ok": true
+    },
+    {
+     "check": "pod",
+     "label": "Sync my happies",
+     "ok": true
+    },
+    {
+     "check": "pod",
+     "label": "Enter the provider",
+     "ok": true
+    },
+    {
+     "check": "pod",
+     "label": "Connect",
+     "ok": true
+    }
+   ]
+  },
+  {
+   "slug": "healthpod",
+   "name": "HealthPod",
+   "url": "https://healthpod.solidcommunity.au",
+   "state": "passed",
+   "at": "2026-12-30T14:23:59.622Z",
+   "does": "Adds a blood pressure reading",
+   "insight": "A blood pressure reading added on one device shows up in the chart on another, after typing the same security key there.",
+   "checks": {
+    "open": "passed",
+    "signin": "passed",
+    "main": "passed",
+    "pod": "passed"
+   },
+   "seconds": 81,
+   "steps": [
+    {
+     "check": "open",
+     "label": "Open the app",
+     "ok": true
+    },
+    {
+     "check": "signin",
+     "label": "Open the sign-in page",
+     "ok": true
+    },
+    {
+     "check": "signin",
+     "label": "Enter the server",
+     "ok": true
+    },
+    {
+     "check": "signin",
+     "label": "Log in",
+     "ok": true
+    },
+    {
+     "check": "signin",
+     "label": "Wait for the sign-in",
+     "ok": true
+    },
+    {
+     "check": "signin",
+     "label": "Enter the security key",
+     "ok": true
+    },
+    {
+     "check": "signin",
+     "label": "Enter the security key again",
+     "ok": true
+    },
+    {
+     "check": "signin",
+     "label": "Submit",
+     "ok": true
+    },
+    {
+     "check": "main",
+     "label": "Open the readings",
+     "ok": true
+    },
+    {
+     "check": "main",
+     "label": "Add a reading",
+     "ok": true
+    },
+    {
+     "check": "main",
+     "label": "Enter the upper value",
+     "ok": true
+    },
+    {
+     "check": "main",
+     "label": "Enter the lower value",
+     "ok": true
+    },
+    {
+     "check": "main",
+     "label": "Enter the heart rate",
+     "ok": true
+    },
+    {
+     "check": "main",
+     "label": "Submit",
+     "ok": true
+    },
+    {
+     "check": "pod",
+     "label": "Open the app on a second device",
+     "ok": true
+    },
+    {
+     "check": "pod",
+     "label": "Open the sign-in page",
+     "ok": true
+    },
+    {
+     "check": "pod",
+     "label": "Enter the server",
+     "ok": true
+    },
+    {
+     "check": "pod",
+     "label": "Log in",
+     "ok": true
+    },
+    {
+     "check": "pod",
+     "label": "Wait for the sign-in",
+     "ok": true
+    },
+    {
+     "check": "pod",
+     "label": "Enter the security key",
+     "ok": true
+    },
+    {
+     "check": "pod",
+     "label": "Submit",
+     "ok": true
+    },
+    {
+     "check": "pod",
+     "label": "Open the readings",
+     "ok": true
+    }
+   ]
+  },
+  {
+   "slug": "homevault",
+   "name": "HomeVault",
+   "url": "https://homevault.apps.privatedatapod.com/",
+   "state": "passed",
+   "at": "2026-12-30T14:23:34.336Z",
+   "does": "Adds a property",
+   "insight": "A property added on one device shows up on another. Any provider can be typed in.",
+   "checks": {
+    "open": "passed",
+    "signin": "passed",
+    "main": "passed",
+    "pod": "passed"
+   },
+   "seconds": 17,
+   "steps": [
+    {
+     "check": "open",
+     "label": "Open the app",
+     "ok": true
+    },
+    {
+     "check": "signin",
+     "label": "Enter the provider",
+     "ok": true
+    },
+    {
+     "check": "signin",
+     "label": "Sign in",
+     "ok": true
+    },
+    {
+     "check": "main",
+     "label": "Add a property",
+     "ok": true
+    },
+    {
+     "check": "main",
+     "label": "Enter the name",
+     "ok": true
+    },
+    {
+     "check": "main",
+     "label": "Save",
+     "ok": true
+    },
+    {
+     "check": "pod",
+     "label": "Open the app on a second device",
+     "ok": true
+    },
+    {
+     "check": "pod",
+     "label": "Enter the provider",
+     "ok": true
+    },
+    {
+     "check": "pod",
+     "label": "Sign in",
+     "ok": true
+    }
+   ]
+  },
+  {
+   "slug": "innerpod",
+   "name": "InnerPod",
+   "url": "https://innerpod.solidcommunity.au",
+   "state": "passed",
+   "at": "2026-12-30T14:24:04.535Z",
+   "does": "Starts a meditation",
+   "insight": "The timer starts after signing in. We didn't wait for the end of a session, so we can't say whether it shows up on a second device.",
+   "checks": {
+    "open": "passed",
+    "signin": "passed",
+    "main": "passed",
+    "pod": "none"
+   },
+   "seconds": 36,
+   "steps": [
+    {
+     "check": "open",
+     "label": "Open the app",
+     "ok": true
+    },
+    {
+     "check": "signin",
+     "label": "Open the sign-in page",
+     "ok": true
+    },
+    {
+     "check": "signin",
+     "label": "Enter the server",
+     "ok": true
+    },
+    {
+     "check": "signin",
+     "label": "Log in",
+     "ok": true
+    },
+    {
+     "check": "signin",
+     "label": "Wait for the sign-in",
+     "ok": true
+    },
+    {
+     "check": "signin",
+     "label": "Enter the security key",
+     "ok": true
+    },
+    {
+     "check": "signin",
+     "label": "Enter the security key again",
+     "ok": true
+    },
+    {
+     "check": "signin",
+     "label": "Submit",
+     "ok": true
+    },
+    {
+     "check": "main",
+     "label": "Start",
+     "ok": true
+    }
+   ]
+  },
+  {
+   "slug": "keypod",
+   "name": "KeyPod",
+   "url": "https://keypod.solidcommunity.au",
+   "state": "failed",
+   "at": "2026-12-30T14:24:35.446Z",
+   "does": "Signs in",
+   "insight": "KeyPod opens, but it ignored the server we typed in and went back to its own one. So we couldn't sign in with our own provider.",
+   "checks": {
+    "open": "passed",
+    "signin": "failed",
+    "main": "none",
+    "pod": "none"
+   },
+   "seconds": 61,
+   "steps": [
+    {
+     "check": "open",
+     "label": "Open the app",
+     "ok": true
+    },
+    {
+     "check": "signin",
+     "label": "Enter the server",
+     "ok": true
+    },
+    {
+     "check": "signin",
+     "label": "Log in",
+     "ok": false
+    }
+   ],
+   "failed": {
+    "label": "Log in",
+    "expected": "The app after the sign-in"
+   }
+  },
+  {
+   "slug": "konapod",
+   "name": "KonaPod",
+   "url": "https://konapod.solidcommunity.au",
+   "state": "passed",
+   "at": "2026-12-30T14:25:07.120Z",
+   "does": "Writes a log book entry",
+   "insight": "A log book entry written on one device shows up on another. We tested it without a car, so only the log book.",
+   "checks": {
+    "open": "passed",
+    "signin": "passed",
+    "main": "passed",
+    "pod": "passed"
+   },
+   "seconds": 67,
+   "steps": [
+    {
+     "check": "open",
+     "label": "Open the app",
+     "ok": true
+    },
+    {
+     "check": "signin",
+     "label": "Enter the server",
+     "ok": true
+    },
+    {
+     "check": "signin",
+     "label": "Log in",
+     "ok": true
+    },
+    {
+     "check": "signin",
+     "label": "Wait for the sign-in",
+     "ok": true
+    },
+    {
+     "check": "signin",
+     "label": "Enter the security key",
+     "ok": true
+    },
+    {
+     "check": "signin",
+     "label": "Enter the security key again",
+     "ok": true
+    },
+    {
+     "check": "signin",
+     "label": "Submit",
+     "ok": true
+    },
+    {
+     "check": "signin",
+     "label": "Close the message",
+     "ok": true
+    },
+    {
+     "check": "main",
+     "label": "Open the log book",
+     "ok": true
+    },
+    {
+     "check": "main",
+     "label": "Start an entry",
+     "ok": true
+    },
+    {
+     "check": "main",
+     "label": "Enter the title",
+     "ok": true
+    },
+    {
+     "check": "main",
+     "label": "Add it",
+     "ok": true
+    },
+    {
+     "check": "pod",
+     "label": "Open the app on a second device",
+     "ok": true
+    },
+    {
+     "check": "pod",
+     "label": "Enter the server",
+     "ok": true
+    },
+    {
+     "check": "pod",
+     "label": "Log in",
+     "ok": true
+    },
+    {
+     "check": "pod",
+     "label": "Wait for the sign-in",
+     "ok": true
+    },
+    {
+     "check": "pod",
+     "label": "Enter the security key",
+     "ok": true
+    },
+    {
+     "check": "pod",
+     "label": "Submit",
+     "ok": true
+    },
+    {
+     "check": "pod",
+     "label": "Close the message",
+     "ok": true
+    },
+    {
+     "check": "pod",
+     "label": "Open the log book",
+     "ok": true
+    }
+   ]
+  },
+  {
+   "slug": "leptum",
+   "name": "Leptum",
+   "url": "https://leptum.mpeters.dev/",
+   "state": "passed",
+   "at": "2026-12-30T14:24:18.099Z",
+   "does": "Adds a task",
+   "insight": "A task added on one device shows up on another right after signing in. Any provider can be typed in.",
+   "checks": {
+    "open": "passed",
+    "signin": "passed",
+    "main": "passed",
+    "pod": "passed"
+   },
+   "seconds": 13,
+   "steps": [
+    {
+     "check": "open",
+     "label": "Open the app",
+     "ok": true
+    },
+    {
+     "check": "signin",
+     "label": "Enter the provider",
+     "ok": true
+    },
+    {
+     "check": "signin",
+     "label": "Use this provider",
+     "ok": true
+    },
+    {
+     "check": "signin",
+     "label": "Skip the tour",
+     "ok": true
+    },
+    {
+     "check": "main",
+     "label": "Add a task",
+     "ok": true
+    },
+    {
+     "check": "main",
+     "label": "Enter the task",
+     "ok": true
+    },
+    {
+     "check": "main",
+     "label": "Save it",
+     "ok": true
+    },
+    {
+     "check": "pod",
+     "label": "Open the app on a second device",
+     "ok": true
+    },
+    {
+     "check": "pod",
+     "label": "Enter the provider",
+     "ok": true
+    },
+    {
+     "check": "pod",
+     "label": "Use this provider",
+     "ok": true
+    }
+   ]
+  },
+  {
+   "slug": "librechat",
+   "name": "Portable LibreChat",
+   "url": "https://chat.solidproject.org/",
+   "state": "cannot",
+   "at": "2026-12-30T14:24:18.170Z",
+   "insight": "Nothing answers at the listed address.",
+   "reason": "The app's address, chat.solidproject.org, can't be found any more, so there is nothing to open."
+  },
+  {
+   "slug": "media-kraken",
+   "name": "Media Kraken",
+   "url": "https://noeldemartin.github.io/media-kraken/",
+   "state": "passed",
+   "at": "2026-12-30T14:24:34.984Z",
+   "does": "Marks a film as watched",
+   "insight": "A film marked as watched on one device is marked as watched on another. The film was in the pod before the test began.",
+   "checks": {
+    "open": "passed",
+    "signin": "passed",
+    "main": "passed",
+    "pod": "passed"
+   },
+   "seconds": 16,
+   "steps": [
+    {
+     "check": "open",
+     "label": "Open the app",
+     "ok": true
+    },
+    {
+     "check": "signin",
+     "label": "Use Solid",
+     "ok": true
+    },
+    {
+     "check": "signin",
+     "label": "Enter the pod",
+     "ok": true
+    },
+    {
+     "check": "signin",
+     "label": "Log in",
+     "ok": true
+    },
+    {
+     "check": "main",
+     "label": "Open the collection",
+     "ok": true
+    },
+    {
+     "check": "main",
+     "label": "Mark it as watched",
+     "ok": true
+    },
+    {
+     "check": "pod",
+     "label": "Open the app on a second device",
+     "ok": true
+    },
+    {
+     "check": "pod",
+     "label": "Use Solid",
+     "ok": true
+    },
+    {
+     "check": "pod",
+     "label": "Enter the pod",
+     "ok": true
+    },
+    {
+     "check": "pod",
+     "label": "Log in",
+     "ok": true
+    },
+    {
+     "check": "pod",
+     "label": "Open the collection",
+     "ok": true
+    }
+   ]
+  },
+  {
+   "slug": "mnera",
+   "name": "Mnera.io",
+   "url": "https://mnera.io",
+   "state": "failed",
+   "at": "2026-12-30T14:25:23.264Z",
+   "does": "Adds a bookmark",
+   "insight": "After signing in the app stays at “Loading session...” when the pod is in a folder of its server, as ours is. When we allowed saving at the top of the server, bookmarks worked and showed up on a second device.",
+   "checks": {
+    "open": "passed",
+    "signin": "failed",
+    "main": "not reached",
+    "pod": "not reached"
+   },
+   "seconds": 48,
+   "steps": [
+    {
+     "check": "open",
+     "label": "Open the app",
+     "ok": true
+    },
+    {
+     "check": "signin",
+     "label": "Enter the provider",
+     "ok": true
+    },
+    {
+     "check": "signin",
+     "label": "Continue with Solid",
+     "ok": false
+    },
+    {
+     "check": "main",
+     "label": "New",
+     "ok": false
+    },
+    {
+     "check": "main",
+     "label": "Add bookmark",
+     "ok": false
+    },
+    {
+     "check": "main",
+     "label": "Enter the title",
+     "ok": false
+    },
+    {
+     "check": "main",
+     "label": "Enter the address",
+     "ok": false
+    },
+    {
+     "check": "main",
+     "label": "Add it",
+     "ok": false
+    },
+    {
+     "check": "pod",
+     "label": "Open the app on a second device",
+     "ok": false
+    },
+    {
+     "check": "pod",
+     "label": "Enter the provider",
+     "ok": false
+    },
+    {
+     "check": "pod",
+     "label": "Continue with Solid",
+     "ok": false
+    }
+   ],
+   "failed": {
+    "label": "Continue with Solid",
+    "expected": "The app is open, with the button for something new"
+   }
+  },
+  {
+   "slug": "moviestar",
+   "name": "MovieStar",
+   "url": "https://moviestar.solidcommunity.au",
+   "state": "passed",
+   "at": "2026-12-30T14:26:21.500Z",
+   "does": "Makes a list of films",
+   "insight": "A list made on one device shows up on another. We made an empty one, because films need a key for the film database.",
+   "checks": {
+    "open": "passed",
+    "signin": "passed",
+    "main": "passed",
+    "pod": "passed"
+   },
+   "seconds": 105,
+   "steps": [
+    {
+     "check": "open",
+     "label": "Open the app",
+     "ok": true
+    },
+    {
+     "check": "signin",
+     "label": "Enter the server",
+     "ok": true
+    },
+    {
+     "check": "signin",
+     "label": "Log in",
+     "ok": true
+    },
+    {
+     "check": "signin",
+     "label": "Wait for the sign-in",
+     "ok": true
+    },
+    {
+     "check": "signin",
+     "label": "Enter the security key",
+     "ok": true
+    },
+    {
+     "check": "signin",
+     "label": "Enter the security key again",
+     "ok": true
+    },
+    {
+     "check": "signin",
+     "label": "Submit",
+     "ok": true
+    },
+    {
+     "check": "main",
+     "label": "Leave the key for the film database for later",
+     "ok": true
+    },
+    {
+     "check": "main",
+     "label": "Open the lists",
+     "ok": true
+    },
+    {
+     "check": "main",
+     "label": "Start a list",
+     "ok": true
+    },
+    {
+     "check": "main",
+     "label": "Enter the name",
+     "ok": true
+    },
+    {
+     "check": "main",
+     "label": "Create it",
+     "ok": true
+    },
+    {
+     "check": "pod",
+     "label": "Open the app on a second device",
+     "ok": true
+    },
+    {
+     "check": "pod",
+     "label": "Enter the server",
+     "ok": true
+    },
+    {
+     "check": "pod",
+     "label": "Log in",
+     "ok": true
+    },
+    {
+     "check": "pod",
+     "label": "Wait for the sign-in",
+     "ok": true
+    },
+    {
+     "check": "pod",
+     "label": "Enter the security key",
+     "ok": true
+    },
+    {
+     "check": "pod",
+     "label": "Submit",
+     "ok": true
+    },
+    {
+     "check": "pod",
+     "label": "Leave the key for the film database for later",
+     "ok": true
+    },
+    {
+     "check": "pod",
+     "label": "Open the lists",
+     "ok": true
+    }
+   ]
+  },
+  {
+   "slug": "msfatigue",
+   "name": "MSFatigue",
+   "url": "https://msfatigue.solidcommunity.au",
+   "state": "cannot",
+   "at": "2026-12-30T14:25:07.196Z",
+   "reason": "The survey opens only with registration details from the research team, and we have none. This version has no sign-in with your own provider."
+  },
+  {
+   "slug": "notepod",
+   "name": "NotePod",
+   "url": "https://notepod.solidcommunity.au",
+   "state": "passed",
+   "at": "2026-12-30T14:26:16.589Z",
+   "does": "Writes a note",
+   "insight": "A note written on one device shows up on another, after typing the same security key there.",
+   "checks": {
+    "open": "passed",
+    "signin": "passed",
+    "main": "passed",
+    "pod": "passed"
+   },
+   "seconds": 68,
+   "steps": [
+    {
+     "check": "open",
+     "label": "Open the app",
+     "ok": true
+    },
+    {
+     "check": "signin",
+     "label": "Open the sign-in page",
+     "ok": true
+    },
+    {
+     "check": "signin",
+     "label": "Enter the server",
+     "ok": true
+    },
+    {
+     "check": "signin",
+     "label": "Log in",
+     "ok": true
+    },
+    {
+     "check": "signin",
+     "label": "Wait for the sign-in",
+     "ok": true
+    },
+    {
+     "check": "signin",
+     "label": "Enter the security key",
+     "ok": true
+    },
+    {
+     "check": "signin",
+     "label": "Enter the security key again",
+     "ok": true
+    },
+    {
+     "check": "signin",
+     "label": "Submit",
+     "ok": true
+    },
+    {
+     "check": "main",
+     "label": "Enter the title",
+     "ok": true
+    },
+    {
+     "check": "main",
+     "label": "Enter the text",
+     "ok": true
+    },
+    {
+     "check": "main",
+     "label": "Save",
+     "ok": true
+    },
+    {
+     "check": "pod",
+     "label": "Open the app on a second device",
+     "ok": true
+    },
+    {
+     "check": "pod",
+     "label": "Open the sign-in page",
+     "ok": true
+    },
+    {
+     "check": "pod",
+     "label": "Enter the server",
+     "ok": true
+    },
+    {
+     "check": "pod",
+     "label": "Log in",
+     "ok": true
+    },
+    {
+     "check": "pod",
+     "label": "Wait for the sign-in",
+     "ok": true
+    },
+    {
+     "check": "pod",
+     "label": "Enter the security key",
+     "ok": true
+    },
+    {
+     "check": "pod",
+     "label": "Submit",
+     "ok": true
+    },
+    {
+     "check": "pod",
+     "label": "Open the notes",
+     "ok": true
+    }
+   ]
+  },
+  {
+   "slug": "odi-solid-file-manager",
+   "name": "The ODI Solid File Manager",
+   "url": "https://filemanager.solid-experiments.org/",
+   "state": "passed",
+   "at": "2026-12-30T14:25:44.113Z",
+   "does": "Creates a folder in the pod",
+   "insight": "A folder made on one device shows up on another. The pod is found without typing its address.",
+   "checks": {
+    "open": "passed",
+    "signin": "passed",
+    "main": "passed",
+    "pod": "passed"
+   },
+   "seconds": 20,
+   "steps": [
+    {
+     "check": "open",
+     "label": "Open the app",
+     "ok": true
+    },
+    {
+     "check": "signin",
+     "label": "Enter the provider",
+     "ok": true
+    },
+    {
+     "check": "signin",
+     "label": "Press Enter",
+     "ok": true
+    },
+    {
+     "check": "signin",
+     "label": "Open the pod",
+     "ok": true
+    },
+    {
+     "check": "main",
+     "label": "Add something",
+     "ok": true
+    },
+    {
+     "check": "main",
+     "label": "Create a folder",
+     "ok": true
+    },
+    {
+     "check": "main",
+     "label": "Enter the name",
+     "ok": true
+    },
+    {
+     "check": "main",
+     "label": "Create",
+     "ok": true
+    },
+    {
+     "check": "pod",
+     "label": "Open the app on a second device",
+     "ok": true
+    },
+    {
+     "check": "pod",
+     "label": "Enter the provider",
+     "ok": true
+    },
+    {
+     "check": "pod",
+     "label": "Press Enter",
+     "ok": true
+    },
+    {
+     "check": "pod",
+     "label": "Open the pod",
+     "ok": true
+    }
+   ]
+  },
+  {
+   "slug": "pack-me-up",
+   "name": "Pack Me Up",
+   "url": "https://packmeup.tim-gent.com/",
+   "state": "passed",
+   "at": "2026-12-30T14:26:06.014Z",
+   "does": "Makes a packing list",
+   "insight": "A packing list made on one device shows up on another. A few questions about who travels come first.",
+   "checks": {
+    "open": "passed",
+    "signin": "passed",
+    "main": "passed",
+    "pod": "passed"
+   },
+   "seconds": 21,
+   "steps": [
+    {
+     "check": "open",
+     "label": "Open the app",
+     "ok": true
+    },
+    {
+     "check": "signin",
+     "label": "Sync & Share",
+     "ok": true
+    },
+    {
+     "check": "signin",
+     "label": "Enter the provider",
+     "ok": true
+    },
+    {
+     "check": "signin",
+     "label": "Connect",
+     "ok": true
+    },
+    {
+     "check": "main",
+     "label": "Tab to the birthday",
+     "ok": true
+    },
+    {
+     "check": "main",
+     "label": "Enter the birthday",
+     "ok": true
+    },
+    {
+     "check": "main",
+     "label": "Choose “Prefer not to say”",
+     "ok": true
+    },
+    {
+     "check": "main",
+     "label": "Generate the questions",
+     "ok": true
+    },
+    {
+     "check": "main",
+     "label": "Make a list",
+     "ok": true
+    },
+    {
+     "check": "main",
+     "label": "Enter the name",
+     "ok": true
+    },
+    {
+     "check": "main",
+     "label": "Create it",
+     "ok": true
+    },
+    {
+     "check": "pod",
+     "label": "Open the app on a second device",
+     "ok": true
+    },
+    {
+     "check": "pod",
+     "label": "Sync & Share",
+     "ok": true
+    },
+    {
+     "check": "pod",
+     "label": "Enter the provider",
+     "ok": true
+    },
+    {
+     "check": "pod",
+     "label": "Connect",
+     "ok": true
+    },
+    {
+     "check": "pod",
+     "label": "Open the lists",
+     "ok": true
+    }
+   ]
+  },
+  {
+   "slug": "penny",
+   "name": "Penny",
+   "url": "https://penny.vincenttunru.com/",
+   "state": "passed",
+   "at": "2026-12-30T14:26:20.437Z",
+   "does": "Creates a folder in the pod",
+   "insight": "A folder made on one device shows up on another. Any provider can be typed in.",
+   "checks": {
+    "open": "passed",
+    "signin": "passed",
+    "main": "passed",
+    "pod": "passed"
+   },
+   "seconds": 14,
+   "steps": [
+    {
+     "check": "open",
+     "label": "Open the app",
+     "ok": true
+    },
+    {
+     "check": "signin",
+     "label": "Connect a pod",
+     "ok": true
+    },
+    {
+     "check": "signin",
+     "label": "Enter the pod",
+     "ok": true
+    },
+    {
+     "check": "signin",
+     "label": "Connect",
+     "ok": true
+    },
+    {
+     "check": "main",
+     "label": "Browse the pod",
+     "ok": true
+    },
+    {
+     "check": "main",
+     "label": "Add something",
+     "ok": true
+    },
+    {
+     "check": "main",
+     "label": "Enter the name",
+     "ok": true
+    },
+    {
+     "check": "main",
+     "label": "Save",
+     "ok": true
+    },
+    {
+     "check": "pod",
+     "label": "Open the app on a second device",
+     "ok": true
+    },
+    {
+     "check": "pod",
+     "label": "Connect a pod",
+     "ok": true
+    },
+    {
+     "check": "pod",
+     "label": "Enter the pod",
+     "ok": true
+    },
+    {
+     "check": "pod",
+     "label": "Connect",
+     "ok": true
+    },
+    {
+     "check": "pod",
+     "label": "Browse the pod",
+     "ok": true
+    }
+   ]
+  },
+  {
+   "slug": "pod-drive",
+   "name": "Pod Drive",
+   "url": "https://drive.privatedatapod.com/",
+   "state": "passed",
+   "at": "2026-12-30T14:26:33.682Z",
+   "does": "Creates a folder in the pod",
+   "insight": "A folder made on one device shows up on another. Any provider can be typed in.",
+   "checks": {
+    "open": "passed",
+    "signin": "passed",
+    "main": "passed",
+    "pod": "passed"
+   },
+   "seconds": 16,
+   "steps": [
+    {
+     "check": "open",
+     "label": "Open the app",
+     "ok": true
+    },
+    {
+     "check": "signin",
+     "label": "Choose another provider",
+     "ok": true
+    },
+    {
+     "check": "signin",
+     "label": "Enter the provider",
+     "ok": true
+    },
+    {
+     "check": "signin",
+     "label": "Continue",
+     "ok": true
+    },
+    {
+     "check": "main",
+     "label": "Add a folder",
+     "ok": true
+    },
+    {
+     "check": "main",
+     "label": "Enter the name",
+     "ok": true
+    },
+    {
+     "check": "main",
+     "label": "Create",
+     "ok": true
+    },
+    {
+     "check": "pod",
+     "label": "Open the app on a second device",
+     "ok": true
+    },
+    {
+     "check": "pod",
+     "label": "Choose another provider",
+     "ok": true
+    },
+    {
+     "check": "pod",
+     "label": "Enter the provider",
+     "ok": true
+    },
+    {
+     "check": "pod",
+     "label": "Continue",
+     "ok": true
+    }
+   ]
+  },
+  {
+   "slug": "pod-pro",
+   "name": "Pod Pro",
+   "url": "https://podpro.dev/",
+   "state": "cannot",
+   "at": "2026-12-30T14:26:20.519Z",
+   "insight": "The sign-in page opens and takes any provider's address. We couldn't get further with our test pod.",
+   "reason": "Pod Pro's own server connects to the pod, not your browser. It can't reach our test pod, which exists only on our computer."
+  },
+  {
+   "slug": "pod-resume",
+   "name": "Pod Resume",
+   "url": "https://resume.privatedatapod.com/",
+   "state": "passed",
+   "at": "2026-12-30T14:26:36.465Z",
+   "does": "Notes down a job application",
+   "insight": "A job application noted down on one device shows up on another. No AI key was needed for that.",
+   "checks": {
+    "open": "passed",
+    "signin": "passed",
+    "main": "passed",
+    "pod": "passed"
+   },
+   "seconds": 15,
+   "steps": [
+    {
+     "check": "open",
+     "label": "Open the app",
+     "ok": true
+    },
+    {
+     "check": "signin",
+     "label": "Choose another provider",
+     "ok": true
+    },
+    {
+     "check": "signin",
+     "label": "Enter the provider",
+     "ok": true
+    },
+    {
+     "check": "signin",
+     "label": "Continue",
+     "ok": true
+    },
+    {
+     "check": "main",
+     "label": "Open the applications",
+     "ok": true
+    },
+    {
+     "check": "main",
+     "label": "Add one",
+     "ok": true
+    },
+    {
+     "check": "main",
+     "label": "Enter the company",
+     "ok": true
+    },
+    {
+     "check": "main",
+     "label": "Enter the job",
+     "ok": true
+    },
+    {
+     "check": "main",
+     "label": "Save",
+     "ok": true
+    },
+    {
+     "check": "pod",
+     "label": "Open the app on a second device",
+     "ok": true
+    },
+    {
+     "check": "pod",
+     "label": "Choose another provider",
+     "ok": true
+    },
+    {
+     "check": "pod",
+     "label": "Enter the provider",
+     "ok": true
+    },
+    {
+     "check": "pod",
+     "label": "Continue",
+     "ok": true
+    },
+    {
+     "check": "pod",
+     "label": "Open the applications",
+     "ok": true
+    }
+   ]
+  },
+  {
+   "slug": "podbay-airlock",
+   "name": "Airlock",
+   "url": "https://insano10.github.io/podbay/airlock/",
+   "state": "passed",
+   "at": "2026-12-30T14:26:43.782Z",
+   "does": "Creates a text file in the pod",
+   "insight": "A text file written on one device can be opened and read on another.",
+   "checks": {
+    "open": "passed",
+    "signin": "passed",
+    "main": "passed",
+    "pod": "passed"
+   },
+   "seconds": 22,
+   "steps": [
+    {
+     "check": "open",
+     "label": "Open the app",
+     "ok": true
+    },
+    {
+     "check": "signin",
+     "label": "Empty the field",
+     "ok": true
+    },
+    {
+     "check": "signin",
+     "label": "Enter the provider",
+     "ok": true
+    },
+    {
+     "check": "signin",
+     "label": "Connect",
+     "ok": true
+    },
+    {
+     "check": "main",
+     "label": "Add a file",
+     "ok": true
+    },
+    {
+     "check": "main",
+     "label": "Enter the name",
+     "ok": true
+    },
+    {
+     "check": "main",
+     "label": "Create",
+     "ok": true
+    },
+    {
+     "check": "main",
+     "label": "Enter the text",
+     "ok": true
+    },
+    {
+     "check": "main",
+     "label": "Save",
+     "ok": true
+    },
+    {
+     "check": "pod",
+     "label": "Open the app on a second device",
+     "ok": true
+    },
+    {
+     "check": "pod",
+     "label": "Empty the field",
+     "ok": true
+    },
+    {
+     "check": "pod",
+     "label": "Enter the provider",
+     "ok": true
+    },
+    {
+     "check": "pod",
+     "label": "Connect",
+     "ok": true
+    },
+    {
+     "check": "pod",
+     "label": "Open it",
+     "ok": true
+    }
+   ]
+  },
+  {
+   "slug": "podcal",
+   "name": "PodCal",
+   "url": "https://podcal.eu",
+   "state": "cannot",
+   "at": "2026-12-30T14:26:33.763Z",
+   "insight": "The website is there, but there is no app to sign in to any more.",
+   "reason": "The hosted PodCal closed on 2 November 2026. Its address now shows only the website; to use the app you need a server of your own."
+  },
+  {
+   "slug": "podos-browser",
+   "name": "PodOS Browser",
+   "url": "https://browser.pod-os.org/",
+   "state": "passed",
+   "at": "2026-12-30T14:26:53.418Z",
+   "does": "Creates a folder in the pod",
+   "insight": "A folder made on one device shows up on another. The pod was opened by typing its address.",
+   "checks": {
+    "open": "passed",
+    "signin": "passed",
+    "main": "passed",
+    "pod": "passed"
+   },
+   "seconds": 19,
+   "steps": [
+    {
+     "check": "open",
+     "label": "Open the app",
+     "ok": true
+    },
+    {
+     "check": "signin",
+     "label": "Open the sign-in window",
+     "ok": true
+    },
+    {
+     "check": "signin",
+     "label": "Enter the provider",
+     "ok": true
+    },
+    {
+     "check": "signin",
+     "label": "Log in",
+     "ok": true
+    },
+    {
+     "check": "signin",
+     "label": "Open the address bar",
+     "ok": true
+    },
+    {
+     "check": "signin",
+     "label": "Enter the address of the pod",
+     "ok": true
+    },
+    {
+     "check": "signin",
+     "label": "Press Enter",
+     "ok": true
+    },
+    {
+     "check": "main",
+     "label": "Add a folder",
+     "ok": true
+    },
+    {
+     "check": "main",
+     "label": "Enter the name",
+     "ok": true
+    },
+    {
+     "check": "main",
+     "label": "Press Enter",
+     "ok": true
+    },
+    {
+     "check": "pod",
+     "label": "Open the app on a second device",
+     "ok": true
+    },
+    {
+     "check": "pod",
+     "label": "Open the sign-in window",
+     "ok": true
+    },
+    {
+     "check": "pod",
+     "label": "Enter the provider",
+     "ok": true
+    },
+    {
+     "check": "pod",
+     "label": "Log in",
+     "ok": true
+    },
+    {
+     "check": "pod",
+     "label": "Open the address bar",
+     "ok": true
+    },
+    {
+     "check": "pod",
+     "label": "Enter the address of the pod",
+     "ok": true
+    },
+    {
+     "check": "pod",
+     "label": "Press Enter",
+     "ok": true
+    }
+   ]
+  },
+  {
+   "slug": "podsta",
+   "name": "Podsta",
+   "url": "https://teebooted.github.io/Podsta/",
+   "state": "passed",
+   "at": "2026-12-30T14:26:53.418Z",
+   "does": "Writes a post",
+   "insight": "A post written on one device shows up on the profile on another.",
+   "checks": {
+    "open": "passed",
+    "signin": "passed",
+    "main": "passed",
+    "pod": "passed"
+   },
+   "seconds": 16,
+   "steps": [
+    {
+     "check": "open",
+     "label": "Open the app",
+     "ok": true
+    },
+    {
+     "check": "signin",
+     "label": "Open “Advanced”",
+     "ok": true
+    },
+    {
+     "check": "signin",
+     "label": "Enter the server",
+     "ok": true
+    },
+    {
+     "check": "signin",
+     "label": "Sign in",
+     "ok": true
+    },
+    {
+     "check": "signin",
+     "label": "Skip the introduction",
+     "ok": true
+    },
+    {
+     "check": "main",
+     "label": "New post",
+     "ok": true
+    },
+    {
+     "check": "main",
+     "label": "Choose “Text”",
+     "ok": true
+    },
+    {
+     "check": "main",
+     "label": "Enter the text",
+     "ok": true
+    },
+    {
+     "check": "main",
+     "label": "Post it",
+     "ok": true
+    },
+    {
+     "check": "main",
+     "label": "Open the profile",
+     "ok": true
+    },
+    {
+     "check": "pod",
+     "label": "Open the app on a second device",
+     "ok": true
+    },
+    {
+     "check": "pod",
+     "label": "Open “Advanced”",
+     "ok": true
+    },
+    {
+     "check": "pod",
+     "label": "Enter the server",
+     "ok": true
+    },
+    {
+     "check": "pod",
+     "label": "Sign in",
+     "ok": true
+    },
+    {
+     "check": "pod",
+     "label": "Skip the introduction",
+     "ok": true
+    },
+    {
+     "check": "pod",
+     "label": "Open the profile",
+     "ok": true
+    }
+   ]
+  },
+  {
+   "slug": "prism",
+   "name": "Prism",
+   "url": "https://insano10.github.io/podbay/prism/",
+   "state": "passed",
+   "at": "2026-12-30T14:30:52.067Z",
+   "does": "Writes a post",
+   "insight": "A post written on one device shows up in the timeline on another.",
+   "checks": {
+    "open": "passed",
+    "signin": "passed",
+    "main": "passed",
+    "pod": "passed"
+   },
+   "seconds": 12,
+   "steps": [
+    {
+     "check": "open",
+     "label": "Open the app",
+     "ok": true
+    },
+    {
+     "check": "signin",
+     "label": "Enter the provider",
+     "ok": true
+    },
+    {
+     "check": "signin",
+     "label": "Log in",
+     "ok": true
+    },
+    {
+     "check": "main",
+     "label": "Enter the post",
+     "ok": true
+    },
+    {
+     "check": "main",
+     "label": "Post it",
+     "ok": true
+    },
+    {
+     "check": "pod",
+     "label": "Open the app on a second device",
+     "ok": true
+    },
+    {
+     "check": "pod",
+     "label": "Enter the provider",
+     "ok": true
+    },
+    {
+     "check": "pod",
+     "label": "Log in",
+     "ok": true
+    }
+   ]
+  },
+  {
+   "slug": "proxion",
+   "name": "Proxion",
+   "url": "https://cafetechne.github.io/proxion-messenger/",
+   "state": "passed",
+   "at": "2026-12-30T14:27:34.044Z",
+   "does": "Writes in a new room",
+   "insight": "A message written on one device can be read on another. It is encrypted in the pod, so a key backup has to be made first and opened there with its passphrase or code.",
+   "checks": {
+    "open": "passed",
+    "signin": "passed",
+    "main": "passed",
+    "pod": "passed"
+   },
+   "seconds": 40,
+   "steps": [
+    {
+     "check": "open",
+     "label": "Open the app",
+     "ok": true
+    },
+    {
+     "check": "signin",
+     "label": "Enter the app lock",
+     "ok": true
+    },
+    {
+     "check": "signin",
+     "label": "Enter the app lock again",
+     "ok": true
+    },
+    {
+     "check": "signin",
+     "label": "Set the app lock",
+     "ok": true
+    },
+    {
+     "check": "signin",
+     "label": "Enter the provider",
+     "ok": true
+    },
+    {
+     "check": "signin",
+     "label": "Sign in",
+     "ok": true
+    },
+    {
+     "check": "signin",
+     "label": "Enter the app lock",
+     "ok": true
+    },
+    {
+     "check": "signin",
+     "label": "Unlock",
+     "ok": true
+    },
+    {
+     "check": "main",
+     "label": "New room",
+     "ok": true
+    },
+    {
+     "check": "main",
+     "label": "Enter the name",
+     "ok": true
+    },
+    {
+     "check": "main",
+     "label": "Create the room",
+     "ok": true
+    },
+    {
+     "check": "main",
+     "label": "Done",
+     "ok": true
+    },
+    {
+     "check": "main",
+     "label": "Open the room",
+     "ok": true
+    },
+    {
+     "check": "main",
+     "label": "Enter the message",
+     "ok": true
+    },
+    {
+     "check": "main",
+     "label": "Send it",
+     "ok": true
+    },
+    {
+     "check": "main",
+     "label": "Open the settings",
+     "ok": true
+    },
+    {
+     "check": "main",
+     "label": "Create key backup",
+     "ok": true
+    },
+    {
+     "check": "main",
+     "label": "Use a passphrase instead",
+     "ok": true
+    },
+    {
+     "check": "main",
+     "label": "Enter the passphrase",
+     "ok": true
+    },
+    {
+     "check": "main",
+     "label": "Enter the passphrase again",
+     "ok": true
+    },
+    {
+     "check": "main",
+     "label": "Save it to the pod",
+     "ok": true
+    },
+    {
+     "check": "pod",
+     "label": "Open the app on a second device",
+     "ok": true
+    },
+    {
+     "check": "pod",
+     "label": "Enter the app lock",
+     "ok": true
+    },
+    {
+     "check": "pod",
+     "label": "Enter the app lock again",
+     "ok": true
+    },
+    {
+     "check": "pod",
+     "label": "Set the app lock",
+     "ok": true
+    },
+    {
+     "check": "pod",
+     "label": "Enter the provider",
+     "ok": true
+    },
+    {
+     "check": "pod",
+     "label": "Sign in",
+     "ok": true
+    },
+    {
+     "check": "pod",
+     "label": "Enter the app lock",
+     "ok": true
+    },
+    {
+     "check": "pod",
+     "label": "Unlock",
+     "ok": true
+    },
+    {
+     "check": "pod",
+     "label": "Restore from key backup",
+     "ok": true
+    },
+    {
+     "check": "pod",
+     "label": "Enter the passphrase",
+     "ok": true
+    },
+    {
+     "check": "pod",
+     "label": "Restore",
+     "ok": true
+    },
+    {
+     "check": "pod",
+     "label": "Open the room",
+     "ok": true
+    }
+   ]
+  },
+  {
+   "slug": "rolopod",
+   "name": "RoloPod",
+   "url": "https://rolopod.solidcommunity.au",
+   "state": "passed",
+   "at": "2026-12-30T14:28:26.068Z",
+   "does": "Adds a contact",
+   "insight": "A contact added on one device shows up on another, after typing the same security key there.",
+   "checks": {
+    "open": "passed",
+    "signin": "passed",
+    "main": "passed",
+    "pod": "passed"
+   },
+   "seconds": 92,
+   "steps": [
+    {
+     "check": "open",
+     "label": "Open the app",
+     "ok": true
+    },
+    {
+     "check": "signin",
+     "label": "Open the sign-in page",
+     "ok": true
+    },
+    {
+     "check": "signin",
+     "label": "Enter the server",
+     "ok": true
+    },
+    {
+     "check": "signin",
+     "label": "Log in",
+     "ok": true
+    },
+    {
+     "check": "signin",
+     "label": "Wait for the sign-in",
+     "ok": true
+    },
+    {
+     "check": "signin",
+     "label": "Enter the security key",
+     "ok": true
+    },
+    {
+     "check": "signin",
+     "label": "Enter the security key again",
+     "ok": true
+    },
+    {
+     "check": "signin",
+     "label": "Submit",
+     "ok": true
+    },
+    {
+     "check": "main",
+     "label": "Add a contact",
+     "ok": true
+    },
+    {
+     "check": "main",
+     "label": "Enter the first name",
+     "ok": true
+    },
+    {
+     "check": "main",
+     "label": "Enter the last name",
+     "ok": true
+    },
+    {
+     "check": "main",
+     "label": "Save",
+     "ok": true
+    },
+    {
+     "check": "pod",
+     "label": "Open the app on a second device",
+     "ok": true
+    },
+    {
+     "check": "pod",
+     "label": "Open the sign-in page",
+     "ok": true
+    },
+    {
+     "check": "pod",
+     "label": "Enter the server",
+     "ok": true
+    },
+    {
+     "check": "pod",
+     "label": "Log in",
+     "ok": true
+    },
+    {
+     "check": "pod",
+     "label": "Wait for the sign-in",
+     "ok": true
+    },
+    {
+     "check": "pod",
+     "label": "Enter the security key",
+     "ok": true
+    },
+    {
+     "check": "pod",
+     "label": "Submit",
+     "ok": true
+    },
+    {
+     "check": "pod",
+     "label": "Open the contacts",
+     "ok": true
+    }
+   ]
+  },
+  {
+   "slug": "securedialog",
+   "name": "SecureDialog",
+   "url": "https://securedialog.solidcommunity.au",
+   "state": "failed",
+   "at": "2026-12-30T14:29:08.310Z",
+   "does": "Signs in",
+   "insight": "At the listed address the sign-in didn't finish: the window of the provider ended on a missing page. At /securedialog/ on the same site, signing in worked in our test.",
+   "checks": {
+    "open": "passed",
+    "signin": "failed",
+    "main": "none",
+    "pod": "none"
+   },
+   "seconds": 97,
+   "steps": [
+    {
+     "check": "open",
+     "label": "Open the app",
+     "ok": true
+    },
+    {
+     "check": "signin",
+     "label": "Enter the WebID",
+     "ok": true
+    },
+    {
+     "check": "signin",
+     "label": "Log in",
+     "ok": true
+    },
+    {
+     "check": "signin",
+     "label": "Wait for the sign-in",
+     "ok": false
+    }
+   ],
+   "failed": {
+    "label": "Wait for the sign-in",
+    "expected": "The page for the encryption key"
+   }
+  },
+  {
+   "slug": "solid-app-gallery",
+   "name": "Solid App Gallery",
+   "url": "https://solid-app-gallery.mpeters.dev/",
+   "state": "passed",
+   "at": "2026-12-30T14:28:09.418Z",
+   "does": "Bookmarks an app",
+   "insight": "An app bookmarked on one device is among the bookmarks on another. Any provider can be typed in.",
+   "checks": {
+    "open": "passed",
+    "signin": "passed",
+    "main": "passed",
+    "pod": "passed"
+   },
+   "seconds": 35,
+   "steps": [
+    {
+     "check": "open",
+     "label": "Open the app",
+     "ok": true
+    },
+    {
+     "check": "signin",
+     "label": "Log in",
+     "ok": true
+    },
+    {
+     "check": "signin",
+     "label": "Enter the provider",
+     "ok": true
+    },
+    {
+     "check": "signin",
+     "label": "Choose it",
+     "ok": true
+    },
+    {
+     "check": "main",
+     "label": "Enter the search",
+     "ok": true
+    },
+    {
+     "check": "main",
+     "label": "Open the app",
+     "ok": true
+    },
+    {
+     "check": "main",
+     "label": "Bookmark it",
+     "ok": true
+    },
+    {
+     "check": "main",
+     "label": "Open the bookmarks",
+     "ok": true
+    },
+    {
+     "check": "pod",
+     "label": "Open the app on a second device",
+     "ok": true
+    },
+    {
+     "check": "pod",
+     "label": "Log in",
+     "ok": true
+    },
+    {
+     "check": "pod",
+     "label": "Enter the provider",
+     "ok": true
+    },
+    {
+     "check": "pod",
+     "label": "Choose it",
+     "ok": true
+    },
+    {
+     "check": "pod",
+     "label": "Open the bookmarks",
+     "ok": true
+    }
+   ]
+  },
+  {
+   "slug": "solid-filemanager",
+   "name": "Solid File Manager",
+   "url": "https://otto-aa.github.io/solid-filemanager/",
+   "state": "passed",
+   "at": "2026-12-30T14:28:23.773Z",
+   "does": "Creates a folder in the pod",
+   "insight": "A folder made on one device shows up on another. The address of the pod had to be typed in on both.",
+   "checks": {
+    "open": "passed",
+    "signin": "passed",
+    "main": "passed",
+    "pod": "passed"
+   },
+   "seconds": 14,
+   "steps": [
+    {
+     "check": "open",
+     "label": "Open the app",
+     "ok": true
+    },
+    {
+     "check": "signin",
+     "label": "Enter the provider",
+     "ok": true
+    },
+    {
+     "check": "signin",
+     "label": "Log in",
+     "ok": true
+    },
+    {
+     "check": "signin",
+     "label": "Enter the folder to open",
+     "ok": true
+    },
+    {
+     "check": "signin",
+     "label": "Open the pod",
+     "ok": true
+    },
+    {
+     "check": "main",
+     "label": "Open the menu",
+     "ok": true
+    },
+    {
+     "check": "main",
+     "label": "Create a folder",
+     "ok": true
+    },
+    {
+     "check": "main",
+     "label": "Enter the name",
+     "ok": true
+    },
+    {
+     "check": "main",
+     "label": "Save",
+     "ok": true
+    },
+    {
+     "check": "pod",
+     "label": "Open the app on a second device",
+     "ok": true
+    },
+    {
+     "check": "pod",
+     "label": "Enter the provider",
+     "ok": true
+    },
+    {
+     "check": "pod",
+     "label": "Log in",
+     "ok": true
+    },
+    {
+     "check": "pod",
+     "label": "Enter the folder to open",
+     "ok": true
+    },
+    {
+     "check": "pod",
+     "label": "Open the pod",
+     "ok": true
+    }
+   ]
+  },
+  {
+   "slug": "solid-memo",
+   "name": "Solid Memo",
+   "url": "https://solid-memo.com/",
+   "state": "passed",
+   "at": "2026-12-30T14:28:50.378Z",
+   "does": "Creates a deck of flashcards",
+   "insight": "A deck of flashcards made on one device shows up on another. The first sign-in asks for a name and a place in the pod.",
+   "checks": {
+    "open": "passed",
+    "signin": "passed",
+    "main": "passed",
+    "pod": "passed"
+   },
+   "seconds": 26,
+   "steps": [
+    {
+     "check": "open",
+     "label": "Open the app",
+     "ok": true
+    },
+    {
+     "check": "signin",
+     "label": "Enter the WebID",
+     "ok": true
+    },
+    {
+     "check": "signin",
+     "label": "Log in",
+     "ok": true
+    },
+    {
+     "check": "signin",
+     "label": "Continue",
+     "ok": true
+    },
+    {
+     "check": "signin",
+     "label": "Go to its name",
+     "ok": true
+    },
+    {
+     "check": "signin",
+     "label": "Enter its name",
+     "ok": true
+    },
+    {
+     "check": "signin",
+     "label": "Create it",
+     "ok": true
+    },
+    {
+     "check": "main",
+     "label": "Add a deck",
+     "ok": true
+    },
+    {
+     "check": "main",
+     "label": "Create a deck",
+     "ok": true
+    },
+    {
+     "check": "main",
+     "label": "Enter the name",
+     "ok": true
+    },
+    {
+     "check": "main",
+     "label": "Choose the language",
+     "ok": true
+    },
+    {
+     "check": "main",
+     "label": "English",
+     "ok": true
+    },
+    {
+     "check": "main",
+     "label": "Done",
+     "ok": true
+    },
+    {
+     "check": "main",
+     "label": "Create the deck",
+     "ok": true
+    },
+    {
+     "check": "pod",
+     "label": "Open the app on a second device",
+     "ok": true
+    },
+    {
+     "check": "pod",
+     "label": "Enter the WebID",
+     "ok": true
+    },
+    {
+     "check": "pod",
+     "label": "Log in",
+     "ok": true
+    },
+    {
+     "check": "pod",
+     "label": "Continue",
+     "ok": true
+    }
+   ]
+  },
+  {
+   "slug": "solid-share",
+   "name": "Solid Share",
+   "url": "https://solidshare.app/",
+   "state": "cannot",
+   "at": "2026-12-30T14:28:26.139Z",
+   "reason": "Solid Share is an app for Android phones. Our test tool can only use apps that run in a browser yet."
+  },
+  {
+   "slug": "solidflix",
+   "name": "Solidflix",
+   "url": "https://oxfordhcc.github.io/solid-media/",
+   "state": "passed",
+   "at": "2026-12-30T14:28:40.533Z",
+   "does": "Marks a film as watched",
+   "insight": "A film marked as watched on one device is in the collection on another. The film was in the pod before the test began.",
+   "checks": {
+    "open": "passed",
+    "signin": "passed",
+    "main": "passed",
+    "pod": "passed"
+   },
+   "seconds": 14,
+   "steps": [
+    {
+     "check": "open",
+     "label": "Open the app",
+     "ok": true
+    },
+    {
+     "check": "signin",
+     "label": "Enter the provider",
+     "ok": true
+    },
+    {
+     "check": "signin",
+     "label": "Log in",
+     "ok": true
+    },
+    {
+     "check": "main",
+     "label": "Mark it as watched",
+     "ok": true
+    },
+    {
+     "check": "pod",
+     "label": "Open the app on a second device",
+     "ok": true
+    },
+    {
+     "check": "pod",
+     "label": "Enter the provider",
+     "ok": true
+    },
+    {
+     "check": "pod",
+     "label": "Log in",
+     "ok": true
+    }
+   ]
+  },
+  {
+   "slug": "solidfocus",
+   "name": "SolidFocus",
+   "url": "https://focus.noeldemartin.com/",
+   "state": "passed",
+   "at": "2026-12-30T14:29:16.472Z",
+   "does": "Adds a task",
+   "insight": "A task written in the browser before signing in moves to the pod and shows up on another device.",
+   "checks": {
+    "open": "passed",
+    "signin": "passed",
+    "main": "passed",
+    "pod": "passed"
+   },
+   "seconds": 35,
+   "steps": [
+    {
+     "check": "open",
+     "label": "Open the app",
+     "ok": true
+    },
+    {
+     "check": "main",
+     "label": "Start",
+     "ok": true
+    },
+    {
+     "check": "main",
+     "label": "Enter the task",
+     "ok": true
+    },
+    {
+     "check": "main",
+     "label": "Continue",
+     "ok": true
+    },
+    {
+     "check": "signin",
+     "label": "Open the configuration",
+     "ok": true
+    },
+    {
+     "check": "signin",
+     "label": "Connect a pod",
+     "ok": true
+    },
+    {
+     "check": "signin",
+     "label": "Enter the WebID",
+     "ok": true
+    },
+    {
+     "check": "signin",
+     "label": "Log in",
+     "ok": true
+    },
+    {
+     "check": "signin",
+     "label": "Back up now",
+     "ok": true
+    },
+    {
+     "check": "pod",
+     "label": "Open the app on a second device",
+     "ok": true
+    },
+    {
+     "check": "pod",
+     "label": "Use an existing pod",
+     "ok": true
+    },
+    {
+     "check": "pod",
+     "label": "Enter the WebID",
+     "ok": true
+    },
+    {
+     "check": "pod",
+     "label": "Log in",
+     "ok": true
+    },
+    {
+     "check": "pod",
+     "label": "Show the lists",
+     "ok": true
+    },
+    {
+     "check": "pod",
+     "label": "Open the workspaces",
+     "ok": true
+    },
+    {
+     "check": "pod",
+     "label": "Choose it",
+     "ok": true
+    }
+   ]
+  },
+  {
+   "slug": "solidos-databrowser",
+   "name": "SolidOS Databrowser",
+   "url": "https://solidos.github.io/mashlib/dist/browse.html",
+   "state": "passed",
+   "at": "2026-12-30T14:29:08.362Z",
+   "does": "Creates a folder in the pod",
+   "insight": "A folder made on one device shows up on another. The pod was opened by typing its address.",
+   "checks": {
+    "open": "passed",
+    "signin": "passed",
+    "main": "passed",
+    "pod": "passed"
+   },
+   "seconds": 17,
+   "steps": [
+    {
+     "check": "open",
+     "label": "Open the app",
+     "ok": true
+    },
+    {
+     "check": "signin",
+     "label": "Open the sign-in window",
+     "ok": true
+    },
+    {
+     "check": "signin",
+     "label": "Enter the provider",
+     "ok": true
+    },
+    {
+     "check": "signin",
+     "label": "Log in",
+     "ok": true
+    },
+    {
+     "check": "signin",
+     "label": "Enter the address of the pod",
+     "ok": true
+    },
+    {
+     "check": "signin",
+     "label": "Go there",
+     "ok": true
+    },
+    {
+     "check": "main",
+     "label": "Add something",
+     "ok": true
+    },
+    {
+     "check": "main",
+     "label": "Create a folder",
+     "ok": true
+    },
+    {
+     "check": "main",
+     "label": "Enter the name",
+     "ok": true
+    },
+    {
+     "check": "main",
+     "label": "Create",
+     "ok": true
+    },
+    {
+     "check": "pod",
+     "label": "Open the app on a second device",
+     "ok": true
+    },
+    {
+     "check": "pod",
+     "label": "Open the sign-in window",
+     "ok": true
+    },
+    {
+     "check": "pod",
+     "label": "Enter the provider",
+     "ok": true
+    },
+    {
+     "check": "pod",
+     "label": "Log in",
+     "ok": true
+    },
+    {
+     "check": "pod",
+     "label": "Enter the address of the pod",
+     "ok": true
+    },
+    {
+     "check": "pod",
+     "label": "Go there",
+     "ok": true
+    }
+   ]
+  },
+  {
+   "slug": "synara-ai",
+   "name": "Synara AI",
+   "url": "https://ai.privatedatapod.com/",
+   "state": "passed",
+   "at": "2026-12-30T14:29:25.059Z",
+   "does": "Saves a page to remember",
+   "insight": "A memory saved on one device shows up on another. On the device where it was saved, the list shows it after pressing “Refresh”. The AI answers were not tried.",
+   "checks": {
+    "open": "passed",
+    "signin": "passed",
+    "main": "passed",
+    "pod": "passed"
+   },
+   "seconds": 16,
+   "steps": [
+    {
+     "check": "open",
+     "label": "Open the app",
+     "ok": true
+    },
+    {
+     "check": "signin",
+     "label": "Enter the provider",
+     "ok": true
+    },
+    {
+     "check": "signin",
+     "label": "Sign in",
+     "ok": true
+    },
+    {
+     "check": "main",
+     "label": "Remember something",
+     "ok": true
+    },
+    {
+     "check": "main",
+     "label": "Enter the address of the page",
+     "ok": true
+    },
+    {
+     "check": "main",
+     "label": "Go to what it is about",
+     "ok": true
+    },
+    {
+     "check": "main",
+     "label": "Enter what it is about",
+     "ok": true
+    },
+    {
+     "check": "main",
+     "label": "Save",
+     "ok": true
+    },
+    {
+     "check": "main",
+     "label": "Open the memories",
+     "ok": true
+    },
+    {
+     "check": "main",
+     "label": "Show them as a list",
+     "ok": true
+    },
+    {
+     "check": "main",
+     "label": "Refresh",
+     "ok": true
+    },
+    {
+     "check": "pod",
+     "label": "Open the app on a second device",
+     "ok": true
+    },
+    {
+     "check": "pod",
+     "label": "Enter the provider",
+     "ok": true
+    },
+    {
+     "check": "pod",
+     "label": "Sign in",
+     "ok": true
+    },
+    {
+     "check": "pod",
+     "label": "Open the memories",
+     "ok": true
+    },
+    {
+     "check": "pod",
+     "label": "Show them as a list",
+     "ok": true
+    }
+   ]
+  },
+  {
+   "slug": "tired-bike",
+   "name": "TiredBike",
+   "url": "https://tired.bike/",
+   "state": "cannot",
+   "at": "2026-12-30T14:29:08.430Z",
+   "insight": "The address answers. We looked no further, because everything else needs joining the community.",
+   "reason": "Signing in means agreeing to the terms of a real community and joining its member list, which we don't do with an invented person."
+  },
+  {
+   "slug": "todopod",
+   "name": "TodoPod",
+   "url": "https://todopod.solidcommunity.au",
+   "state": "passed",
+   "at": "2026-12-30T14:30:10.069Z",
+   "does": "Adds a task",
+   "insight": "A task added on one device shows up on another, after typing the same security key there.",
+   "checks": {
+    "open": "passed",
+    "signin": "passed",
+    "main": "passed",
+    "pod": "passed"
+   },
+   "seconds": 61,
+   "steps": [
+    {
+     "check": "open",
+     "label": "Open the app",
+     "ok": true
+    },
+    {
+     "check": "signin",
+     "label": "Open the sign-in page",
+     "ok": true
+    },
+    {
+     "check": "signin",
+     "label": "Enter the server",
+     "ok": true
+    },
+    {
+     "check": "signin",
+     "label": "Log in",
+     "ok": true
+    },
+    {
+     "check": "signin",
+     "label": "Enter the security key",
+     "ok": true
+    },
+    {
+     "check": "signin",
+     "label": "Enter the security key again",
+     "ok": true
+    },
+    {
+     "check": "signin",
+     "label": "Submit",
+     "ok": true
+    },
+    {
+     "check": "main",
+     "label": "Enter the new task",
+     "ok": true
+    },
+    {
+     "check": "main",
+     "label": "Press Enter",
+     "ok": true
+    },
+    {
+     "check": "main",
+     "label": "Add it",
+     "ok": true
+    },
+    {
+     "check": "pod",
+     "label": "Open the app on a second device",
+     "ok": true
+    },
+    {
+     "check": "pod",
+     "label": "Open the sign-in page",
+     "ok": true
+    },
+    {
+     "check": "pod",
+     "label": "Enter the server",
+     "ok": true
+    },
+    {
+     "check": "pod",
+     "label": "Log in",
+     "ok": true
+    },
+    {
+     "check": "pod",
+     "label": "Enter the security key",
+     "ok": true
+    },
+    {
+     "check": "pod",
+     "label": "Submit",
+     "ok": true
+    },
+    {
+     "check": "pod",
+     "label": "Open the tasks",
+     "ok": true
+    }
+   ]
+  },
+  {
+   "slug": "umai",
+   "name": "Umai",
+   "url": "https://umai.noeldemartin.com",
+   "state": "passed",
+   "at": "2026-12-30T14:29:35.722Z",
+   "does": "Adds a recipe",
+   "insight": "A recipe written before signing in moves to the pod and shows up on another device.",
+   "checks": {
+    "open": "passed",
+    "signin": "passed",
+    "main": "passed",
+    "pod": "passed"
+   },
+   "seconds": 19,
+   "steps": [
+    {
+     "check": "open",
+     "label": "Open the app",
+     "ok": true
+    },
+    {
+     "check": "main",
+     "label": "Create the first recipe",
+     "ok": true
+    },
+    {
+     "check": "main",
+     "label": "Create from scratch",
+     "ok": true
+    },
+    {
+     "check": "main",
+     "label": "Enter the name",
+     "ok": true
+    },
+    {
+     "check": "main",
+     "label": "Create the recipe",
+     "ok": true
+    },
+    {
+     "check": "signin",
+     "label": "Open the connection",
+     "ok": true
+    },
+    {
+     "check": "signin",
+     "label": "Enter the WebID",
+     "ok": true
+    },
+    {
+     "check": "signin",
+     "label": "Log in",
+     "ok": true
+    },
+    {
+     "check": "signin",
+     "label": "Continue",
+     "ok": true
+    },
+    {
+     "check": "pod",
+     "label": "Open the app on a second device",
+     "ok": true
+    },
+    {
+     "check": "pod",
+     "label": "Connect a pod",
+     "ok": true
+    },
+    {
+     "check": "pod",
+     "label": "Enter the WebID",
+     "ok": true
+    },
+    {
+     "check": "pod",
+     "label": "Log in",
+     "ok": true
+    }
+   ]
+  },
+  {
+   "slug": "vitalstats",
+   "name": "VitalStats",
+   "url": "https://vitalstats.apps.privatedatapod.com/",
+   "state": "failed",
+   "at": "2026-12-30T14:33:00.212Z",
+   "does": "Writes down blood pressure",
+   "insight": "The app says “Reading saved!” and the reading is in the pod, but the history stays empty: “No readings logged yet.” The pod in this test had no encrypted vault, which is part of a paid plan.",
+   "checks": {
+    "open": "passed",
+    "signin": "passed",
+    "main": "failed",
+    "pod": "not reached"
+   },
+   "seconds": 58,
+   "steps": [
+    {
+     "check": "open",
+     "label": "Open the app",
+     "ok": true
+    },
+    {
+     "check": "signin",
+     "label": "Enter the provider",
+     "ok": true
+    },
+    {
+     "check": "signin",
+     "label": "Sign in",
+     "ok": true
+    },
+    {
+     "check": "main",
+     "label": "Open the form",
+     "ok": true
+    },
+    {
+     "check": "main",
+     "label": "Enter the weight",
+     "ok": true
+    },
+    {
+     "check": "main",
+     "label": "Enter the upper value",
+     "ok": true
+    },
+    {
+     "check": "main",
+     "label": "Enter the lower value",
+     "ok": true
+    },
+    {
+     "check": "main",
+     "label": "Save",
+     "ok": true
+    },
+    {
+     "check": "main",
+     "label": "Open the history",
+     "ok": false
+    },
+    {
+     "check": "pod",
+     "label": "Open the app on a second device",
+     "ok": false
+    },
+    {
+     "check": "pod",
+     "label": "Enter the provider",
+     "ok": false
+    },
+    {
+     "check": "pod",
+     "label": "Sign in",
+     "ok": false
+    },
+    {
+     "check": "pod",
+     "label": "Open the history",
+     "ok": false
+    }
+   ],
+   "failed": {
+    "label": "Open the history",
+    "expected": "The reading in the history"
+   }
+  }
+ ],
+ "findings": [
+  {
+   "title": "Getting in is the hurdle",
+   "text": "Four of the five apps with a problem stop at signing in: one ignores the provider you type, one ends on a missing page, one waits forever when the pod is in a folder of its server, and one never loads its login button."
+  },
+  {
+   "title": "Once you are in, apps mostly do what they promise",
+   "text": "34 of the 35 apps we could sign in to did their main job. The exception says a reading is saved, but its history stays empty."
+  },
+  {
+   "title": "What you save really is in your pod",
+   "text": "In all 33 apps where we looked, the entry was there on a second device after signing in again."
+  },
+  {
+   "title": "Encryption asks for one more thing to remember",
+   "text": "Nine apps want a security key on every new device before they show your data. Without it, signing in alone isn't enough."
+  },
+  {
+   "title": "Not every listed app can still be used",
+   "text": "One address no longer exists and one hosted service has closed. Four more need a phone, a registration, a community membership or a pod on the internet, so our test can't get in."
+  },
+  {
+   "title": "What this doesn't tell you",
+   "text": "Each app was used in one way, with one kind of pod server (Community Solid Server), on one day. A tick means that this one way worked, not that everything in the app does."
+  }
+ ],
+ "pairs": [
+  {
+   "from": "Focus",
+   "to": "Leptum",
+   "does": "Finish a task",
+   "state": "failed",
+   "at": "2026-12-30T14:45:00Z",
+   "text": "A task made in Focus shows up in Leptum and can be finished there. Focus still shows it as open."
+  }
+ ]
+}

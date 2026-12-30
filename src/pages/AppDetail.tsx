@@ -45,6 +45,8 @@ import { PublishedShapes } from "@/components/PublishedShapes";
 import { regionsForImage, useRegions } from "@/lib/regions";
 import { deriveAppShape } from "@/lib/shapes";
 import { AppIcon } from "@/components/AppIcon";
+import { CopyButton } from "@/components/CopyButton";
+import { CATALOG_URL } from "@/config";
 import { BookmarkButton } from "@/components/BookmarkButton";
 import { useFormFactors, type FormFactor } from "@/lib/use-form-factor";
 import { usePasteImages } from "@/lib/use-paste-images";
@@ -904,13 +906,37 @@ export function AppDetail() {
             )}
             {app.rdf && (
               <Dialog open={rdfOpen} onOpenChange={setRdfOpen}>
-                <DialogContent className="max-w-2xl">
+                {/* The popup itself takes the focus, not its first button. */}
+                <DialogContent
+                  className="max-w-2xl outline-none"
+                  aria-describedby={undefined}
+                  onOpenAutoFocus={(e) => {
+                    e.preventDefault();
+                    (e.currentTarget as HTMLElement).focus();
+                  }}
+                >
                   <DialogHeader>
                     <DialogTitle>RDF for {app.name}</DialogTitle>
                   </DialogHeader>
                   <pre className="max-h-[60vh] overflow-auto rounded-lg bg-secondary p-4 text-xs">
                     {app.rdf}
                   </pre>
+                  <div className="min-w-0 text-sm">
+                    <p className="font-medium">Where to get it</p>
+                    <div className="mt-1 flex items-center gap-2">
+                      <a href={CATALOG_URL} target="_blank" rel="noopener" className="min-w-0 flex-1 font-mono text-xs underline underline-offset-4 [overflow-wrap:anywhere]">
+                        {CATALOG_URL}
+                      </a>
+                      <CopyButton text={CATALOG_URL} label="Copy the address of the file" />
+                    </div>
+                    <p className="text-muted-foreground">
+                      This public file has all apps, as Turtle or JSON-LD. Look for{" "}
+                      <code className="text-xs text-foreground [overflow-wrap:anywhere]">{app.id}</code>.{" "}
+                      <Link to="/data" className="text-foreground underline underline-offset-4">
+                        More about the data
+                      </Link>
+                    </p>
+                  </div>
                 </DialogContent>
               </Dialog>
             )}

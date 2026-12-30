@@ -12,7 +12,6 @@
   },
   "dependencies": {
     "@inrupt/solid-client": "^2.1.2",
-    "@inrupt/solid-client-authn-browser": "^2.3.0",
     "@journey-viewer/design-system": "0.1.0",
     "@journey-viewer/ujg-jsonld": "0.1.0",
     "@journey-viewer/viewer": "0.1.0",

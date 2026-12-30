@@ -1,0 +1,524 @@
+@prefix acl: <http://www.w3.org/ns/auth/acl#>.
+@prefix as: <https://www.w3.org/ns/activitystreams#>.
+@prefix dcterms: <http://purl.org/dc/terms/>.
+@prefix foaf: <http://xmlns.com/foaf/0.1/>.
+@prefix ldp: <http://www.w3.org/ns/ldp#>.
+@prefix oa: <http://www.w3.org/ns/oa#>.
+@prefix pim: <http://www.w3.org/ns/pim/space#>.
+@prefix rdf: <http://www.w3.org/1999/02/22-rdf-syntax-ns#>.
+@prefix schema: <https://schema.org/>.
+@prefix sdo: <http://schema.org/>.
+@prefix sh: <http://www.w3.org/ns/shacl#>.
+@prefix skos: <http://www.w3.org/2004/02/skos/core#>.
+@prefix solid: <http://www.w3.org/ns/solid/terms#>.
+@prefix vcard: <http://www.w3.org/2006/vcard/ns#>.
+@prefix ws: <http://www.w3.org/ns/pim/space#>.
+@prefix xsd: <http://www.w3.org/2001/XMLSchema#>.
+
+# What dokieli asks the pod for at each step of its journey. A step or transition has actions
+# (sdo:potentialAction); each names method, address and the shape of the data. Web annotations on a step
+# (oa:Annotation) say which terms its screen shows or lets you change.
+<> dcterms:title "dokieli: requests to the pod"@en;
+  dcterms:source <https://github.com/dokieli/dokieli/tree/c647b7cbc205a9797dad4c8300891da8f49c63a8>;
+  dcterms:requires <dokieli.ujg.jsonld>.
+
+<#app-reading-shown> a oa:Annotation; oa:motivatedBy oa:describing; oa:hasTarget <urn:ujg:dokieli:app-reading>;
+  oa:hasBody dcterms:title, schema:description, schema:author, schema:license.
+<#app-denied-shown> a oa:Annotation; oa:motivatedBy oa:describing; oa:hasTarget <urn:ujg:dokieli:app-denied>;
+  oa:hasBody dcterms:title, schema:description.
+<#signin-in-shown> a oa:Annotation; oa:motivatedBy oa:describing; oa:hasTarget <urn:ujg:dokieli:signin-in>;
+  oa:hasBody foaf:name, foaf:img.
+<#write-editor-shown> a oa:Annotation; oa:motivatedBy oa:describing; oa:hasTarget <urn:ujg:dokieli:write-editor>;
+  oa:hasBody ldp:inbox.
+<#write-editor-edited> a oa:Annotation; oa:motivatedBy oa:editing; oa:hasTarget <urn:ujg:dokieli:write-editor>;
+  oa:hasBody dcterms:title, schema:description.
+<#write-toolbar-shown> a oa:Annotation; oa:motivatedBy oa:describing; oa:hasTarget <urn:ujg:dokieli:write-toolbar>;
+  oa:hasBody ldp:inbox.
+<#write-toolbar-edited> a oa:Annotation; oa:motivatedBy oa:editing; oa:hasTarget <urn:ujg:dokieli:write-toolbar>;
+  oa:hasBody dcterms:title, schema:description.
+<#write-slash-shown> a oa:Annotation; oa:motivatedBy oa:describing; oa:hasTarget <urn:ujg:dokieli:write-slash>;
+  oa:hasBody ldp:inbox.
+<#write-slash-edited> a oa:Annotation; oa:motivatedBy oa:editing; oa:hasTarget <urn:ujg:dokieli:write-slash>;
+  oa:hasBody dcterms:title, schema:description.
+<#write-offline-shown> a oa:Annotation; oa:motivatedBy oa:describing; oa:hasTarget <urn:ujg:dokieli:write-offline>;
+  oa:hasBody ldp:inbox.
+<#write-offline-edited> a oa:Annotation; oa:motivatedBy oa:editing; oa:hasTarget <urn:ujg:dokieli:write-offline>;
+  oa:hasBody dcterms:title, schema:description.
+<#write-preview-shown> a oa:Annotation; oa:motivatedBy oa:describing; oa:hasTarget <urn:ujg:dokieli:write-preview>;
+  oa:hasBody dcterms:title, schema:description, dcterms:modified, ldp:inbox.
+<#save-dialog-shown> a oa:Annotation; oa:motivatedBy oa:describing; oa:hasTarget <urn:ujg:dokieli:save-dialog>;
+  oa:hasBody ldp:contains, dcterms:modified.
+<#save-options-shown> a oa:Annotation; oa:motivatedBy oa:describing; oa:hasTarget <urn:ujg:dokieli:save-options>;
+  oa:hasBody ldp:contains, dcterms:modified.
+<#open-browse-shown> a oa:Annotation; oa:motivatedBy oa:describing; oa:hasTarget <urn:ujg:dokieli:open-browse>;
+  oa:hasBody ldp:contains.
+<#annotate-toolbar-shown> a oa:Annotation; oa:motivatedBy oa:describing; oa:hasTarget <urn:ujg:dokieli:annotate-toolbar>;
+  oa:hasBody dcterms:title, schema:description.
+<#annotate-form-shown> a oa:Annotation; oa:motivatedBy oa:describing; oa:hasTarget <urn:ujg:dokieli:annotate-form>;
+  oa:hasBody oa:exact, solid:instanceContainer.
+<#annotate-form-edited> a oa:Annotation; oa:motivatedBy oa:editing; oa:hasTarget <urn:ujg:dokieli:annotate-form>;
+  oa:hasBody rdf:value, dcterms:language, schema:license.
+<#annotate-nostore-edited> a oa:Annotation; oa:motivatedBy oa:editing; oa:hasTarget <urn:ujg:dokieli:annotate-nostore>;
+  oa:hasBody rdf:value, dcterms:language, schema:license.
+<#annotate-store-edited> a oa:Annotation; oa:motivatedBy oa:editing; oa:hasTarget <urn:ujg:dokieli:annotate-store>;
+  oa:hasBody solid:instanceContainer, acl:agentClass.
+<#annotate-shown-shown> a oa:Annotation; oa:motivatedBy oa:describing; oa:hasTarget <urn:ujg:dokieli:annotate-shown>;
+  oa:hasBody dcterms:title, schema:description, oa:exact.
+<#annotate-reply-shown> a oa:Annotation; oa:motivatedBy oa:describing; oa:hasTarget <urn:ujg:dokieli:annotate-reply>;
+  oa:hasBody oa:hasTarget.
+<#annotate-reply-edited> a oa:Annotation; oa:motivatedBy oa:editing; oa:hasTarget <urn:ujg:dokieli:annotate-reply>;
+  oa:hasBody rdf:value, dcterms:language, schema:license.
+<#share-dialog-shown> a oa:Annotation; oa:motivatedBy oa:describing; oa:hasTarget <urn:ujg:dokieli:share-dialog>;
+  oa:hasBody foaf:name, foaf:knows.
+<#share-dialog-edited> a oa:Annotation; oa:motivatedBy oa:editing; oa:hasTarget <urn:ujg:dokieli:share-dialog>;
+  oa:hasBody as:summary.
+<#share-sent-shown> a oa:Annotation; oa:motivatedBy oa:describing; oa:hasTarget <urn:ujg:dokieli:share-sent>;
+  oa:hasBody foaf:name.
+<#share-sent-edited> a oa:Annotation; oa:motivatedBy oa:editing; oa:hasTarget <urn:ujg:dokieli:share-sent>;
+  oa:hasBody as:summary.
+<#share-noaccess-shown> a oa:Annotation; oa:motivatedBy oa:describing; oa:hasTarget <urn:ujg:dokieli:share-noaccess>;
+  oa:hasBody foaf:name.
+<#share-noaccess-edited> a oa:Annotation; oa:motivatedBy oa:editing; oa:hasTarget <urn:ujg:dokieli:share-noaccess>;
+  oa:hasBody as:summary.
+<#permissions-dialog-shown> a oa:Annotation; oa:motivatedBy oa:describing; oa:hasTarget <urn:ujg:dokieli:permissions-dialog>;
+  oa:hasBody foaf:name, acl:agent, acl:mode.
+<#permissions-search-shown> a oa:Annotation; oa:motivatedBy oa:describing; oa:hasTarget <urn:ujg:dokieli:permissions-search>;
+  oa:hasBody foaf:name, acl:agent, acl:mode.
+<#permissions-changed-shown> a oa:Annotation; oa:motivatedBy oa:describing; oa:hasTarget <urn:ujg:dokieli:permissions-changed>;
+  oa:hasBody foaf:name, acl:agent.
+<#permissions-changed-edited> a oa:Annotation; oa:motivatedBy oa:editing; oa:hasTarget <urn:ujg:dokieli:permissions-changed>;
+  oa:hasBody acl:mode.
+<#permissions-updated-shown> a oa:Annotation; oa:motivatedBy oa:describing; oa:hasTarget <urn:ujg:dokieli:permissions-updated>;
+  oa:hasBody foaf:name, acl:agent, acl:mode.
+<#activities-panel-shown> a oa:Annotation; oa:motivatedBy oa:describing; oa:hasTarget <urn:ujg:dokieli:activities-panel>;
+  oa:hasBody rdf:value, oa:exact, dcterms:creator, dcterms:created.
+<#activities-answer-shown> a oa:Annotation; oa:motivatedBy oa:describing; oa:hasTarget <urn:ujg:dokieli:activities-answer>;
+  oa:hasBody rdf:value, oa:exact, dcterms:creator, dcterms:created.
+<#request-owner-shown> a oa:Annotation; oa:motivatedBy oa:describing; oa:hasTarget <urn:ujg:dokieli:request-owner>;
+  oa:hasBody foaf:name, acl:agent, acl:accessTo.
+<#request-allowed-shown> a oa:Annotation; oa:motivatedBy oa:describing; oa:hasTarget <urn:ujg:dokieli:request-allowed>;
+  oa:hasBody foaf:name.
+<#request-answer-shown> a oa:Annotation; oa:motivatedBy oa:describing; oa:hasTarget <urn:ujg:dokieli:request-answer>;
+  oa:hasBody as:object.
+
+<urn:ujg:dokieli:app-opening> sdo:potentialAction <#app-opening-1>.
+<#app-opening-1> a sdo:ReadAction; sdo:position 1; sdo:description "The document itself. What you may do with it is in the headers of the answer."@en;
+  sdo:target [ a sdo:EntryPoint; sdo:httpMethod "GET"; sdo:urlTemplate "{ownerPod}{folder}/{document}" ];
+  dcterms:conformsTo <#DocumentShape>;
+  dcterms:source <https://github.com/dokieli/dokieli/blob/c647b7cbc205a9797dad4c8300891da8f49c63a8/src/fetcher.js#L241>.
+
+<urn:ujg:dokieli:app-unreadable> sdo:potentialAction <#app-unreadable-1>.
+<#app-unreadable-1> a sdo:ReadAction; sdo:position 1; sdo:description "Refused, or not there."@en;
+  sdo:target [ a sdo:EntryPoint; sdo:httpMethod "GET"; sdo:urlTemplate "{ownerPod}{folder}/{document}" ];
+  dcterms:source <https://github.com/dokieli/dokieli/blob/c647b7cbc205a9797dad4c8300891da8f49c63a8/src/fetcher.js#L241>.
+
+<urn:ujg:dokieli:signin-webid> sdo:potentialAction <#signin-webid-1>.
+<#signin-webid-1> a sdo:ReadAction; sdo:position 1; sdo:description "Which provider to sign in with."@en;
+  sdo:target [ a sdo:EntryPoint; sdo:httpMethod "GET"; sdo:urlTemplate "{webid}" ];
+  dcterms:conformsTo <#ProfileShape>;
+  dcterms:source <https://github.com/dokieli/dokieli/blob/c647b7cbc205a9797dad4c8300891da8f49c63a8/src/graph.js#L1092>.
+
+<urn:ujg:dokieli:signin-in> sdo:potentialAction <#signin-in-1>, <#signin-in-2>, <#signin-in-3>, <#signin-in-4>, <#signin-in-5>, <#signin-in-6>.
+<#signin-in-1> a sdo:ReadAction; sdo:position 1; sdo:description "Name, picture, contacts, and where the pod, the inbox and the settings are."@en;
+  sdo:target [ a sdo:EntryPoint; sdo:httpMethod "GET"; sdo:urlTemplate "{webid}" ];
+  dcterms:conformsTo <#ProfileShape>;
+  dcterms:source <https://github.com/dokieli/dokieli/blob/c647b7cbc205a9797dad4c8300891da8f49c63a8/src/graph.js#L1092>.
+<#signin-in-2> a sdo:ReadAction; sdo:position 2; sdo:description "Only if the profile links it: where the private type index is."@en;
+  sdo:target [ a sdo:EntryPoint; sdo:httpMethod "GET"; sdo:urlTemplate "{pod}settings/prefs.ttl" ];
+  dcterms:conformsTo <#PreferencesShape>;
+  dcterms:source <https://github.com/dokieli/dokieli/blob/c647b7cbc205a9797dad4c8300891da8f49c63a8/src/graph.js#L1092>.
+<#signin-in-3> a sdo:ReadAction; sdo:position 3; sdo:description "Which files list your documents and private comments."@en;
+  sdo:target [ a sdo:EntryPoint; sdo:httpMethod "GET"; sdo:urlTemplate "{pod}settings/privateTypeIndex.ttl" ];
+  dcterms:conformsTo <#TypeRegistrationShape>;
+  dcterms:source <https://github.com/dokieli/dokieli/blob/c647b7cbc205a9797dad4c8300891da8f49c63a8/src/graph.js#L1320>.
+<#signin-in-4> a sdo:ReadAction; sdo:position 4; sdo:description "Where your public comments are."@en;
+  sdo:target [ a sdo:EntryPoint; sdo:httpMethod "GET"; sdo:urlTemplate "{pod}settings/publicTypeIndex.ttl" ];
+  dcterms:conformsTo <#TypeRegistrationShape>;
+  dcterms:source <https://github.com/dokieli/dokieli/blob/c647b7cbc205a9797dad4c8300891da8f49c63a8/src/graph.js#L1320>.
+<#signin-in-5> a sdo:ReadAction; sdo:position 5; sdo:description "Whether there are new messages. dokieli also asks the pod to say so when one arrives."@en;
+  sdo:target [ a sdo:EntryPoint; sdo:httpMethod "GET"; sdo:urlTemplate "{pod}inbox/" ];
+  dcterms:conformsTo <#ContainerShape>;
+  dcterms:source <https://github.com/dokieli/dokieli/blob/c647b7cbc205a9797dad4c8300891da8f49c63a8/src/userInbox.js#L99>.
+<#signin-in-6> a sdo:ReadAction; sdo:position 6; sdo:description "Each new message."@en;
+  sdo:target [ a sdo:EntryPoint; sdo:httpMethod "GET"; sdo:urlTemplate "{pod}inbox/{message}" ];
+  dcterms:conformsTo <#NoticeShape>;
+  dcterms:source <https://github.com/dokieli/dokieli/blob/c647b7cbc205a9797dad4c8300891da8f49c63a8/src/userInbox.js#L99>.
+
+<urn:ujg:dokieli:write-t3> sdo:potentialAction <#write-t3-1>.
+<#write-t3-1> a sdo:UpdateAction; sdo:position 1; sdo:description "Autosave: the whole document."@en;
+  sdo:target [ a sdo:EntryPoint; sdo:httpMethod "PUT"; sdo:urlTemplate "{ownerPod}{folder}/{document}" ];
+  dcterms:conformsTo <#DocumentShape>;
+  dcterms:source <https://github.com/dokieli/dokieli/blob/c647b7cbc205a9797dad4c8300891da8f49c63a8/src/fetcher.js#L629>.
+
+<urn:ujg:dokieli:save-dialog> sdo:potentialAction <#save-dialog-1>.
+<#save-dialog-1> a sdo:ReadAction; sdo:position 1; sdo:description "The folders and files to choose from."@en;
+  sdo:target [ a sdo:EntryPoint; sdo:httpMethod "GET"; sdo:urlTemplate "{pod}{folder}/" ];
+  dcterms:conformsTo <#ContainerShape>;
+  dcterms:source <https://github.com/dokieli/dokieli/blob/c647b7cbc205a9797dad4c8300891da8f49c63a8/src/fetcher.js#L241>.
+
+<urn:ujg:dokieli:save-refused> sdo:potentialAction <#save-refused-1>.
+<#save-refused-1> a sdo:UpdateAction; sdo:position 1; sdo:description "Refused by the pod."@en;
+  sdo:target [ a sdo:EntryPoint; sdo:httpMethod "PUT"; sdo:urlTemplate "{pod}{folder}/{document}" ];
+  dcterms:source <https://github.com/dokieli/dokieli/blob/c647b7cbc205a9797dad4c8300891da8f49c63a8/src/fetcher.js#L629>.
+
+<urn:ujg:dokieli:save-t1> sdo:potentialAction <#save-t1-1>.
+<#save-t1-1> a sdo:UpdateAction; sdo:position 1; sdo:description "The whole document."@en;
+  sdo:target [ a sdo:EntryPoint; sdo:httpMethod "PUT"; sdo:urlTemplate "{ownerPod}{folder}/{document}" ];
+  dcterms:conformsTo <#DocumentShape>;
+  dcterms:source <https://github.com/dokieli/dokieli/blob/c647b7cbc205a9797dad4c8300891da8f49c63a8/src/fetcher.js#L629>.
+
+<urn:ujg:dokieli:save-t11> sdo:potentialAction <#save-t11-1>, <#save-t11-2>, <#save-t11-3>, <#save-t11-4>, <#save-t11-5>, <#save-t11-6>, <#save-t11-7>, <#save-t11-8>, <#save-t11-9>, <#save-t11-10>.
+<#save-t11-1> a sdo:UpdateAction; sdo:position 1; sdo:description "The document as a web page that anyone with access can open without dokieli."@en;
+  sdo:target [ a sdo:EntryPoint; sdo:httpMethod "PUT"; sdo:urlTemplate "{pod}{folder}/{document}" ];
+  dcterms:conformsTo <#DocumentShape>;
+  dcterms:source <https://github.com/dokieli/dokieli/blob/c647b7cbc205a9797dad4c8300891da8f49c63a8/src/fetcher.js#L629>.
+<#save-t11-2> a sdo:UpdateAction; sdo:position 2; sdo:description "The first time: a list of your documents, for the search."@en;
+  sdo:target [ a sdo:EntryPoint; sdo:httpMethod "PUT"; sdo:urlTemplate "{pod}settings/documents.ttl" ];
+  dcterms:source <https://github.com/dokieli/dokieli/blob/c647b7cbc205a9797dad4c8300891da8f49c63a8/src/searchIndex.js#L123>.
+<#save-t11-3> a sdo:ReadAction; sdo:position 3; sdo:description "What is on the list."@en;
+  sdo:target [ a sdo:EntryPoint; sdo:httpMethod "GET"; sdo:urlTemplate "{pod}settings/documents.ttl" ];
+  dcterms:conformsTo <#DocumentEntryShape>;
+  dcterms:source <https://github.com/dokieli/dokieli/blob/c647b7cbc205a9797dad4c8300891da8f49c63a8/src/searchIndex.js#L123>.
+<#save-t11-4> a sdo:UpdateAction; sdo:position 4; sdo:description "Adds the document with title, people and date."@en;
+  sdo:target [ a sdo:EntryPoint; sdo:httpMethod "PATCH"; sdo:urlTemplate "{pod}settings/documents.ttl" ];
+  dcterms:conformsTo <#DocumentEntryShape>;
+  dcterms:source <https://github.com/dokieli/dokieli/blob/c647b7cbc205a9797dad4c8300891da8f49c63a8/src/searchIndex.js#L123>.
+<#save-t11-5> a sdo:UpdateAction; sdo:position 5; sdo:description "The first time: a file for settings."@en;
+  sdo:target [ a sdo:EntryPoint; sdo:httpMethod "PUT"; sdo:urlTemplate "{pod}settings/prefs.ttl" ];
+  dcterms:conformsTo <#PreferencesShape>;
+  dcterms:source <https://github.com/dokieli/dokieli/blob/c647b7cbc205a9797dad4c8300891da8f49c63a8/src/activity.js#L643>.
+<#save-t11-6> a sdo:UpdateAction; sdo:position 6; sdo:description "The first time: a private type index."@en;
+  sdo:target [ a sdo:EntryPoint; sdo:httpMethod "PUT"; sdo:urlTemplate "{pod}settings/privateTypeIndex.ttl" ];
+  dcterms:source <https://github.com/dokieli/dokieli/blob/c647b7cbc205a9797dad4c8300891da8f49c63a8/src/activity.js#L660>.
+<#save-t11-7> a sdo:UpdateAction; sdo:position 7; sdo:description "Links the private type index."@en;
+  sdo:target [ a sdo:EntryPoint; sdo:httpMethod "PATCH"; sdo:urlTemplate "{pod}settings/prefs.ttl" ];
+  dcterms:conformsTo <#PreferencesShape>;
+  dcterms:source <https://github.com/dokieli/dokieli/blob/c647b7cbc205a9797dad4c8300891da8f49c63a8/src/activity.js#L660>.
+<#save-t11-8> a sdo:UpdateAction; sdo:position 8; sdo:description "Links the settings file from your profile."@en;
+  sdo:target [ a sdo:EntryPoint; sdo:httpMethod "PATCH"; sdo:urlTemplate "{webid}" ];
+  dcterms:conformsTo <#ProfileShape>;
+  dcterms:source <https://github.com/dokieli/dokieli/blob/c647b7cbc205a9797dad4c8300891da8f49c63a8/src/activity.js#L643>.
+<#save-t11-9> a sdo:UpdateAction; sdo:position 9; sdo:description "Enters where the list of documents is."@en;
+  sdo:target [ a sdo:EntryPoint; sdo:httpMethod "PATCH"; sdo:urlTemplate "{pod}settings/privateTypeIndex.ttl" ];
+  dcterms:conformsTo <#TypeRegistrationShape>;
+  dcterms:source <https://github.com/dokieli/dokieli/blob/c647b7cbc205a9797dad4c8300891da8f49c63a8/src/activity.js#L703>.
+<#save-t11-10> a sdo:UpdateAction; sdo:position 10; sdo:description "Only you may read the list, the settings and the private type index."@en;
+  sdo:target [ a sdo:EntryPoint; sdo:httpMethod "PATCH"; sdo:urlTemplate "{pod}settings/{file}.acl" ];
+  dcterms:conformsTo <#AuthorizationShape>;
+  dcterms:source <https://github.com/dokieli/dokieli/blob/c647b7cbc205a9797dad4c8300891da8f49c63a8/src/wac.js#L140>.
+
+<urn:ujg:dokieli:open-browse> sdo:potentialAction <#open-browse-1>.
+<#open-browse-1> a sdo:ReadAction; sdo:position 1; sdo:description "What is in the folder."@en;
+  sdo:target [ a sdo:EntryPoint; sdo:httpMethod "GET"; sdo:urlTemplate "{pod}{folder}/" ];
+  dcterms:conformsTo <#ContainerShape>;
+  dcterms:source <https://github.com/dokieli/dokieli/blob/c647b7cbc205a9797dad4c8300891da8f49c63a8/src/fetcher.js#L241>.
+
+<urn:ujg:dokieli:open-error> sdo:potentialAction <#open-error-1>.
+<#open-error-1> a sdo:ReadAction; sdo:position 1; sdo:description "Refused, or not there."@en;
+  sdo:target [ a sdo:EntryPoint; sdo:httpMethod "GET"; sdo:urlTemplate "{ownerPod}{folder}/" ];
+  dcterms:source <https://github.com/dokieli/dokieli/blob/c647b7cbc205a9797dad4c8300891da8f49c63a8/src/fetcher.js#L241>.
+
+<urn:ujg:dokieli:annotate-store> sdo:potentialAction <#annotate-store-1>.
+<#annotate-store-1> a sdo:ReadAction; sdo:position 1; sdo:description "Folders to choose from."@en;
+  sdo:target [ a sdo:EntryPoint; sdo:httpMethod "GET"; sdo:urlTemplate "{pod}" ];
+  dcterms:conformsTo <#ContainerShape>;
+  dcterms:source <https://github.com/dokieli/dokieli/blob/c647b7cbc205a9797dad4c8300891da8f49c63a8/src/fetcher.js#L241>.
+
+<urn:ujg:dokieli:annotate-t8> sdo:potentialAction <#annotate-t8-1>, <#annotate-t8-2>, <#annotate-t8-3>, <#annotate-t8-4>, <#annotate-t8-5>, <#annotate-t8-6>.
+<#annotate-t8-1> a sdo:UpdateAction; sdo:position 1; sdo:description "Makes the folder. annotations/ is suggested; any name works."@en;
+  sdo:target [ a sdo:EntryPoint; sdo:httpMethod "PUT"; sdo:urlTemplate "{pod}{folder}/" ];
+  dcterms:source <https://github.com/dokieli/dokieli/blob/c647b7cbc205a9797dad4c8300891da8f49c63a8/src/activity.js#L720>.
+<#annotate-t8-2> a sdo:UpdateAction; sdo:position 2; sdo:description "Who can read what is in it: everyone, or only you."@en;
+  sdo:target [ a sdo:EntryPoint; sdo:httpMethod "PATCH"; sdo:urlTemplate "{pod}{folder}/.acl" ];
+  dcterms:conformsTo <#AuthorizationShape>;
+  dcterms:source <https://github.com/dokieli/dokieli/blob/c647b7cbc205a9797dad4c8300891da8f49c63a8/src/wac.js#L111>.
+<#annotate-t8-3> a sdo:UpdateAction; sdo:position 3; sdo:description "The first time: a public type index."@en;
+  sdo:target [ a sdo:EntryPoint; sdo:httpMethod "PUT"; sdo:urlTemplate "{pod}settings/publicTypeIndex.ttl" ];
+  dcterms:source <https://github.com/dokieli/dokieli/blob/c647b7cbc205a9797dad4c8300891da8f49c63a8/src/activity.js#L660>.
+<#annotate-t8-4> a sdo:UpdateAction; sdo:position 4; sdo:description "Everyone may read it."@en;
+  sdo:target [ a sdo:EntryPoint; sdo:httpMethod "PATCH"; sdo:urlTemplate "{pod}settings/publicTypeIndex.ttl.acl" ];
+  dcterms:conformsTo <#AuthorizationShape>;
+  dcterms:source <https://github.com/dokieli/dokieli/blob/c647b7cbc205a9797dad4c8300891da8f49c63a8/src/wac.js#L140>.
+<#annotate-t8-5> a sdo:UpdateAction; sdo:position 5; sdo:description "Links the type index from your profile."@en;
+  sdo:target [ a sdo:EntryPoint; sdo:httpMethod "PATCH"; sdo:urlTemplate "{webid}" ];
+  dcterms:conformsTo <#ProfileShape>;
+  dcterms:source <https://github.com/dokieli/dokieli/blob/c647b7cbc205a9797dad4c8300891da8f49c63a8/src/activity.js#L660>.
+<#annotate-t8-6> a sdo:UpdateAction; sdo:position 6; sdo:description "Enters the folder as the place of your comments."@en;
+  sdo:target [ a sdo:EntryPoint; sdo:httpMethod "PATCH"; sdo:urlTemplate "{pod}settings/publicTypeIndex.ttl" ];
+  dcterms:conformsTo <#TypeRegistrationShape>;
+  dcterms:source <https://github.com/dokieli/dokieli/blob/c647b7cbc205a9797dad4c8300891da8f49c63a8/src/activity.js#L703>.
+
+<urn:ujg:dokieli:annotate-t10> sdo:potentialAction <#annotate-t10-1>, <#annotate-t10-2>, <#annotate-t10-3>, <#annotate-t10-4>, <#annotate-t10-5>, <#annotate-t10-6>.
+<#annotate-t10-1> a sdo:CreateAction; sdo:position 1; sdo:description "The comment, with the passage it belongs to."@en;
+  sdo:target [ a sdo:EntryPoint; sdo:httpMethod "POST"; sdo:urlTemplate "{pod}{folder}/" ];
+  dcterms:conformsTo <#CommentShape>;
+  dcterms:source <https://github.com/dokieli/dokieli/blob/c647b7cbc205a9797dad4c8300891da8f49c63a8/src/activity.js#L514>.
+<#annotate-t10-2> a sdo:UpdateAction; sdo:position 2; sdo:description "Who can read it."@en;
+  sdo:target [ a sdo:EntryPoint; sdo:httpMethod "PATCH"; sdo:urlTemplate "{pod}{folder}/{comment}.acl" ];
+  dcterms:conformsTo <#AuthorizationShape>;
+  dcterms:source <https://github.com/dokieli/dokieli/blob/c647b7cbc205a9797dad4c8300891da8f49c63a8/src/wac.js#L140>.
+<#annotate-t10-3> a sdo:UpdateAction; sdo:position 3; sdo:description "A list of your comments: what they are about, when and which kind. The text stays in the comment."@en;
+  sdo:target [ a sdo:EntryPoint; sdo:httpMethod "PATCH"; sdo:urlTemplate "{pod}{folder}/index.ttl" ];
+  dcterms:conformsTo <#CommentEntryShape>;
+  dcterms:source <https://github.com/dokieli/dokieli/blob/c647b7cbc205a9797dad4c8300891da8f49c63a8/src/activity.js#L784>.
+<#annotate-t10-4> a sdo:UpdateAction; sdo:position 4; sdo:description "A list of public comments can be read by everyone."@en;
+  sdo:target [ a sdo:EntryPoint; sdo:httpMethod "PATCH"; sdo:urlTemplate "{pod}{folder}/index.ttl.acl" ];
+  dcterms:conformsTo <#AuthorizationShape>;
+  dcterms:source <https://github.com/dokieli/dokieli/blob/c647b7cbc205a9797dad4c8300891da8f49c63a8/src/wac.js#L140>.
+<#annotate-t10-5> a sdo:UpdateAction; sdo:position 5; sdo:description "Enters where the list is."@en;
+  sdo:target [ a sdo:EntryPoint; sdo:httpMethod "PATCH"; sdo:urlTemplate "{pod}settings/publicTypeIndex.ttl" ];
+  dcterms:conformsTo <#TypeRegistrationShape>;
+  dcterms:source <https://github.com/dokieli/dokieli/blob/c647b7cbc205a9797dad4c8300891da8f49c63a8/src/activity.js#L703>.
+<#annotate-t10-6> a sdo:CreateAction; sdo:position 6; sdo:description "Tells the document’s inbox."@en;
+  sdo:target [ a sdo:EntryPoint; sdo:httpMethod "POST"; sdo:urlTemplate "{ownerPod}{folder}/{document}-inbox/" ];
+  dcterms:conformsTo <#NoticeShape>;
+  dcterms:source <https://github.com/dokieli/dokieli/blob/c647b7cbc205a9797dad4c8300891da8f49c63a8/src/activity.js#L446>.
+
+<urn:ujg:dokieli:annotate-shown> sdo:potentialAction <#annotate-shown-1>.
+<#annotate-shown-1> a sdo:ReadAction; sdo:position 1; sdo:description "The comment, read back to show it."@en;
+  sdo:target [ a sdo:EntryPoint; sdo:httpMethod "GET"; sdo:urlTemplate "{pod}{folder}/{comment}" ];
+  dcterms:conformsTo <#CommentShape>;
+  dcterms:source <https://github.com/dokieli/dokieli/blob/c647b7cbc205a9797dad4c8300891da8f49c63a8/src/activity.js#L2282>.
+
+<urn:ujg:dokieli:annotate-reply> sdo:potentialAction <#annotate-reply-1>.
+<#annotate-reply-1> a sdo:ReadAction; sdo:position 1; sdo:description "Folders to choose from."@en;
+  sdo:target [ a sdo:EntryPoint; sdo:httpMethod "GET"; sdo:urlTemplate "{pod}" ];
+  dcterms:conformsTo <#ContainerShape>;
+  dcterms:source <https://github.com/dokieli/dokieli/blob/c647b7cbc205a9797dad4c8300891da8f49c63a8/src/fetcher.js#L241>.
+
+<urn:ujg:dokieli:annotate-t15> sdo:potentialAction <#annotate-t15-1>.
+<#annotate-t15-1> a sdo:UpdateAction; sdo:position 1; sdo:description "The reply, as a small page of its own."@en;
+  sdo:target [ a sdo:EntryPoint; sdo:httpMethod "PUT"; sdo:urlTemplate "{pod}{folder}/{comment}.html" ];
+  dcterms:conformsTo <#CommentShape>;
+  dcterms:source <https://github.com/dokieli/dokieli/blob/c647b7cbc205a9797dad4c8300891da8f49c63a8/src/fetcher.js#L629>.
+
+<urn:ujg:dokieli:share-dialog> sdo:potentialAction <#share-dialog-1>, <#share-dialog-2>.
+<#share-dialog-1> a sdo:ReadAction; sdo:position 1; sdo:description "Who has access already. Without rules of its own, the folders above are asked in turn."@en;
+  sdo:target [ a sdo:EntryPoint; sdo:httpMethod "GET"; sdo:urlTemplate "{ownerPod}{folder}/{document}.acl" ];
+  dcterms:conformsTo <#AuthorizationShape>;
+  dcterms:source <https://github.com/dokieli/dokieli/blob/c647b7cbc205a9797dad4c8300891da8f49c63a8/src/wac.js#L57>.
+<#share-dialog-2> a sdo:ReadAction; sdo:position 2; sdo:description "Name and inbox of each contact."@en;
+  sdo:target [ a sdo:EntryPoint; sdo:httpMethod "GET"; sdo:urlTemplate "{theirWebid}" ];
+  dcterms:conformsTo <#ProfileShape>;
+  dcterms:source <https://github.com/dokieli/dokieli/blob/c647b7cbc205a9797dad4c8300891da8f49c63a8/src/graph.js#L1092>.
+
+<urn:ujg:dokieli:share-t8> sdo:potentialAction <#share-t8-1>.
+<#share-t8-1> a sdo:CreateAction; sdo:position 1; sdo:description "Tells each contact you ticked, with your note."@en;
+  sdo:target [ a sdo:EntryPoint; sdo:httpMethod "POST"; sdo:urlTemplate "{personPod}inbox/" ];
+  dcterms:conformsTo <#NoticeShape>;
+  dcterms:source <https://github.com/dokieli/dokieli/blob/c647b7cbc205a9797dad4c8300891da8f49c63a8/src/activity.js#L446>.
+
+<urn:ujg:dokieli:permissions-dialog> sdo:potentialAction <#permissions-dialog-1>, <#permissions-dialog-2>, <#permissions-dialog-3>, <#permissions-dialog-4>, <#permissions-dialog-5>.
+<#permissions-dialog-1> a sdo:ReadAction; sdo:position 1; sdo:description "The rules of the document, or those of the folder above."@en;
+  sdo:target [ a sdo:EntryPoint; sdo:httpMethod "GET"; sdo:urlTemplate "{ownerPod}{folder}/{document}.acl" ];
+  dcterms:conformsTo <#AuthorizationShape>;
+  dcterms:source <https://github.com/dokieli/dokieli/blob/c647b7cbc205a9797dad4c8300891da8f49c63a8/src/wac.js#L57>.
+<#permissions-dialog-2> a sdo:ReadAction; sdo:position 2; sdo:description "Name and picture of everyone with access."@en;
+  sdo:target [ a sdo:EntryPoint; sdo:httpMethod "GET"; sdo:urlTemplate "{theirWebid}" ];
+  dcterms:conformsTo <#ProfileShape>;
+  dcterms:source <https://github.com/dokieli/dokieli/blob/c647b7cbc205a9797dad4c8300891da8f49c63a8/src/graph.js#L1092>.
+<#permissions-dialog-3> a sdo:UpdateAction; sdo:position 3; sdo:description "Only with “Allow comments and access requests”: a folder for messages about this document."@en;
+  sdo:target [ a sdo:EntryPoint; sdo:httpMethod "PUT"; sdo:urlTemplate "{ownerPod}{folder}/{document}-inbox/" ];
+  dcterms:source <https://github.com/dokieli/dokieli/blob/c647b7cbc205a9797dad4c8300891da8f49c63a8/src/documentInbox.js#L182>.
+<#permissions-dialog-4> a sdo:UpdateAction; sdo:position 4; sdo:description "You can read them; anyone signed in can add one."@en;
+  sdo:target [ a sdo:EntryPoint; sdo:httpMethod "PUT"; sdo:urlTemplate "{ownerPod}{folder}/{document}-inbox/.acl" ];
+  dcterms:conformsTo <#AuthorizationShape>;
+  dcterms:source <https://github.com/dokieli/dokieli/blob/c647b7cbc205a9797dad4c8300891da8f49c63a8/src/documentInbox.js#L196>.
+<#permissions-dialog-5> a sdo:UpdateAction; sdo:position 5; sdo:description "Says where that folder is, so other apps find it."@en;
+  sdo:target [ a sdo:EntryPoint; sdo:httpMethod "PATCH"; sdo:urlTemplate "{ownerPod}{folder}/{document}.meta" ];
+  dcterms:conformsTo <#DocumentInboxShape>;
+  dcterms:source <https://github.com/dokieli/dokieli/blob/c647b7cbc205a9797dad4c8300891da8f49c63a8/src/documentInbox.js#L219>.
+
+<urn:ujg:dokieli:permissions-t7> sdo:potentialAction <#permissions-t7-1>, <#permissions-t7-2>.
+<#permissions-t7-1> a sdo:UpdateAction; sdo:position 1; sdo:description "The new rules."@en;
+  sdo:target [ a sdo:EntryPoint; sdo:httpMethod "PATCH"; sdo:urlTemplate "{ownerPod}{folder}/{document}.acl" ];
+  dcterms:conformsTo <#AuthorizationShape>;
+  dcterms:source <https://github.com/dokieli/dokieli/blob/c647b7cbc205a9797dad4c8300891da8f49c63a8/src/wac.js#L140>.
+<#permissions-t7-2> a sdo:CreateAction; sdo:position 2; sdo:description "Only with “notify?”: tells the person."@en;
+  sdo:target [ a sdo:EntryPoint; sdo:httpMethod "POST"; sdo:urlTemplate "{personPod}inbox/" ];
+  dcterms:conformsTo <#NoticeShape>;
+  dcterms:source <https://github.com/dokieli/dokieli/blob/c647b7cbc205a9797dad4c8300891da8f49c63a8/src/activity.js#L446>.
+
+<urn:ujg:dokieli:activities-panel> sdo:potentialAction <#activities-panel-1>, <#activities-panel-2>, <#activities-panel-3>.
+<#activities-panel-1> a sdo:ReadAction; sdo:position 1; sdo:description "What came in about this document."@en;
+  sdo:target [ a sdo:EntryPoint; sdo:httpMethod "GET"; sdo:urlTemplate "{ownerPod}{folder}/{document}-inbox/" ];
+  dcterms:conformsTo <#ContainerShape>;
+  dcterms:source <https://github.com/dokieli/dokieli/blob/c647b7cbc205a9797dad4c8300891da8f49c63a8/src/activity.js#L1331>.
+<#activities-panel-2> a sdo:ReadAction; sdo:position 2; sdo:description "Each message."@en;
+  sdo:target [ a sdo:EntryPoint; sdo:httpMethod "GET"; sdo:urlTemplate "{ownerPod}{folder}/{document}-inbox/{message}" ];
+  dcterms:conformsTo <#NoticeShape>;
+  dcterms:source <https://github.com/dokieli/dokieli/blob/c647b7cbc205a9797dad4c8300891da8f49c63a8/src/activity.js#L1331>.
+<#activities-panel-3> a sdo:ReadAction; sdo:position 3; sdo:description "Each comment, from the pod of the person who wrote it."@en;
+  sdo:target [ a sdo:EntryPoint; sdo:httpMethod "GET"; sdo:urlTemplate "{personPod}{folder}/{comment}" ];
+  dcterms:conformsTo <#CommentShape>;
+  dcterms:source <https://github.com/dokieli/dokieli/blob/c647b7cbc205a9797dad4c8300891da8f49c63a8/src/activity.js#L2282>.
+
+<urn:ujg:dokieli:request-sending> sdo:potentialAction <#request-sending-1>.
+<#request-sending-1> a sdo:CreateAction; sdo:position 1; sdo:description "Who asks, and for which rights."@en;
+  sdo:target [ a sdo:EntryPoint; sdo:httpMethod "POST"; sdo:urlTemplate "{ownerPod}{folder}/{document}-inbox/" ];
+  dcterms:conformsTo <#AccessRequestShape>;
+  dcterms:source <https://github.com/dokieli/dokieli/blob/c647b7cbc205a9797dad4c8300891da8f49c63a8/src/accessRequest.js#L29>.
+
+<urn:ujg:dokieli:request-owner> sdo:potentialAction <#request-owner-1>, <#request-owner-2>.
+<#request-owner-1> a sdo:ReadAction; sdo:position 1; sdo:description "What came in."@en;
+  sdo:target [ a sdo:EntryPoint; sdo:httpMethod "GET"; sdo:urlTemplate "{ownerPod}{folder}/{document}-inbox/" ];
+  dcterms:conformsTo <#ContainerShape>;
+  dcterms:source <https://github.com/dokieli/dokieli/blob/c647b7cbc205a9797dad4c8300891da8f49c63a8/src/activity.js#L1331>.
+<#request-owner-2> a sdo:ReadAction; sdo:position 2; sdo:description "The request."@en;
+  sdo:target [ a sdo:EntryPoint; sdo:httpMethod "GET"; sdo:urlTemplate "{ownerPod}{folder}/{document}-inbox/{message}" ];
+  dcterms:conformsTo <#AccessRequestShape>;
+  dcterms:source <https://github.com/dokieli/dokieli/blob/c647b7cbc205a9797dad4c8300891da8f49c63a8/src/activity.js#L1331>.
+
+<urn:ujg:dokieli:request-t5> sdo:potentialAction <#request-t5-1>, <#request-t5-2>, <#request-t5-3>, <#request-t5-4>.
+<#request-t5-1> a sdo:ReadAction; sdo:position 1; sdo:description "The rules as they are."@en;
+  sdo:target [ a sdo:EntryPoint; sdo:httpMethod "GET"; sdo:urlTemplate "{ownerPod}{folder}/{document}.acl" ];
+  dcterms:conformsTo <#AuthorizationShape>;
+  dcterms:source <https://github.com/dokieli/dokieli/blob/c647b7cbc205a9797dad4c8300891da8f49c63a8/src/wac.js#L57>.
+<#request-t5-2> a sdo:UpdateAction; sdo:position 2; sdo:description "Adds the person."@en;
+  sdo:target [ a sdo:EntryPoint; sdo:httpMethod "PATCH"; sdo:urlTemplate "{ownerPod}{folder}/{document}.acl" ];
+  dcterms:conformsTo <#AuthorizationShape>;
+  dcterms:source <https://github.com/dokieli/dokieli/blob/c647b7cbc205a9797dad4c8300891da8f49c63a8/src/wac.js#L140>.
+<#request-t5-3> a sdo:CreateAction; sdo:position 3; sdo:description "Tells them."@en;
+  sdo:target [ a sdo:EntryPoint; sdo:httpMethod "POST"; sdo:urlTemplate "{personPod}inbox/" ];
+  dcterms:conformsTo <#NoticeShape>;
+  dcterms:source <https://github.com/dokieli/dokieli/blob/c647b7cbc205a9797dad4c8300891da8f49c63a8/src/activity.js#L446>.
+<#request-t5-4> a sdo:DeleteAction; sdo:position 4; sdo:description "Takes the request out of the inbox."@en;
+  sdo:target [ a sdo:EntryPoint; sdo:httpMethod "DELETE"; sdo:urlTemplate "{ownerPod}{folder}/{document}-inbox/{message}" ];
+  dcterms:source <https://github.com/dokieli/dokieli/blob/c647b7cbc205a9797dad4c8300891da8f49c63a8/src/fetcher.js#L115>.
+
+<urn:ujg:dokieli:request-answer> sdo:potentialAction <#request-answer-1>, <#request-answer-2>.
+<#request-answer-1> a sdo:ReadAction; sdo:position 1; sdo:description "New messages."@en;
+  sdo:target [ a sdo:EntryPoint; sdo:httpMethod "GET"; sdo:urlTemplate "{pod}inbox/" ];
+  dcterms:conformsTo <#ContainerShape>;
+  dcterms:source <https://github.com/dokieli/dokieli/blob/c647b7cbc205a9797dad4c8300891da8f49c63a8/src/userInbox.js#L99>.
+<#request-answer-2> a sdo:ReadAction; sdo:position 2; sdo:description "The answer."@en;
+  sdo:target [ a sdo:EntryPoint; sdo:httpMethod "GET"; sdo:urlTemplate "{pod}inbox/{message}" ];
+  dcterms:conformsTo <#NoticeShape>;
+  dcterms:source <https://github.com/dokieli/dokieli/blob/c647b7cbc205a9797dad4c8300891da8f49c63a8/src/userInbox.js#L99>.
+
+<urn:ujg:dokieli:delete-refused> sdo:potentialAction <#delete-refused-1>.
+<#delete-refused-1> a sdo:DeleteAction; sdo:position 1; sdo:description "Refused by the pod."@en;
+  sdo:target [ a sdo:EntryPoint; sdo:httpMethod "DELETE"; sdo:urlTemplate "{ownerPod}{folder}/{document}" ];
+  dcterms:source <https://github.com/dokieli/dokieli/blob/c647b7cbc205a9797dad4c8300891da8f49c63a8/src/fetcher.js#L115>.
+
+<urn:ujg:dokieli:delete-t1> sdo:potentialAction <#delete-t1-1>, <#delete-t1-2>, <#delete-t1-3>.
+<#delete-t1-1> a sdo:DeleteAction; sdo:position 1; sdo:description "Deletes the document."@en;
+  sdo:target [ a sdo:EntryPoint; sdo:httpMethod "DELETE"; sdo:urlTemplate "{ownerPod}{folder}/{document}" ];
+  dcterms:source <https://github.com/dokieli/dokieli/blob/c647b7cbc205a9797dad4c8300891da8f49c63a8/src/fetcher.js#L115>.
+<#delete-t1-2> a sdo:ReadAction; sdo:position 2; sdo:description "What is on your list of documents."@en;
+  sdo:target [ a sdo:EntryPoint; sdo:httpMethod "GET"; sdo:urlTemplate "{pod}settings/documents.ttl" ];
+  dcterms:conformsTo <#DocumentEntryShape>;
+  dcterms:source <https://github.com/dokieli/dokieli/blob/c647b7cbc205a9797dad4c8300891da8f49c63a8/src/searchIndex.js#L163>.
+<#delete-t1-3> a sdo:UpdateAction; sdo:position 3; sdo:description "Takes the document off the list."@en;
+  sdo:target [ a sdo:EntryPoint; sdo:httpMethod "PATCH"; sdo:urlTemplate "{pod}settings/documents.ttl" ];
+  dcterms:conformsTo <#DocumentEntryShape>;
+  dcterms:source <https://github.com/dokieli/dokieli/blob/c647b7cbc205a9797dad4c8300891da8f49c63a8/src/searchIndex.js#L163>.
+
+<#ProfileShape> a sh:NodeShape; sh:name "Profile";
+  sh:property [ sh:path foaf:name; sh:order 0; sh:datatype xsd:string; sh:maxCount 1; sh:description "Other name terms, such as schema:name and vcard:fn, are read too."@en ];
+  sh:property [ sh:path foaf:img; sh:order 1; sh:nodeKind sh:IRI; sh:maxCount 1 ];
+  sh:property [ sh:path foaf:knows; sh:order 2; sh:nodeKind sh:IRI; sh:description "Your contacts."@en ];
+  sh:property [ sh:path pim:storage; sh:order 3; sh:nodeKind sh:IRI; sh:description "Where the pod is."@en ];
+  sh:property [ sh:path ldp:inbox; sh:order 4; sh:nodeKind sh:IRI; sh:maxCount 1; sh:description "Where messages for this person go."@en ];
+  sh:property [ sh:path solid:oidcIssuer; sh:order 5; sh:nodeKind sh:IRI; sh:description "The provider to sign in with."@en ];
+  sh:property [ sh:path solid:publicTypeIndex; sh:order 6; sh:nodeKind sh:IRI; sh:maxCount 1 ];
+  sh:property [ sh:path ws:preferencesFile; sh:order 7; sh:nodeKind sh:IRI; sh:maxCount 1 ].
+
+<#DocumentShape> a sh:NodeShape; sh:name "Document";
+  sh:targetClass schema:CreativeWork;
+  sh:property [ sh:path dcterms:title; sh:order 0; sh:datatype xsd:string; sh:maxCount 1 ];
+  sh:property [ sh:path schema:author; sh:order 1; sh:nodeKind sh:IRI ];
+  sh:property [ sh:path schema:editor; sh:order 2; sh:nodeKind sh:IRI ];
+  sh:property [ sh:path schema:description; sh:order 3; sh:datatype xsd:string; sh:maxCount 1; sh:description "The text, as a web page (HTML with RDFa)."@en ];
+  sh:property [ sh:path dcterms:modified; sh:order 4; sh:datatype xsd:dateTime; sh:maxCount 1 ];
+  sh:property [ sh:path schema:license; sh:order 5; sh:nodeKind sh:IRI; sh:maxCount 1 ];
+  sh:property [ sh:path ldp:inbox; sh:order 6; sh:nodeKind sh:IRI; sh:maxCount 1; sh:description "Where comments and requests go."@en ].
+
+<#DocumentEntryShape> a sh:NodeShape; sh:name "DocumentEntry";
+  sh:property [ sh:path dcterms:title; sh:order 0; sh:datatype xsd:string; sh:maxCount 1 ];
+  sh:property [ sh:path schema:author; sh:order 1; sh:nodeKind sh:IRI ];
+  sh:property [ sh:path schema:editor; sh:order 2; sh:nodeKind sh:IRI ];
+  sh:property [ sh:path dcterms:modified; sh:order 3; sh:datatype xsd:dateTime; sh:maxCount 1 ];
+  sh:property [ sh:path dcterms:creator; sh:order 4; sh:nodeKind sh:IRI; sh:maxCount 1; sh:description "You."@en ];
+  sh:property [ sh:path dcterms:format; sh:order 5; sh:datatype xsd:string; sh:maxCount 1 ].
+
+<#CommentShape> a sh:NodeShape; sh:name "Comment";
+  sh:targetClass oa:Annotation;
+  sh:property [ sh:path oa:hasBody; sh:order 0; sh:node <#TextShape> ];
+  sh:property [ sh:path oa:hasTarget; sh:order 1; sh:node <#PassageShape>; sh:minCount 1; sh:maxCount 1 ];
+  sh:property [ sh:path oa:motivatedBy; sh:order 2; sh:nodeKind sh:IRI; sh:minCount 1; sh:maxCount 1; sh:description "For example oa:replying, oa:assessing or oa:bookmarking."@en ];
+  sh:property [ sh:path dcterms:creator; sh:order 3; sh:nodeKind sh:IRI; sh:maxCount 1 ];
+  sh:property [ sh:path dcterms:created; sh:order 4; sh:datatype xsd:dateTime; sh:maxCount 1 ];
+  sh:property [ sh:path dcterms:rights; sh:order 5; sh:nodeKind sh:IRI; sh:maxCount 1 ];
+  sh:property [ sh:path schema:license; sh:order 6; sh:nodeKind sh:IRI; sh:maxCount 1 ].
+
+<#TextShape> a sh:NodeShape; sh:name "Text";
+  sh:targetClass oa:TextualBody;
+  sh:property [ sh:path rdf:value; sh:order 0; sh:datatype xsd:string; sh:minCount 1; sh:maxCount 1 ];
+  sh:property [ sh:path dcterms:language; sh:order 1; sh:datatype xsd:string; sh:maxCount 1 ];
+  sh:property [ sh:path oa:hasPurpose; sh:order 2; sh:nodeKind sh:IRI; sh:maxCount 1; sh:description "oa:tagging for tags."@en ].
+
+<#PassageShape> a sh:NodeShape; sh:name "Passage";
+  sh:property [ sh:path oa:hasSource; sh:order 0; sh:nodeKind sh:IRI; sh:minCount 1; sh:maxCount 1; sh:description "The document."@en ];
+  sh:property [ sh:path oa:hasSelector; sh:order 1; sh:node <#QuoteShape>; sh:maxCount 1 ].
+
+<#QuoteShape> a sh:NodeShape; sh:name "Quote";
+  sh:targetClass oa:TextQuoteSelector;
+  sh:property [ sh:path oa:exact; sh:order 0; sh:datatype xsd:string; sh:minCount 1; sh:maxCount 1 ];
+  sh:property [ sh:path oa:prefix; sh:order 1; sh:datatype xsd:string; sh:maxCount 1 ];
+  sh:property [ sh:path oa:suffix; sh:order 2; sh:datatype xsd:string; sh:maxCount 1 ].
+
+<#CommentEntryShape> a sh:NodeShape; sh:name "CommentEntry";
+  sh:targetClass oa:Annotation;
+  sh:property [ sh:path oa:hasTarget; sh:order 0; sh:nodeKind sh:IRI; sh:minCount 1; sh:maxCount 1 ];
+  sh:property [ sh:path as:context; sh:order 1; sh:nodeKind sh:IRI; sh:maxCount 1 ];
+  sh:property [ sh:path dcterms:created; sh:order 2; sh:datatype xsd:dateTime; sh:maxCount 1 ];
+  sh:property [ sh:path dcterms:modified; sh:order 3; sh:datatype xsd:dateTime; sh:maxCount 1 ];
+  sh:property [ sh:path dcterms:creator; sh:order 4; sh:nodeKind sh:IRI; sh:maxCount 1 ];
+  sh:property [ sh:path oa:motivatedBy; sh:order 5; sh:nodeKind sh:IRI; sh:maxCount 1 ];
+  sh:property [ sh:path schema:keywords; sh:order 6; sh:datatype xsd:string ].
+
+<#NoticeShape> a sh:NodeShape; sh:name "Notice";
+  sh:property [ sh:path as:actor; sh:order 0; sh:nodeKind sh:IRI; sh:maxCount 1; sh:description "Who sends it."@en ];
+  sh:property [ sh:path as:object; sh:order 1; sh:nodeKind sh:IRI; sh:minCount 1; sh:maxCount 1; sh:description "The document or comment it is about."@en ];
+  sh:property [ sh:path as:target; sh:order 2; sh:nodeKind sh:IRI; sh:maxCount 1 ];
+  sh:property [ sh:path as:summary; sh:order 3; sh:datatype xsd:string; sh:maxCount 1; sh:description "Your note."@en ];
+  sh:property [ sh:path as:to; sh:order 4; sh:nodeKind sh:IRI; sh:maxCount 1 ];
+  sh:property [ sh:path schema:license; sh:order 5; sh:nodeKind sh:IRI; sh:maxCount 1 ].
+
+<#AccessRequestShape> a sh:NodeShape; sh:name "AccessRequest";
+  sh:targetClass as:Request;
+  sh:property [ sh:path as:actor; sh:order 0; sh:nodeKind sh:IRI; sh:maxCount 1 ];
+  sh:property [ sh:path as:object; sh:order 1; sh:node <#WishShape>; sh:minCount 1; sh:maxCount 1 ].
+
+<#WishShape> a sh:NodeShape; sh:name "Wish";
+  sh:targetClass acl:Authorization;
+  sh:property [ sh:path acl:agent; sh:order 0; sh:nodeKind sh:IRI; sh:minCount 1; sh:maxCount 1; sh:description "Who asks."@en ];
+  sh:property [ sh:path acl:accessTo; sh:order 1; sh:nodeKind sh:IRI; sh:minCount 1; sh:maxCount 1; sh:description "The document."@en ];
+  sh:property [ sh:path acl:mode; sh:order 2; sh:nodeKind sh:IRI; sh:minCount 1; sh:description "acl:Read and acl:Write."@en ].
+
+<#ContainerShape> a sh:NodeShape; sh:name "Container";
+  sh:targetClass ldp:Container;
+  sh:property [ sh:path ldp:contains; sh:order 0; sh:nodeKind sh:IRI ];
+  sh:property [ sh:path dcterms:modified; sh:order 1; sh:datatype xsd:dateTime; sh:maxCount 1 ].
+
+<#AuthorizationShape> a sh:NodeShape; sh:name "Authorization";
+  sh:targetClass acl:Authorization;
+  sh:property [ sh:path acl:accessTo; sh:order 0; sh:nodeKind sh:IRI ];
+  sh:property [ sh:path acl:default; sh:order 1; sh:nodeKind sh:IRI; sh:description "Set on a folder: the rule also counts for what is inside."@en ];
+  sh:property [ sh:path acl:agent; sh:order 2; sh:nodeKind sh:IRI ];
+  sh:property [ sh:path acl:agentClass; sh:order 3; sh:nodeKind sh:IRI ];
+  sh:property [ sh:path acl:mode; sh:order 4; sh:nodeKind sh:IRI; sh:minCount 1 ].
+
+<#TypeRegistrationShape> a sh:NodeShape; sh:name "TypeRegistration";
+  sh:targetClass solid:TypeRegistration;
+  sh:property [ sh:path solid:forClass; sh:order 0; sh:nodeKind sh:IRI; sh:minCount 1; sh:maxCount 1; sh:description "oa:Annotation for comments, or the class for documents."@en ];
+  sh:property [ sh:path solid:instance; sh:order 1; sh:nodeKind sh:IRI; sh:maxCount 1 ];
+  sh:property [ sh:path solid:instanceContainer; sh:order 2; sh:nodeKind sh:IRI; sh:maxCount 1 ].
+
+<#PreferencesShape> a sh:NodeShape; sh:name "Preferences";
+  sh:targetClass ws:ConfigurationFile;
+  sh:property [ sh:path solid:privateTypeIndex; sh:order 0; sh:nodeKind sh:IRI; sh:maxCount 1 ].
+
+<#DocumentInboxShape> a sh:NodeShape; sh:name "DocumentInbox";
+  sh:property [ sh:path ldp:inbox; sh:order 0; sh:nodeKind sh:IRI; sh:minCount 1; sh:maxCount 1 ].

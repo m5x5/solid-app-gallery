@@ -1,0 +1,2593 @@
+{
+ "@context": [
+  "https://ujg.specs.openuji.org/ed/ns/core.context.jsonld",
+  "https://ujg.specs.openuji.org/ed/ns/graph.context.jsonld",
+  "https://ujg.specs.openuji.org/ed/ns/surface.context.jsonld",
+  "https://solid-app-gallery.mpeters.dev/journeys/ujg-ref-keys.context.jsonld"
+ ],
+ "@id": "urn:ujg:dokieli",
+ "@type": "UJGDocument",
+ "nodes": [
+  {
+   "@id": "urn:ujg:dokieli:web",
+   "@type": "Touchpoint",
+   "label": "dokieli in the browser",
+   "journeyRefs": [
+    "urn:ujg:dokieli:app-journey",
+    "urn:ujg:dokieli:signin-journey",
+    "urn:ujg:dokieli:write-journey",
+    "urn:ujg:dokieli:save-journey",
+    "urn:ujg:dokieli:open-journey",
+    "urn:ujg:dokieli:annotate-journey",
+    "urn:ujg:dokieli:share-journey",
+    "urn:ujg:dokieli:permissions-journey",
+    "urn:ujg:dokieli:activities-journey",
+    "urn:ujg:dokieli:request-journey",
+    "urn:ujg:dokieli:delete-journey"
+   ]
+  },
+  {
+   "@id": "urn:ujg:dokieli:app-open-entry",
+   "@type": "JourneyEntry",
+   "label": "Open dokie.li or any page that includes dokieli",
+   "stateRef": "urn:ujg:dokieli:app-reading"
+  },
+  {
+   "@id": "urn:ujg:dokieli:app-new-entry",
+   "@type": "JourneyEntry",
+   "label": "Open dokie.li/new",
+   "stateRef": "urn:ujg:dokieli:app-write-flow"
+  },
+  {
+   "@id": "urn:ujg:dokieli:app-shared-entry",
+   "@type": "JourneyEntry",
+   "label": "Follow a link to a document that someone shared with you",
+   "stateRef": "urn:ujg:dokieli:app-opening"
+  },
+  {
+   "@id": "urn:ujg:dokieli:app-opening",
+   "@type": "State",
+   "label": "dokieli loads the document and asks its server what you may do with it"
+  },
+  {
+   "@id": "urn:ujg:dokieli:app-reading",
+   "@type": "State",
+   "label": "Reading a document; the button “Open menu” is at the edge of the page"
+  },
+  {
+   "@id": "urn:ujg:dokieli:app-actions",
+   "@type": "State",
+   "label": "Menu, tab “Actions”: “New document”, “Open”, “Edit”, “Save”, “Save as”, “Permissions”, “Share”, “Reply”, “Activities”, “Delete” and more"
+  },
+  {
+   "@id": "urn:ujg:dokieli:app-settings",
+   "@type": "State",
+   "label": "Menu, tab “Settings”: language, “Autosave”, “Web services” and “Colour theme”"
+  },
+  {
+   "@id": "urn:ujg:dokieli:app-denied",
+   "@type": "State",
+   "label": "“You are not allowed to edit this document.” with “Request access” and “Make a copy”",
+   "tags": [
+    "error"
+   ]
+  },
+  {
+   "@id": "urn:ujg:dokieli:app-unreadable",
+   "@type": "State",
+   "label": "“Unable to open …”: the server refuses the document or doesn't have it",
+   "tags": [
+    "error"
+   ]
+  },
+  {
+   "@id": "urn:ujg:dokieli:app-signin-flow",
+   "@type": "CompositeState",
+   "label": "Sign in",
+   "subjourneyRefs": [
+    "urn:ujg:dokieli:signin-journey"
+   ]
+  },
+  {
+   "@id": "urn:ujg:dokieli:app-write-flow",
+   "@type": "CompositeState",
+   "label": "Write a document",
+   "subjourneyRefs": [
+    "urn:ujg:dokieli:write-journey"
+   ]
+  },
+  {
+   "@id": "urn:ujg:dokieli:app-save-flow",
+   "@type": "CompositeState",
+   "label": "Save the document",
+   "subjourneyRefs": [
+    "urn:ujg:dokieli:save-journey"
+   ]
+  },
+  {
+   "@id": "urn:ujg:dokieli:app-open-flow",
+   "@type": "CompositeState",
+   "label": "Open a document",
+   "subjourneyRefs": [
+    "urn:ujg:dokieli:open-journey"
+   ]
+  },
+  {
+   "@id": "urn:ujg:dokieli:app-annotate-flow",
+   "@type": "CompositeState",
+   "label": "Comment on a passage or reply",
+   "subjourneyRefs": [
+    "urn:ujg:dokieli:annotate-journey"
+   ]
+  },
+  {
+   "@id": "urn:ujg:dokieli:app-share-flow",
+   "@type": "CompositeState",
+   "label": "Tell contacts about the document",
+   "subjourneyRefs": [
+    "urn:ujg:dokieli:share-journey"
+   ]
+  },
+  {
+   "@id": "urn:ujg:dokieli:app-permissions-flow",
+   "@type": "CompositeState",
+   "label": "Decide who has access",
+   "subjourneyRefs": [
+    "urn:ujg:dokieli:permissions-journey"
+   ]
+  },
+  {
+   "@id": "urn:ujg:dokieli:app-activities-flow",
+   "@type": "CompositeState",
+   "label": "See comments and other activity",
+   "subjourneyRefs": [
+    "urn:ujg:dokieli:activities-journey"
+   ]
+  },
+  {
+   "@id": "urn:ujg:dokieli:app-request-flow",
+   "@type": "CompositeState",
+   "label": "Ask for access",
+   "subjourneyRefs": [
+    "urn:ujg:dokieli:request-journey"
+   ]
+  },
+  {
+   "@id": "urn:ujg:dokieli:app-delete-flow",
+   "@type": "CompositeState",
+   "label": "Delete the document",
+   "subjourneyRefs": [
+    "urn:ujg:dokieli:delete-journey"
+   ]
+  },
+  {
+   "@id": "urn:ujg:dokieli:app-closed-exit",
+   "@type": "JourneyExit",
+   "label": "Page closed"
+  },
+  {
+   "@id": "urn:ujg:dokieli:app-t1",
+   "@type": "Transition",
+   "label": "The document can be read",
+   "from": "urn:ujg:dokieli:app-opening",
+   "to": "urn:ujg:dokieli:app-reading",
+   "tags": [
+    "primary"
+   ]
+  },
+  {
+   "@id": "urn:ujg:dokieli:app-t2",
+   "@type": "Transition",
+   "label": "Refused or not found",
+   "from": "urn:ujg:dokieli:app-opening",
+   "to": "urn:ujg:dokieli:app-unreadable",
+   "tags": [
+    "error"
+   ]
+  },
+  {
+   "@id": "urn:ujg:dokieli:app-t3",
+   "@type": "Transition",
+   "label": "Sign in, if the document isn't public",
+   "from": "urn:ujg:dokieli:app-unreadable",
+   "to": "urn:ujg:dokieli:app-signin-flow"
+  },
+  {
+   "@id": "urn:ujg:dokieli:app-t4",
+   "@type": "Transition",
+   "label": "Give up",
+   "from": "urn:ujg:dokieli:app-unreadable",
+   "to": "urn:ujg:dokieli:app-closed-exit",
+   "tags": [
+    "error"
+   ]
+  },
+  {
+   "@id": "urn:ujg:dokieli:app-t5",
+   "@type": "Transition",
+   "label": "“Open menu”",
+   "from": "urn:ujg:dokieli:app-reading",
+   "to": "urn:ujg:dokieli:app-actions",
+   "tags": [
+    "primary"
+   ]
+  },
+  {
+   "@id": "urn:ujg:dokieli:app-t6",
+   "@type": "Transition",
+   "label": "Select a passage",
+   "from": "urn:ujg:dokieli:app-reading",
+   "to": "urn:ujg:dokieli:app-annotate-flow"
+  },
+  {
+   "@id": "urn:ujg:dokieli:app-t7",
+   "@type": "Transition",
+   "label": "Leave the page",
+   "from": "urn:ujg:dokieli:app-reading",
+   "to": "urn:ujg:dokieli:app-closed-exit"
+  },
+  {
+   "@id": "urn:ujg:dokieli:app-t8",
+   "@type": "Transition",
+   "label": "“Close menu”",
+   "from": "urn:ujg:dokieli:app-actions",
+   "to": "urn:ujg:dokieli:app-reading"
+  },
+  {
+   "@id": "urn:ujg:dokieli:app-t9",
+   "@type": "Transition",
+   "label": "“Settings”",
+   "from": "urn:ujg:dokieli:app-actions",
+   "to": "urn:ujg:dokieli:app-settings"
+  },
+  {
+   "@id": "urn:ujg:dokieli:app-t10",
+   "@type": "Transition",
+   "label": "“Actions”",
+   "from": "urn:ujg:dokieli:app-settings",
+   "to": "urn:ujg:dokieli:app-actions"
+  },
+  {
+   "@id": "urn:ujg:dokieli:app-t11",
+   "@type": "Transition",
+   "label": "“Sign in”",
+   "from": "urn:ujg:dokieli:app-actions",
+   "to": "urn:ujg:dokieli:app-signin-flow"
+  },
+  {
+   "@id": "urn:ujg:dokieli:app-t12",
+   "@type": "Transition",
+   "label": "“New document”, or “Edit” with write access",
+   "from": "urn:ujg:dokieli:app-actions",
+   "to": "urn:ujg:dokieli:app-write-flow",
+   "tags": [
+    "primary"
+   ]
+  },
+  {
+   "@id": "urn:ujg:dokieli:app-t13",
+   "@type": "Transition",
+   "label": "“Edit” without write access",
+   "from": "urn:ujg:dokieli:app-actions",
+   "to": "urn:ujg:dokieli:app-denied",
+   "tags": [
+    "error"
+   ]
+  },
+  {
+   "@id": "urn:ujg:dokieli:app-t14",
+   "@type": "Transition",
+   "label": "“Request access” (signed in, and the document has an inbox)",
+   "from": "urn:ujg:dokieli:app-denied",
+   "to": "urn:ujg:dokieli:app-request-flow"
+  },
+  {
+   "@id": "urn:ujg:dokieli:app-t15",
+   "@type": "Transition",
+   "label": "“Make a copy”",
+   "from": "urn:ujg:dokieli:app-denied",
+   "to": "urn:ujg:dokieli:app-write-flow"
+  },
+  {
+   "@id": "urn:ujg:dokieli:app-t16",
+   "@type": "Transition",
+   "label": "“Save” or “Save as”",
+   "from": "urn:ujg:dokieli:app-actions",
+   "to": "urn:ujg:dokieli:app-save-flow"
+  },
+  {
+   "@id": "urn:ujg:dokieli:app-t17",
+   "@type": "Transition",
+   "label": "“Open”",
+   "from": "urn:ujg:dokieli:app-actions",
+   "to": "urn:ujg:dokieli:app-open-flow"
+  },
+  {
+   "@id": "urn:ujg:dokieli:app-t18",
+   "@type": "Transition",
+   "label": "“Reply”",
+   "from": "urn:ujg:dokieli:app-actions",
+   "to": "urn:ujg:dokieli:app-annotate-flow"
+  },
+  {
+   "@id": "urn:ujg:dokieli:app-t19",
+   "@type": "Transition",
+   "label": "“Share”",
+   "from": "urn:ujg:dokieli:app-actions",
+   "to": "urn:ujg:dokieli:app-share-flow"
+  },
+  {
+   "@id": "urn:ujg:dokieli:app-t20",
+   "@type": "Transition",
+   "label": "“Permissions”",
+   "from": "urn:ujg:dokieli:app-actions",
+   "to": "urn:ujg:dokieli:app-permissions-flow"
+  },
+  {
+   "@id": "urn:ujg:dokieli:app-t21",
+   "@type": "Transition",
+   "label": "“Activities”",
+   "from": "urn:ujg:dokieli:app-actions",
+   "to": "urn:ujg:dokieli:app-activities-flow"
+  },
+  {
+   "@id": "urn:ujg:dokieli:app-t22",
+   "@type": "Transition",
+   "label": "“Delete”",
+   "from": "urn:ujg:dokieli:app-actions",
+   "to": "urn:ujg:dokieli:app-delete-flow"
+  },
+  {
+   "@id": "urn:ujg:dokieli:app-t23",
+   "@type": "Transition",
+   "label": "Back in the document",
+   "from": "urn:ujg:dokieli:app-signin-flow",
+   "to": "urn:ujg:dokieli:app-opening"
+  },
+  {
+   "@id": "urn:ujg:dokieli:app-t24",
+   "@type": "Transition",
+   "label": "“Save”",
+   "from": "urn:ujg:dokieli:app-write-flow",
+   "to": "urn:ujg:dokieli:app-save-flow",
+   "tags": [
+    "primary"
+   ]
+  },
+  {
+   "@id": "urn:ujg:dokieli:app-t25",
+   "@type": "Transition",
+   "label": "“Edit” again: back to reading",
+   "from": "urn:ujg:dokieli:app-write-flow",
+   "to": "urn:ujg:dokieli:app-reading"
+  },
+  {
+   "@id": "urn:ujg:dokieli:app-t26",
+   "@type": "Transition",
+   "label": "Saved",
+   "from": "urn:ujg:dokieli:app-save-flow",
+   "to": "urn:ujg:dokieli:app-reading"
+  },
+  {
+   "@id": "urn:ujg:dokieli:app-t27",
+   "@type": "Transition",
+   "label": "A document was chosen",
+   "from": "urn:ujg:dokieli:app-open-flow",
+   "to": "urn:ujg:dokieli:app-opening"
+  },
+  {
+   "@id": "urn:ujg:dokieli:app-t28",
+   "@type": "Transition",
+   "label": "Posted or cancelled",
+   "from": "urn:ujg:dokieli:app-annotate-flow",
+   "to": "urn:ujg:dokieli:app-reading"
+  },
+  {
+   "@id": "urn:ujg:dokieli:app-t29",
+   "@type": "Transition",
+   "label": "Close",
+   "from": "urn:ujg:dokieli:app-share-flow",
+   "to": "urn:ujg:dokieli:app-reading"
+  },
+  {
+   "@id": "urn:ujg:dokieli:app-t30",
+   "@type": "Transition",
+   "label": "Close",
+   "from": "urn:ujg:dokieli:app-permissions-flow",
+   "to": "urn:ujg:dokieli:app-reading"
+  },
+  {
+   "@id": "urn:ujg:dokieli:app-t31",
+   "@type": "Transition",
+   "label": "Close the panel",
+   "from": "urn:ujg:dokieli:app-activities-flow",
+   "to": "urn:ujg:dokieli:app-reading"
+  },
+  {
+   "@id": "urn:ujg:dokieli:app-t32",
+   "@type": "Transition",
+   "label": "The request was sent or answered",
+   "from": "urn:ujg:dokieli:app-request-flow",
+   "to": "urn:ujg:dokieli:app-reading"
+  },
+  {
+   "@id": "urn:ujg:dokieli:app-t33",
+   "@type": "Transition",
+   "label": "Cancelled",
+   "from": "urn:ujg:dokieli:app-delete-flow",
+   "to": "urn:ujg:dokieli:app-reading"
+  },
+  {
+   "@id": "urn:ujg:dokieli:app-t34",
+   "@type": "Transition",
+   "label": "Deleted: an empty document takes its place",
+   "from": "urn:ujg:dokieli:app-delete-flow",
+   "to": "urn:ujg:dokieli:app-write-flow"
+  },
+  {
+   "@id": "urn:ujg:dokieli:app-journey",
+   "@type": "Journey",
+   "label": "dokieli: a document and its menu",
+   "defaultEntryRef": "urn:ujg:dokieli:app-open-entry",
+   "entryRefs": [
+    "urn:ujg:dokieli:app-open-entry",
+    "urn:ujg:dokieli:app-new-entry",
+    "urn:ujg:dokieli:app-shared-entry"
+   ],
+   "stateRefs": [
+    "urn:ujg:dokieli:app-opening",
+    "urn:ujg:dokieli:app-reading",
+    "urn:ujg:dokieli:app-actions",
+    "urn:ujg:dokieli:app-settings",
+    "urn:ujg:dokieli:app-denied",
+    "urn:ujg:dokieli:app-unreadable",
+    "urn:ujg:dokieli:app-signin-flow",
+    "urn:ujg:dokieli:app-write-flow",
+    "urn:ujg:dokieli:app-save-flow",
+    "urn:ujg:dokieli:app-open-flow",
+    "urn:ujg:dokieli:app-annotate-flow",
+    "urn:ujg:dokieli:app-share-flow",
+    "urn:ujg:dokieli:app-permissions-flow",
+    "urn:ujg:dokieli:app-activities-flow",
+    "urn:ujg:dokieli:app-request-flow",
+    "urn:ujg:dokieli:app-delete-flow"
+   ],
+   "transitionRefs": [
+    "urn:ujg:dokieli:app-t1",
+    "urn:ujg:dokieli:app-t2",
+    "urn:ujg:dokieli:app-t3",
+    "urn:ujg:dokieli:app-t4",
+    "urn:ujg:dokieli:app-t5",
+    "urn:ujg:dokieli:app-t6",
+    "urn:ujg:dokieli:app-t7",
+    "urn:ujg:dokieli:app-t8",
+    "urn:ujg:dokieli:app-t9",
+    "urn:ujg:dokieli:app-t10",
+    "urn:ujg:dokieli:app-t11",
+    "urn:ujg:dokieli:app-t12",
+    "urn:ujg:dokieli:app-t13",
+    "urn:ujg:dokieli:app-t14",
+    "urn:ujg:dokieli:app-t15",
+    "urn:ujg:dokieli:app-t16",
+    "urn:ujg:dokieli:app-t17",
+    "urn:ujg:dokieli:app-t18",
+    "urn:ujg:dokieli:app-t19",
+    "urn:ujg:dokieli:app-t20",
+    "urn:ujg:dokieli:app-t21",
+    "urn:ujg:dokieli:app-t22",
+    "urn:ujg:dokieli:app-t23",
+    "urn:ujg:dokieli:app-t24",
+    "urn:ujg:dokieli:app-t25",
+    "urn:ujg:dokieli:app-t26",
+    "urn:ujg:dokieli:app-t27",
+    "urn:ujg:dokieli:app-t28",
+    "urn:ujg:dokieli:app-t29",
+    "urn:ujg:dokieli:app-t30",
+    "urn:ujg:dokieli:app-t31",
+    "urn:ujg:dokieli:app-t32",
+    "urn:ujg:dokieli:app-t33",
+    "urn:ujg:dokieli:app-t34"
+   ],
+   "exitRefs": [
+    "urn:ujg:dokieli:app-closed-exit"
+   ]
+  },
+  {
+   "@id": "urn:ujg:dokieli:signin-menu-entry",
+   "@type": "JourneyEntry",
+   "label": "“Sign in” in the menu, or a dialog that needs an identity",
+   "stateRef": "urn:ujg:dokieli:signin-dialog"
+  },
+  {
+   "@id": "urn:ujg:dokieli:signin-dialog",
+   "@type": "State",
+   "label": "Dialog “Sign in”: “Connect your decentralised identity to get started.” with “Sign in with Solid” and “Use custom WebID (Advanced)”"
+  },
+  {
+   "@id": "urn:ujg:dokieli:signin-provider",
+   "@type": "State",
+   "label": "“Your Solid provider URL”: a free field, filled in with https://solidcommunity.net/, and “Continue”"
+  },
+  {
+   "@id": "urn:ujg:dokieli:signin-webid",
+   "@type": "State",
+   "label": "Field “WebID”: dokieli reads the profile and goes to the provider named there"
+  },
+  {
+   "@id": "urn:ujg:dokieli:signin-idp",
+   "@type": "State",
+   "label": "The provider's own page: log in and authorise dokieli"
+  },
+  {
+   "@id": "urn:ujg:dokieli:signin-failed",
+   "@type": "State",
+   "label": "“Cannot sign in with …” and the reason",
+   "tags": [
+    "error"
+   ]
+  },
+  {
+   "@id": "urn:ujg:dokieli:signin-in",
+   "@type": "State",
+   "label": "Signed in: name and picture at the top of the menu, with “Sign out”"
+  },
+  {
+   "@id": "urn:ujg:dokieli:signin-done-exit",
+   "@type": "JourneyExit",
+   "label": "Signed in"
+  },
+  {
+   "@id": "urn:ujg:dokieli:signin-cancel-exit",
+   "@type": "JourneyExit",
+   "label": "Dialog closed without signing in"
+  },
+  {
+   "@id": "urn:ujg:dokieli:signin-out-exit",
+   "@type": "JourneyExit",
+   "label": "Signed out: dokieli clears what it kept in the browser about you"
+  },
+  {
+   "@id": "urn:ujg:dokieli:signin-t1",
+   "@type": "Transition",
+   "label": "“Sign in with Solid”",
+   "from": "urn:ujg:dokieli:signin-dialog",
+   "to": "urn:ujg:dokieli:signin-provider",
+   "tags": [
+    "primary"
+   ]
+  },
+  {
+   "@id": "urn:ujg:dokieli:signin-t2",
+   "@type": "Transition",
+   "label": "“Use custom WebID (Advanced)”",
+   "from": "urn:ujg:dokieli:signin-dialog",
+   "to": "urn:ujg:dokieli:signin-webid"
+  },
+  {
+   "@id": "urn:ujg:dokieli:signin-t3",
+   "@type": "Transition",
+   "label": "“Close”",
+   "from": "urn:ujg:dokieli:signin-dialog",
+   "to": "urn:ujg:dokieli:signin-cancel-exit"
+  },
+  {
+   "@id": "urn:ujg:dokieli:signin-t4",
+   "@type": "Transition",
+   "label": "“Continue”: text being written is kept for the way back",
+   "from": "urn:ujg:dokieli:signin-provider",
+   "to": "urn:ujg:dokieli:signin-idp",
+   "tags": [
+    "primary"
+   ]
+  },
+  {
+   "@id": "urn:ujg:dokieli:signin-t5",
+   "@type": "Transition",
+   "label": "The address is not a Solid provider or can't be reached",
+   "from": "urn:ujg:dokieli:signin-provider",
+   "to": "urn:ujg:dokieli:signin-failed",
+   "tags": [
+    "error"
+   ]
+  },
+  {
+   "@id": "urn:ujg:dokieli:signin-t6",
+   "@type": "Transition",
+   "label": "Correct the address",
+   "from": "urn:ujg:dokieli:signin-failed",
+   "to": "urn:ujg:dokieli:signin-provider"
+  },
+  {
+   "@id": "urn:ujg:dokieli:signin-t7",
+   "@type": "Transition",
+   "label": "“Sign in”: the profile names a provider",
+   "from": "urn:ujg:dokieli:signin-webid",
+   "to": "urn:ujg:dokieli:signin-idp"
+  },
+  {
+   "@id": "urn:ujg:dokieli:signin-t8",
+   "@type": "Transition",
+   "label": "Authorise",
+   "from": "urn:ujg:dokieli:signin-idp",
+   "to": "urn:ujg:dokieli:signin-in",
+   "tags": [
+    "primary"
+   ]
+  },
+  {
+   "@id": "urn:ujg:dokieli:signin-t9",
+   "@type": "Transition",
+   "label": "Go on in the document",
+   "from": "urn:ujg:dokieli:signin-in",
+   "to": "urn:ujg:dokieli:signin-done-exit",
+   "tags": [
+    "primary"
+   ]
+  },
+  {
+   "@id": "urn:ujg:dokieli:signin-t10",
+   "@type": "Transition",
+   "label": "“Sign out”",
+   "from": "urn:ujg:dokieli:signin-in",
+   "to": "urn:ujg:dokieli:signin-out-exit"
+  },
+  {
+   "@id": "urn:ujg:dokieli:signin-journey",
+   "@type": "Journey",
+   "label": "Sign in",
+   "defaultEntryRef": "urn:ujg:dokieli:signin-menu-entry",
+   "entryRefs": [
+    "urn:ujg:dokieli:signin-menu-entry"
+   ],
+   "stateRefs": [
+    "urn:ujg:dokieli:signin-dialog",
+    "urn:ujg:dokieli:signin-provider",
+    "urn:ujg:dokieli:signin-webid",
+    "urn:ujg:dokieli:signin-idp",
+    "urn:ujg:dokieli:signin-failed",
+    "urn:ujg:dokieli:signin-in"
+   ],
+   "transitionRefs": [
+    "urn:ujg:dokieli:signin-t1",
+    "urn:ujg:dokieli:signin-t2",
+    "urn:ujg:dokieli:signin-t3",
+    "urn:ujg:dokieli:signin-t4",
+    "urn:ujg:dokieli:signin-t5",
+    "urn:ujg:dokieli:signin-t6",
+    "urn:ujg:dokieli:signin-t7",
+    "urn:ujg:dokieli:signin-t8",
+    "urn:ujg:dokieli:signin-t9",
+    "urn:ujg:dokieli:signin-t10"
+   ],
+   "exitRefs": [
+    "urn:ujg:dokieli:signin-done-exit",
+    "urn:ujg:dokieli:signin-cancel-exit",
+    "urn:ujg:dokieli:signin-out-exit"
+   ]
+  },
+  {
+   "@id": "urn:ujg:dokieli:write-new-entry",
+   "@type": "JourneyEntry",
+   "label": "“New document”",
+   "stateRef": "urn:ujg:dokieli:write-templates"
+  },
+  {
+   "@id": "urn:ujg:dokieli:write-edit-entry",
+   "@type": "JourneyEntry",
+   "label": "“Edit”, dokie.li/new or a copy",
+   "stateRef": "urn:ujg:dokieli:write-editor"
+  },
+  {
+   "@id": "urn:ujg:dokieli:write-templates",
+   "@type": "State",
+   "label": "“Create a new document from a template”: Article, Slideshow, Curriculum Vitae, Specification, Questionnaire"
+  },
+  {
+   "@id": "urn:ujg:dokieli:write-editor",
+   "@type": "State",
+   "label": "Edit mode: title and text are typed straight into the page"
+  },
+  {
+   "@id": "urn:ujg:dokieli:write-toolbar",
+   "@type": "State",
+   "label": "Toolbar over selected text: headings, bold, lists, link, image, quote and more"
+  },
+  {
+   "@id": "urn:ujg:dokieli:write-slash",
+   "@type": "State",
+   "label": "Typing “/” opens a list of blocks and document properties, such as an inbox or a licence"
+  },
+  {
+   "@id": "urn:ujg:dokieli:write-offline",
+   "@type": "State",
+   "label": "“You are offline. Changes will be saved only locally …”",
+   "tags": [
+    "error"
+   ]
+  },
+  {
+   "@id": "urn:ujg:dokieli:write-review",
+   "@type": "State",
+   "label": "“Review Changes” (read in the code): “Remote content has changed since your last edit and you have local unpublished changes.” Both versions side by side",
+   "tags": [
+    "error"
+   ]
+  },
+  {
+   "@id": "urn:ujg:dokieli:write-history",
+   "@type": "State",
+   "label": "“Edit History”: versions kept in this browser, each with “Preview”"
+  },
+  {
+   "@id": "urn:ujg:dokieli:write-preview",
+   "@type": "State",
+   "label": "“Version Preview” with “Restore this version”"
+  },
+  {
+   "@id": "urn:ujg:dokieli:write-done-exit",
+   "@type": "JourneyExit",
+   "label": "On to saving or reading"
+  },
+  {
+   "@id": "urn:ujg:dokieli:write-t1",
+   "@type": "Transition",
+   "label": "“Create”",
+   "from": "urn:ujg:dokieli:write-templates",
+   "to": "urn:ujg:dokieli:write-editor",
+   "tags": [
+    "primary"
+   ]
+  },
+  {
+   "@id": "urn:ujg:dokieli:write-t2",
+   "@type": "Transition",
+   "label": "“Close”",
+   "from": "urn:ujg:dokieli:write-templates",
+   "to": "urn:ujg:dokieli:write-done-exit"
+  },
+  {
+   "@id": "urn:ujg:dokieli:write-t3",
+   "@type": "Transition",
+   "label": "Type; dokieli keeps a copy in the browser and, with autosave, writes it to the server",
+   "from": "urn:ujg:dokieli:write-editor",
+   "to": "urn:ujg:dokieli:write-editor"
+  },
+  {
+   "@id": "urn:ujg:dokieli:write-t5",
+   "@type": "Transition",
+   "label": "The connection is back: “You are back online. …”",
+   "from": "urn:ujg:dokieli:write-offline",
+   "to": "urn:ujg:dokieli:write-editor"
+  },
+  {
+   "@id": "urn:ujg:dokieli:write-t6",
+   "@type": "Transition",
+   "label": "Select text",
+   "from": "urn:ujg:dokieli:write-editor",
+   "to": "urn:ujg:dokieli:write-toolbar",
+   "tags": [
+    "primary"
+   ]
+  },
+  {
+   "@id": "urn:ujg:dokieli:write-t7",
+   "@type": "Transition",
+   "label": "Choose a format, or add a link and “Save”",
+   "from": "urn:ujg:dokieli:write-toolbar",
+   "to": "urn:ujg:dokieli:write-editor"
+  },
+  {
+   "@id": "urn:ujg:dokieli:write-t8",
+   "@type": "Transition",
+   "label": "Type “/”",
+   "from": "urn:ujg:dokieli:write-editor",
+   "to": "urn:ujg:dokieli:write-slash"
+  },
+  {
+   "@id": "urn:ujg:dokieli:write-t9",
+   "@type": "Transition",
+   "label": "Choose an entry or press Escape",
+   "from": "urn:ujg:dokieli:write-slash",
+   "to": "urn:ujg:dokieli:write-editor"
+  },
+  {
+   "@id": "urn:ujg:dokieli:write-t10",
+   "@type": "Transition",
+   "label": "The connection is lost",
+   "from": "urn:ujg:dokieli:write-editor",
+   "to": "urn:ujg:dokieli:write-offline",
+   "tags": [
+    "error"
+   ]
+  },
+  {
+   "@id": "urn:ujg:dokieli:write-t11",
+   "@type": "Transition",
+   "label": "Keep writing: only the copy in the browser changes",
+   "from": "urn:ujg:dokieli:write-offline",
+   "to": "urn:ujg:dokieli:write-offline"
+  },
+  {
+   "@id": "urn:ujg:dokieli:write-t12",
+   "@type": "Transition",
+   "label": "Someone else saved in the meantime",
+   "from": "urn:ujg:dokieli:write-offline",
+   "to": "urn:ujg:dokieli:write-review",
+   "tags": [
+    "error"
+   ]
+  },
+  {
+   "@id": "urn:ujg:dokieli:write-t13",
+   "@type": "Transition",
+   "label": "“Keep my changes”, “Overwrite my changes”, or edit the result and “Save”",
+   "from": "urn:ujg:dokieli:write-review",
+   "to": "urn:ujg:dokieli:write-editor"
+  },
+  {
+   "@id": "urn:ujg:dokieli:write-t15",
+   "@type": "Transition",
+   "label": "“Edit History” in the menu",
+   "from": "urn:ujg:dokieli:write-editor",
+   "to": "urn:ujg:dokieli:write-history"
+  },
+  {
+   "@id": "urn:ujg:dokieli:write-t16",
+   "@type": "Transition",
+   "label": "“Preview”",
+   "from": "urn:ujg:dokieli:write-history",
+   "to": "urn:ujg:dokieli:write-preview"
+  },
+  {
+   "@id": "urn:ujg:dokieli:write-t17",
+   "@type": "Transition",
+   "label": "“Restore this version”",
+   "from": "urn:ujg:dokieli:write-preview",
+   "to": "urn:ujg:dokieli:write-editor"
+  },
+  {
+   "@id": "urn:ujg:dokieli:write-t18",
+   "@type": "Transition",
+   "label": "“Close”",
+   "from": "urn:ujg:dokieli:write-preview",
+   "to": "urn:ujg:dokieli:write-history"
+  },
+  {
+   "@id": "urn:ujg:dokieli:write-t19",
+   "@type": "Transition",
+   "label": "Close the panel",
+   "from": "urn:ujg:dokieli:write-history",
+   "to": "urn:ujg:dokieli:write-editor"
+  },
+  {
+   "@id": "urn:ujg:dokieli:write-t20",
+   "@type": "Transition",
+   "label": "“Save”, or switch “Edit” off",
+   "from": "urn:ujg:dokieli:write-editor",
+   "to": "urn:ujg:dokieli:write-done-exit",
+   "tags": [
+    "primary"
+   ]
+  },
+  {
+   "@id": "urn:ujg:dokieli:write-journey",
+   "@type": "Journey",
+   "label": "Write a document",
+   "defaultEntryRef": "urn:ujg:dokieli:write-new-entry",
+   "entryRefs": [
+    "urn:ujg:dokieli:write-new-entry",
+    "urn:ujg:dokieli:write-edit-entry"
+   ],
+   "stateRefs": [
+    "urn:ujg:dokieli:write-templates",
+    "urn:ujg:dokieli:write-editor",
+    "urn:ujg:dokieli:write-toolbar",
+    "urn:ujg:dokieli:write-slash",
+    "urn:ujg:dokieli:write-offline",
+    "urn:ujg:dokieli:write-review",
+    "urn:ujg:dokieli:write-history",
+    "urn:ujg:dokieli:write-preview"
+   ],
+   "transitionRefs": [
+    "urn:ujg:dokieli:write-t1",
+    "urn:ujg:dokieli:write-t2",
+    "urn:ujg:dokieli:write-t3",
+    "urn:ujg:dokieli:write-t5",
+    "urn:ujg:dokieli:write-t6",
+    "urn:ujg:dokieli:write-t7",
+    "urn:ujg:dokieli:write-t8",
+    "urn:ujg:dokieli:write-t9",
+    "urn:ujg:dokieli:write-t10",
+    "urn:ujg:dokieli:write-t11",
+    "urn:ujg:dokieli:write-t12",
+    "urn:ujg:dokieli:write-t13",
+    "urn:ujg:dokieli:write-t15",
+    "urn:ujg:dokieli:write-t16",
+    "urn:ujg:dokieli:write-t17",
+    "urn:ujg:dokieli:write-t18",
+    "urn:ujg:dokieli:write-t19",
+    "urn:ujg:dokieli:write-t20"
+   ],
+   "exitRefs": [
+    "urn:ujg:dokieli:write-done-exit"
+   ]
+  },
+  {
+   "@id": "urn:ujg:dokieli:save-save-entry",
+   "@type": "JourneyEntry",
+   "label": "“Save”",
+   "stateRef": "urn:ujg:dokieli:save-deciding"
+  },
+  {
+   "@id": "urn:ujg:dokieli:save-as-entry",
+   "@type": "JourneyEntry",
+   "label": "“Save as”",
+   "stateRef": "urn:ujg:dokieli:save-dialog"
+  },
+  {
+   "@id": "urn:ujg:dokieli:save-deciding",
+   "@type": "State",
+   "label": "dokieli checks if the document already has a place you can write to"
+  },
+  {
+   "@id": "urn:ujg:dokieli:save-dialog",
+   "@type": "State",
+   "label": "“Save As”, tab “On the web”: name, format, folders of your storage, “Asset Handling”, “Options”"
+  },
+  {
+   "@id": "urn:ujg:dokieli:save-signedout",
+   "@type": "State",
+   "label": "The same dialog with “Sign in” on top, because dokieli doesn't know you yet"
+  },
+  {
+   "@id": "urn:ujg:dokieli:save-options",
+   "@type": "State",
+   "label": "“Options”: “Communication Inbox”, “Public Annotations”, “Source History (Derivation)”, “Dokielize”"
+  },
+  {
+   "@id": "urn:ujg:dokieli:save-local",
+   "@type": "State",
+   "label": "Tab “On this device”: file name, and with or without styles and scripts"
+  },
+  {
+   "@id": "urn:ujg:dokieli:save-nolocation",
+   "@type": "State",
+   "label": "“Specify the location where the article should be saved.”",
+   "tags": [
+    "error"
+   ]
+  },
+  {
+   "@id": "urn:ujg:dokieli:save-refused",
+   "@type": "State",
+   "label": "“You do not have permission to save to this location.” or “This location is not writable.”",
+   "tags": [
+    "error"
+   ]
+  },
+  {
+   "@id": "urn:ujg:dokieli:save-saved",
+   "@type": "State",
+   "label": "“Document saved at:” with the address; a new document is opened from there"
+  },
+  {
+   "@id": "urn:ujg:dokieli:save-signin-flow",
+   "@type": "CompositeState",
+   "label": "Sign in",
+   "subjourneyRefs": [
+    "urn:ujg:dokieli:signin-journey"
+   ]
+  },
+  {
+   "@id": "urn:ujg:dokieli:save-done-exit",
+   "@type": "JourneyExit",
+   "label": "Document saved"
+  },
+  {
+   "@id": "urn:ujg:dokieli:save-cancel-exit",
+   "@type": "JourneyExit",
+   "label": "Not saved; the text stays in the browser"
+  },
+  {
+   "@id": "urn:ujg:dokieli:save-t1",
+   "@type": "Transition",
+   "label": "It has: saved there",
+   "from": "urn:ujg:dokieli:save-deciding",
+   "to": "urn:ujg:dokieli:save-done-exit",
+   "tags": [
+    "primary"
+   ]
+  },
+  {
+   "@id": "urn:ujg:dokieli:save-t2",
+   "@type": "Transition",
+   "label": "It's new, or its place can't be written to",
+   "from": "urn:ujg:dokieli:save-deciding",
+   "to": "urn:ujg:dokieli:save-dialog"
+  },
+  {
+   "@id": "urn:ujg:dokieli:save-t3",
+   "@type": "Transition",
+   "label": "Nobody is signed in",
+   "from": "urn:ujg:dokieli:save-dialog",
+   "to": "urn:ujg:dokieli:save-signedout"
+  },
+  {
+   "@id": "urn:ujg:dokieli:save-t4",
+   "@type": "Transition",
+   "label": "“Sign in with Solid”",
+   "from": "urn:ujg:dokieli:save-signedout",
+   "to": "urn:ujg:dokieli:save-signin-flow"
+  },
+  {
+   "@id": "urn:ujg:dokieli:save-t5",
+   "@type": "Transition",
+   "label": "“Save as” again; the text is still there",
+   "from": "urn:ujg:dokieli:save-signin-flow",
+   "to": "urn:ujg:dokieli:save-dialog"
+  },
+  {
+   "@id": "urn:ujg:dokieli:save-t6",
+   "@type": "Transition",
+   "label": "Open or create a folder, change the name; an existing file is only replaced after a question",
+   "from": "urn:ujg:dokieli:save-dialog",
+   "to": "urn:ujg:dokieli:save-dialog"
+  },
+  {
+   "@id": "urn:ujg:dokieli:save-t7",
+   "@type": "Transition",
+   "label": "“Options”",
+   "from": "urn:ujg:dokieli:save-dialog",
+   "to": "urn:ujg:dokieli:save-options"
+  },
+  {
+   "@id": "urn:ujg:dokieli:save-t8",
+   "@type": "Transition",
+   "label": "Choose where comments and requests should go",
+   "from": "urn:ujg:dokieli:save-options",
+   "to": "urn:ujg:dokieli:save-dialog"
+  },
+  {
+   "@id": "urn:ujg:dokieli:save-t9",
+   "@type": "Transition",
+   "label": "“On this device”",
+   "from": "urn:ujg:dokieli:save-dialog",
+   "to": "urn:ujg:dokieli:save-local"
+  },
+  {
+   "@id": "urn:ujg:dokieli:save-t10",
+   "@type": "Transition",
+   "label": "“Save Changes”: a download",
+   "from": "urn:ujg:dokieli:save-local",
+   "to": "urn:ujg:dokieli:save-done-exit"
+  },
+  {
+   "@id": "urn:ujg:dokieli:save-t11",
+   "@type": "Transition",
+   "label": "“Save Changes”",
+   "from": "urn:ujg:dokieli:save-dialog",
+   "to": "urn:ujg:dokieli:save-saved",
+   "tags": [
+    "primary"
+   ]
+  },
+  {
+   "@id": "urn:ujg:dokieli:save-t12",
+   "@type": "Transition",
+   "label": "No folder or name",
+   "from": "urn:ujg:dokieli:save-dialog",
+   "to": "urn:ujg:dokieli:save-nolocation",
+   "tags": [
+    "error"
+   ]
+  },
+  {
+   "@id": "urn:ujg:dokieli:save-t13",
+   "@type": "Transition",
+   "label": "Choose one",
+   "from": "urn:ujg:dokieli:save-nolocation",
+   "to": "urn:ujg:dokieli:save-dialog"
+  },
+  {
+   "@id": "urn:ujg:dokieli:save-t14",
+   "@type": "Transition",
+   "label": "The server says no",
+   "from": "urn:ujg:dokieli:save-dialog",
+   "to": "urn:ujg:dokieli:save-refused",
+   "tags": [
+    "error"
+   ]
+  },
+  {
+   "@id": "urn:ujg:dokieli:save-t15",
+   "@type": "Transition",
+   "label": "Try another place",
+   "from": "urn:ujg:dokieli:save-refused",
+   "to": "urn:ujg:dokieli:save-dialog"
+  },
+  {
+   "@id": "urn:ujg:dokieli:save-t16",
+   "@type": "Transition",
+   "label": "“Cancel”",
+   "from": "urn:ujg:dokieli:save-dialog",
+   "to": "urn:ujg:dokieli:save-cancel-exit"
+  },
+  {
+   "@id": "urn:ujg:dokieli:save-t17",
+   "@type": "Transition",
+   "label": "Go on in the saved document",
+   "from": "urn:ujg:dokieli:save-saved",
+   "to": "urn:ujg:dokieli:save-done-exit",
+   "tags": [
+    "primary"
+   ]
+  },
+  {
+   "@id": "urn:ujg:dokieli:save-journey",
+   "@type": "Journey",
+   "label": "Save the document",
+   "defaultEntryRef": "urn:ujg:dokieli:save-save-entry",
+   "entryRefs": [
+    "urn:ujg:dokieli:save-save-entry",
+    "urn:ujg:dokieli:save-as-entry"
+   ],
+   "stateRefs": [
+    "urn:ujg:dokieli:save-deciding",
+    "urn:ujg:dokieli:save-dialog",
+    "urn:ujg:dokieli:save-signedout",
+    "urn:ujg:dokieli:save-options",
+    "urn:ujg:dokieli:save-local",
+    "urn:ujg:dokieli:save-nolocation",
+    "urn:ujg:dokieli:save-refused",
+    "urn:ujg:dokieli:save-saved",
+    "urn:ujg:dokieli:save-signin-flow"
+   ],
+   "transitionRefs": [
+    "urn:ujg:dokieli:save-t1",
+    "urn:ujg:dokieli:save-t2",
+    "urn:ujg:dokieli:save-t3",
+    "urn:ujg:dokieli:save-t4",
+    "urn:ujg:dokieli:save-t5",
+    "urn:ujg:dokieli:save-t6",
+    "urn:ujg:dokieli:save-t7",
+    "urn:ujg:dokieli:save-t8",
+    "urn:ujg:dokieli:save-t9",
+    "urn:ujg:dokieli:save-t10",
+    "urn:ujg:dokieli:save-t11",
+    "urn:ujg:dokieli:save-t12",
+    "urn:ujg:dokieli:save-t13",
+    "urn:ujg:dokieli:save-t14",
+    "urn:ujg:dokieli:save-t15",
+    "urn:ujg:dokieli:save-t16",
+    "urn:ujg:dokieli:save-t17"
+   ],
+   "exitRefs": [
+    "urn:ujg:dokieli:save-done-exit",
+    "urn:ujg:dokieli:save-cancel-exit"
+   ]
+  },
+  {
+   "@id": "urn:ujg:dokieli:open-menu-entry",
+   "@type": "JourneyEntry",
+   "label": "“Open”",
+   "stateRef": "urn:ujg:dokieli:open-dialog"
+  },
+  {
+   "@id": "urn:ujg:dokieli:open-dialog",
+   "@type": "State",
+   "label": "“Open Document”: “Open local file”, an address, or “Browse”"
+  },
+  {
+   "@id": "urn:ujg:dokieli:open-browse",
+   "@type": "State",
+   "label": "“Browse Storage”: folders and files of the storage, with the selected path"
+  },
+  {
+   "@id": "urn:ujg:dokieli:open-error",
+   "@type": "State",
+   "label": "The place can't be read, for example “Unable to open …” or “Not found.”",
+   "tags": [
+    "error"
+   ]
+  },
+  {
+   "@id": "urn:ujg:dokieli:open-done-exit",
+   "@type": "JourneyExit",
+   "label": "Document chosen"
+  },
+  {
+   "@id": "urn:ujg:dokieli:open-t1",
+   "@type": "Transition",
+   "label": "“Browse”",
+   "from": "urn:ujg:dokieli:open-dialog",
+   "to": "urn:ujg:dokieli:open-browse"
+  },
+  {
+   "@id": "urn:ujg:dokieli:open-t2",
+   "@type": "Transition",
+   "label": "Open a folder or go up",
+   "from": "urn:ujg:dokieli:open-browse",
+   "to": "urn:ujg:dokieli:open-browse"
+  },
+  {
+   "@id": "urn:ujg:dokieli:open-t3",
+   "@type": "Transition",
+   "label": "Choose a file, “Open”",
+   "from": "urn:ujg:dokieli:open-browse",
+   "to": "urn:ujg:dokieli:open-done-exit"
+  },
+  {
+   "@id": "urn:ujg:dokieli:open-t4",
+   "@type": "Transition",
+   "label": "The folder is refused or missing",
+   "from": "urn:ujg:dokieli:open-browse",
+   "to": "urn:ujg:dokieli:open-error",
+   "tags": [
+    "error"
+   ]
+  },
+  {
+   "@id": "urn:ujg:dokieli:open-t5",
+   "@type": "Transition",
+   "label": "Enter another address",
+   "from": "urn:ujg:dokieli:open-error",
+   "to": "urn:ujg:dokieli:open-dialog"
+  },
+  {
+   "@id": "urn:ujg:dokieli:open-t6",
+   "@type": "Transition",
+   "label": "Type an address and “Open”, or pick a local file",
+   "from": "urn:ujg:dokieli:open-dialog",
+   "to": "urn:ujg:dokieli:open-done-exit",
+   "tags": [
+    "primary"
+   ]
+  },
+  {
+   "@id": "urn:ujg:dokieli:open-journey",
+   "@type": "Journey",
+   "label": "Open a document",
+   "defaultEntryRef": "urn:ujg:dokieli:open-menu-entry",
+   "entryRefs": [
+    "urn:ujg:dokieli:open-menu-entry"
+   ],
+   "stateRefs": [
+    "urn:ujg:dokieli:open-dialog",
+    "urn:ujg:dokieli:open-browse",
+    "urn:ujg:dokieli:open-error"
+   ],
+   "transitionRefs": [
+    "urn:ujg:dokieli:open-t1",
+    "urn:ujg:dokieli:open-t2",
+    "urn:ujg:dokieli:open-t3",
+    "urn:ujg:dokieli:open-t4",
+    "urn:ujg:dokieli:open-t5",
+    "urn:ujg:dokieli:open-t6"
+   ],
+   "exitRefs": [
+    "urn:ujg:dokieli:open-done-exit"
+   ]
+  },
+  {
+   "@id": "urn:ujg:dokieli:annotate-select-entry",
+   "@type": "JourneyEntry",
+   "label": "Select a passage while reading",
+   "stateRef": "urn:ujg:dokieli:annotate-toolbar"
+  },
+  {
+   "@id": "urn:ujg:dokieli:annotate-reply-entry",
+   "@type": "JourneyEntry",
+   "label": "“Reply” in the menu",
+   "stateRef": "urn:ujg:dokieli:annotate-reply"
+  },
+  {
+   "@id": "urn:ujg:dokieli:annotate-toolbar",
+   "@type": "State",
+   "label": "Small toolbar at the selection: approve, disapprove, “Specificity”, bookmark, comment, share"
+  },
+  {
+   "@id": "urn:ujg:dokieli:annotate-form",
+   "@type": "State",
+   "label": "Comment form: text, tags, licence, “Private” or “Public”, “Store at:” and which inboxes are told (“Notify”)"
+  },
+  {
+   "@id": "urn:ujg:dokieli:annotate-nostore",
+   "@type": "State",
+   "label": "“Add an annotation store to post. You only have to do this once.”",
+   "tags": [
+    "error"
+   ]
+  },
+  {
+   "@id": "urn:ujg:dokieli:annotate-store",
+   "@type": "State",
+   "label": "“Annotation store”: a folder for your comments and who can read them, “Anyone (public)” or “Only you (private)”"
+  },
+  {
+   "@id": "urn:ujg:dokieli:annotate-reply",
+   "@type": "State",
+   "label": "“Reply”: a short text to the whole document, “Private” or “Public”, and where it is saved"
+  },
+  {
+   "@id": "urn:ujg:dokieli:annotate-missing",
+   "@type": "State",
+   "label": "“Need a note and a location to save it.”, or the place refuses the reply",
+   "tags": [
+    "error"
+   ]
+  },
+  {
+   "@id": "urn:ujg:dokieli:annotate-shown",
+   "@type": "State",
+   "label": "The passage is marked and the comment appears in “Activities” at the side"
+  },
+  {
+   "@id": "urn:ujg:dokieli:annotate-saved",
+   "@type": "State",
+   "label": "“Reply saved at:” with the address"
+  },
+  {
+   "@id": "urn:ujg:dokieli:annotate-signin-flow",
+   "@type": "CompositeState",
+   "label": "Sign in",
+   "subjourneyRefs": [
+    "urn:ujg:dokieli:signin-journey"
+   ]
+  },
+  {
+   "@id": "urn:ujg:dokieli:annotate-share-flow",
+   "@type": "CompositeState",
+   "label": "Share the passage",
+   "subjourneyRefs": [
+    "urn:ujg:dokieli:share-journey"
+   ]
+  },
+  {
+   "@id": "urn:ujg:dokieli:annotate-done-exit",
+   "@type": "JourneyExit",
+   "label": "Posted"
+  },
+  {
+   "@id": "urn:ujg:dokieli:annotate-cancel-exit",
+   "@type": "JourneyExit",
+   "label": "Nothing posted"
+  },
+  {
+   "@id": "urn:ujg:dokieli:annotate-t1",
+   "@type": "Transition",
+   "label": "Choose approve, comment or another kind",
+   "from": "urn:ujg:dokieli:annotate-toolbar",
+   "to": "urn:ujg:dokieli:annotate-form",
+   "tags": [
+    "primary"
+   ]
+  },
+  {
+   "@id": "urn:ujg:dokieli:annotate-t2",
+   "@type": "Transition",
+   "label": "“Share Selection”: a link to exactly this passage",
+   "from": "urn:ujg:dokieli:annotate-toolbar",
+   "to": "urn:ujg:dokieli:annotate-share-flow"
+  },
+  {
+   "@id": "urn:ujg:dokieli:annotate-t3",
+   "@type": "Transition",
+   "label": "Close",
+   "from": "urn:ujg:dokieli:annotate-share-flow",
+   "to": "urn:ujg:dokieli:annotate-toolbar"
+  },
+  {
+   "@id": "urn:ujg:dokieli:annotate-t4",
+   "@type": "Transition",
+   "label": "Not signed in and no public place to store the comment",
+   "from": "urn:ujg:dokieli:annotate-form",
+   "to": "urn:ujg:dokieli:annotate-signin-flow"
+  },
+  {
+   "@id": "urn:ujg:dokieli:annotate-t5",
+   "@type": "Transition",
+   "label": "Select the passage again",
+   "from": "urn:ujg:dokieli:annotate-signin-flow",
+   "to": "urn:ujg:dokieli:annotate-toolbar"
+  },
+  {
+   "@id": "urn:ujg:dokieli:annotate-t6",
+   "@type": "Transition",
+   "label": "Your profile names no place for comments",
+   "from": "urn:ujg:dokieli:annotate-form",
+   "to": "urn:ujg:dokieli:annotate-nostore",
+   "tags": [
+    "error"
+   ]
+  },
+  {
+   "@id": "urn:ujg:dokieli:annotate-t7",
+   "@type": "Transition",
+   "label": "“Add an annotation store”",
+   "from": "urn:ujg:dokieli:annotate-nostore",
+   "to": "urn:ujg:dokieli:annotate-store"
+  },
+  {
+   "@id": "urn:ujg:dokieli:annotate-t8",
+   "@type": "Transition",
+   "label": "“Add”: the folder is created and entered in your type index",
+   "from": "urn:ujg:dokieli:annotate-store",
+   "to": "urn:ujg:dokieli:annotate-form"
+  },
+  {
+   "@id": "urn:ujg:dokieli:annotate-t9",
+   "@type": "Transition",
+   "label": "Switch “Private” to “Public”: the inboxes are ticked as well",
+   "from": "urn:ujg:dokieli:annotate-form",
+   "to": "urn:ujg:dokieli:annotate-form"
+  },
+  {
+   "@id": "urn:ujg:dokieli:annotate-t10",
+   "@type": "Transition",
+   "label": "“Post”",
+   "from": "urn:ujg:dokieli:annotate-form",
+   "to": "urn:ujg:dokieli:annotate-shown",
+   "tags": [
+    "primary"
+   ]
+  },
+  {
+   "@id": "urn:ujg:dokieli:annotate-t11",
+   "@type": "Transition",
+   "label": "“Cancel”",
+   "from": "urn:ujg:dokieli:annotate-form",
+   "to": "urn:ujg:dokieli:annotate-cancel-exit"
+  },
+  {
+   "@id": "urn:ujg:dokieli:annotate-t12",
+   "@type": "Transition",
+   "label": "Read on",
+   "from": "urn:ujg:dokieli:annotate-shown",
+   "to": "urn:ujg:dokieli:annotate-done-exit",
+   "tags": [
+    "primary"
+   ]
+  },
+  {
+   "@id": "urn:ujg:dokieli:annotate-t13",
+   "@type": "Transition",
+   "label": "“Send” without text or place, or without write access",
+   "from": "urn:ujg:dokieli:annotate-reply",
+   "to": "urn:ujg:dokieli:annotate-missing",
+   "tags": [
+    "error"
+   ]
+  },
+  {
+   "@id": "urn:ujg:dokieli:annotate-t14",
+   "@type": "Transition",
+   "label": "Fill it in",
+   "from": "urn:ujg:dokieli:annotate-missing",
+   "to": "urn:ujg:dokieli:annotate-reply"
+  },
+  {
+   "@id": "urn:ujg:dokieli:annotate-t15",
+   "@type": "Transition",
+   "label": "“Send”",
+   "from": "urn:ujg:dokieli:annotate-reply",
+   "to": "urn:ujg:dokieli:annotate-saved",
+   "tags": [
+    "primary"
+   ]
+  },
+  {
+   "@id": "urn:ujg:dokieli:annotate-t16",
+   "@type": "Transition",
+   "label": "“Close”",
+   "from": "urn:ujg:dokieli:annotate-reply",
+   "to": "urn:ujg:dokieli:annotate-cancel-exit"
+  },
+  {
+   "@id": "urn:ujg:dokieli:annotate-t17",
+   "@type": "Transition",
+   "label": "“Close”",
+   "from": "urn:ujg:dokieli:annotate-saved",
+   "to": "urn:ujg:dokieli:annotate-done-exit"
+  },
+  {
+   "@id": "urn:ujg:dokieli:annotate-journey",
+   "@type": "Journey",
+   "label": "Comment on a passage or reply",
+   "defaultEntryRef": "urn:ujg:dokieli:annotate-select-entry",
+   "entryRefs": [
+    "urn:ujg:dokieli:annotate-select-entry",
+    "urn:ujg:dokieli:annotate-reply-entry"
+   ],
+   "stateRefs": [
+    "urn:ujg:dokieli:annotate-toolbar",
+    "urn:ujg:dokieli:annotate-form",
+    "urn:ujg:dokieli:annotate-nostore",
+    "urn:ujg:dokieli:annotate-store",
+    "urn:ujg:dokieli:annotate-reply",
+    "urn:ujg:dokieli:annotate-missing",
+    "urn:ujg:dokieli:annotate-shown",
+    "urn:ujg:dokieli:annotate-saved",
+    "urn:ujg:dokieli:annotate-signin-flow",
+    "urn:ujg:dokieli:annotate-share-flow"
+   ],
+   "transitionRefs": [
+    "urn:ujg:dokieli:annotate-t1",
+    "urn:ujg:dokieli:annotate-t2",
+    "urn:ujg:dokieli:annotate-t3",
+    "urn:ujg:dokieli:annotate-t4",
+    "urn:ujg:dokieli:annotate-t5",
+    "urn:ujg:dokieli:annotate-t6",
+    "urn:ujg:dokieli:annotate-t7",
+    "urn:ujg:dokieli:annotate-t8",
+    "urn:ujg:dokieli:annotate-t9",
+    "urn:ujg:dokieli:annotate-t10",
+    "urn:ujg:dokieli:annotate-t11",
+    "urn:ujg:dokieli:annotate-t12",
+    "urn:ujg:dokieli:annotate-t13",
+    "urn:ujg:dokieli:annotate-t14",
+    "urn:ujg:dokieli:annotate-t15",
+    "urn:ujg:dokieli:annotate-t16",
+    "urn:ujg:dokieli:annotate-t17"
+   ],
+   "exitRefs": [
+    "urn:ujg:dokieli:annotate-done-exit",
+    "urn:ujg:dokieli:annotate-cancel-exit"
+   ]
+  },
+  {
+   "@id": "urn:ujg:dokieli:share-menu-entry",
+   "@type": "JourneyEntry",
+   "label": "“Share”",
+   "stateRef": "urn:ujg:dokieli:share-dialog"
+  },
+  {
+   "@id": "urn:ujg:dokieli:share-dialog",
+   "@type": "State",
+   "label": "“Share”: “Copy URL to clipboard”, “Share with contacts” and a “Note”"
+  },
+  {
+   "@id": "urn:ujg:dokieli:share-signedout",
+   "@type": "State",
+   "label": "“Sign in to find your contacts”: only the address can be copied"
+  },
+  {
+   "@id": "urn:ujg:dokieli:share-noinbox",
+   "@type": "State",
+   "label": "“No inbox was found for this WebID, so they cannot be notified.” or “Could not read a profile at this WebID.”",
+   "tags": [
+    "error"
+   ]
+  },
+  {
+   "@id": "urn:ujg:dokieli:share-nobody",
+   "@type": "State",
+   "label": "“Select at least one contact to notify.”",
+   "tags": [
+    "error"
+   ]
+  },
+  {
+   "@id": "urn:ujg:dokieli:share-sent",
+   "@type": "State",
+   "label": "A check mark next to each contact whose inbox took the message"
+  },
+  {
+   "@id": "urn:ujg:dokieli:share-noaccess",
+   "@type": "State",
+   "label": "“Some contacts were notified but will not be able to open the document. Give them access in Permissions.”",
+   "tags": [
+    "error"
+   ]
+  },
+  {
+   "@id": "urn:ujg:dokieli:share-permissions-flow",
+   "@type": "CompositeState",
+   "label": "Decide who has access",
+   "subjourneyRefs": [
+    "urn:ujg:dokieli:permissions-journey"
+   ]
+  },
+  {
+   "@id": "urn:ujg:dokieli:share-done-exit",
+   "@type": "JourneyExit",
+   "label": "Dialog closed"
+  },
+  {
+   "@id": "urn:ujg:dokieli:share-t1",
+   "@type": "Transition",
+   "label": "Copy the address, or “Add a contact” by WebID",
+   "from": "urn:ujg:dokieli:share-dialog",
+   "to": "urn:ujg:dokieli:share-dialog"
+  },
+  {
+   "@id": "urn:ujg:dokieli:share-t2",
+   "@type": "Transition",
+   "label": "The new contact has no inbox or no readable profile",
+   "from": "urn:ujg:dokieli:share-dialog",
+   "to": "urn:ujg:dokieli:share-noinbox",
+   "tags": [
+    "error"
+   ]
+  },
+  {
+   "@id": "urn:ujg:dokieli:share-t3",
+   "@type": "Transition",
+   "label": "Nobody is signed in",
+   "from": "urn:ujg:dokieli:share-dialog",
+   "to": "urn:ujg:dokieli:share-signedout"
+  },
+  {
+   "@id": "urn:ujg:dokieli:share-t4",
+   "@type": "Transition",
+   "label": "Pass the copied address on",
+   "from": "urn:ujg:dokieli:share-signedout",
+   "to": "urn:ujg:dokieli:share-done-exit"
+  },
+  {
+   "@id": "urn:ujg:dokieli:share-t5",
+   "@type": "Transition",
+   "label": "Choose someone else",
+   "from": "urn:ujg:dokieli:share-noinbox",
+   "to": "urn:ujg:dokieli:share-dialog"
+  },
+  {
+   "@id": "urn:ujg:dokieli:share-t6",
+   "@type": "Transition",
+   "label": "“Share” without a contact",
+   "from": "urn:ujg:dokieli:share-dialog",
+   "to": "urn:ujg:dokieli:share-nobody",
+   "tags": [
+    "error"
+   ]
+  },
+  {
+   "@id": "urn:ujg:dokieli:share-t7",
+   "@type": "Transition",
+   "label": "Tick a contact",
+   "from": "urn:ujg:dokieli:share-nobody",
+   "to": "urn:ujg:dokieli:share-dialog"
+  },
+  {
+   "@id": "urn:ujg:dokieli:share-t8",
+   "@type": "Transition",
+   "label": "Tick contacts, “Share”",
+   "from": "urn:ujg:dokieli:share-dialog",
+   "to": "urn:ujg:dokieli:share-sent",
+   "tags": [
+    "primary"
+   ]
+  },
+  {
+   "@id": "urn:ujg:dokieli:share-t9",
+   "@type": "Transition",
+   "label": "A contact has no read access; sharing doesn't change permissions",
+   "from": "urn:ujg:dokieli:share-sent",
+   "to": "urn:ujg:dokieli:share-noaccess",
+   "tags": [
+    "error"
+   ]
+  },
+  {
+   "@id": "urn:ujg:dokieli:share-t10",
+   "@type": "Transition",
+   "label": "“Permissions”",
+   "from": "urn:ujg:dokieli:share-noaccess",
+   "to": "urn:ujg:dokieli:share-permissions-flow"
+  },
+  {
+   "@id": "urn:ujg:dokieli:share-t11",
+   "@type": "Transition",
+   "label": "Access given",
+   "from": "urn:ujg:dokieli:share-permissions-flow",
+   "to": "urn:ujg:dokieli:share-sent"
+  },
+  {
+   "@id": "urn:ujg:dokieli:share-t12",
+   "@type": "Transition",
+   "label": "“Close”",
+   "from": "urn:ujg:dokieli:share-sent",
+   "to": "urn:ujg:dokieli:share-done-exit",
+   "tags": [
+    "primary"
+   ]
+  },
+  {
+   "@id": "urn:ujg:dokieli:share-journey",
+   "@type": "Journey",
+   "label": "Tell contacts about the document",
+   "defaultEntryRef": "urn:ujg:dokieli:share-menu-entry",
+   "entryRefs": [
+    "urn:ujg:dokieli:share-menu-entry"
+   ],
+   "stateRefs": [
+    "urn:ujg:dokieli:share-dialog",
+    "urn:ujg:dokieli:share-signedout",
+    "urn:ujg:dokieli:share-noinbox",
+    "urn:ujg:dokieli:share-nobody",
+    "urn:ujg:dokieli:share-sent",
+    "urn:ujg:dokieli:share-noaccess",
+    "urn:ujg:dokieli:share-permissions-flow"
+   ],
+   "transitionRefs": [
+    "urn:ujg:dokieli:share-t1",
+    "urn:ujg:dokieli:share-t2",
+    "urn:ujg:dokieli:share-t3",
+    "urn:ujg:dokieli:share-t4",
+    "urn:ujg:dokieli:share-t5",
+    "urn:ujg:dokieli:share-t6",
+    "urn:ujg:dokieli:share-t7",
+    "urn:ujg:dokieli:share-t8",
+    "urn:ujg:dokieli:share-t9",
+    "urn:ujg:dokieli:share-t10",
+    "urn:ujg:dokieli:share-t11",
+    "urn:ujg:dokieli:share-t12"
+   ],
+   "exitRefs": [
+    "urn:ujg:dokieli:share-done-exit"
+   ]
+  },
+  {
+   "@id": "urn:ujg:dokieli:permissions-menu-entry",
+   "@type": "JourneyEntry",
+   "label": "“Permissions”",
+   "stateRef": "urn:ujg:dokieli:permissions-dialog"
+  },
+  {
+   "@id": "urn:ujg:dokieli:permissions-dialog",
+   "@type": "State",
+   "label": "“Permissions”: everyone with access and their role (Viewer, Editor, Owner), and “Who can see this document?”"
+  },
+  {
+   "@id": "urn:ujg:dokieli:permissions-nocontrol",
+   "@type": "State",
+   "label": "“You do not have permission to change who can access this document.” or the server offers no Web Access Control rules",
+   "tags": [
+    "error"
+   ]
+  },
+  {
+   "@id": "urn:ujg:dokieli:permissions-search",
+   "@type": "State",
+   "label": "“Search contacts or enter WebID”: suggestions from your contacts, or “Use this WebID”"
+  },
+  {
+   "@id": "urn:ujg:dokieli:permissions-changed",
+   "@type": "State",
+   "label": "Changes are collected; per person you can tick “notify?”"
+  },
+  {
+   "@id": "urn:ujg:dokieli:permissions-updated",
+   "@type": "State",
+   "label": "“Access updated.”"
+  },
+  {
+   "@id": "urn:ujg:dokieli:permissions-done-exit",
+   "@type": "JourneyExit",
+   "label": "Dialog closed"
+  },
+  {
+   "@id": "urn:ujg:dokieli:permissions-t1",
+   "@type": "Transition",
+   "label": "The document isn't yours",
+   "from": "urn:ujg:dokieli:permissions-dialog",
+   "to": "urn:ujg:dokieli:permissions-nocontrol",
+   "tags": [
+    "error"
+   ]
+  },
+  {
+   "@id": "urn:ujg:dokieli:permissions-t2",
+   "@type": "Transition",
+   "label": "“Close”",
+   "from": "urn:ujg:dokieli:permissions-nocontrol",
+   "to": "urn:ujg:dokieli:permissions-done-exit"
+  },
+  {
+   "@id": "urn:ujg:dokieli:permissions-t3",
+   "@type": "Transition",
+   "label": "“Add contacts”",
+   "from": "urn:ujg:dokieli:permissions-dialog",
+   "to": "urn:ujg:dokieli:permissions-search"
+  },
+  {
+   "@id": "urn:ujg:dokieli:permissions-t4",
+   "@type": "Transition",
+   "label": "Choose a person: Viewer at first",
+   "from": "urn:ujg:dokieli:permissions-search",
+   "to": "urn:ujg:dokieli:permissions-changed",
+   "tags": [
+    "primary"
+   ]
+  },
+  {
+   "@id": "urn:ujg:dokieli:permissions-t5",
+   "@type": "Transition",
+   "label": "Change a role, or choose “Private”, “Public (view)” or “Public (edit)”",
+   "from": "urn:ujg:dokieli:permissions-dialog",
+   "to": "urn:ujg:dokieli:permissions-changed"
+  },
+  {
+   "@id": "urn:ujg:dokieli:permissions-t6",
+   "@type": "Transition",
+   "label": "Change more, tick “notify?”",
+   "from": "urn:ujg:dokieli:permissions-changed",
+   "to": "urn:ujg:dokieli:permissions-changed"
+  },
+  {
+   "@id": "urn:ujg:dokieli:permissions-t7",
+   "@type": "Transition",
+   "label": "“Update”; if the server refuses some of it: “Some access changes could not be saved.”",
+   "from": "urn:ujg:dokieli:permissions-changed",
+   "to": "urn:ujg:dokieli:permissions-updated",
+   "tags": [
+    "primary"
+   ]
+  },
+  {
+   "@id": "urn:ujg:dokieli:permissions-t8",
+   "@type": "Transition",
+   "label": "“Close” without saving",
+   "from": "urn:ujg:dokieli:permissions-changed",
+   "to": "urn:ujg:dokieli:permissions-done-exit"
+  },
+  {
+   "@id": "urn:ujg:dokieli:permissions-t9",
+   "@type": "Transition",
+   "label": "“Close”",
+   "from": "urn:ujg:dokieli:permissions-updated",
+   "to": "urn:ujg:dokieli:permissions-done-exit"
+  },
+  {
+   "@id": "urn:ujg:dokieli:permissions-journey",
+   "@type": "Journey",
+   "label": "Decide who has access",
+   "defaultEntryRef": "urn:ujg:dokieli:permissions-menu-entry",
+   "entryRefs": [
+    "urn:ujg:dokieli:permissions-menu-entry"
+   ],
+   "stateRefs": [
+    "urn:ujg:dokieli:permissions-dialog",
+    "urn:ujg:dokieli:permissions-nocontrol",
+    "urn:ujg:dokieli:permissions-search",
+    "urn:ujg:dokieli:permissions-changed",
+    "urn:ujg:dokieli:permissions-updated"
+   ],
+   "transitionRefs": [
+    "urn:ujg:dokieli:permissions-t1",
+    "urn:ujg:dokieli:permissions-t2",
+    "urn:ujg:dokieli:permissions-t3",
+    "urn:ujg:dokieli:permissions-t4",
+    "urn:ujg:dokieli:permissions-t5",
+    "urn:ujg:dokieli:permissions-t6",
+    "urn:ujg:dokieli:permissions-t7",
+    "urn:ujg:dokieli:permissions-t8",
+    "urn:ujg:dokieli:permissions-t9"
+   ],
+   "exitRefs": [
+    "urn:ujg:dokieli:permissions-done-exit"
+   ]
+  },
+  {
+   "@id": "urn:ujg:dokieli:activities-menu-entry",
+   "@type": "JourneyEntry",
+   "label": "“Activities”",
+   "stateRef": "urn:ujg:dokieli:activities-panel"
+  },
+  {
+   "@id": "urn:ujg:dokieli:activities-inbox-entry",
+   "@type": "JourneyEntry",
+   "label": "A new message arrives in the document's inbox while it is open",
+   "stateRef": "urn:ujg:dokieli:activities-panel"
+  },
+  {
+   "@id": "urn:ujg:dokieli:activities-panel",
+   "@type": "State",
+   "label": "“Activities”: comments, replies and approvals on this document from its inbox, your own storage and your contacts"
+  },
+  {
+   "@id": "urn:ujg:dokieli:activities-consent",
+   "@type": "State",
+   "label": "“Contact web service?”: dokieli asks before it looks for nanopublications about the document at query.knowledgepixels.com"
+  },
+  {
+   "@id": "urn:ujg:dokieli:activities-note",
+   "@type": "State",
+   "label": "One comment, linked to its passage, with buttons to approve, disapprove and answer"
+  },
+  {
+   "@id": "urn:ujg:dokieli:activities-answer",
+   "@type": "State",
+   "label": "Small form under the comment"
+  },
+  {
+   "@id": "urn:ujg:dokieli:activities-done-exit",
+   "@type": "JourneyExit",
+   "label": "Panel closed"
+  },
+  {
+   "@id": "urn:ujg:dokieli:activities-t1",
+   "@type": "Transition",
+   "label": "First time, no decision made yet",
+   "from": "urn:ujg:dokieli:activities-panel",
+   "to": "urn:ujg:dokieli:activities-consent"
+  },
+  {
+   "@id": "urn:ujg:dokieli:activities-t2",
+   "@type": "Transition",
+   "label": "“Allow” or “Don't allow”; it can be changed in “Settings”",
+   "from": "urn:ujg:dokieli:activities-consent",
+   "to": "urn:ujg:dokieli:activities-panel"
+  },
+  {
+   "@id": "urn:ujg:dokieli:activities-t3",
+   "@type": "Transition",
+   "label": "Click a comment or its mark in the text",
+   "from": "urn:ujg:dokieli:activities-panel",
+   "to": "urn:ujg:dokieli:activities-note",
+   "tags": [
+    "primary"
+   ]
+  },
+  {
+   "@id": "urn:ujg:dokieli:activities-t4",
+   "@type": "Transition",
+   "label": "Approve, disapprove or comment",
+   "from": "urn:ujg:dokieli:activities-note",
+   "to": "urn:ujg:dokieli:activities-answer"
+  },
+  {
+   "@id": "urn:ujg:dokieli:activities-t5",
+   "@type": "Transition",
+   "label": "“Post” or “Cancel”",
+   "from": "urn:ujg:dokieli:activities-answer",
+   "to": "urn:ujg:dokieli:activities-note"
+  },
+  {
+   "@id": "urn:ujg:dokieli:activities-t6",
+   "@type": "Transition",
+   "label": "“Delete” your own comment, or go back",
+   "from": "urn:ujg:dokieli:activities-note",
+   "to": "urn:ujg:dokieli:activities-panel"
+  },
+  {
+   "@id": "urn:ujg:dokieli:activities-t7",
+   "@type": "Transition",
+   "label": "“See more interactions with this document”",
+   "from": "urn:ujg:dokieli:activities-panel",
+   "to": "urn:ujg:dokieli:activities-panel"
+  },
+  {
+   "@id": "urn:ujg:dokieli:activities-t8",
+   "@type": "Transition",
+   "label": "Close the panel",
+   "from": "urn:ujg:dokieli:activities-panel",
+   "to": "urn:ujg:dokieli:activities-done-exit",
+   "tags": [
+    "primary"
+   ]
+  },
+  {
+   "@id": "urn:ujg:dokieli:activities-journey",
+   "@type": "Journey",
+   "label": "See comments and other activity",
+   "defaultEntryRef": "urn:ujg:dokieli:activities-menu-entry",
+   "entryRefs": [
+    "urn:ujg:dokieli:activities-menu-entry",
+    "urn:ujg:dokieli:activities-inbox-entry"
+   ],
+   "stateRefs": [
+    "urn:ujg:dokieli:activities-panel",
+    "urn:ujg:dokieli:activities-consent",
+    "urn:ujg:dokieli:activities-note",
+    "urn:ujg:dokieli:activities-answer"
+   ],
+   "transitionRefs": [
+    "urn:ujg:dokieli:activities-t1",
+    "urn:ujg:dokieli:activities-t2",
+    "urn:ujg:dokieli:activities-t3",
+    "urn:ujg:dokieli:activities-t4",
+    "urn:ujg:dokieli:activities-t5",
+    "urn:ujg:dokieli:activities-t6",
+    "urn:ujg:dokieli:activities-t7",
+    "urn:ujg:dokieli:activities-t8"
+   ],
+   "exitRefs": [
+    "urn:ujg:dokieli:activities-done-exit"
+   ]
+  },
+  {
+   "@id": "urn:ujg:dokieli:request-ask-entry",
+   "@type": "JourneyEntry",
+   "label": "“Request access”",
+   "stateRef": "urn:ujg:dokieli:request-sending"
+  },
+  {
+   "@id": "urn:ujg:dokieli:request-owner-entry",
+   "@type": "JourneyEntry",
+   "label": "The owner opens the document",
+   "stateRef": "urn:ujg:dokieli:request-owner"
+  },
+  {
+   "@id": "urn:ujg:dokieli:request-sending",
+   "@type": "State",
+   "label": "The request goes to the inbox of the document"
+  },
+  {
+   "@id": "urn:ujg:dokieli:request-sent",
+   "@type": "State",
+   "label": "“Request sent.”"
+  },
+  {
+   "@id": "urn:ujg:dokieli:request-noway",
+   "@type": "State",
+   "label": "“There is no way to request access. If you know the owner, let them know they should enable access requests.”",
+   "tags": [
+    "error"
+   ]
+  },
+  {
+   "@id": "urn:ujg:dokieli:request-owner",
+   "@type": "State",
+   "label": "The owner sees “… asked to edit this document.” with “Allow”, “Decline” and “Ignore”"
+  },
+  {
+   "@id": "urn:ujg:dokieli:request-allowed",
+   "@type": "State",
+   "label": "“… now has the access they asked for.”"
+  },
+  {
+   "@id": "urn:ujg:dokieli:request-declined",
+   "@type": "State",
+   "label": "“You declined the request from …” or “You ignored the request from …”"
+  },
+  {
+   "@id": "urn:ujg:dokieli:request-answer",
+   "@type": "State",
+   "label": "The person who asked reads “Your request for access to … was accepted.” or “… was declined.”"
+  },
+  {
+   "@id": "urn:ujg:dokieli:request-done-exit",
+   "@type": "JourneyExit",
+   "label": "Request dealt with"
+  },
+  {
+   "@id": "urn:ujg:dokieli:request-t1",
+   "@type": "Transition",
+   "label": "The inbox took it",
+   "from": "urn:ujg:dokieli:request-sending",
+   "to": "urn:ujg:dokieli:request-sent",
+   "tags": [
+    "primary"
+   ]
+  },
+  {
+   "@id": "urn:ujg:dokieli:request-t2",
+   "@type": "Transition",
+   "label": "The document has no inbox, or it refuses the message",
+   "from": "urn:ujg:dokieli:request-sending",
+   "to": "urn:ujg:dokieli:request-noway",
+   "tags": [
+    "error"
+   ]
+  },
+  {
+   "@id": "urn:ujg:dokieli:request-t3",
+   "@type": "Transition",
+   "label": "Ask the owner some other way",
+   "from": "urn:ujg:dokieli:request-noway",
+   "to": "urn:ujg:dokieli:request-done-exit",
+   "tags": [
+    "error"
+   ]
+  },
+  {
+   "@id": "urn:ujg:dokieli:request-t4",
+   "@type": "Transition",
+   "label": "The owner opens the document",
+   "from": "urn:ujg:dokieli:request-sent",
+   "to": "urn:ujg:dokieli:request-owner"
+  },
+  {
+   "@id": "urn:ujg:dokieli:request-t5",
+   "@type": "Transition",
+   "label": "“Allow”: the owner's app changes the permissions",
+   "from": "urn:ujg:dokieli:request-owner",
+   "to": "urn:ujg:dokieli:request-allowed",
+   "tags": [
+    "primary"
+   ]
+  },
+  {
+   "@id": "urn:ujg:dokieli:request-t6",
+   "@type": "Transition",
+   "label": "“Decline” or “Ignore”",
+   "from": "urn:ujg:dokieli:request-owner",
+   "to": "urn:ujg:dokieli:request-declined"
+  },
+  {
+   "@id": "urn:ujg:dokieli:request-t7",
+   "@type": "Transition",
+   "label": "The answer goes to the person's own inbox",
+   "from": "urn:ujg:dokieli:request-allowed",
+   "to": "urn:ujg:dokieli:request-answer"
+  },
+  {
+   "@id": "urn:ujg:dokieli:request-t8",
+   "@type": "Transition",
+   "label": "After “Decline”",
+   "from": "urn:ujg:dokieli:request-declined",
+   "to": "urn:ujg:dokieli:request-answer"
+  },
+  {
+   "@id": "urn:ujg:dokieli:request-t9",
+   "@type": "Transition",
+   "label": "After “Ignore” nobody is told",
+   "from": "urn:ujg:dokieli:request-declined",
+   "to": "urn:ujg:dokieli:request-done-exit"
+  },
+  {
+   "@id": "urn:ujg:dokieli:request-t10",
+   "@type": "Transition",
+   "label": "Open the document again",
+   "from": "urn:ujg:dokieli:request-answer",
+   "to": "urn:ujg:dokieli:request-done-exit",
+   "tags": [
+    "primary"
+   ]
+  },
+  {
+   "@id": "urn:ujg:dokieli:request-journey",
+   "@type": "Journey",
+   "label": "Ask for access",
+   "defaultEntryRef": "urn:ujg:dokieli:request-ask-entry",
+   "entryRefs": [
+    "urn:ujg:dokieli:request-ask-entry",
+    "urn:ujg:dokieli:request-owner-entry"
+   ],
+   "stateRefs": [
+    "urn:ujg:dokieli:request-sending",
+    "urn:ujg:dokieli:request-sent",
+    "urn:ujg:dokieli:request-noway",
+    "urn:ujg:dokieli:request-owner",
+    "urn:ujg:dokieli:request-allowed",
+    "urn:ujg:dokieli:request-declined",
+    "urn:ujg:dokieli:request-answer"
+   ],
+   "transitionRefs": [
+    "urn:ujg:dokieli:request-t1",
+    "urn:ujg:dokieli:request-t2",
+    "urn:ujg:dokieli:request-t3",
+    "urn:ujg:dokieli:request-t4",
+    "urn:ujg:dokieli:request-t5",
+    "urn:ujg:dokieli:request-t6",
+    "urn:ujg:dokieli:request-t7",
+    "urn:ujg:dokieli:request-t8",
+    "urn:ujg:dokieli:request-t9",
+    "urn:ujg:dokieli:request-t10"
+   ],
+   "exitRefs": [
+    "urn:ujg:dokieli:request-done-exit"
+   ]
+  },
+  {
+   "@id": "urn:ujg:dokieli:delete-menu-entry",
+   "@type": "JourneyEntry",
+   "label": "“Delete”",
+   "stateRef": "urn:ujg:dokieli:delete-confirm"
+  },
+  {
+   "@id": "urn:ujg:dokieli:delete-confirm",
+   "@type": "State",
+   "label": "“Are you sure you want to delete the following document?” with its address; if it has an inbox: “Also delete its inbox and the notifications in it”"
+  },
+  {
+   "@id": "urn:ujg:dokieli:delete-refused",
+   "@type": "State",
+   "label": "“You do not have permission to delete …” or “You are not signed in.”",
+   "tags": [
+    "error"
+   ]
+  },
+  {
+   "@id": "urn:ujg:dokieli:delete-deleted",
+   "@type": "State",
+   "label": "“Deleted …”"
+  },
+  {
+   "@id": "urn:ujg:dokieli:delete-done-exit",
+   "@type": "JourneyExit",
+   "label": "Document deleted"
+  },
+  {
+   "@id": "urn:ujg:dokieli:delete-cancel-exit",
+   "@type": "JourneyExit",
+   "label": "Document kept"
+  },
+  {
+   "@id": "urn:ujg:dokieli:delete-t1",
+   "@type": "Transition",
+   "label": "“Delete”",
+   "from": "urn:ujg:dokieli:delete-confirm",
+   "to": "urn:ujg:dokieli:delete-deleted",
+   "tags": [
+    "primary"
+   ]
+  },
+  {
+   "@id": "urn:ujg:dokieli:delete-t2",
+   "@type": "Transition",
+   "label": "“Cancel”",
+   "from": "urn:ujg:dokieli:delete-confirm",
+   "to": "urn:ujg:dokieli:delete-cancel-exit"
+  },
+  {
+   "@id": "urn:ujg:dokieli:delete-t3",
+   "@type": "Transition",
+   "label": "“Delete” without permission",
+   "from": "urn:ujg:dokieli:delete-confirm",
+   "to": "urn:ujg:dokieli:delete-refused",
+   "tags": [
+    "error"
+   ]
+  },
+  {
+   "@id": "urn:ujg:dokieli:delete-t4",
+   "@type": "Transition",
+   "label": "Leave it",
+   "from": "urn:ujg:dokieli:delete-refused",
+   "to": "urn:ujg:dokieli:delete-cancel-exit"
+  },
+  {
+   "@id": "urn:ujg:dokieli:delete-t5",
+   "@type": "Transition",
+   "label": "Go on",
+   "from": "urn:ujg:dokieli:delete-deleted",
+   "to": "urn:ujg:dokieli:delete-done-exit"
+  },
+  {
+   "@id": "urn:ujg:dokieli:delete-journey",
+   "@type": "Journey",
+   "label": "Delete the document",
+   "defaultEntryRef": "urn:ujg:dokieli:delete-menu-entry",
+   "entryRefs": [
+    "urn:ujg:dokieli:delete-menu-entry"
+   ],
+   "stateRefs": [
+    "urn:ujg:dokieli:delete-confirm",
+    "urn:ujg:dokieli:delete-refused",
+    "urn:ujg:dokieli:delete-deleted"
+   ],
+   "transitionRefs": [
+    "urn:ujg:dokieli:delete-t1",
+    "urn:ujg:dokieli:delete-t2",
+    "urn:ujg:dokieli:delete-t3",
+    "urn:ujg:dokieli:delete-t4",
+    "urn:ujg:dokieli:delete-t5"
+   ],
+   "exitRefs": [
+    "urn:ujg:dokieli:delete-done-exit",
+    "urn:ujg:dokieli:delete-cancel-exit"
+   ]
+  },
+  {
+   "@id": "urn:ujg:dokieli:app-opening-surface",
+   "@type": "Surface",
+   "graphNodeRef": "urn:ujg:dokieli:app-opening"
+  },
+  {
+   "@id": "urn:ujg:dokieli:app-reading-surface",
+   "@type": "Surface",
+   "graphNodeRef": "urn:ujg:dokieli:app-reading"
+  },
+  {
+   "@id": "urn:ujg:dokieli:app-actions-surface",
+   "@type": "Surface",
+   "graphNodeRef": "urn:ujg:dokieli:app-actions"
+  },
+  {
+   "@id": "urn:ujg:dokieli:app-settings-surface",
+   "@type": "Surface",
+   "graphNodeRef": "urn:ujg:dokieli:app-settings"
+  },
+  {
+   "@id": "urn:ujg:dokieli:app-denied-surface",
+   "@type": "Surface",
+   "graphNodeRef": "urn:ujg:dokieli:app-denied"
+  },
+  {
+   "@id": "urn:ujg:dokieli:app-unreadable-surface",
+   "@type": "Surface",
+   "graphNodeRef": "urn:ujg:dokieli:app-unreadable"
+  },
+  {
+   "@id": "urn:ujg:dokieli:signin-dialog-surface",
+   "@type": "Surface",
+   "graphNodeRef": "urn:ujg:dokieli:signin-dialog"
+  },
+  {
+   "@id": "urn:ujg:dokieli:signin-provider-surface",
+   "@type": "Surface",
+   "graphNodeRef": "urn:ujg:dokieli:signin-provider"
+  },
+  {
+   "@id": "urn:ujg:dokieli:signin-webid-surface",
+   "@type": "Surface",
+   "graphNodeRef": "urn:ujg:dokieli:signin-webid"
+  },
+  {
+   "@id": "urn:ujg:dokieli:signin-idp-surface",
+   "@type": "Surface",
+   "graphNodeRef": "urn:ujg:dokieli:signin-idp"
+  },
+  {
+   "@id": "urn:ujg:dokieli:signin-failed-surface",
+   "@type": "Surface",
+   "graphNodeRef": "urn:ujg:dokieli:signin-failed"
+  },
+  {
+   "@id": "urn:ujg:dokieli:signin-in-surface",
+   "@type": "Surface",
+   "graphNodeRef": "urn:ujg:dokieli:signin-in"
+  },
+  {
+   "@id": "urn:ujg:dokieli:write-templates-surface",
+   "@type": "Surface",
+   "graphNodeRef": "urn:ujg:dokieli:write-templates"
+  },
+  {
+   "@id": "urn:ujg:dokieli:write-editor-surface",
+   "@type": "Surface",
+   "graphNodeRef": "urn:ujg:dokieli:write-editor"
+  },
+  {
+   "@id": "urn:ujg:dokieli:write-toolbar-surface",
+   "@type": "Surface",
+   "graphNodeRef": "urn:ujg:dokieli:write-toolbar"
+  },
+  {
+   "@id": "urn:ujg:dokieli:write-slash-surface",
+   "@type": "Surface",
+   "graphNodeRef": "urn:ujg:dokieli:write-slash"
+  },
+  {
+   "@id": "urn:ujg:dokieli:write-offline-surface",
+   "@type": "Surface",
+   "graphNodeRef": "urn:ujg:dokieli:write-offline"
+  },
+  {
+   "@id": "urn:ujg:dokieli:write-review-surface",
+   "@type": "Surface",
+   "graphNodeRef": "urn:ujg:dokieli:write-review"
+  },
+  {
+   "@id": "urn:ujg:dokieli:write-history-surface",
+   "@type": "Surface",
+   "graphNodeRef": "urn:ujg:dokieli:write-history"
+  },
+  {
+   "@id": "urn:ujg:dokieli:write-preview-surface",
+   "@type": "Surface",
+   "graphNodeRef": "urn:ujg:dokieli:write-preview"
+  },
+  {
+   "@id": "urn:ujg:dokieli:save-deciding-surface",
+   "@type": "Surface",
+   "graphNodeRef": "urn:ujg:dokieli:save-deciding"
+  },
+  {
+   "@id": "urn:ujg:dokieli:save-dialog-surface",
+   "@type": "Surface",
+   "graphNodeRef": "urn:ujg:dokieli:save-dialog"
+  },
+  {
+   "@id": "urn:ujg:dokieli:save-signedout-surface",
+   "@type": "Surface",
+   "graphNodeRef": "urn:ujg:dokieli:save-signedout"
+  },
+  {
+   "@id": "urn:ujg:dokieli:save-options-surface",
+   "@type": "Surface",
+   "graphNodeRef": "urn:ujg:dokieli:save-options"
+  },
+  {
+   "@id": "urn:ujg:dokieli:save-local-surface",
+   "@type": "Surface",
+   "graphNodeRef": "urn:ujg:dokieli:save-local"
+  },
+  {
+   "@id": "urn:ujg:dokieli:save-nolocation-surface",
+   "@type": "Surface",
+   "graphNodeRef": "urn:ujg:dokieli:save-nolocation"
+  },
+  {
+   "@id": "urn:ujg:dokieli:save-refused-surface",
+   "@type": "Surface",
+   "graphNodeRef": "urn:ujg:dokieli:save-refused"
+  },
+  {
+   "@id": "urn:ujg:dokieli:save-saved-surface",
+   "@type": "Surface",
+   "graphNodeRef": "urn:ujg:dokieli:save-saved"
+  },
+  {
+   "@id": "urn:ujg:dokieli:open-dialog-surface",
+   "@type": "Surface",
+   "graphNodeRef": "urn:ujg:dokieli:open-dialog"
+  },
+  {
+   "@id": "urn:ujg:dokieli:open-browse-surface",
+   "@type": "Surface",
+   "graphNodeRef": "urn:ujg:dokieli:open-browse"
+  },
+  {
+   "@id": "urn:ujg:dokieli:open-error-surface",
+   "@type": "Surface",
+   "graphNodeRef": "urn:ujg:dokieli:open-error"
+  },
+  {
+   "@id": "urn:ujg:dokieli:annotate-toolbar-surface",
+   "@type": "Surface",
+   "graphNodeRef": "urn:ujg:dokieli:annotate-toolbar"
+  },
+  {
+   "@id": "urn:ujg:dokieli:annotate-form-surface",
+   "@type": "Surface",
+   "graphNodeRef": "urn:ujg:dokieli:annotate-form"
+  },
+  {
+   "@id": "urn:ujg:dokieli:annotate-nostore-surface",
+   "@type": "Surface",
+   "graphNodeRef": "urn:ujg:dokieli:annotate-nostore"
+  },
+  {
+   "@id": "urn:ujg:dokieli:annotate-store-surface",
+   "@type": "Surface",
+   "graphNodeRef": "urn:ujg:dokieli:annotate-store"
+  },
+  {
+   "@id": "urn:ujg:dokieli:annotate-reply-surface",
+   "@type": "Surface",
+   "graphNodeRef": "urn:ujg:dokieli:annotate-reply"
+  },
+  {
+   "@id": "urn:ujg:dokieli:annotate-missing-surface",
+   "@type": "Surface",
+   "graphNodeRef": "urn:ujg:dokieli:annotate-missing"
+  },
+  {
+   "@id": "urn:ujg:dokieli:annotate-shown-surface",
+   "@type": "Surface",
+   "graphNodeRef": "urn:ujg:dokieli:annotate-shown"
+  },
+  {
+   "@id": "urn:ujg:dokieli:annotate-saved-surface",
+   "@type": "Surface",
+   "graphNodeRef": "urn:ujg:dokieli:annotate-saved"
+  },
+  {
+   "@id": "urn:ujg:dokieli:share-dialog-surface",
+   "@type": "Surface",
+   "graphNodeRef": "urn:ujg:dokieli:share-dialog"
+  },
+  {
+   "@id": "urn:ujg:dokieli:share-signedout-surface",
+   "@type": "Surface",
+   "graphNodeRef": "urn:ujg:dokieli:share-signedout"
+  },
+  {
+   "@id": "urn:ujg:dokieli:share-noinbox-surface",
+   "@type": "Surface",
+   "graphNodeRef": "urn:ujg:dokieli:share-noinbox"
+  },
+  {
+   "@id": "urn:ujg:dokieli:share-nobody-surface",
+   "@type": "Surface",
+   "graphNodeRef": "urn:ujg:dokieli:share-nobody"
+  },
+  {
+   "@id": "urn:ujg:dokieli:share-sent-surface",
+   "@type": "Surface",
+   "graphNodeRef": "urn:ujg:dokieli:share-sent"
+  },
+  {
+   "@id": "urn:ujg:dokieli:share-noaccess-surface",
+   "@type": "Surface",
+   "graphNodeRef": "urn:ujg:dokieli:share-noaccess"
+  },
+  {
+   "@id": "urn:ujg:dokieli:permissions-dialog-surface",
+   "@type": "Surface",
+   "graphNodeRef": "urn:ujg:dokieli:permissions-dialog"
+  },
+  {
+   "@id": "urn:ujg:dokieli:permissions-nocontrol-surface",
+   "@type": "Surface",
+   "graphNodeRef": "urn:ujg:dokieli:permissions-nocontrol"
+  },
+  {
+   "@id": "urn:ujg:dokieli:permissions-search-surface",
+   "@type": "Surface",
+   "graphNodeRef": "urn:ujg:dokieli:permissions-search"
+  },
+  {
+   "@id": "urn:ujg:dokieli:permissions-changed-surface",
+   "@type": "Surface",
+   "graphNodeRef": "urn:ujg:dokieli:permissions-changed"
+  },
+  {
+   "@id": "urn:ujg:dokieli:permissions-updated-surface",
+   "@type": "Surface",
+   "graphNodeRef": "urn:ujg:dokieli:permissions-updated"
+  },
+  {
+   "@id": "urn:ujg:dokieli:activities-panel-surface",
+   "@type": "Surface",
+   "graphNodeRef": "urn:ujg:dokieli:activities-panel"
+  },
+  {
+   "@id": "urn:ujg:dokieli:activities-consent-surface",
+   "@type": "Surface",
+   "graphNodeRef": "urn:ujg:dokieli:activities-consent"
+  },
+  {
+   "@id": "urn:ujg:dokieli:activities-note-surface",
+   "@type": "Surface",
+   "graphNodeRef": "urn:ujg:dokieli:activities-note"
+  },
+  {
+   "@id": "urn:ujg:dokieli:activities-answer-surface",
+   "@type": "Surface",
+   "graphNodeRef": "urn:ujg:dokieli:activities-answer"
+  },
+  {
+   "@id": "urn:ujg:dokieli:request-sending-surface",
+   "@type": "Surface",
+   "graphNodeRef": "urn:ujg:dokieli:request-sending"
+  },
+  {
+   "@id": "urn:ujg:dokieli:request-sent-surface",
+   "@type": "Surface",
+   "graphNodeRef": "urn:ujg:dokieli:request-sent"
+  },
+  {
+   "@id": "urn:ujg:dokieli:request-noway-surface",
+   "@type": "Surface",
+   "graphNodeRef": "urn:ujg:dokieli:request-noway"
+  },
+  {
+   "@id": "urn:ujg:dokieli:request-owner-surface",
+   "@type": "Surface",
+   "graphNodeRef": "urn:ujg:dokieli:request-owner"
+  },
+  {
+   "@id": "urn:ujg:dokieli:request-allowed-surface",
+   "@type": "Surface",
+   "graphNodeRef": "urn:ujg:dokieli:request-allowed"
+  },
+  {
+   "@id": "urn:ujg:dokieli:request-declined-surface",
+   "@type": "Surface",
+   "graphNodeRef": "urn:ujg:dokieli:request-declined"
+  },
+  {
+   "@id": "urn:ujg:dokieli:request-answer-surface",
+   "@type": "Surface",
+   "graphNodeRef": "urn:ujg:dokieli:request-answer"
+  },
+  {
+   "@id": "urn:ujg:dokieli:delete-confirm-surface",
+   "@type": "Surface",
+   "graphNodeRef": "urn:ujg:dokieli:delete-confirm"
+  },
+  {
+   "@id": "urn:ujg:dokieli:delete-refused-surface",
+   "@type": "Surface",
+   "graphNodeRef": "urn:ujg:dokieli:delete-refused"
+  },
+  {
+   "@id": "urn:ujg:dokieli:delete-deleted-surface",
+   "@type": "Surface",
+   "graphNodeRef": "urn:ujg:dokieli:delete-deleted"
+  }
+ ]
+}

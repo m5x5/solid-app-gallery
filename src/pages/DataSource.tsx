@@ -1,6 +1,6 @@
-import { useState } from "react";
-import { Check, Copy, ExternalLink } from "lucide-react";
+import { ExternalLink } from "lucide-react";
 import { ADMIN_INBOX, CATALOG_URL, GALLERY_ROOT, JOURNEYS_BASE, SCREENS_BASE, VIDEOS_BASE } from "@/config";
+import { CopyButton } from "@/components/CopyButton";
 import { DataSourceIcon } from "@/components/DataSourceIcon";
 import { apps, participation, screenFrames } from "@/lib/apps";
 import { JsonLd, breadcrumbJsonLd, catalogDatasetJsonLd, useHead } from "@/lib/seo";
@@ -28,29 +28,6 @@ const MACHINES: Place[] = [
   { label: "Guide for AI agents", what: "How to read and query the gallery, in plain text.", href: "/llms.txt" },
   { label: "Notification inbox", what: "Where new submissions are announced (Linked Data Notifications). Takes POST requests; only moderators can read it.", href: ADMIN_INBOX },
 ];
-
-function CopyButton({ text, label }: { text: string; label: string }) {
-  const [done, setDone] = useState(false);
-  return (
-    <button
-      type="button"
-      aria-label={label}
-      title={label}
-      onClick={() =>
-        navigator.clipboard.writeText(text).then(
-          () => {
-            setDone(true);
-            setTimeout(() => setDone(false), 1500);
-          },
-          () => {}
-        )
-      }
-      className="flex h-9 w-9 shrink-0 items-center justify-center rounded-full text-muted-foreground hover:bg-accent hover:text-foreground"
-    >
-      {done ? <Check className="h-4 w-4" /> : <Copy className="h-4 w-4" />}
-    </button>
-  );
-}
 
 const Places = ({ title, places }: { title: string; places: Place[] }) => (
   <section className="mt-10">

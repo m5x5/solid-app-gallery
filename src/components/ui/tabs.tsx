@@ -12,6 +12,8 @@ const TabsList = ({ className, ...props }: React.ComponentProps<typeof TabsPrimi
 );
 
 // Like the site's main navigation: same text size, and the focus ring goes around the word, where the scrolling row can't cut it off.
+// Radix focuses a clicked tab by code, which browsers take for the keyboard, so a click is remembered until a key is pressed.
+const byPointer = (e: React.SyntheticEvent<HTMLElement>, on: boolean) => e.currentTarget.toggleAttribute("data-pointer", on);
 const TabsTrigger = ({ className, children, ...props }: React.ComponentProps<typeof TabsPrimitive.Trigger>) => (
   <TabsPrimitive.Trigger
     className={cn(
@@ -19,8 +21,11 @@ const TabsTrigger = ({ className, children, ...props }: React.ComponentProps<typ
       className
     )}
     {...props}
+    onPointerDown={(e) => { byPointer(e, true); props.onPointerDown?.(e); }}
+    onKeyDown={(e) => { byPointer(e, false); props.onKeyDown?.(e); }}
+    onBlur={(e) => { byPointer(e, false); props.onBlur?.(e); }}
   >
-    <span className="-mx-2 block rounded-md px-2 group-focus-visible:ring-2 group-focus-visible:ring-ring">{children}</span>
+    <span className="-mx-2 block rounded-md px-2 ring-ring group-[:focus-visible:not([data-pointer])]:ring-2">{children}</span>
   </TabsPrimitive.Trigger>
 );
 

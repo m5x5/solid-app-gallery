@@ -16,6 +16,7 @@ import { useBookmarks } from "@/lib/bookmarks";
 import { useInbox } from "@/lib/inbox";
 import { AuthDialog } from "@/components/AuthDialog";
 import { DataSourceIcon } from "@/components/DataSourceIcon";
+import { GalleryMark } from "@/components/GalleryMark";
 
 const PROFILE_RDFA_PREFIXES =
   "foaf: http://xmlns.com/foaf/0.1/ vcard: http://www.w3.org/2006/vcard/ns#";
@@ -42,11 +43,7 @@ export function TopNav() {
   return (
     <header className="sticky top-0 z-40 flex h-16 items-center gap-4 border-b border-border bg-background/80 px-4 backdrop-blur md:px-6">
       <Link to="/" className="flex shrink-0 items-center gap-2 font-bold">
-        <span className="flex h-8 w-8 shrink-0 items-center justify-center rounded-lg bg-brand text-brand-foreground">
-          <svg viewBox="146 146 220 220" className="h-4 w-4" aria-hidden="true">
-            <path d="M256 146 L366 256 L256 366 L146 256 Z" fill="currentColor" />
-          </svg>
-        </span>
+        <GalleryMark className="h-8 w-8 shrink-0" />
         <span className="hidden whitespace-nowrap sm:inline">Solid Gallery</span>
       </Link>
       <SearchBox />
@@ -160,7 +157,7 @@ export function TopNav() {
             </div>
           </DropdownMenuContent>
         </DropdownMenu>
-        <Button asChild variant="ghost" size="icon" className="hidden md:inline-flex">
+        <Button asChild variant="ghost" size="icon" className="group hidden md:inline-flex">
           <Link to="/data" aria-label="Data source" title="Data source: read this site as open data">
             <DataSourceIcon className="h-5 w-5" />
           </Link>

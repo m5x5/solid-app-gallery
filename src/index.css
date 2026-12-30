@@ -141,3 +141,12 @@ feedback-tracker {
   --ft-border: hsl(var(--border));
   font-family: inherit;
 }
+
+/* The data source icon draws its link once when pointed at */
+@keyframes pod-link { from { stroke-dashoffset: 1 } to { stroke-dashoffset: 0 } }
+@keyframes pod-ring { from { transform: scale(0) } to { transform: none } }
+.pod-ring { transform-box: fill-box; transform-origin: center }
+@media (prefers-reduced-motion: no-preference) {
+  .group:hover .pod-link { stroke-dasharray: 1; animation: pod-link 300ms cubic-bezier(0.2, 0, 0, 1) both }
+  .group:hover .pod-ring { animation: pod-ring 260ms cubic-bezier(0.2, 0, 0, 1) 160ms both }
+}

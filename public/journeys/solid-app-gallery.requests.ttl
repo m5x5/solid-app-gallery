@@ -23,6 +23,12 @@
   dcterms:source <https://github.com/m5x5/solid-app-gallery/tree/42eceb7b97474a7d29df573c16a4f644e7f80cea>;
   dcterms:requires <solid-app-gallery.ujg.jsonld>.
 
+<#feedback-filled-edited> a oa:Annotation; oa:motivatedBy oa:editing; oa:hasTarget <urn:ujg:solid-app-gallery:feedback-filled>;
+  oa:hasBody as:content.
+<#feedback-failed-edited> a oa:Annotation; oa:motivatedBy oa:editing; oa:hasTarget <urn:ujg:solid-app-gallery:feedback-failed>;
+  oa:hasBody as:content.
+<#feedback-contact-edited> a oa:Annotation; oa:motivatedBy oa:editing; oa:hasTarget <urn:ujg:solid-app-gallery:feedback-contact>;
+  oa:hasBody sdo:email.
 <#app-home-shown> a oa:Annotation; oa:motivatedBy oa:describing; oa:hasTarget <urn:ujg:solid-app-gallery:app-home>;
   oa:hasBody ex:name, ex:description, ex:screenshot, sdo:contentUrl, skos:prefLabel.
 <#app-account-shown> a oa:Annotation; oa:motivatedBy oa:describing; oa:hasTarget <urn:ujg:solid-app-gallery:app-account>;
@@ -991,6 +997,18 @@
   dcterms:conformsTo <#AuthorizationShape>;
   dcterms:source <https://github.com/m5x5/solid-app-gallery/blob/42eceb7b97474a7d29df573c16a4f644e7f80cea/src/lib/solid-data.ts#L839>.
 
+<urn:ujg:solid-app-gallery:feedback-t6> sdo:potentialAction <#feedback-t6-1>.
+<#feedback-t6-1> a sdo:CreateAction; sdo:position 1; sdo:description "Sends your message. Only the gallery’s owner can read it."@en;
+  sdo:target [ a sdo:EntryPoint; sdo:httpMethod "POST"; sdo:urlTemplate "{ownerPod}feedback-inbox/" ];
+  dcterms:conformsTo <#FeedbackShape>;
+  dcterms:source <https://github.com/m5x5/solid-app-gallery/blob/4808e0e/src/lib/feedback.ts>.
+
+<urn:ujg:solid-app-gallery:feedback-failed> sdo:potentialAction <#feedback-failed-1>.
+<#feedback-failed-1> a sdo:CreateAction; sdo:position 1; sdo:description "Not taken by the gallery’s pod."@en;
+  sdo:target [ a sdo:EntryPoint; sdo:httpMethod "POST"; sdo:urlTemplate "{ownerPod}feedback-inbox/" ];
+  dcterms:conformsTo <#FeedbackShape>;
+  dcterms:source <https://github.com/m5x5/solid-app-gallery/blob/4808e0e/src/lib/feedback.ts>.
+
 <#CatalogAppShape> a sh:NodeShape; sh:name "CatalogApp";
   sh:targetClass ex:Software;
   sh:property [ sh:path ex:name; sh:order 0; sh:datatype xsd:string; sh:minCount 1; sh:maxCount 1 ];
@@ -1105,3 +1123,12 @@
   sh:property [ sh:path acl:agentClass; sh:order 3; sh:nodeKind sh:IRI ];
   sh:property [ sh:path acl:agentGroup; sh:order 4; sh:nodeKind sh:IRI ];
   sh:property [ sh:path acl:mode; sh:order 5; sh:nodeKind sh:IRI; sh:minCount 1 ].
+
+<#FeedbackShape> a sh:NodeShape; sh:name "Feedback";
+  sh:targetClass as:Create;
+  sh:property [ sh:path as:actor; sh:order 0; sh:nodeKind sh:IRI; sh:minCount 1; sh:maxCount 1; sh:description "Your WebID if you are signed in, otherwise “anonymous”."@en ];
+  sh:property [ sh:path as:published; sh:order 1; sh:datatype xsd:dateTime; sh:minCount 1; sh:maxCount 1 ];
+  sh:property [ sh:path as:content; sh:order 2; sh:datatype xsd:string; sh:minCount 1; sh:maxCount 1; sh:description "What you wrote."@en ];
+  sh:property [ sh:path dcterms:identifier; sh:order 3; sh:datatype xsd:string; sh:minCount 1; sh:maxCount 1; sh:description "The number you see afterwards."@en ];
+  sh:property [ sh:path sdo:email; sh:order 4; sh:datatype xsd:string; sh:maxCount 1; sh:description "Only if you typed one in."@en ];
+  sh:property [ sh:path oa:hasTarget; sh:order 5; sh:nodeKind sh:IRI; sh:minCount 1; sh:maxCount 1; sh:description "The page, or the part of it that you picked."@en ].

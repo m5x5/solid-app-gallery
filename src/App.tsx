@@ -9,6 +9,7 @@ import { AuthorDetail } from "@/pages/AuthorDetail";
 import { Technology } from "@/pages/Technology";
 import { Basics } from "@/pages/Basics";
 import { DataUse } from "@/pages/DataUse";
+import { AppTests } from "@/pages/AppTests";
 import { Participation } from "@/pages/Participation";
 import { Bookmarks } from "@/pages/Bookmarks";
 import { Inbox } from "@/pages/Inbox";
@@ -33,6 +34,7 @@ const SUBNAV = [
   { to: "/screens", label: "Screens" },
   { to: "/flows", label: "Flows" },
   { to: "/data-use", label: "Data use", note: "Experimental" },
+  { to: "/tests", label: "App tests", note: "Experimental" },
   { to: "/technology", label: "Technology", note: "Experimental" },
   { to: "/participation", label: "Participation" },
 ];
@@ -117,6 +119,7 @@ export const routes: RouteObject[] = [
   { path: "/screens", element: <Screens /> },
   { path: "/flows", element: <Flows /> },
   { path: "/data-use", element: <DataUse /> },
+  { path: "/tests", element: <AppTests /> },
   { path: "/technology", element: <Technology /> },
   { path: "/basics", element: <Basics /> },
   { path: "/participation", element: <Participation /> },
