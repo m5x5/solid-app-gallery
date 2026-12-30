@@ -1,6 +1,7 @@
 import { useSearchParams } from "react-router-dom";
 import { Loader2 } from "lucide-react";
 import { Tabs, TabsContent, TabsList, TabsTrigger } from "@/components/ui/tabs";
+import { Experimental } from "@/components/Experimental";
 import { useHead } from "@/lib/seo";
 import { Compare } from "./ideas/Compare";
 import { DataLanes } from "./ideas/DataLanes";
@@ -20,7 +21,7 @@ export function DataUse() {
     <div className="mx-auto max-w-[1400px] px-4 py-8 md:px-8">
       <div className="flex flex-wrap items-center gap-x-3 gap-y-1">
         <h1 className="text-2xl font-bold">Data use</h1>
-        <span className="rounded-full border border-border px-2.5 py-0.5 text-xs font-medium text-muted-foreground">Experimental</span>
+        <Experimental />
       </div>
       <div className="mb-5 mt-2 flex flex-wrap items-end justify-between gap-3">
         <p className="max-w-prose text-muted-foreground">What apps read and write in your pod, and which of them work with the same data. We are still trying out these views, so they may change or contain mistakes.</p>

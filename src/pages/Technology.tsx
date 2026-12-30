@@ -9,6 +9,7 @@ import { Input } from "@/components/ui/input";
 import { Switch } from "@/components/ui/switch";
 import { Tabs, TabsContent, TabsList, TabsTrigger } from "@/components/ui/tabs";
 import { apps, needsContribution, participation, type App, type Author } from "@/lib/apps";
+import { Experimental } from "@/components/Experimental";
 import { useHead } from "@/lib/seo";
 import { COLOR, PAGE, REGISTRY, SOLID, useTechnology, type Registry, type TechnologyFile } from "@/lib/technology";
 import { cn } from "@/lib/utils";
@@ -370,7 +371,10 @@ export function Technology() {
 
   return (
     <div className="mx-auto max-w-[1200px] px-4 py-10 md:px-8">
-      <h1 className="text-2xl font-bold">What Solid apps are built with</h1>
+      <div className="flex flex-wrap items-center gap-x-3 gap-y-1">
+        <h1 className="text-2xl font-bold">What Solid apps are built with</h1>
+        <Experimental />
+      </div>
       <p className="mt-2 max-w-2xl text-sm text-muted-foreground">
         {list.length > 0 ? `${list.length} apps have public code the gallery can read. ` : ""}
         {view === "languages"

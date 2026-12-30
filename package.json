@@ -29,6 +29,7 @@
     "@uvdsl/solid-oidc-client-browser": "^0.2.3",
     "class-variance-authority": "^0.7.1",
     "clsx": "^2.1.1",
+    "feedback-tracker": "^0.2.1",
     "lucide-react": "^0.469.0",
     "n3": "^1.26.0",
     "react": "^19.3.1",

@@ -17,7 +17,7 @@ import { Review } from "@/pages/Review";
 import { About } from "@/pages/About";
 import { DataSource } from "@/pages/DataSource";
 import { useSolid } from "@/lib/solid-context";
-import { useEffect, useState } from "react";
+import { lazy, Suspense, useEffect, useState } from "react";
 import { useDevice, type Device } from "@/lib/device-context";
 import { subscribeCatalog } from "@/lib/apps";
 import { usePendingSubmissionFlush } from "@/lib/use-pending-flush";
@@ -25,12 +25,15 @@ import { Smartphone, Monitor } from "lucide-react";
 import { cn } from "@/lib/utils";
 import { AppErrorBoundary } from "@/components/ErrorBoundary";
 
+// Without the form, for example after a lost connection, the gallery still works.
+const Feedback = lazy(() => import("@/components/Feedback").catch(() => ({ default: () => <></> })));
+
 const SUBNAV = [
   { to: "/", label: "Discover", end: true },
   { to: "/screens", label: "Screens" },
   { to: "/flows", label: "Flows" },
   { to: "/data-use", label: "Data use", note: "Experimental" },
-  { to: "/technology", label: "Technology" },
+  { to: "/technology", label: "Technology", note: "Experimental" },
   { to: "/participation", label: "Participation" },
 ];
 
@@ -145,6 +148,9 @@ export default function App() {
           <Outlet />
         </AppErrorBoundary>
       </main>
+      <Suspense fallback={null}>
+        <Feedback />
+      </Suspense>
     </div>
   );
 }

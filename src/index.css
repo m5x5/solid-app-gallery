@@ -131,3 +131,13 @@
     }
   }
 }
+
+/* The feedback form (components/Feedback.tsx) in the gallery's colours, in either theme. */
+feedback-tracker {
+  --ft-accent: hsl(var(--brand));
+  --ft-bg: hsl(var(--background));
+  --ft-fg: hsl(var(--foreground));
+  --ft-muted: hsl(var(--muted-foreground));
+  --ft-border: hsl(var(--border));
+  font-family: inherit;
+}
