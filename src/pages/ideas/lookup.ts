@@ -1,7 +1,7 @@
 import { localName } from "@/lib/vocab";
 import { isRule, words, type AppActions, type Effect } from "./data";
 import { shapeTree, type ShapesOf } from "./fields";
-import { KNOWN, type Known } from "./known";
+import { KNOWN, NAMED, type Known } from "./known";
 
 // How an app finds data in a pod it has never seen. Read from the paths of its requests; which kinds of data
 // it looks up in the type index isn't in the requests, so that comes from each app's source code (below).
@@ -66,7 +66,8 @@ const TECHNICAL = /ldp#Container|terms#Type|auth\/acl#|solid\/acp#|\/crdt\/|Pers
 // foaf:Person, vcard:Individual), and many files have no class at all (pictures, JSON, encrypted Turtle).
 // `is`: classes; `at`: paths of requests whose class isn't known.
 // `rest`: what an app needs to run, listed after the things people make.
-type KindOf = { name: string; note: string; is?: RegExp; at?: RegExp; rest?: true };
+// `parts`: classes inside such a thing, like the text of a comment. They are no kinds of their own.
+type KindOf = { name: string; note: string; is?: RegExp; at?: RegExp; parts?: RegExp; rest?: true };
 const KINDS: KindOf[] = [
   { name: "Tasks", note: "Things to do, and lists of them", is: /schema\.org\/Action$|ical#Vtodo$|lifecycle\/schema#Task$|ont\/TaskList$/, at: /todopod\/data\/(todo|done|\{list\})\.ttl$/ },
   { name: "People and contacts", note: "Address books, friends, people you mention", is: /schema\.org\/Person$|foaf\/0\.1\/Person$|ns#(Individual|AddressBook)$|pack-me-up\.app\/vocab#Person$/, at: /people\.ttl$|people\/\{person\}$|contacts\/friends\.ttl$|proxion\/friends\/.*\.json$|rolopod\/data\/(\{book\}|index)\.ttl$/ },
@@ -76,14 +77,14 @@ const KINDS: KindOf[] = [
   { name: "Bookmarks and saved pages", note: "Links to keep", at: /public\/bookmarks\/|(memory\.saved|page\.visit)\/.*\.json$/ },
   { name: "Events and appointments", note: "Things with a date and time", is: /schema\.org\/Event$/, at: /solid-scheduler\/(bookings|calendar-events)\// },
   { name: "Places", note: "Points on a map", is: /schema\.org\/(GeoCoordinates|Place)$|wgs84_pos#Point$/ },
-  { name: "Comments and highlights", note: "Remarks on something else", is: /ns\/oa#Annotation$|podsta\.app\/vocab#Comment$/, at: /highlight\.created\/.*\.json$/ },
+  { name: "Comments and highlights", note: "Remarks on something else", is: /ns\/oa#Annotation$|podsta\.app\/vocab#Comment$/, parts: /ns\/oa#(TextualBody|SpecificResource|FragmentSelector)$/, at: /highlight\.created\/.*\.json$/ },
   { name: "Photos and pictures", note: "Image files and their descriptions", is: /schema\.org\/ImageObject$/, at: /\{photo\}|\/photo\.|\{image\}|\{logo\}|\.png$|podsta\/covers\// },
   { name: "Health", note: "Weight, heart rate, blood pressure", is: /leptum#DailyHealthMetrics$/ },
   { name: "Files of any kind", note: "Whatever is in your folders", at: /^\{(pod|ownerPod)\}(drive\/|filepod\/data\/)?(\{(folder|container)\}\/)?\{(file|path|newFile)\}(\.enc\.ttl)?$/ },
   { name: "A profile of its own", rest: true, note: "Name and picture for this app, besides your WebID profile", is: /solid-resume-builder\.app\/vocab#Profile$|hospex\/ns#PersonalHospexDocument$/, at: /\/profile\/(display-name|avatar)\.ttl$|podsta\/profile\.ttl$|hospex\/tiredbike\/card$/ },
   { name: "Invitations and requests", rest: true, note: "Waiting for someone’s answer", is: /activitystreams#(Invite|Join|Offer|Follow|Accept)$|vocab#(Invite|ContactRequest)$/, at: /join-requests\/|invites\// },
   { name: "What is shared with you", rest: true, note: "Lists an app keeps, to find data in other pods", is: /solidshare\.app\/ns#Share$|vocab#Shared(WithMeList|ListsWithMe)$/, at: /permissions-log\.ttl$|received_shares\.ttl$|\/joined-rooms\.json$/ },
-  { name: "Notifications", rest: true, note: "Short messages to the people you share with, inside one app" },
+  { name: "Notifications", rest: true, note: "Short messages to other people who use the app" },
   { name: "Encryption keys", rest: true, note: "To lock files, or open what others locked for you", at: /(enc|ind|shared)-keys\.ttl$|public-key\.ttl$|vault\/\.(keystore|grants|delegation-keys)|x25519-pub\.json$|key-backup\.json$/ },
   { name: "Settings", rest: true, note: "How you set up the app", is: /#(UserSettings|Settings|Preferences)$/, at: /solid-scheduler\/availability\.ttl$|\/emailSettings-/ },
   { name: "Backups", rest: true, note: "Everything of an app in one file", at: /backup\.json$|\/backup-\{time\}\.json$/ },
@@ -100,12 +101,12 @@ export function belongs(k: Pick<Kind, "name" | "is" | "at">, slug: string | unde
 }
 
 export type Found = { place: string; way: "index" | "fixed"; formats: string[]; others: boolean };
-export type Kind = { id: string; name: string; note: string; rest: boolean; is?: RegExp; at?: RegExp; apps: Map<AppActions, Found> };
+export type Kind = { id: string; name: string; note: string; rest: boolean; is?: RegExp; at?: RegExp; parts?: RegExp; apps: Map<AppActions, Found> };
 const idOf = (name: string) => name.toLowerCase().replace(/[^a-z0-9]+/g, "-");
 
 /** Kinds of data that more than one app works with, whatever folder they are in and whatever class they have. */
 export function sharedKinds(all: AppActions[], shapes: ShapesOf): Kind[] {
-  const kinds = KINDS.map((k) => ({ id: idOf(k.name), name: k.name, note: k.note, rest: !!k.rest, is: k.is, at: k.at, apps: found(k, all, shapes) }));
+  const kinds = KINDS.map((k) => ({ id: idOf(k.name), name: k.name, note: k.note, rest: !!k.rest, is: k.is, at: k.at, parts: k.parts, apps: found(k, all, shapes) }));
   return kinds.filter((k) => k.apps.size > 1).sort((x, y) => Number(x.rest) - Number(y.rest) || y.apps.size - x.apps.size);
 }
 
@@ -157,16 +158,18 @@ function fileSort(app: ReturnType<ShapesOf["get"]>, at: string): string {
 /** What only one app works with: every class of its files that is in none of the shared kinds, and files we know without a class. */
 export function ownKinds(all: AppActions[], shared: Kind[], shapes: ShapesOf): { a: AppActions; kinds: Kind[] }[] {
   const names = new Set(shared.map((k) => k.name));
-  const covered = (c: string) => KINDS.some((k) => names.has(k.name) && k.is?.test(c));
+  const covered = (c: string) => KINDS.some((k) => names.has(k.name) && (k.is?.test(c) || k.parts?.test(c)));
   return all.flatMap((a) => {
     const slug = shapes.get(a.app.id)?.slug, effects = effectsOf(a).filter((e) => !/TypeIndex/i.test(e.at));
     const classes = unique([...effects.flatMap((e) => e.types), ...registered(a)]).filter((c) => !TECHNICAL.test(c) && !covered(c));
+    const named = NAMED.filter((n) => n.app === slug && classes.some((c) => n.is.test(c)));
     const files = unique(effects.map((e) => knownFor(slug, e.at)?.own)).filter((name) => !classes.some((c) => words(localName(c)) === name));
     const kinds = [
       // Both http and https, because the actions say http throughout.
-      ...classes.map((c) => ({ name: words(localName(c)), is: new RegExp(`^${c.replace(/[.*+?^${}()|[\]\\]/g, "\\$&").replace(/^https?/, "https?")}$`) })),
+      ...named.map((n) => ({ name: n.own, is: n.is })),
+      ...classes.filter((c) => !named.some((n) => n.is.test(c))).map((c) => ({ name: words(localName(c)), is: new RegExp(`^${c.replace(/[.*+?^${}()|[\]\\]/g, "\\$&").replace(/^https?/, "https?")}$`) })),
       ...files.map((name) => ({ name, is: undefined })),
-    ].map((k) => ({ ...k, id: `${slug ?? idOf(a.app.name)}.${idOf(k.name)}`, note: KNOWN.find((x) => x.app === slug && x.own === k.name)?.note ?? "", rest: false, apps: found(k, [a], shapes) }));
+    ].map((k) => ({ ...k, id: `${slug ?? idOf(a.app.name)}.${idOf(k.name)}`, note: [...KNOWN, ...NAMED].find((x) => x.app === slug && x.own === k.name)?.note ?? "", rest: false, apps: found(k, [a], shapes) }));
     return kinds.length ? [{ a, kinds }] : [];
   });
 }
@@ -178,7 +181,7 @@ export const profileKind = (all: AppActions[], shapes: ShapesOf): Kind => {
 };
 
 // Folders, access rules, WebID profiles, type indexes and preferences aren't data of an app.
-const NOT_DATA = /\/$|TypeIndex|^\{(webid|theirWebid|personWebid|pod)\}$|\{(profileDetails|labelIndex|subfolder)\}$|preferences|\.meta$|client-profile|^\{pod\}encryption$/i;
+const NOT_DATA = /\/$|TypeIndex|^\{(owner|person)Pod\}profile\/card$|^\{(webid|theirWebid|personWebid|pod)\}$|\{(profileDetails|labelIndex|subfolder)\}$|preferences|\.meta$|client-profile|^\{pod\}encryption$/i;
 const ANY_FILE = KINDS.find((k) => k.name === "Files of any kind")!;
 export type Missing = { a: AppActions; kind: string[]; fields: string[] };
 /** How complete this is: files whose kind of data we don't know, and files whose kind we know, but not what is in them. */

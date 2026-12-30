@@ -27,13 +27,15 @@ export function useJourneyShapes(): ShapesOf | undefined {
 // schema:name and dct:title are listed as "stored differently", never as a match. Everything else keeps its own name.
 const S = "schema.org/", DCT = "purl.org/dc/terms/", DC = "purl.org/dc/elements/1.1/", FOAF = "xmlns.com/foaf/0.1/", V = "www.w3.org/2006/vcard/ns#";
 const AS = "www.w3.org/ns/activitystreams#", ICAL = "www.w3.org/2002/12/cal/ical#", RDFS = "www.w3.org/2000/01/rdf-schema#", GEO = "www.w3.org/2003/01/geo/wgs84_pos#";
-const SIOC = "rdfs.org/sioc/ns#", CRDT = "vocab.noeldemartin.com/crdt/", FLOW = "www.w3.org/2005/01/wf/flow#", AU = "solidcommunity.au/predicates/";
+const SIOC = "rdfs.org/sioc/ns#", CRDT = "vocab.noeldemartin.com/crdt/", FLOW = "www.w3.org/2005/01/wf/flow#", AU = "solidcommunity.au/predicates/", OA = "www.w3.org/ns/oa#", RDF = "www.w3.org/1999/02/22-rdf-syntax-ns#";
 const WORDS: Record<string, string[]> = {
-  "Name or title": [S + "name", DCT + "title", DC + "title", FOAF + "name", V + "fn", AS + "name", RDFS + "label", ICAL + "summary"],
-  Description: [S + "description", DCT + "description", RDFS + "comment"],
-  Text: [S + "text", S + "articleBody", AS + "content", SIOC + "content"],
+  "Name or title": [S + "name", DCT + "title", DC + "title", FOAF + "name", V + "fn", AS + "name", RDFS + "label", ICAL + "summary", "www.w3.org/2004/02/skos/core#prefLabel", "example.org#name"],
+  Description: [S + "description", DCT + "description", RDFS + "comment", "example.org#description"],
+  Text: [S + "text", S + "articleBody", AS + "content", SIOC + "content", RDF + "value"],
   Created: [S + "dateCreated", DCT + "created", DC + "created", AS + "published", CRDT + "createdAt"],
-  Changed: [S + "dateModified", DCT + "modified", AS + "updated", CRDT + "updatedAt"],
+  Changed: [S + "dateModified", DCT + "modified", AS + "updated", CRDT + "updatedAt", "example.org#modified"],
+  Category: ["example.org#subType"],
+  Keywords: ["example.org#technicalKeyword"],
   Status: [S + "actionStatus"],
   Priority: [ICAL + "priority"],
   Due: [ICAL + "due"],
@@ -57,6 +59,12 @@ const WORDS: Record<string, string[]> = {
   "From": [AS + "actor"],
   "To": [AS + "target", S + "recipient"],
   "What it is about": [AS + "object", S + "about", "www.w3.org/ns/oa#hasTarget"],
+  Content: [OA + "hasBody"],
+  Reason: [OA + "motivatedBy"],
+  "Page or picture": [OA + "hasSource"],
+  "Seen in": [OA + "hasScope"],
+  "Which part": [OA + "hasSelector"],
+  "Who can see it": [S + "audience"],
   Messages: [FLOW + "message"],
   Tags: [S + "keywords", AS + "tag"],
   Latitude: [S + "latitude", GEO + "lat"],
@@ -80,7 +88,8 @@ const word = (path: string) => wordOf.get(path.replace(/^https?:\/\//, "")) ?? s
 const GENERIC = new Set(["Created", "Changed", "Type"]);
 
 const TYPES: Record<string, string> = { string: "text", dateTime: "date and time", date: "date", IRI: "link", boolean: "yes or no", decimal: "number", integer: "number", float: "number", double: "number", langString: "text" };
-export const typeWord = (t: string) => TYPES[t] ?? t;
+const NESTED = "several fields";
+export const typeWord = (t: string) => (t === `IRI ${NESTED}` ? `link, or ${NESTED}` : TYPES[t] ?? t);
 
 export type Field = { word: string; path: string; type: string; read: boolean; write: boolean; always: boolean; note?: string; uses: Use[] };
 /** A request the field's file is in. The journeys say which file and shape, not which field a step looks at. */
@@ -95,17 +104,21 @@ export function fieldsOf(kind: Kind, a: AppActions, all: ShapesOf): Fields {
   let how: Fields["how"] = "none", note: string | undefined, closedToo = false;
   if (!app) return { how, fields: [], sources: [] };
   const put = (f: Omit<Field, "read" | "write" | "uses">, read: boolean, use: Use) => {
-    const had = out.get(f.path) ?? { ...f, always: false, read: false, write: false, uses: [] };
-    out.set(f.path, { ...had, uses: had.uses.includes(use) ? had.uses : [...had.uses, use], read: had.read || read, write: had.write || !read, always: had.always || f.always });
+    // One address can mean two things: the text of a comment, and the area it marks.
+    const key = `${f.path} ${f.word}`, had = out.get(key) ?? { ...f, always: false, read: false, write: false, uses: [] };
+    // A link in one file, more fields in another: a comment’s target is a picture, a mark’s target a part of one.
+    const type = had.type !== f.type && [had.type, f.type].includes(NESTED) ? `IRI ${NESTED}` : had.type;
+    out.set(key, { ...had, type, uses: had.uses.includes(use) ? had.uses : [...had.uses, use], read: had.read || read, write: had.write || !read, always: had.always || f.always });
   };
-  /** A shape's fields; what is nested in it without a class of its own belongs to it. */
+  /** A shape's fields; what is nested in it without a class of its own, or as a part of this kind, belongs to it. */
   const take = (id: string, read: boolean, use: Use, seen = new Set<string>()) => {
     if (seen.has(id)) return;
     seen.add(id);
     for (const f of app.shapes[id]?.fields ?? []) {
-      const nested = f.node ? app.shapes[f.node] : undefined;
-      put({ word: word(f.path), path: f.path, type: nested ? (nested.classes[0] ? words(localName(nested.classes[0])) : "several fields") : f.type ?? "IRI", always: !!f.always, note: f.note }, read, use);
-      if (nested && !nested.classes.length) take(f.node!, read, use, seen);
+      const nested = f.node ? app.shapes[f.node] : undefined, within = nested && (!nested.classes.length || nested.classes.some((c) => kind.parts?.test(c)));
+      const area = f.path.endsWith("#value") && app.shapes[id].classes.some((c) => c.endsWith("#FragmentSelector"));
+      put({ word: area ? "Area" : knownFor(app.slug, use.at)?.words?.[f.path] ?? word(f.path), path: f.path, type: nested ? (!within ? words(localName(nested.classes[0])) : NESTED) : f.type ?? "IRI", always: !!f.always, note: f.note }, read, use);
+      if (within) take(f.node!, read, use, seen);
     }
   };
   for (const u of app.uses) {

@@ -1,0 +1,1107 @@
+@prefix acl: <http://www.w3.org/ns/auth/acl#>.
+@prefix as: <https://www.w3.org/ns/activitystreams#>.
+@prefix dcterms: <http://purl.org/dc/terms/>.
+@prefix ex: <http://example.org#>.
+@prefix foaf: <http://xmlns.com/foaf/0.1/>.
+@prefix gs: <https://solidproject.solidcommunity.net/catalog/gallery-shapes#>.
+@prefix ldp: <http://www.w3.org/ns/ldp#>.
+@prefix oa: <http://www.w3.org/ns/oa#>.
+@prefix pim: <http://www.w3.org/ns/pim/space#>.
+@prefix rdf: <http://www.w3.org/1999/02/22-rdf-syntax-ns#>.
+@prefix schema: <https://schema.org/>.
+@prefix sdo: <http://schema.org/>.
+@prefix sh: <http://www.w3.org/ns/shacl#>.
+@prefix skos: <http://www.w3.org/2004/02/skos/core#>.
+@prefix solid: <http://www.w3.org/ns/solid/terms#>.
+@prefix vcard: <http://www.w3.org/2006/vcard/ns#>.
+@prefix xsd: <http://www.w3.org/2001/XMLSchema#>.
+
+# What Solid App Gallery asks the pod for at each step of its journey. A step or transition has actions
+# (sdo:potentialAction); each names method, address and the shape of the data. Web annotations on a step
+# (oa:Annotation) say which terms its screen shows or lets you change.
+<> dcterms:title "Solid App Gallery: requests to the pod"@en;
+  dcterms:source <https://github.com/m5x5/solid-app-gallery/tree/42eceb7b97474a7d29df573c16a4f644e7f80cea>;
+  dcterms:requires <solid-app-gallery.ujg.jsonld>.
+
+<#app-home-shown> a oa:Annotation; oa:motivatedBy oa:describing; oa:hasTarget <urn:ujg:solid-app-gallery:app-home>;
+  oa:hasBody ex:name, ex:description, ex:screenshot, sdo:contentUrl, skos:prefLabel.
+<#app-account-shown> a oa:Annotation; oa:motivatedBy oa:describing; oa:hasTarget <urn:ujg:solid-app-gallery:app-account>;
+  oa:hasBody vcard:fn, foaf:name, foaf:img, vcard:hasPhoto.
+<#app-about-shown> a oa:Annotation; oa:motivatedBy oa:describing; oa:hasTarget <urn:ujg:solid-app-gallery:app-about>;
+  oa:hasBody vcard:fn, foaf:name, foaf:img, vcard:hasPhoto, vcard:hasMember.
+<#browse-discover-shown> a oa:Annotation; oa:motivatedBy oa:describing; oa:hasTarget <urn:ujg:solid-app-gallery:browse-discover>;
+  oa:hasBody ex:name, ex:description, ex:screenshot, sdo:contentUrl, ex:subType, skos:prefLabel, ex:status.
+<#browse-filtered-shown> a oa:Annotation; oa:motivatedBy oa:describing; oa:hasTarget <urn:ujg:solid-app-gallery:browse-filtered>;
+  oa:hasBody ex:name, ex:description, ex:screenshot, sdo:contentUrl, ex:subType, skos:prefLabel, ex:status.
+<#browse-desktop-shown> a oa:Annotation; oa:motivatedBy oa:describing; oa:hasTarget <urn:ujg:solid-app-gallery:browse-desktop>;
+  oa:hasBody ex:name, ex:description, ex:screenshot, sdo:contentUrl, ex:subType, skos:prefLabel, ex:status.
+<#browse-maturity-shown> a oa:Annotation; oa:motivatedBy oa:describing; oa:hasTarget <urn:ujg:solid-app-gallery:browse-maturity>;
+  oa:hasBody ex:status.
+<#browse-category-shown> a oa:Annotation; oa:motivatedBy oa:describing; oa:hasTarget <urn:ujg:solid-app-gallery:browse-category>;
+  oa:hasBody skos:prefLabel.
+<#browse-screens-shown> a oa:Annotation; oa:motivatedBy oa:describing; oa:hasTarget <urn:ujg:solid-app-gallery:browse-screens>;
+  oa:hasBody ex:name, sdo:contentUrl, sdo:keywords, skos:prefLabel.
+<#browse-screens-filtered-shown> a oa:Annotation; oa:motivatedBy oa:describing; oa:hasTarget <urn:ujg:solid-app-gallery:browse-screens-filtered>;
+  oa:hasBody ex:name, sdo:contentUrl, sdo:keywords, skos:prefLabel.
+<#browse-flows-shown> a oa:Annotation; oa:motivatedBy oa:describing; oa:hasTarget <urn:ujg:solid-app-gallery:browse-flows>;
+  oa:hasBody ex:name, sdo:contentUrl, sdo:keywords, skos:prefLabel.
+<#browse-flow-menu-shown> a oa:Annotation; oa:motivatedBy oa:describing; oa:hasTarget <urn:ujg:solid-app-gallery:browse-flow-menu>;
+  oa:hasBody sdo:keywords.
+<#search-suggestions-shown> a oa:Annotation; oa:motivatedBy oa:describing; oa:hasTarget <urn:ujg:solid-app-gallery:search-suggestions>;
+  oa:hasBody ex:name, skos:prefLabel.
+<#app-page-screens-shown> a oa:Annotation; oa:motivatedBy oa:describing; oa:hasTarget <urn:ujg:solid-app-gallery:app-page-screens>;
+  oa:hasBody ex:name, ex:description, ex:screenshot, sdo:contentUrl, ex:subType, ex:status, ex:author, ex:landingPage, ex:repository, ex:programmingLanguage.
+<#app-page-wide-shown> a oa:Annotation; oa:motivatedBy oa:describing; oa:hasTarget <urn:ujg:solid-app-gallery:app-page-wide>;
+  oa:hasBody ex:name, ex:description, ex:screenshot, sdo:contentUrl, ex:subType, ex:status, ex:author, ex:landingPage, ex:repository, ex:programmingLanguage.
+<#app-page-menu-shown> a oa:Annotation; oa:motivatedBy oa:describing; oa:hasTarget <urn:ujg:solid-app-gallery:app-page-menu>;
+  oa:hasBody ex:name, ex:description, ex:screenshot, sdo:contentUrl, ex:subType, ex:status, ex:author, ex:landingPage, ex:repository, ex:programmingLanguage.
+<#app-page-no-screens-shown> a oa:Annotation; oa:motivatedBy oa:describing; oa:hasTarget <urn:ujg:solid-app-gallery:app-page-no-screens>;
+  oa:hasBody ex:name, ex:description, ex:subType, ex:status.
+<#app-page-data-shown> a oa:Annotation; oa:motivatedBy oa:describing; oa:hasTarget <urn:ujg:solid-app-gallery:app-page-data>;
+  oa:hasBody ex:name, ex:description, ex:screenshot, sdo:contentUrl, ex:subType, ex:status, ex:author, ex:landingPage, ex:repository, ex:programmingLanguage.
+<#app-page-unlisted-shown> a oa:Annotation; oa:motivatedBy oa:describing; oa:hasTarget <urn:ujg:solid-app-gallery:app-page-unlisted>;
+  oa:hasBody ex:name, ex:excluded, ex:deletedReason.
+<#app-page-rdf-shown> a oa:Annotation; oa:motivatedBy oa:describing; oa:hasTarget <urn:ujg:solid-app-gallery:app-page-rdf>;
+  oa:hasBody ex:name, ex:description, ex:screenshot, sdo:contentUrl, ex:subType, ex:status, ex:author, ex:landingPage, ex:repository, ex:programmingLanguage, ex:modified, ex:technicalKeyword.
+<#changes-result-shown> a oa:Annotation; oa:motivatedBy oa:describing; oa:hasTarget <urn:ujg:solid-app-gallery:changes-result>;
+  oa:hasBody ldp:contains.
+<#changes-detail-shown> a oa:Annotation; oa:motivatedBy oa:describing; oa:hasTarget <urn:ujg:solid-app-gallery:changes-detail>;
+  oa:hasBody ldp:contains, acl:agent, acl:mode.
+<#changes-folders-shown> a oa:Annotation; oa:motivatedBy oa:describing; oa:hasTarget <urn:ujg:solid-app-gallery:changes-folders>;
+  oa:hasBody ldp:contains.
+<#screen-view-shown> a oa:Annotation; oa:motivatedBy oa:describing; oa:hasTarget <urn:ujg:solid-app-gallery:screen-view>;
+  oa:hasBody ex:name, sdo:contentUrl, skos:prefLabel, oa:hasBody, rdf:value, dcterms:creator, dcterms:created.
+<#screen-data-shown> a oa:Annotation; oa:motivatedBy oa:describing; oa:hasTarget <urn:ujg:solid-app-gallery:screen-data>;
+  oa:hasBody oa:hasBody, oa:hasSelector, rdf:value.
+<#comment-list-shown> a oa:Annotation; oa:motivatedBy oa:describing; oa:hasTarget <urn:ujg:solid-app-gallery:comment-list>;
+  oa:hasBody oa:hasBody, rdf:value, dcterms:creator, dcterms:created.
+<#comment-saved-shown> a oa:Annotation; oa:motivatedBy oa:describing; oa:hasTarget <urn:ujg:solid-app-gallery:comment-saved>;
+  oa:hasBody oa:hasBody, rdf:value, dcterms:creator, dcterms:created.
+<#comment-draft-shown> a oa:Annotation; oa:motivatedBy oa:describing; oa:hasTarget <urn:ujg:solid-app-gallery:comment-draft>;
+  oa:hasBody dcterms:creator, dcterms:created.
+<#comment-draft-edited> a oa:Annotation; oa:motivatedBy oa:editing; oa:hasTarget <urn:ujg:solid-app-gallery:comment-draft>;
+  oa:hasBody oa:hasBody, rdf:value.
+<#comment-failed-shown> a oa:Annotation; oa:motivatedBy oa:describing; oa:hasTarget <urn:ujg:solid-app-gallery:comment-failed>;
+  oa:hasBody dcterms:creator, dcterms:created.
+<#comment-failed-edited> a oa:Annotation; oa:motivatedBy oa:editing; oa:hasTarget <urn:ujg:solid-app-gallery:comment-failed>;
+  oa:hasBody oa:hasBody, rdf:value.
+<#comment-issue-link-shown> a oa:Annotation; oa:motivatedBy oa:describing; oa:hasTarget <urn:ujg:solid-app-gallery:comment-issue-link>;
+  oa:hasBody dcterms:creator, dcterms:created.
+<#comment-issue-link-edited> a oa:Annotation; oa:motivatedBy oa:editing; oa:hasTarget <urn:ujg:solid-app-gallery:comment-issue-link>;
+  oa:hasBody oa:hasBody, rdf:value.
+<#note-draft-edited> a oa:Annotation; oa:motivatedBy oa:editing; oa:hasTarget <urn:ujg:solid-app-gallery:note-draft>;
+  oa:hasBody oa:hasBody, rdf:value.
+<#note-saved-shown> a oa:Annotation; oa:motivatedBy oa:describing; oa:hasTarget <urn:ujg:solid-app-gallery:note-saved>;
+  oa:hasBody oa:hasBody, rdf:value, dcterms:creator, dcterms:created.
+<#mark-form-shown> a oa:Annotation; oa:motivatedBy oa:describing; oa:hasTarget <urn:ujg:solid-app-gallery:mark-form>;
+  oa:hasBody sdo:contentUrl.
+<#mark-form-edited> a oa:Annotation; oa:motivatedBy oa:editing; oa:hasTarget <urn:ujg:solid-app-gallery:mark-form>;
+  oa:hasBody oa:hasBody, oa:motivatedBy, oa:hasSelector.
+<#mark-terms-shown> a oa:Annotation; oa:motivatedBy oa:describing; oa:hasTarget <urn:ujg:solid-app-gallery:mark-terms>;
+  oa:hasBody sdo:contentUrl.
+<#mark-terms-edited> a oa:Annotation; oa:motivatedBy oa:editing; oa:hasTarget <urn:ujg:solid-app-gallery:mark-terms>;
+  oa:hasBody oa:hasBody, oa:motivatedBy, oa:hasSelector.
+<#mark-refused-shown> a oa:Annotation; oa:motivatedBy oa:describing; oa:hasTarget <urn:ujg:solid-app-gallery:mark-refused>;
+  oa:hasBody sdo:contentUrl.
+<#mark-refused-edited> a oa:Annotation; oa:motivatedBy oa:editing; oa:hasTarget <urn:ujg:solid-app-gallery:mark-refused>;
+  oa:hasBody oa:hasBody, oa:motivatedBy, oa:hasSelector.
+<#mark-saved-shown> a oa:Annotation; oa:motivatedBy oa:describing; oa:hasTarget <urn:ujg:solid-app-gallery:mark-saved>;
+  oa:hasBody oa:hasBody, oa:hasSelector, oa:motivatedBy.
+<#bookmarks-list-shown> a oa:Annotation; oa:motivatedBy oa:describing; oa:hasTarget <urn:ujg:solid-app-gallery:bookmarks-list>;
+  oa:hasBody ex:name, ex:description, ex:screenshot, sdo:contentUrl.
+<#upload-flows-shown> a oa:Annotation; oa:motivatedBy oa:describing; oa:hasTarget <urn:ujg:solid-app-gallery:upload-flows>;
+  oa:hasBody sdo:contentUrl.
+<#upload-flows-edited> a oa:Annotation; oa:motivatedBy oa:editing; oa:hasTarget <urn:ujg:solid-app-gallery:upload-flows>;
+  oa:hasBody sdo:keywords.
+<#upload-one-edited> a oa:Annotation; oa:motivatedBy oa:editing; oa:hasTarget <urn:ujg:solid-app-gallery:upload-one>;
+  oa:hasBody sdo:keywords.
+<#upload-mine-shown> a oa:Annotation; oa:motivatedBy oa:describing; oa:hasTarget <urn:ujg:solid-app-gallery:upload-mine>;
+  oa:hasBody sdo:contentUrl.
+<#removal-form-shown> a oa:Annotation; oa:motivatedBy oa:describing; oa:hasTarget <urn:ujg:solid-app-gallery:removal-form>;
+  oa:hasBody ex:name.
+<#removal-form-edited> a oa:Annotation; oa:motivatedBy oa:editing; oa:hasTarget <urn:ujg:solid-app-gallery:removal-form>;
+  oa:hasBody as:content.
+<#submit-form-edited> a oa:Annotation; oa:motivatedBy oa:editing; oa:hasTarget <urn:ujg:solid-app-gallery:submit-form>;
+  oa:hasBody ex:name, ex:description, ex:subType, ex:status, ex:landingPage, ex:repository, ex:technicalKeyword, ex:author.
+<#submit-prefilled-edited> a oa:Annotation; oa:motivatedBy oa:editing; oa:hasTarget <urn:ujg:solid-app-gallery:submit-prefilled>;
+  oa:hasBody ex:name, ex:description, ex:subType, ex:status, ex:landingPage, ex:repository, ex:technicalKeyword, ex:author.
+<#submit-edit-edited> a oa:Annotation; oa:motivatedBy oa:editing; oa:hasTarget <urn:ujg:solid-app-gallery:submit-edit>;
+  oa:hasBody ex:name, ex:description, ex:subType, ex:status, ex:landingPage, ex:repository, ex:technicalKeyword, ex:author.
+<#submit-unreadable-edited> a oa:Annotation; oa:motivatedBy oa:editing; oa:hasTarget <urn:ujg:solid-app-gallery:submit-unreadable>;
+  oa:hasBody ex:name, ex:description, ex:subType, ex:status, ex:landingPage, ex:repository, ex:technicalKeyword, ex:author.
+<#submit-bad-link-edited> a oa:Annotation; oa:motivatedBy oa:editing; oa:hasTarget <urn:ujg:solid-app-gallery:submit-bad-link>;
+  oa:hasBody ex:name, ex:description, ex:subType, ex:status, ex:landingPage, ex:repository, ex:technicalKeyword, ex:author.
+<#participation-waiting-shown> a oa:Annotation; oa:motivatedBy oa:describing; oa:hasTarget <urn:ujg:solid-app-gallery:participation-waiting>;
+  oa:hasBody ex:name, ex:modified.
+<#participation-help-shown> a oa:Annotation; oa:motivatedBy oa:describing; oa:hasTarget <urn:ujg:solid-app-gallery:participation-help>;
+  oa:hasBody ex:name, ex:subType, ex:landingPage, ex:repository, ex:nonFunctional.
+<#participation-moderator-edited> a oa:Annotation; oa:motivatedBy oa:editing; oa:hasTarget <urn:ujg:solid-app-gallery:participation-moderator>;
+  oa:hasBody as:content.
+<#inbox-list-shown> a oa:Annotation; oa:motivatedBy oa:describing; oa:hasTarget <urn:ujg:solid-app-gallery:inbox-list>;
+  oa:hasBody as:actor, as:summary, as:content, as:published.
+<#inbox-read-shown> a oa:Annotation; oa:motivatedBy oa:describing; oa:hasTarget <urn:ujg:solid-app-gallery:inbox-read>;
+  oa:hasBody as:actor, as:summary, as:content, as:published.
+<#author-page-shown> a oa:Annotation; oa:motivatedBy oa:describing; oa:hasTarget <urn:ujg:solid-app-gallery:author-page>;
+  oa:hasBody vcard:fn, foaf:name, foaf:img, vcard:hasPhoto, ex:name, ex:description, ex:screenshot, sdo:contentUrl.
+<#author-activity-shown> a oa:Annotation; oa:motivatedBy oa:describing; oa:hasTarget <urn:ujg:solid-app-gallery:author-activity>;
+  oa:hasBody ex:name, dcterms:dateSubmitted, sdo:dateCreated, rdf:value, dcterms:created.
+<#curate-tools-shown> a oa:Annotation; oa:motivatedBy oa:describing; oa:hasTarget <urn:ujg:solid-app-gallery:curate-tools>;
+  oa:hasBody ex:name, ex:description, ex:screenshot, sdo:contentUrl, ex:subType, ex:status, ex:author, ex:landingPage, ex:repository, ex:programmingLanguage.
+<#curate-tools-edited> a oa:Annotation; oa:motivatedBy oa:editing; oa:hasTarget <urn:ujg:solid-app-gallery:curate-tools>;
+  oa:hasBody ex:nonFunctional, ex:showUpdated.
+<#curate-links-shown> a oa:Annotation; oa:motivatedBy oa:describing; oa:hasTarget <urn:ujg:solid-app-gallery:curate-links>;
+  oa:hasBody ex:name.
+<#curate-links-edited> a oa:Annotation; oa:motivatedBy oa:editing; oa:hasTarget <urn:ujg:solid-app-gallery:curate-links>;
+  oa:hasBody ex:landingPage, ex:repository.
+<#curate-author-shown> a oa:Annotation; oa:motivatedBy oa:describing; oa:hasTarget <urn:ujg:solid-app-gallery:curate-author>;
+  oa:hasBody ex:name.
+<#curate-author-edited> a oa:Annotation; oa:motivatedBy oa:editing; oa:hasTarget <urn:ujg:solid-app-gallery:curate-author>;
+  oa:hasBody ex:author.
+<#curate-excluded-shown> a oa:Annotation; oa:motivatedBy oa:describing; oa:hasTarget <urn:ujg:solid-app-gallery:curate-excluded>;
+  oa:hasBody ex:name, ex:excluded.
+<#curate-removed-shown> a oa:Annotation; oa:motivatedBy oa:describing; oa:hasTarget <urn:ujg:solid-app-gallery:curate-removed>;
+  oa:hasBody ex:name, ex:deletedReason.
+<#review-queue-shown> a oa:Annotation; oa:motivatedBy oa:describing; oa:hasTarget <urn:ujg:solid-app-gallery:review-queue>;
+  oa:hasBody vcard:hasMember, as:actor, as:content, as:published.
+<#review-details-shown> a oa:Annotation; oa:motivatedBy oa:describing; oa:hasTarget <urn:ujg:solid-app-gallery:review-details>;
+  oa:hasBody ex:name, ex:description, ex:subType, ex:status, ex:landingPage, ex:repository, ex:technicalKeyword, ex:author, as:actor, as:published.
+<#review-uploads-shown> a oa:Annotation; oa:motivatedBy oa:describing; oa:hasTarget <urn:ujg:solid-app-gallery:review-uploads>;
+  oa:hasBody as:actor, as:published.
+<#review-uploads-edited> a oa:Annotation; oa:motivatedBy oa:editing; oa:hasTarget <urn:ujg:solid-app-gallery:review-uploads>;
+  oa:hasBody sdo:keywords.
+<#review-deletion-shown> a oa:Annotation; oa:motivatedBy oa:describing; oa:hasTarget <urn:ujg:solid-app-gallery:review-deletion>;
+  oa:hasBody ex:name, as:actor, as:content, as:published.
+<#review-dismissed-shown> a oa:Annotation; oa:motivatedBy oa:describing; oa:hasTarget <urn:ujg:solid-app-gallery:review-dismissed>;
+  oa:hasBody as:actor, as:content, as:published.
+<#review-team-shown> a oa:Annotation; oa:motivatedBy oa:describing; oa:hasTarget <urn:ujg:solid-app-gallery:review-team>;
+  oa:hasBody as:actor, as:content.
+<#review-team-edited> a oa:Annotation; oa:motivatedBy oa:editing; oa:hasTarget <urn:ujg:solid-app-gallery:review-team>;
+  oa:hasBody vcard:hasMember.
+
+<urn:ujg:solid-app-gallery:app-loading> sdo:potentialAction <#app-loading-1>, <#app-loading-2>.
+<#app-loading-1> a sdo:ReadAction; sdo:position 1; sdo:description "The whole catalog: apps, categories, people and where the pictures are. Open to everyone."@en;
+  sdo:target [ a sdo:EntryPoint; sdo:httpMethod "GET"; sdo:urlTemplate "{ownerPod}solid-gallery/catalog.ttl" ];
+  dcterms:conformsTo <#CatalogAppShape>;
+  dcterms:source <https://github.com/m5x5/solid-app-gallery/blob/42eceb7b97474a7d29df573c16a4f644e7f80cea/src/lib/catalog-loader.ts#L72>.
+<#app-loading-2> a sdo:ReadAction; sdo:position 2; sdo:description "The same file also names the categories."@en;
+  sdo:target [ a sdo:EntryPoint; sdo:httpMethod "GET"; sdo:urlTemplate "{ownerPod}solid-gallery/catalog.ttl" ];
+  dcterms:conformsTo <#CategoryShape>;
+  dcterms:source <https://github.com/m5x5/solid-app-gallery/blob/42eceb7b97474a7d29df573c16a4f644e7f80cea/src/lib/catalog-loader.ts#L72>.
+
+<urn:ujg:solid-app-gallery:app-empty> sdo:potentialAction <#app-empty-1>.
+<#app-empty-1> a sdo:ReadAction; sdo:position 1; sdo:description "The pod does not answer, so no app can be shown."@en;
+  sdo:target [ a sdo:EntryPoint; sdo:httpMethod "GET"; sdo:urlTemplate "{ownerPod}solid-gallery/catalog.ttl" ];
+  dcterms:conformsTo <#CatalogAppShape>;
+  dcterms:source <https://github.com/m5x5/solid-app-gallery/blob/42eceb7b97474a7d29df573c16a4f644e7f80cea/src/lib/catalog-loader.ts#L72>.
+
+<urn:ujg:solid-app-gallery:app-home> sdo:potentialAction <#app-home-1>, <#app-home-2>.
+<#app-home-1> a sdo:ReadAction; sdo:position 1; sdo:description "The pictures on the cards."@en;
+  sdo:target [ a sdo:EntryPoint; sdo:httpMethod "GET"; sdo:urlTemplate "{ownerPod}solid-gallery/screens/{picture}" ];
+  dcterms:source <https://github.com/m5x5/solid-app-gallery/blob/42eceb7b97474a7d29df573c16a4f644e7f80cea/src/lib/catalog-loader.ts#L72>.
+<#app-home-2> a sdo:ReadAction; sdo:position 2; sdo:description "Which apps have marked data, for the links at the top."@en;
+  sdo:target [ a sdo:EntryPoint; sdo:httpMethod "GET"; sdo:urlTemplate "{ownerPod}solid-gallery/regions/" ];
+  dcterms:conformsTo <#ContainerShape>;
+  dcterms:source <https://github.com/m5x5/solid-app-gallery/blob/42eceb7b97474a7d29df573c16a4f644e7f80cea/src/lib/regions.ts#L192>.
+
+<urn:ujg:solid-app-gallery:app-about> sdo:potentialAction <#app-about-1>, <#app-about-2>.
+<#app-about-1> a sdo:ReadAction; sdo:position 1; sdo:description "Who the moderators are."@en;
+  sdo:target [ a sdo:EntryPoint; sdo:httpMethod "GET"; sdo:urlTemplate "{ownerPod}solid-gallery/admins.ttl" ];
+  dcterms:conformsTo <#ModeratorsShape>;
+  dcterms:source <https://github.com/m5x5/solid-app-gallery/blob/42eceb7b97474a7d29df573c16a4f644e7f80cea/src/lib/solid-data.ts#L823>.
+<#app-about-2> a sdo:ReadAction; sdo:position 2; sdo:description "The name and picture of each of them."@en;
+  sdo:target [ a sdo:EntryPoint; sdo:httpMethod "GET"; sdo:urlTemplate "{ownerPod}profile/card" ];
+  dcterms:conformsTo <#ProfileShape>;
+  dcterms:source <https://github.com/m5x5/solid-app-gallery/blob/42eceb7b97474a7d29df573c16a4f644e7f80cea/src/lib/solid-data.ts#L721>.
+
+<urn:ujg:solid-app-gallery:browse-discover> sdo:potentialAction <#browse-discover-1>.
+<#browse-discover-1> a sdo:ReadAction; sdo:position 1; sdo:description "The pictures. The list itself was read at the start."@en;
+  sdo:target [ a sdo:EntryPoint; sdo:httpMethod "GET"; sdo:urlTemplate "{ownerPod}solid-gallery/screens/{picture}" ];
+  dcterms:source <https://github.com/m5x5/solid-app-gallery/blob/42eceb7b97474a7d29df573c16a4f644e7f80cea/src/lib/catalog-loader.ts#L72>.
+
+<urn:ujg:solid-app-gallery:browse-screens> sdo:potentialAction <#browse-screens-1>.
+<#browse-screens-1> a sdo:ReadAction; sdo:position 1; sdo:description "The pictures. The list itself was read at the start."@en;
+  sdo:target [ a sdo:EntryPoint; sdo:httpMethod "GET"; sdo:urlTemplate "{ownerPod}solid-gallery/screens/{picture}" ];
+  dcterms:source <https://github.com/m5x5/solid-app-gallery/blob/42eceb7b97474a7d29df573c16a4f644e7f80cea/src/lib/catalog-loader.ts#L72>.
+
+<urn:ujg:solid-app-gallery:browse-flows> sdo:potentialAction <#browse-flows-1>.
+<#browse-flows-1> a sdo:ReadAction; sdo:position 1; sdo:description "The pictures. The list itself was read at the start."@en;
+  sdo:target [ a sdo:EntryPoint; sdo:httpMethod "GET"; sdo:urlTemplate "{ownerPod}solid-gallery/screens/{picture}" ];
+  dcterms:source <https://github.com/m5x5/solid-app-gallery/blob/42eceb7b97474a7d29df573c16a4f644e7f80cea/src/lib/catalog-loader.ts#L72>.
+
+<urn:ujg:solid-app-gallery:browse-desktop> sdo:potentialAction <#browse-desktop-1>.
+<#browse-desktop-1> a sdo:ReadAction; sdo:position 1; sdo:description "The pictures. The list itself was read at the start."@en;
+  sdo:target [ a sdo:EntryPoint; sdo:httpMethod "GET"; sdo:urlTemplate "{ownerPod}solid-gallery/screens/{picture}" ];
+  dcterms:source <https://github.com/m5x5/solid-app-gallery/blob/42eceb7b97474a7d29df573c16a4f644e7f80cea/src/lib/catalog-loader.ts#L72>.
+
+<urn:ujg:solid-app-gallery:signin-looking> sdo:potentialAction <#signin-looking-1>.
+<#signin-looking-1> a sdo:ReadAction; sdo:position 1; sdo:description "Reads the public profile, to find the provider."@en;
+  sdo:target [ a sdo:EntryPoint; sdo:httpMethod "GET"; sdo:urlTemplate "{webid}" ];
+  dcterms:conformsTo <#ProfileShape>;
+  dcterms:source <https://github.com/m5x5/solid-app-gallery/blob/42eceb7b97474a7d29df573c16a4f644e7f80cea/src/lib/oidc-issuer.ts#L15>.
+
+<urn:ujg:solid-app-gallery:signin-bad-webid> sdo:potentialAction <#signin-bad-webid-1>.
+<#signin-bad-webid-1> a sdo:ReadAction; sdo:position 1; sdo:description "The profile is not there, or it names no provider."@en;
+  sdo:target [ a sdo:EntryPoint; sdo:httpMethod "GET"; sdo:urlTemplate "{webid}" ];
+  dcterms:conformsTo <#ProfileShape>;
+  dcterms:source <https://github.com/m5x5/solid-app-gallery/blob/42eceb7b97474a7d29df573c16a4f644e7f80cea/src/lib/oidc-issuer.ts#L15>.
+
+<urn:ujg:solid-app-gallery:signin-checking> sdo:potentialAction <#signin-checking-1>, <#signin-checking-2>, <#signin-checking-3>, <#signin-checking-4>, <#signin-checking-5>.
+<#signin-checking-1> a sdo:ReadAction; sdo:position 1; sdo:description "Your name and picture, and where your inbox is."@en;
+  sdo:target [ a sdo:EntryPoint; sdo:httpMethod "GET"; sdo:urlTemplate "{webid}" ];
+  dcterms:conformsTo <#ProfileShape>;
+  dcterms:source <https://github.com/m5x5/solid-app-gallery/blob/42eceb7b97474a7d29df573c16a4f644e7f80cea/src/lib/solid-data.ts#L721>.
+<#signin-checking-2> a sdo:ReadAction; sdo:position 2; sdo:description "Asks the pod whether you may change the catalog. If so, you are a moderator."@en;
+  sdo:target [ a sdo:EntryPoint; sdo:httpMethod "HEAD"; sdo:urlTemplate "{ownerPod}solid-gallery/catalog.ttl" ];
+  dcterms:source <https://github.com/m5x5/solid-app-gallery/blob/42eceb7b97474a7d29df573c16a4f644e7f80cea/src/lib/solid-data.ts#L705>.
+<#signin-checking-3> a sdo:ReadAction; sdo:position 3; sdo:description "Your bookmarks. Those made while signed out are added."@en;
+  sdo:target [ a sdo:EntryPoint; sdo:httpMethod "GET"; sdo:urlTemplate "{pod}solid-gallery/bookmarks.json" ];
+  dcterms:source <https://github.com/m5x5/solid-app-gallery/blob/42eceb7b97474a7d29df573c16a4f644e7f80cea/src/lib/solid-data.ts#L481>.
+<#signin-checking-4> a sdo:ReadAction; sdo:position 4; sdo:description "Whether there are new messages."@en;
+  sdo:target [ a sdo:EntryPoint; sdo:httpMethod "GET"; sdo:urlTemplate "{pod}inbox/" ];
+  dcterms:conformsTo <#ContainerShape>;
+  dcterms:source <https://github.com/m5x5/solid-app-gallery/blob/42eceb7b97474a7d29df573c16a4f644e7f80cea/src/lib/activity.ts#L216>.
+<#signin-checking-5> a sdo:ReadAction; sdo:position 5; sdo:description "Which messages you have read already."@en;
+  sdo:target [ a sdo:EntryPoint; sdo:httpMethod "GET"; sdo:urlTemplate "{pod}solid-gallery/inbox-seen.json" ];
+  dcterms:source <https://github.com/m5x5/solid-app-gallery/blob/42eceb7b97474a7d29df573c16a4f644e7f80cea/src/lib/activity.ts#L246>.
+
+<urn:ujg:solid-app-gallery:signin-t12> sdo:potentialAction <#signin-t12-1>, <#signin-t12-2>.
+<#signin-t12-1> a sdo:UpdateAction; sdo:position 1; sdo:description "Only if an app was submitted while signed out: it is saved now."@en;
+  sdo:target [ a sdo:EntryPoint; sdo:httpMethod "PUT"; sdo:urlTemplate "{pod}solid-gallery/submissions/{date}-{name}.ttl" ];
+  dcterms:conformsTo <#SubmissionShape>;
+  dcterms:source <https://github.com/m5x5/solid-app-gallery/blob/42eceb7b97474a7d29df573c16a4f644e7f80cea/src/lib/solid-data.ts#L1374>.
+<#signin-t12-2> a sdo:CreateAction; sdo:position 2; sdo:description "Tells the gallery about it."@en;
+  sdo:target [ a sdo:EntryPoint; sdo:httpMethod "POST"; sdo:urlTemplate "{ownerPod}inbox/" ];
+  dcterms:conformsTo <#NoticeShape>;
+  dcterms:source <https://github.com/m5x5/solid-app-gallery/blob/42eceb7b97474a7d29df573c16a4f644e7f80cea/src/lib/solid-data.ts#L115>.
+
+<urn:ujg:solid-app-gallery:app-page-screens> sdo:potentialAction <#app-page-screens-1>, <#app-page-screens-2>, <#app-page-screens-3>.
+<#app-page-screens-1> a sdo:ReadAction; sdo:position 1; sdo:description "The published pictures."@en;
+  sdo:target [ a sdo:EntryPoint; sdo:httpMethod "GET"; sdo:urlTemplate "{ownerPod}solid-gallery/screens/{picture}" ];
+  dcterms:source <https://github.com/m5x5/solid-app-gallery/blob/42eceb7b97474a7d29df573c16a4f644e7f80cea/src/lib/catalog-loader.ts#L72>.
+<#app-page-screens-2> a sdo:ReadAction; sdo:position 2; sdo:description "Which screens have comments, for the numbers on the pictures."@en;
+  sdo:target [ a sdo:EntryPoint; sdo:httpMethod "GET"; sdo:urlTemplate "{ownerPod}solid-gallery/comments/" ];
+  dcterms:conformsTo <#ContainerShape>;
+  dcterms:source <https://github.com/m5x5/solid-app-gallery/blob/42eceb7b97474a7d29df573c16a4f644e7f80cea/src/lib/solid-data.ts#L334>.
+<#app-page-screens-3> a sdo:ReadAction; sdo:position 3; sdo:description "Signed in: the pictures you added yourself that are not published yet."@en;
+  sdo:target [ a sdo:EntryPoint; sdo:httpMethod "GET"; sdo:urlTemplate "{pod}solid-gallery/screens/{app}/" ];
+  dcterms:conformsTo <#ContainerShape>;
+  dcterms:source <https://github.com/m5x5/solid-app-gallery/blob/42eceb7b97474a7d29df573c16a4f644e7f80cea/src/lib/solid-data.ts#L589>.
+
+<urn:ujg:solid-app-gallery:app-page-data> sdo:potentialAction <#app-page-data-1>.
+<#app-page-data-1> a sdo:ReadAction; sdo:position 1; sdo:description "The data that people marked on the screens of this app."@en;
+  sdo:target [ a sdo:EntryPoint; sdo:httpMethod "GET"; sdo:urlTemplate "{ownerPod}solid-gallery/regions/{app}/" ];
+  dcterms:conformsTo <#DataMarkShape>;
+  dcterms:source <https://github.com/m5x5/solid-app-gallery/blob/42eceb7b97474a7d29df573c16a4f644e7f80cea/src/lib/regions.ts#L162>.
+
+<urn:ujg:solid-app-gallery:app-page-unlisted> sdo:potentialAction <#app-page-unlisted-1>.
+<#app-page-unlisted-1> a sdo:ReadAction; sdo:position 1; sdo:description "The entry says why the app is not listed."@en;
+  sdo:target [ a sdo:EntryPoint; sdo:httpMethod "GET"; sdo:urlTemplate "{ownerPod}solid-gallery/catalog.ttl" ];
+  dcterms:conformsTo <#CatalogAppShape>;
+  dcterms:source <https://github.com/m5x5/solid-app-gallery/blob/42eceb7b97474a7d29df573c16a4f644e7f80cea/src/lib/catalog-loader.ts#L72>.
+
+<urn:ujg:solid-app-gallery:changes-ready> sdo:potentialAction <#changes-ready-1>.
+<#changes-ready-1> a sdo:ReadAction; sdo:position 1; sdo:description "The folders to choose from."@en;
+  sdo:target [ a sdo:EntryPoint; sdo:httpMethod "GET"; sdo:urlTemplate "{pod}" ];
+  dcterms:conformsTo <#ContainerShape>;
+  dcterms:source <https://github.com/m5x5/solid-app-gallery/blob/42eceb7b97474a7d29df573c16a4f644e7f80cea/src/lib/pod-changes.ts#L123>.
+
+<urn:ujg:solid-app-gallery:changes-reading> sdo:potentialAction <#changes-reading-1>, <#changes-reading-2>, <#changes-reading-3>, <#changes-reading-4>.
+<#changes-reading-1> a sdo:ReadAction; sdo:position 1; sdo:description "Everything directly in your pod. Nothing is written."@en;
+  sdo:target [ a sdo:EntryPoint; sdo:httpMethod "GET"; sdo:urlTemplate "{pod}" ];
+  dcterms:conformsTo <#ContainerShape>;
+  dcterms:source <https://github.com/m5x5/solid-app-gallery/blob/42eceb7b97474a7d29df573c16a4f644e7f80cea/src/lib/pod-changes.ts#L131>.
+<#changes-reading-2> a sdo:ReadAction; sdo:position 2; sdo:description "Every folder, one after the other. The gallery’s own folder is left out."@en;
+  sdo:target [ a sdo:EntryPoint; sdo:httpMethod "GET"; sdo:urlTemplate "{pod}{folder}/" ];
+  dcterms:conformsTo <#ContainerShape>;
+  dcterms:source <https://github.com/m5x5/solid-app-gallery/blob/42eceb7b97474a7d29df573c16a4f644e7f80cea/src/lib/pod-changes.ts#L131>.
+<#changes-reading-3> a sdo:ReadAction; sdo:position 3; sdo:description "Who has access to each folder."@en;
+  sdo:target [ a sdo:EntryPoint; sdo:httpMethod "GET"; sdo:urlTemplate "{pod}{folder}/.acl" ];
+  dcterms:conformsTo <#AuthorizationShape>;
+  dcterms:source <https://github.com/m5x5/solid-app-gallery/blob/42eceb7b97474a7d29df573c16a4f644e7f80cea/src/lib/pod-changes.ts#L131>.
+<#changes-reading-4> a sdo:ReadAction; sdo:position 4; sdo:description "Files with text, up to 256 KB each, to compare them later."@en;
+  sdo:target [ a sdo:EntryPoint; sdo:httpMethod "GET"; sdo:urlTemplate "{pod}{file}" ];
+  dcterms:source <https://github.com/m5x5/solid-app-gallery/blob/42eceb7b97474a7d29df573c16a4f644e7f80cea/src/lib/pod-changes.ts#L131>.
+
+<urn:ujg:solid-app-gallery:changes-unreadable> sdo:potentialAction <#changes-unreadable-1>.
+<#changes-unreadable-1> a sdo:ReadAction; sdo:position 1; sdo:description "Refused by the pod."@en;
+  sdo:target [ a sdo:EntryPoint; sdo:httpMethod "GET"; sdo:urlTemplate "{pod}" ];
+  dcterms:conformsTo <#ContainerShape>;
+  dcterms:source <https://github.com/m5x5/solid-app-gallery/blob/42eceb7b97474a7d29df573c16a4f644e7f80cea/src/lib/pod-changes.ts#L131>.
+
+<urn:ujg:solid-app-gallery:changes-t12> sdo:potentialAction <#changes-t12-1>, <#changes-t12-2>, <#changes-t12-3>, <#changes-t12-4>.
+<#changes-t12-1> a sdo:ReadAction; sdo:position 1; sdo:description "Reads the pod again. Files with the same date and size are not opened again."@en;
+  sdo:target [ a sdo:EntryPoint; sdo:httpMethod "GET"; sdo:urlTemplate "{pod}" ];
+  dcterms:conformsTo <#ContainerShape>;
+  dcterms:source <https://github.com/m5x5/solid-app-gallery/blob/42eceb7b97474a7d29df573c16a4f644e7f80cea/src/lib/pod-changes.ts#L131>.
+<#changes-t12-2> a sdo:ReadAction; sdo:position 2; sdo:description "Every folder, one after the other. The gallery’s own folder is left out."@en;
+  sdo:target [ a sdo:EntryPoint; sdo:httpMethod "GET"; sdo:urlTemplate "{pod}{folder}/" ];
+  dcterms:conformsTo <#ContainerShape>;
+  dcterms:source <https://github.com/m5x5/solid-app-gallery/blob/42eceb7b97474a7d29df573c16a4f644e7f80cea/src/lib/pod-changes.ts#L131>.
+<#changes-t12-3> a sdo:ReadAction; sdo:position 3; sdo:description "Who has access to each folder."@en;
+  sdo:target [ a sdo:EntryPoint; sdo:httpMethod "GET"; sdo:urlTemplate "{pod}{folder}/.acl" ];
+  dcterms:conformsTo <#AuthorizationShape>;
+  dcterms:source <https://github.com/m5x5/solid-app-gallery/blob/42eceb7b97474a7d29df573c16a4f644e7f80cea/src/lib/pod-changes.ts#L131>.
+<#changes-t12-4> a sdo:ReadAction; sdo:position 4; sdo:description "Files with text, up to 256 KB each, to compare them later."@en;
+  sdo:target [ a sdo:EntryPoint; sdo:httpMethod "GET"; sdo:urlTemplate "{pod}{file}" ];
+  dcterms:source <https://github.com/m5x5/solid-app-gallery/blob/42eceb7b97474a7d29df573c16a4f644e7f80cea/src/lib/pod-changes.ts#L131>.
+
+<urn:ujg:solid-app-gallery:screen-view> sdo:potentialAction <#screen-view-1>, <#screen-view-2>.
+<#screen-view-1> a sdo:ReadAction; sdo:position 1; sdo:description "The public comments on this screen: first the list, then each one."@en;
+  sdo:target [ a sdo:EntryPoint; sdo:httpMethod "GET"; sdo:urlTemplate "{ownerPod}solid-gallery/comments/{screen}/" ];
+  dcterms:conformsTo <#CommentShape>;
+  dcterms:source <https://github.com/m5x5/solid-app-gallery/blob/42eceb7b97474a7d29df573c16a4f644e7f80cea/src/lib/solid-data.ts#L316>.
+<#screen-view-2> a sdo:ReadAction; sdo:position 2; sdo:description "Signed in: your private notes on it."@en;
+  sdo:target [ a sdo:EntryPoint; sdo:httpMethod "GET"; sdo:urlTemplate "{pod}solid-gallery/private-comments/{screen}/" ];
+  dcterms:conformsTo <#CommentShape>;
+  dcterms:source <https://github.com/m5x5/solid-app-gallery/blob/42eceb7b97474a7d29df573c16a4f644e7f80cea/src/lib/solid-data.ts#L316>.
+
+<urn:ujg:solid-app-gallery:screen-data> sdo:potentialAction <#screen-data-1>.
+<#screen-data-1> a sdo:ReadAction; sdo:position 1; sdo:description "The boxes drawn on the pictures of this app."@en;
+  sdo:target [ a sdo:EntryPoint; sdo:httpMethod "GET"; sdo:urlTemplate "{ownerPod}solid-gallery/regions/{app}/" ];
+  dcterms:conformsTo <#DataMarkShape>;
+  dcterms:source <https://github.com/m5x5/solid-app-gallery/blob/42eceb7b97474a7d29df573c16a4f644e7f80cea/src/lib/regions.ts#L162>.
+
+<urn:ujg:solid-app-gallery:walk-step> sdo:potentialAction <#walk-step-1>.
+<#walk-step-1> a sdo:ReadAction; sdo:position 1; sdo:description "The public comments on this step. They are kept like those on a screen."@en;
+  sdo:target [ a sdo:EntryPoint; sdo:httpMethod "GET"; sdo:urlTemplate "{ownerPod}solid-gallery/comments/{screen}/" ];
+  dcterms:conformsTo <#CommentShape>;
+  dcterms:source <https://github.com/m5x5/solid-app-gallery/blob/42eceb7b97474a7d29df573c16a4f644e7f80cea/src/lib/solid-data.ts#L316>.
+
+<urn:ujg:solid-app-gallery:comment-list> sdo:potentialAction <#comment-list-1>.
+<#comment-list-1> a sdo:ReadAction; sdo:position 1; sdo:description "The list of comments, then each one."@en;
+  sdo:target [ a sdo:EntryPoint; sdo:httpMethod "GET"; sdo:urlTemplate "{ownerPod}solid-gallery/comments/{screen}/" ];
+  dcterms:conformsTo <#CommentShape>;
+  dcterms:source <https://github.com/m5x5/solid-app-gallery/blob/42eceb7b97474a7d29df573c16a4f644e7f80cea/src/lib/solid-data.ts#L316>.
+
+<urn:ujg:solid-app-gallery:comment-t8> sdo:potentialAction <#comment-t8-1>, <#comment-t8-2>, <#comment-t8-3>, <#comment-t8-4>.
+<#comment-t8-1> a sdo:CreateAction; sdo:position 1; sdo:description "The comment, for everyone to read."@en;
+  sdo:target [ a sdo:EntryPoint; sdo:httpMethod "POST"; sdo:urlTemplate "{ownerPod}solid-gallery/comments/{screen}/" ];
+  dcterms:conformsTo <#CommentShape>;
+  dcterms:source <https://github.com/m5x5/solid-app-gallery/blob/42eceb7b97474a7d29df573c16a4f644e7f80cea/src/lib/solid-data.ts#L427>.
+<#comment-t8-2> a sdo:CreateAction; sdo:position 2; sdo:description "Tells the gallery’s owner."@en;
+  sdo:target [ a sdo:EntryPoint; sdo:httpMethod "POST"; sdo:urlTemplate "{ownerPod}inbox/" ];
+  dcterms:conformsTo <#NoticeShape>;
+  dcterms:source <https://github.com/m5x5/solid-app-gallery/blob/42eceb7b97474a7d29df573c16a4f644e7f80cea/src/lib/solid-data.ts#L115>.
+<#comment-t8-3> a sdo:ReadAction; sdo:position 3; sdo:description "Where the people who take part have their inbox: the app’s author, who added the picture, and who commented before."@en;
+  sdo:target [ a sdo:EntryPoint; sdo:httpMethod "GET"; sdo:urlTemplate "{personPod}profile/card" ];
+  dcterms:conformsTo <#ProfileShape>;
+  dcterms:source <https://github.com/m5x5/solid-app-gallery/blob/42eceb7b97474a7d29df573c16a4f644e7f80cea/src/lib/activity.ts#L77>.
+<#comment-t8-4> a sdo:CreateAction; sdo:position 4; sdo:description "Tells them."@en;
+  sdo:target [ a sdo:EntryPoint; sdo:httpMethod "POST"; sdo:urlTemplate "{personPod}inbox/" ];
+  dcterms:conformsTo <#NoticeShape>;
+  dcterms:source <https://github.com/m5x5/solid-app-gallery/blob/42eceb7b97474a7d29df573c16a4f644e7f80cea/src/lib/activity.ts#L93>.
+
+<urn:ujg:solid-app-gallery:comment-t9> sdo:potentialAction <#comment-t9-1>, <#comment-t9-2>, <#comment-t9-3>, <#comment-t9-4>.
+<#comment-t9-1> a sdo:CreateAction; sdo:position 1; sdo:description "The link to the issue, saved like a comment."@en;
+  sdo:target [ a sdo:EntryPoint; sdo:httpMethod "POST"; sdo:urlTemplate "{ownerPod}solid-gallery/comments/{screen}/" ];
+  dcterms:conformsTo <#CommentShape>;
+  dcterms:source <https://github.com/m5x5/solid-app-gallery/blob/42eceb7b97474a7d29df573c16a4f644e7f80cea/src/lib/solid-data.ts#L427>.
+<#comment-t9-2> a sdo:CreateAction; sdo:position 2; sdo:description "Tells the gallery’s owner."@en;
+  sdo:target [ a sdo:EntryPoint; sdo:httpMethod "POST"; sdo:urlTemplate "{ownerPod}inbox/" ];
+  dcterms:conformsTo <#NoticeShape>;
+  dcterms:source <https://github.com/m5x5/solid-app-gallery/blob/42eceb7b97474a7d29df573c16a4f644e7f80cea/src/lib/solid-data.ts#L115>.
+<#comment-t9-3> a sdo:ReadAction; sdo:position 3; sdo:description "Where the people who take part have their inbox: the app’s author, who added the picture, and who commented before."@en;
+  sdo:target [ a sdo:EntryPoint; sdo:httpMethod "GET"; sdo:urlTemplate "{personPod}profile/card" ];
+  dcterms:conformsTo <#ProfileShape>;
+  dcterms:source <https://github.com/m5x5/solid-app-gallery/blob/42eceb7b97474a7d29df573c16a4f644e7f80cea/src/lib/activity.ts#L77>.
+<#comment-t9-4> a sdo:CreateAction; sdo:position 4; sdo:description "Tells them."@en;
+  sdo:target [ a sdo:EntryPoint; sdo:httpMethod "POST"; sdo:urlTemplate "{personPod}inbox/" ];
+  dcterms:conformsTo <#NoticeShape>;
+  dcterms:source <https://github.com/m5x5/solid-app-gallery/blob/42eceb7b97474a7d29df573c16a4f644e7f80cea/src/lib/activity.ts#L93>.
+
+<urn:ujg:solid-app-gallery:comment-failed> sdo:potentialAction <#comment-failed-1>.
+<#comment-failed-1> a sdo:CreateAction; sdo:position 1; sdo:description "Refused by the gallery’s pod."@en;
+  sdo:target [ a sdo:EntryPoint; sdo:httpMethod "POST"; sdo:urlTemplate "{ownerPod}solid-gallery/comments/{screen}/" ];
+  dcterms:conformsTo <#CommentShape>;
+  dcterms:source <https://github.com/m5x5/solid-app-gallery/blob/42eceb7b97474a7d29df573c16a4f644e7f80cea/src/lib/solid-data.ts#L427>.
+
+<urn:ujg:solid-app-gallery:comment-t18> sdo:potentialAction <#comment-t18-1>.
+<#comment-t18-1> a sdo:DeleteAction; sdo:position 1; sdo:description "Deletes the comment. Only moderators see the button."@en;
+  sdo:target [ a sdo:EntryPoint; sdo:httpMethod "DELETE"; sdo:urlTemplate "{ownerPod}solid-gallery/comments/{screen}/{comment}" ];
+  dcterms:source <https://github.com/m5x5/solid-app-gallery/blob/42eceb7b97474a7d29df573c16a4f644e7f80cea/src/lib/solid-data.ts#L421>.
+
+<urn:ujg:solid-app-gallery:note-t2> sdo:potentialAction <#note-t2-1>, <#note-t2-2>, <#note-t2-3>, <#note-t2-4>.
+<#note-t2-1> a sdo:ReadAction; sdo:position 1; sdo:description "Looks whether the folder for notes is there. If not, it is made."@en;
+  sdo:target [ a sdo:EntryPoint; sdo:httpMethod "GET"; sdo:urlTemplate "{pod}solid-gallery/private-comments/" ];
+  dcterms:conformsTo <#ContainerShape>;
+  dcterms:source <https://github.com/m5x5/solid-app-gallery/blob/42eceb7b97474a7d29df573c16a4f644e7f80cea/src/lib/solid-data.ts#L427>.
+<#note-t2-2> a sdo:ReadAction; sdo:position 2; sdo:description "Looks from outside, without your sign-in, whether others could read it."@en;
+  sdo:target [ a sdo:EntryPoint; sdo:httpMethod "GET"; sdo:urlTemplate "{pod}solid-gallery/private-comments/" ];
+  dcterms:source <https://github.com/m5x5/solid-app-gallery/blob/42eceb7b97474a7d29df573c16a4f644e7f80cea/src/lib/solid-data.ts#L99>.
+<#note-t2-3> a sdo:UpdateAction; sdo:position 3; sdo:description "If they could: only you may read the folder from now on. This happens before the note is saved."@en;
+  sdo:target [ a sdo:EntryPoint; sdo:httpMethod "PUT"; sdo:urlTemplate "{pod}solid-gallery/private-comments/.acl" ];
+  dcterms:conformsTo <#AuthorizationShape>;
+  dcterms:source <https://github.com/m5x5/solid-app-gallery/blob/42eceb7b97474a7d29df573c16a4f644e7f80cea/src/lib/solid-data.ts#L99>.
+<#note-t2-4> a sdo:CreateAction; sdo:position 4; sdo:description "The note, in your own pod. Nobody is told."@en;
+  sdo:target [ a sdo:EntryPoint; sdo:httpMethod "POST"; sdo:urlTemplate "{pod}solid-gallery/private-comments/{screen}/" ];
+  dcterms:conformsTo <#CommentShape>;
+  dcterms:source <https://github.com/m5x5/solid-app-gallery/blob/42eceb7b97474a7d29df573c16a4f644e7f80cea/src/lib/solid-data.ts#L427>.
+
+<urn:ujg:solid-app-gallery:note-refused> sdo:potentialAction <#note-refused-1>.
+<#note-refused-1> a sdo:UpdateAction; sdo:position 1; sdo:description "Refused by the pod, so the note is not saved."@en;
+  sdo:target [ a sdo:EntryPoint; sdo:httpMethod "PUT"; sdo:urlTemplate "{pod}solid-gallery/private-comments/.acl" ];
+  dcterms:conformsTo <#AuthorizationShape>;
+  dcterms:source <https://github.com/m5x5/solid-app-gallery/blob/42eceb7b97474a7d29df573c16a4f644e7f80cea/src/lib/solid-data.ts#L99>.
+
+<urn:ujg:solid-app-gallery:note-t7> sdo:potentialAction <#note-t7-1>.
+<#note-t7-1> a sdo:DeleteAction; sdo:position 1; sdo:description "Deletes the note from your pod."@en;
+  sdo:target [ a sdo:EntryPoint; sdo:httpMethod "DELETE"; sdo:urlTemplate "{pod}solid-gallery/private-comments/{screen}/{note}" ];
+  dcterms:source <https://github.com/m5x5/solid-app-gallery/blob/42eceb7b97474a7d29df573c16a4f644e7f80cea/src/lib/solid-data.ts#L421>.
+
+<urn:ujg:solid-app-gallery:mark-t7> sdo:potentialAction <#mark-t7-1>, <#mark-t7-2>, <#mark-t7-3>.
+<#mark-t7-1> a sdo:ReadAction; sdo:position 1; sdo:description "Looks whether the app’s folder is there. If not, it is made."@en;
+  sdo:target [ a sdo:EntryPoint; sdo:httpMethod "GET"; sdo:urlTemplate "{ownerPod}solid-gallery/regions/{app}/" ];
+  dcterms:conformsTo <#ContainerShape>;
+  dcterms:source <https://github.com/m5x5/solid-app-gallery/blob/42eceb7b97474a7d29df573c16a4f644e7f80cea/src/lib/regions.ts#L291>.
+<#mark-t7-2> a sdo:CreateAction; sdo:position 2; sdo:description "The box and what it shows."@en;
+  sdo:target [ a sdo:EntryPoint; sdo:httpMethod "POST"; sdo:urlTemplate "{ownerPod}solid-gallery/regions/{app}/" ];
+  dcterms:conformsTo <#DataMarkShape>;
+  dcterms:source <https://github.com/m5x5/solid-app-gallery/blob/42eceb7b97474a7d29df573c16a4f644e7f80cea/src/lib/regions.ts#L291>.
+<#mark-t7-3> a sdo:CreateAction; sdo:position 3; sdo:description "Tells the gallery’s owner."@en;
+  sdo:target [ a sdo:EntryPoint; sdo:httpMethod "POST"; sdo:urlTemplate "{ownerPod}inbox/" ];
+  dcterms:conformsTo <#NoticeShape>;
+  dcterms:source <https://github.com/m5x5/solid-app-gallery/blob/42eceb7b97474a7d29df573c16a4f644e7f80cea/src/lib/solid-data.ts#L115>.
+
+<urn:ujg:solid-app-gallery:mark-refused> sdo:potentialAction <#mark-refused-1>.
+<#mark-refused-1> a sdo:CreateAction; sdo:position 1; sdo:description "Refused by the gallery’s pod."@en;
+  sdo:target [ a sdo:EntryPoint; sdo:httpMethod "POST"; sdo:urlTemplate "{ownerPod}solid-gallery/regions/{app}/" ];
+  dcterms:conformsTo <#DataMarkShape>;
+  dcterms:source <https://github.com/m5x5/solid-app-gallery/blob/42eceb7b97474a7d29df573c16a4f644e7f80cea/src/lib/regions.ts#L291>.
+
+<urn:ujg:solid-app-gallery:mark-t14> sdo:potentialAction <#mark-t14-1>.
+<#mark-t14-1> a sdo:DeleteAction; sdo:position 1; sdo:description "Deletes the box."@en;
+  sdo:target [ a sdo:EntryPoint; sdo:httpMethod "DELETE"; sdo:urlTemplate "{ownerPod}solid-gallery/regions/{app}/{mark}" ];
+  dcterms:source <https://github.com/m5x5/solid-app-gallery/blob/42eceb7b97474a7d29df573c16a4f644e7f80cea/src/lib/regions.ts#L334>.
+
+<urn:ujg:solid-app-gallery:bookmarks-marked> sdo:potentialAction <#bookmarks-marked-1>, <#bookmarks-marked-2>.
+<#bookmarks-marked-1> a sdo:UpdateAction; sdo:position 1; sdo:description "Signed in: the whole list, with the new bookmark. Signed out, nothing is sent."@en;
+  sdo:target [ a sdo:EntryPoint; sdo:httpMethod "PUT"; sdo:urlTemplate "{pod}solid-gallery/bookmarks.json" ];
+  dcterms:source <https://github.com/m5x5/solid-app-gallery/blob/42eceb7b97474a7d29df573c16a4f644e7f80cea/src/lib/solid-data.ts#L495>.
+<#bookmarks-marked-2> a sdo:UpdateAction; sdo:position 2; sdo:description "If others could read the list: only you may from now on."@en;
+  sdo:target [ a sdo:EntryPoint; sdo:httpMethod "PUT"; sdo:urlTemplate "{pod}solid-gallery/bookmarks.json.acl" ];
+  dcterms:conformsTo <#AuthorizationShape>;
+  dcterms:source <https://github.com/m5x5/solid-app-gallery/blob/42eceb7b97474a7d29df573c16a4f644e7f80cea/src/lib/solid-data.ts#L99>.
+
+<urn:ujg:solid-app-gallery:bookmarks-t3> sdo:potentialAction <#bookmarks-t3-1>.
+<#bookmarks-t3-1> a sdo:UpdateAction; sdo:position 1; sdo:description "Signed in: the whole list, without the bookmark."@en;
+  sdo:target [ a sdo:EntryPoint; sdo:httpMethod "PUT"; sdo:urlTemplate "{pod}solid-gallery/bookmarks.json" ];
+  dcterms:source <https://github.com/m5x5/solid-app-gallery/blob/42eceb7b97474a7d29df573c16a4f644e7f80cea/src/lib/solid-data.ts#L495>.
+
+<urn:ujg:solid-app-gallery:bookmarks-t5> sdo:potentialAction <#bookmarks-t5-1>.
+<#bookmarks-t5-1> a sdo:UpdateAction; sdo:position 1; sdo:description "Signed in: the whole list, without the bookmark."@en;
+  sdo:target [ a sdo:EntryPoint; sdo:httpMethod "PUT"; sdo:urlTemplate "{pod}solid-gallery/bookmarks.json" ];
+  dcterms:source <https://github.com/m5x5/solid-app-gallery/blob/42eceb7b97474a7d29df573c16a4f644e7f80cea/src/lib/solid-data.ts#L495>.
+
+<urn:ujg:solid-app-gallery:upload-t1> sdo:potentialAction <#upload-t1-1>, <#upload-t1-2>, <#upload-t1-3>, <#upload-t1-4>, <#upload-t1-5>.
+<#upload-t1-1> a sdo:ReadAction; sdo:position 1; sdo:description "Looks whether there is a folder for this app’s pictures. If not, it is made."@en;
+  sdo:target [ a sdo:EntryPoint; sdo:httpMethod "GET"; sdo:urlTemplate "{pod}solid-gallery/screens/{app}/" ];
+  dcterms:conformsTo <#ContainerShape>;
+  dcterms:source <https://github.com/m5x5/solid-app-gallery/blob/42eceb7b97474a7d29df573c16a4f644e7f80cea/src/lib/solid-data.ts#L514>.
+<#upload-t1-2> a sdo:UpdateAction; sdo:position 2; sdo:description "Everyone may read this folder, because the pictures are meant to be shown."@en;
+  sdo:target [ a sdo:EntryPoint; sdo:httpMethod "PUT"; sdo:urlTemplate "{pod}solid-gallery/screens/{app}/.acl" ];
+  dcterms:conformsTo <#AuthorizationShape>;
+  dcterms:source <https://github.com/m5x5/solid-app-gallery/blob/42eceb7b97474a7d29df573c16a4f644e7f80cea/src/lib/solid-data.ts#L70>.
+<#upload-t1-3> a sdo:UpdateAction; sdo:position 3; sdo:description "Each picture."@en;
+  sdo:target [ a sdo:EntryPoint; sdo:httpMethod "PUT"; sdo:urlTemplate "{pod}solid-gallery/screens/{app}/{picture}" ];
+  dcterms:source <https://github.com/m5x5/solid-app-gallery/blob/42eceb7b97474a7d29df573c16a4f644e7f80cea/src/lib/solid-data.ts#L514>.
+<#upload-t1-4> a sdo:CreateAction; sdo:position 4; sdo:description "Tells the gallery that there is a picture to review."@en;
+  sdo:target [ a sdo:EntryPoint; sdo:httpMethod "POST"; sdo:urlTemplate "{ownerPod}inbox/" ];
+  dcterms:conformsTo <#NoticeShape>;
+  dcterms:source <https://github.com/m5x5/solid-app-gallery/blob/42eceb7b97474a7d29df573c16a4f644e7f80cea/src/lib/solid-data.ts#L115>.
+<#upload-t1-5> a sdo:UpdateAction; sdo:position 5; sdo:description "What each picture shows."@en;
+  sdo:target [ a sdo:EntryPoint; sdo:httpMethod "PUT"; sdo:urlTemplate "{pod}solid-gallery/screens/{app}/tags.json" ];
+  dcterms:source <https://github.com/m5x5/solid-app-gallery/blob/42eceb7b97474a7d29df573c16a4f644e7f80cea/src/lib/solid-data.ts#L570>.
+
+<urn:ujg:solid-app-gallery:upload-failed> sdo:potentialAction <#upload-failed-1>.
+<#upload-failed-1> a sdo:UpdateAction; sdo:position 1; sdo:description "Refused by the pod."@en;
+  sdo:target [ a sdo:EntryPoint; sdo:httpMethod "PUT"; sdo:urlTemplate "{pod}solid-gallery/screens/{app}/{picture}" ];
+  dcterms:source <https://github.com/m5x5/solid-app-gallery/blob/42eceb7b97474a7d29df573c16a4f644e7f80cea/src/lib/solid-data.ts#L514>.
+
+<urn:ujg:solid-app-gallery:upload-mine> sdo:potentialAction <#upload-mine-1>, <#upload-mine-2>, <#upload-mine-3>.
+<#upload-mine-1> a sdo:ReadAction; sdo:position 1; sdo:description "Your pictures of this app."@en;
+  sdo:target [ a sdo:EntryPoint; sdo:httpMethod "GET"; sdo:urlTemplate "{pod}solid-gallery/screens/{app}/" ];
+  dcterms:conformsTo <#ContainerShape>;
+  dcterms:source <https://github.com/m5x5/solid-app-gallery/blob/42eceb7b97474a7d29df573c16a4f644e7f80cea/src/lib/solid-data.ts#L589>.
+<#upload-mine-2> a sdo:ReadAction; sdo:position 2; sdo:description "The order you chose, if any."@en;
+  sdo:target [ a sdo:EntryPoint; sdo:httpMethod "GET"; sdo:urlTemplate "{pod}solid-gallery/screens/{app}/order.json" ];
+  dcterms:source <https://github.com/m5x5/solid-app-gallery/blob/42eceb7b97474a7d29df573c16a4f644e7f80cea/src/lib/solid-data.ts#L589>.
+<#upload-mine-3> a sdo:ReadAction; sdo:position 3; sdo:description "What they show."@en;
+  sdo:target [ a sdo:EntryPoint; sdo:httpMethod "GET"; sdo:urlTemplate "{pod}solid-gallery/screens/{app}/tags.json" ];
+  dcterms:source <https://github.com/m5x5/solid-app-gallery/blob/42eceb7b97474a7d29df573c16a4f644e7f80cea/src/lib/solid-data.ts#L553>.
+
+<urn:ujg:solid-app-gallery:upload-t6> sdo:potentialAction <#upload-t6-1>.
+<#upload-t6-1> a sdo:UpdateAction; sdo:position 1; sdo:description "The new choice for the picture."@en;
+  sdo:target [ a sdo:EntryPoint; sdo:httpMethod "PUT"; sdo:urlTemplate "{pod}solid-gallery/screens/{app}/tags.json" ];
+  dcterms:source <https://github.com/m5x5/solid-app-gallery/blob/42eceb7b97474a7d29df573c16a4f644e7f80cea/src/lib/solid-data.ts#L570>.
+
+<urn:ujg:solid-app-gallery:upload-t13> sdo:potentialAction <#upload-t13-1>.
+<#upload-t13-1> a sdo:UpdateAction; sdo:position 1; sdo:description "The new choice for the picture."@en;
+  sdo:target [ a sdo:EntryPoint; sdo:httpMethod "PUT"; sdo:urlTemplate "{pod}solid-gallery/screens/{app}/tags.json" ];
+  dcterms:source <https://github.com/m5x5/solid-app-gallery/blob/42eceb7b97474a7d29df573c16a4f644e7f80cea/src/lib/solid-data.ts#L570>.
+
+<urn:ujg:solid-app-gallery:upload-t8> sdo:potentialAction <#upload-t8-1>.
+<#upload-t8-1> a sdo:UpdateAction; sdo:position 1; sdo:description "The new order."@en;
+  sdo:target [ a sdo:EntryPoint; sdo:httpMethod "PUT"; sdo:urlTemplate "{pod}solid-gallery/screens/{app}/order.json" ];
+  dcterms:source <https://github.com/m5x5/solid-app-gallery/blob/42eceb7b97474a7d29df573c16a4f644e7f80cea/src/lib/solid-data.ts#L622>.
+
+<urn:ujg:solid-app-gallery:upload-t10> sdo:potentialAction <#upload-t10-1>, <#upload-t10-2>.
+<#upload-t10-1> a sdo:UpdateAction; sdo:position 1; sdo:description "The new picture under the same address."@en;
+  sdo:target [ a sdo:EntryPoint; sdo:httpMethod "PUT"; sdo:urlTemplate "{pod}solid-gallery/screens/{app}/{picture}" ];
+  dcterms:source <https://github.com/m5x5/solid-app-gallery/blob/42eceb7b97474a7d29df573c16a4f644e7f80cea/src/lib/solid-data.ts#L650>.
+<#upload-t10-2> a sdo:CreateAction; sdo:position 2; sdo:description "A line in the public comments: there is a new version."@en;
+  sdo:target [ a sdo:EntryPoint; sdo:httpMethod "POST"; sdo:urlTemplate "{ownerPod}solid-gallery/comments/{screen}/" ];
+  dcterms:conformsTo <#CommentShape>;
+  dcterms:source <https://github.com/m5x5/solid-app-gallery/blob/42eceb7b97474a7d29df573c16a4f644e7f80cea/src/lib/solid-data.ts#L406>.
+
+<urn:ujg:solid-app-gallery:upload-t16> sdo:potentialAction <#upload-t16-1>.
+<#upload-t16-1> a sdo:DeleteAction; sdo:position 1; sdo:description "Deletes the picture from your pod."@en;
+  sdo:target [ a sdo:EntryPoint; sdo:httpMethod "DELETE"; sdo:urlTemplate "{pod}solid-gallery/screens/{app}/{picture}" ];
+  dcterms:source <https://github.com/m5x5/solid-app-gallery/blob/42eceb7b97474a7d29df573c16a4f644e7f80cea/src/lib/solid-data.ts#L984>.
+
+<urn:ujg:solid-app-gallery:submit-t5> sdo:potentialAction <#submit-t5-1>, <#submit-t5-2>.
+<#submit-t5-1> a sdo:UpdateAction; sdo:position 1; sdo:description "The entry, in your own pod."@en;
+  sdo:target [ a sdo:EntryPoint; sdo:httpMethod "PUT"; sdo:urlTemplate "{pod}solid-gallery/submissions/{date}-{name}.ttl" ];
+  dcterms:conformsTo <#SubmissionShape>;
+  dcterms:source <https://github.com/m5x5/solid-app-gallery/blob/42eceb7b97474a7d29df573c16a4f644e7f80cea/src/lib/solid-data.ts#L1374>.
+<#submit-t5-2> a sdo:CreateAction; sdo:position 2; sdo:description "Tells the gallery that there is something to review."@en;
+  sdo:target [ a sdo:EntryPoint; sdo:httpMethod "POST"; sdo:urlTemplate "{ownerPod}inbox/" ];
+  dcterms:conformsTo <#NoticeShape>;
+  dcterms:source <https://github.com/m5x5/solid-app-gallery/blob/42eceb7b97474a7d29df573c16a4f644e7f80cea/src/lib/solid-data.ts#L115>.
+
+<urn:ujg:solid-app-gallery:submit-t6> sdo:potentialAction <#submit-t6-1>, <#submit-t6-2>.
+<#submit-t6-1> a sdo:UpdateAction; sdo:position 1; sdo:description "The entry, in your own pod."@en;
+  sdo:target [ a sdo:EntryPoint; sdo:httpMethod "PUT"; sdo:urlTemplate "{pod}solid-gallery/submissions/{date}-{name}.ttl" ];
+  dcterms:conformsTo <#SubmissionShape>;
+  dcterms:source <https://github.com/m5x5/solid-app-gallery/blob/42eceb7b97474a7d29df573c16a4f644e7f80cea/src/lib/solid-data.ts#L1374>.
+<#submit-t6-2> a sdo:CreateAction; sdo:position 2; sdo:description "Tells the gallery that there is something to review."@en;
+  sdo:target [ a sdo:EntryPoint; sdo:httpMethod "POST"; sdo:urlTemplate "{ownerPod}inbox/" ];
+  dcterms:conformsTo <#NoticeShape>;
+  dcterms:source <https://github.com/m5x5/solid-app-gallery/blob/42eceb7b97474a7d29df573c16a4f644e7f80cea/src/lib/solid-data.ts#L115>.
+
+<urn:ujg:solid-app-gallery:submit-t15> sdo:potentialAction <#submit-t15-1>, <#submit-t15-2>.
+<#submit-t15-1> a sdo:UpdateAction; sdo:position 1; sdo:description "The entry that was kept on this device."@en;
+  sdo:target [ a sdo:EntryPoint; sdo:httpMethod "PUT"; sdo:urlTemplate "{pod}solid-gallery/submissions/{date}-{name}.ttl" ];
+  dcterms:conformsTo <#SubmissionShape>;
+  dcterms:source <https://github.com/m5x5/solid-app-gallery/blob/42eceb7b97474a7d29df573c16a4f644e7f80cea/src/lib/solid-data.ts#L1374>.
+<#submit-t15-2> a sdo:CreateAction; sdo:position 2; sdo:description "Tells the gallery that there is something to review."@en;
+  sdo:target [ a sdo:EntryPoint; sdo:httpMethod "POST"; sdo:urlTemplate "{ownerPod}inbox/" ];
+  dcterms:conformsTo <#NoticeShape>;
+  dcterms:source <https://github.com/m5x5/solid-app-gallery/blob/42eceb7b97474a7d29df573c16a4f644e7f80cea/src/lib/solid-data.ts#L115>.
+
+<urn:ujg:solid-app-gallery:submit-edit> sdo:potentialAction <#submit-edit-1>.
+<#submit-edit-1> a sdo:ReadAction; sdo:position 1; sdo:description "The saved entry, to fill in the form."@en;
+  sdo:target [ a sdo:EntryPoint; sdo:httpMethod "GET"; sdo:urlTemplate "{pod}solid-gallery/submissions/{date}-{name}.ttl" ];
+  dcterms:conformsTo <#SubmissionShape>;
+  dcterms:source <https://github.com/m5x5/solid-app-gallery/blob/42eceb7b97474a7d29df573c16a4f644e7f80cea/src/lib/solid-data.ts#L1447>.
+
+<urn:ujg:solid-app-gallery:submit-t18> sdo:potentialAction <#submit-t18-1>, <#submit-t18-2>.
+<#submit-t18-1> a sdo:UpdateAction; sdo:position 1; sdo:description "The entry with the changes."@en;
+  sdo:target [ a sdo:EntryPoint; sdo:httpMethod "PUT"; sdo:urlTemplate "{pod}solid-gallery/submissions/{date}-{name}.ttl" ];
+  dcterms:conformsTo <#SubmissionShape>;
+  dcterms:source <https://github.com/m5x5/solid-app-gallery/blob/42eceb7b97474a7d29df573c16a4f644e7f80cea/src/lib/solid-data.ts#L1402>.
+<#submit-t18-2> a sdo:CreateAction; sdo:position 2; sdo:description "Tells the gallery about the update."@en;
+  sdo:target [ a sdo:EntryPoint; sdo:httpMethod "POST"; sdo:urlTemplate "{ownerPod}inbox/" ];
+  dcterms:conformsTo <#NoticeShape>;
+  dcterms:source <https://github.com/m5x5/solid-app-gallery/blob/42eceb7b97474a7d29df573c16a4f644e7f80cea/src/lib/solid-data.ts#L115>.
+
+<urn:ujg:solid-app-gallery:participation-waiting> sdo:potentialAction <#participation-waiting-1>, <#participation-waiting-2>.
+<#participation-waiting-1> a sdo:ReadAction; sdo:position 1; sdo:description "Your submissions."@en;
+  sdo:target [ a sdo:EntryPoint; sdo:httpMethod "GET"; sdo:urlTemplate "{pod}solid-gallery/submissions/" ];
+  dcterms:conformsTo <#ContainerShape>;
+  dcterms:source <https://github.com/m5x5/solid-app-gallery/blob/42eceb7b97474a7d29df573c16a4f644e7f80cea/src/lib/solid-data.ts#L1447>.
+<#participation-waiting-2> a sdo:ReadAction; sdo:position 2; sdo:description "Each of them. Whether it is published is looked up in the catalog."@en;
+  sdo:target [ a sdo:EntryPoint; sdo:httpMethod "GET"; sdo:urlTemplate "{pod}solid-gallery/submissions/{date}-{name}.ttl" ];
+  dcterms:conformsTo <#SubmissionShape>;
+  dcterms:source <https://github.com/m5x5/solid-app-gallery/blob/42eceb7b97474a7d29df573c16a4f644e7f80cea/src/lib/solid-data.ts#L1447>.
+
+<urn:ujg:solid-app-gallery:participation-t5> sdo:potentialAction <#participation-t5-1>, <#participation-t5-2>.
+<#participation-t5-1> a sdo:DeleteAction; sdo:position 1; sdo:description "Deletes the entry from your pod."@en;
+  sdo:target [ a sdo:EntryPoint; sdo:httpMethod "DELETE"; sdo:urlTemplate "{pod}solid-gallery/submissions/{date}-{name}.ttl" ];
+  dcterms:source <https://github.com/m5x5/solid-app-gallery/blob/42eceb7b97474a7d29df573c16a4f644e7f80cea/src/lib/solid-data.ts#L1419>.
+<#participation-t5-2> a sdo:CreateAction; sdo:position 2; sdo:description "Tells the gallery, so that nobody reviews it any more."@en;
+  sdo:target [ a sdo:EntryPoint; sdo:httpMethod "POST"; sdo:urlTemplate "{ownerPod}inbox/" ];
+  dcterms:conformsTo <#NoticeShape>;
+  dcterms:source <https://github.com/m5x5/solid-app-gallery/blob/42eceb7b97474a7d29df573c16a4f644e7f80cea/src/lib/solid-data.ts#L115>.
+
+<urn:ujg:solid-app-gallery:participation-t11> sdo:potentialAction <#participation-t11-1>.
+<#participation-t11-1> a sdo:CreateAction; sdo:position 1; sdo:description "The suggestion with your reason."@en;
+  sdo:target [ a sdo:EntryPoint; sdo:httpMethod "POST"; sdo:urlTemplate "{ownerPod}inbox/" ];
+  dcterms:conformsTo <#NoticeShape>;
+  dcterms:source <https://github.com/m5x5/solid-app-gallery/blob/42eceb7b97474a7d29df573c16a4f644e7f80cea/src/lib/solid-data.ts#L1500>.
+
+<urn:ujg:solid-app-gallery:participation-t19> sdo:potentialAction <#participation-t19-1>.
+<#participation-t19-1> a sdo:CreateAction; sdo:position 1; sdo:description "The request with your message."@en;
+  sdo:target [ a sdo:EntryPoint; sdo:httpMethod "POST"; sdo:urlTemplate "{ownerPod}inbox/" ];
+  dcterms:conformsTo <#NoticeShape>;
+  dcterms:source <https://github.com/m5x5/solid-app-gallery/blob/42eceb7b97474a7d29df573c16a4f644e7f80cea/src/lib/solid-data.ts#L754>.
+
+<urn:ujg:solid-app-gallery:participation-not-requested> sdo:potentialAction <#participation-not-requested-1>.
+<#participation-not-requested-1> a sdo:CreateAction; sdo:position 1; sdo:description "Refused, or no answer."@en;
+  sdo:target [ a sdo:EntryPoint; sdo:httpMethod "POST"; sdo:urlTemplate "{ownerPod}inbox/" ];
+  dcterms:conformsTo <#NoticeShape>;
+  dcterms:source <https://github.com/m5x5/solid-app-gallery/blob/42eceb7b97474a7d29df573c16a4f644e7f80cea/src/lib/solid-data.ts#L115>.
+
+<urn:ujg:solid-app-gallery:removal-t3> sdo:potentialAction <#removal-t3-1>.
+<#removal-t3-1> a sdo:CreateAction; sdo:position 1; sdo:description "The suggestion with your reason. Nothing in the catalog changes yet."@en;
+  sdo:target [ a sdo:EntryPoint; sdo:httpMethod "POST"; sdo:urlTemplate "{ownerPod}inbox/" ];
+  dcterms:conformsTo <#NoticeShape>;
+  dcterms:source <https://github.com/m5x5/solid-app-gallery/blob/42eceb7b97474a7d29df573c16a4f644e7f80cea/src/lib/solid-data.ts#L1500>.
+
+<urn:ujg:solid-app-gallery:removal-failed> sdo:potentialAction <#removal-failed-1>.
+<#removal-failed-1> a sdo:CreateAction; sdo:position 1; sdo:description "Refused, or no answer."@en;
+  sdo:target [ a sdo:EntryPoint; sdo:httpMethod "POST"; sdo:urlTemplate "{ownerPod}inbox/" ];
+  dcterms:conformsTo <#NoticeShape>;
+  dcterms:source <https://github.com/m5x5/solid-app-gallery/blob/42eceb7b97474a7d29df573c16a4f644e7f80cea/src/lib/solid-data.ts#L115>.
+
+<urn:ujg:solid-app-gallery:inbox-list> sdo:potentialAction <#inbox-list-1>, <#inbox-list-2>, <#inbox-list-3>, <#inbox-list-4>.
+<#inbox-list-1> a sdo:ReadAction; sdo:position 1; sdo:description "Where your inbox is."@en;
+  sdo:target [ a sdo:EntryPoint; sdo:httpMethod "GET"; sdo:urlTemplate "{webid}" ];
+  dcterms:conformsTo <#ProfileShape>;
+  dcterms:source <https://github.com/m5x5/solid-app-gallery/blob/42eceb7b97474a7d29df573c16a4f644e7f80cea/src/lib/activity.ts#L77>.
+<#inbox-list-2> a sdo:ReadAction; sdo:position 2; sdo:description "What is in it. Asked again every minute."@en;
+  sdo:target [ a sdo:EntryPoint; sdo:httpMethod "GET"; sdo:urlTemplate "{pod}inbox/" ];
+  dcterms:conformsTo <#ContainerShape>;
+  dcterms:source <https://github.com/m5x5/solid-app-gallery/blob/42eceb7b97474a7d29df573c16a4f644e7f80cea/src/lib/activity.ts#L216>.
+<#inbox-list-3> a sdo:ReadAction; sdo:position 3; sdo:description "Each new message. Only those from the gallery are shown."@en;
+  sdo:target [ a sdo:EntryPoint; sdo:httpMethod "GET"; sdo:urlTemplate "{pod}inbox/{message}" ];
+  dcterms:conformsTo <#NoticeShape>;
+  dcterms:source <https://github.com/m5x5/solid-app-gallery/blob/42eceb7b97474a7d29df573c16a4f644e7f80cea/src/lib/activity.ts#L216>.
+<#inbox-list-4> a sdo:ReadAction; sdo:position 4; sdo:description "The public comments, to find those on your apps that no message was sent for."@en;
+  sdo:target [ a sdo:EntryPoint; sdo:httpMethod "GET"; sdo:urlTemplate "{ownerPod}solid-gallery/comments/{screen}/" ];
+  dcterms:conformsTo <#CommentShape>;
+  dcterms:source <https://github.com/m5x5/solid-app-gallery/blob/42eceb7b97474a7d29df573c16a4f644e7f80cea/src/lib/activity.ts#L287>.
+
+<urn:ujg:solid-app-gallery:inbox-failed> sdo:potentialAction <#inbox-failed-1>.
+<#inbox-failed-1> a sdo:ReadAction; sdo:position 1; sdo:description "Refused by the pod."@en;
+  sdo:target [ a sdo:EntryPoint; sdo:httpMethod "GET"; sdo:urlTemplate "{pod}inbox/" ];
+  dcterms:conformsTo <#ContainerShape>;
+  dcterms:source <https://github.com/m5x5/solid-app-gallery/blob/42eceb7b97474a7d29df573c16a4f644e7f80cea/src/lib/activity.ts#L216>.
+
+<urn:ujg:solid-app-gallery:inbox-t5> sdo:potentialAction <#inbox-t5-1>, <#inbox-t5-2>.
+<#inbox-t5-1> a sdo:UpdateAction; sdo:position 1; sdo:description "Which messages you have read. The messages themselves stay."@en;
+  sdo:target [ a sdo:EntryPoint; sdo:httpMethod "PUT"; sdo:urlTemplate "{pod}solid-gallery/inbox-seen.json" ];
+  dcterms:source <https://github.com/m5x5/solid-app-gallery/blob/42eceb7b97474a7d29df573c16a4f644e7f80cea/src/lib/activity.ts#L257>.
+<#inbox-t5-2> a sdo:UpdateAction; sdo:position 2; sdo:description "If others could read this list: only you may from now on."@en;
+  sdo:target [ a sdo:EntryPoint; sdo:httpMethod "PUT"; sdo:urlTemplate "{pod}solid-gallery/inbox-seen.json.acl" ];
+  dcterms:conformsTo <#AuthorizationShape>;
+  dcterms:source <https://github.com/m5x5/solid-app-gallery/blob/42eceb7b97474a7d29df573c16a4f644e7f80cea/src/lib/solid-data.ts#L99>.
+
+<urn:ujg:solid-app-gallery:author-page> sdo:potentialAction <#author-page-1>.
+<#author-page-1> a sdo:ReadAction; sdo:position 1; sdo:description "The person’s name and picture."@en;
+  sdo:target [ a sdo:EntryPoint; sdo:httpMethod "GET"; sdo:urlTemplate "{theirWebid}" ];
+  dcterms:conformsTo <#ProfileShape>;
+  dcterms:source <https://github.com/m5x5/solid-app-gallery/blob/42eceb7b97474a7d29df573c16a4f644e7f80cea/src/lib/solid-data.ts#L721>.
+
+<urn:ujg:solid-app-gallery:author-activity> sdo:potentialAction <#author-activity-1>.
+<#author-activity-1> a sdo:ReadAction; sdo:position 1; sdo:description "The person’s public comments. Apps and pictures come from the catalog."@en;
+  sdo:target [ a sdo:EntryPoint; sdo:httpMethod "GET"; sdo:urlTemplate "{ownerPod}solid-gallery/comments/{screen}/" ];
+  dcterms:conformsTo <#CommentShape>;
+  dcterms:source <https://github.com/m5x5/solid-app-gallery/blob/42eceb7b97474a7d29df573c16a4f644e7f80cea/src/lib/solid-data.ts#L368>.
+
+<urn:ujg:solid-app-gallery:curate-t2> sdo:potentialAction <#curate-t2-1>, <#curate-t2-2>.
+<#curate-t2-1> a sdo:ReadAction; sdo:position 1; sdo:description "Reads the catalog, so that nothing else in it is lost."@en;
+  sdo:target [ a sdo:EntryPoint; sdo:httpMethod "GET"; sdo:urlTemplate "{ownerPod}solid-gallery/catalog.ttl" ];
+  dcterms:conformsTo <#CatalogAppShape>;
+  dcterms:source <https://github.com/m5x5/solid-app-gallery/blob/42eceb7b97474a7d29df573c16a4f644e7f80cea/src/lib/solid-data.ts#L1760>.
+<#curate-t2-2> a sdo:UpdateAction; sdo:position 2; sdo:description "The catalog with the author added."@en;
+  sdo:target [ a sdo:EntryPoint; sdo:httpMethod "PUT"; sdo:urlTemplate "{ownerPod}solid-gallery/catalog.ttl" ];
+  dcterms:conformsTo <#CatalogAppShape>;
+  dcterms:source <https://github.com/m5x5/solid-app-gallery/blob/42eceb7b97474a7d29df573c16a4f644e7f80cea/src/lib/solid-data.ts#L994>.
+
+<urn:ujg:solid-app-gallery:curate-t5> sdo:potentialAction <#curate-t5-1>, <#curate-t5-2>.
+<#curate-t5-1> a sdo:ReadAction; sdo:position 1; sdo:description "Reads the catalog, so that nothing else in it is lost."@en;
+  sdo:target [ a sdo:EntryPoint; sdo:httpMethod "GET"; sdo:urlTemplate "{ownerPod}solid-gallery/catalog.ttl" ];
+  dcterms:conformsTo <#CatalogAppShape>;
+  dcterms:source <https://github.com/m5x5/solid-app-gallery/blob/42eceb7b97474a7d29df573c16a4f644e7f80cea/src/lib/solid-data.ts#L1776>.
+<#curate-t5-2> a sdo:UpdateAction; sdo:position 2; sdo:description "The catalog with the new links."@en;
+  sdo:target [ a sdo:EntryPoint; sdo:httpMethod "PUT"; sdo:urlTemplate "{ownerPod}solid-gallery/catalog.ttl" ];
+  dcterms:conformsTo <#CatalogAppShape>;
+  dcterms:source <https://github.com/m5x5/solid-app-gallery/blob/42eceb7b97474a7d29df573c16a4f644e7f80cea/src/lib/solid-data.ts#L994>.
+
+<urn:ujg:solid-app-gallery:curate-t9> sdo:potentialAction <#curate-t9-1>, <#curate-t9-2>.
+<#curate-t9-1> a sdo:ReadAction; sdo:position 1; sdo:description "Reads the catalog, so that nothing else in it is lost."@en;
+  sdo:target [ a sdo:EntryPoint; sdo:httpMethod "GET"; sdo:urlTemplate "{ownerPod}solid-gallery/catalog.ttl" ];
+  dcterms:conformsTo <#CatalogAppShape>;
+  dcterms:source <https://github.com/m5x5/solid-app-gallery/blob/42eceb7b97474a7d29df573c16a4f644e7f80cea/src/lib/solid-data.ts#L1583>.
+<#curate-t9-2> a sdo:UpdateAction; sdo:position 2; sdo:description "The catalog with the mark set or removed."@en;
+  sdo:target [ a sdo:EntryPoint; sdo:httpMethod "PUT"; sdo:urlTemplate "{ownerPod}solid-gallery/catalog.ttl" ];
+  dcterms:conformsTo <#CatalogAppShape>;
+  dcterms:source <https://github.com/m5x5/solid-app-gallery/blob/42eceb7b97474a7d29df573c16a4f644e7f80cea/src/lib/solid-data.ts#L994>.
+
+<urn:ujg:solid-app-gallery:curate-t10> sdo:potentialAction <#curate-t10-1>, <#curate-t10-2>.
+<#curate-t10-1> a sdo:ReadAction; sdo:position 1; sdo:description "Reads the catalog, so that nothing else in it is lost."@en;
+  sdo:target [ a sdo:EntryPoint; sdo:httpMethod "GET"; sdo:urlTemplate "{ownerPod}solid-gallery/catalog.ttl" ];
+  dcterms:conformsTo <#CatalogAppShape>;
+  dcterms:source <https://github.com/m5x5/solid-app-gallery/blob/42eceb7b97474a7d29df573c16a4f644e7f80cea/src/lib/solid-data.ts#L1573>.
+<#curate-t10-2> a sdo:UpdateAction; sdo:position 2; sdo:description "The catalog with the reason. The app is no longer listed, its entry stays."@en;
+  sdo:target [ a sdo:EntryPoint; sdo:httpMethod "PUT"; sdo:urlTemplate "{ownerPod}solid-gallery/catalog.ttl" ];
+  dcterms:conformsTo <#CatalogAppShape>;
+  dcterms:source <https://github.com/m5x5/solid-app-gallery/blob/42eceb7b97474a7d29df573c16a4f644e7f80cea/src/lib/solid-data.ts#L994>.
+
+<urn:ujg:solid-app-gallery:curate-t11> sdo:potentialAction <#curate-t11-1>, <#curate-t11-2>.
+<#curate-t11-1> a sdo:ReadAction; sdo:position 1; sdo:description "Reads the catalog, so that nothing else in it is lost."@en;
+  sdo:target [ a sdo:EntryPoint; sdo:httpMethod "GET"; sdo:urlTemplate "{ownerPod}solid-gallery/catalog.ttl" ];
+  dcterms:conformsTo <#CatalogAppShape>;
+  dcterms:source <https://github.com/m5x5/solid-app-gallery/blob/42eceb7b97474a7d29df573c16a4f644e7f80cea/src/lib/solid-data.ts#L1573>.
+<#curate-t11-2> a sdo:UpdateAction; sdo:position 2; sdo:description "The catalog without the reason."@en;
+  sdo:target [ a sdo:EntryPoint; sdo:httpMethod "PUT"; sdo:urlTemplate "{ownerPod}solid-gallery/catalog.ttl" ];
+  dcterms:conformsTo <#CatalogAppShape>;
+  dcterms:source <https://github.com/m5x5/solid-app-gallery/blob/42eceb7b97474a7d29df573c16a4f644e7f80cea/src/lib/solid-data.ts#L994>.
+
+<urn:ujg:solid-app-gallery:curate-t13> sdo:potentialAction <#curate-t13-1>, <#curate-t13-2>.
+<#curate-t13-1> a sdo:ReadAction; sdo:position 1; sdo:description "Reads the catalog, so that nothing else in it is lost."@en;
+  sdo:target [ a sdo:EntryPoint; sdo:httpMethod "GET"; sdo:urlTemplate "{ownerPod}solid-gallery/catalog.ttl" ];
+  dcterms:conformsTo <#CatalogAppShape>;
+  dcterms:source <https://github.com/m5x5/solid-app-gallery/blob/42eceb7b97474a7d29df573c16a4f644e7f80cea/src/lib/solid-data.ts#L1603>.
+<#curate-t13-2> a sdo:UpdateAction; sdo:position 2; sdo:description "The catalog without the mark that the app is removed."@en;
+  sdo:target [ a sdo:EntryPoint; sdo:httpMethod "PUT"; sdo:urlTemplate "{ownerPod}solid-gallery/catalog.ttl" ];
+  dcterms:conformsTo <#CatalogAppShape>;
+  dcterms:source <https://github.com/m5x5/solid-app-gallery/blob/42eceb7b97474a7d29df573c16a4f644e7f80cea/src/lib/solid-data.ts#L994>.
+
+<urn:ujg:solid-app-gallery:curate-failed> sdo:potentialAction <#curate-failed-1>.
+<#curate-failed-1> a sdo:UpdateAction; sdo:position 1; sdo:description "Refused by the gallery’s pod."@en;
+  sdo:target [ a sdo:EntryPoint; sdo:httpMethod "PUT"; sdo:urlTemplate "{ownerPod}solid-gallery/catalog.ttl" ];
+  dcterms:conformsTo <#CatalogAppShape>;
+  dcterms:source <https://github.com/m5x5/solid-app-gallery/blob/42eceb7b97474a7d29df573c16a4f644e7f80cea/src/lib/solid-data.ts#L994>.
+
+<urn:ujg:solid-app-gallery:review-queue> sdo:potentialAction <#review-queue-1>, <#review-queue-2>, <#review-queue-3>, <#review-queue-4>.
+<#review-queue-1> a sdo:ReadAction; sdo:position 1; sdo:description "What has come in."@en;
+  sdo:target [ a sdo:EntryPoint; sdo:httpMethod "GET"; sdo:urlTemplate "{ownerPod}inbox/" ];
+  dcterms:conformsTo <#ContainerShape>;
+  dcterms:source <https://github.com/m5x5/solid-app-gallery/blob/42eceb7b97474a7d29df573c16a4f644e7f80cea/src/lib/solid-data.ts#L139>.
+<#review-queue-2> a sdo:ReadAction; sdo:position 2; sdo:description "Each message: submissions, pictures, requests."@en;
+  sdo:target [ a sdo:EntryPoint; sdo:httpMethod "GET"; sdo:urlTemplate "{ownerPod}inbox/{message}" ];
+  dcterms:conformsTo <#NoticeShape>;
+  dcterms:source <https://github.com/m5x5/solid-app-gallery/blob/42eceb7b97474a7d29df573c16a4f644e7f80cea/src/lib/solid-data.ts#L139>.
+<#review-queue-3> a sdo:ReadAction; sdo:position 3; sdo:description "The owner also sees who the moderators are."@en;
+  sdo:target [ a sdo:EntryPoint; sdo:httpMethod "GET"; sdo:urlTemplate "{ownerPod}solid-gallery/admins.ttl" ];
+  dcterms:conformsTo <#ModeratorsShape>;
+  dcterms:source <https://github.com/m5x5/solid-app-gallery/blob/42eceb7b97474a7d29df573c16a4f644e7f80cea/src/lib/solid-data.ts#L823>.
+<#review-queue-4> a sdo:ReadAction; sdo:position 4; sdo:description "The owner’s visit also checks that moderators may read the inbox, and adds the rule if it is missing."@en;
+  sdo:target [ a sdo:EntryPoint; sdo:httpMethod "GET"; sdo:urlTemplate "{ownerPod}inbox/.acl" ];
+  dcterms:conformsTo <#AuthorizationShape>;
+  dcterms:source <https://github.com/m5x5/solid-app-gallery/blob/42eceb7b97474a7d29df573c16a4f644e7f80cea/src/lib/solid-data.ts#L787>.
+
+<urn:ujg:solid-app-gallery:review-unreadable> sdo:potentialAction <#review-unreadable-1>.
+<#review-unreadable-1> a sdo:ReadAction; sdo:position 1; sdo:description "Refused by the gallery’s pod."@en;
+  sdo:target [ a sdo:EntryPoint; sdo:httpMethod "GET"; sdo:urlTemplate "{ownerPod}inbox/" ];
+  dcterms:conformsTo <#ContainerShape>;
+  dcterms:source <https://github.com/m5x5/solid-app-gallery/blob/42eceb7b97474a7d29df573c16a4f644e7f80cea/src/lib/solid-data.ts#L139>.
+
+<urn:ujg:solid-app-gallery:review-t6> sdo:potentialAction <#review-t6-1>, <#review-t6-2>, <#review-t6-3>, <#review-t6-4>.
+<#review-t6-1> a sdo:ReadAction; sdo:position 1; sdo:description "Reads the catalog, so that nothing else in it is lost."@en;
+  sdo:target [ a sdo:EntryPoint; sdo:httpMethod "GET"; sdo:urlTemplate "{ownerPod}solid-gallery/catalog.ttl" ];
+  dcterms:conformsTo <#CatalogAppShape>;
+  dcterms:source <https://github.com/m5x5/solid-app-gallery/blob/42eceb7b97474a7d29df573c16a4f644e7f80cea/src/lib/solid-data.ts#L1804>.
+<#review-t6-2> a sdo:UpdateAction; sdo:position 2; sdo:description "The catalog with the new entry."@en;
+  sdo:target [ a sdo:EntryPoint; sdo:httpMethod "PUT"; sdo:urlTemplate "{ownerPod}solid-gallery/catalog.ttl" ];
+  dcterms:conformsTo <#CatalogAppShape>;
+  dcterms:source <https://github.com/m5x5/solid-app-gallery/blob/42eceb7b97474a7d29df573c16a4f644e7f80cea/src/lib/solid-data.ts#L994>.
+<#review-t6-3> a sdo:DeleteAction; sdo:position 3; sdo:description "Takes the message out of the queue."@en;
+  sdo:target [ a sdo:EntryPoint; sdo:httpMethod "DELETE"; sdo:urlTemplate "{ownerPod}inbox/{message}" ];
+  dcterms:source <https://github.com/m5x5/solid-app-gallery/blob/42eceb7b97474a7d29df573c16a4f644e7f80cea/src/lib/solid-data.ts#L1173>.
+<#review-t6-4> a sdo:CreateAction; sdo:position 4; sdo:description "Tells the sender that the app is published."@en;
+  sdo:target [ a sdo:EntryPoint; sdo:httpMethod "POST"; sdo:urlTemplate "{personPod}inbox/" ];
+  dcterms:conformsTo <#NoticeShape>;
+  dcterms:source <https://github.com/m5x5/solid-app-gallery/blob/42eceb7b97474a7d29df573c16a4f644e7f80cea/src/lib/activity.ts#L93>.
+
+<urn:ujg:solid-app-gallery:review-t8> sdo:potentialAction <#review-t8-1>, <#review-t8-2>, <#review-t8-3>, <#review-t8-4>.
+<#review-t8-1> a sdo:ReadAction; sdo:position 1; sdo:description "Reads the catalog, so that nothing else in it is lost."@en;
+  sdo:target [ a sdo:EntryPoint; sdo:httpMethod "GET"; sdo:urlTemplate "{ownerPod}solid-gallery/catalog.ttl" ];
+  dcterms:conformsTo <#CatalogAppShape>;
+  dcterms:source <https://github.com/m5x5/solid-app-gallery/blob/42eceb7b97474a7d29df573c16a4f644e7f80cea/src/lib/solid-data.ts#L1804>.
+<#review-t8-2> a sdo:UpdateAction; sdo:position 2; sdo:description "The catalog with the new entry."@en;
+  sdo:target [ a sdo:EntryPoint; sdo:httpMethod "PUT"; sdo:urlTemplate "{ownerPod}solid-gallery/catalog.ttl" ];
+  dcterms:conformsTo <#CatalogAppShape>;
+  dcterms:source <https://github.com/m5x5/solid-app-gallery/blob/42eceb7b97474a7d29df573c16a4f644e7f80cea/src/lib/solid-data.ts#L994>.
+<#review-t8-3> a sdo:DeleteAction; sdo:position 3; sdo:description "Takes the message out of the queue."@en;
+  sdo:target [ a sdo:EntryPoint; sdo:httpMethod "DELETE"; sdo:urlTemplate "{ownerPod}inbox/{message}" ];
+  dcterms:source <https://github.com/m5x5/solid-app-gallery/blob/42eceb7b97474a7d29df573c16a4f644e7f80cea/src/lib/solid-data.ts#L1173>.
+<#review-t8-4> a sdo:CreateAction; sdo:position 4; sdo:description "Tells the sender that the app is published."@en;
+  sdo:target [ a sdo:EntryPoint; sdo:httpMethod "POST"; sdo:urlTemplate "{personPod}inbox/" ];
+  dcterms:conformsTo <#NoticeShape>;
+  dcterms:source <https://github.com/m5x5/solid-app-gallery/blob/42eceb7b97474a7d29df573c16a4f644e7f80cea/src/lib/activity.ts#L93>.
+
+<urn:ujg:solid-app-gallery:review-publish-failed> sdo:potentialAction <#review-publish-failed-1>.
+<#review-publish-failed-1> a sdo:UpdateAction; sdo:position 1; sdo:description "Refused by the gallery’s pod. The message stays in the queue."@en;
+  sdo:target [ a sdo:EntryPoint; sdo:httpMethod "PUT"; sdo:urlTemplate "{ownerPod}solid-gallery/catalog.ttl" ];
+  dcterms:conformsTo <#CatalogAppShape>;
+  dcterms:source <https://github.com/m5x5/solid-app-gallery/blob/42eceb7b97474a7d29df573c16a4f644e7f80cea/src/lib/solid-data.ts#L1804>.
+
+<urn:ujg:solid-app-gallery:review-uploads> sdo:potentialAction <#review-uploads-1>.
+<#review-uploads-1> a sdo:ReadAction; sdo:position 1; sdo:description "The pictures, from the pods of the people who added them."@en;
+  sdo:target [ a sdo:EntryPoint; sdo:httpMethod "GET"; sdo:urlTemplate "{personPod}solid-gallery/screens/{app}/{picture}" ];
+  dcterms:source <https://github.com/m5x5/solid-app-gallery/blob/42eceb7b97474a7d29df573c16a4f644e7f80cea/src/lib/solid-data.ts#L637>.
+
+<urn:ujg:solid-app-gallery:review-t17> sdo:potentialAction <#review-t17-1>, <#review-t17-2>, <#review-t17-3>, <#review-t17-4>, <#review-t17-5>, <#review-t17-6>.
+<#review-t17-1> a sdo:ReadAction; sdo:position 1; sdo:description "Each picture."@en;
+  sdo:target [ a sdo:EntryPoint; sdo:httpMethod "GET"; sdo:urlTemplate "{personPod}solid-gallery/screens/{app}/{picture}" ];
+  dcterms:source <https://github.com/m5x5/solid-app-gallery/blob/42eceb7b97474a7d29df573c16a4f644e7f80cea/src/lib/solid-data.ts#L925>.
+<#review-t17-2> a sdo:UpdateAction; sdo:position 2; sdo:description "A copy in the gallery’s pod."@en;
+  sdo:target [ a sdo:EntryPoint; sdo:httpMethod "PUT"; sdo:urlTemplate "{ownerPod}solid-gallery/screens/{picture}" ];
+  dcterms:source <https://github.com/m5x5/solid-app-gallery/blob/42eceb7b97474a7d29df573c16a4f644e7f80cea/src/lib/solid-data.ts#L925>.
+<#review-t17-3> a sdo:ReadAction; sdo:position 3; sdo:description "Reads the catalog."@en;
+  sdo:target [ a sdo:EntryPoint; sdo:httpMethod "GET"; sdo:urlTemplate "{ownerPod}solid-gallery/catalog.ttl" ];
+  dcterms:conformsTo <#CatalogAppShape>;
+  dcterms:source <https://github.com/m5x5/solid-app-gallery/blob/42eceb7b97474a7d29df573c16a4f644e7f80cea/src/lib/solid-data.ts#L925>.
+<#review-t17-4> a sdo:UpdateAction; sdo:position 4; sdo:description "The catalog with the new pictures."@en;
+  sdo:target [ a sdo:EntryPoint; sdo:httpMethod "PUT"; sdo:urlTemplate "{ownerPod}solid-gallery/catalog.ttl" ];
+  dcterms:conformsTo <#ScreenshotShape>;
+  dcterms:source <https://github.com/m5x5/solid-app-gallery/blob/42eceb7b97474a7d29df573c16a4f644e7f80cea/src/lib/solid-data.ts#L925>.
+<#review-t17-5> a sdo:DeleteAction; sdo:position 5; sdo:description "Takes the message out of the queue."@en;
+  sdo:target [ a sdo:EntryPoint; sdo:httpMethod "DELETE"; sdo:urlTemplate "{ownerPod}inbox/{message}" ];
+  dcterms:source <https://github.com/m5x5/solid-app-gallery/blob/42eceb7b97474a7d29df573c16a4f644e7f80cea/src/lib/solid-data.ts#L1173>.
+<#review-t17-6> a sdo:CreateAction; sdo:position 6; sdo:description "Tells the sender that the pictures are published."@en;
+  sdo:target [ a sdo:EntryPoint; sdo:httpMethod "POST"; sdo:urlTemplate "{personPod}inbox/" ];
+  dcterms:conformsTo <#NoticeShape>;
+  dcterms:source <https://github.com/m5x5/solid-app-gallery/blob/42eceb7b97474a7d29df573c16a4f644e7f80cea/src/lib/activity.ts#L93>.
+
+<urn:ujg:solid-app-gallery:review-t21> sdo:potentialAction <#review-t21-1>, <#review-t21-2>, <#review-t21-3>, <#review-t21-4>.
+<#review-t21-1> a sdo:ReadAction; sdo:position 1; sdo:description "Reads the catalog, so that nothing else in it is lost."@en;
+  sdo:target [ a sdo:EntryPoint; sdo:httpMethod "GET"; sdo:urlTemplate "{ownerPod}solid-gallery/catalog.ttl" ];
+  dcterms:conformsTo <#CatalogAppShape>;
+  dcterms:source <https://github.com/m5x5/solid-app-gallery/blob/42eceb7b97474a7d29df573c16a4f644e7f80cea/src/lib/solid-data.ts#L1553>.
+<#review-t21-2> a sdo:UpdateAction; sdo:position 2; sdo:description "The catalog, with the app marked as removed. Nothing is really deleted."@en;
+  sdo:target [ a sdo:EntryPoint; sdo:httpMethod "PUT"; sdo:urlTemplate "{ownerPod}solid-gallery/catalog.ttl" ];
+  dcterms:conformsTo <#CatalogAppShape>;
+  dcterms:source <https://github.com/m5x5/solid-app-gallery/blob/42eceb7b97474a7d29df573c16a4f644e7f80cea/src/lib/solid-data.ts#L994>.
+<#review-t21-3> a sdo:DeleteAction; sdo:position 3; sdo:description "Takes the message out of the queue."@en;
+  sdo:target [ a sdo:EntryPoint; sdo:httpMethod "DELETE"; sdo:urlTemplate "{ownerPod}inbox/{message}" ];
+  dcterms:source <https://github.com/m5x5/solid-app-gallery/blob/42eceb7b97474a7d29df573c16a4f644e7f80cea/src/lib/solid-data.ts#L1173>.
+<#review-t21-4> a sdo:CreateAction; sdo:position 4; sdo:description "Tells whoever asked."@en;
+  sdo:target [ a sdo:EntryPoint; sdo:httpMethod "POST"; sdo:urlTemplate "{personPod}inbox/" ];
+  dcterms:conformsTo <#NoticeShape>;
+  dcterms:source <https://github.com/m5x5/solid-app-gallery/blob/42eceb7b97474a7d29df573c16a4f644e7f80cea/src/lib/activity.ts#L93>.
+
+<urn:ujg:solid-app-gallery:review-t13> sdo:potentialAction <#review-t13-1>, <#review-t13-2>, <#review-t13-3>, <#review-t13-4>, <#review-t13-5>.
+<#review-t13-1> a sdo:ReadAction; sdo:position 1; sdo:description "Reads the message."@en;
+  sdo:target [ a sdo:EntryPoint; sdo:httpMethod "GET"; sdo:urlTemplate "{ownerPod}inbox/{message}" ];
+  dcterms:conformsTo <#NoticeShape>;
+  dcterms:source <https://github.com/m5x5/solid-app-gallery/blob/42eceb7b97474a7d29df573c16a4f644e7f80cea/src/lib/solid-data.ts#L1205>.
+<#review-t13-2> a sdo:UpdateAction; sdo:position 2; sdo:description "Only the owner and the moderators may see what was turned down."@en;
+  sdo:target [ a sdo:EntryPoint; sdo:httpMethod "PUT"; sdo:urlTemplate "{ownerPod}solid-gallery/dismissed/.acl" ];
+  dcterms:conformsTo <#AuthorizationShape>;
+  dcterms:source <https://github.com/m5x5/solid-app-gallery/blob/42eceb7b97474a7d29df573c16a4f644e7f80cea/src/lib/solid-data.ts#L1185>.
+<#review-t13-3> a sdo:CreateAction; sdo:position 3; sdo:description "Keeps a copy."@en;
+  sdo:target [ a sdo:EntryPoint; sdo:httpMethod "POST"; sdo:urlTemplate "{ownerPod}solid-gallery/dismissed/" ];
+  dcterms:conformsTo <#NoticeShape>;
+  dcterms:source <https://github.com/m5x5/solid-app-gallery/blob/42eceb7b97474a7d29df573c16a4f644e7f80cea/src/lib/solid-data.ts#L1205>.
+<#review-t13-4> a sdo:DeleteAction; sdo:position 4; sdo:description "Takes the message out of the queue."@en;
+  sdo:target [ a sdo:EntryPoint; sdo:httpMethod "DELETE"; sdo:urlTemplate "{ownerPod}inbox/{message}" ];
+  dcterms:source <https://github.com/m5x5/solid-app-gallery/blob/42eceb7b97474a7d29df573c16a4f644e7f80cea/src/lib/solid-data.ts#L1205>.
+<#review-t13-5> a sdo:CreateAction; sdo:position 5; sdo:description "Tells the sender."@en;
+  sdo:target [ a sdo:EntryPoint; sdo:httpMethod "POST"; sdo:urlTemplate "{personPod}inbox/" ];
+  dcterms:conformsTo <#NoticeShape>;
+  dcterms:source <https://github.com/m5x5/solid-app-gallery/blob/42eceb7b97474a7d29df573c16a4f644e7f80cea/src/lib/activity.ts#L93>.
+
+<urn:ujg:solid-app-gallery:review-t18> sdo:potentialAction <#review-t18-1>, <#review-t18-2>, <#review-t18-3>, <#review-t18-4>, <#review-t18-5>.
+<#review-t18-1> a sdo:ReadAction; sdo:position 1; sdo:description "Reads the message."@en;
+  sdo:target [ a sdo:EntryPoint; sdo:httpMethod "GET"; sdo:urlTemplate "{ownerPod}inbox/{message}" ];
+  dcterms:conformsTo <#NoticeShape>;
+  dcterms:source <https://github.com/m5x5/solid-app-gallery/blob/42eceb7b97474a7d29df573c16a4f644e7f80cea/src/lib/solid-data.ts#L1205>.
+<#review-t18-2> a sdo:UpdateAction; sdo:position 2; sdo:description "Only the owner and the moderators may see what was turned down."@en;
+  sdo:target [ a sdo:EntryPoint; sdo:httpMethod "PUT"; sdo:urlTemplate "{ownerPod}solid-gallery/dismissed/.acl" ];
+  dcterms:conformsTo <#AuthorizationShape>;
+  dcterms:source <https://github.com/m5x5/solid-app-gallery/blob/42eceb7b97474a7d29df573c16a4f644e7f80cea/src/lib/solid-data.ts#L1185>.
+<#review-t18-3> a sdo:CreateAction; sdo:position 3; sdo:description "Keeps a copy."@en;
+  sdo:target [ a sdo:EntryPoint; sdo:httpMethod "POST"; sdo:urlTemplate "{ownerPod}solid-gallery/dismissed/" ];
+  dcterms:conformsTo <#NoticeShape>;
+  dcterms:source <https://github.com/m5x5/solid-app-gallery/blob/42eceb7b97474a7d29df573c16a4f644e7f80cea/src/lib/solid-data.ts#L1205>.
+<#review-t18-4> a sdo:DeleteAction; sdo:position 4; sdo:description "Takes the message out of the queue."@en;
+  sdo:target [ a sdo:EntryPoint; sdo:httpMethod "DELETE"; sdo:urlTemplate "{ownerPod}inbox/{message}" ];
+  dcterms:source <https://github.com/m5x5/solid-app-gallery/blob/42eceb7b97474a7d29df573c16a4f644e7f80cea/src/lib/solid-data.ts#L1205>.
+<#review-t18-5> a sdo:CreateAction; sdo:position 5; sdo:description "Tells the sender."@en;
+  sdo:target [ a sdo:EntryPoint; sdo:httpMethod "POST"; sdo:urlTemplate "{personPod}inbox/" ];
+  dcterms:conformsTo <#NoticeShape>;
+  dcterms:source <https://github.com/m5x5/solid-app-gallery/blob/42eceb7b97474a7d29df573c16a4f644e7f80cea/src/lib/activity.ts#L93>.
+
+<urn:ujg:solid-app-gallery:review-t22> sdo:potentialAction <#review-t22-1>, <#review-t22-2>, <#review-t22-3>, <#review-t22-4>, <#review-t22-5>.
+<#review-t22-1> a sdo:ReadAction; sdo:position 1; sdo:description "Reads the message."@en;
+  sdo:target [ a sdo:EntryPoint; sdo:httpMethod "GET"; sdo:urlTemplate "{ownerPod}inbox/{message}" ];
+  dcterms:conformsTo <#NoticeShape>;
+  dcterms:source <https://github.com/m5x5/solid-app-gallery/blob/42eceb7b97474a7d29df573c16a4f644e7f80cea/src/lib/solid-data.ts#L1205>.
+<#review-t22-2> a sdo:UpdateAction; sdo:position 2; sdo:description "Only the owner and the moderators may see what was turned down."@en;
+  sdo:target [ a sdo:EntryPoint; sdo:httpMethod "PUT"; sdo:urlTemplate "{ownerPod}solid-gallery/dismissed/.acl" ];
+  dcterms:conformsTo <#AuthorizationShape>;
+  dcterms:source <https://github.com/m5x5/solid-app-gallery/blob/42eceb7b97474a7d29df573c16a4f644e7f80cea/src/lib/solid-data.ts#L1185>.
+<#review-t22-3> a sdo:CreateAction; sdo:position 3; sdo:description "Keeps a copy."@en;
+  sdo:target [ a sdo:EntryPoint; sdo:httpMethod "POST"; sdo:urlTemplate "{ownerPod}solid-gallery/dismissed/" ];
+  dcterms:conformsTo <#NoticeShape>;
+  dcterms:source <https://github.com/m5x5/solid-app-gallery/blob/42eceb7b97474a7d29df573c16a4f644e7f80cea/src/lib/solid-data.ts#L1205>.
+<#review-t22-4> a sdo:DeleteAction; sdo:position 4; sdo:description "Takes the message out of the queue."@en;
+  sdo:target [ a sdo:EntryPoint; sdo:httpMethod "DELETE"; sdo:urlTemplate "{ownerPod}inbox/{message}" ];
+  dcterms:source <https://github.com/m5x5/solid-app-gallery/blob/42eceb7b97474a7d29df573c16a4f644e7f80cea/src/lib/solid-data.ts#L1205>.
+<#review-t22-5> a sdo:CreateAction; sdo:position 5; sdo:description "Tells the sender."@en;
+  sdo:target [ a sdo:EntryPoint; sdo:httpMethod "POST"; sdo:urlTemplate "{personPod}inbox/" ];
+  dcterms:conformsTo <#NoticeShape>;
+  dcterms:source <https://github.com/m5x5/solid-app-gallery/blob/42eceb7b97474a7d29df573c16a4f644e7f80cea/src/lib/activity.ts#L93>.
+
+<urn:ujg:solid-app-gallery:review-dismissed> sdo:potentialAction <#review-dismissed-1>, <#review-dismissed-2>.
+<#review-dismissed-1> a sdo:ReadAction; sdo:position 1; sdo:description "What was turned down."@en;
+  sdo:target [ a sdo:EntryPoint; sdo:httpMethod "GET"; sdo:urlTemplate "{ownerPod}solid-gallery/dismissed/" ];
+  dcterms:conformsTo <#ContainerShape>;
+  dcterms:source <https://github.com/m5x5/solid-app-gallery/blob/42eceb7b97474a7d29df573c16a4f644e7f80cea/src/lib/solid-data.ts#L1244>.
+<#review-dismissed-2> a sdo:ReadAction; sdo:position 2; sdo:description "Each of them."@en;
+  sdo:target [ a sdo:EntryPoint; sdo:httpMethod "GET"; sdo:urlTemplate "{ownerPod}solid-gallery/dismissed/{message}" ];
+  dcterms:conformsTo <#NoticeShape>;
+  dcterms:source <https://github.com/m5x5/solid-app-gallery/blob/42eceb7b97474a7d29df573c16a4f644e7f80cea/src/lib/solid-data.ts#L1244>.
+
+<urn:ujg:solid-app-gallery:review-t14> sdo:potentialAction <#review-t14-1>, <#review-t14-2>, <#review-t14-3>.
+<#review-t14-1> a sdo:ReadAction; sdo:position 1; sdo:description "Reads the copy."@en;
+  sdo:target [ a sdo:EntryPoint; sdo:httpMethod "GET"; sdo:urlTemplate "{ownerPod}solid-gallery/dismissed/{message}" ];
+  dcterms:conformsTo <#NoticeShape>;
+  dcterms:source <https://github.com/m5x5/solid-app-gallery/blob/42eceb7b97474a7d29df573c16a4f644e7f80cea/src/lib/solid-data.ts#L1281>.
+<#review-t14-2> a sdo:CreateAction; sdo:position 2; sdo:description "Puts it back into the inbox."@en;
+  sdo:target [ a sdo:EntryPoint; sdo:httpMethod "POST"; sdo:urlTemplate "{ownerPod}inbox/" ];
+  dcterms:conformsTo <#NoticeShape>;
+  dcterms:source <https://github.com/m5x5/solid-app-gallery/blob/42eceb7b97474a7d29df573c16a4f644e7f80cea/src/lib/solid-data.ts#L1281>.
+<#review-t14-3> a sdo:DeleteAction; sdo:position 3; sdo:description "Deletes the copy."@en;
+  sdo:target [ a sdo:EntryPoint; sdo:httpMethod "DELETE"; sdo:urlTemplate "{ownerPod}solid-gallery/dismissed/{message}" ];
+  dcterms:source <https://github.com/m5x5/solid-app-gallery/blob/42eceb7b97474a7d29df573c16a4f644e7f80cea/src/lib/solid-data.ts#L1281>.
+
+<urn:ujg:solid-app-gallery:review-t25> sdo:potentialAction <#review-t25-1>, <#review-t25-2>, <#review-t25-3>, <#review-t25-4>.
+<#review-t25-1> a sdo:ReadAction; sdo:position 1; sdo:description "The list as it is."@en;
+  sdo:target [ a sdo:EntryPoint; sdo:httpMethod "GET"; sdo:urlTemplate "{ownerPod}solid-gallery/admins.ttl" ];
+  dcterms:conformsTo <#ModeratorsShape>;
+  dcterms:source <https://github.com/m5x5/solid-app-gallery/blob/42eceb7b97474a7d29df573c16a4f644e7f80cea/src/lib/solid-data.ts#L823>.
+<#review-t25-2> a sdo:UpdateAction; sdo:position 2; sdo:description "The new list. The rights to the catalog follow from it."@en;
+  sdo:target [ a sdo:EntryPoint; sdo:httpMethod "PUT"; sdo:urlTemplate "{ownerPod}solid-gallery/admins.ttl" ];
+  dcterms:conformsTo <#ModeratorsShape>;
+  dcterms:source <https://github.com/m5x5/solid-app-gallery/blob/42eceb7b97474a7d29df573c16a4f644e7f80cea/src/lib/solid-data.ts#L857>.
+<#review-t25-3> a sdo:UpdateAction; sdo:position 3; sdo:description "Only the owner may change the list, everyone may read it."@en;
+  sdo:target [ a sdo:EntryPoint; sdo:httpMethod "PUT"; sdo:urlTemplate "{ownerPod}solid-gallery/admins.ttl.acl" ];
+  dcterms:conformsTo <#AuthorizationShape>;
+  dcterms:source <https://github.com/m5x5/solid-app-gallery/blob/42eceb7b97474a7d29df573c16a4f644e7f80cea/src/lib/solid-data.ts#L839>.
+<#review-t25-4> a sdo:CreateAction; sdo:position 4; sdo:description "Tells the new moderator, if there was a request."@en;
+  sdo:target [ a sdo:EntryPoint; sdo:httpMethod "POST"; sdo:urlTemplate "{personPod}inbox/" ];
+  dcterms:conformsTo <#NoticeShape>;
+  dcterms:source <https://github.com/m5x5/solid-app-gallery/blob/42eceb7b97474a7d29df573c16a4f644e7f80cea/src/lib/activity.ts#L93>.
+
+<urn:ujg:solid-app-gallery:review-t26> sdo:potentialAction <#review-t26-1>, <#review-t26-2>, <#review-t26-3>.
+<#review-t26-1> a sdo:ReadAction; sdo:position 1; sdo:description "The list as it is."@en;
+  sdo:target [ a sdo:EntryPoint; sdo:httpMethod "GET"; sdo:urlTemplate "{ownerPod}solid-gallery/admins.ttl" ];
+  dcterms:conformsTo <#ModeratorsShape>;
+  dcterms:source <https://github.com/m5x5/solid-app-gallery/blob/42eceb7b97474a7d29df573c16a4f644e7f80cea/src/lib/solid-data.ts#L823>.
+<#review-t26-2> a sdo:UpdateAction; sdo:position 2; sdo:description "The new list. The rights to the catalog follow from it."@en;
+  sdo:target [ a sdo:EntryPoint; sdo:httpMethod "PUT"; sdo:urlTemplate "{ownerPod}solid-gallery/admins.ttl" ];
+  dcterms:conformsTo <#ModeratorsShape>;
+  dcterms:source <https://github.com/m5x5/solid-app-gallery/blob/42eceb7b97474a7d29df573c16a4f644e7f80cea/src/lib/solid-data.ts#L857>.
+<#review-t26-3> a sdo:UpdateAction; sdo:position 3; sdo:description "Only the owner may change the list, everyone may read it."@en;
+  sdo:target [ a sdo:EntryPoint; sdo:httpMethod "PUT"; sdo:urlTemplate "{ownerPod}solid-gallery/admins.ttl.acl" ];
+  dcterms:conformsTo <#AuthorizationShape>;
+  dcterms:source <https://github.com/m5x5/solid-app-gallery/blob/42eceb7b97474a7d29df573c16a4f644e7f80cea/src/lib/solid-data.ts#L839>.
+
+<#CatalogAppShape> a sh:NodeShape; sh:name "CatalogApp";
+  sh:targetClass ex:Software;
+  sh:property [ sh:path ex:name; sh:order 0; sh:datatype xsd:string; sh:minCount 1; sh:maxCount 1 ];
+  sh:property [ sh:path ex:description; sh:order 1; sh:datatype xsd:string; sh:maxCount 1 ];
+  sh:property [ sh:path ex:subType; sh:order 2; sh:nodeKind sh:IRI; sh:minCount 1; sh:maxCount 1; sh:description "The category."@en ];
+  sh:property [ sh:path ex:status; sh:order 3; sh:nodeKind sh:IRI; sh:maxCount 1; sh:description "Production, Development or another level."@en ];
+  sh:property [ sh:path ex:landingPage; sh:order 4; sh:nodeKind sh:IRI; sh:maxCount 1 ];
+  sh:property [ sh:path ex:repository; sh:order 5; sh:nodeKind sh:IRI; sh:maxCount 1 ];
+  sh:property [ sh:path ex:technicalKeyword; sh:order 6; sh:datatype xsd:string; sh:maxCount 1 ];
+  sh:property [ sh:path ex:author; sh:order 7; sh:nodeKind sh:IRI; sh:description "The WebID of the author."@en ];
+  sh:property [ sh:path ex:modified; sh:order 8; sh:datatype xsd:dateTime; sh:maxCount 1 ];
+  sh:property [ sh:path ex:maintainer; sh:order 9; sh:nodeKind sh:IRI ];
+  sh:property [ sh:path ex:programmingLanguage; sh:order 10; sh:datatype xsd:string; sh:maxCount 1 ];
+  sh:property [ sh:path ex:screenshot; sh:order 11; sh:node <#ScreenshotShape> ];
+  sh:property [ sh:path dcterms:source; sh:order 12; sh:nodeKind sh:IRI; sh:maxCount 1; sh:description "The submission it came from."@en ];
+  sh:property [ sh:path dcterms:contributor; sh:order 13; sh:nodeKind sh:IRI; sh:description "Who sent it in."@en ];
+  sh:property [ sh:path dcterms:dateSubmitted; sh:order 14; sh:datatype xsd:dateTime; sh:maxCount 1 ];
+  sh:property [ sh:path ex:showUpdated; sh:order 15; sh:datatype xsd:boolean; sh:maxCount 1 ];
+  sh:property [ sh:path ex:nonFunctional; sh:order 16; sh:datatype xsd:boolean; sh:maxCount 1; sh:description "The app does not work at the moment."@en ];
+  sh:property [ sh:path ex:excluded; sh:order 17; sh:datatype xsd:string; sh:maxCount 1; sh:description "The reason why it is not listed."@en ];
+  sh:property [ sh:path ex:deleted; sh:order 18; sh:datatype xsd:dateTime; sh:maxCount 1; sh:description "Since when it is removed. The entry itself stays."@en ];
+  sh:property [ sh:path ex:deletedReason; sh:order 19; sh:datatype xsd:string; sh:maxCount 1 ].
+
+<#ScreenshotShape> a sh:NodeShape; sh:name "Screenshot";
+  sh:targetClass sdo:ImageObject;
+  sh:property [ sh:path sdo:contentUrl; sh:order 0; sh:nodeKind sh:IRI; sh:minCount 1; sh:maxCount 1 ];
+  sh:property [ sh:path sdo:encodingFormat; sh:order 1; sh:datatype xsd:string; sh:maxCount 1 ];
+  sh:property [ sh:path sdo:width; sh:order 2; sh:datatype xsd:integer; sh:maxCount 1; sh:description "Wider than high means: a wide window."@en ];
+  sh:property [ sh:path sdo:height; sh:order 3; sh:datatype xsd:integer; sh:maxCount 1 ];
+  sh:property [ sh:path sdo:keywords; sh:order 4; sh:nodeKind sh:IRI; sh:description "What the picture shows, for example con:LoginScreen."@en ];
+  sh:property [ sh:path sdo:creator; sh:order 5; sh:nodeKind sh:IRI; sh:maxCount 1; sh:description "Who added it."@en ];
+  sh:property [ sh:path sdo:dateCreated; sh:order 6; sh:datatype xsd:dateTime; sh:maxCount 1 ].
+
+<#CategoryShape> a sh:NodeShape; sh:name "Category";
+  sh:targetClass skos:Concept;
+  sh:property [ sh:path skos:prefLabel; sh:order 0; sh:datatype xsd:string; sh:minCount 1; sh:maxCount 1; sh:description "The name of a category. In the same file as the apps."@en ].
+
+<#SubmissionShape> a sh:NodeShape; sh:name "Submission";
+  sh:targetClass ex:Software;
+  sh:property [ sh:path ex:name; sh:order 0; sh:datatype xsd:string; sh:minCount 1; sh:maxCount 1 ];
+  sh:property [ sh:path ex:description; sh:order 1; sh:datatype xsd:string; sh:maxCount 1 ];
+  sh:property [ sh:path ex:subType; sh:order 2; sh:nodeKind sh:IRI; sh:minCount 1; sh:maxCount 1; sh:description "The category."@en ];
+  sh:property [ sh:path ex:status; sh:order 3; sh:nodeKind sh:IRI; sh:maxCount 1; sh:description "Production, Development or another level."@en ];
+  sh:property [ sh:path ex:landingPage; sh:order 4; sh:nodeKind sh:IRI; sh:maxCount 1 ];
+  sh:property [ sh:path ex:repository; sh:order 5; sh:nodeKind sh:IRI; sh:maxCount 1 ];
+  sh:property [ sh:path ex:technicalKeyword; sh:order 6; sh:datatype xsd:string; sh:maxCount 1 ];
+  sh:property [ sh:path ex:author; sh:order 7; sh:nodeKind sh:IRI; sh:description "The WebID of the author."@en ];
+  sh:property [ sh:path ex:modified; sh:order 8; sh:datatype xsd:dateTime; sh:maxCount 1 ].
+
+<#CommentShape> a sh:NodeShape; sh:name "Comment";
+  sh:targetClass oa:Annotation;
+  sh:property [ sh:path oa:hasTarget; sh:order 0; sh:nodeKind sh:IRI; sh:minCount 1; sh:maxCount 1; sh:description "The screen, or the step of a user journey."@en ];
+  sh:property [ sh:path oa:hasBody; sh:order 1; sh:node <#CommentTextShape>; sh:minCount 1; sh:maxCount 1 ];
+  sh:property [ sh:path oa:motivatedBy; sh:order 2; sh:nodeKind sh:IRI; sh:minCount 1; sh:maxCount 1; sh:description "A comment, a linked issue, or a new version of the picture."@en ];
+  sh:property [ sh:path dcterms:creator; sh:order 3; sh:nodeKind sh:IRI; sh:minCount 1; sh:maxCount 1 ];
+  sh:property [ sh:path dcterms:created; sh:order 4; sh:datatype xsd:dateTime; sh:minCount 1; sh:maxCount 1 ];
+  sh:property [ sh:path sdo:audience; sh:order 5; sh:nodeKind sh:IRI; sh:maxCount 1; sh:description "as:Public or as:Private."@en ].
+
+<#CommentTextShape> a sh:NodeShape; sh:name "CommentText";
+  sh:targetClass oa:TextualBody;
+  sh:property [ sh:path rdf:value; sh:order 0; sh:datatype xsd:string; sh:minCount 1; sh:maxCount 1 ].
+
+<#DataMarkShape> a sh:NodeShape; sh:name "DataMark";
+  sh:targetClass oa:Annotation;
+  sh:property [ sh:path oa:hasTarget; sh:order 0; sh:node <#MarkedPlaceShape>; sh:minCount 1; sh:maxCount 1 ];
+  sh:property [ sh:path oa:hasBody; sh:order 1; sh:nodeKind sh:IRI; sh:minCount 1; sh:description "The class or property, and a note if there is one."@en ];
+  sh:property [ sh:path oa:motivatedBy; sh:order 2; sh:nodeKind sh:IRI; sh:minCount 1; sh:maxCount 1; sh:description "oa:describing if the app shows it, oa:editing if it can be changed there."@en ];
+  sh:property [ sh:path dcterms:creator; sh:order 3; sh:nodeKind sh:IRI; sh:minCount 1; sh:maxCount 1 ];
+  sh:property [ sh:path dcterms:created; sh:order 4; sh:datatype xsd:dateTime; sh:minCount 1; sh:maxCount 1 ];
+  sh:property [ sh:path sdo:audience; sh:order 5; sh:nodeKind sh:IRI; sh:maxCount 1; sh:description "as:Public: marks can be read by everyone."@en ].
+
+<#MarkedPlaceShape> a sh:NodeShape; sh:name "MarkedPlace";
+  sh:targetClass oa:SpecificResource;
+  sh:property [ sh:path oa:hasSource; sh:order 0; sh:nodeKind sh:IRI; sh:minCount 1; sh:maxCount 1; sh:description "The picture."@en ];
+  sh:property [ sh:path oa:hasScope; sh:order 1; sh:nodeKind sh:IRI; sh:maxCount 1; sh:description "The app."@en ];
+  sh:property [ sh:path oa:hasSelector; sh:order 2; sh:node <#BoxShape>; sh:minCount 1; sh:maxCount 1 ].
+
+<#BoxShape> a sh:NodeShape; sh:name "Box";
+  sh:targetClass oa:FragmentSelector;
+  sh:property [ sh:path rdf:value; sh:order 0; sh:datatype xsd:string; sh:minCount 1; sh:maxCount 1; sh:description "The box, in percent of the picture."@en ].
+
+<#NoticeShape> a sh:NodeShape; sh:name "Notice";
+  sh:property [ sh:path as:actor; sh:order 0; sh:nodeKind sh:IRI; sh:minCount 1; sh:maxCount 1; sh:description "Who sent it."@en ];
+  sh:property [ sh:path as:summary; sh:order 1; sh:datatype xsd:string; sh:maxCount 1; sh:description "What it is about, for example a new comment or an app submission."@en ];
+  sh:property [ sh:path as:object; sh:order 2; sh:nodeKind sh:IRI; sh:maxCount 1 ];
+  sh:property [ sh:path as:target; sh:order 3; sh:nodeKind sh:IRI; sh:maxCount 1 ];
+  sh:property [ sh:path as:content; sh:order 4; sh:datatype xsd:string; sh:maxCount 1; sh:description "A reason or a message."@en ];
+  sh:property [ sh:path as:published; sh:order 5; sh:datatype xsd:dateTime; sh:minCount 1; sh:maxCount 1 ].
+
+<#ProfileShape> a sh:NodeShape; sh:name "Profile";
+  sh:property [ sh:path vcard:fn; sh:order 0; sh:datatype xsd:string; sh:maxCount 1 ];
+  sh:property [ sh:path foaf:name; sh:order 1; sh:datatype xsd:string; sh:maxCount 1; sh:description "Used if there is no vcard:fn."@en ];
+  sh:property [ sh:path foaf:img; sh:order 2; sh:nodeKind sh:IRI; sh:maxCount 1 ];
+  sh:property [ sh:path vcard:hasPhoto; sh:order 3; sh:nodeKind sh:IRI; sh:maxCount 1 ];
+  sh:property [ sh:path ldp:inbox; sh:order 4; sh:nodeKind sh:IRI; sh:maxCount 1; sh:description "Where messages go."@en ];
+  sh:property [ sh:path solid:oidcIssuer; sh:order 5; sh:nodeKind sh:IRI; sh:description "The provider to sign in with."@en ].
+
+<#ContainerShape> a sh:NodeShape; sh:name "Container";
+  sh:targetClass ldp:Container;
+  sh:property [ sh:path ldp:contains; sh:order 0; sh:nodeKind sh:IRI ];
+  sh:property [ sh:path dcterms:modified; sh:order 1; sh:datatype xsd:dateTime; sh:maxCount 1 ].
+
+<#ModeratorsShape> a sh:NodeShape; sh:name "Moderators";
+  sh:targetClass vcard:Group;
+  sh:property [ sh:path vcard:hasMember; sh:order 0; sh:nodeKind sh:IRI; sh:description "The WebID of every moderator."@en ].
+
+<#AuthorizationShape> a sh:NodeShape; sh:name "Authorization";
+  sh:targetClass acl:Authorization;
+  sh:property [ sh:path acl:accessTo; sh:order 0; sh:nodeKind sh:IRI ];
+  sh:property [ sh:path acl:default; sh:order 1; sh:nodeKind sh:IRI; sh:description "Set on a folder: the rule also counts for what is inside."@en ];
+  sh:property [ sh:path acl:agent; sh:order 2; sh:nodeKind sh:IRI ];
+  sh:property [ sh:path acl:agentClass; sh:order 3; sh:nodeKind sh:IRI ];
+  sh:property [ sh:path acl:agentGroup; sh:order 4; sh:nodeKind sh:IRI ];
+  sh:property [ sh:path acl:mode; sh:order 5; sh:nodeKind sh:IRI; sh:minCount 1 ].

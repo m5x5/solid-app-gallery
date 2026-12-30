@@ -17,6 +17,8 @@ export type Known = {
   note?: string;
   /** Empty: the same files as in another entry, read all at once. */
   fields?: KnownFields;
+  /** Where this app means something else by a property than the word in fields.ts says. */
+  words?: Record<string, string>;
   source: string;
 };
 
@@ -30,6 +32,8 @@ const BOOKLICE = "https://github.com/scenaristeur/booklice/blob/87bebd8592801a23
 const SHARE = "https://github.com/pondersource/Android-Solid-Services/blob/afe7cd994320404c4731f7d3cb227523336c3400/api/src/main/java/com/erfangholami/androidsolidservices/api/";
 const PODCAL = "https://github.com/zerolimit-es/solid-scheduler/blob/50ef37be2c9e25466ee7bb3144d98e3fc9713f96/solid-scheduler-backend/src/services/solid.js";
 const PRISM = "https://github.com/insano10/podbay/blob/5bbf59ef5633db02ff156b5d5db0ac459a6c93b8/apps/prism/src/podbay/prism/pod.cljs";
+const GALLERY = "https://github.com/m5x5/solid-app-gallery/blob/42eceb7b97474a7d29df573c16a4f644e7f80cea/src/lib/";
+const PODSTA = "https://github.com/TeebooTed/Podsta/blob/8f1d6260b3f1b2b29b2c7213c92faf7fa90654bf/src/lib/";
 // No public repository: the public JavaScript of the running app, file and function or line in the formatted copy.
 const SYNARA = "Synara’s public JavaScript, index-cbMxwmrn.js, function t2 (reads all four kinds of events)";
 const POD_DRIVE = "Pod Drive’s public JavaScript, index-p5t7wUm_.js, function y2 (reads the inbox)";
@@ -91,6 +95,19 @@ export const KNOWN: Known[] = [
   { app: "prism", at: /prism\/shared-with\/\{person\}\.ttl$/, kind: "What is shared with you", how: "rdf", note: "One file per person, which they read to find your posts for them", source: PRISM + "#L1055" },
   { app: "prism", at: /prism\/audiences\.ttl$/, own: "Audiences", how: "rdf", note: "Groups of readers, each with a folder for posts", source: PRISM + "#L1248" },
 
+  // --- Solid App Gallery
+  { app: "solid-app-gallery", at: /solid-gallery\/screens\/(\{app\}\/)?\{picture\}$/, kind: "Photos and pictures", how: "file", source: GALLERY + "solid-data.ts#L533" },
+  { app: "solid-app-gallery", at: /solid-gallery\/screens\/\{app\}\/tags\.json$/, kind: "Photos and pictures", how: "json", note: "What each picture shows, until it is published", source: GALLERY + "solid-data.ts#L570",
+    fields: { "(address of the picture)": ["Tags", text] } },
+  { app: "solid-app-gallery", at: /solid-gallery\/screens\/\{app\}\/order\.json$/, kind: "Photos and pictures", how: "json", note: "File names in the order you chose", source: GALLERY + "solid-data.ts#L622",
+    fields: { "(list)": ["File names", text] } },
+  { app: "solid-app-gallery", at: /solid-gallery\/bookmarks\.json$/, kind: "Bookmarks and saved pages", how: "json", note: "The apps you saved", source: GALLERY + "solid-data.ts#L495",
+    fields: { bookmarks: ["Saved apps", link], modified: ["Changed", when] } },
+  { app: "solid-app-gallery", at: /inbox\/(\{message\})?$|solid-gallery\/dismissed\/(\{message\})?$/, kind: "Notifications", how: "rdf", source: GALLERY + "solid-data.ts#L307",
+    words: { "https://www.w3.org/ns/activitystreams#target": "App or picture" } },
+  { app: "solid-app-gallery", at: /solid-gallery\/inbox-seen\.json$/, kind: "Notifications", how: "json", note: "Which messages you have opened", source: GALLERY + "activity.ts#L257",
+    fields: { seen: ["Read", link], modified: ["Changed", when] } },
+
   // --- Only one app has these, and their request has no class
   { app: "podsta", at: /podsta\/posts\/\{post\}\.ttl$/, own: "Posts", how: "rdf", note: "The app writes no class", source: "https://github.com/TeebooTed/Podsta/blob/8f1d6260b3f1b2b29b2c7213c92faf7fa90654bf/src/lib/posts.js#L247" },
   { app: "podsta", at: /podsta\/(public|contacts)-index\.ttl$/, own: "List of posts for others", how: "rdf", source: "https://github.com/TeebooTed/Podsta/blob/8f1d6260b3f1b2b29b2c7213c92faf7fa90654bf/src/lib/vocab.js#L63" },
@@ -126,6 +143,15 @@ export const CHECKED: Checked[] = [
   { kind: "Invitations and requests", reader: "pod-drive", of: "solid-share", answer: "partly", text: "{pod-drive} lists {solid-share}’s messages too, but takes every one for a new share, even “no longer shared”: it doesn’t look at the kind of message.", sources: [POD_DRIVE, SHARE + "notifications/implementation/InboxNotifier.kt#L215"] },
   { kind: "Invitations and requests", reader: "pod-drive", of: "prism", answer: "no", text: "{pod-drive} takes {prism}’s follow requests for shared files, because both messages say who and what in the same fields.", sources: [POD_DRIVE, PRISM + "#L903"] },
   { kind: "Events and appointments", reader: "leptum", of: "podcal", answer: "no", text: "{leptum} can’t read {podcal}’s appointments, although title, start and end have the same names: {podcal} writes http://schema.org, {leptum} https://schema.org, and {podcal} leaves out the class.", sources: [LEPTUM + "eventShape.ts#L13", PODCAL + "#L178"] },
+  { kind: "Comments and highlights", reader: "leptum", of: "solid-app-gallery", answer: "no", text: "{leptum} and {solid-app-gallery} can’t show each other’s comments, although both are Web Annotations that name what they are about in the same field. As content, {solid-app-gallery} stores the text of a comment, {leptum} only a link to the person or project you mentioned.", sources: [LEPTUM + "mentionShape.ts#L9", GALLERY + "solid-data.ts#L240"] },
+  { kind: "Comments and highlights", reader: "podsta", of: "solid-app-gallery", answer: "no", text: "{podsta} and {solid-app-gallery} can’t read each other’s comments: both store text, author, date and what it is about, but {podsta} uses schema.org and a class of its own, {solid-app-gallery} Web Annotation.", sources: [PODSTA + "comments.js#L107", GALLERY + "solid-data.ts#L254"] },
+  { kind: "Comments and highlights", reader: "solid-app-gallery", of: "synara-ai", answer: "no", text: "{solid-app-gallery} can’t read {synara-ai}’s highlights: they are JSON in a format of its own, with the text you marked on a web page, not a comment on it.", sources: [GALLERY + "solid-data.ts#L254"] },
+  { kind: "Photos and pictures", reader: "leptum", of: "solid-app-gallery", answer: "no", text: "{leptum} and {solid-app-gallery} can’t read each other’s picture descriptions, although address, format, width and height have the same schema.org names: {solid-app-gallery} writes http://schema.org, {leptum} https://schema.org. {leptum} also skips pictures that don’t belong to one of its events.", sources: [LEPTUM + "namespaces.ts#L6", LEPTUM + "imageShape.ts#L11", GALLERY + "solid-data.ts#L990"] },
+];
+
+/** Classes only one app has, where the name of the class says too little. Together they are one kind. */
+export const NAMED: { app: string; is: RegExp; own: string; note: string }[] = [
+  { app: "solid-app-gallery", is: /^http:\/\/example\.org#Software$|skos\/core#Concept$/, own: "Entries in the app catalog", note: "One per app, and the names of the categories. Apps that people hand in are stored the same way" },
 ];
 
 /** Classes whose address opened no page when checked on 29 December 2026: no answer, or “not found”. */

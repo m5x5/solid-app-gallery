@@ -335,7 +335,7 @@ export function KindPanel({ kind, shapes, shared, single, first }: { kind: Kind;
   // Apps with the same fields share a column, but each has its own steps.
   const usesOf = useMemo(() => {
     const own = new Map([...kind.apps.keys()].map((a) => [a, fieldsOf(kind, a, shapes).fields]));
-    return (column: Column, field: Field) => column.apps.map((a) => ({ a, field: own.get(a)?.find((f) => f.path === field.path) ?? field }));
+    return (column: Column, field: Field) => column.apps.map((a) => ({ a, field: own.get(a)?.find((f) => f.path === field.path && f.word === field.word) ?? field }));
   }, [kind, shapes]);
   const classes = [...new Set([...kind.apps.values()].flatMap((f) => f.formats))].filter((f) => f.includes("://"));
   const mine = only && fieldsOf(kind, only[0], shapes);

@@ -23,13 +23,25 @@ export function optimizedUrl(url: string, width: number, quality = 75): string {
   return `/_vercel/image?url=${encodeURIComponent(url)}&w=${w}&q=${quality}`;
 }
 
+// The optimizer can refuse a picture (402 once the plan's monthly limit is
+// reached): load the original instead of leaving the frame empty.
+function showOriginal(url: string) {
+  return (e: { currentTarget: HTMLImageElement }) => {
+    const img = e.currentTarget;
+    if (img.getAttribute("src") === url) return; // the original failed too
+    img.removeAttribute("srcset");
+    img.src = url;
+  };
+}
+
 // srcSet across the configured widths, plus `sizes` from the caller's layout.
 export function responsiveImg(url: string, sizes: string, quality = 75) {
   if (!onVercel() || url.startsWith("blob:") || url.startsWith("data:"))
-    return { src: url } as { src: string; srcSet?: string; sizes?: string };
+    return { src: url } as { src: string; srcSet?: string; sizes?: string; onError?: ReturnType<typeof showOriginal> };
   return {
     src: optimizedUrl(url, 640, quality),
     srcSet: SIZES.map((w) => `${optimizedUrl(url, w, quality)} ${w}w`).join(", "),
     sizes,
+    onError: showOriginal(url),
   };
 }

@@ -1,0 +1,6361 @@
+{
+ "@context": [
+  "https://ujg.specs.openuji.org/ed/ns/core.context.jsonld",
+  "https://ujg.specs.openuji.org/ed/ns/graph.context.jsonld",
+  "https://ujg.specs.openuji.org/ed/ns/surface.context.jsonld",
+  "https://solid-app-gallery.mpeters.dev/journeys/ujg-ref-keys.context.jsonld"
+ ],
+ "@id": "urn:ujg:solid-app-gallery",
+ "@type": "UJGDocument",
+ "nodes": [
+  {
+   "@id": "urn:ujg:solid-app-gallery:web",
+   "@type": "Touchpoint",
+   "label": "Solid App Gallery (web)",
+   "journeyRefs": [
+    "urn:ujg:solid-app-gallery:app-journey",
+    "urn:ujg:solid-app-gallery:browse-journey",
+    "urn:ujg:solid-app-gallery:search-journey",
+    "urn:ujg:solid-app-gallery:signin-journey",
+    "urn:ujg:solid-app-gallery:app-page-journey",
+    "urn:ujg:solid-app-gallery:walk-journey",
+    "urn:ujg:solid-app-gallery:changes-journey",
+    "urn:ujg:solid-app-gallery:screen-journey",
+    "urn:ujg:solid-app-gallery:comment-journey",
+    "urn:ujg:solid-app-gallery:note-journey",
+    "urn:ujg:solid-app-gallery:mark-journey",
+    "urn:ujg:solid-app-gallery:bookmarks-journey",
+    "urn:ujg:solid-app-gallery:upload-journey",
+    "urn:ujg:solid-app-gallery:removal-journey",
+    "urn:ujg:solid-app-gallery:submit-journey",
+    "urn:ujg:solid-app-gallery:participation-journey",
+    "urn:ujg:solid-app-gallery:inbox-journey",
+    "urn:ujg:solid-app-gallery:author-journey",
+    "urn:ujg:solid-app-gallery:curate-journey",
+    "urn:ujg:solid-app-gallery:review-journey"
+   ]
+  },
+  {
+   "@id": "urn:ujg:solid-app-gallery:provider",
+   "@type": "Touchpoint",
+   "label": "Solid provider (sign-in and consent)",
+   "journeyRefs": [
+    "urn:ujg:solid-app-gallery:signin-journey"
+   ]
+  },
+  {
+   "@id": "urn:ujg:solid-app-gallery:pod",
+   "@type": "Touchpoint",
+   "label": "The visitor’s own pod",
+   "journeyRefs": [
+    "urn:ujg:solid-app-gallery:changes-journey",
+    "urn:ujg:solid-app-gallery:note-journey",
+    "urn:ujg:solid-app-gallery:bookmarks-journey",
+    "urn:ujg:solid-app-gallery:upload-journey",
+    "urn:ujg:solid-app-gallery:submit-journey",
+    "urn:ujg:solid-app-gallery:inbox-journey"
+   ]
+  },
+  {
+   "@id": "urn:ujg:solid-app-gallery:gallery-pod",
+   "@type": "Touchpoint",
+   "label": "The gallery’s pod (catalog, screens, comments, inbox)",
+   "journeyRefs": [
+    "urn:ujg:solid-app-gallery:app-journey",
+    "urn:ujg:solid-app-gallery:browse-journey",
+    "urn:ujg:solid-app-gallery:app-page-journey",
+    "urn:ujg:solid-app-gallery:comment-journey",
+    "urn:ujg:solid-app-gallery:mark-journey",
+    "urn:ujg:solid-app-gallery:removal-journey",
+    "urn:ujg:solid-app-gallery:participation-journey",
+    "urn:ujg:solid-app-gallery:curate-journey",
+    "urn:ujg:solid-app-gallery:review-journey"
+   ]
+  },
+  {
+   "@id": "urn:ujg:solid-app-gallery:app-open-entry",
+   "@type": "JourneyEntry",
+   "label": "Open the gallery",
+   "stateRef": "urn:ujg:solid-app-gallery:app-loading"
+  },
+  {
+   "@id": "urn:ujg:solid-app-gallery:app-link-entry",
+   "@type": "JourneyEntry",
+   "label": "Open a link to an app or a screen",
+   "stateRef": "urn:ujg:solid-app-gallery:app-loading"
+  },
+  {
+   "@id": "urn:ujg:solid-app-gallery:app-loading",
+   "@type": "State",
+   "label": "The catalog is read from the gallery’s own pod before the first page appears; no sign-in is needed"
+  },
+  {
+   "@id": "urn:ujg:solid-app-gallery:app-home",
+   "@type": "State",
+   "label": "“Discover”: “Search”, “Bookmarks”, “Submit app” and “Log in” on top; “Discover”, “Screens”, “Flows” and “Participation” below; cards of apps with their screens"
+  },
+  {
+   "@id": "urn:ujg:solid-app-gallery:app-empty",
+   "@type": "State",
+   "label": "The catalog could not be read: the pages open, but without any apps"
+  },
+  {
+   "@id": "urn:ujg:solid-app-gallery:app-account",
+   "@type": "State",
+   "label": "Account menu, signed in: name and WebID, “Your activity” and “Log out”"
+  },
+  {
+   "@id": "urn:ujg:solid-app-gallery:app-signed-out",
+   "@type": "State",
+   "label": "Signed out: the results of “Changes” kept in this browser are deleted; public pages stay open"
+  },
+  {
+   "@id": "urn:ujg:solid-app-gallery:app-data",
+   "@type": "State",
+   "label": "“Data source”: the addresses of the catalog, the screens and the other public data in the gallery’s pod, each with a copy button"
+  },
+  {
+   "@id": "urn:ujg:solid-app-gallery:app-about",
+   "@type": "State",
+   "label": "“About”: what the gallery is, who the moderators are, where the data comes from, how to contribute, questions and answers"
+  },
+  {
+   "@id": "urn:ujg:solid-app-gallery:app-browse",
+   "@type": "CompositeState",
+   "label": "Find an app",
+   "subjourneyRefs": [
+    "urn:ujg:solid-app-gallery:browse-journey"
+   ]
+  },
+  {
+   "@id": "urn:ujg:solid-app-gallery:app-search",
+   "@type": "CompositeState",
+   "label": "Search",
+   "subjourneyRefs": [
+    "urn:ujg:solid-app-gallery:search-journey"
+   ]
+  },
+  {
+   "@id": "urn:ujg:solid-app-gallery:app-app-page",
+   "@type": "CompositeState",
+   "label": "Look at an app",
+   "subjourneyRefs": [
+    "urn:ujg:solid-app-gallery:app-page-journey"
+   ]
+  },
+  {
+   "@id": "urn:ujg:solid-app-gallery:app-screen",
+   "@type": "CompositeState",
+   "label": "Look at one screen",
+   "subjourneyRefs": [
+    "urn:ujg:solid-app-gallery:screen-journey"
+   ]
+  },
+  {
+   "@id": "urn:ujg:solid-app-gallery:app-signin",
+   "@type": "CompositeState",
+   "label": "Sign in with a Solid provider",
+   "subjourneyRefs": [
+    "urn:ujg:solid-app-gallery:signin-journey"
+   ]
+  },
+  {
+   "@id": "urn:ujg:solid-app-gallery:app-bookmarks",
+   "@type": "CompositeState",
+   "label": "Keep and open bookmarks",
+   "subjourneyRefs": [
+    "urn:ujg:solid-app-gallery:bookmarks-journey"
+   ]
+  },
+  {
+   "@id": "urn:ujg:solid-app-gallery:app-submit",
+   "@type": "CompositeState",
+   "label": "Submit an app",
+   "subjourneyRefs": [
+    "urn:ujg:solid-app-gallery:submit-journey"
+   ]
+  },
+  {
+   "@id": "urn:ujg:solid-app-gallery:app-participation",
+   "@type": "CompositeState",
+   "label": "Take part",
+   "subjourneyRefs": [
+    "urn:ujg:solid-app-gallery:participation-journey"
+   ]
+  },
+  {
+   "@id": "urn:ujg:solid-app-gallery:app-inbox",
+   "@type": "CompositeState",
+   "label": "Read the inbox",
+   "subjourneyRefs": [
+    "urn:ujg:solid-app-gallery:inbox-journey"
+   ]
+  },
+  {
+   "@id": "urn:ujg:solid-app-gallery:app-author",
+   "@type": "CompositeState",
+   "label": "Look at a person’s page",
+   "subjourneyRefs": [
+    "urn:ujg:solid-app-gallery:author-journey"
+   ]
+  },
+  {
+   "@id": "urn:ujg:solid-app-gallery:app-review",
+   "@type": "CompositeState",
+   "label": "Review what people sent in (moderators)",
+   "subjourneyRefs": [
+    "urn:ujg:solid-app-gallery:review-journey"
+   ]
+  },
+  {
+   "@id": "urn:ujg:solid-app-gallery:app-left-exit",
+   "@type": "JourneyExit",
+   "label": "Gallery closed; the session is restored next time"
+  },
+  {
+   "@id": "urn:ujg:solid-app-gallery:app-t1",
+   "@type": "Transition",
+   "label": "Catalog read",
+   "from": "urn:ujg:solid-app-gallery:app-loading",
+   "to": "urn:ujg:solid-app-gallery:app-home",
+   "tags": [
+    "primary"
+   ]
+  },
+  {
+   "@id": "urn:ujg:solid-app-gallery:app-t2",
+   "@type": "Transition",
+   "label": "The gallery’s pod does not answer",
+   "from": "urn:ujg:solid-app-gallery:app-loading",
+   "to": "urn:ujg:solid-app-gallery:app-empty",
+   "tags": [
+    "error"
+   ]
+  },
+  {
+   "@id": "urn:ujg:solid-app-gallery:app-t3",
+   "@type": "Transition",
+   "label": "Opened through a link to an app",
+   "from": "urn:ujg:solid-app-gallery:app-loading",
+   "to": "urn:ujg:solid-app-gallery:app-app-page"
+  },
+  {
+   "@id": "urn:ujg:solid-app-gallery:app-t4",
+   "@type": "Transition",
+   "label": "Opened through a link to a screen",
+   "from": "urn:ujg:solid-app-gallery:app-loading",
+   "to": "urn:ujg:solid-app-gallery:app-screen"
+  },
+  {
+   "@id": "urn:ujg:solid-app-gallery:app-t5",
+   "@type": "Transition",
+   "label": "Reload the page",
+   "from": "urn:ujg:solid-app-gallery:app-empty",
+   "to": "urn:ujg:solid-app-gallery:app-loading"
+  },
+  {
+   "@id": "urn:ujg:solid-app-gallery:app-t6",
+   "@type": "Transition",
+   "label": "Look through the apps, screens or flows",
+   "from": "urn:ujg:solid-app-gallery:app-home",
+   "to": "urn:ujg:solid-app-gallery:app-browse",
+   "tags": [
+    "primary"
+   ]
+  },
+  {
+   "@id": "urn:ujg:solid-app-gallery:app-t7",
+   "@type": "Transition",
+   "label": "Open an app",
+   "from": "urn:ujg:solid-app-gallery:app-browse",
+   "to": "urn:ujg:solid-app-gallery:app-app-page",
+   "tags": [
+    "primary"
+   ]
+  },
+  {
+   "@id": "urn:ujg:solid-app-gallery:app-t8",
+   "@type": "Transition",
+   "label": "Back to “Discover”",
+   "from": "urn:ujg:solid-app-gallery:app-browse",
+   "to": "urn:ujg:solid-app-gallery:app-home",
+   "tags": [
+    "back"
+   ]
+  },
+  {
+   "@id": "urn:ujg:solid-app-gallery:app-t9",
+   "@type": "Transition",
+   "label": "Click “Search”",
+   "from": "urn:ujg:solid-app-gallery:app-home",
+   "to": "urn:ujg:solid-app-gallery:app-search",
+   "tags": [
+    "primary"
+   ]
+  },
+  {
+   "@id": "urn:ujg:solid-app-gallery:app-t10",
+   "@type": "Transition",
+   "label": "Pick an app",
+   "from": "urn:ujg:solid-app-gallery:app-search",
+   "to": "urn:ujg:solid-app-gallery:app-app-page",
+   "tags": [
+    "primary"
+   ]
+  },
+  {
+   "@id": "urn:ujg:solid-app-gallery:app-t11",
+   "@type": "Transition",
+   "label": "Pick a category, or search the screens",
+   "from": "urn:ujg:solid-app-gallery:app-search",
+   "to": "urn:ujg:solid-app-gallery:app-browse"
+  },
+  {
+   "@id": "urn:ujg:solid-app-gallery:app-t12",
+   "@type": "Transition",
+   "label": "Close the search",
+   "from": "urn:ujg:solid-app-gallery:app-search",
+   "to": "urn:ujg:solid-app-gallery:app-home",
+   "tags": [
+    "cancel"
+   ]
+  },
+  {
+   "@id": "urn:ujg:solid-app-gallery:app-t13",
+   "@type": "Transition",
+   "label": "Click a card",
+   "from": "urn:ujg:solid-app-gallery:app-home",
+   "to": "urn:ujg:solid-app-gallery:app-app-page",
+   "tags": [
+    "primary"
+   ]
+  },
+  {
+   "@id": "urn:ujg:solid-app-gallery:app-t14",
+   "@type": "Transition",
+   "label": "Click a screen",
+   "from": "urn:ujg:solid-app-gallery:app-app-page",
+   "to": "urn:ujg:solid-app-gallery:app-screen",
+   "tags": [
+    "primary"
+   ]
+  },
+  {
+   "@id": "urn:ujg:solid-app-gallery:app-t15",
+   "@type": "Transition",
+   "label": "Close the screen",
+   "from": "urn:ujg:solid-app-gallery:app-screen",
+   "to": "urn:ujg:solid-app-gallery:app-app-page",
+   "tags": [
+    "back"
+   ]
+  },
+  {
+   "@id": "urn:ujg:solid-app-gallery:app-t16",
+   "@type": "Transition",
+   "label": "Click the author",
+   "from": "urn:ujg:solid-app-gallery:app-app-page",
+   "to": "urn:ujg:solid-app-gallery:app-author"
+  },
+  {
+   "@id": "urn:ujg:solid-app-gallery:app-t17",
+   "@type": "Transition",
+   "label": "Open one of the person’s apps",
+   "from": "urn:ujg:solid-app-gallery:app-author",
+   "to": "urn:ujg:solid-app-gallery:app-app-page"
+  },
+  {
+   "@id": "urn:ujg:solid-app-gallery:app-t18",
+   "@type": "Transition",
+   "label": "Back to the list",
+   "from": "urn:ujg:solid-app-gallery:app-app-page",
+   "to": "urn:ujg:solid-app-gallery:app-home",
+   "tags": [
+    "back"
+   ]
+  },
+  {
+   "@id": "urn:ujg:solid-app-gallery:app-t19",
+   "@type": "Transition",
+   "label": "Click “Bookmarks”",
+   "from": "urn:ujg:solid-app-gallery:app-home",
+   "to": "urn:ujg:solid-app-gallery:app-bookmarks"
+  },
+  {
+   "@id": "urn:ujg:solid-app-gallery:app-t20",
+   "@type": "Transition",
+   "label": "Open a saved app",
+   "from": "urn:ujg:solid-app-gallery:app-bookmarks",
+   "to": "urn:ujg:solid-app-gallery:app-app-page",
+   "tags": [
+    "primary"
+   ]
+  },
+  {
+   "@id": "urn:ujg:solid-app-gallery:app-t21",
+   "@type": "Transition",
+   "label": "“Browse apps”",
+   "from": "urn:ujg:solid-app-gallery:app-bookmarks",
+   "to": "urn:ujg:solid-app-gallery:app-home",
+   "tags": [
+    "back"
+   ]
+  },
+  {
+   "@id": "urn:ujg:solid-app-gallery:app-t22",
+   "@type": "Transition",
+   "label": "Click “Submit app”",
+   "from": "urn:ujg:solid-app-gallery:app-home",
+   "to": "urn:ujg:solid-app-gallery:app-submit"
+  },
+  {
+   "@id": "urn:ujg:solid-app-gallery:app-t23",
+   "@type": "Transition",
+   "label": "Sent or given up",
+   "from": "urn:ujg:solid-app-gallery:app-submit",
+   "to": "urn:ujg:solid-app-gallery:app-home",
+   "tags": [
+    "back"
+   ]
+  },
+  {
+   "@id": "urn:ujg:solid-app-gallery:app-t24",
+   "@type": "Transition",
+   "label": "Click “Participation”",
+   "from": "urn:ujg:solid-app-gallery:app-home",
+   "to": "urn:ujg:solid-app-gallery:app-participation"
+  },
+  {
+   "@id": "urn:ujg:solid-app-gallery:app-t25",
+   "@type": "Transition",
+   "label": "Back to “Discover”",
+   "from": "urn:ujg:solid-app-gallery:app-participation",
+   "to": "urn:ujg:solid-app-gallery:app-home",
+   "tags": [
+    "back"
+   ]
+  },
+  {
+   "@id": "urn:ujg:solid-app-gallery:app-t26",
+   "@type": "Transition",
+   "label": "Click “Log in”",
+   "from": "urn:ujg:solid-app-gallery:app-home",
+   "to": "urn:ujg:solid-app-gallery:app-signin"
+  },
+  {
+   "@id": "urn:ujg:solid-app-gallery:app-t27",
+   "@type": "Transition",
+   "label": "Signed in, or closed without signing in",
+   "from": "urn:ujg:solid-app-gallery:app-signin",
+   "to": "urn:ujg:solid-app-gallery:app-home",
+   "tags": [
+    "back"
+   ]
+  },
+  {
+   "@id": "urn:ujg:solid-app-gallery:app-t28",
+   "@type": "Transition",
+   "label": "Signed in: click the bell, which shows the number of unread messages",
+   "from": "urn:ujg:solid-app-gallery:app-home",
+   "to": "urn:ujg:solid-app-gallery:app-inbox"
+  },
+  {
+   "@id": "urn:ujg:solid-app-gallery:app-t29",
+   "@type": "Transition",
+   "label": "Back to “Discover”",
+   "from": "urn:ujg:solid-app-gallery:app-inbox",
+   "to": "urn:ujg:solid-app-gallery:app-home",
+   "tags": [
+    "back"
+   ]
+  },
+  {
+   "@id": "urn:ujg:solid-app-gallery:app-t30",
+   "@type": "Transition",
+   "label": "Signed in: click the own picture",
+   "from": "urn:ujg:solid-app-gallery:app-home",
+   "to": "urn:ujg:solid-app-gallery:app-account"
+  },
+  {
+   "@id": "urn:ujg:solid-app-gallery:app-t31",
+   "@type": "Transition",
+   "label": "“Your activity”",
+   "from": "urn:ujg:solid-app-gallery:app-account",
+   "to": "urn:ujg:solid-app-gallery:app-author"
+  },
+  {
+   "@id": "urn:ujg:solid-app-gallery:app-t32",
+   "@type": "Transition",
+   "label": "“Log out”",
+   "from": "urn:ujg:solid-app-gallery:app-account",
+   "to": "urn:ujg:solid-app-gallery:app-signed-out"
+  },
+  {
+   "@id": "urn:ujg:solid-app-gallery:app-t33",
+   "@type": "Transition",
+   "label": "Close the menu",
+   "from": "urn:ujg:solid-app-gallery:app-account",
+   "to": "urn:ujg:solid-app-gallery:app-home",
+   "tags": [
+    "cancel"
+   ]
+  },
+  {
+   "@id": "urn:ujg:solid-app-gallery:app-t34",
+   "@type": "Transition",
+   "label": "Go on without signing in",
+   "from": "urn:ujg:solid-app-gallery:app-signed-out",
+   "to": "urn:ujg:solid-app-gallery:app-home",
+   "tags": [
+    "primary"
+   ]
+  },
+  {
+   "@id": "urn:ujg:solid-app-gallery:app-t35",
+   "@type": "Transition",
+   "label": "Moderators: click “Review”",
+   "from": "urn:ujg:solid-app-gallery:app-home",
+   "to": "urn:ujg:solid-app-gallery:app-review"
+  },
+  {
+   "@id": "urn:ujg:solid-app-gallery:app-t36",
+   "@type": "Transition",
+   "label": "Back to “Discover”",
+   "from": "urn:ujg:solid-app-gallery:app-review",
+   "to": "urn:ujg:solid-app-gallery:app-home",
+   "tags": [
+    "back"
+   ]
+  },
+  {
+   "@id": "urn:ujg:solid-app-gallery:app-t37",
+   "@type": "Transition",
+   "label": "Click the data source symbol",
+   "from": "urn:ujg:solid-app-gallery:app-home",
+   "to": "urn:ujg:solid-app-gallery:app-data"
+  },
+  {
+   "@id": "urn:ujg:solid-app-gallery:app-t38",
+   "@type": "Transition",
+   "label": "Back to “Discover”",
+   "from": "urn:ujg:solid-app-gallery:app-data",
+   "to": "urn:ujg:solid-app-gallery:app-home",
+   "tags": [
+    "back"
+   ]
+  },
+  {
+   "@id": "urn:ujg:solid-app-gallery:app-t39",
+   "@type": "Transition",
+   "label": "Click “About” at the foot of the page",
+   "from": "urn:ujg:solid-app-gallery:app-home",
+   "to": "urn:ujg:solid-app-gallery:app-about"
+  },
+  {
+   "@id": "urn:ujg:solid-app-gallery:app-t40",
+   "@type": "Transition",
+   "label": "Back to “Discover”",
+   "from": "urn:ujg:solid-app-gallery:app-about",
+   "to": "urn:ujg:solid-app-gallery:app-home",
+   "tags": [
+    "back"
+   ]
+  },
+  {
+   "@id": "urn:ujg:solid-app-gallery:app-t41",
+   "@type": "Transition",
+   "label": "Close the tab",
+   "from": "urn:ujg:solid-app-gallery:app-home",
+   "to": "urn:ujg:solid-app-gallery:app-left-exit"
+  },
+  {
+   "@id": "urn:ujg:solid-app-gallery:app-journey",
+   "@type": "Journey",
+   "label": "Solid App Gallery (start and main pages)",
+   "defaultEntryRef": "urn:ujg:solid-app-gallery:app-open-entry",
+   "entryRefs": [
+    "urn:ujg:solid-app-gallery:app-open-entry",
+    "urn:ujg:solid-app-gallery:app-link-entry"
+   ],
+   "stateRefs": [
+    "urn:ujg:solid-app-gallery:app-loading",
+    "urn:ujg:solid-app-gallery:app-home",
+    "urn:ujg:solid-app-gallery:app-empty",
+    "urn:ujg:solid-app-gallery:app-account",
+    "urn:ujg:solid-app-gallery:app-signed-out",
+    "urn:ujg:solid-app-gallery:app-data",
+    "urn:ujg:solid-app-gallery:app-about",
+    "urn:ujg:solid-app-gallery:app-browse",
+    "urn:ujg:solid-app-gallery:app-search",
+    "urn:ujg:solid-app-gallery:app-app-page",
+    "urn:ujg:solid-app-gallery:app-screen",
+    "urn:ujg:solid-app-gallery:app-signin",
+    "urn:ujg:solid-app-gallery:app-bookmarks",
+    "urn:ujg:solid-app-gallery:app-submit",
+    "urn:ujg:solid-app-gallery:app-participation",
+    "urn:ujg:solid-app-gallery:app-inbox",
+    "urn:ujg:solid-app-gallery:app-author",
+    "urn:ujg:solid-app-gallery:app-review"
+   ],
+   "transitionRefs": [
+    "urn:ujg:solid-app-gallery:app-t1",
+    "urn:ujg:solid-app-gallery:app-t2",
+    "urn:ujg:solid-app-gallery:app-t3",
+    "urn:ujg:solid-app-gallery:app-t4",
+    "urn:ujg:solid-app-gallery:app-t5",
+    "urn:ujg:solid-app-gallery:app-t6",
+    "urn:ujg:solid-app-gallery:app-t7",
+    "urn:ujg:solid-app-gallery:app-t8",
+    "urn:ujg:solid-app-gallery:app-t9",
+    "urn:ujg:solid-app-gallery:app-t10",
+    "urn:ujg:solid-app-gallery:app-t11",
+    "urn:ujg:solid-app-gallery:app-t12",
+    "urn:ujg:solid-app-gallery:app-t13",
+    "urn:ujg:solid-app-gallery:app-t14",
+    "urn:ujg:solid-app-gallery:app-t15",
+    "urn:ujg:solid-app-gallery:app-t16",
+    "urn:ujg:solid-app-gallery:app-t17",
+    "urn:ujg:solid-app-gallery:app-t18",
+    "urn:ujg:solid-app-gallery:app-t19",
+    "urn:ujg:solid-app-gallery:app-t20",
+    "urn:ujg:solid-app-gallery:app-t21",
+    "urn:ujg:solid-app-gallery:app-t22",
+    "urn:ujg:solid-app-gallery:app-t23",
+    "urn:ujg:solid-app-gallery:app-t24",
+    "urn:ujg:solid-app-gallery:app-t25",
+    "urn:ujg:solid-app-gallery:app-t26",
+    "urn:ujg:solid-app-gallery:app-t27",
+    "urn:ujg:solid-app-gallery:app-t28",
+    "urn:ujg:solid-app-gallery:app-t29",
+    "urn:ujg:solid-app-gallery:app-t30",
+    "urn:ujg:solid-app-gallery:app-t31",
+    "urn:ujg:solid-app-gallery:app-t32",
+    "urn:ujg:solid-app-gallery:app-t33",
+    "urn:ujg:solid-app-gallery:app-t34",
+    "urn:ujg:solid-app-gallery:app-t35",
+    "urn:ujg:solid-app-gallery:app-t36",
+    "urn:ujg:solid-app-gallery:app-t37",
+    "urn:ujg:solid-app-gallery:app-t38",
+    "urn:ujg:solid-app-gallery:app-t39",
+    "urn:ujg:solid-app-gallery:app-t40",
+    "urn:ujg:solid-app-gallery:app-t41"
+   ],
+   "exitRefs": [
+    "urn:ujg:solid-app-gallery:app-left-exit"
+   ]
+  },
+  {
+   "@id": "urn:ujg:solid-app-gallery:browse-start-entry",
+   "@type": "JourneyEntry",
+   "label": "Look around",
+   "stateRef": "urn:ujg:solid-app-gallery:browse-discover"
+  },
+  {
+   "@id": "urn:ujg:solid-app-gallery:browse-discover",
+   "@type": "State",
+   "label": "“Discover”: new and updated apps first; the tabs “Latest” and “Most popular”, a menu for maturity and “Filter” for the category"
+  },
+  {
+   "@id": "urn:ujg:solid-app-gallery:browse-maturity",
+   "@type": "State",
+   "label": "Maturity menu: “All maturity levels” and every level that apps in the catalog have"
+  },
+  {
+   "@id": "urn:ujg:solid-app-gallery:browse-category",
+   "@type": "State",
+   "label": "“Filter” menu: “All categories” and every category"
+  },
+  {
+   "@id": "urn:ujg:solid-app-gallery:browse-filtered",
+   "@type": "State",
+   "label": "Only the apps that match are left"
+  },
+  {
+   "@id": "urn:ujg:solid-app-gallery:browse-desktop",
+   "@type": "State",
+   "label": "“Desktop” chosen: apps that have pictures of a wide window, shown in a browser frame; the choice is remembered in this browser"
+  },
+  {
+   "@id": "urn:ujg:solid-app-gallery:browse-screens",
+   "@type": "State",
+   "label": "“Screens”: the screens of all apps, with “Categories” and “Maturity” to narrow them down"
+  },
+  {
+   "@id": "urn:ujg:solid-app-gallery:browse-screens-filtered",
+   "@type": "State",
+   "label": "Screens of the chosen category, level or kind; each choice is a label that can be removed"
+  },
+  {
+   "@id": "urn:ujg:solid-app-gallery:browse-screens-none",
+   "@type": "State",
+   "label": "“No screens match this filter.”"
+  },
+  {
+   "@id": "urn:ujg:solid-app-gallery:browse-flows",
+   "@type": "State",
+   "label": "“Flows”: one row of screens per app for one task; it opens with onboarding"
+  },
+  {
+   "@id": "urn:ujg:solid-app-gallery:browse-flow-menu",
+   "@type": "State",
+   "label": "Menu of tasks, each with the number of apps that show it"
+  },
+  {
+   "@id": "urn:ujg:solid-app-gallery:browse-app-exit",
+   "@type": "JourneyExit",
+   "label": "An app’s page"
+  },
+  {
+   "@id": "urn:ujg:solid-app-gallery:browse-screen-exit",
+   "@type": "JourneyExit",
+   "label": "A single screen"
+  },
+  {
+   "@id": "urn:ujg:solid-app-gallery:browse-home-exit",
+   "@type": "JourneyExit",
+   "label": "Back on “Discover”"
+  },
+  {
+   "@id": "urn:ujg:solid-app-gallery:browse-t1",
+   "@type": "Transition",
+   "label": "Switch between “Latest” and “Most popular”",
+   "from": "urn:ujg:solid-app-gallery:browse-discover",
+   "to": "urn:ujg:solid-app-gallery:browse-discover"
+  },
+  {
+   "@id": "urn:ujg:solid-app-gallery:browse-t2",
+   "@type": "Transition",
+   "label": "Open the maturity menu",
+   "from": "urn:ujg:solid-app-gallery:browse-discover",
+   "to": "urn:ujg:solid-app-gallery:browse-maturity"
+  },
+  {
+   "@id": "urn:ujg:solid-app-gallery:browse-t3",
+   "@type": "Transition",
+   "label": "Click “Filter”",
+   "from": "urn:ujg:solid-app-gallery:browse-discover",
+   "to": "urn:ujg:solid-app-gallery:browse-category",
+   "tags": [
+    "primary"
+   ]
+  },
+  {
+   "@id": "urn:ujg:solid-app-gallery:browse-t4",
+   "@type": "Transition",
+   "label": "Pick a level",
+   "from": "urn:ujg:solid-app-gallery:browse-maturity",
+   "to": "urn:ujg:solid-app-gallery:browse-filtered"
+  },
+  {
+   "@id": "urn:ujg:solid-app-gallery:browse-t5",
+   "@type": "Transition",
+   "label": "Pick a category",
+   "from": "urn:ujg:solid-app-gallery:browse-category",
+   "to": "urn:ujg:solid-app-gallery:browse-filtered",
+   "tags": [
+    "primary"
+   ]
+  },
+  {
+   "@id": "urn:ujg:solid-app-gallery:browse-t6",
+   "@type": "Transition",
+   "label": "Pick “All categories” or “All maturity levels”",
+   "from": "urn:ujg:solid-app-gallery:browse-filtered",
+   "to": "urn:ujg:solid-app-gallery:browse-discover",
+   "tags": [
+    "back"
+   ]
+  },
+  {
+   "@id": "urn:ujg:solid-app-gallery:browse-t7",
+   "@type": "Transition",
+   "label": "Click a card",
+   "from": "urn:ujg:solid-app-gallery:browse-filtered",
+   "to": "urn:ujg:solid-app-gallery:browse-app-exit",
+   "tags": [
+    "primary"
+   ]
+  },
+  {
+   "@id": "urn:ujg:solid-app-gallery:browse-t8",
+   "@type": "Transition",
+   "label": "Click a card",
+   "from": "urn:ujg:solid-app-gallery:browse-discover",
+   "to": "urn:ujg:solid-app-gallery:browse-app-exit",
+   "tags": [
+    "primary",
+    "outcome"
+   ]
+  },
+  {
+   "@id": "urn:ujg:solid-app-gallery:browse-t9",
+   "@type": "Transition",
+   "label": "Switch from “Mobile” to “Desktop”",
+   "from": "urn:ujg:solid-app-gallery:browse-discover",
+   "to": "urn:ujg:solid-app-gallery:browse-desktop"
+  },
+  {
+   "@id": "urn:ujg:solid-app-gallery:browse-t10",
+   "@type": "Transition",
+   "label": "Switch back to “Mobile”",
+   "from": "urn:ujg:solid-app-gallery:browse-desktop",
+   "to": "urn:ujg:solid-app-gallery:browse-discover",
+   "tags": [
+    "back"
+   ]
+  },
+  {
+   "@id": "urn:ujg:solid-app-gallery:browse-t11",
+   "@type": "Transition",
+   "label": "Click a card",
+   "from": "urn:ujg:solid-app-gallery:browse-desktop",
+   "to": "urn:ujg:solid-app-gallery:browse-app-exit"
+  },
+  {
+   "@id": "urn:ujg:solid-app-gallery:browse-t12",
+   "@type": "Transition",
+   "label": "Click “Screens”",
+   "from": "urn:ujg:solid-app-gallery:browse-discover",
+   "to": "urn:ujg:solid-app-gallery:browse-screens"
+  },
+  {
+   "@id": "urn:ujg:solid-app-gallery:browse-t13",
+   "@type": "Transition",
+   "label": "Pick a category or a level",
+   "from": "urn:ujg:solid-app-gallery:browse-screens",
+   "to": "urn:ujg:solid-app-gallery:browse-screens-filtered",
+   "tags": [
+    "primary"
+   ]
+  },
+  {
+   "@id": "urn:ujg:solid-app-gallery:browse-t14",
+   "@type": "Transition",
+   "label": "Click one of the links at the top of the page",
+   "from": "urn:ujg:solid-app-gallery:browse-discover",
+   "to": "urn:ujg:solid-app-gallery:browse-screens-filtered"
+  },
+  {
+   "@id": "urn:ujg:solid-app-gallery:browse-t15",
+   "@type": "Transition",
+   "label": "Click a screen",
+   "from": "urn:ujg:solid-app-gallery:browse-screens",
+   "to": "urn:ujg:solid-app-gallery:browse-screen-exit",
+   "tags": [
+    "primary"
+   ]
+  },
+  {
+   "@id": "urn:ujg:solid-app-gallery:browse-t16",
+   "@type": "Transition",
+   "label": "Click a screen",
+   "from": "urn:ujg:solid-app-gallery:browse-screens-filtered",
+   "to": "urn:ujg:solid-app-gallery:browse-screen-exit",
+   "tags": [
+    "primary"
+   ]
+  },
+  {
+   "@id": "urn:ujg:solid-app-gallery:browse-t17",
+   "@type": "Transition",
+   "label": "Remove the choice",
+   "from": "urn:ujg:solid-app-gallery:browse-screens-filtered",
+   "to": "urn:ujg:solid-app-gallery:browse-screens",
+   "tags": [
+    "back"
+   ]
+  },
+  {
+   "@id": "urn:ujg:solid-app-gallery:browse-t18",
+   "@type": "Transition",
+   "label": "Nothing fits the choice",
+   "from": "urn:ujg:solid-app-gallery:browse-screens-filtered",
+   "to": "urn:ujg:solid-app-gallery:browse-screens-none"
+  },
+  {
+   "@id": "urn:ujg:solid-app-gallery:browse-t19",
+   "@type": "Transition",
+   "label": "Remove the choice",
+   "from": "urn:ujg:solid-app-gallery:browse-screens-none",
+   "to": "urn:ujg:solid-app-gallery:browse-screens",
+   "tags": [
+    "back"
+   ]
+  },
+  {
+   "@id": "urn:ujg:solid-app-gallery:browse-t20",
+   "@type": "Transition",
+   "label": "Click “Flows”",
+   "from": "urn:ujg:solid-app-gallery:browse-discover",
+   "to": "urn:ujg:solid-app-gallery:browse-flows"
+  },
+  {
+   "@id": "urn:ujg:solid-app-gallery:browse-t21",
+   "@type": "Transition",
+   "label": "Open the menu",
+   "from": "urn:ujg:solid-app-gallery:browse-flows",
+   "to": "urn:ujg:solid-app-gallery:browse-flow-menu",
+   "tags": [
+    "primary"
+   ]
+  },
+  {
+   "@id": "urn:ujg:solid-app-gallery:browse-t22",
+   "@type": "Transition",
+   "label": "Pick a task, for example signing in",
+   "from": "urn:ujg:solid-app-gallery:browse-flow-menu",
+   "to": "urn:ujg:solid-app-gallery:browse-flows",
+   "tags": [
+    "primary"
+   ]
+  },
+  {
+   "@id": "urn:ujg:solid-app-gallery:browse-t23",
+   "@type": "Transition",
+   "label": "Click a screen",
+   "from": "urn:ujg:solid-app-gallery:browse-flows",
+   "to": "urn:ujg:solid-app-gallery:browse-screen-exit"
+  },
+  {
+   "@id": "urn:ujg:solid-app-gallery:browse-t24",
+   "@type": "Transition",
+   "label": "Click the app’s name",
+   "from": "urn:ujg:solid-app-gallery:browse-flows",
+   "to": "urn:ujg:solid-app-gallery:browse-app-exit"
+  },
+  {
+   "@id": "urn:ujg:solid-app-gallery:browse-t25",
+   "@type": "Transition",
+   "label": "Click “Discover”",
+   "from": "urn:ujg:solid-app-gallery:browse-screens",
+   "to": "urn:ujg:solid-app-gallery:browse-home-exit",
+   "tags": [
+    "back"
+   ]
+  },
+  {
+   "@id": "urn:ujg:solid-app-gallery:browse-t26",
+   "@type": "Transition",
+   "label": "Click “Discover”",
+   "from": "urn:ujg:solid-app-gallery:browse-flows",
+   "to": "urn:ujg:solid-app-gallery:browse-home-exit",
+   "tags": [
+    "back"
+   ]
+  },
+  {
+   "@id": "urn:ujg:solid-app-gallery:browse-journey",
+   "@type": "Journey",
+   "label": "Find an app by browsing",
+   "defaultEntryRef": "urn:ujg:solid-app-gallery:browse-start-entry",
+   "entryRefs": [
+    "urn:ujg:solid-app-gallery:browse-start-entry"
+   ],
+   "stateRefs": [
+    "urn:ujg:solid-app-gallery:browse-discover",
+    "urn:ujg:solid-app-gallery:browse-maturity",
+    "urn:ujg:solid-app-gallery:browse-category",
+    "urn:ujg:solid-app-gallery:browse-filtered",
+    "urn:ujg:solid-app-gallery:browse-desktop",
+    "urn:ujg:solid-app-gallery:browse-screens",
+    "urn:ujg:solid-app-gallery:browse-screens-filtered",
+    "urn:ujg:solid-app-gallery:browse-screens-none",
+    "urn:ujg:solid-app-gallery:browse-flows",
+    "urn:ujg:solid-app-gallery:browse-flow-menu"
+   ],
+   "transitionRefs": [
+    "urn:ujg:solid-app-gallery:browse-t1",
+    "urn:ujg:solid-app-gallery:browse-t2",
+    "urn:ujg:solid-app-gallery:browse-t3",
+    "urn:ujg:solid-app-gallery:browse-t4",
+    "urn:ujg:solid-app-gallery:browse-t5",
+    "urn:ujg:solid-app-gallery:browse-t6",
+    "urn:ujg:solid-app-gallery:browse-t7",
+    "urn:ujg:solid-app-gallery:browse-t8",
+    "urn:ujg:solid-app-gallery:browse-t9",
+    "urn:ujg:solid-app-gallery:browse-t10",
+    "urn:ujg:solid-app-gallery:browse-t11",
+    "urn:ujg:solid-app-gallery:browse-t12",
+    "urn:ujg:solid-app-gallery:browse-t13",
+    "urn:ujg:solid-app-gallery:browse-t14",
+    "urn:ujg:solid-app-gallery:browse-t15",
+    "urn:ujg:solid-app-gallery:browse-t16",
+    "urn:ujg:solid-app-gallery:browse-t17",
+    "urn:ujg:solid-app-gallery:browse-t18",
+    "urn:ujg:solid-app-gallery:browse-t19",
+    "urn:ujg:solid-app-gallery:browse-t20",
+    "urn:ujg:solid-app-gallery:browse-t21",
+    "urn:ujg:solid-app-gallery:browse-t22",
+    "urn:ujg:solid-app-gallery:browse-t23",
+    "urn:ujg:solid-app-gallery:browse-t24",
+    "urn:ujg:solid-app-gallery:browse-t25",
+    "urn:ujg:solid-app-gallery:browse-t26"
+   ],
+   "exitRefs": [
+    "urn:ujg:solid-app-gallery:browse-app-exit",
+    "urn:ujg:solid-app-gallery:browse-screen-exit",
+    "urn:ujg:solid-app-gallery:browse-home-exit"
+   ]
+  },
+  {
+   "@id": "urn:ujg:solid-app-gallery:search-start-entry",
+   "@type": "JourneyEntry",
+   "label": "Click “Search”",
+   "stateRef": "urn:ujg:solid-app-gallery:search-open"
+  },
+  {
+   "@id": "urn:ujg:solid-app-gallery:search-open",
+   "@type": "State",
+   "label": "Search field, ready for typing"
+  },
+  {
+   "@id": "urn:ujg:solid-app-gallery:search-suggestions",
+   "@type": "State",
+   "label": "Up to seven apps, and matching categories with their number of apps; “Press Enter to open the selected result”"
+  },
+  {
+   "@id": "urn:ujg:solid-app-gallery:search-none",
+   "@type": "State",
+   "label": "“No apps match …”, with the hint to press Enter to search the screens"
+  },
+  {
+   "@id": "urn:ujg:solid-app-gallery:search-screens",
+   "@type": "State",
+   "label": "“Screens”, narrowed down to the words typed"
+  },
+  {
+   "@id": "urn:ujg:solid-app-gallery:search-app-exit",
+   "@type": "JourneyExit",
+   "label": "An app’s page"
+  },
+  {
+   "@id": "urn:ujg:solid-app-gallery:search-category-exit",
+   "@type": "JourneyExit",
+   "label": "The screens of one category"
+  },
+  {
+   "@id": "urn:ujg:solid-app-gallery:search-screens-exit",
+   "@type": "JourneyExit",
+   "label": "The screens that match"
+  },
+  {
+   "@id": "urn:ujg:solid-app-gallery:search-closed-exit",
+   "@type": "JourneyExit",
+   "label": "Search closed"
+  },
+  {
+   "@id": "urn:ujg:solid-app-gallery:search-t1",
+   "@type": "Transition",
+   "label": "Type a name or a word",
+   "from": "urn:ujg:solid-app-gallery:search-open",
+   "to": "urn:ujg:solid-app-gallery:search-suggestions",
+   "tags": [
+    "primary"
+   ]
+  },
+  {
+   "@id": "urn:ujg:solid-app-gallery:search-t2",
+   "@type": "Transition",
+   "label": "Pick an app, with a click or with the arrow keys and Enter",
+   "from": "urn:ujg:solid-app-gallery:search-suggestions",
+   "to": "urn:ujg:solid-app-gallery:search-app-exit",
+   "tags": [
+    "primary",
+    "outcome"
+   ]
+  },
+  {
+   "@id": "urn:ujg:solid-app-gallery:search-t3",
+   "@type": "Transition",
+   "label": "Pick a category",
+   "from": "urn:ujg:solid-app-gallery:search-suggestions",
+   "to": "urn:ujg:solid-app-gallery:search-category-exit",
+   "tags": [
+    "outcome"
+   ]
+  },
+  {
+   "@id": "urn:ujg:solid-app-gallery:search-t4",
+   "@type": "Transition",
+   "label": "Nothing in the catalog fits",
+   "from": "urn:ujg:solid-app-gallery:search-suggestions",
+   "to": "urn:ujg:solid-app-gallery:search-none"
+  },
+  {
+   "@id": "urn:ujg:solid-app-gallery:search-t5",
+   "@type": "Transition",
+   "label": "Type something else",
+   "from": "urn:ujg:solid-app-gallery:search-none",
+   "to": "urn:ujg:solid-app-gallery:search-suggestions",
+   "tags": [
+    "back"
+   ]
+  },
+  {
+   "@id": "urn:ujg:solid-app-gallery:search-t6",
+   "@type": "Transition",
+   "label": "Press Enter",
+   "from": "urn:ujg:solid-app-gallery:search-none",
+   "to": "urn:ujg:solid-app-gallery:search-screens"
+  },
+  {
+   "@id": "urn:ujg:solid-app-gallery:search-t7",
+   "@type": "Transition",
+   "label": "Look through the result",
+   "from": "urn:ujg:solid-app-gallery:search-screens",
+   "to": "urn:ujg:solid-app-gallery:search-screens-exit",
+   "tags": [
+    "outcome"
+   ]
+  },
+  {
+   "@id": "urn:ujg:solid-app-gallery:search-t8",
+   "@type": "Transition",
+   "label": "Press Escape",
+   "from": "urn:ujg:solid-app-gallery:search-open",
+   "to": "urn:ujg:solid-app-gallery:search-closed-exit",
+   "tags": [
+    "cancel"
+   ]
+  },
+  {
+   "@id": "urn:ujg:solid-app-gallery:search-t9",
+   "@type": "Transition",
+   "label": "Press Escape",
+   "from": "urn:ujg:solid-app-gallery:search-suggestions",
+   "to": "urn:ujg:solid-app-gallery:search-closed-exit",
+   "tags": [
+    "cancel"
+   ]
+  },
+  {
+   "@id": "urn:ujg:solid-app-gallery:search-journey",
+   "@type": "Journey",
+   "label": "Search for an app or a screen",
+   "defaultEntryRef": "urn:ujg:solid-app-gallery:search-start-entry",
+   "entryRefs": [
+    "urn:ujg:solid-app-gallery:search-start-entry"
+   ],
+   "stateRefs": [
+    "urn:ujg:solid-app-gallery:search-open",
+    "urn:ujg:solid-app-gallery:search-suggestions",
+    "urn:ujg:solid-app-gallery:search-none",
+    "urn:ujg:solid-app-gallery:search-screens"
+   ],
+   "transitionRefs": [
+    "urn:ujg:solid-app-gallery:search-t1",
+    "urn:ujg:solid-app-gallery:search-t2",
+    "urn:ujg:solid-app-gallery:search-t3",
+    "urn:ujg:solid-app-gallery:search-t4",
+    "urn:ujg:solid-app-gallery:search-t5",
+    "urn:ujg:solid-app-gallery:search-t6",
+    "urn:ujg:solid-app-gallery:search-t7",
+    "urn:ujg:solid-app-gallery:search-t8",
+    "urn:ujg:solid-app-gallery:search-t9"
+   ],
+   "exitRefs": [
+    "urn:ujg:solid-app-gallery:search-app-exit",
+    "urn:ujg:solid-app-gallery:search-category-exit",
+    "urn:ujg:solid-app-gallery:search-screens-exit",
+    "urn:ujg:solid-app-gallery:search-closed-exit"
+   ]
+  },
+  {
+   "@id": "urn:ujg:solid-app-gallery:signin-dialog-entry",
+   "@type": "JourneyEntry",
+   "label": "Click “Log in” at the top",
+   "stateRef": "urn:ujg:solid-app-gallery:signin-dialog"
+  },
+  {
+   "@id": "urn:ujg:solid-app-gallery:signin-task-entry",
+   "@type": "JourneyEntry",
+   "label": "Click “Log in” inside a page, for example below the comments",
+   "stateRef": "urn:ujg:solid-app-gallery:signin-leaving"
+  },
+  {
+   "@id": "urn:ujg:solid-app-gallery:signin-dialog",
+   "@type": "State",
+   "label": "“Log in with Solid”: a field for the “Identity Provider or WebID”, remembered from last time, and buttons for known providers"
+  },
+  {
+   "@id": "urn:ujg:solid-app-gallery:signin-looking",
+   "@type": "State",
+   "label": "A WebID was typed: its public profile is read to find the provider"
+  },
+  {
+   "@id": "urn:ujg:solid-app-gallery:signin-bad-webid",
+   "@type": "State",
+   "label": "A browser message says that the profile names no provider or could not be loaded"
+  },
+  {
+   "@id": "urn:ujg:solid-app-gallery:signin-leaving",
+   "@type": "State",
+   "label": "The browser goes to the provider; these buttons do not ask which one, they use the gallery’s own default provider"
+  },
+  {
+   "@id": "urn:ujg:solid-app-gallery:signin-provider",
+   "@type": "State",
+   "label": "The provider’s own sign-in page"
+  },
+  {
+   "@id": "urn:ujg:solid-app-gallery:signin-consent",
+   "@type": "State",
+   "label": "The provider asks whether “Solid App Gallery” may read and write on your behalf"
+  },
+  {
+   "@id": "urn:ujg:solid-app-gallery:signin-checking",
+   "@type": "State",
+   "label": "Back in the gallery: name and picture are read from the profile, bookmarks and the inbox from the pod"
+  },
+  {
+   "@id": "urn:ujg:solid-app-gallery:signin-welcome",
+   "@type": "State",
+   "label": "“Discover”, signed in: the own picture and a bell stand where “Log in” was"
+  },
+  {
+   "@id": "urn:ujg:solid-app-gallery:signin-moderator",
+   "@type": "State",
+   "label": "Moderators and the owner also see “Review”"
+  },
+  {
+   "@id": "urn:ujg:solid-app-gallery:signin-done-exit",
+   "@type": "JourneyExit",
+   "label": "Signed in"
+  },
+  {
+   "@id": "urn:ujg:solid-app-gallery:signin-cancelled-exit",
+   "@type": "JourneyExit",
+   "label": "Not signed in; everything public can still be used"
+  },
+  {
+   "@id": "urn:ujg:solid-app-gallery:signin-t1",
+   "@type": "Transition",
+   "label": "Pick a provider or type its address, then go on",
+   "from": "urn:ujg:solid-app-gallery:signin-dialog",
+   "to": "urn:ujg:solid-app-gallery:signin-provider",
+   "tags": [
+    "primary"
+   ]
+  },
+  {
+   "@id": "urn:ujg:solid-app-gallery:signin-t2",
+   "@type": "Transition",
+   "label": "Type a WebID instead",
+   "from": "urn:ujg:solid-app-gallery:signin-dialog",
+   "to": "urn:ujg:solid-app-gallery:signin-looking"
+  },
+  {
+   "@id": "urn:ujg:solid-app-gallery:signin-t3",
+   "@type": "Transition",
+   "label": "The profile names a provider",
+   "from": "urn:ujg:solid-app-gallery:signin-looking",
+   "to": "urn:ujg:solid-app-gallery:signin-provider",
+   "tags": [
+    "primary"
+   ]
+  },
+  {
+   "@id": "urn:ujg:solid-app-gallery:signin-t4",
+   "@type": "Transition",
+   "label": "No provider found",
+   "from": "urn:ujg:solid-app-gallery:signin-looking",
+   "to": "urn:ujg:solid-app-gallery:signin-bad-webid",
+   "tags": [
+    "error"
+   ]
+  },
+  {
+   "@id": "urn:ujg:solid-app-gallery:signin-t5",
+   "@type": "Transition",
+   "label": "Close the message and try again",
+   "from": "urn:ujg:solid-app-gallery:signin-bad-webid",
+   "to": "urn:ujg:solid-app-gallery:signin-dialog",
+   "tags": [
+    "back"
+   ]
+  },
+  {
+   "@id": "urn:ujg:solid-app-gallery:signin-t6",
+   "@type": "Transition",
+   "label": "Close the window",
+   "from": "urn:ujg:solid-app-gallery:signin-dialog",
+   "to": "urn:ujg:solid-app-gallery:signin-cancelled-exit",
+   "tags": [
+    "cancel"
+   ]
+  },
+  {
+   "@id": "urn:ujg:solid-app-gallery:signin-t7",
+   "@type": "Transition",
+   "label": "The provider answers",
+   "from": "urn:ujg:solid-app-gallery:signin-leaving",
+   "to": "urn:ujg:solid-app-gallery:signin-provider",
+   "tags": [
+    "primary"
+   ]
+  },
+  {
+   "@id": "urn:ujg:solid-app-gallery:signin-t8",
+   "@type": "Transition",
+   "label": "Enter the account there",
+   "from": "urn:ujg:solid-app-gallery:signin-provider",
+   "to": "urn:ujg:solid-app-gallery:signin-consent",
+   "tags": [
+    "primary"
+   ]
+  },
+  {
+   "@id": "urn:ujg:solid-app-gallery:signin-t9",
+   "@type": "Transition",
+   "label": "Go back in the browser",
+   "from": "urn:ujg:solid-app-gallery:signin-provider",
+   "to": "urn:ujg:solid-app-gallery:signin-cancelled-exit",
+   "tags": [
+    "cancel"
+   ]
+  },
+  {
+   "@id": "urn:ujg:solid-app-gallery:signin-t10",
+   "@type": "Transition",
+   "label": "Allow it",
+   "from": "urn:ujg:solid-app-gallery:signin-consent",
+   "to": "urn:ujg:solid-app-gallery:signin-checking",
+   "tags": [
+    "primary"
+   ]
+  },
+  {
+   "@id": "urn:ujg:solid-app-gallery:signin-t11",
+   "@type": "Transition",
+   "label": "Refuse",
+   "from": "urn:ujg:solid-app-gallery:signin-consent",
+   "to": "urn:ujg:solid-app-gallery:signin-cancelled-exit",
+   "tags": [
+    "cancel"
+   ]
+  },
+  {
+   "@id": "urn:ujg:solid-app-gallery:signin-t12",
+   "@type": "Transition",
+   "label": "Pod read; an app saved while signed out is sent now",
+   "from": "urn:ujg:solid-app-gallery:signin-checking",
+   "to": "urn:ujg:solid-app-gallery:signin-welcome",
+   "tags": [
+    "primary"
+   ]
+  },
+  {
+   "@id": "urn:ujg:solid-app-gallery:signin-t13",
+   "@type": "Transition",
+   "label": "The catalog may be written with this WebID",
+   "from": "urn:ujg:solid-app-gallery:signin-checking",
+   "to": "urn:ujg:solid-app-gallery:signin-moderator"
+  },
+  {
+   "@id": "urn:ujg:solid-app-gallery:signin-t14",
+   "@type": "Transition",
+   "label": "Go on",
+   "from": "urn:ujg:solid-app-gallery:signin-welcome",
+   "to": "urn:ujg:solid-app-gallery:signin-done-exit",
+   "tags": [
+    "primary",
+    "outcome"
+   ]
+  },
+  {
+   "@id": "urn:ujg:solid-app-gallery:signin-t15",
+   "@type": "Transition",
+   "label": "Go on",
+   "from": "urn:ujg:solid-app-gallery:signin-moderator",
+   "to": "urn:ujg:solid-app-gallery:signin-done-exit",
+   "tags": [
+    "outcome"
+   ]
+  },
+  {
+   "@id": "urn:ujg:solid-app-gallery:signin-journey",
+   "@type": "Journey",
+   "label": "Sign in with a Solid provider",
+   "defaultEntryRef": "urn:ujg:solid-app-gallery:signin-dialog-entry",
+   "entryRefs": [
+    "urn:ujg:solid-app-gallery:signin-dialog-entry",
+    "urn:ujg:solid-app-gallery:signin-task-entry"
+   ],
+   "stateRefs": [
+    "urn:ujg:solid-app-gallery:signin-dialog",
+    "urn:ujg:solid-app-gallery:signin-looking",
+    "urn:ujg:solid-app-gallery:signin-bad-webid",
+    "urn:ujg:solid-app-gallery:signin-leaving",
+    "urn:ujg:solid-app-gallery:signin-provider",
+    "urn:ujg:solid-app-gallery:signin-consent",
+    "urn:ujg:solid-app-gallery:signin-checking",
+    "urn:ujg:solid-app-gallery:signin-welcome",
+    "urn:ujg:solid-app-gallery:signin-moderator"
+   ],
+   "transitionRefs": [
+    "urn:ujg:solid-app-gallery:signin-t1",
+    "urn:ujg:solid-app-gallery:signin-t2",
+    "urn:ujg:solid-app-gallery:signin-t3",
+    "urn:ujg:solid-app-gallery:signin-t4",
+    "urn:ujg:solid-app-gallery:signin-t5",
+    "urn:ujg:solid-app-gallery:signin-t6",
+    "urn:ujg:solid-app-gallery:signin-t7",
+    "urn:ujg:solid-app-gallery:signin-t8",
+    "urn:ujg:solid-app-gallery:signin-t9",
+    "urn:ujg:solid-app-gallery:signin-t10",
+    "urn:ujg:solid-app-gallery:signin-t11",
+    "urn:ujg:solid-app-gallery:signin-t12",
+    "urn:ujg:solid-app-gallery:signin-t13",
+    "urn:ujg:solid-app-gallery:signin-t14",
+    "urn:ujg:solid-app-gallery:signin-t15"
+   ],
+   "exitRefs": [
+    "urn:ujg:solid-app-gallery:signin-done-exit",
+    "urn:ujg:solid-app-gallery:signin-cancelled-exit"
+   ]
+  },
+  {
+   "@id": "urn:ujg:solid-app-gallery:app-page-card-entry",
+   "@type": "JourneyEntry",
+   "label": "Click an app",
+   "stateRef": "urn:ujg:solid-app-gallery:app-page-screens"
+  },
+  {
+   "@id": "urn:ujg:solid-app-gallery:app-page-wrong-entry",
+   "@type": "JourneyEntry",
+   "label": "Open a link to an app that is not in the catalog",
+   "stateRef": "urn:ujg:solid-app-gallery:app-page-not-found"
+  },
+  {
+   "@id": "urn:ujg:solid-app-gallery:app-page-screens",
+   "@type": "State",
+   "label": "App page: icon, name, category, status and date, the author, “Bookmark”, “Open / Sign in”, “Repository” and “…”; the tab “Screens” with every picture"
+  },
+  {
+   "@id": "urn:ujg:solid-app-gallery:app-page-not-found",
+   "@type": "State",
+   "label": "“App not found.”"
+  },
+  {
+   "@id": "urn:ujg:solid-app-gallery:app-page-no-screens",
+   "@type": "State",
+   "label": "“No screenshots yet. Log in to add the first one.”"
+  },
+  {
+   "@id": "urn:ujg:solid-app-gallery:app-page-wide",
+   "@type": "State",
+   "label": "The pictures of a wide window instead of the phone pictures"
+  },
+  {
+   "@id": "urn:ujg:solid-app-gallery:app-page-menu",
+   "@type": "State",
+   "label": "“…” menu: “View RDF” and “Suggest removal”"
+  },
+  {
+   "@id": "urn:ujg:solid-app-gallery:app-page-rdf",
+   "@type": "State",
+   "label": "The app’s entry in the catalog as RDF, in a window"
+  },
+  {
+   "@id": "urn:ujg:solid-app-gallery:app-page-data",
+   "@type": "State",
+   "label": "“Data”: the shapes that the app publishes, what it reads and writes in the pod, and the data that people marked on its screens"
+  },
+  {
+   "@id": "urn:ujg:solid-app-gallery:app-page-journey-tab",
+   "@type": "State",
+   "label": "“User journey”: every way through the app as a tree, with the number of journeys, steps, transitions and screens"
+  },
+  {
+   "@id": "urn:ujg:solid-app-gallery:app-page-journey-failed",
+   "@type": "State",
+   "label": "“The user journey couldn't be loaded.”"
+  },
+  {
+   "@id": "urn:ujg:solid-app-gallery:app-page-unlisted",
+   "@type": "State",
+   "label": "The entry says that the app is not listed or was removed, with the reason"
+  },
+  {
+   "@id": "urn:ujg:solid-app-gallery:app-page-walk",
+   "@type": "CompositeState",
+   "label": "Walk through the user journey",
+   "subjourneyRefs": [
+    "urn:ujg:solid-app-gallery:walk-journey"
+   ]
+  },
+  {
+   "@id": "urn:ujg:solid-app-gallery:app-page-changes",
+   "@type": "CompositeState",
+   "label": "See what the app changes in the own pod",
+   "subjourneyRefs": [
+    "urn:ujg:solid-app-gallery:changes-journey"
+   ]
+  },
+  {
+   "@id": "urn:ujg:solid-app-gallery:app-page-screen",
+   "@type": "CompositeState",
+   "label": "Look at one screen",
+   "subjourneyRefs": [
+    "urn:ujg:solid-app-gallery:screen-journey"
+   ]
+  },
+  {
+   "@id": "urn:ujg:solid-app-gallery:app-page-upload",
+   "@type": "CompositeState",
+   "label": "Add screenshots",
+   "subjourneyRefs": [
+    "urn:ujg:solid-app-gallery:upload-journey"
+   ]
+  },
+  {
+   "@id": "urn:ujg:solid-app-gallery:app-page-removal",
+   "@type": "CompositeState",
+   "label": "Suggest removal",
+   "subjourneyRefs": [
+    "urn:ujg:solid-app-gallery:removal-journey"
+   ]
+  },
+  {
+   "@id": "urn:ujg:solid-app-gallery:app-page-bookmark",
+   "@type": "CompositeState",
+   "label": "Bookmark the app",
+   "subjourneyRefs": [
+    "urn:ujg:solid-app-gallery:bookmarks-journey"
+   ]
+  },
+  {
+   "@id": "urn:ujg:solid-app-gallery:app-page-curate",
+   "@type": "CompositeState",
+   "label": "Correct the entry (moderators)",
+   "subjourneyRefs": [
+    "urn:ujg:solid-app-gallery:curate-journey"
+   ]
+  },
+  {
+   "@id": "urn:ujg:solid-app-gallery:app-page-author-exit",
+   "@type": "JourneyExit",
+   "label": "The author’s page"
+  },
+  {
+   "@id": "urn:ujg:solid-app-gallery:app-page-website-exit",
+   "@type": "JourneyExit",
+   "label": "The app itself, in a new tab"
+  },
+  {
+   "@id": "urn:ujg:solid-app-gallery:app-page-repository-exit",
+   "@type": "JourneyExit",
+   "label": "The source code, in a new tab"
+  },
+  {
+   "@id": "urn:ujg:solid-app-gallery:app-page-back-exit",
+   "@type": "JourneyExit",
+   "label": "Back to the list"
+  },
+  {
+   "@id": "urn:ujg:solid-app-gallery:app-page-t1",
+   "@type": "Transition",
+   "label": "Click a picture",
+   "from": "urn:ujg:solid-app-gallery:app-page-screens",
+   "to": "urn:ujg:solid-app-gallery:app-page-screen",
+   "tags": [
+    "primary"
+   ]
+  },
+  {
+   "@id": "urn:ujg:solid-app-gallery:app-page-t2",
+   "@type": "Transition",
+   "label": "Close the picture",
+   "from": "urn:ujg:solid-app-gallery:app-page-screen",
+   "to": "urn:ujg:solid-app-gallery:app-page-screens",
+   "tags": [
+    "back"
+   ]
+  },
+  {
+   "@id": "urn:ujg:solid-app-gallery:app-page-t3",
+   "@type": "Transition",
+   "label": "Switch to “Desktop”, if the app has both",
+   "from": "urn:ujg:solid-app-gallery:app-page-screens",
+   "to": "urn:ujg:solid-app-gallery:app-page-wide"
+  },
+  {
+   "@id": "urn:ujg:solid-app-gallery:app-page-t4",
+   "@type": "Transition",
+   "label": "Switch to “Mobile”",
+   "from": "urn:ujg:solid-app-gallery:app-page-wide",
+   "to": "urn:ujg:solid-app-gallery:app-page-screens",
+   "tags": [
+    "back"
+   ]
+  },
+  {
+   "@id": "urn:ujg:solid-app-gallery:app-page-t5",
+   "@type": "Transition",
+   "label": "The app has no pictures",
+   "from": "urn:ujg:solid-app-gallery:app-page-screens",
+   "to": "urn:ujg:solid-app-gallery:app-page-no-screens"
+  },
+  {
+   "@id": "urn:ujg:solid-app-gallery:app-page-t6",
+   "@type": "Transition",
+   "label": "Signed in: add the first one",
+   "from": "urn:ujg:solid-app-gallery:app-page-no-screens",
+   "to": "urn:ujg:solid-app-gallery:app-page-upload"
+  },
+  {
+   "@id": "urn:ujg:solid-app-gallery:app-page-t7",
+   "@type": "Transition",
+   "label": "Leave the page",
+   "from": "urn:ujg:solid-app-gallery:app-page-no-screens",
+   "to": "urn:ujg:solid-app-gallery:app-page-back-exit",
+   "tags": [
+    "back"
+   ]
+  },
+  {
+   "@id": "urn:ujg:solid-app-gallery:app-page-t8",
+   "@type": "Transition",
+   "label": "Click “Data”",
+   "from": "urn:ujg:solid-app-gallery:app-page-screens",
+   "to": "urn:ujg:solid-app-gallery:app-page-data"
+  },
+  {
+   "@id": "urn:ujg:solid-app-gallery:app-page-t9",
+   "@type": "Transition",
+   "label": "Click a marked screen",
+   "from": "urn:ujg:solid-app-gallery:app-page-data",
+   "to": "urn:ujg:solid-app-gallery:app-page-screen"
+  },
+  {
+   "@id": "urn:ujg:solid-app-gallery:app-page-t10",
+   "@type": "Transition",
+   "label": "Click “Screens”",
+   "from": "urn:ujg:solid-app-gallery:app-page-data",
+   "to": "urn:ujg:solid-app-gallery:app-page-screens",
+   "tags": [
+    "back"
+   ]
+  },
+  {
+   "@id": "urn:ujg:solid-app-gallery:app-page-t11",
+   "@type": "Transition",
+   "label": "Click “User journey”",
+   "from": "urn:ujg:solid-app-gallery:app-page-screens",
+   "to": "urn:ujg:solid-app-gallery:app-page-journey-tab"
+  },
+  {
+   "@id": "urn:ujg:solid-app-gallery:app-page-t12",
+   "@type": "Transition",
+   "label": "Open a journey",
+   "from": "urn:ujg:solid-app-gallery:app-page-journey-tab",
+   "to": "urn:ujg:solid-app-gallery:app-page-walk",
+   "tags": [
+    "primary"
+   ]
+  },
+  {
+   "@id": "urn:ujg:solid-app-gallery:app-page-t13",
+   "@type": "Transition",
+   "label": "The file does not load",
+   "from": "urn:ujg:solid-app-gallery:app-page-journey-tab",
+   "to": "urn:ujg:solid-app-gallery:app-page-journey-failed",
+   "tags": [
+    "error"
+   ]
+  },
+  {
+   "@id": "urn:ujg:solid-app-gallery:app-page-t14",
+   "@type": "Transition",
+   "label": "Click “Screens”",
+   "from": "urn:ujg:solid-app-gallery:app-page-journey-failed",
+   "to": "urn:ujg:solid-app-gallery:app-page-screens",
+   "tags": [
+    "back"
+   ]
+  },
+  {
+   "@id": "urn:ujg:solid-app-gallery:app-page-t15",
+   "@type": "Transition",
+   "label": "Close the step",
+   "from": "urn:ujg:solid-app-gallery:app-page-walk",
+   "to": "urn:ujg:solid-app-gallery:app-page-journey-tab",
+   "tags": [
+    "back"
+   ]
+  },
+  {
+   "@id": "urn:ujg:solid-app-gallery:app-page-t16",
+   "@type": "Transition",
+   "label": "Click “Screens”",
+   "from": "urn:ujg:solid-app-gallery:app-page-journey-tab",
+   "to": "urn:ujg:solid-app-gallery:app-page-screens",
+   "tags": [
+    "back"
+   ]
+  },
+  {
+   "@id": "urn:ujg:solid-app-gallery:app-page-t17",
+   "@type": "Transition",
+   "label": "Click “Changes”",
+   "from": "urn:ujg:solid-app-gallery:app-page-screens",
+   "to": "urn:ujg:solid-app-gallery:app-page-changes"
+  },
+  {
+   "@id": "urn:ujg:solid-app-gallery:app-page-t18",
+   "@type": "Transition",
+   "label": "Click “Screens”",
+   "from": "urn:ujg:solid-app-gallery:app-page-changes",
+   "to": "urn:ujg:solid-app-gallery:app-page-screens",
+   "tags": [
+    "back"
+   ]
+  },
+  {
+   "@id": "urn:ujg:solid-app-gallery:app-page-t19",
+   "@type": "Transition",
+   "label": "Click “Bookmark”",
+   "from": "urn:ujg:solid-app-gallery:app-page-screens",
+   "to": "urn:ujg:solid-app-gallery:app-page-bookmark"
+  },
+  {
+   "@id": "urn:ujg:solid-app-gallery:app-page-t20",
+   "@type": "Transition",
+   "label": "The button says “Bookmarked”",
+   "from": "urn:ujg:solid-app-gallery:app-page-bookmark",
+   "to": "urn:ujg:solid-app-gallery:app-page-screens",
+   "tags": [
+    "back"
+   ]
+  },
+  {
+   "@id": "urn:ujg:solid-app-gallery:app-page-t21",
+   "@type": "Transition",
+   "label": "Click “…”",
+   "from": "urn:ujg:solid-app-gallery:app-page-screens",
+   "to": "urn:ujg:solid-app-gallery:app-page-menu"
+  },
+  {
+   "@id": "urn:ujg:solid-app-gallery:app-page-t22",
+   "@type": "Transition",
+   "label": "“View RDF”",
+   "from": "urn:ujg:solid-app-gallery:app-page-menu",
+   "to": "urn:ujg:solid-app-gallery:app-page-rdf"
+  },
+  {
+   "@id": "urn:ujg:solid-app-gallery:app-page-t23",
+   "@type": "Transition",
+   "label": "Close the window",
+   "from": "urn:ujg:solid-app-gallery:app-page-rdf",
+   "to": "urn:ujg:solid-app-gallery:app-page-screens",
+   "tags": [
+    "back"
+   ]
+  },
+  {
+   "@id": "urn:ujg:solid-app-gallery:app-page-t24",
+   "@type": "Transition",
+   "label": "“Suggest removal”",
+   "from": "urn:ujg:solid-app-gallery:app-page-menu",
+   "to": "urn:ujg:solid-app-gallery:app-page-removal"
+  },
+  {
+   "@id": "urn:ujg:solid-app-gallery:app-page-t25",
+   "@type": "Transition",
+   "label": "Sent or given up",
+   "from": "urn:ujg:solid-app-gallery:app-page-removal",
+   "to": "urn:ujg:solid-app-gallery:app-page-screens",
+   "tags": [
+    "back"
+   ]
+  },
+  {
+   "@id": "urn:ujg:solid-app-gallery:app-page-t26",
+   "@type": "Transition",
+   "label": "Close the menu",
+   "from": "urn:ujg:solid-app-gallery:app-page-menu",
+   "to": "urn:ujg:solid-app-gallery:app-page-screens",
+   "tags": [
+    "cancel"
+   ]
+  },
+  {
+   "@id": "urn:ujg:solid-app-gallery:app-page-t27",
+   "@type": "Transition",
+   "label": "Signed in: “Upload screenshots”",
+   "from": "urn:ujg:solid-app-gallery:app-page-screens",
+   "to": "urn:ujg:solid-app-gallery:app-page-upload"
+  },
+  {
+   "@id": "urn:ujg:solid-app-gallery:app-page-t28",
+   "@type": "Transition",
+   "label": "Done",
+   "from": "urn:ujg:solid-app-gallery:app-page-upload",
+   "to": "urn:ujg:solid-app-gallery:app-page-screens",
+   "tags": [
+    "back"
+   ]
+  },
+  {
+   "@id": "urn:ujg:solid-app-gallery:app-page-t29",
+   "@type": "Transition",
+   "label": "Moderators: change the entry",
+   "from": "urn:ujg:solid-app-gallery:app-page-screens",
+   "to": "urn:ujg:solid-app-gallery:app-page-curate"
+  },
+  {
+   "@id": "urn:ujg:solid-app-gallery:app-page-t30",
+   "@type": "Transition",
+   "label": "Done",
+   "from": "urn:ujg:solid-app-gallery:app-page-curate",
+   "to": "urn:ujg:solid-app-gallery:app-page-screens",
+   "tags": [
+    "back"
+   ]
+  },
+  {
+   "@id": "urn:ujg:solid-app-gallery:app-page-t31",
+   "@type": "Transition",
+   "label": "Taken off the list",
+   "from": "urn:ujg:solid-app-gallery:app-page-curate",
+   "to": "urn:ujg:solid-app-gallery:app-page-unlisted"
+  },
+  {
+   "@id": "urn:ujg:solid-app-gallery:app-page-t32",
+   "@type": "Transition",
+   "label": "Moderators: put it back on the list",
+   "from": "urn:ujg:solid-app-gallery:app-page-unlisted",
+   "to": "urn:ujg:solid-app-gallery:app-page-curate"
+  },
+  {
+   "@id": "urn:ujg:solid-app-gallery:app-page-t33",
+   "@type": "Transition",
+   "label": "Leave the page",
+   "from": "urn:ujg:solid-app-gallery:app-page-unlisted",
+   "to": "urn:ujg:solid-app-gallery:app-page-back-exit",
+   "tags": [
+    "back"
+   ]
+  },
+  {
+   "@id": "urn:ujg:solid-app-gallery:app-page-t34",
+   "@type": "Transition",
+   "label": "Click the author’s name",
+   "from": "urn:ujg:solid-app-gallery:app-page-screens",
+   "to": "urn:ujg:solid-app-gallery:app-page-author-exit"
+  },
+  {
+   "@id": "urn:ujg:solid-app-gallery:app-page-t35",
+   "@type": "Transition",
+   "label": "Click “Open / Sign in”",
+   "from": "urn:ujg:solid-app-gallery:app-page-screens",
+   "to": "urn:ujg:solid-app-gallery:app-page-website-exit",
+   "tags": [
+    "primary",
+    "outcome"
+   ]
+  },
+  {
+   "@id": "urn:ujg:solid-app-gallery:app-page-t36",
+   "@type": "Transition",
+   "label": "Click “Repository”",
+   "from": "urn:ujg:solid-app-gallery:app-page-screens",
+   "to": "urn:ujg:solid-app-gallery:app-page-repository-exit"
+  },
+  {
+   "@id": "urn:ujg:solid-app-gallery:app-page-t37",
+   "@type": "Transition",
+   "label": "Leave the page",
+   "from": "urn:ujg:solid-app-gallery:app-page-screens",
+   "to": "urn:ujg:solid-app-gallery:app-page-back-exit",
+   "tags": [
+    "back"
+   ]
+  },
+  {
+   "@id": "urn:ujg:solid-app-gallery:app-page-t38",
+   "@type": "Transition",
+   "label": "Go to “Discover”",
+   "from": "urn:ujg:solid-app-gallery:app-page-not-found",
+   "to": "urn:ujg:solid-app-gallery:app-page-back-exit",
+   "tags": [
+    "back"
+   ]
+  },
+  {
+   "@id": "urn:ujg:solid-app-gallery:app-page-journey",
+   "@type": "Journey",
+   "label": "Look at an app",
+   "defaultEntryRef": "urn:ujg:solid-app-gallery:app-page-card-entry",
+   "entryRefs": [
+    "urn:ujg:solid-app-gallery:app-page-card-entry",
+    "urn:ujg:solid-app-gallery:app-page-wrong-entry"
+   ],
+   "stateRefs": [
+    "urn:ujg:solid-app-gallery:app-page-screens",
+    "urn:ujg:solid-app-gallery:app-page-not-found",
+    "urn:ujg:solid-app-gallery:app-page-no-screens",
+    "urn:ujg:solid-app-gallery:app-page-wide",
+    "urn:ujg:solid-app-gallery:app-page-menu",
+    "urn:ujg:solid-app-gallery:app-page-rdf",
+    "urn:ujg:solid-app-gallery:app-page-data",
+    "urn:ujg:solid-app-gallery:app-page-journey-tab",
+    "urn:ujg:solid-app-gallery:app-page-journey-failed",
+    "urn:ujg:solid-app-gallery:app-page-unlisted",
+    "urn:ujg:solid-app-gallery:app-page-walk",
+    "urn:ujg:solid-app-gallery:app-page-changes",
+    "urn:ujg:solid-app-gallery:app-page-screen",
+    "urn:ujg:solid-app-gallery:app-page-upload",
+    "urn:ujg:solid-app-gallery:app-page-removal",
+    "urn:ujg:solid-app-gallery:app-page-bookmark",
+    "urn:ujg:solid-app-gallery:app-page-curate"
+   ],
+   "transitionRefs": [
+    "urn:ujg:solid-app-gallery:app-page-t1",
+    "urn:ujg:solid-app-gallery:app-page-t2",
+    "urn:ujg:solid-app-gallery:app-page-t3",
+    "urn:ujg:solid-app-gallery:app-page-t4",
+    "urn:ujg:solid-app-gallery:app-page-t5",
+    "urn:ujg:solid-app-gallery:app-page-t6",
+    "urn:ujg:solid-app-gallery:app-page-t7",
+    "urn:ujg:solid-app-gallery:app-page-t8",
+    "urn:ujg:solid-app-gallery:app-page-t9",
+    "urn:ujg:solid-app-gallery:app-page-t10",
+    "urn:ujg:solid-app-gallery:app-page-t11",
+    "urn:ujg:solid-app-gallery:app-page-t12",
+    "urn:ujg:solid-app-gallery:app-page-t13",
+    "urn:ujg:solid-app-gallery:app-page-t14",
+    "urn:ujg:solid-app-gallery:app-page-t15",
+    "urn:ujg:solid-app-gallery:app-page-t16",
+    "urn:ujg:solid-app-gallery:app-page-t17",
+    "urn:ujg:solid-app-gallery:app-page-t18",
+    "urn:ujg:solid-app-gallery:app-page-t19",
+    "urn:ujg:solid-app-gallery:app-page-t20",
+    "urn:ujg:solid-app-gallery:app-page-t21",
+    "urn:ujg:solid-app-gallery:app-page-t22",
+    "urn:ujg:solid-app-gallery:app-page-t23",
+    "urn:ujg:solid-app-gallery:app-page-t24",
+    "urn:ujg:solid-app-gallery:app-page-t25",
+    "urn:ujg:solid-app-gallery:app-page-t26",
+    "urn:ujg:solid-app-gallery:app-page-t27",
+    "urn:ujg:solid-app-gallery:app-page-t28",
+    "urn:ujg:solid-app-gallery:app-page-t29",
+    "urn:ujg:solid-app-gallery:app-page-t30",
+    "urn:ujg:solid-app-gallery:app-page-t31",
+    "urn:ujg:solid-app-gallery:app-page-t32",
+    "urn:ujg:solid-app-gallery:app-page-t33",
+    "urn:ujg:solid-app-gallery:app-page-t34",
+    "urn:ujg:solid-app-gallery:app-page-t35",
+    "urn:ujg:solid-app-gallery:app-page-t36",
+    "urn:ujg:solid-app-gallery:app-page-t37",
+    "urn:ujg:solid-app-gallery:app-page-t38"
+   ],
+   "exitRefs": [
+    "urn:ujg:solid-app-gallery:app-page-author-exit",
+    "urn:ujg:solid-app-gallery:app-page-website-exit",
+    "urn:ujg:solid-app-gallery:app-page-repository-exit",
+    "urn:ujg:solid-app-gallery:app-page-back-exit"
+   ]
+  },
+  {
+   "@id": "urn:ujg:solid-app-gallery:walk-open-entry",
+   "@type": "JourneyEntry",
+   "label": "Open a journey in the tab “User journey”",
+   "stateRef": "urn:ujg:solid-app-gallery:walk-tree"
+  },
+  {
+   "@id": "urn:ujg:solid-app-gallery:walk-tree",
+   "@type": "State",
+   "label": "Tree of journeys and steps; a search field, a filter for where a step takes place, buttons to open and close everything"
+  },
+  {
+   "@id": "urn:ujg:solid-app-gallery:walk-flow",
+   "@type": "State",
+   "label": "The same journey drawn as boxes and arrows"
+  },
+  {
+   "@id": "urn:ujg:solid-app-gallery:walk-inspector",
+   "@type": "State",
+   "label": "A step is selected: its picture, what it says, the ways on, the requests to the pod and the comments"
+  },
+  {
+   "@id": "urn:ujg:solid-app-gallery:walk-step",
+   "@type": "State",
+   "label": "Step in a large window: the picture with “Before” and “Next”; the tabs “Comments”, “Data” and “Steps”"
+  },
+  {
+   "@id": "urn:ujg:solid-app-gallery:walk-original",
+   "@type": "State",
+   "label": "The picture in its original size"
+  },
+  {
+   "@id": "urn:ujg:solid-app-gallery:walk-comment",
+   "@type": "CompositeState",
+   "label": "Write a comment on a step",
+   "subjourneyRefs": [
+    "urn:ujg:solid-app-gallery:comment-journey"
+   ]
+  },
+  {
+   "@id": "urn:ujg:solid-app-gallery:walk-closed-exit",
+   "@type": "JourneyExit",
+   "label": "Back on the app’s page"
+  },
+  {
+   "@id": "urn:ujg:solid-app-gallery:walk-t1",
+   "@type": "Transition",
+   "label": "Switch to the flow view",
+   "from": "urn:ujg:solid-app-gallery:walk-tree",
+   "to": "urn:ujg:solid-app-gallery:walk-flow"
+  },
+  {
+   "@id": "urn:ujg:solid-app-gallery:walk-t2",
+   "@type": "Transition",
+   "label": "Switch to the tree",
+   "from": "urn:ujg:solid-app-gallery:walk-flow",
+   "to": "urn:ujg:solid-app-gallery:walk-tree",
+   "tags": [
+    "back"
+   ]
+  },
+  {
+   "@id": "urn:ujg:solid-app-gallery:walk-t3",
+   "@type": "Transition",
+   "label": "Search for a step, or show only some places",
+   "from": "urn:ujg:solid-app-gallery:walk-tree",
+   "to": "urn:ujg:solid-app-gallery:walk-tree"
+  },
+  {
+   "@id": "urn:ujg:solid-app-gallery:walk-t4",
+   "@type": "Transition",
+   "label": "Click a step",
+   "from": "urn:ujg:solid-app-gallery:walk-tree",
+   "to": "urn:ujg:solid-app-gallery:walk-inspector",
+   "tags": [
+    "primary"
+   ]
+  },
+  {
+   "@id": "urn:ujg:solid-app-gallery:walk-t5",
+   "@type": "Transition",
+   "label": "Click a box",
+   "from": "urn:ujg:solid-app-gallery:walk-flow",
+   "to": "urn:ujg:solid-app-gallery:walk-inspector"
+  },
+  {
+   "@id": "urn:ujg:solid-app-gallery:walk-t6",
+   "@type": "Transition",
+   "label": "Click the picture",
+   "from": "urn:ujg:solid-app-gallery:walk-inspector",
+   "to": "urn:ujg:solid-app-gallery:walk-step",
+   "tags": [
+    "primary"
+   ]
+  },
+  {
+   "@id": "urn:ujg:solid-app-gallery:walk-t7",
+   "@type": "Transition",
+   "label": "Pick another step",
+   "from": "urn:ujg:solid-app-gallery:walk-inspector",
+   "to": "urn:ujg:solid-app-gallery:walk-tree",
+   "tags": [
+    "back"
+   ]
+  },
+  {
+   "@id": "urn:ujg:solid-app-gallery:walk-t8",
+   "@type": "Transition",
+   "label": "Go to the previous or the next screen",
+   "from": "urn:ujg:solid-app-gallery:walk-step",
+   "to": "urn:ujg:solid-app-gallery:walk-step",
+   "tags": [
+    "primary"
+   ]
+  },
+  {
+   "@id": "urn:ujg:solid-app-gallery:walk-t9",
+   "@type": "Transition",
+   "label": "Show the original size",
+   "from": "urn:ujg:solid-app-gallery:walk-step",
+   "to": "urn:ujg:solid-app-gallery:walk-original"
+  },
+  {
+   "@id": "urn:ujg:solid-app-gallery:walk-t10",
+   "@type": "Transition",
+   "label": "Back to the fitted size",
+   "from": "urn:ujg:solid-app-gallery:walk-original",
+   "to": "urn:ujg:solid-app-gallery:walk-step",
+   "tags": [
+    "back"
+   ]
+  },
+  {
+   "@id": "urn:ujg:solid-app-gallery:walk-t11",
+   "@type": "Transition",
+   "label": "Write below “Comments”",
+   "from": "urn:ujg:solid-app-gallery:walk-inspector",
+   "to": "urn:ujg:solid-app-gallery:walk-comment"
+  },
+  {
+   "@id": "urn:ujg:solid-app-gallery:walk-t12",
+   "@type": "Transition",
+   "label": "Write below “Comments”",
+   "from": "urn:ujg:solid-app-gallery:walk-step",
+   "to": "urn:ujg:solid-app-gallery:walk-comment"
+  },
+  {
+   "@id": "urn:ujg:solid-app-gallery:walk-t13",
+   "@type": "Transition",
+   "label": "Posted or given up",
+   "from": "urn:ujg:solid-app-gallery:walk-comment",
+   "to": "urn:ujg:solid-app-gallery:walk-step",
+   "tags": [
+    "back"
+   ]
+  },
+  {
+   "@id": "urn:ujg:solid-app-gallery:walk-t14",
+   "@type": "Transition",
+   "label": "Close the window",
+   "from": "urn:ujg:solid-app-gallery:walk-step",
+   "to": "urn:ujg:solid-app-gallery:walk-tree",
+   "tags": [
+    "back"
+   ]
+  },
+  {
+   "@id": "urn:ujg:solid-app-gallery:walk-t15",
+   "@type": "Transition",
+   "label": "Click another tab",
+   "from": "urn:ujg:solid-app-gallery:walk-tree",
+   "to": "urn:ujg:solid-app-gallery:walk-closed-exit",
+   "tags": [
+    "back",
+    "outcome"
+   ]
+  },
+  {
+   "@id": "urn:ujg:solid-app-gallery:walk-journey",
+   "@type": "Journey",
+   "label": "Walk through an app’s user journey",
+   "defaultEntryRef": "urn:ujg:solid-app-gallery:walk-open-entry",
+   "entryRefs": [
+    "urn:ujg:solid-app-gallery:walk-open-entry"
+   ],
+   "stateRefs": [
+    "urn:ujg:solid-app-gallery:walk-tree",
+    "urn:ujg:solid-app-gallery:walk-flow",
+    "urn:ujg:solid-app-gallery:walk-inspector",
+    "urn:ujg:solid-app-gallery:walk-step",
+    "urn:ujg:solid-app-gallery:walk-original",
+    "urn:ujg:solid-app-gallery:walk-comment"
+   ],
+   "transitionRefs": [
+    "urn:ujg:solid-app-gallery:walk-t1",
+    "urn:ujg:solid-app-gallery:walk-t2",
+    "urn:ujg:solid-app-gallery:walk-t3",
+    "urn:ujg:solid-app-gallery:walk-t4",
+    "urn:ujg:solid-app-gallery:walk-t5",
+    "urn:ujg:solid-app-gallery:walk-t6",
+    "urn:ujg:solid-app-gallery:walk-t7",
+    "urn:ujg:solid-app-gallery:walk-t8",
+    "urn:ujg:solid-app-gallery:walk-t9",
+    "urn:ujg:solid-app-gallery:walk-t10",
+    "urn:ujg:solid-app-gallery:walk-t11",
+    "urn:ujg:solid-app-gallery:walk-t12",
+    "urn:ujg:solid-app-gallery:walk-t13",
+    "urn:ujg:solid-app-gallery:walk-t14",
+    "urn:ujg:solid-app-gallery:walk-t15"
+   ],
+   "exitRefs": [
+    "urn:ujg:solid-app-gallery:walk-closed-exit"
+   ]
+  },
+  {
+   "@id": "urn:ujg:solid-app-gallery:changes-start-entry",
+   "@type": "JourneyEntry",
+   "label": "Click “Changes” on an app’s page",
+   "stateRef": "urn:ujg:solid-app-gallery:changes-intro"
+  },
+  {
+   "@id": "urn:ujg:solid-app-gallery:changes-intro",
+   "@type": "State",
+   "label": "Signed out: the page explains that the gallery remembers your pod, you use the app, and then you see every file it created, changed or deleted"
+  },
+  {
+   "@id": "urn:ujg:solid-app-gallery:changes-signin",
+   "@type": "CompositeState",
+   "label": "Sign in with a Solid provider",
+   "subjourneyRefs": [
+    "urn:ujg:solid-app-gallery:signin-journey"
+   ]
+  },
+  {
+   "@id": "urn:ujg:solid-app-gallery:changes-ready",
+   "@type": "State",
+   "label": "“Remember my pod”; it looks at the whole pod, or only at the folders chosen"
+  },
+  {
+   "@id": "urn:ujg:solid-app-gallery:changes-folders",
+   "@type": "State",
+   "label": "List of the pod’s folders with “All” and “None”"
+  },
+  {
+   "@id": "urn:ujg:solid-app-gallery:changes-reading",
+   "@type": "State",
+   "label": "The pod is being read, with the number of files so far and “Cancel”; the gallery only reads, it never writes here"
+  },
+  {
+   "@id": "urn:ujg:solid-app-gallery:changes-unreadable",
+   "@type": "State",
+   "label": "The pod could not be read; nothing was changed"
+  },
+  {
+   "@id": "urn:ujg:solid-app-gallery:changes-remembered",
+   "@type": "State",
+   "label": "The files are remembered in this browser; “Show what changed” and a button that opens the app"
+  },
+  {
+   "@id": "urn:ujg:solid-app-gallery:changes-result",
+   "@type": "State",
+   "label": "What was created, changed and deleted, file by file, with the values that came or went"
+  },
+  {
+   "@id": "urn:ujg:solid-app-gallery:changes-detail",
+   "@type": "State",
+   "label": "The rest of the list; changed access rights stand under “Who has access”"
+  },
+  {
+   "@id": "urn:ujg:solid-app-gallery:changes-nothing",
+   "@type": "State",
+   "label": "The app left no trace in the files looked at"
+  },
+  {
+   "@id": "urn:ujg:solid-app-gallery:changes-done-exit",
+   "@type": "JourneyExit",
+   "label": "Back on the app’s page; result and memory stay in this browser until deleted or signed out"
+  },
+  {
+   "@id": "urn:ujg:solid-app-gallery:changes-t1",
+   "@type": "Transition",
+   "label": "“Log in to your pod”",
+   "from": "urn:ujg:solid-app-gallery:changes-intro",
+   "to": "urn:ujg:solid-app-gallery:changes-signin",
+   "tags": [
+    "primary"
+   ]
+  },
+  {
+   "@id": "urn:ujg:solid-app-gallery:changes-t2",
+   "@type": "Transition",
+   "label": "Signed in",
+   "from": "urn:ujg:solid-app-gallery:changes-signin",
+   "to": "urn:ujg:solid-app-gallery:changes-ready",
+   "tags": [
+    "primary"
+   ]
+  },
+  {
+   "@id": "urn:ujg:solid-app-gallery:changes-t3",
+   "@type": "Transition",
+   "label": "Click another tab",
+   "from": "urn:ujg:solid-app-gallery:changes-intro",
+   "to": "urn:ujg:solid-app-gallery:changes-done-exit",
+   "tags": [
+    "cancel"
+   ]
+  },
+  {
+   "@id": "urn:ujg:solid-app-gallery:changes-t4",
+   "@type": "Transition",
+   "label": "Choose folders",
+   "from": "urn:ujg:solid-app-gallery:changes-ready",
+   "to": "urn:ujg:solid-app-gallery:changes-folders"
+  },
+  {
+   "@id": "urn:ujg:solid-app-gallery:changes-t5",
+   "@type": "Transition",
+   "label": "Folders chosen",
+   "from": "urn:ujg:solid-app-gallery:changes-folders",
+   "to": "urn:ujg:solid-app-gallery:changes-ready",
+   "tags": [
+    "back"
+   ]
+  },
+  {
+   "@id": "urn:ujg:solid-app-gallery:changes-t6",
+   "@type": "Transition",
+   "label": "“Remember my pod”",
+   "from": "urn:ujg:solid-app-gallery:changes-ready",
+   "to": "urn:ujg:solid-app-gallery:changes-reading",
+   "tags": [
+    "primary"
+   ]
+  },
+  {
+   "@id": "urn:ujg:solid-app-gallery:changes-t7",
+   "@type": "Transition",
+   "label": "“Cancel”",
+   "from": "urn:ujg:solid-app-gallery:changes-reading",
+   "to": "urn:ujg:solid-app-gallery:changes-ready",
+   "tags": [
+    "cancel"
+   ]
+  },
+  {
+   "@id": "urn:ujg:solid-app-gallery:changes-t8",
+   "@type": "Transition",
+   "label": "The pod refuses or does not answer",
+   "from": "urn:ujg:solid-app-gallery:changes-reading",
+   "to": "urn:ujg:solid-app-gallery:changes-unreadable",
+   "tags": [
+    "error"
+   ]
+  },
+  {
+   "@id": "urn:ujg:solid-app-gallery:changes-t9",
+   "@type": "Transition",
+   "label": "Try again",
+   "from": "urn:ujg:solid-app-gallery:changes-unreadable",
+   "to": "urn:ujg:solid-app-gallery:changes-ready",
+   "tags": [
+    "back"
+   ]
+  },
+  {
+   "@id": "urn:ujg:solid-app-gallery:changes-t10",
+   "@type": "Transition",
+   "label": "Every file read",
+   "from": "urn:ujg:solid-app-gallery:changes-reading",
+   "to": "urn:ujg:solid-app-gallery:changes-remembered",
+   "tags": [
+    "primary"
+   ]
+  },
+  {
+   "@id": "urn:ujg:solid-app-gallery:changes-t11",
+   "@type": "Transition",
+   "label": "Open the app and use it",
+   "from": "urn:ujg:solid-app-gallery:changes-remembered",
+   "to": "urn:ujg:solid-app-gallery:changes-remembered",
+   "tags": [
+    "primary"
+   ]
+  },
+  {
+   "@id": "urn:ujg:solid-app-gallery:changes-t12",
+   "@type": "Transition",
+   "label": "“Show what changed”: the pod is read again and compared",
+   "from": "urn:ujg:solid-app-gallery:changes-remembered",
+   "to": "urn:ujg:solid-app-gallery:changes-result",
+   "tags": [
+    "primary"
+   ]
+  },
+  {
+   "@id": "urn:ujg:solid-app-gallery:changes-t13",
+   "@type": "Transition",
+   "label": "“Show what changed”, and nothing is different",
+   "from": "urn:ujg:solid-app-gallery:changes-remembered",
+   "to": "urn:ujg:solid-app-gallery:changes-nothing"
+  },
+  {
+   "@id": "urn:ujg:solid-app-gallery:changes-t14",
+   "@type": "Transition",
+   "label": "“Stop watching”",
+   "from": "urn:ujg:solid-app-gallery:changes-remembered",
+   "to": "urn:ujg:solid-app-gallery:changes-ready",
+   "tags": [
+    "delete"
+   ]
+  },
+  {
+   "@id": "urn:ujg:solid-app-gallery:changes-t15",
+   "@type": "Transition",
+   "label": "Use the app some more",
+   "from": "urn:ujg:solid-app-gallery:changes-nothing",
+   "to": "urn:ujg:solid-app-gallery:changes-remembered",
+   "tags": [
+    "back"
+   ]
+  },
+  {
+   "@id": "urn:ujg:solid-app-gallery:changes-t16",
+   "@type": "Transition",
+   "label": "Scroll down",
+   "from": "urn:ujg:solid-app-gallery:changes-result",
+   "to": "urn:ujg:solid-app-gallery:changes-detail"
+  },
+  {
+   "@id": "urn:ujg:solid-app-gallery:changes-t17",
+   "@type": "Transition",
+   "label": "Scroll up",
+   "from": "urn:ujg:solid-app-gallery:changes-detail",
+   "to": "urn:ujg:solid-app-gallery:changes-result",
+   "tags": [
+    "back"
+   ]
+  },
+  {
+   "@id": "urn:ujg:solid-app-gallery:changes-t18",
+   "@type": "Transition",
+   "label": "“Delete this result”",
+   "from": "urn:ujg:solid-app-gallery:changes-result",
+   "to": "urn:ujg:solid-app-gallery:changes-result",
+   "tags": [
+    "delete"
+   ]
+  },
+  {
+   "@id": "urn:ujg:solid-app-gallery:changes-t19",
+   "@type": "Transition",
+   "label": "Click another tab",
+   "from": "urn:ujg:solid-app-gallery:changes-result",
+   "to": "urn:ujg:solid-app-gallery:changes-done-exit",
+   "tags": [
+    "back",
+    "outcome"
+   ]
+  },
+  {
+   "@id": "urn:ujg:solid-app-gallery:changes-t20",
+   "@type": "Transition",
+   "label": "Click another tab",
+   "from": "urn:ujg:solid-app-gallery:changes-nothing",
+   "to": "urn:ujg:solid-app-gallery:changes-done-exit",
+   "tags": [
+    "back"
+   ]
+  },
+  {
+   "@id": "urn:ujg:solid-app-gallery:changes-journey",
+   "@type": "Journey",
+   "label": "See what an app changes in the own pod",
+   "defaultEntryRef": "urn:ujg:solid-app-gallery:changes-start-entry",
+   "entryRefs": [
+    "urn:ujg:solid-app-gallery:changes-start-entry"
+   ],
+   "stateRefs": [
+    "urn:ujg:solid-app-gallery:changes-intro",
+    "urn:ujg:solid-app-gallery:changes-signin",
+    "urn:ujg:solid-app-gallery:changes-ready",
+    "urn:ujg:solid-app-gallery:changes-folders",
+    "urn:ujg:solid-app-gallery:changes-reading",
+    "urn:ujg:solid-app-gallery:changes-unreadable",
+    "urn:ujg:solid-app-gallery:changes-remembered",
+    "urn:ujg:solid-app-gallery:changes-result",
+    "urn:ujg:solid-app-gallery:changes-detail",
+    "urn:ujg:solid-app-gallery:changes-nothing"
+   ],
+   "transitionRefs": [
+    "urn:ujg:solid-app-gallery:changes-t1",
+    "urn:ujg:solid-app-gallery:changes-t2",
+    "urn:ujg:solid-app-gallery:changes-t3",
+    "urn:ujg:solid-app-gallery:changes-t4",
+    "urn:ujg:solid-app-gallery:changes-t5",
+    "urn:ujg:solid-app-gallery:changes-t6",
+    "urn:ujg:solid-app-gallery:changes-t7",
+    "urn:ujg:solid-app-gallery:changes-t8",
+    "urn:ujg:solid-app-gallery:changes-t9",
+    "urn:ujg:solid-app-gallery:changes-t10",
+    "urn:ujg:solid-app-gallery:changes-t11",
+    "urn:ujg:solid-app-gallery:changes-t12",
+    "urn:ujg:solid-app-gallery:changes-t13",
+    "urn:ujg:solid-app-gallery:changes-t14",
+    "urn:ujg:solid-app-gallery:changes-t15",
+    "urn:ujg:solid-app-gallery:changes-t16",
+    "urn:ujg:solid-app-gallery:changes-t17",
+    "urn:ujg:solid-app-gallery:changes-t18",
+    "urn:ujg:solid-app-gallery:changes-t19",
+    "urn:ujg:solid-app-gallery:changes-t20"
+   ],
+   "exitRefs": [
+    "urn:ujg:solid-app-gallery:changes-done-exit"
+   ]
+  },
+  {
+   "@id": "urn:ujg:solid-app-gallery:screen-open-entry",
+   "@type": "JourneyEntry",
+   "label": "Click a picture",
+   "stateRef": "urn:ujg:solid-app-gallery:screen-view"
+  },
+  {
+   "@id": "urn:ujg:solid-app-gallery:screen-view",
+   "@type": "State",
+   "label": "The screen in full, the app’s name, its place in the row, “Bookmark”, and a side panel with “Comments” and “Data”"
+  },
+  {
+   "@id": "urn:ujg:solid-app-gallery:screen-phone",
+   "@type": "State",
+   "label": "On a phone the picture fills the page; “Comments” opens the panel from below"
+  },
+  {
+   "@id": "urn:ujg:solid-app-gallery:screen-data",
+   "@type": "State",
+   "label": "“Data on this screen”: the boxes people drew, with the kind of data each one shows"
+  },
+  {
+   "@id": "urn:ujg:solid-app-gallery:screen-comment",
+   "@type": "CompositeState",
+   "label": "Write a public comment",
+   "subjourneyRefs": [
+    "urn:ujg:solid-app-gallery:comment-journey"
+   ]
+  },
+  {
+   "@id": "urn:ujg:solid-app-gallery:screen-note",
+   "@type": "CompositeState",
+   "label": "Write a private note",
+   "subjourneyRefs": [
+    "urn:ujg:solid-app-gallery:note-journey"
+   ]
+  },
+  {
+   "@id": "urn:ujg:solid-app-gallery:screen-mark",
+   "@type": "CompositeState",
+   "label": "Mark data on the screen",
+   "subjourneyRefs": [
+    "urn:ujg:solid-app-gallery:mark-journey"
+   ]
+  },
+  {
+   "@id": "urn:ujg:solid-app-gallery:screen-closed-exit",
+   "@type": "JourneyExit",
+   "label": "Back where the picture was opened"
+  },
+  {
+   "@id": "urn:ujg:solid-app-gallery:screen-t1",
+   "@type": "Transition",
+   "label": "“Previous” or “Next”, the arrow keys, or a swipe",
+   "from": "urn:ujg:solid-app-gallery:screen-view",
+   "to": "urn:ujg:solid-app-gallery:screen-view",
+   "tags": [
+    "primary"
+   ]
+  },
+  {
+   "@id": "urn:ujg:solid-app-gallery:screen-t2",
+   "@type": "Transition",
+   "label": "Open it on a phone",
+   "from": "urn:ujg:solid-app-gallery:screen-view",
+   "to": "urn:ujg:solid-app-gallery:screen-phone"
+  },
+  {
+   "@id": "urn:ujg:solid-app-gallery:screen-t3",
+   "@type": "Transition",
+   "label": "“Comments”",
+   "from": "urn:ujg:solid-app-gallery:screen-phone",
+   "to": "urn:ujg:solid-app-gallery:screen-view",
+   "tags": [
+    "primary"
+   ]
+  },
+  {
+   "@id": "urn:ujg:solid-app-gallery:screen-t4",
+   "@type": "Transition",
+   "label": "Write below “Comments”",
+   "from": "urn:ujg:solid-app-gallery:screen-view",
+   "to": "urn:ujg:solid-app-gallery:screen-comment",
+   "tags": [
+    "primary"
+   ]
+  },
+  {
+   "@id": "urn:ujg:solid-app-gallery:screen-t5",
+   "@type": "Transition",
+   "label": "Posted or given up",
+   "from": "urn:ujg:solid-app-gallery:screen-comment",
+   "to": "urn:ujg:solid-app-gallery:screen-view",
+   "tags": [
+    "back"
+   ]
+  },
+  {
+   "@id": "urn:ujg:solid-app-gallery:screen-t6",
+   "@type": "Transition",
+   "label": "Switch the panel to “Private”",
+   "from": "urn:ujg:solid-app-gallery:screen-view",
+   "to": "urn:ujg:solid-app-gallery:screen-note"
+  },
+  {
+   "@id": "urn:ujg:solid-app-gallery:screen-t7",
+   "@type": "Transition",
+   "label": "Switch back to “All”",
+   "from": "urn:ujg:solid-app-gallery:screen-note",
+   "to": "urn:ujg:solid-app-gallery:screen-view",
+   "tags": [
+    "back"
+   ]
+  },
+  {
+   "@id": "urn:ujg:solid-app-gallery:screen-t8",
+   "@type": "Transition",
+   "label": "Click “Data”",
+   "from": "urn:ujg:solid-app-gallery:screen-view",
+   "to": "urn:ujg:solid-app-gallery:screen-data"
+  },
+  {
+   "@id": "urn:ujg:solid-app-gallery:screen-t9",
+   "@type": "Transition",
+   "label": "Click “Comments”",
+   "from": "urn:ujg:solid-app-gallery:screen-data",
+   "to": "urn:ujg:solid-app-gallery:screen-view",
+   "tags": [
+    "back"
+   ]
+  },
+  {
+   "@id": "urn:ujg:solid-app-gallery:screen-t10",
+   "@type": "Transition",
+   "label": "“Mark data”",
+   "from": "urn:ujg:solid-app-gallery:screen-data",
+   "to": "urn:ujg:solid-app-gallery:screen-mark",
+   "tags": [
+    "primary"
+   ]
+  },
+  {
+   "@id": "urn:ujg:solid-app-gallery:screen-t11",
+   "@type": "Transition",
+   "label": "Saved or given up",
+   "from": "urn:ujg:solid-app-gallery:screen-mark",
+   "to": "urn:ujg:solid-app-gallery:screen-data",
+   "tags": [
+    "back"
+   ]
+  },
+  {
+   "@id": "urn:ujg:solid-app-gallery:screen-t12",
+   "@type": "Transition",
+   "label": "Close, or press Escape",
+   "from": "urn:ujg:solid-app-gallery:screen-view",
+   "to": "urn:ujg:solid-app-gallery:screen-closed-exit",
+   "tags": [
+    "back",
+    "outcome"
+   ]
+  },
+  {
+   "@id": "urn:ujg:solid-app-gallery:screen-journey",
+   "@type": "Journey",
+   "label": "Look at one screen",
+   "defaultEntryRef": "urn:ujg:solid-app-gallery:screen-open-entry",
+   "entryRefs": [
+    "urn:ujg:solid-app-gallery:screen-open-entry"
+   ],
+   "stateRefs": [
+    "urn:ujg:solid-app-gallery:screen-view",
+    "urn:ujg:solid-app-gallery:screen-phone",
+    "urn:ujg:solid-app-gallery:screen-data",
+    "urn:ujg:solid-app-gallery:screen-comment",
+    "urn:ujg:solid-app-gallery:screen-note",
+    "urn:ujg:solid-app-gallery:screen-mark"
+   ],
+   "transitionRefs": [
+    "urn:ujg:solid-app-gallery:screen-t1",
+    "urn:ujg:solid-app-gallery:screen-t2",
+    "urn:ujg:solid-app-gallery:screen-t3",
+    "urn:ujg:solid-app-gallery:screen-t4",
+    "urn:ujg:solid-app-gallery:screen-t5",
+    "urn:ujg:solid-app-gallery:screen-t6",
+    "urn:ujg:solid-app-gallery:screen-t7",
+    "urn:ujg:solid-app-gallery:screen-t8",
+    "urn:ujg:solid-app-gallery:screen-t9",
+    "urn:ujg:solid-app-gallery:screen-t10",
+    "urn:ujg:solid-app-gallery:screen-t11",
+    "urn:ujg:solid-app-gallery:screen-t12"
+   ],
+   "exitRefs": [
+    "urn:ujg:solid-app-gallery:screen-closed-exit"
+   ]
+  },
+  {
+   "@id": "urn:ujg:solid-app-gallery:comment-start-entry",
+   "@type": "JourneyEntry",
+   "label": "Open the comments of a screen or a step",
+   "stateRef": "urn:ujg:solid-app-gallery:comment-empty"
+  },
+  {
+   "@id": "urn:ujg:solid-app-gallery:comment-thread-entry",
+   "@type": "JourneyEntry",
+   "label": "Open comments that others have written to",
+   "stateRef": "urn:ujg:solid-app-gallery:comment-list"
+  },
+  {
+   "@id": "urn:ujg:solid-app-gallery:comment-empty",
+   "@type": "State",
+   "label": "“Start a public discussion”"
+  },
+  {
+   "@id": "urn:ujg:solid-app-gallery:comment-list",
+   "@type": "State",
+   "label": "The public comments with name, picture and date, oldest first"
+  },
+  {
+   "@id": "urn:ujg:solid-app-gallery:comment-out",
+   "@type": "State",
+   "label": "Signed out: the field can be read, but the button says “Log in”"
+  },
+  {
+   "@id": "urn:ujg:solid-app-gallery:comment-signin",
+   "@type": "CompositeState",
+   "label": "Sign in with a Solid provider",
+   "subjourneyRefs": [
+    "urn:ujg:solid-app-gallery:signin-journey"
+   ]
+  },
+  {
+   "@id": "urn:ujg:solid-app-gallery:comment-draft",
+   "@type": "State",
+   "label": "Text in “Start a discussion, or paste a GitHub issue link…”"
+  },
+  {
+   "@id": "urn:ujg:solid-app-gallery:comment-issue-link",
+   "@type": "State",
+   "label": "A link to a GitHub issue is pasted; it becomes an entry that names the issue"
+  },
+  {
+   "@id": "urn:ujg:solid-app-gallery:comment-saving",
+   "@type": "State",
+   "label": "The comment is saved in the gallery’s pod, and the people who take part are notified in their inboxes"
+  },
+  {
+   "@id": "urn:ujg:solid-app-gallery:comment-failed",
+   "@type": "State",
+   "label": "“Saving comment failed: …”; the text is still in the field"
+  },
+  {
+   "@id": "urn:ujg:solid-app-gallery:comment-saved",
+   "@type": "State",
+   "label": "The comment is in the list, for everyone to read"
+  },
+  {
+   "@id": "urn:ujg:solid-app-gallery:comment-issue-form",
+   "@type": "State",
+   "label": "GitHub’s form for a new issue in the app’s repository, filled in with the public comments"
+  },
+  {
+   "@id": "urn:ujg:solid-app-gallery:comment-confirm",
+   "@type": "State",
+   "label": "Moderators: “Delete this comment?”"
+  },
+  {
+   "@id": "urn:ujg:solid-app-gallery:comment-done-exit",
+   "@type": "JourneyExit",
+   "label": "Comments closed"
+  },
+  {
+   "@id": "urn:ujg:solid-app-gallery:comment-t1",
+   "@type": "Transition",
+   "label": "Write something",
+   "from": "urn:ujg:solid-app-gallery:comment-empty",
+   "to": "urn:ujg:solid-app-gallery:comment-draft",
+   "tags": [
+    "primary"
+   ]
+  },
+  {
+   "@id": "urn:ujg:solid-app-gallery:comment-t2",
+   "@type": "Transition",
+   "label": "Write an answer",
+   "from": "urn:ujg:solid-app-gallery:comment-list",
+   "to": "urn:ujg:solid-app-gallery:comment-draft",
+   "tags": [
+    "primary"
+   ]
+  },
+  {
+   "@id": "urn:ujg:solid-app-gallery:comment-t3",
+   "@type": "Transition",
+   "label": "Not signed in",
+   "from": "urn:ujg:solid-app-gallery:comment-empty",
+   "to": "urn:ujg:solid-app-gallery:comment-out"
+  },
+  {
+   "@id": "urn:ujg:solid-app-gallery:comment-t4",
+   "@type": "Transition",
+   "label": "Not signed in",
+   "from": "urn:ujg:solid-app-gallery:comment-list",
+   "to": "urn:ujg:solid-app-gallery:comment-out"
+  },
+  {
+   "@id": "urn:ujg:solid-app-gallery:comment-t5",
+   "@type": "Transition",
+   "label": "“Log in”",
+   "from": "urn:ujg:solid-app-gallery:comment-out",
+   "to": "urn:ujg:solid-app-gallery:comment-signin",
+   "tags": [
+    "primary"
+   ]
+  },
+  {
+   "@id": "urn:ujg:solid-app-gallery:comment-t6",
+   "@type": "Transition",
+   "label": "Signed in; go back to the screen",
+   "from": "urn:ujg:solid-app-gallery:comment-signin",
+   "to": "urn:ujg:solid-app-gallery:comment-list",
+   "tags": [
+    "primary"
+   ]
+  },
+  {
+   "@id": "urn:ujg:solid-app-gallery:comment-t7",
+   "@type": "Transition",
+   "label": "Paste the address of a GitHub issue",
+   "from": "urn:ujg:solid-app-gallery:comment-draft",
+   "to": "urn:ujg:solid-app-gallery:comment-issue-link"
+  },
+  {
+   "@id": "urn:ujg:solid-app-gallery:comment-t8",
+   "@type": "Transition",
+   "label": "“Post”",
+   "from": "urn:ujg:solid-app-gallery:comment-draft",
+   "to": "urn:ujg:solid-app-gallery:comment-saving",
+   "tags": [
+    "primary",
+    "pod-write"
+   ]
+  },
+  {
+   "@id": "urn:ujg:solid-app-gallery:comment-t9",
+   "@type": "Transition",
+   "label": "“Post”",
+   "from": "urn:ujg:solid-app-gallery:comment-issue-link",
+   "to": "urn:ujg:solid-app-gallery:comment-saving",
+   "tags": [
+    "pod-write"
+   ]
+  },
+  {
+   "@id": "urn:ujg:solid-app-gallery:comment-t10",
+   "@type": "Transition",
+   "label": "Saved",
+   "from": "urn:ujg:solid-app-gallery:comment-saving",
+   "to": "urn:ujg:solid-app-gallery:comment-saved",
+   "tags": [
+    "primary"
+   ]
+  },
+  {
+   "@id": "urn:ujg:solid-app-gallery:comment-t11",
+   "@type": "Transition",
+   "label": "The gallery’s pod refuses",
+   "from": "urn:ujg:solid-app-gallery:comment-saving",
+   "to": "urn:ujg:solid-app-gallery:comment-failed",
+   "tags": [
+    "error"
+   ]
+  },
+  {
+   "@id": "urn:ujg:solid-app-gallery:comment-t12",
+   "@type": "Transition",
+   "label": "“Post” again",
+   "from": "urn:ujg:solid-app-gallery:comment-failed",
+   "to": "urn:ujg:solid-app-gallery:comment-saving"
+  },
+  {
+   "@id": "urn:ujg:solid-app-gallery:comment-t13",
+   "@type": "Transition",
+   "label": "Write another one",
+   "from": "urn:ujg:solid-app-gallery:comment-saved",
+   "to": "urn:ujg:solid-app-gallery:comment-draft"
+  },
+  {
+   "@id": "urn:ujg:solid-app-gallery:comment-t14",
+   "@type": "Transition",
+   "label": "Close",
+   "from": "urn:ujg:solid-app-gallery:comment-saved",
+   "to": "urn:ujg:solid-app-gallery:comment-done-exit",
+   "tags": [
+    "primary",
+    "outcome"
+   ]
+  },
+  {
+   "@id": "urn:ujg:solid-app-gallery:comment-t15",
+   "@type": "Transition",
+   "label": "“Create issue”",
+   "from": "urn:ujg:solid-app-gallery:comment-list",
+   "to": "urn:ujg:solid-app-gallery:comment-issue-form"
+  },
+  {
+   "@id": "urn:ujg:solid-app-gallery:comment-t16",
+   "@type": "Transition",
+   "label": "Close the tab",
+   "from": "urn:ujg:solid-app-gallery:comment-issue-form",
+   "to": "urn:ujg:solid-app-gallery:comment-list",
+   "tags": [
+    "back"
+   ]
+  },
+  {
+   "@id": "urn:ujg:solid-app-gallery:comment-t17",
+   "@type": "Transition",
+   "label": "Moderators: click the bin next to a comment",
+   "from": "urn:ujg:solid-app-gallery:comment-list",
+   "to": "urn:ujg:solid-app-gallery:comment-confirm"
+  },
+  {
+   "@id": "urn:ujg:solid-app-gallery:comment-t18",
+   "@type": "Transition",
+   "label": "Delete it",
+   "from": "urn:ujg:solid-app-gallery:comment-confirm",
+   "to": "urn:ujg:solid-app-gallery:comment-list",
+   "tags": [
+    "delete",
+    "pod-write"
+   ]
+  },
+  {
+   "@id": "urn:ujg:solid-app-gallery:comment-t19",
+   "@type": "Transition",
+   "label": "Keep it",
+   "from": "urn:ujg:solid-app-gallery:comment-confirm",
+   "to": "urn:ujg:solid-app-gallery:comment-done-exit",
+   "tags": [
+    "cancel"
+   ]
+  },
+  {
+   "@id": "urn:ujg:solid-app-gallery:comment-t20",
+   "@type": "Transition",
+   "label": "Leave without posting",
+   "from": "urn:ujg:solid-app-gallery:comment-draft",
+   "to": "urn:ujg:solid-app-gallery:comment-done-exit",
+   "tags": [
+    "cancel"
+   ]
+  },
+  {
+   "@id": "urn:ujg:solid-app-gallery:comment-journey",
+   "@type": "Journey",
+   "label": "Write a public comment",
+   "defaultEntryRef": "urn:ujg:solid-app-gallery:comment-start-entry",
+   "entryRefs": [
+    "urn:ujg:solid-app-gallery:comment-start-entry",
+    "urn:ujg:solid-app-gallery:comment-thread-entry"
+   ],
+   "stateRefs": [
+    "urn:ujg:solid-app-gallery:comment-empty",
+    "urn:ujg:solid-app-gallery:comment-list",
+    "urn:ujg:solid-app-gallery:comment-out",
+    "urn:ujg:solid-app-gallery:comment-signin",
+    "urn:ujg:solid-app-gallery:comment-draft",
+    "urn:ujg:solid-app-gallery:comment-issue-link",
+    "urn:ujg:solid-app-gallery:comment-saving",
+    "urn:ujg:solid-app-gallery:comment-failed",
+    "urn:ujg:solid-app-gallery:comment-saved",
+    "urn:ujg:solid-app-gallery:comment-issue-form",
+    "urn:ujg:solid-app-gallery:comment-confirm"
+   ],
+   "transitionRefs": [
+    "urn:ujg:solid-app-gallery:comment-t1",
+    "urn:ujg:solid-app-gallery:comment-t2",
+    "urn:ujg:solid-app-gallery:comment-t3",
+    "urn:ujg:solid-app-gallery:comment-t4",
+    "urn:ujg:solid-app-gallery:comment-t5",
+    "urn:ujg:solid-app-gallery:comment-t6",
+    "urn:ujg:solid-app-gallery:comment-t7",
+    "urn:ujg:solid-app-gallery:comment-t8",
+    "urn:ujg:solid-app-gallery:comment-t9",
+    "urn:ujg:solid-app-gallery:comment-t10",
+    "urn:ujg:solid-app-gallery:comment-t11",
+    "urn:ujg:solid-app-gallery:comment-t12",
+    "urn:ujg:solid-app-gallery:comment-t13",
+    "urn:ujg:solid-app-gallery:comment-t14",
+    "urn:ujg:solid-app-gallery:comment-t15",
+    "urn:ujg:solid-app-gallery:comment-t16",
+    "urn:ujg:solid-app-gallery:comment-t17",
+    "urn:ujg:solid-app-gallery:comment-t18",
+    "urn:ujg:solid-app-gallery:comment-t19",
+    "urn:ujg:solid-app-gallery:comment-t20"
+   ],
+   "exitRefs": [
+    "urn:ujg:solid-app-gallery:comment-done-exit"
+   ]
+  },
+  {
+   "@id": "urn:ujg:solid-app-gallery:note-start-entry",
+   "@type": "JourneyEntry",
+   "label": "Switch the comments to “Private”",
+   "stateRef": "urn:ujg:solid-app-gallery:note-empty"
+  },
+  {
+   "@id": "urn:ujg:solid-app-gallery:note-empty",
+   "@type": "State",
+   "label": "“Private notes”: only you can see them, they are kept in your own pod"
+  },
+  {
+   "@id": "urn:ujg:solid-app-gallery:note-draft",
+   "@type": "State",
+   "label": "Text in “Add a private note…”"
+  },
+  {
+   "@id": "urn:ujg:solid-app-gallery:note-saving",
+   "@type": "State",
+   "label": "The note is saved in the own pod, in a folder that only its owner may read"
+  },
+  {
+   "@id": "urn:ujg:solid-app-gallery:note-refused",
+   "@type": "State",
+   "label": "The pod would not make the note private, so it was not saved"
+  },
+  {
+   "@id": "urn:ujg:solid-app-gallery:note-saved",
+   "@type": "State",
+   "label": "The note is in the list; nobody is notified"
+  },
+  {
+   "@id": "urn:ujg:solid-app-gallery:note-confirm",
+   "@type": "State",
+   "label": "“Delete this comment?”"
+  },
+  {
+   "@id": "urn:ujg:solid-app-gallery:note-done-exit",
+   "@type": "JourneyExit",
+   "label": "Back to the public comments"
+  },
+  {
+   "@id": "urn:ujg:solid-app-gallery:note-t1",
+   "@type": "Transition",
+   "label": "Write something",
+   "from": "urn:ujg:solid-app-gallery:note-empty",
+   "to": "urn:ujg:solid-app-gallery:note-draft",
+   "tags": [
+    "primary"
+   ]
+  },
+  {
+   "@id": "urn:ujg:solid-app-gallery:note-t2",
+   "@type": "Transition",
+   "label": "“Post”",
+   "from": "urn:ujg:solid-app-gallery:note-draft",
+   "to": "urn:ujg:solid-app-gallery:note-saving",
+   "tags": [
+    "primary",
+    "pod-write"
+   ]
+  },
+  {
+   "@id": "urn:ujg:solid-app-gallery:note-t3",
+   "@type": "Transition",
+   "label": "Saved",
+   "from": "urn:ujg:solid-app-gallery:note-saving",
+   "to": "urn:ujg:solid-app-gallery:note-saved",
+   "tags": [
+    "primary"
+   ]
+  },
+  {
+   "@id": "urn:ujg:solid-app-gallery:note-t4",
+   "@type": "Transition",
+   "label": "The folder cannot be closed to others",
+   "from": "urn:ujg:solid-app-gallery:note-saving",
+   "to": "urn:ujg:solid-app-gallery:note-refused",
+   "tags": [
+    "error"
+   ]
+  },
+  {
+   "@id": "urn:ujg:solid-app-gallery:note-t5",
+   "@type": "Transition",
+   "label": "Try again",
+   "from": "urn:ujg:solid-app-gallery:note-refused",
+   "to": "urn:ujg:solid-app-gallery:note-draft",
+   "tags": [
+    "back"
+   ]
+  },
+  {
+   "@id": "urn:ujg:solid-app-gallery:note-t6",
+   "@type": "Transition",
+   "label": "Click the bin next to the note",
+   "from": "urn:ujg:solid-app-gallery:note-saved",
+   "to": "urn:ujg:solid-app-gallery:note-confirm"
+  },
+  {
+   "@id": "urn:ujg:solid-app-gallery:note-t7",
+   "@type": "Transition",
+   "label": "Delete it",
+   "from": "urn:ujg:solid-app-gallery:note-confirm",
+   "to": "urn:ujg:solid-app-gallery:note-empty",
+   "tags": [
+    "delete",
+    "pod-write"
+   ]
+  },
+  {
+   "@id": "urn:ujg:solid-app-gallery:note-t8",
+   "@type": "Transition",
+   "label": "Keep it",
+   "from": "urn:ujg:solid-app-gallery:note-confirm",
+   "to": "urn:ujg:solid-app-gallery:note-saved",
+   "tags": [
+    "cancel"
+   ]
+  },
+  {
+   "@id": "urn:ujg:solid-app-gallery:note-t9",
+   "@type": "Transition",
+   "label": "Click “All”",
+   "from": "urn:ujg:solid-app-gallery:note-saved",
+   "to": "urn:ujg:solid-app-gallery:note-done-exit",
+   "tags": [
+    "back",
+    "outcome"
+   ]
+  },
+  {
+   "@id": "urn:ujg:solid-app-gallery:note-t10",
+   "@type": "Transition",
+   "label": "Click “All”",
+   "from": "urn:ujg:solid-app-gallery:note-empty",
+   "to": "urn:ujg:solid-app-gallery:note-done-exit",
+   "tags": [
+    "back"
+   ]
+  },
+  {
+   "@id": "urn:ujg:solid-app-gallery:note-t11",
+   "@type": "Transition",
+   "label": "Leave without saving",
+   "from": "urn:ujg:solid-app-gallery:note-draft",
+   "to": "urn:ujg:solid-app-gallery:note-done-exit",
+   "tags": [
+    "cancel"
+   ]
+  },
+  {
+   "@id": "urn:ujg:solid-app-gallery:note-journey",
+   "@type": "Journey",
+   "label": "Write a private note",
+   "defaultEntryRef": "urn:ujg:solid-app-gallery:note-start-entry",
+   "entryRefs": [
+    "urn:ujg:solid-app-gallery:note-start-entry"
+   ],
+   "stateRefs": [
+    "urn:ujg:solid-app-gallery:note-empty",
+    "urn:ujg:solid-app-gallery:note-draft",
+    "urn:ujg:solid-app-gallery:note-saving",
+    "urn:ujg:solid-app-gallery:note-refused",
+    "urn:ujg:solid-app-gallery:note-saved",
+    "urn:ujg:solid-app-gallery:note-confirm"
+   ],
+   "transitionRefs": [
+    "urn:ujg:solid-app-gallery:note-t1",
+    "urn:ujg:solid-app-gallery:note-t2",
+    "urn:ujg:solid-app-gallery:note-t3",
+    "urn:ujg:solid-app-gallery:note-t4",
+    "urn:ujg:solid-app-gallery:note-t5",
+    "urn:ujg:solid-app-gallery:note-t6",
+    "urn:ujg:solid-app-gallery:note-t7",
+    "urn:ujg:solid-app-gallery:note-t8",
+    "urn:ujg:solid-app-gallery:note-t9",
+    "urn:ujg:solid-app-gallery:note-t10",
+    "urn:ujg:solid-app-gallery:note-t11"
+   ],
+   "exitRefs": [
+    "urn:ujg:solid-app-gallery:note-done-exit"
+   ]
+  },
+  {
+   "@id": "urn:ujg:solid-app-gallery:mark-start-entry",
+   "@type": "JourneyEntry",
+   "label": "“Mark data”",
+   "stateRef": "urn:ujg:solid-app-gallery:mark-ready"
+  },
+  {
+   "@id": "urn:ujg:solid-app-gallery:mark-signin",
+   "@type": "CompositeState",
+   "label": "Sign in with a Solid provider",
+   "subjourneyRefs": [
+    "urn:ujg:solid-app-gallery:signin-journey"
+   ]
+  },
+  {
+   "@id": "urn:ujg:solid-app-gallery:mark-ready",
+   "@type": "State",
+   "label": "“Drag a box around a piece of data on the screenshot”"
+  },
+  {
+   "@id": "urn:ujg:solid-app-gallery:mark-form",
+   "@type": "State",
+   "label": "“What does this region show?”: a term to choose, “App shows it” or “User can edit it”, and a note"
+  },
+  {
+   "@id": "urn:ujg:solid-app-gallery:mark-terms",
+   "@type": "State",
+   "label": "Suggested classes and properties from known vocabularies; an own address can be used as well"
+  },
+  {
+   "@id": "urn:ujg:solid-app-gallery:mark-saving",
+   "@type": "State",
+   "label": "The box is saved in the gallery’s pod and the gallery’s owner is notified"
+  },
+  {
+   "@id": "urn:ujg:solid-app-gallery:mark-refused",
+   "@type": "State",
+   "label": "The gallery’s pod refused the write; the form stays open"
+  },
+  {
+   "@id": "urn:ujg:solid-app-gallery:mark-saved",
+   "@type": "State",
+   "label": "The box is on the picture, and the kind of data stands in the list"
+  },
+  {
+   "@id": "urn:ujg:solid-app-gallery:mark-confirm",
+   "@type": "State",
+   "label": "A question whether the box should be removed"
+  },
+  {
+   "@id": "urn:ujg:solid-app-gallery:mark-done-exit",
+   "@type": "JourneyExit",
+   "label": "Back on “Data on this screen”"
+  },
+  {
+   "@id": "urn:ujg:solid-app-gallery:mark-t1",
+   "@type": "Transition",
+   "label": "Not signed in",
+   "from": "urn:ujg:solid-app-gallery:mark-ready",
+   "to": "urn:ujg:solid-app-gallery:mark-signin",
+   "tags": [
+    "primary"
+   ]
+  },
+  {
+   "@id": "urn:ujg:solid-app-gallery:mark-t2",
+   "@type": "Transition",
+   "label": "Signed in; open the screen again",
+   "from": "urn:ujg:solid-app-gallery:mark-signin",
+   "to": "urn:ujg:solid-app-gallery:mark-ready",
+   "tags": [
+    "back"
+   ]
+  },
+  {
+   "@id": "urn:ujg:solid-app-gallery:mark-t3",
+   "@type": "Transition",
+   "label": "Drag a box",
+   "from": "urn:ujg:solid-app-gallery:mark-ready",
+   "to": "urn:ujg:solid-app-gallery:mark-form",
+   "tags": [
+    "primary"
+   ]
+  },
+  {
+   "@id": "urn:ujg:solid-app-gallery:mark-t4",
+   "@type": "Transition",
+   "label": "“Cancel”",
+   "from": "urn:ujg:solid-app-gallery:mark-ready",
+   "to": "urn:ujg:solid-app-gallery:mark-done-exit",
+   "tags": [
+    "cancel"
+   ]
+  },
+  {
+   "@id": "urn:ujg:solid-app-gallery:mark-t5",
+   "@type": "Transition",
+   "label": "Type what it is",
+   "from": "urn:ujg:solid-app-gallery:mark-form",
+   "to": "urn:ujg:solid-app-gallery:mark-terms",
+   "tags": [
+    "primary"
+   ]
+  },
+  {
+   "@id": "urn:ujg:solid-app-gallery:mark-t6",
+   "@type": "Transition",
+   "label": "Pick a term",
+   "from": "urn:ujg:solid-app-gallery:mark-terms",
+   "to": "urn:ujg:solid-app-gallery:mark-form",
+   "tags": [
+    "primary"
+   ]
+  },
+  {
+   "@id": "urn:ujg:solid-app-gallery:mark-t7",
+   "@type": "Transition",
+   "label": "“Save region”",
+   "from": "urn:ujg:solid-app-gallery:mark-form",
+   "to": "urn:ujg:solid-app-gallery:mark-saving",
+   "tags": [
+    "primary",
+    "pod-write"
+   ]
+  },
+  {
+   "@id": "urn:ujg:solid-app-gallery:mark-t8",
+   "@type": "Transition",
+   "label": "“Cancel”",
+   "from": "urn:ujg:solid-app-gallery:mark-form",
+   "to": "urn:ujg:solid-app-gallery:mark-ready",
+   "tags": [
+    "cancel"
+   ]
+  },
+  {
+   "@id": "urn:ujg:solid-app-gallery:mark-t9",
+   "@type": "Transition",
+   "label": "Saved",
+   "from": "urn:ujg:solid-app-gallery:mark-saving",
+   "to": "urn:ujg:solid-app-gallery:mark-saved",
+   "tags": [
+    "primary"
+   ]
+  },
+  {
+   "@id": "urn:ujg:solid-app-gallery:mark-t10",
+   "@type": "Transition",
+   "label": "No right to write, or the sign-in has expired",
+   "from": "urn:ujg:solid-app-gallery:mark-saving",
+   "to": "urn:ujg:solid-app-gallery:mark-refused",
+   "tags": [
+    "error"
+   ]
+  },
+  {
+   "@id": "urn:ujg:solid-app-gallery:mark-t11",
+   "@type": "Transition",
+   "label": "Try again",
+   "from": "urn:ujg:solid-app-gallery:mark-refused",
+   "to": "urn:ujg:solid-app-gallery:mark-form",
+   "tags": [
+    "back"
+   ]
+  },
+  {
+   "@id": "urn:ujg:solid-app-gallery:mark-t12",
+   "@type": "Transition",
+   "label": "Mark the next piece of data",
+   "from": "urn:ujg:solid-app-gallery:mark-saved",
+   "to": "urn:ujg:solid-app-gallery:mark-ready"
+  },
+  {
+   "@id": "urn:ujg:solid-app-gallery:mark-t13",
+   "@type": "Transition",
+   "label": "Click the bin next to the own box",
+   "from": "urn:ujg:solid-app-gallery:mark-saved",
+   "to": "urn:ujg:solid-app-gallery:mark-confirm"
+  },
+  {
+   "@id": "urn:ujg:solid-app-gallery:mark-t14",
+   "@type": "Transition",
+   "label": "Remove it",
+   "from": "urn:ujg:solid-app-gallery:mark-confirm",
+   "to": "urn:ujg:solid-app-gallery:mark-done-exit",
+   "tags": [
+    "delete",
+    "pod-write"
+   ]
+  },
+  {
+   "@id": "urn:ujg:solid-app-gallery:mark-t15",
+   "@type": "Transition",
+   "label": "Keep it",
+   "from": "urn:ujg:solid-app-gallery:mark-confirm",
+   "to": "urn:ujg:solid-app-gallery:mark-saved",
+   "tags": [
+    "cancel"
+   ]
+  },
+  {
+   "@id": "urn:ujg:solid-app-gallery:mark-t16",
+   "@type": "Transition",
+   "label": "Finish",
+   "from": "urn:ujg:solid-app-gallery:mark-saved",
+   "to": "urn:ujg:solid-app-gallery:mark-done-exit",
+   "tags": [
+    "primary",
+    "outcome"
+   ]
+  },
+  {
+   "@id": "urn:ujg:solid-app-gallery:mark-journey",
+   "@type": "Journey",
+   "label": "Mark data on a screen",
+   "defaultEntryRef": "urn:ujg:solid-app-gallery:mark-start-entry",
+   "entryRefs": [
+    "urn:ujg:solid-app-gallery:mark-start-entry"
+   ],
+   "stateRefs": [
+    "urn:ujg:solid-app-gallery:mark-signin",
+    "urn:ujg:solid-app-gallery:mark-ready",
+    "urn:ujg:solid-app-gallery:mark-form",
+    "urn:ujg:solid-app-gallery:mark-terms",
+    "urn:ujg:solid-app-gallery:mark-saving",
+    "urn:ujg:solid-app-gallery:mark-refused",
+    "urn:ujg:solid-app-gallery:mark-saved",
+    "urn:ujg:solid-app-gallery:mark-confirm"
+   ],
+   "transitionRefs": [
+    "urn:ujg:solid-app-gallery:mark-t1",
+    "urn:ujg:solid-app-gallery:mark-t2",
+    "urn:ujg:solid-app-gallery:mark-t3",
+    "urn:ujg:solid-app-gallery:mark-t4",
+    "urn:ujg:solid-app-gallery:mark-t5",
+    "urn:ujg:solid-app-gallery:mark-t6",
+    "urn:ujg:solid-app-gallery:mark-t7",
+    "urn:ujg:solid-app-gallery:mark-t8",
+    "urn:ujg:solid-app-gallery:mark-t9",
+    "urn:ujg:solid-app-gallery:mark-t10",
+    "urn:ujg:solid-app-gallery:mark-t11",
+    "urn:ujg:solid-app-gallery:mark-t12",
+    "urn:ujg:solid-app-gallery:mark-t13",
+    "urn:ujg:solid-app-gallery:mark-t14",
+    "urn:ujg:solid-app-gallery:mark-t15",
+    "urn:ujg:solid-app-gallery:mark-t16"
+   ],
+   "exitRefs": [
+    "urn:ujg:solid-app-gallery:mark-done-exit"
+   ]
+  },
+  {
+   "@id": "urn:ujg:solid-app-gallery:bookmarks-save-entry",
+   "@type": "JourneyEntry",
+   "label": "Click “Bookmark” on a card, an app or a screen",
+   "stateRef": "urn:ujg:solid-app-gallery:bookmarks-marked"
+  },
+  {
+   "@id": "urn:ujg:solid-app-gallery:bookmarks-list-entry",
+   "@type": "JourneyEntry",
+   "label": "Click “Bookmarks” at the top",
+   "stateRef": "urn:ujg:solid-app-gallery:bookmarks-list"
+  },
+  {
+   "@id": "urn:ujg:solid-app-gallery:bookmarks-marked",
+   "@type": "State",
+   "label": "The button says “Bookmarked” and the number at the top goes up; signed out it is kept in this browser, signed in in the own pod"
+  },
+  {
+   "@id": "urn:ujg:solid-app-gallery:bookmarks-list",
+   "@type": "State",
+   "label": "“Bookmarks”: the saved apps and screens, with their number"
+  },
+  {
+   "@id": "urn:ujg:solid-app-gallery:bookmarks-empty",
+   "@type": "State",
+   "label": "“No bookmarks yet”"
+  },
+  {
+   "@id": "urn:ujg:solid-app-gallery:bookmarks-app-exit",
+   "@type": "JourneyExit",
+   "label": "A saved app or screen"
+  },
+  {
+   "@id": "urn:ujg:solid-app-gallery:bookmarks-browse-exit",
+   "@type": "JourneyExit",
+   "label": "“Discover”"
+  },
+  {
+   "@id": "urn:ujg:solid-app-gallery:bookmarks-stay-exit",
+   "@type": "JourneyExit",
+   "label": "Go on where you were"
+  },
+  {
+   "@id": "urn:ujg:solid-app-gallery:bookmarks-t1",
+   "@type": "Transition",
+   "label": "Click “Bookmarks” at the top",
+   "from": "urn:ujg:solid-app-gallery:bookmarks-marked",
+   "to": "urn:ujg:solid-app-gallery:bookmarks-list"
+  },
+  {
+   "@id": "urn:ujg:solid-app-gallery:bookmarks-t2",
+   "@type": "Transition",
+   "label": "Go on",
+   "from": "urn:ujg:solid-app-gallery:bookmarks-marked",
+   "to": "urn:ujg:solid-app-gallery:bookmarks-stay-exit",
+   "tags": [
+    "primary",
+    "outcome"
+   ]
+  },
+  {
+   "@id": "urn:ujg:solid-app-gallery:bookmarks-t3",
+   "@type": "Transition",
+   "label": "Click again to remove the bookmark",
+   "from": "urn:ujg:solid-app-gallery:bookmarks-marked",
+   "to": "urn:ujg:solid-app-gallery:bookmarks-stay-exit",
+   "tags": [
+    "delete",
+    "pod-write"
+   ]
+  },
+  {
+   "@id": "urn:ujg:solid-app-gallery:bookmarks-t4",
+   "@type": "Transition",
+   "label": "Open one",
+   "from": "urn:ujg:solid-app-gallery:bookmarks-list",
+   "to": "urn:ujg:solid-app-gallery:bookmarks-app-exit",
+   "tags": [
+    "primary",
+    "outcome"
+   ]
+  },
+  {
+   "@id": "urn:ujg:solid-app-gallery:bookmarks-t5",
+   "@type": "Transition",
+   "label": "“Remove bookmark” in the card’s menu",
+   "from": "urn:ujg:solid-app-gallery:bookmarks-list",
+   "to": "urn:ujg:solid-app-gallery:bookmarks-list",
+   "tags": [
+    "delete",
+    "pod-write"
+   ]
+  },
+  {
+   "@id": "urn:ujg:solid-app-gallery:bookmarks-t6",
+   "@type": "Transition",
+   "label": "The last one was removed",
+   "from": "urn:ujg:solid-app-gallery:bookmarks-list",
+   "to": "urn:ujg:solid-app-gallery:bookmarks-empty"
+  },
+  {
+   "@id": "urn:ujg:solid-app-gallery:bookmarks-t7",
+   "@type": "Transition",
+   "label": "“Browse apps”",
+   "from": "urn:ujg:solid-app-gallery:bookmarks-empty",
+   "to": "urn:ujg:solid-app-gallery:bookmarks-browse-exit",
+   "tags": [
+    "primary"
+   ]
+  },
+  {
+   "@id": "urn:ujg:solid-app-gallery:bookmarks-t8",
+   "@type": "Transition",
+   "label": "Click “Discover”",
+   "from": "urn:ujg:solid-app-gallery:bookmarks-list",
+   "to": "urn:ujg:solid-app-gallery:bookmarks-browse-exit",
+   "tags": [
+    "back"
+   ]
+  },
+  {
+   "@id": "urn:ujg:solid-app-gallery:bookmarks-journey",
+   "@type": "Journey",
+   "label": "Keep and open bookmarks",
+   "defaultEntryRef": "urn:ujg:solid-app-gallery:bookmarks-save-entry",
+   "entryRefs": [
+    "urn:ujg:solid-app-gallery:bookmarks-save-entry",
+    "urn:ujg:solid-app-gallery:bookmarks-list-entry"
+   ],
+   "stateRefs": [
+    "urn:ujg:solid-app-gallery:bookmarks-marked",
+    "urn:ujg:solid-app-gallery:bookmarks-list",
+    "urn:ujg:solid-app-gallery:bookmarks-empty"
+   ],
+   "transitionRefs": [
+    "urn:ujg:solid-app-gallery:bookmarks-t1",
+    "urn:ujg:solid-app-gallery:bookmarks-t2",
+    "urn:ujg:solid-app-gallery:bookmarks-t3",
+    "urn:ujg:solid-app-gallery:bookmarks-t4",
+    "urn:ujg:solid-app-gallery:bookmarks-t5",
+    "urn:ujg:solid-app-gallery:bookmarks-t6",
+    "urn:ujg:solid-app-gallery:bookmarks-t7",
+    "urn:ujg:solid-app-gallery:bookmarks-t8"
+   ],
+   "exitRefs": [
+    "urn:ujg:solid-app-gallery:bookmarks-app-exit",
+    "urn:ujg:solid-app-gallery:bookmarks-browse-exit",
+    "urn:ujg:solid-app-gallery:bookmarks-stay-exit"
+   ]
+  },
+  {
+   "@id": "urn:ujg:solid-app-gallery:upload-start-entry",
+   "@type": "JourneyEntry",
+   "label": "“Upload screenshots”, or paste pictures",
+   "stateRef": "urn:ujg:solid-app-gallery:upload-sending"
+  },
+  {
+   "@id": "urn:ujg:solid-app-gallery:upload-manage-entry",
+   "@type": "JourneyEntry",
+   "label": "Look at the own pictures of an app",
+   "stateRef": "urn:ujg:solid-app-gallery:upload-mine"
+  },
+  {
+   "@id": "urn:ujg:solid-app-gallery:upload-sending",
+   "@type": "State",
+   "label": "“Uploading…”: the pictures are saved in the own pod, readable for everyone, and the gallery is notified"
+  },
+  {
+   "@id": "urn:ujg:solid-app-gallery:upload-failed",
+   "@type": "State",
+   "label": "“Upload failed: …”"
+  },
+  {
+   "@id": "urn:ujg:solid-app-gallery:upload-flows",
+   "@type": "State",
+   "label": "“Assign flows”: pick a task, for example “Login” or “Dashboard”, and click the pictures that show it; pictures of others cannot be changed"
+  },
+  {
+   "@id": "urn:ujg:solid-app-gallery:upload-mine",
+   "@type": "State",
+   "label": "The own pictures on the app’s page, with their controls; others see them in the gallery once a moderator has published them"
+  },
+  {
+   "@id": "urn:ujg:solid-app-gallery:upload-one",
+   "@type": "State",
+   "label": "“Edit flows”: a window with the tasks that this one picture shows"
+  },
+  {
+   "@id": "urn:ujg:solid-app-gallery:upload-order",
+   "@type": "State",
+   "label": "A picture is dragged to another place; “Order saved ✓”"
+  },
+  {
+   "@id": "urn:ujg:solid-app-gallery:upload-replaced",
+   "@type": "State",
+   "label": "“Screenshot replaced ✓”; a line in the comments says that there is a new version"
+  },
+  {
+   "@id": "urn:ujg:solid-app-gallery:upload-confirm",
+   "@type": "State",
+   "label": "“Delete this screenshot?”"
+  },
+  {
+   "@id": "urn:ujg:solid-app-gallery:upload-done-exit",
+   "@type": "JourneyExit",
+   "label": "Pictures added"
+  },
+  {
+   "@id": "urn:ujg:solid-app-gallery:upload-t1",
+   "@type": "Transition",
+   "label": "“Uploaded ✓”",
+   "from": "urn:ujg:solid-app-gallery:upload-sending",
+   "to": "urn:ujg:solid-app-gallery:upload-mine",
+   "tags": [
+    "primary",
+    "pod-write"
+   ]
+  },
+  {
+   "@id": "urn:ujg:solid-app-gallery:upload-t2",
+   "@type": "Transition",
+   "label": "The pod refuses, or the file is no picture",
+   "from": "urn:ujg:solid-app-gallery:upload-sending",
+   "to": "urn:ujg:solid-app-gallery:upload-failed",
+   "tags": [
+    "error"
+   ]
+  },
+  {
+   "@id": "urn:ujg:solid-app-gallery:upload-t3",
+   "@type": "Transition",
+   "label": "Pick the files again",
+   "from": "urn:ujg:solid-app-gallery:upload-failed",
+   "to": "urn:ujg:solid-app-gallery:upload-sending",
+   "tags": [
+    "back"
+   ]
+  },
+  {
+   "@id": "urn:ujg:solid-app-gallery:upload-t4",
+   "@type": "Transition",
+   "label": "Give up",
+   "from": "urn:ujg:solid-app-gallery:upload-failed",
+   "to": "urn:ujg:solid-app-gallery:upload-done-exit",
+   "tags": [
+    "cancel"
+   ]
+  },
+  {
+   "@id": "urn:ujg:solid-app-gallery:upload-t5",
+   "@type": "Transition",
+   "label": "“Assign flows”",
+   "from": "urn:ujg:solid-app-gallery:upload-mine",
+   "to": "urn:ujg:solid-app-gallery:upload-flows",
+   "tags": [
+    "primary"
+   ]
+  },
+  {
+   "@id": "urn:ujg:solid-app-gallery:upload-t6",
+   "@type": "Transition",
+   "label": "Click a picture",
+   "from": "urn:ujg:solid-app-gallery:upload-flows",
+   "to": "urn:ujg:solid-app-gallery:upload-flows",
+   "tags": [
+    "pod-write"
+   ]
+  },
+  {
+   "@id": "urn:ujg:solid-app-gallery:upload-t7",
+   "@type": "Transition",
+   "label": "“Done”",
+   "from": "urn:ujg:solid-app-gallery:upload-flows",
+   "to": "urn:ujg:solid-app-gallery:upload-mine",
+   "tags": [
+    "primary"
+   ]
+  },
+  {
+   "@id": "urn:ujg:solid-app-gallery:upload-t8",
+   "@type": "Transition",
+   "label": "Drag a picture",
+   "from": "urn:ujg:solid-app-gallery:upload-mine",
+   "to": "urn:ujg:solid-app-gallery:upload-order",
+   "tags": [
+    "pod-write"
+   ]
+  },
+  {
+   "@id": "urn:ujg:solid-app-gallery:upload-t9",
+   "@type": "Transition",
+   "label": "Go on",
+   "from": "urn:ujg:solid-app-gallery:upload-order",
+   "to": "urn:ujg:solid-app-gallery:upload-mine",
+   "tags": [
+    "back"
+   ]
+  },
+  {
+   "@id": "urn:ujg:solid-app-gallery:upload-t10",
+   "@type": "Transition",
+   "label": "“Upload a new version”",
+   "from": "urn:ujg:solid-app-gallery:upload-mine",
+   "to": "urn:ujg:solid-app-gallery:upload-replaced",
+   "tags": [
+    "pod-write"
+   ]
+  },
+  {
+   "@id": "urn:ujg:solid-app-gallery:upload-t11",
+   "@type": "Transition",
+   "label": "Go on",
+   "from": "urn:ujg:solid-app-gallery:upload-replaced",
+   "to": "urn:ujg:solid-app-gallery:upload-mine",
+   "tags": [
+    "back"
+   ]
+  },
+  {
+   "@id": "urn:ujg:solid-app-gallery:upload-t12",
+   "@type": "Transition",
+   "label": "“Edit flows” on one picture",
+   "from": "urn:ujg:solid-app-gallery:upload-mine",
+   "to": "urn:ujg:solid-app-gallery:upload-one"
+  },
+  {
+   "@id": "urn:ujg:solid-app-gallery:upload-t13",
+   "@type": "Transition",
+   "label": "“Save”",
+   "from": "urn:ujg:solid-app-gallery:upload-one",
+   "to": "urn:ujg:solid-app-gallery:upload-mine",
+   "tags": [
+    "primary",
+    "pod-write"
+   ]
+  },
+  {
+   "@id": "urn:ujg:solid-app-gallery:upload-t14",
+   "@type": "Transition",
+   "label": "Close the window",
+   "from": "urn:ujg:solid-app-gallery:upload-one",
+   "to": "urn:ujg:solid-app-gallery:upload-mine",
+   "tags": [
+    "cancel"
+   ]
+  },
+  {
+   "@id": "urn:ujg:solid-app-gallery:upload-t15",
+   "@type": "Transition",
+   "label": "“Delete screenshot”",
+   "from": "urn:ujg:solid-app-gallery:upload-mine",
+   "to": "urn:ujg:solid-app-gallery:upload-confirm"
+  },
+  {
+   "@id": "urn:ujg:solid-app-gallery:upload-t16",
+   "@type": "Transition",
+   "label": "Delete it",
+   "from": "urn:ujg:solid-app-gallery:upload-confirm",
+   "to": "urn:ujg:solid-app-gallery:upload-mine",
+   "tags": [
+    "delete",
+    "pod-write"
+   ]
+  },
+  {
+   "@id": "urn:ujg:solid-app-gallery:upload-t17",
+   "@type": "Transition",
+   "label": "Keep it",
+   "from": "urn:ujg:solid-app-gallery:upload-confirm",
+   "to": "urn:ujg:solid-app-gallery:upload-done-exit",
+   "tags": [
+    "cancel"
+   ]
+  },
+  {
+   "@id": "urn:ujg:solid-app-gallery:upload-t18",
+   "@type": "Transition",
+   "label": "Add more",
+   "from": "urn:ujg:solid-app-gallery:upload-mine",
+   "to": "urn:ujg:solid-app-gallery:upload-sending"
+  },
+  {
+   "@id": "urn:ujg:solid-app-gallery:upload-t19",
+   "@type": "Transition",
+   "label": "Finish",
+   "from": "urn:ujg:solid-app-gallery:upload-mine",
+   "to": "urn:ujg:solid-app-gallery:upload-done-exit",
+   "tags": [
+    "primary",
+    "outcome"
+   ]
+  },
+  {
+   "@id": "urn:ujg:solid-app-gallery:upload-journey",
+   "@type": "Journey",
+   "label": "Add screenshots to an app",
+   "defaultEntryRef": "urn:ujg:solid-app-gallery:upload-start-entry",
+   "entryRefs": [
+    "urn:ujg:solid-app-gallery:upload-start-entry",
+    "urn:ujg:solid-app-gallery:upload-manage-entry"
+   ],
+   "stateRefs": [
+    "urn:ujg:solid-app-gallery:upload-sending",
+    "urn:ujg:solid-app-gallery:upload-failed",
+    "urn:ujg:solid-app-gallery:upload-flows",
+    "urn:ujg:solid-app-gallery:upload-mine",
+    "urn:ujg:solid-app-gallery:upload-one",
+    "urn:ujg:solid-app-gallery:upload-order",
+    "urn:ujg:solid-app-gallery:upload-replaced",
+    "urn:ujg:solid-app-gallery:upload-confirm"
+   ],
+   "transitionRefs": [
+    "urn:ujg:solid-app-gallery:upload-t1",
+    "urn:ujg:solid-app-gallery:upload-t2",
+    "urn:ujg:solid-app-gallery:upload-t3",
+    "urn:ujg:solid-app-gallery:upload-t4",
+    "urn:ujg:solid-app-gallery:upload-t5",
+    "urn:ujg:solid-app-gallery:upload-t6",
+    "urn:ujg:solid-app-gallery:upload-t7",
+    "urn:ujg:solid-app-gallery:upload-t8",
+    "urn:ujg:solid-app-gallery:upload-t9",
+    "urn:ujg:solid-app-gallery:upload-t10",
+    "urn:ujg:solid-app-gallery:upload-t11",
+    "urn:ujg:solid-app-gallery:upload-t12",
+    "urn:ujg:solid-app-gallery:upload-t13",
+    "urn:ujg:solid-app-gallery:upload-t14",
+    "urn:ujg:solid-app-gallery:upload-t15",
+    "urn:ujg:solid-app-gallery:upload-t16",
+    "urn:ujg:solid-app-gallery:upload-t17",
+    "urn:ujg:solid-app-gallery:upload-t18",
+    "urn:ujg:solid-app-gallery:upload-t19"
+   ],
+   "exitRefs": [
+    "urn:ujg:solid-app-gallery:upload-done-exit"
+   ]
+  },
+  {
+   "@id": "urn:ujg:solid-app-gallery:removal-start-entry",
+   "@type": "JourneyEntry",
+   "label": "“Suggest removal” in the “…” menu",
+   "stateRef": "urn:ujg:solid-app-gallery:removal-form"
+  },
+  {
+   "@id": "urn:ujg:solid-app-gallery:removal-signin",
+   "@type": "CompositeState",
+   "label": "Sign in with a Solid provider",
+   "subjourneyRefs": [
+    "urn:ujg:solid-app-gallery:signin-journey"
+   ]
+  },
+  {
+   "@id": "urn:ujg:solid-app-gallery:removal-form",
+   "@type": "State",
+   "label": "A window with the app’s name and a field for the reason"
+  },
+  {
+   "@id": "urn:ujg:solid-app-gallery:removal-sent",
+   "@type": "State",
+   "label": "“Thanks — your suggestion was sent to the admin ✓”"
+  },
+  {
+   "@id": "urn:ujg:solid-app-gallery:removal-failed",
+   "@type": "State",
+   "label": "“Couldn't reach the admin inbox — please try again.”"
+  },
+  {
+   "@id": "urn:ujg:solid-app-gallery:removal-done-exit",
+   "@type": "JourneyExit",
+   "label": "Back on the app’s page; the app stays listed until a moderator decides"
+  },
+  {
+   "@id": "urn:ujg:solid-app-gallery:removal-t1",
+   "@type": "Transition",
+   "label": "Not signed in: the sign-in comes first",
+   "from": "urn:ujg:solid-app-gallery:removal-form",
+   "to": "urn:ujg:solid-app-gallery:removal-signin"
+  },
+  {
+   "@id": "urn:ujg:solid-app-gallery:removal-t2",
+   "@type": "Transition",
+   "label": "Signed in; open the menu again",
+   "from": "urn:ujg:solid-app-gallery:removal-signin",
+   "to": "urn:ujg:solid-app-gallery:removal-form",
+   "tags": [
+    "back"
+   ]
+  },
+  {
+   "@id": "urn:ujg:solid-app-gallery:removal-t3",
+   "@type": "Transition",
+   "label": "“Send suggestion”",
+   "from": "urn:ujg:solid-app-gallery:removal-form",
+   "to": "urn:ujg:solid-app-gallery:removal-sent",
+   "tags": [
+    "primary",
+    "pod-write"
+   ]
+  },
+  {
+   "@id": "urn:ujg:solid-app-gallery:removal-t4",
+   "@type": "Transition",
+   "label": "The gallery’s inbox does not answer",
+   "from": "urn:ujg:solid-app-gallery:removal-form",
+   "to": "urn:ujg:solid-app-gallery:removal-failed",
+   "tags": [
+    "error"
+   ]
+  },
+  {
+   "@id": "urn:ujg:solid-app-gallery:removal-t5",
+   "@type": "Transition",
+   "label": "Try again",
+   "from": "urn:ujg:solid-app-gallery:removal-failed",
+   "to": "urn:ujg:solid-app-gallery:removal-form",
+   "tags": [
+    "back"
+   ]
+  },
+  {
+   "@id": "urn:ujg:solid-app-gallery:removal-t6",
+   "@type": "Transition",
+   "label": "Close the window",
+   "from": "urn:ujg:solid-app-gallery:removal-form",
+   "to": "urn:ujg:solid-app-gallery:removal-done-exit",
+   "tags": [
+    "cancel"
+   ]
+  },
+  {
+   "@id": "urn:ujg:solid-app-gallery:removal-t7",
+   "@type": "Transition",
+   "label": "Close the window",
+   "from": "urn:ujg:solid-app-gallery:removal-sent",
+   "to": "urn:ujg:solid-app-gallery:removal-done-exit",
+   "tags": [
+    "primary",
+    "outcome"
+   ]
+  },
+  {
+   "@id": "urn:ujg:solid-app-gallery:removal-journey",
+   "@type": "Journey",
+   "label": "Suggest that an app is removed",
+   "defaultEntryRef": "urn:ujg:solid-app-gallery:removal-start-entry",
+   "entryRefs": [
+    "urn:ujg:solid-app-gallery:removal-start-entry"
+   ],
+   "stateRefs": [
+    "urn:ujg:solid-app-gallery:removal-signin",
+    "urn:ujg:solid-app-gallery:removal-form",
+    "urn:ujg:solid-app-gallery:removal-sent",
+    "urn:ujg:solid-app-gallery:removal-failed"
+   ],
+   "transitionRefs": [
+    "urn:ujg:solid-app-gallery:removal-t1",
+    "urn:ujg:solid-app-gallery:removal-t2",
+    "urn:ujg:solid-app-gallery:removal-t3",
+    "urn:ujg:solid-app-gallery:removal-t4",
+    "urn:ujg:solid-app-gallery:removal-t5",
+    "urn:ujg:solid-app-gallery:removal-t6",
+    "urn:ujg:solid-app-gallery:removal-t7"
+   ],
+   "exitRefs": [
+    "urn:ujg:solid-app-gallery:removal-done-exit"
+   ]
+  },
+  {
+   "@id": "urn:ujg:solid-app-gallery:submit-new-entry",
+   "@type": "JourneyEntry",
+   "label": "Click “Submit app”",
+   "stateRef": "urn:ujg:solid-app-gallery:submit-form"
+  },
+  {
+   "@id": "urn:ujg:solid-app-gallery:submit-edit-entry",
+   "@type": "JourneyEntry",
+   "label": "“Edit submission” on one of the own submissions",
+   "stateRef": "urn:ujg:solid-app-gallery:submit-edit"
+  },
+  {
+   "@id": "urn:ujg:solid-app-gallery:submit-form",
+   "@type": "State",
+   "label": "“Submit an app”: the address of the app or its source code first, then name, description, category, status, author and keywords"
+  },
+  {
+   "@id": "urn:ujg:solid-app-gallery:submit-reading",
+   "@type": "State",
+   "label": "“Reading the page…”"
+  },
+  {
+   "@id": "urn:ujg:solid-app-gallery:submit-prefilled",
+   "@type": "State",
+   "label": "The fields found on the page are filled in, to be checked and adjusted"
+  },
+  {
+   "@id": "urn:ujg:solid-app-gallery:submit-unreadable",
+   "@type": "State",
+   "label": "“Couldn't read that page — please fill in the details by hand.”"
+  },
+  {
+   "@id": "urn:ujg:solid-app-gallery:submit-no-name",
+   "@type": "State",
+   "label": "“Name is required.”"
+  },
+  {
+   "@id": "urn:ujg:solid-app-gallery:submit-bad-link",
+   "@type": "State",
+   "label": "“Failed: …”, because an address is not a web address"
+  },
+  {
+   "@id": "urn:ujg:solid-app-gallery:submit-sending",
+   "@type": "State",
+   "label": "“Submitting to your pod…”: the entry is saved in the own pod and the gallery is notified"
+  },
+  {
+   "@id": "urn:ujg:solid-app-gallery:submit-sent",
+   "@type": "State",
+   "label": "“Submitted ✓”; the entry now waits for review"
+  },
+  {
+   "@id": "urn:ujg:solid-app-gallery:submit-kept",
+   "@type": "State",
+   "label": "Signed out: “Saved on this device ✓”; the entry is sent after the next sign-in"
+  },
+  {
+   "@id": "urn:ujg:solid-app-gallery:submit-signin",
+   "@type": "CompositeState",
+   "label": "Sign in with a Solid provider",
+   "subjourneyRefs": [
+    "urn:ujg:solid-app-gallery:signin-journey"
+   ]
+  },
+  {
+   "@id": "urn:ujg:solid-app-gallery:submit-edit",
+   "@type": "State",
+   "label": "“Edit your submission”: the same form with the saved values, and its screenshots"
+  },
+  {
+   "@id": "urn:ujg:solid-app-gallery:submit-edit-saved",
+   "@type": "State",
+   "label": "“Saved ✓”; the gallery is notified of the update, and “Participation” opens"
+  },
+  {
+   "@id": "urn:ujg:solid-app-gallery:submit-done-exit",
+   "@type": "JourneyExit",
+   "label": "“Discover”; the state of the submission is shown under “Participation”"
+  },
+  {
+   "@id": "urn:ujg:solid-app-gallery:submit-cancelled-exit",
+   "@type": "JourneyExit",
+   "label": "Not submitted"
+  },
+  {
+   "@id": "urn:ujg:solid-app-gallery:submit-t1",
+   "@type": "Transition",
+   "label": "Enter the address of the app or its repository",
+   "from": "urn:ujg:solid-app-gallery:submit-form",
+   "to": "urn:ujg:solid-app-gallery:submit-reading",
+   "tags": [
+    "primary"
+   ]
+  },
+  {
+   "@id": "urn:ujg:solid-app-gallery:submit-t2",
+   "@type": "Transition",
+   "label": "Page read",
+   "from": "urn:ujg:solid-app-gallery:submit-reading",
+   "to": "urn:ujg:solid-app-gallery:submit-prefilled",
+   "tags": [
+    "primary"
+   ]
+  },
+  {
+   "@id": "urn:ujg:solid-app-gallery:submit-t3",
+   "@type": "Transition",
+   "label": "The page does not answer",
+   "from": "urn:ujg:solid-app-gallery:submit-reading",
+   "to": "urn:ujg:solid-app-gallery:submit-unreadable",
+   "tags": [
+    "error"
+   ]
+  },
+  {
+   "@id": "urn:ujg:solid-app-gallery:submit-t4",
+   "@type": "Transition",
+   "label": "Fill in the fields by hand",
+   "from": "urn:ujg:solid-app-gallery:submit-unreadable",
+   "to": "urn:ujg:solid-app-gallery:submit-form",
+   "tags": [
+    "back"
+   ]
+  },
+  {
+   "@id": "urn:ujg:solid-app-gallery:submit-t5",
+   "@type": "Transition",
+   "label": "“Publish to catalog”",
+   "from": "urn:ujg:solid-app-gallery:submit-prefilled",
+   "to": "urn:ujg:solid-app-gallery:submit-sending",
+   "tags": [
+    "primary",
+    "pod-write"
+   ]
+  },
+  {
+   "@id": "urn:ujg:solid-app-gallery:submit-t6",
+   "@type": "Transition",
+   "label": "Fill in by hand, “Publish to catalog”",
+   "from": "urn:ujg:solid-app-gallery:submit-form",
+   "to": "urn:ujg:solid-app-gallery:submit-sending",
+   "tags": [
+    "pod-write"
+   ]
+  },
+  {
+   "@id": "urn:ujg:solid-app-gallery:submit-t7",
+   "@type": "Transition",
+   "label": "Send without a name",
+   "from": "urn:ujg:solid-app-gallery:submit-form",
+   "to": "urn:ujg:solid-app-gallery:submit-no-name",
+   "tags": [
+    "error"
+   ]
+  },
+  {
+   "@id": "urn:ujg:solid-app-gallery:submit-t8",
+   "@type": "Transition",
+   "label": "Enter a name",
+   "from": "urn:ujg:solid-app-gallery:submit-no-name",
+   "to": "urn:ujg:solid-app-gallery:submit-form",
+   "tags": [
+    "back"
+   ]
+  },
+  {
+   "@id": "urn:ujg:solid-app-gallery:submit-t9",
+   "@type": "Transition",
+   "label": "An address does not start with https://",
+   "from": "urn:ujg:solid-app-gallery:submit-sending",
+   "to": "urn:ujg:solid-app-gallery:submit-bad-link",
+   "tags": [
+    "error"
+   ]
+  },
+  {
+   "@id": "urn:ujg:solid-app-gallery:submit-t10",
+   "@type": "Transition",
+   "label": "Correct it",
+   "from": "urn:ujg:solid-app-gallery:submit-bad-link",
+   "to": "urn:ujg:solid-app-gallery:submit-form",
+   "tags": [
+    "back"
+   ]
+  },
+  {
+   "@id": "urn:ujg:solid-app-gallery:submit-t11",
+   "@type": "Transition",
+   "label": "Saved",
+   "from": "urn:ujg:solid-app-gallery:submit-sending",
+   "to": "urn:ujg:solid-app-gallery:submit-sent",
+   "tags": [
+    "primary"
+   ]
+  },
+  {
+   "@id": "urn:ujg:solid-app-gallery:submit-t12",
+   "@type": "Transition",
+   "label": "The gallery goes on to “Discover” by itself",
+   "from": "urn:ujg:solid-app-gallery:submit-sent",
+   "to": "urn:ujg:solid-app-gallery:submit-done-exit",
+   "tags": [
+    "primary",
+    "outcome"
+   ]
+  },
+  {
+   "@id": "urn:ujg:solid-app-gallery:submit-t13",
+   "@type": "Transition",
+   "label": "Signed out: “Submit app”",
+   "from": "urn:ujg:solid-app-gallery:submit-form",
+   "to": "urn:ujg:solid-app-gallery:submit-kept"
+  },
+  {
+   "@id": "urn:ujg:solid-app-gallery:submit-t14",
+   "@type": "Transition",
+   "label": "“Log in”",
+   "from": "urn:ujg:solid-app-gallery:submit-kept",
+   "to": "urn:ujg:solid-app-gallery:submit-signin",
+   "tags": [
+    "primary"
+   ]
+  },
+  {
+   "@id": "urn:ujg:solid-app-gallery:submit-t15",
+   "@type": "Transition",
+   "label": "Signed in: the entry is sent",
+   "from": "urn:ujg:solid-app-gallery:submit-signin",
+   "to": "urn:ujg:solid-app-gallery:submit-done-exit",
+   "tags": [
+    "outcome",
+    "pod-write"
+   ]
+  },
+  {
+   "@id": "urn:ujg:solid-app-gallery:submit-t16",
+   "@type": "Transition",
+   "label": "Sign in later",
+   "from": "urn:ujg:solid-app-gallery:submit-kept",
+   "to": "urn:ujg:solid-app-gallery:submit-done-exit"
+  },
+  {
+   "@id": "urn:ujg:solid-app-gallery:submit-t17",
+   "@type": "Transition",
+   "label": "Leave the page",
+   "from": "urn:ujg:solid-app-gallery:submit-form",
+   "to": "urn:ujg:solid-app-gallery:submit-cancelled-exit",
+   "tags": [
+    "cancel"
+   ]
+  },
+  {
+   "@id": "urn:ujg:solid-app-gallery:submit-t18",
+   "@type": "Transition",
+   "label": "“Save changes”",
+   "from": "urn:ujg:solid-app-gallery:submit-edit",
+   "to": "urn:ujg:solid-app-gallery:submit-edit-saved",
+   "tags": [
+    "primary",
+    "pod-write"
+   ]
+  },
+  {
+   "@id": "urn:ujg:solid-app-gallery:submit-t19",
+   "@type": "Transition",
+   "label": "Go on",
+   "from": "urn:ujg:solid-app-gallery:submit-edit-saved",
+   "to": "urn:ujg:solid-app-gallery:submit-done-exit",
+   "tags": [
+    "outcome"
+   ]
+  },
+  {
+   "@id": "urn:ujg:solid-app-gallery:submit-t20",
+   "@type": "Transition",
+   "label": "Leave the page",
+   "from": "urn:ujg:solid-app-gallery:submit-edit",
+   "to": "urn:ujg:solid-app-gallery:submit-cancelled-exit",
+   "tags": [
+    "cancel"
+   ]
+  },
+  {
+   "@id": "urn:ujg:solid-app-gallery:submit-journey",
+   "@type": "Journey",
+   "label": "Submit an app",
+   "defaultEntryRef": "urn:ujg:solid-app-gallery:submit-new-entry",
+   "entryRefs": [
+    "urn:ujg:solid-app-gallery:submit-new-entry",
+    "urn:ujg:solid-app-gallery:submit-edit-entry"
+   ],
+   "stateRefs": [
+    "urn:ujg:solid-app-gallery:submit-form",
+    "urn:ujg:solid-app-gallery:submit-reading",
+    "urn:ujg:solid-app-gallery:submit-prefilled",
+    "urn:ujg:solid-app-gallery:submit-unreadable",
+    "urn:ujg:solid-app-gallery:submit-no-name",
+    "urn:ujg:solid-app-gallery:submit-bad-link",
+    "urn:ujg:solid-app-gallery:submit-sending",
+    "urn:ujg:solid-app-gallery:submit-sent",
+    "urn:ujg:solid-app-gallery:submit-kept",
+    "urn:ujg:solid-app-gallery:submit-signin",
+    "urn:ujg:solid-app-gallery:submit-edit",
+    "urn:ujg:solid-app-gallery:submit-edit-saved"
+   ],
+   "transitionRefs": [
+    "urn:ujg:solid-app-gallery:submit-t1",
+    "urn:ujg:solid-app-gallery:submit-t2",
+    "urn:ujg:solid-app-gallery:submit-t3",
+    "urn:ujg:solid-app-gallery:submit-t4",
+    "urn:ujg:solid-app-gallery:submit-t5",
+    "urn:ujg:solid-app-gallery:submit-t6",
+    "urn:ujg:solid-app-gallery:submit-t7",
+    "urn:ujg:solid-app-gallery:submit-t8",
+    "urn:ujg:solid-app-gallery:submit-t9",
+    "urn:ujg:solid-app-gallery:submit-t10",
+    "urn:ujg:solid-app-gallery:submit-t11",
+    "urn:ujg:solid-app-gallery:submit-t12",
+    "urn:ujg:solid-app-gallery:submit-t13",
+    "urn:ujg:solid-app-gallery:submit-t14",
+    "urn:ujg:solid-app-gallery:submit-t15",
+    "urn:ujg:solid-app-gallery:submit-t16",
+    "urn:ujg:solid-app-gallery:submit-t17",
+    "urn:ujg:solid-app-gallery:submit-t18",
+    "urn:ujg:solid-app-gallery:submit-t19",
+    "urn:ujg:solid-app-gallery:submit-t20"
+   ],
+   "exitRefs": [
+    "urn:ujg:solid-app-gallery:submit-done-exit",
+    "urn:ujg:solid-app-gallery:submit-cancelled-exit"
+   ]
+  },
+  {
+   "@id": "urn:ujg:solid-app-gallery:participation-open-entry",
+   "@type": "JourneyEntry",
+   "label": "Click “Participation”",
+   "stateRef": "urn:ujg:solid-app-gallery:participation-page"
+  },
+  {
+   "@id": "urn:ujg:solid-app-gallery:participation-page",
+   "@type": "State",
+   "label": "“Your submissions”, “Help wanted — apps to document”, “Submit your own app” and “Become a moderator”"
+  },
+  {
+   "@id": "urn:ujg:solid-app-gallery:participation-waiting",
+   "@type": "State",
+   "label": "A submission with its state: “Waiting for login”, “Submitted — in review” or “Published ✓”"
+  },
+  {
+   "@id": "urn:ujg:solid-app-gallery:participation-withdraw",
+   "@type": "State",
+   "label": "A question whether the submission should be withdrawn"
+  },
+  {
+   "@id": "urn:ujg:solid-app-gallery:participation-withdrawn",
+   "@type": "State",
+   "label": "The submission is gone from the list; its file in the own pod is deleted and the gallery is notified"
+  },
+  {
+   "@id": "urn:ujg:solid-app-gallery:participation-help",
+   "@type": "State",
+   "label": "“Help wanted — apps to document”: apps without screens, each with a menu"
+  },
+  {
+   "@id": "urn:ujg:solid-app-gallery:participation-suggested",
+   "@type": "State",
+   "label": "The gallery’s owner was told that an entry is not an app"
+  },
+  {
+   "@id": "urn:ujg:solid-app-gallery:participation-moderator",
+   "@type": "State",
+   "label": "“Become a moderator”: a message and “Request moderator access”"
+  },
+  {
+   "@id": "urn:ujg:solid-app-gallery:participation-requested",
+   "@type": "State",
+   "label": "“Request sent ✓”"
+  },
+  {
+   "@id": "urn:ujg:solid-app-gallery:participation-not-requested",
+   "@type": "State",
+   "label": "“Couldn't reach the admin inbox — please try again.”"
+  },
+  {
+   "@id": "urn:ujg:solid-app-gallery:participation-submit",
+   "@type": "CompositeState",
+   "label": "Submit an app, or edit a submission",
+   "subjourneyRefs": [
+    "urn:ujg:solid-app-gallery:submit-journey"
+   ]
+  },
+  {
+   "@id": "urn:ujg:solid-app-gallery:participation-upload",
+   "@type": "CompositeState",
+   "label": "Add screenshots to an app",
+   "subjourneyRefs": [
+    "urn:ujg:solid-app-gallery:upload-journey"
+   ]
+  },
+  {
+   "@id": "urn:ujg:solid-app-gallery:participation-signin",
+   "@type": "CompositeState",
+   "label": "Sign in with a Solid provider",
+   "subjourneyRefs": [
+    "urn:ujg:solid-app-gallery:signin-journey"
+   ]
+  },
+  {
+   "@id": "urn:ujg:solid-app-gallery:participation-app-exit",
+   "@type": "JourneyExit",
+   "label": "The published app’s page"
+  },
+  {
+   "@id": "urn:ujg:solid-app-gallery:participation-done-exit",
+   "@type": "JourneyExit",
+   "label": "Back to “Discover”"
+  },
+  {
+   "@id": "urn:ujg:solid-app-gallery:participation-t1",
+   "@type": "Transition",
+   "label": "Look at the own submissions",
+   "from": "urn:ujg:solid-app-gallery:participation-page",
+   "to": "urn:ujg:solid-app-gallery:participation-waiting",
+   "tags": [
+    "primary"
+   ]
+  },
+  {
+   "@id": "urn:ujg:solid-app-gallery:participation-t2",
+   "@type": "Transition",
+   "label": "“Edit submission”",
+   "from": "urn:ujg:solid-app-gallery:participation-waiting",
+   "to": "urn:ujg:solid-app-gallery:participation-submit"
+  },
+  {
+   "@id": "urn:ujg:solid-app-gallery:participation-t3",
+   "@type": "Transition",
+   "label": "“View in gallery”, once it is published",
+   "from": "urn:ujg:solid-app-gallery:participation-waiting",
+   "to": "urn:ujg:solid-app-gallery:participation-app-exit",
+   "tags": [
+    "outcome"
+   ]
+  },
+  {
+   "@id": "urn:ujg:solid-app-gallery:participation-t4",
+   "@type": "Transition",
+   "label": "“Withdraw submission”",
+   "from": "urn:ujg:solid-app-gallery:participation-waiting",
+   "to": "urn:ujg:solid-app-gallery:participation-withdraw"
+  },
+  {
+   "@id": "urn:ujg:solid-app-gallery:participation-t5",
+   "@type": "Transition",
+   "label": "Confirm",
+   "from": "urn:ujg:solid-app-gallery:participation-withdraw",
+   "to": "urn:ujg:solid-app-gallery:participation-withdrawn",
+   "tags": [
+    "delete",
+    "pod-write"
+   ]
+  },
+  {
+   "@id": "urn:ujg:solid-app-gallery:participation-t6",
+   "@type": "Transition",
+   "label": "Keep it",
+   "from": "urn:ujg:solid-app-gallery:participation-withdraw",
+   "to": "urn:ujg:solid-app-gallery:participation-waiting",
+   "tags": [
+    "cancel"
+   ]
+  },
+  {
+   "@id": "urn:ujg:solid-app-gallery:participation-t7",
+   "@type": "Transition",
+   "label": "Go on",
+   "from": "urn:ujg:solid-app-gallery:participation-withdrawn",
+   "to": "urn:ujg:solid-app-gallery:participation-page",
+   "tags": [
+    "back"
+   ]
+  },
+  {
+   "@id": "urn:ujg:solid-app-gallery:participation-t8",
+   "@type": "Transition",
+   "label": "Look for something to do",
+   "from": "urn:ujg:solid-app-gallery:participation-page",
+   "to": "urn:ujg:solid-app-gallery:participation-help",
+   "tags": [
+    "primary"
+   ]
+  },
+  {
+   "@id": "urn:ujg:solid-app-gallery:participation-t9",
+   "@type": "Transition",
+   "label": "“Add a screenshot”",
+   "from": "urn:ujg:solid-app-gallery:participation-help",
+   "to": "urn:ujg:solid-app-gallery:participation-upload",
+   "tags": [
+    "primary"
+   ]
+  },
+  {
+   "@id": "urn:ujg:solid-app-gallery:participation-t10",
+   "@type": "Transition",
+   "label": "Done",
+   "from": "urn:ujg:solid-app-gallery:participation-upload",
+   "to": "urn:ujg:solid-app-gallery:participation-help",
+   "tags": [
+    "back"
+   ]
+  },
+  {
+   "@id": "urn:ujg:solid-app-gallery:participation-t11",
+   "@type": "Transition",
+   "label": "“Suggest: not an app”, with a reason",
+   "from": "urn:ujg:solid-app-gallery:participation-help",
+   "to": "urn:ujg:solid-app-gallery:participation-suggested",
+   "tags": [
+    "pod-write"
+   ]
+  },
+  {
+   "@id": "urn:ujg:solid-app-gallery:participation-t12",
+   "@type": "Transition",
+   "label": "Go on",
+   "from": "urn:ujg:solid-app-gallery:participation-suggested",
+   "to": "urn:ujg:solid-app-gallery:participation-help",
+   "tags": [
+    "back"
+   ]
+  },
+  {
+   "@id": "urn:ujg:solid-app-gallery:participation-t13",
+   "@type": "Transition",
+   "label": "Scroll back",
+   "from": "urn:ujg:solid-app-gallery:participation-help",
+   "to": "urn:ujg:solid-app-gallery:participation-page",
+   "tags": [
+    "back"
+   ]
+  },
+  {
+   "@id": "urn:ujg:solid-app-gallery:participation-t14",
+   "@type": "Transition",
+   "label": "“Submit your own app”",
+   "from": "urn:ujg:solid-app-gallery:participation-page",
+   "to": "urn:ujg:solid-app-gallery:participation-submit",
+   "tags": [
+    "primary"
+   ]
+  },
+  {
+   "@id": "urn:ujg:solid-app-gallery:participation-t15",
+   "@type": "Transition",
+   "label": "Sent or given up",
+   "from": "urn:ujg:solid-app-gallery:participation-submit",
+   "to": "urn:ujg:solid-app-gallery:participation-page",
+   "tags": [
+    "back"
+   ]
+  },
+  {
+   "@id": "urn:ujg:solid-app-gallery:participation-t16",
+   "@type": "Transition",
+   "label": "“Become a moderator”",
+   "from": "urn:ujg:solid-app-gallery:participation-page",
+   "to": "urn:ujg:solid-app-gallery:participation-moderator"
+  },
+  {
+   "@id": "urn:ujg:solid-app-gallery:participation-t17",
+   "@type": "Transition",
+   "label": "“Log in to request access”",
+   "from": "urn:ujg:solid-app-gallery:participation-moderator",
+   "to": "urn:ujg:solid-app-gallery:participation-signin"
+  },
+  {
+   "@id": "urn:ujg:solid-app-gallery:participation-t18",
+   "@type": "Transition",
+   "label": "Signed in",
+   "from": "urn:ujg:solid-app-gallery:participation-signin",
+   "to": "urn:ujg:solid-app-gallery:participation-page",
+   "tags": [
+    "back"
+   ]
+  },
+  {
+   "@id": "urn:ujg:solid-app-gallery:participation-t19",
+   "@type": "Transition",
+   "label": "“Request moderator access”",
+   "from": "urn:ujg:solid-app-gallery:participation-moderator",
+   "to": "urn:ujg:solid-app-gallery:participation-requested",
+   "tags": [
+    "primary",
+    "pod-write"
+   ]
+  },
+  {
+   "@id": "urn:ujg:solid-app-gallery:participation-t20",
+   "@type": "Transition",
+   "label": "The gallery’s inbox does not answer",
+   "from": "urn:ujg:solid-app-gallery:participation-moderator",
+   "to": "urn:ujg:solid-app-gallery:participation-not-requested",
+   "tags": [
+    "error"
+   ]
+  },
+  {
+   "@id": "urn:ujg:solid-app-gallery:participation-t21",
+   "@type": "Transition",
+   "label": "Try again",
+   "from": "urn:ujg:solid-app-gallery:participation-not-requested",
+   "to": "urn:ujg:solid-app-gallery:participation-moderator",
+   "tags": [
+    "back"
+   ]
+  },
+  {
+   "@id": "urn:ujg:solid-app-gallery:participation-t22",
+   "@type": "Transition",
+   "label": "Scroll back",
+   "from": "urn:ujg:solid-app-gallery:participation-moderator",
+   "to": "urn:ujg:solid-app-gallery:participation-page",
+   "tags": [
+    "back"
+   ]
+  },
+  {
+   "@id": "urn:ujg:solid-app-gallery:participation-t23",
+   "@type": "Transition",
+   "label": "Wait for the answer in the inbox",
+   "from": "urn:ujg:solid-app-gallery:participation-requested",
+   "to": "urn:ujg:solid-app-gallery:participation-done-exit",
+   "tags": [
+    "outcome"
+   ]
+  },
+  {
+   "@id": "urn:ujg:solid-app-gallery:participation-t24",
+   "@type": "Transition",
+   "label": "Click “Discover”",
+   "from": "urn:ujg:solid-app-gallery:participation-page",
+   "to": "urn:ujg:solid-app-gallery:participation-done-exit",
+   "tags": [
+    "back"
+   ]
+  },
+  {
+   "@id": "urn:ujg:solid-app-gallery:participation-journey",
+   "@type": "Journey",
+   "label": "Take part in the gallery",
+   "defaultEntryRef": "urn:ujg:solid-app-gallery:participation-open-entry",
+   "entryRefs": [
+    "urn:ujg:solid-app-gallery:participation-open-entry"
+   ],
+   "stateRefs": [
+    "urn:ujg:solid-app-gallery:participation-page",
+    "urn:ujg:solid-app-gallery:participation-waiting",
+    "urn:ujg:solid-app-gallery:participation-withdraw",
+    "urn:ujg:solid-app-gallery:participation-withdrawn",
+    "urn:ujg:solid-app-gallery:participation-help",
+    "urn:ujg:solid-app-gallery:participation-suggested",
+    "urn:ujg:solid-app-gallery:participation-moderator",
+    "urn:ujg:solid-app-gallery:participation-requested",
+    "urn:ujg:solid-app-gallery:participation-not-requested",
+    "urn:ujg:solid-app-gallery:participation-submit",
+    "urn:ujg:solid-app-gallery:participation-upload",
+    "urn:ujg:solid-app-gallery:participation-signin"
+   ],
+   "transitionRefs": [
+    "urn:ujg:solid-app-gallery:participation-t1",
+    "urn:ujg:solid-app-gallery:participation-t2",
+    "urn:ujg:solid-app-gallery:participation-t3",
+    "urn:ujg:solid-app-gallery:participation-t4",
+    "urn:ujg:solid-app-gallery:participation-t5",
+    "urn:ujg:solid-app-gallery:participation-t6",
+    "urn:ujg:solid-app-gallery:participation-t7",
+    "urn:ujg:solid-app-gallery:participation-t8",
+    "urn:ujg:solid-app-gallery:participation-t9",
+    "urn:ujg:solid-app-gallery:participation-t10",
+    "urn:ujg:solid-app-gallery:participation-t11",
+    "urn:ujg:solid-app-gallery:participation-t12",
+    "urn:ujg:solid-app-gallery:participation-t13",
+    "urn:ujg:solid-app-gallery:participation-t14",
+    "urn:ujg:solid-app-gallery:participation-t15",
+    "urn:ujg:solid-app-gallery:participation-t16",
+    "urn:ujg:solid-app-gallery:participation-t17",
+    "urn:ujg:solid-app-gallery:participation-t18",
+    "urn:ujg:solid-app-gallery:participation-t19",
+    "urn:ujg:solid-app-gallery:participation-t20",
+    "urn:ujg:solid-app-gallery:participation-t21",
+    "urn:ujg:solid-app-gallery:participation-t22",
+    "urn:ujg:solid-app-gallery:participation-t23",
+    "urn:ujg:solid-app-gallery:participation-t24"
+   ],
+   "exitRefs": [
+    "urn:ujg:solid-app-gallery:participation-app-exit",
+    "urn:ujg:solid-app-gallery:participation-done-exit"
+   ]
+  },
+  {
+   "@id": "urn:ujg:solid-app-gallery:inbox-bell-entry",
+   "@type": "JourneyEntry",
+   "label": "Click the bell",
+   "stateRef": "urn:ujg:solid-app-gallery:inbox-list"
+  },
+  {
+   "@id": "urn:ujg:solid-app-gallery:inbox-out-entry",
+   "@type": "JourneyEntry",
+   "label": "Open the page signed out",
+   "stateRef": "urn:ujg:solid-app-gallery:inbox-out"
+  },
+  {
+   "@id": "urn:ujg:solid-app-gallery:inbox-out",
+   "@type": "State",
+   "label": "“Log in to see comments and other activity on your apps.”"
+  },
+  {
+   "@id": "urn:ujg:solid-app-gallery:inbox-signin",
+   "@type": "CompositeState",
+   "label": "Sign in with a Solid provider",
+   "subjourneyRefs": [
+    "urn:ujg:solid-app-gallery:signin-journey"
+   ]
+  },
+  {
+   "@id": "urn:ujg:solid-app-gallery:inbox-list",
+   "@type": "State",
+   "label": "Messages from the own pod’s inbox: comments on your apps and what became of your submissions; the number of unread ones on top"
+  },
+  {
+   "@id": "urn:ujg:solid-app-gallery:inbox-empty",
+   "@type": "State",
+   "label": "“Nothing here yet”"
+  },
+  {
+   "@id": "urn:ujg:solid-app-gallery:inbox-failed",
+   "@type": "State",
+   "label": "“Couldn't read your inbox: …”, for example because the profile doesn’t list an inbox; messages read before stay"
+  },
+  {
+   "@id": "urn:ujg:solid-app-gallery:inbox-read",
+   "@type": "State",
+   "label": "“All caught up”"
+  },
+  {
+   "@id": "urn:ujg:solid-app-gallery:inbox-target-exit",
+   "@type": "JourneyExit",
+   "label": "The screen or app that the message is about"
+  },
+  {
+   "@id": "urn:ujg:solid-app-gallery:inbox-done-exit",
+   "@type": "JourneyExit",
+   "label": "Inbox closed"
+  },
+  {
+   "@id": "urn:ujg:solid-app-gallery:inbox-t1",
+   "@type": "Transition",
+   "label": "“Log in”",
+   "from": "urn:ujg:solid-app-gallery:inbox-out",
+   "to": "urn:ujg:solid-app-gallery:inbox-signin",
+   "tags": [
+    "primary"
+   ]
+  },
+  {
+   "@id": "urn:ujg:solid-app-gallery:inbox-t2",
+   "@type": "Transition",
+   "label": "Signed in",
+   "from": "urn:ujg:solid-app-gallery:inbox-signin",
+   "to": "urn:ujg:solid-app-gallery:inbox-list",
+   "tags": [
+    "primary"
+   ]
+  },
+  {
+   "@id": "urn:ujg:solid-app-gallery:inbox-t3",
+   "@type": "Transition",
+   "label": "Leave the page",
+   "from": "urn:ujg:solid-app-gallery:inbox-out",
+   "to": "urn:ujg:solid-app-gallery:inbox-done-exit",
+   "tags": [
+    "cancel"
+   ]
+  },
+  {
+   "@id": "urn:ujg:solid-app-gallery:inbox-t4",
+   "@type": "Transition",
+   "label": "Click a message",
+   "from": "urn:ujg:solid-app-gallery:inbox-list",
+   "to": "urn:ujg:solid-app-gallery:inbox-target-exit",
+   "tags": [
+    "primary",
+    "outcome"
+   ]
+  },
+  {
+   "@id": "urn:ujg:solid-app-gallery:inbox-t5",
+   "@type": "Transition",
+   "label": "“Mark all as read”",
+   "from": "urn:ujg:solid-app-gallery:inbox-list",
+   "to": "urn:ujg:solid-app-gallery:inbox-read",
+   "tags": [
+    "pod-write"
+   ]
+  },
+  {
+   "@id": "urn:ujg:solid-app-gallery:inbox-t6",
+   "@type": "Transition",
+   "label": "No messages",
+   "from": "urn:ujg:solid-app-gallery:inbox-list",
+   "to": "urn:ujg:solid-app-gallery:inbox-empty"
+  },
+  {
+   "@id": "urn:ujg:solid-app-gallery:inbox-t7",
+   "@type": "Transition",
+   "label": "The inbox cannot be read",
+   "from": "urn:ujg:solid-app-gallery:inbox-list",
+   "to": "urn:ujg:solid-app-gallery:inbox-failed",
+   "tags": [
+    "error"
+   ]
+  },
+  {
+   "@id": "urn:ujg:solid-app-gallery:inbox-t8",
+   "@type": "Transition",
+   "label": "The gallery asks again every minute",
+   "from": "urn:ujg:solid-app-gallery:inbox-failed",
+   "to": "urn:ujg:solid-app-gallery:inbox-list",
+   "tags": [
+    "back"
+   ]
+  },
+  {
+   "@id": "urn:ujg:solid-app-gallery:inbox-t9",
+   "@type": "Transition",
+   "label": "Leave the page",
+   "from": "urn:ujg:solid-app-gallery:inbox-failed",
+   "to": "urn:ujg:solid-app-gallery:inbox-done-exit"
+  },
+  {
+   "@id": "urn:ujg:solid-app-gallery:inbox-t10",
+   "@type": "Transition",
+   "label": "Leave the page",
+   "from": "urn:ujg:solid-app-gallery:inbox-read",
+   "to": "urn:ujg:solid-app-gallery:inbox-done-exit",
+   "tags": [
+    "primary"
+   ]
+  },
+  {
+   "@id": "urn:ujg:solid-app-gallery:inbox-t11",
+   "@type": "Transition",
+   "label": "Leave the page",
+   "from": "urn:ujg:solid-app-gallery:inbox-empty",
+   "to": "urn:ujg:solid-app-gallery:inbox-done-exit",
+   "tags": [
+    "back"
+   ]
+  },
+  {
+   "@id": "urn:ujg:solid-app-gallery:inbox-journey",
+   "@type": "Journey",
+   "label": "Read the inbox",
+   "defaultEntryRef": "urn:ujg:solid-app-gallery:inbox-bell-entry",
+   "entryRefs": [
+    "urn:ujg:solid-app-gallery:inbox-bell-entry",
+    "urn:ujg:solid-app-gallery:inbox-out-entry"
+   ],
+   "stateRefs": [
+    "urn:ujg:solid-app-gallery:inbox-out",
+    "urn:ujg:solid-app-gallery:inbox-signin",
+    "urn:ujg:solid-app-gallery:inbox-list",
+    "urn:ujg:solid-app-gallery:inbox-empty",
+    "urn:ujg:solid-app-gallery:inbox-failed",
+    "urn:ujg:solid-app-gallery:inbox-read"
+   ],
+   "transitionRefs": [
+    "urn:ujg:solid-app-gallery:inbox-t1",
+    "urn:ujg:solid-app-gallery:inbox-t2",
+    "urn:ujg:solid-app-gallery:inbox-t3",
+    "urn:ujg:solid-app-gallery:inbox-t4",
+    "urn:ujg:solid-app-gallery:inbox-t5",
+    "urn:ujg:solid-app-gallery:inbox-t6",
+    "urn:ujg:solid-app-gallery:inbox-t7",
+    "urn:ujg:solid-app-gallery:inbox-t8",
+    "urn:ujg:solid-app-gallery:inbox-t9",
+    "urn:ujg:solid-app-gallery:inbox-t10",
+    "urn:ujg:solid-app-gallery:inbox-t11"
+   ],
+   "exitRefs": [
+    "urn:ujg:solid-app-gallery:inbox-target-exit",
+    "urn:ujg:solid-app-gallery:inbox-done-exit"
+   ]
+  },
+  {
+   "@id": "urn:ujg:solid-app-gallery:author-open-entry",
+   "@type": "JourneyEntry",
+   "label": "Click an author, or “Your activity”",
+   "stateRef": "urn:ujg:solid-app-gallery:author-page"
+  },
+  {
+   "@id": "urn:ujg:solid-app-gallery:author-page",
+   "@type": "State",
+   "label": "Name, picture and numbers; the person’s apps, those without screens, and “Activity”"
+  },
+  {
+   "@id": "urn:ujg:solid-app-gallery:author-activity",
+   "@type": "State",
+   "label": "“Activity”: apps submitted, screenshots added and comments written"
+  },
+  {
+   "@id": "urn:ujg:solid-app-gallery:author-profile",
+   "@type": "State",
+   "label": "The person’s Solid profile or Solid Library page, in a new tab"
+  },
+  {
+   "@id": "urn:ujg:solid-app-gallery:author-app-exit",
+   "@type": "JourneyExit",
+   "label": "One of the person’s apps"
+  },
+  {
+   "@id": "urn:ujg:solid-app-gallery:author-back-exit",
+   "@type": "JourneyExit",
+   "label": "Back"
+  },
+  {
+   "@id": "urn:ujg:solid-app-gallery:author-t1",
+   "@type": "Transition",
+   "label": "Scroll down",
+   "from": "urn:ujg:solid-app-gallery:author-page",
+   "to": "urn:ujg:solid-app-gallery:author-activity",
+   "tags": [
+    "primary"
+   ]
+  },
+  {
+   "@id": "urn:ujg:solid-app-gallery:author-t2",
+   "@type": "Transition",
+   "label": "Open what the activity is about",
+   "from": "urn:ujg:solid-app-gallery:author-activity",
+   "to": "urn:ujg:solid-app-gallery:author-app-exit",
+   "tags": [
+    "outcome"
+   ]
+  },
+  {
+   "@id": "urn:ujg:solid-app-gallery:author-t3",
+   "@type": "Transition",
+   "label": "Click an app",
+   "from": "urn:ujg:solid-app-gallery:author-page",
+   "to": "urn:ujg:solid-app-gallery:author-app-exit",
+   "tags": [
+    "primary",
+    "outcome"
+   ]
+  },
+  {
+   "@id": "urn:ujg:solid-app-gallery:author-t4",
+   "@type": "Transition",
+   "label": "“View Solid profile”",
+   "from": "urn:ujg:solid-app-gallery:author-page",
+   "to": "urn:ujg:solid-app-gallery:author-profile"
+  },
+  {
+   "@id": "urn:ujg:solid-app-gallery:author-t5",
+   "@type": "Transition",
+   "label": "Close the tab",
+   "from": "urn:ujg:solid-app-gallery:author-profile",
+   "to": "urn:ujg:solid-app-gallery:author-page",
+   "tags": [
+    "back"
+   ]
+  },
+  {
+   "@id": "urn:ujg:solid-app-gallery:author-t6",
+   "@type": "Transition",
+   "label": "Scroll up",
+   "from": "urn:ujg:solid-app-gallery:author-activity",
+   "to": "urn:ujg:solid-app-gallery:author-page",
+   "tags": [
+    "back"
+   ]
+  },
+  {
+   "@id": "urn:ujg:solid-app-gallery:author-t7",
+   "@type": "Transition",
+   "label": "Go back",
+   "from": "urn:ujg:solid-app-gallery:author-page",
+   "to": "urn:ujg:solid-app-gallery:author-back-exit",
+   "tags": [
+    "back"
+   ]
+  },
+  {
+   "@id": "urn:ujg:solid-app-gallery:author-journey",
+   "@type": "Journey",
+   "label": "Look at a person’s page",
+   "defaultEntryRef": "urn:ujg:solid-app-gallery:author-open-entry",
+   "entryRefs": [
+    "urn:ujg:solid-app-gallery:author-open-entry"
+   ],
+   "stateRefs": [
+    "urn:ujg:solid-app-gallery:author-page",
+    "urn:ujg:solid-app-gallery:author-activity",
+    "urn:ujg:solid-app-gallery:author-profile"
+   ],
+   "transitionRefs": [
+    "urn:ujg:solid-app-gallery:author-t1",
+    "urn:ujg:solid-app-gallery:author-t2",
+    "urn:ujg:solid-app-gallery:author-t3",
+    "urn:ujg:solid-app-gallery:author-t4",
+    "urn:ujg:solid-app-gallery:author-t5",
+    "urn:ujg:solid-app-gallery:author-t6",
+    "urn:ujg:solid-app-gallery:author-t7"
+   ],
+   "exitRefs": [
+    "urn:ujg:solid-app-gallery:author-app-exit",
+    "urn:ujg:solid-app-gallery:author-back-exit"
+   ]
+  },
+  {
+   "@id": "urn:ujg:solid-app-gallery:curate-start-entry",
+   "@type": "JourneyEntry",
+   "label": "Open an app as a moderator",
+   "stateRef": "urn:ujg:solid-app-gallery:curate-tools"
+  },
+  {
+   "@id": "urn:ujg:solid-app-gallery:curate-tools",
+   "@type": "State",
+   "label": "App page with more in the “…” menu: “Add author”, “Edit links”, whether the app works, and “Not an app — exclude”"
+  },
+  {
+   "@id": "urn:ujg:solid-app-gallery:curate-author",
+   "@type": "State",
+   "label": "A field for the author’s WebID"
+  },
+  {
+   "@id": "urn:ujg:solid-app-gallery:curate-links",
+   "@type": "State",
+   "label": "Fields for the website and the repository"
+  },
+  {
+   "@id": "urn:ujg:solid-app-gallery:curate-excluded",
+   "@type": "State",
+   "label": "“Not listed in the gallery — …” with “List again”; the entry stays in the catalog"
+  },
+  {
+   "@id": "urn:ujg:solid-app-gallery:curate-removed",
+   "@type": "State",
+   "label": "“Removed from the gallery — …” with “Restore”"
+  },
+  {
+   "@id": "urn:ujg:solid-app-gallery:curate-failed",
+   "@type": "State",
+   "label": "The change could not be saved; the catalog is as before"
+  },
+  {
+   "@id": "urn:ujg:solid-app-gallery:curate-done-exit",
+   "@type": "JourneyExit",
+   "label": "Entry corrected"
+  },
+  {
+   "@id": "urn:ujg:solid-app-gallery:curate-t1",
+   "@type": "Transition",
+   "label": "“Add author”",
+   "from": "urn:ujg:solid-app-gallery:curate-tools",
+   "to": "urn:ujg:solid-app-gallery:curate-author"
+  },
+  {
+   "@id": "urn:ujg:solid-app-gallery:curate-t2",
+   "@type": "Transition",
+   "label": "“Add author”",
+   "from": "urn:ujg:solid-app-gallery:curate-author",
+   "to": "urn:ujg:solid-app-gallery:curate-tools",
+   "tags": [
+    "primary",
+    "pod-write"
+   ]
+  },
+  {
+   "@id": "urn:ujg:solid-app-gallery:curate-t3",
+   "@type": "Transition",
+   "label": "Cancel",
+   "from": "urn:ujg:solid-app-gallery:curate-author",
+   "to": "urn:ujg:solid-app-gallery:curate-tools",
+   "tags": [
+    "cancel"
+   ]
+  },
+  {
+   "@id": "urn:ujg:solid-app-gallery:curate-t4",
+   "@type": "Transition",
+   "label": "“Edit links”",
+   "from": "urn:ujg:solid-app-gallery:curate-tools",
+   "to": "urn:ujg:solid-app-gallery:curate-links",
+   "tags": [
+    "primary"
+   ]
+  },
+  {
+   "@id": "urn:ujg:solid-app-gallery:curate-t5",
+   "@type": "Transition",
+   "label": "Save",
+   "from": "urn:ujg:solid-app-gallery:curate-links",
+   "to": "urn:ujg:solid-app-gallery:curate-tools",
+   "tags": [
+    "primary",
+    "pod-write"
+   ]
+  },
+  {
+   "@id": "urn:ujg:solid-app-gallery:curate-t6",
+   "@type": "Transition",
+   "label": "Cancel",
+   "from": "urn:ujg:solid-app-gallery:curate-links",
+   "to": "urn:ujg:solid-app-gallery:curate-tools",
+   "tags": [
+    "cancel"
+   ]
+  },
+  {
+   "@id": "urn:ujg:solid-app-gallery:curate-t7",
+   "@type": "Transition",
+   "label": "The gallery’s pod refuses",
+   "from": "urn:ujg:solid-app-gallery:curate-links",
+   "to": "urn:ujg:solid-app-gallery:curate-failed",
+   "tags": [
+    "error"
+   ]
+  },
+  {
+   "@id": "urn:ujg:solid-app-gallery:curate-t8",
+   "@type": "Transition",
+   "label": "Try again",
+   "from": "urn:ujg:solid-app-gallery:curate-failed",
+   "to": "urn:ujg:solid-app-gallery:curate-tools",
+   "tags": [
+    "back"
+   ]
+  },
+  {
+   "@id": "urn:ujg:solid-app-gallery:curate-t9",
+   "@type": "Transition",
+   "label": "Mark the app as working or not working",
+   "from": "urn:ujg:solid-app-gallery:curate-tools",
+   "to": "urn:ujg:solid-app-gallery:curate-tools",
+   "tags": [
+    "pod-write"
+   ]
+  },
+  {
+   "@id": "urn:ujg:solid-app-gallery:curate-t10",
+   "@type": "Transition",
+   "label": "“Not an app — exclude”",
+   "from": "urn:ujg:solid-app-gallery:curate-tools",
+   "to": "urn:ujg:solid-app-gallery:curate-excluded",
+   "tags": [
+    "delete",
+    "pod-write"
+   ]
+  },
+  {
+   "@id": "urn:ujg:solid-app-gallery:curate-t11",
+   "@type": "Transition",
+   "label": "“List again”",
+   "from": "urn:ujg:solid-app-gallery:curate-excluded",
+   "to": "urn:ujg:solid-app-gallery:curate-tools",
+   "tags": [
+    "back",
+    "pod-write"
+   ]
+  },
+  {
+   "@id": "urn:ujg:solid-app-gallery:curate-t12",
+   "@type": "Transition",
+   "label": "The app was deleted through “Review”",
+   "from": "urn:ujg:solid-app-gallery:curate-tools",
+   "to": "urn:ujg:solid-app-gallery:curate-removed"
+  },
+  {
+   "@id": "urn:ujg:solid-app-gallery:curate-t13",
+   "@type": "Transition",
+   "label": "“Restore”",
+   "from": "urn:ujg:solid-app-gallery:curate-removed",
+   "to": "urn:ujg:solid-app-gallery:curate-tools",
+   "tags": [
+    "back",
+    "pod-write"
+   ]
+  },
+  {
+   "@id": "urn:ujg:solid-app-gallery:curate-t14",
+   "@type": "Transition",
+   "label": "Leave the page",
+   "from": "urn:ujg:solid-app-gallery:curate-tools",
+   "to": "urn:ujg:solid-app-gallery:curate-done-exit",
+   "tags": [
+    "primary",
+    "outcome"
+   ]
+  },
+  {
+   "@id": "urn:ujg:solid-app-gallery:curate-journey",
+   "@type": "Journey",
+   "label": "Correct an app’s entry (moderators)",
+   "defaultEntryRef": "urn:ujg:solid-app-gallery:curate-start-entry",
+   "entryRefs": [
+    "urn:ujg:solid-app-gallery:curate-start-entry"
+   ],
+   "stateRefs": [
+    "urn:ujg:solid-app-gallery:curate-tools",
+    "urn:ujg:solid-app-gallery:curate-author",
+    "urn:ujg:solid-app-gallery:curate-links",
+    "urn:ujg:solid-app-gallery:curate-excluded",
+    "urn:ujg:solid-app-gallery:curate-removed",
+    "urn:ujg:solid-app-gallery:curate-failed"
+   ],
+   "transitionRefs": [
+    "urn:ujg:solid-app-gallery:curate-t1",
+    "urn:ujg:solid-app-gallery:curate-t2",
+    "urn:ujg:solid-app-gallery:curate-t3",
+    "urn:ujg:solid-app-gallery:curate-t4",
+    "urn:ujg:solid-app-gallery:curate-t5",
+    "urn:ujg:solid-app-gallery:curate-t6",
+    "urn:ujg:solid-app-gallery:curate-t7",
+    "urn:ujg:solid-app-gallery:curate-t8",
+    "urn:ujg:solid-app-gallery:curate-t9",
+    "urn:ujg:solid-app-gallery:curate-t10",
+    "urn:ujg:solid-app-gallery:curate-t11",
+    "urn:ujg:solid-app-gallery:curate-t12",
+    "urn:ujg:solid-app-gallery:curate-t13",
+    "urn:ujg:solid-app-gallery:curate-t14"
+   ],
+   "exitRefs": [
+    "urn:ujg:solid-app-gallery:curate-done-exit"
+   ]
+  },
+  {
+   "@id": "urn:ujg:solid-app-gallery:review-open-entry",
+   "@type": "JourneyEntry",
+   "label": "Click “Review”",
+   "stateRef": "urn:ujg:solid-app-gallery:review-queue"
+  },
+  {
+   "@id": "urn:ujg:solid-app-gallery:review-stranger-entry",
+   "@type": "JourneyEntry",
+   "label": "Open the page without being a moderator",
+   "stateRef": "urn:ujg:solid-app-gallery:review-closed"
+  },
+  {
+   "@id": "urn:ujg:solid-app-gallery:review-closed",
+   "@type": "State",
+   "label": "“This review queue is only available to the catalog admin.”"
+  },
+  {
+   "@id": "urn:ujg:solid-app-gallery:review-queue",
+   "@type": "State",
+   "label": "“New app submissions”, “Deletion requests” and “Upload review queue”, read from the gallery’s inbox"
+  },
+  {
+   "@id": "urn:ujg:solid-app-gallery:review-unreadable",
+   "@type": "State",
+   "label": "The gallery’s inbox may not be read with this WebID"
+  },
+  {
+   "@id": "urn:ujg:solid-app-gallery:review-details",
+   "@type": "State",
+   "label": "A submission with all its fields"
+  },
+  {
+   "@id": "urn:ujg:solid-app-gallery:review-ask",
+   "@type": "State",
+   "label": "A question whether to publish anyway, because the sender is not the author named in the entry"
+  },
+  {
+   "@id": "urn:ujg:solid-app-gallery:review-published",
+   "@type": "State",
+   "label": "The app is in the catalog, and the sender gets a message in the inbox; until it has pictures it stands under “Help wanted”"
+  },
+  {
+   "@id": "urn:ujg:solid-app-gallery:review-publish-failed",
+   "@type": "State",
+   "label": "“Publish failed: …”; the submission stays in the queue"
+  },
+  {
+   "@id": "urn:ujg:solid-app-gallery:review-uploads",
+   "@type": "State",
+   "label": "“Upload review queue”: the pictures people added, by app, with what each one shows"
+  },
+  {
+   "@id": "urn:ujg:solid-app-gallery:review-uploads-done",
+   "@type": "State",
+   "label": "The pictures are copied to the gallery’s pod and part of the app’s entry"
+  },
+  {
+   "@id": "urn:ujg:solid-app-gallery:review-deletion",
+   "@type": "State",
+   "label": "“Deletion requests” with the reason; the entry is only marked as deleted"
+  },
+  {
+   "@id": "urn:ujg:solid-app-gallery:review-deleted",
+   "@type": "State",
+   "label": "The app is no longer listed; it can be restored from its page"
+  },
+  {
+   "@id": "urn:ujg:solid-app-gallery:review-dismissed",
+   "@type": "State",
+   "label": "“Dismissed”: what was turned down, with “Restore”"
+  },
+  {
+   "@id": "urn:ujg:solid-app-gallery:review-team",
+   "@type": "State",
+   "label": "The owner also sees “Admins” and “Moderator requests”"
+  },
+  {
+   "@id": "urn:ujg:solid-app-gallery:review-team-changed",
+   "@type": "State",
+   "label": "The list of moderators in the gallery’s pod is changed, and the person is notified"
+  },
+  {
+   "@id": "urn:ujg:solid-app-gallery:review-done-exit",
+   "@type": "JourneyExit",
+   "label": "Queue left"
+  },
+  {
+   "@id": "urn:ujg:solid-app-gallery:review-t1",
+   "@type": "Transition",
+   "label": "Leave the page",
+   "from": "urn:ujg:solid-app-gallery:review-closed",
+   "to": "urn:ujg:solid-app-gallery:review-done-exit",
+   "tags": [
+    "back"
+   ]
+  },
+  {
+   "@id": "urn:ujg:solid-app-gallery:review-t2",
+   "@type": "Transition",
+   "label": "No right to read the inbox",
+   "from": "urn:ujg:solid-app-gallery:review-queue",
+   "to": "urn:ujg:solid-app-gallery:review-unreadable",
+   "tags": [
+    "error"
+   ]
+  },
+  {
+   "@id": "urn:ujg:solid-app-gallery:review-t3",
+   "@type": "Transition",
+   "label": "Leave the page",
+   "from": "urn:ujg:solid-app-gallery:review-unreadable",
+   "to": "urn:ujg:solid-app-gallery:review-done-exit",
+   "tags": [
+    "back"
+   ]
+  },
+  {
+   "@id": "urn:ujg:solid-app-gallery:review-t4",
+   "@type": "Transition",
+   "label": "“Show details”",
+   "from": "urn:ujg:solid-app-gallery:review-queue",
+   "to": "urn:ujg:solid-app-gallery:review-details",
+   "tags": [
+    "primary"
+   ]
+  },
+  {
+   "@id": "urn:ujg:solid-app-gallery:review-t5",
+   "@type": "Transition",
+   "label": "Close them",
+   "from": "urn:ujg:solid-app-gallery:review-details",
+   "to": "urn:ujg:solid-app-gallery:review-queue",
+   "tags": [
+    "back"
+   ]
+  },
+  {
+   "@id": "urn:ujg:solid-app-gallery:review-t6",
+   "@type": "Transition",
+   "label": "“Publish”",
+   "from": "urn:ujg:solid-app-gallery:review-queue",
+   "to": "urn:ujg:solid-app-gallery:review-published",
+   "tags": [
+    "primary",
+    "pod-write"
+   ]
+  },
+  {
+   "@id": "urn:ujg:solid-app-gallery:review-t7",
+   "@type": "Transition",
+   "label": "“Publish”, but the sender is somebody else",
+   "from": "urn:ujg:solid-app-gallery:review-queue",
+   "to": "urn:ujg:solid-app-gallery:review-ask"
+  },
+  {
+   "@id": "urn:ujg:solid-app-gallery:review-t8",
+   "@type": "Transition",
+   "label": "Publish anyway",
+   "from": "urn:ujg:solid-app-gallery:review-ask",
+   "to": "urn:ujg:solid-app-gallery:review-published",
+   "tags": [
+    "pod-write"
+   ]
+  },
+  {
+   "@id": "urn:ujg:solid-app-gallery:review-t9",
+   "@type": "Transition",
+   "label": "Cancel",
+   "from": "urn:ujg:solid-app-gallery:review-ask",
+   "to": "urn:ujg:solid-app-gallery:review-queue",
+   "tags": [
+    "cancel"
+   ]
+  },
+  {
+   "@id": "urn:ujg:solid-app-gallery:review-t10",
+   "@type": "Transition",
+   "label": "The catalog cannot be written",
+   "from": "urn:ujg:solid-app-gallery:review-queue",
+   "to": "urn:ujg:solid-app-gallery:review-publish-failed",
+   "tags": [
+    "error"
+   ]
+  },
+  {
+   "@id": "urn:ujg:solid-app-gallery:review-t11",
+   "@type": "Transition",
+   "label": "Try again",
+   "from": "urn:ujg:solid-app-gallery:review-publish-failed",
+   "to": "urn:ujg:solid-app-gallery:review-queue",
+   "tags": [
+    "back"
+   ]
+  },
+  {
+   "@id": "urn:ujg:solid-app-gallery:review-t12",
+   "@type": "Transition",
+   "label": "Go on with the next one",
+   "from": "urn:ujg:solid-app-gallery:review-published",
+   "to": "urn:ujg:solid-app-gallery:review-queue",
+   "tags": [
+    "primary"
+   ]
+  },
+  {
+   "@id": "urn:ujg:solid-app-gallery:review-t13",
+   "@type": "Transition",
+   "label": "“Dismiss”",
+   "from": "urn:ujg:solid-app-gallery:review-queue",
+   "to": "urn:ujg:solid-app-gallery:review-dismissed",
+   "tags": [
+    "delete",
+    "pod-write"
+   ]
+  },
+  {
+   "@id": "urn:ujg:solid-app-gallery:review-t14",
+   "@type": "Transition",
+   "label": "“Restore”",
+   "from": "urn:ujg:solid-app-gallery:review-dismissed",
+   "to": "urn:ujg:solid-app-gallery:review-queue",
+   "tags": [
+    "back",
+    "pod-write"
+   ]
+  },
+  {
+   "@id": "urn:ujg:solid-app-gallery:review-t15",
+   "@type": "Transition",
+   "label": "Look at the new pictures",
+   "from": "urn:ujg:solid-app-gallery:review-queue",
+   "to": "urn:ujg:solid-app-gallery:review-uploads",
+   "tags": [
+    "primary"
+   ]
+  },
+  {
+   "@id": "urn:ujg:solid-app-gallery:review-t16",
+   "@type": "Transition",
+   "label": "Change what a picture shows",
+   "from": "urn:ujg:solid-app-gallery:review-uploads",
+   "to": "urn:ujg:solid-app-gallery:review-uploads"
+  },
+  {
+   "@id": "urn:ujg:solid-app-gallery:review-t17",
+   "@type": "Transition",
+   "label": "“Publish all”",
+   "from": "urn:ujg:solid-app-gallery:review-uploads",
+   "to": "urn:ujg:solid-app-gallery:review-uploads-done",
+   "tags": [
+    "primary",
+    "pod-write"
+   ]
+  },
+  {
+   "@id": "urn:ujg:solid-app-gallery:review-t18",
+   "@type": "Transition",
+   "label": "“Dismiss all”",
+   "from": "urn:ujg:solid-app-gallery:review-uploads",
+   "to": "urn:ujg:solid-app-gallery:review-dismissed",
+   "tags": [
+    "delete",
+    "pod-write"
+   ]
+  },
+  {
+   "@id": "urn:ujg:solid-app-gallery:review-t19",
+   "@type": "Transition",
+   "label": "Go on",
+   "from": "urn:ujg:solid-app-gallery:review-uploads-done",
+   "to": "urn:ujg:solid-app-gallery:review-queue",
+   "tags": [
+    "primary"
+   ]
+  },
+  {
+   "@id": "urn:ujg:solid-app-gallery:review-t20",
+   "@type": "Transition",
+   "label": "Look at the deletion requests",
+   "from": "urn:ujg:solid-app-gallery:review-queue",
+   "to": "urn:ujg:solid-app-gallery:review-deletion"
+  },
+  {
+   "@id": "urn:ujg:solid-app-gallery:review-t21",
+   "@type": "Transition",
+   "label": "“Mark as deleted”",
+   "from": "urn:ujg:solid-app-gallery:review-deletion",
+   "to": "urn:ujg:solid-app-gallery:review-deleted",
+   "tags": [
+    "delete",
+    "pod-write"
+   ]
+  },
+  {
+   "@id": "urn:ujg:solid-app-gallery:review-t22",
+   "@type": "Transition",
+   "label": "“Dismiss”",
+   "from": "urn:ujg:solid-app-gallery:review-deletion",
+   "to": "urn:ujg:solid-app-gallery:review-dismissed",
+   "tags": [
+    "pod-write"
+   ]
+  },
+  {
+   "@id": "urn:ujg:solid-app-gallery:review-t23",
+   "@type": "Transition",
+   "label": "Go on",
+   "from": "urn:ujg:solid-app-gallery:review-deleted",
+   "to": "urn:ujg:solid-app-gallery:review-queue",
+   "tags": [
+    "back"
+   ]
+  },
+  {
+   "@id": "urn:ujg:solid-app-gallery:review-t24",
+   "@type": "Transition",
+   "label": "The owner: look at the moderators",
+   "from": "urn:ujg:solid-app-gallery:review-queue",
+   "to": "urn:ujg:solid-app-gallery:review-team"
+  },
+  {
+   "@id": "urn:ujg:solid-app-gallery:review-t25",
+   "@type": "Transition",
+   "label": "“Make moderator” or “Add admin”",
+   "from": "urn:ujg:solid-app-gallery:review-team",
+   "to": "urn:ujg:solid-app-gallery:review-team-changed",
+   "tags": [
+    "pod-write"
+   ]
+  },
+  {
+   "@id": "urn:ujg:solid-app-gallery:review-t26",
+   "@type": "Transition",
+   "label": "Remove someone",
+   "from": "urn:ujg:solid-app-gallery:review-team",
+   "to": "urn:ujg:solid-app-gallery:review-team-changed",
+   "tags": [
+    "delete",
+    "pod-write"
+   ]
+  },
+  {
+   "@id": "urn:ujg:solid-app-gallery:review-t27",
+   "@type": "Transition",
+   "label": "Go on",
+   "from": "urn:ujg:solid-app-gallery:review-team-changed",
+   "to": "urn:ujg:solid-app-gallery:review-queue",
+   "tags": [
+    "back"
+   ]
+  },
+  {
+   "@id": "urn:ujg:solid-app-gallery:review-t28",
+   "@type": "Transition",
+   "label": "Scroll back",
+   "from": "urn:ujg:solid-app-gallery:review-team",
+   "to": "urn:ujg:solid-app-gallery:review-queue",
+   "tags": [
+    "back"
+   ]
+  },
+  {
+   "@id": "urn:ujg:solid-app-gallery:review-t29",
+   "@type": "Transition",
+   "label": "Everything done",
+   "from": "urn:ujg:solid-app-gallery:review-queue",
+   "to": "urn:ujg:solid-app-gallery:review-done-exit",
+   "tags": [
+    "primary",
+    "outcome"
+   ]
+  },
+  {
+   "@id": "urn:ujg:solid-app-gallery:review-journey",
+   "@type": "Journey",
+   "label": "Review what people sent in (moderators)",
+   "defaultEntryRef": "urn:ujg:solid-app-gallery:review-open-entry",
+   "entryRefs": [
+    "urn:ujg:solid-app-gallery:review-open-entry",
+    "urn:ujg:solid-app-gallery:review-stranger-entry"
+   ],
+   "stateRefs": [
+    "urn:ujg:solid-app-gallery:review-closed",
+    "urn:ujg:solid-app-gallery:review-queue",
+    "urn:ujg:solid-app-gallery:review-unreadable",
+    "urn:ujg:solid-app-gallery:review-details",
+    "urn:ujg:solid-app-gallery:review-ask",
+    "urn:ujg:solid-app-gallery:review-published",
+    "urn:ujg:solid-app-gallery:review-publish-failed",
+    "urn:ujg:solid-app-gallery:review-uploads",
+    "urn:ujg:solid-app-gallery:review-uploads-done",
+    "urn:ujg:solid-app-gallery:review-deletion",
+    "urn:ujg:solid-app-gallery:review-deleted",
+    "urn:ujg:solid-app-gallery:review-dismissed",
+    "urn:ujg:solid-app-gallery:review-team",
+    "urn:ujg:solid-app-gallery:review-team-changed"
+   ],
+   "transitionRefs": [
+    "urn:ujg:solid-app-gallery:review-t1",
+    "urn:ujg:solid-app-gallery:review-t2",
+    "urn:ujg:solid-app-gallery:review-t3",
+    "urn:ujg:solid-app-gallery:review-t4",
+    "urn:ujg:solid-app-gallery:review-t5",
+    "urn:ujg:solid-app-gallery:review-t6",
+    "urn:ujg:solid-app-gallery:review-t7",
+    "urn:ujg:solid-app-gallery:review-t8",
+    "urn:ujg:solid-app-gallery:review-t9",
+    "urn:ujg:solid-app-gallery:review-t10",
+    "urn:ujg:solid-app-gallery:review-t11",
+    "urn:ujg:solid-app-gallery:review-t12",
+    "urn:ujg:solid-app-gallery:review-t13",
+    "urn:ujg:solid-app-gallery:review-t14",
+    "urn:ujg:solid-app-gallery:review-t15",
+    "urn:ujg:solid-app-gallery:review-t16",
+    "urn:ujg:solid-app-gallery:review-t17",
+    "urn:ujg:solid-app-gallery:review-t18",
+    "urn:ujg:solid-app-gallery:review-t19",
+    "urn:ujg:solid-app-gallery:review-t20",
+    "urn:ujg:solid-app-gallery:review-t21",
+    "urn:ujg:solid-app-gallery:review-t22",
+    "urn:ujg:solid-app-gallery:review-t23",
+    "urn:ujg:solid-app-gallery:review-t24",
+    "urn:ujg:solid-app-gallery:review-t25",
+    "urn:ujg:solid-app-gallery:review-t26",
+    "urn:ujg:solid-app-gallery:review-t27",
+    "urn:ujg:solid-app-gallery:review-t28",
+    "urn:ujg:solid-app-gallery:review-t29"
+   ],
+   "exitRefs": [
+    "urn:ujg:solid-app-gallery:review-done-exit"
+   ]
+  },
+  {
+   "@id": "urn:ujg:solid-app-gallery:app-loading-surface",
+   "@type": "Surface",
+   "graphNodeRef": "urn:ujg:solid-app-gallery:app-loading"
+  },
+  {
+   "@id": "urn:ujg:solid-app-gallery:app-home-surface",
+   "@type": "Surface",
+   "graphNodeRef": "urn:ujg:solid-app-gallery:app-home"
+  },
+  {
+   "@id": "urn:ujg:solid-app-gallery:app-empty-surface",
+   "@type": "Surface",
+   "graphNodeRef": "urn:ujg:solid-app-gallery:app-empty"
+  },
+  {
+   "@id": "urn:ujg:solid-app-gallery:app-account-surface",
+   "@type": "Surface",
+   "graphNodeRef": "urn:ujg:solid-app-gallery:app-account"
+  },
+  {
+   "@id": "urn:ujg:solid-app-gallery:app-signed-out-surface",
+   "@type": "Surface",
+   "graphNodeRef": "urn:ujg:solid-app-gallery:app-signed-out"
+  },
+  {
+   "@id": "urn:ujg:solid-app-gallery:app-data-surface",
+   "@type": "Surface",
+   "graphNodeRef": "urn:ujg:solid-app-gallery:app-data"
+  },
+  {
+   "@id": "urn:ujg:solid-app-gallery:app-about-surface",
+   "@type": "Surface",
+   "graphNodeRef": "urn:ujg:solid-app-gallery:app-about"
+  },
+  {
+   "@id": "urn:ujg:solid-app-gallery:browse-discover-surface",
+   "@type": "Surface",
+   "graphNodeRef": "urn:ujg:solid-app-gallery:browse-discover"
+  },
+  {
+   "@id": "urn:ujg:solid-app-gallery:browse-maturity-surface",
+   "@type": "Surface",
+   "graphNodeRef": "urn:ujg:solid-app-gallery:browse-maturity"
+  },
+  {
+   "@id": "urn:ujg:solid-app-gallery:browse-category-surface",
+   "@type": "Surface",
+   "graphNodeRef": "urn:ujg:solid-app-gallery:browse-category"
+  },
+  {
+   "@id": "urn:ujg:solid-app-gallery:browse-filtered-surface",
+   "@type": "Surface",
+   "graphNodeRef": "urn:ujg:solid-app-gallery:browse-filtered"
+  },
+  {
+   "@id": "urn:ujg:solid-app-gallery:browse-desktop-surface",
+   "@type": "Surface",
+   "graphNodeRef": "urn:ujg:solid-app-gallery:browse-desktop"
+  },
+  {
+   "@id": "urn:ujg:solid-app-gallery:browse-screens-surface",
+   "@type": "Surface",
+   "graphNodeRef": "urn:ujg:solid-app-gallery:browse-screens"
+  },
+  {
+   "@id": "urn:ujg:solid-app-gallery:browse-screens-filtered-surface",
+   "@type": "Surface",
+   "graphNodeRef": "urn:ujg:solid-app-gallery:browse-screens-filtered"
+  },
+  {
+   "@id": "urn:ujg:solid-app-gallery:browse-screens-none-surface",
+   "@type": "Surface",
+   "graphNodeRef": "urn:ujg:solid-app-gallery:browse-screens-none"
+  },
+  {
+   "@id": "urn:ujg:solid-app-gallery:browse-flows-surface",
+   "@type": "Surface",
+   "graphNodeRef": "urn:ujg:solid-app-gallery:browse-flows"
+  },
+  {
+   "@id": "urn:ujg:solid-app-gallery:browse-flow-menu-surface",
+   "@type": "Surface",
+   "graphNodeRef": "urn:ujg:solid-app-gallery:browse-flow-menu"
+  },
+  {
+   "@id": "urn:ujg:solid-app-gallery:search-open-surface",
+   "@type": "Surface",
+   "graphNodeRef": "urn:ujg:solid-app-gallery:search-open"
+  },
+  {
+   "@id": "urn:ujg:solid-app-gallery:search-suggestions-surface",
+   "@type": "Surface",
+   "graphNodeRef": "urn:ujg:solid-app-gallery:search-suggestions"
+  },
+  {
+   "@id": "urn:ujg:solid-app-gallery:search-none-surface",
+   "@type": "Surface",
+   "graphNodeRef": "urn:ujg:solid-app-gallery:search-none"
+  },
+  {
+   "@id": "urn:ujg:solid-app-gallery:search-screens-surface",
+   "@type": "Surface",
+   "graphNodeRef": "urn:ujg:solid-app-gallery:search-screens"
+  },
+  {
+   "@id": "urn:ujg:solid-app-gallery:signin-dialog-surface",
+   "@type": "Surface",
+   "graphNodeRef": "urn:ujg:solid-app-gallery:signin-dialog"
+  },
+  {
+   "@id": "urn:ujg:solid-app-gallery:signin-looking-surface",
+   "@type": "Surface",
+   "graphNodeRef": "urn:ujg:solid-app-gallery:signin-looking"
+  },
+  {
+   "@id": "urn:ujg:solid-app-gallery:signin-bad-webid-surface",
+   "@type": "Surface",
+   "graphNodeRef": "urn:ujg:solid-app-gallery:signin-bad-webid"
+  },
+  {
+   "@id": "urn:ujg:solid-app-gallery:signin-leaving-surface",
+   "@type": "Surface",
+   "graphNodeRef": "urn:ujg:solid-app-gallery:signin-leaving"
+  },
+  {
+   "@id": "urn:ujg:solid-app-gallery:signin-provider-surface",
+   "@type": "Surface",
+   "graphNodeRef": "urn:ujg:solid-app-gallery:signin-provider"
+  },
+  {
+   "@id": "urn:ujg:solid-app-gallery:signin-consent-surface",
+   "@type": "Surface",
+   "graphNodeRef": "urn:ujg:solid-app-gallery:signin-consent"
+  },
+  {
+   "@id": "urn:ujg:solid-app-gallery:signin-checking-surface",
+   "@type": "Surface",
+   "graphNodeRef": "urn:ujg:solid-app-gallery:signin-checking"
+  },
+  {
+   "@id": "urn:ujg:solid-app-gallery:signin-welcome-surface",
+   "@type": "Surface",
+   "graphNodeRef": "urn:ujg:solid-app-gallery:signin-welcome"
+  },
+  {
+   "@id": "urn:ujg:solid-app-gallery:signin-moderator-surface",
+   "@type": "Surface",
+   "graphNodeRef": "urn:ujg:solid-app-gallery:signin-moderator"
+  },
+  {
+   "@id": "urn:ujg:solid-app-gallery:app-page-screens-surface",
+   "@type": "Surface",
+   "graphNodeRef": "urn:ujg:solid-app-gallery:app-page-screens"
+  },
+  {
+   "@id": "urn:ujg:solid-app-gallery:app-page-not-found-surface",
+   "@type": "Surface",
+   "graphNodeRef": "urn:ujg:solid-app-gallery:app-page-not-found"
+  },
+  {
+   "@id": "urn:ujg:solid-app-gallery:app-page-no-screens-surface",
+   "@type": "Surface",
+   "graphNodeRef": "urn:ujg:solid-app-gallery:app-page-no-screens"
+  },
+  {
+   "@id": "urn:ujg:solid-app-gallery:app-page-wide-surface",
+   "@type": "Surface",
+   "graphNodeRef": "urn:ujg:solid-app-gallery:app-page-wide"
+  },
+  {
+   "@id": "urn:ujg:solid-app-gallery:app-page-menu-surface",
+   "@type": "Surface",
+   "graphNodeRef": "urn:ujg:solid-app-gallery:app-page-menu"
+  },
+  {
+   "@id": "urn:ujg:solid-app-gallery:app-page-rdf-surface",
+   "@type": "Surface",
+   "graphNodeRef": "urn:ujg:solid-app-gallery:app-page-rdf"
+  },
+  {
+   "@id": "urn:ujg:solid-app-gallery:app-page-data-surface",
+   "@type": "Surface",
+   "graphNodeRef": "urn:ujg:solid-app-gallery:app-page-data"
+  },
+  {
+   "@id": "urn:ujg:solid-app-gallery:app-page-journey-tab-surface",
+   "@type": "Surface",
+   "graphNodeRef": "urn:ujg:solid-app-gallery:app-page-journey-tab"
+  },
+  {
+   "@id": "urn:ujg:solid-app-gallery:app-page-journey-failed-surface",
+   "@type": "Surface",
+   "graphNodeRef": "urn:ujg:solid-app-gallery:app-page-journey-failed"
+  },
+  {
+   "@id": "urn:ujg:solid-app-gallery:app-page-unlisted-surface",
+   "@type": "Surface",
+   "graphNodeRef": "urn:ujg:solid-app-gallery:app-page-unlisted"
+  },
+  {
+   "@id": "urn:ujg:solid-app-gallery:walk-tree-surface",
+   "@type": "Surface",
+   "graphNodeRef": "urn:ujg:solid-app-gallery:walk-tree"
+  },
+  {
+   "@id": "urn:ujg:solid-app-gallery:walk-flow-surface",
+   "@type": "Surface",
+   "graphNodeRef": "urn:ujg:solid-app-gallery:walk-flow"
+  },
+  {
+   "@id": "urn:ujg:solid-app-gallery:walk-inspector-surface",
+   "@type": "Surface",
+   "graphNodeRef": "urn:ujg:solid-app-gallery:walk-inspector"
+  },
+  {
+   "@id": "urn:ujg:solid-app-gallery:walk-step-surface",
+   "@type": "Surface",
+   "graphNodeRef": "urn:ujg:solid-app-gallery:walk-step"
+  },
+  {
+   "@id": "urn:ujg:solid-app-gallery:walk-original-surface",
+   "@type": "Surface",
+   "graphNodeRef": "urn:ujg:solid-app-gallery:walk-original"
+  },
+  {
+   "@id": "urn:ujg:solid-app-gallery:changes-intro-surface",
+   "@type": "Surface",
+   "graphNodeRef": "urn:ujg:solid-app-gallery:changes-intro"
+  },
+  {
+   "@id": "urn:ujg:solid-app-gallery:changes-ready-surface",
+   "@type": "Surface",
+   "graphNodeRef": "urn:ujg:solid-app-gallery:changes-ready"
+  },
+  {
+   "@id": "urn:ujg:solid-app-gallery:changes-folders-surface",
+   "@type": "Surface",
+   "graphNodeRef": "urn:ujg:solid-app-gallery:changes-folders"
+  },
+  {
+   "@id": "urn:ujg:solid-app-gallery:changes-reading-surface",
+   "@type": "Surface",
+   "graphNodeRef": "urn:ujg:solid-app-gallery:changes-reading"
+  },
+  {
+   "@id": "urn:ujg:solid-app-gallery:changes-unreadable-surface",
+   "@type": "Surface",
+   "graphNodeRef": "urn:ujg:solid-app-gallery:changes-unreadable"
+  },
+  {
+   "@id": "urn:ujg:solid-app-gallery:changes-remembered-surface",
+   "@type": "Surface",
+   "graphNodeRef": "urn:ujg:solid-app-gallery:changes-remembered"
+  },
+  {
+   "@id": "urn:ujg:solid-app-gallery:changes-result-surface",
+   "@type": "Surface",
+   "graphNodeRef": "urn:ujg:solid-app-gallery:changes-result"
+  },
+  {
+   "@id": "urn:ujg:solid-app-gallery:changes-detail-surface",
+   "@type": "Surface",
+   "graphNodeRef": "urn:ujg:solid-app-gallery:changes-detail"
+  },
+  {
+   "@id": "urn:ujg:solid-app-gallery:changes-nothing-surface",
+   "@type": "Surface",
+   "graphNodeRef": "urn:ujg:solid-app-gallery:changes-nothing"
+  },
+  {
+   "@id": "urn:ujg:solid-app-gallery:screen-view-surface",
+   "@type": "Surface",
+   "graphNodeRef": "urn:ujg:solid-app-gallery:screen-view"
+  },
+  {
+   "@id": "urn:ujg:solid-app-gallery:screen-phone-surface",
+   "@type": "Surface",
+   "graphNodeRef": "urn:ujg:solid-app-gallery:screen-phone"
+  },
+  {
+   "@id": "urn:ujg:solid-app-gallery:screen-data-surface",
+   "@type": "Surface",
+   "graphNodeRef": "urn:ujg:solid-app-gallery:screen-data"
+  },
+  {
+   "@id": "urn:ujg:solid-app-gallery:comment-empty-surface",
+   "@type": "Surface",
+   "graphNodeRef": "urn:ujg:solid-app-gallery:comment-empty"
+  },
+  {
+   "@id": "urn:ujg:solid-app-gallery:comment-list-surface",
+   "@type": "Surface",
+   "graphNodeRef": "urn:ujg:solid-app-gallery:comment-list"
+  },
+  {
+   "@id": "urn:ujg:solid-app-gallery:comment-out-surface",
+   "@type": "Surface",
+   "graphNodeRef": "urn:ujg:solid-app-gallery:comment-out"
+  },
+  {
+   "@id": "urn:ujg:solid-app-gallery:comment-draft-surface",
+   "@type": "Surface",
+   "graphNodeRef": "urn:ujg:solid-app-gallery:comment-draft"
+  },
+  {
+   "@id": "urn:ujg:solid-app-gallery:comment-issue-link-surface",
+   "@type": "Surface",
+   "graphNodeRef": "urn:ujg:solid-app-gallery:comment-issue-link"
+  },
+  {
+   "@id": "urn:ujg:solid-app-gallery:comment-saving-surface",
+   "@type": "Surface",
+   "graphNodeRef": "urn:ujg:solid-app-gallery:comment-saving"
+  },
+  {
+   "@id": "urn:ujg:solid-app-gallery:comment-failed-surface",
+   "@type": "Surface",
+   "graphNodeRef": "urn:ujg:solid-app-gallery:comment-failed"
+  },
+  {
+   "@id": "urn:ujg:solid-app-gallery:comment-saved-surface",
+   "@type": "Surface",
+   "graphNodeRef": "urn:ujg:solid-app-gallery:comment-saved"
+  },
+  {
+   "@id": "urn:ujg:solid-app-gallery:comment-issue-form-surface",
+   "@type": "Surface",
+   "graphNodeRef": "urn:ujg:solid-app-gallery:comment-issue-form"
+  },
+  {
+   "@id": "urn:ujg:solid-app-gallery:comment-confirm-surface",
+   "@type": "Surface",
+   "graphNodeRef": "urn:ujg:solid-app-gallery:comment-confirm"
+  },
+  {
+   "@id": "urn:ujg:solid-app-gallery:note-empty-surface",
+   "@type": "Surface",
+   "graphNodeRef": "urn:ujg:solid-app-gallery:note-empty"
+  },
+  {
+   "@id": "urn:ujg:solid-app-gallery:note-draft-surface",
+   "@type": "Surface",
+   "graphNodeRef": "urn:ujg:solid-app-gallery:note-draft"
+  },
+  {
+   "@id": "urn:ujg:solid-app-gallery:note-saving-surface",
+   "@type": "Surface",
+   "graphNodeRef": "urn:ujg:solid-app-gallery:note-saving"
+  },
+  {
+   "@id": "urn:ujg:solid-app-gallery:note-refused-surface",
+   "@type": "Surface",
+   "graphNodeRef": "urn:ujg:solid-app-gallery:note-refused"
+  },
+  {
+   "@id": "urn:ujg:solid-app-gallery:note-saved-surface",
+   "@type": "Surface",
+   "graphNodeRef": "urn:ujg:solid-app-gallery:note-saved"
+  },
+  {
+   "@id": "urn:ujg:solid-app-gallery:note-confirm-surface",
+   "@type": "Surface",
+   "graphNodeRef": "urn:ujg:solid-app-gallery:note-confirm"
+  },
+  {
+   "@id": "urn:ujg:solid-app-gallery:mark-ready-surface",
+   "@type": "Surface",
+   "graphNodeRef": "urn:ujg:solid-app-gallery:mark-ready"
+  },
+  {
+   "@id": "urn:ujg:solid-app-gallery:mark-form-surface",
+   "@type": "Surface",
+   "graphNodeRef": "urn:ujg:solid-app-gallery:mark-form"
+  },
+  {
+   "@id": "urn:ujg:solid-app-gallery:mark-terms-surface",
+   "@type": "Surface",
+   "graphNodeRef": "urn:ujg:solid-app-gallery:mark-terms"
+  },
+  {
+   "@id": "urn:ujg:solid-app-gallery:mark-saving-surface",
+   "@type": "Surface",
+   "graphNodeRef": "urn:ujg:solid-app-gallery:mark-saving"
+  },
+  {
+   "@id": "urn:ujg:solid-app-gallery:mark-refused-surface",
+   "@type": "Surface",
+   "graphNodeRef": "urn:ujg:solid-app-gallery:mark-refused"
+  },
+  {
+   "@id": "urn:ujg:solid-app-gallery:mark-saved-surface",
+   "@type": "Surface",
+   "graphNodeRef": "urn:ujg:solid-app-gallery:mark-saved"
+  },
+  {
+   "@id": "urn:ujg:solid-app-gallery:mark-confirm-surface",
+   "@type": "Surface",
+   "graphNodeRef": "urn:ujg:solid-app-gallery:mark-confirm"
+  },
+  {
+   "@id": "urn:ujg:solid-app-gallery:bookmarks-marked-surface",
+   "@type": "Surface",
+   "graphNodeRef": "urn:ujg:solid-app-gallery:bookmarks-marked"
+  },
+  {
+   "@id": "urn:ujg:solid-app-gallery:bookmarks-list-surface",
+   "@type": "Surface",
+   "graphNodeRef": "urn:ujg:solid-app-gallery:bookmarks-list"
+  },
+  {
+   "@id": "urn:ujg:solid-app-gallery:bookmarks-empty-surface",
+   "@type": "Surface",
+   "graphNodeRef": "urn:ujg:solid-app-gallery:bookmarks-empty"
+  },
+  {
+   "@id": "urn:ujg:solid-app-gallery:upload-sending-surface",
+   "@type": "Surface",
+   "graphNodeRef": "urn:ujg:solid-app-gallery:upload-sending"
+  },
+  {
+   "@id": "urn:ujg:solid-app-gallery:upload-failed-surface",
+   "@type": "Surface",
+   "graphNodeRef": "urn:ujg:solid-app-gallery:upload-failed"
+  },
+  {
+   "@id": "urn:ujg:solid-app-gallery:upload-flows-surface",
+   "@type": "Surface",
+   "graphNodeRef": "urn:ujg:solid-app-gallery:upload-flows"
+  },
+  {
+   "@id": "urn:ujg:solid-app-gallery:upload-mine-surface",
+   "@type": "Surface",
+   "graphNodeRef": "urn:ujg:solid-app-gallery:upload-mine"
+  },
+  {
+   "@id": "urn:ujg:solid-app-gallery:upload-one-surface",
+   "@type": "Surface",
+   "graphNodeRef": "urn:ujg:solid-app-gallery:upload-one"
+  },
+  {
+   "@id": "urn:ujg:solid-app-gallery:upload-order-surface",
+   "@type": "Surface",
+   "graphNodeRef": "urn:ujg:solid-app-gallery:upload-order"
+  },
+  {
+   "@id": "urn:ujg:solid-app-gallery:upload-replaced-surface",
+   "@type": "Surface",
+   "graphNodeRef": "urn:ujg:solid-app-gallery:upload-replaced"
+  },
+  {
+   "@id": "urn:ujg:solid-app-gallery:upload-confirm-surface",
+   "@type": "Surface",
+   "graphNodeRef": "urn:ujg:solid-app-gallery:upload-confirm"
+  },
+  {
+   "@id": "urn:ujg:solid-app-gallery:removal-form-surface",
+   "@type": "Surface",
+   "graphNodeRef": "urn:ujg:solid-app-gallery:removal-form"
+  },
+  {
+   "@id": "urn:ujg:solid-app-gallery:removal-sent-surface",
+   "@type": "Surface",
+   "graphNodeRef": "urn:ujg:solid-app-gallery:removal-sent"
+  },
+  {
+   "@id": "urn:ujg:solid-app-gallery:removal-failed-surface",
+   "@type": "Surface",
+   "graphNodeRef": "urn:ujg:solid-app-gallery:removal-failed"
+  },
+  {
+   "@id": "urn:ujg:solid-app-gallery:submit-form-surface",
+   "@type": "Surface",
+   "graphNodeRef": "urn:ujg:solid-app-gallery:submit-form"
+  },
+  {
+   "@id": "urn:ujg:solid-app-gallery:submit-reading-surface",
+   "@type": "Surface",
+   "graphNodeRef": "urn:ujg:solid-app-gallery:submit-reading"
+  },
+  {
+   "@id": "urn:ujg:solid-app-gallery:submit-prefilled-surface",
+   "@type": "Surface",
+   "graphNodeRef": "urn:ujg:solid-app-gallery:submit-prefilled"
+  },
+  {
+   "@id": "urn:ujg:solid-app-gallery:submit-unreadable-surface",
+   "@type": "Surface",
+   "graphNodeRef": "urn:ujg:solid-app-gallery:submit-unreadable"
+  },
+  {
+   "@id": "urn:ujg:solid-app-gallery:submit-no-name-surface",
+   "@type": "Surface",
+   "graphNodeRef": "urn:ujg:solid-app-gallery:submit-no-name"
+  },
+  {
+   "@id": "urn:ujg:solid-app-gallery:submit-bad-link-surface",
+   "@type": "Surface",
+   "graphNodeRef": "urn:ujg:solid-app-gallery:submit-bad-link"
+  },
+  {
+   "@id": "urn:ujg:solid-app-gallery:submit-sending-surface",
+   "@type": "Surface",
+   "graphNodeRef": "urn:ujg:solid-app-gallery:submit-sending"
+  },
+  {
+   "@id": "urn:ujg:solid-app-gallery:submit-sent-surface",
+   "@type": "Surface",
+   "graphNodeRef": "urn:ujg:solid-app-gallery:submit-sent"
+  },
+  {
+   "@id": "urn:ujg:solid-app-gallery:submit-kept-surface",
+   "@type": "Surface",
+   "graphNodeRef": "urn:ujg:solid-app-gallery:submit-kept"
+  },
+  {
+   "@id": "urn:ujg:solid-app-gallery:submit-edit-surface",
+   "@type": "Surface",
+   "graphNodeRef": "urn:ujg:solid-app-gallery:submit-edit"
+  },
+  {
+   "@id": "urn:ujg:solid-app-gallery:submit-edit-saved-surface",
+   "@type": "Surface",
+   "graphNodeRef": "urn:ujg:solid-app-gallery:submit-edit-saved"
+  },
+  {
+   "@id": "urn:ujg:solid-app-gallery:participation-page-surface",
+   "@type": "Surface",
+   "graphNodeRef": "urn:ujg:solid-app-gallery:participation-page"
+  },
+  {
+   "@id": "urn:ujg:solid-app-gallery:participation-waiting-surface",
+   "@type": "Surface",
+   "graphNodeRef": "urn:ujg:solid-app-gallery:participation-waiting"
+  },
+  {
+   "@id": "urn:ujg:solid-app-gallery:participation-withdraw-surface",
+   "@type": "Surface",
+   "graphNodeRef": "urn:ujg:solid-app-gallery:participation-withdraw"
+  },
+  {
+   "@id": "urn:ujg:solid-app-gallery:participation-withdrawn-surface",
+   "@type": "Surface",
+   "graphNodeRef": "urn:ujg:solid-app-gallery:participation-withdrawn"
+  },
+  {
+   "@id": "urn:ujg:solid-app-gallery:participation-help-surface",
+   "@type": "Surface",
+   "graphNodeRef": "urn:ujg:solid-app-gallery:participation-help"
+  },
+  {
+   "@id": "urn:ujg:solid-app-gallery:participation-suggested-surface",
+   "@type": "Surface",
+   "graphNodeRef": "urn:ujg:solid-app-gallery:participation-suggested"
+  },
+  {
+   "@id": "urn:ujg:solid-app-gallery:participation-moderator-surface",
+   "@type": "Surface",
+   "graphNodeRef": "urn:ujg:solid-app-gallery:participation-moderator"
+  },
+  {
+   "@id": "urn:ujg:solid-app-gallery:participation-requested-surface",
+   "@type": "Surface",
+   "graphNodeRef": "urn:ujg:solid-app-gallery:participation-requested"
+  },
+  {
+   "@id": "urn:ujg:solid-app-gallery:participation-not-requested-surface",
+   "@type": "Surface",
+   "graphNodeRef": "urn:ujg:solid-app-gallery:participation-not-requested"
+  },
+  {
+   "@id": "urn:ujg:solid-app-gallery:inbox-out-surface",
+   "@type": "Surface",
+   "graphNodeRef": "urn:ujg:solid-app-gallery:inbox-out"
+  },
+  {
+   "@id": "urn:ujg:solid-app-gallery:inbox-list-surface",
+   "@type": "Surface",
+   "graphNodeRef": "urn:ujg:solid-app-gallery:inbox-list"
+  },
+  {
+   "@id": "urn:ujg:solid-app-gallery:inbox-empty-surface",
+   "@type": "Surface",
+   "graphNodeRef": "urn:ujg:solid-app-gallery:inbox-empty"
+  },
+  {
+   "@id": "urn:ujg:solid-app-gallery:inbox-failed-surface",
+   "@type": "Surface",
+   "graphNodeRef": "urn:ujg:solid-app-gallery:inbox-failed"
+  },
+  {
+   "@id": "urn:ujg:solid-app-gallery:inbox-read-surface",
+   "@type": "Surface",
+   "graphNodeRef": "urn:ujg:solid-app-gallery:inbox-read"
+  },
+  {
+   "@id": "urn:ujg:solid-app-gallery:author-page-surface",
+   "@type": "Surface",
+   "graphNodeRef": "urn:ujg:solid-app-gallery:author-page"
+  },
+  {
+   "@id": "urn:ujg:solid-app-gallery:author-activity-surface",
+   "@type": "Surface",
+   "graphNodeRef": "urn:ujg:solid-app-gallery:author-activity"
+  },
+  {
+   "@id": "urn:ujg:solid-app-gallery:author-profile-surface",
+   "@type": "Surface",
+   "graphNodeRef": "urn:ujg:solid-app-gallery:author-profile"
+  },
+  {
+   "@id": "urn:ujg:solid-app-gallery:curate-tools-surface",
+   "@type": "Surface",
+   "graphNodeRef": "urn:ujg:solid-app-gallery:curate-tools"
+  },
+  {
+   "@id": "urn:ujg:solid-app-gallery:curate-author-surface",
+   "@type": "Surface",
+   "graphNodeRef": "urn:ujg:solid-app-gallery:curate-author"
+  },
+  {
+   "@id": "urn:ujg:solid-app-gallery:curate-links-surface",
+   "@type": "Surface",
+   "graphNodeRef": "urn:ujg:solid-app-gallery:curate-links"
+  },
+  {
+   "@id": "urn:ujg:solid-app-gallery:curate-excluded-surface",
+   "@type": "Surface",
+   "graphNodeRef": "urn:ujg:solid-app-gallery:curate-excluded"
+  },
+  {
+   "@id": "urn:ujg:solid-app-gallery:curate-removed-surface",
+   "@type": "Surface",
+   "graphNodeRef": "urn:ujg:solid-app-gallery:curate-removed"
+  },
+  {
+   "@id": "urn:ujg:solid-app-gallery:curate-failed-surface",
+   "@type": "Surface",
+   "graphNodeRef": "urn:ujg:solid-app-gallery:curate-failed"
+  },
+  {
+   "@id": "urn:ujg:solid-app-gallery:review-closed-surface",
+   "@type": "Surface",
+   "graphNodeRef": "urn:ujg:solid-app-gallery:review-closed"
+  },
+  {
+   "@id": "urn:ujg:solid-app-gallery:review-queue-surface",
+   "@type": "Surface",
+   "graphNodeRef": "urn:ujg:solid-app-gallery:review-queue"
+  },
+  {
+   "@id": "urn:ujg:solid-app-gallery:review-unreadable-surface",
+   "@type": "Surface",
+   "graphNodeRef": "urn:ujg:solid-app-gallery:review-unreadable"
+  },
+  {
+   "@id": "urn:ujg:solid-app-gallery:review-details-surface",
+   "@type": "Surface",
+   "graphNodeRef": "urn:ujg:solid-app-gallery:review-details"
+  },
+  {
+   "@id": "urn:ujg:solid-app-gallery:review-ask-surface",
+   "@type": "Surface",
+   "graphNodeRef": "urn:ujg:solid-app-gallery:review-ask"
+  },
+  {
+   "@id": "urn:ujg:solid-app-gallery:review-published-surface",
+   "@type": "Surface",
+   "graphNodeRef": "urn:ujg:solid-app-gallery:review-published"
+  },
+  {
+   "@id": "urn:ujg:solid-app-gallery:review-publish-failed-surface",
+   "@type": "Surface",
+   "graphNodeRef": "urn:ujg:solid-app-gallery:review-publish-failed"
+  },
+  {
+   "@id": "urn:ujg:solid-app-gallery:review-uploads-surface",
+   "@type": "Surface",
+   "graphNodeRef": "urn:ujg:solid-app-gallery:review-uploads"
+  },
+  {
+   "@id": "urn:ujg:solid-app-gallery:review-uploads-done-surface",
+   "@type": "Surface",
+   "graphNodeRef": "urn:ujg:solid-app-gallery:review-uploads-done"
+  },
+  {
+   "@id": "urn:ujg:solid-app-gallery:review-deletion-surface",
+   "@type": "Surface",
+   "graphNodeRef": "urn:ujg:solid-app-gallery:review-deletion"
+  },
+  {
+   "@id": "urn:ujg:solid-app-gallery:review-deleted-surface",
+   "@type": "Surface",
+   "graphNodeRef": "urn:ujg:solid-app-gallery:review-deleted"
+  },
+  {
+   "@id": "urn:ujg:solid-app-gallery:review-dismissed-surface",
+   "@type": "Surface",
+   "graphNodeRef": "urn:ujg:solid-app-gallery:review-dismissed"
+  },
+  {
+   "@id": "urn:ujg:solid-app-gallery:review-team-surface",
+   "@type": "Surface",
+   "graphNodeRef": "urn:ujg:solid-app-gallery:review-team"
+  },
+  {
+   "@id": "urn:ujg:solid-app-gallery:review-team-changed-surface",
+   "@type": "Surface",
+   "graphNodeRef": "urn:ujg:solid-app-gallery:review-team-changed"
+  }
+ ]
+}
